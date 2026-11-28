@@ -10,17 +10,18 @@
 // as the fallback (src/snapshot.js). Add ?direct=1 to the URL to skip the
 // server, or ?snapshot=<url> to try another one.
 
-import { BskyClient } from './bsky.js?v=2440a9a4e1';
-import { buildBrief } from './brief.js?v=2440a9a4e1';
-import { DEMO_VOICES, demoFetch } from './demo.js?v=2440a9a4e1';
-import { project } from './geo.js?v=2440a9a4e1';
-import { makeHierarchy } from './hierarchy.js?v=2440a9a4e1';
-import { subscribePosts } from './jetstream.js?v=2440a9a4e1';
-import { makeLive } from './live.js?v=2440a9a4e1';
-import { newsPosts } from './news.js?v=2440a9a4e1';
-import { SnapshotClient } from './snapshot.js?v=2440a9a4e1';
-import { makeVoice } from './voices.js?v=2440a9a4e1';
-import { briefView } from './view.js?v=2440a9a4e1';
+import { BskyClient } from './bsky.js?v=bc1901a1a3';
+import { buildBrief } from './brief.js?v=bc1901a1a3';
+import { DEMO_VOICES, demoFetch } from './demo.js?v=bc1901a1a3';
+import { evidenceFor, gazetteerFrom } from './events.js?v=bc1901a1a3';
+import { project } from './geo.js?v=bc1901a1a3';
+import { makeHierarchy } from './hierarchy.js?v=bc1901a1a3';
+import { subscribePosts } from './jetstream.js?v=bc1901a1a3';
+import { makeLive } from './live.js?v=bc1901a1a3';
+import { newsPosts } from './news.js?v=bc1901a1a3';
+import { SnapshotClient } from './snapshot.js?v=bc1901a1a3';
+import { makeVoice } from './voices.js?v=bc1901a1a3';
+import { briefView } from './view.js?v=bc1901a1a3';
 
 const SINCE_HOURS = { '6h': 6, '12h': 12, '24h': 24, '48h': 48, '7d': 168 };
 const CACHE_MS = 120_000;
@@ -73,6 +74,45 @@ export function withHistory(view, doc) {
   return { ...view, stories, records: doc.records || {}, storiesAt: doc.generatedAt };
 }
 
+export const EVENTS_URL = SNAPSHOT_URL.replace(/snapshot\.json$/, 'events.json');
+let eventsCache = null;
+/**
+ * The server's events.json (free event data: travel advice, fires, quakes,
+ * UCDP deaths, scripts/events.js), or null. ?events=<url> tries another one.
+ * Fetched at most every 2 minutes; the pages work the same without it.
+ */
+export async function loadEvents({ search = globalThis.location?.search || '', fetchImpl = globalThis.fetch } = {}) {
+  const q = new URLSearchParams(search);
+  if (q.has('direct') && !q.has('events')) return null;
+  if (eventsCache && Date.now() - eventsCache.at < CACHE_MS) return eventsCache.value;
+  const url = q.get('events') || (q.get('snapshot') ? q.get('snapshot').replace(/snapshot\.json(\?.*)?$/, 'events.json') : EVENTS_URL);
+  let value = null;
+  try {
+    const res = await fetchImpl(url, { cache: 'no-cache', signal: AbortSignal.timeout(6_000) });
+    if (res.ok) value = await res.json();
+  } catch {
+    value = null;
+  }
+  if (value?.version !== 1) value = eventsCache?.value || null;
+  eventsCache = { at: Date.now(), value };
+  return value;
+}
+
+/**
+ * Give each briefing story what the event data says about it (src/events.js
+ * evidenceFor): a satellite fire at a struck place, a USGS reading, a travel
+ * advice change. A side's claim with a fire at the place shows as reported.
+ */
+export function withEvidence(view, events, gazetteer) {
+  if (!events) return view;
+  const stories = view.stories.map((s) => {
+    const text = [s.headline, s.lead?.text, ...(s.related || []).map((p) => p.text)].filter(Boolean).join(' ');
+    const { evidence, status } = evidenceFor({ text, firstSeen: s.firstSeen, lastSeen: s.lastSeen, status: s.status }, events, gazetteer);
+    return evidence.length ? { ...s, evidence, status, ...(status !== s.status ? { statusBefore: s.status } : {}) } : s;
+  });
+  return { ...view, stories, events: { credits: events.credits, generatedAt: events.generatedAt } };
+}
+
 async function getJson(path) {
   const res = await fetch(path, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`Could not load ${path} (${res.status})`);
@@ -105,6 +145,7 @@ export async function init({ base = '.', defaultNode = 'iran-war', search } = {}
     getJson(`${base}/voices.example.json`),
   ]);
   const hierarchy = makeHierarchy(hierarchySpec);
+  const gazetteer = gazetteerFrom(hierarchy);
   const voices = (Array.isArray(voicesSpec) ? voicesSpec : voicesSpec.voices).map(makeVoice);
   const live = makeClient({ search });
   const demo = new BskyClient({ fetchImpl: demoFetch() });
@@ -129,7 +170,7 @@ export async function init({ base = '.', defaultNode = 'iran-war', search } = {}
     });
     const view = { ...briefView(brief, hierarchy, { now }), demo: useDemo, source: useDemo ? 'demo' : live.mode || 'direct' };
     // ?stories=<url> tries another stories.json (also in demo mode, for checking the page)
-    const value = useDemo && !new URLSearchParams(search ?? globalThis.location?.search ?? '').has('stories') ? view : withHistory(view, await loadStories({ search }));
+    const value = useDemo && !new URLSearchParams(search ?? globalThis.location?.search ?? '').has('stories') ? view : withEvidence(withHistory(view, await loadStories({ search })), await loadEvents({ search }), gazetteer);
     cache.set(key, { at: Date.now(), value });
     return value;
   };
@@ -173,10 +214,35 @@ export async function initLive({ base = '.', node = 'geopolitics', demo = false,
     node: hierarchy.nodes.has(node) ? node : 'geopolitics',
     loadNews: demo ? async () => null : () => loadNews(base, client),
   });
+  // Free event data (events.json): kept here and refreshed every 10 minutes;
+  // `annotate` adds evidence to the stories on a map view as it is drawn.
+  const ev = { doc: null, gazetteer: gazetteerFrom(hierarchy) };
+  const loadEv = async () => {
+    ev.doc = demo && !new URLSearchParams(search ?? globalThis.location?.search ?? '').has('events') ? null : await loadEvents({ search });
+    return ev.doc;
+  };
   return {
     live,
     maps: maps.views,
     project,
+    /** events.json, or null; refresh() fetches it again. */
+    events: () => ev.doc || eventsCache?.value || null,
+    loadEvents: loadEv,
+    /** A map view with each story's evidence (fires, quakes, travel advice) added. */
+    annotate: (d) => {
+      if (!ev.doc || !d?.areas) return d;
+      const areas = d.areas.map((a) => {
+        let changed = false;
+        const storylines = (a.storylines || []).map((s) => {
+          const { evidence, status } = evidenceFor({ text: s.text, firstSeen: s.firstSeen, status: s.status }, ev.doc, ev.gazetteer);
+          if (!evidence.length) return s;
+          changed = true;
+          return { ...s, evidence, status };
+        });
+        return changed ? { ...a, storylines } : a;
+      });
+      return { ...d, areas };
+    },
     /** Start following new posts; returns { close() }, or null in demo mode. */
     follow: ({ onPost, onStatus }) => (demo ? null : subscribePosts({ dids: live.dids(), onPost, onStatus })),
   };
