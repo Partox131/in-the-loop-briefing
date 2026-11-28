@@ -188,19 +188,48 @@ export async function instagramMe(deps, token) {
   return call(deps, `${IG}/me?${form({ fields: 'user_id,username', access_token: token })}`, {}, 'Instagram account');
 }
 
+const FB = 'https://graph.facebook.com/v23.0';
+/**
+ * Which Instagram account a token posts to. Two kinds of token work:
+ * - Instagram login (graph.instagram.com, 60 days, renewed weekly);
+ * - Meta's business route, "Unified login" (a Facebook system-user token on
+ *   graph.facebook.com, never expires), with the Instagram account's ID, or
+ *   found through a Facebook Page it's linked to.
+ */
+export async function instagramAccount(deps, token, accountId = '') {
+  try {
+    const me = await instagramMe(deps, token);
+    return { api: 'instagram', userId: String(me.user_id || me.id), username: me.username };
+  } catch (first) {
+    const id = String(accountId || '').trim();
+    if (/^\d+$/.test(id)) {
+      const a = await call(deps, `${FB}/${id}?${form({ fields: 'id,username', access_token: token })}`, {}, 'Instagram account (business)');
+      return { api: 'facebook', userId: String(a.id), username: a.username };
+    }
+    let pages = null;
+    try { pages = await call(deps, `${FB}/me/accounts?${form({ fields: 'instagram_business_account{id,username}', access_token: token })}`, {}, 'Facebook pages'); } catch { /* not a Facebook token either */ }
+    const ig = pages?.data?.map((p) => p.instagram_business_account).find(Boolean);
+    if (ig) return { api: 'facebook', userId: String(ig.id), username: ig.username };
+    if (pages) throw new Error('this is a business token: also paste the Instagram account ID');
+    throw first;
+  }
+}
+
 /** The daily video as a Reel: make a container, wait until Instagram has processed it, publish. */
-export async function postInstagram(deps, { token }, { text }, { videoUrl, waitMs = 10_000, tries = 60 } = {}) {
-  const c = await call(deps, `${IG}/me/media`, { method: 'POST', body: form({ media_type: 'REELS', video_url: videoUrl, caption: text, share_to_feed: 'true', access_token: token }) }, 'Instagram upload');
+export async function postInstagram(deps, { token, api = 'instagram', userId }, { text }, { videoUrl, waitMs = 10_000, tries = 60 } = {}) {
+  const base = api === 'facebook' ? FB : IG;
+  const node = api === 'facebook' ? userId : 'me';
+  const c = await call(deps, `${base}/${node}/media`, { method: 'POST', body: form({ media_type: 'REELS', video_url: videoUrl, caption: text, share_to_feed: 'true', access_token: token }) }, 'Instagram upload');
   for (let i = 0; ; i++) {
-    const st = await call(deps, `${IG}/${c.id}?${form({ fields: 'status_code,status', access_token: token })}`, {}, 'Instagram processing');
+    const st = await call(deps, `${base}/${c.id}?${form({ fields: 'status_code,status', access_token: token })}`, {}, 'Instagram processing');
     if (st.status_code === 'FINISHED') break;
     if (st.status_code === 'ERROR' || st.status_code === 'EXPIRED') throw new Error(`Instagram processing: ${st.status || st.status_code}`);
     if (i >= tries) throw new Error('Instagram processing: still not ready after 10 minutes');
     await deps.sleep(waitMs);
   }
-  const p = await call(deps, `${IG}/me/media_publish`, { method: 'POST', body: form({ creation_id: c.id, access_token: token }) }, 'Instagram publish');
+  const p = await call(deps, `${base}/${node}/media_publish`, { method: 'POST', body: form({ creation_id: c.id, access_token: token }) }, 'Instagram publish');
   let url = null;
-  try { url = (await call(deps, `${IG}/${p.id}?${form({ fields: 'permalink', access_token: token })}`)).permalink || null; } catch { /* published anyway */ }
+  try { url = (await call(deps, `${base}/${p.id}?${form({ fields: 'permalink', access_token: token })}`)).permalink || null; } catch { /* published anyway */ }
   return { id: p.id, url };
 }
 
