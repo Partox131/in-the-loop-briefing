@@ -191,6 +191,32 @@
   dl.sides dt { font-weight: 700; margin-top: 8px; }
   dl.sides dt:first-child { margin-top: 0; }
   dl.sides dd { margin: 2px 0 0; line-height: 1.5; }
+  /* Free event data (events.json): travel advice, UCDP deaths, quakes, satellite fires */
+  .facts { margin: 4px 0 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 14px; }
+  .facts h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .facts table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .facts th, .facts td { text-align: left; padding: 4px 6px 4px 0; vertical-align: top; border-top: 1px solid var(--line); }
+  .facts th { font-weight: 600; color: var(--muted); font-size: 12px; border-top: 0; }
+  .facts td.lv { white-space: nowrap; font-weight: 700; }
+  .facts td.lv.l4 { color: var(--disputed); }
+  .facts td.lv.l3 { color: var(--hot, #c2410c); }
+  .facts .chg { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--disputed) 10%, transparent); }
+  .facts .bars { display: flex; align-items: flex-end; gap: 4px; height: 70px; margin: 6px 0 4px; }
+  .facts .bars i { flex: 1; background: color-mix(in srgb, var(--loop) 55%, transparent); border-radius: 3px 3px 0 0; min-height: 2px; }
+  .facts .bars i.last { background: var(--loop); }
+  .facts .months { display: flex; gap: 4px; font-size: 11px; color: var(--muted); }
+  .facts .months span { flex: 1; text-align: center; }
+  .facts .big { font: 800 22px/1.1 var(--display); }
+  .facts .fine, .facts .muted { font-size: 12px; color: var(--muted); }
+  .ev { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+  .ev a { font-size: 13px; color: var(--ink); text-decoration: none; border-left: 3px solid var(--loop); padding: 2px 0 2px 8px; }
+  .ev a.k-fire { border-color: #ea580c; }
+  .ev a.k-advice { border-color: var(--disputed); }
+  .ev a small { color: var(--muted); }
+  .quake circle { fill: none; stroke: #7c3aed; stroke-width: calc(1.6px * var(--s, 1)); opacity: .75; }
+  .quake text { fill: #6d28d9; font-weight: 700; }
+  .bubble .advtag circle { fill: var(--disputed); stroke: var(--raise, #fff); stroke-width: calc(2px * var(--s, 1)); }
+  .bubble .advtag text { fill: #fff; font-weight: 900; }
   .figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
   .fig { background: var(--bg); border-radius: 10px; padding: 9px 11px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
   .fig strong { font: 800 22px/1.1 var(--display); color: var(--ink); }
@@ -501,7 +527,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=2440a9a4e1').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=bc1901a1a3').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -883,6 +909,14 @@
       const [x, y] = state.api.project(m, l.lon, l.lat);
       return `<text class="clabel" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" style="font-size:${(l.size || 15) * Math.min(k, 1.6 * s)}px">${esc(l.text.toUpperCase())}</text>`;
     }).join('');
+    // Earthquakes (USGS) of the last week on a region's map: a ring, not a bubble.
+    const rid = regionOf(state.view)?.id;
+    const quakes = mapId !== 'world' && !m.city && rid ? (evDoc()?.quakes || []).filter((q) => q.region === rid && Date.now() - Date.parse(q.at) < 7 * 86_400_000).slice(0, 12).map((q) => {
+      const [x, y] = state.api.project(m, q.lon, q.lat);
+      const r = (4 + (q.mag - 4) * 4) * s;
+      const what = /explosion|blast/i.test(q.type) ? q.type : 'earthquake';
+      return `<g class="quake"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 1.8).toFixed(1)}" style="opacity:.35"/><text x="${(x + r * 1.8 + 3 * s).toFixed(1)}" y="${(y + 4 * s).toFixed(1)}" style="font-size:${10 * k}px">M${esc(q.mag)}</text><title>${esc(`USGS: magnitude ${q.mag} ${what}, ${q.place}, ${ago(q.at)}. Not a conflict event.`)}</title></g>`;
+    }).join('') : '';
     const leaders = nodes.filter((n) => Math.hypot(n.x - n.x0, n.y - n.y0) > n.r * 0.6)
       .map((n) => `<line class="leader" x1="${n.x0.toFixed(1)}" y1="${n.y0.toFixed(1)}" x2="${n.x.toFixed(1)}" y2="${n.y.toFixed(1)}"/><circle class="anchor" cx="${n.x0.toFixed(1)}" cy="${n.y0.toFixed(1)}" r="3"/>`).join('');
     // A story that spans cities gets a small dot on each city its posts name,
@@ -903,6 +937,9 @@
       const label = `${a.region || a.topic ? 'Zoom into ' : ''}${a.label}: ${plural(a.count, 'item')} in the last ${state.window}${a.pace == null ? '' : `, ${paceText(a)}`}, ${STATUS[st]}${a.topic ? `, ${plural(a.stories, 'story')}` : ''}${a.track ? `, stage: ${a.track.label}` : ''}${a.breaking ? ', breaking news' : a.hot ? ', hot story' : ''}`;
       const ring = a.breaking || a.hot ? `<circle class="bring${a.breaking ? '' : ' hot'}" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}"/>` : isBusy(a) ? `<circle class="ring" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}" style="stroke:${c}"/>` : '';
       const btag = a.breaking || a.hot ? `<text class="btag${a.breaking ? '' : ' hot'}" style="font-size:${11 * k}px" x="${x}" y="${(n.y - n.r - 6 * k).toFixed(1)}" text-anchor="middle">${a.breaking ? 'BREAKING' : 'HOT'}</text>` : '';
+      const raised = mapId === 'world' && a.region ? adviceRaised(a.id) : [];
+      // Travel advice raised for one of its countries in the last 48 hours: a small warning badge on the bubble's edge.
+      const advtag = raised.length ? (() => { const bx = n.x + n.r * 0.72, by = n.y - n.r * 0.72, br = 9 * k; return `<g class="advtag"><title>${esc(raised.map((c) => c.text).join('; '))}</title><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(1)}"/><text x="${bx.toFixed(1)}" y="${(by + 4.5 * k).toFixed(1)}" text-anchor="middle" style="font-size:${11 * k}px">!</text></g>`; })() : '';
       const flash = state.flashes.has(a.id) ? `<circle class="flash" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}"/>` : '';
       const ly = n.y + n.r + 16 * k;
       const meta = a.count ? `<text class="meta" style="font-size:${13 * k}px" x="${x}" y="${(ly + 15 * k).toFixed(1)}" text-anchor="middle">${plural(a.count, 'item')}${a.pace == null ? '' : ` · ${esc(paceText(a))}`}</text>` : '';
@@ -912,7 +949,7 @@
       const trk = a.track ? `<text class="trk" style="font-size:${12 * k}px" x="${x}" y="${(ly + (a.count ? 30 : 15) * k).toFixed(1)}" text-anchor="middle"><tspan class="on">${'●'.repeat(a.track.at + 1)}</tspan><tspan class="off">${'●'.repeat(a.track.stages.length - a.track.at - 1)}</tspan> ${esc(a.track.label)}</text>` : '';
       return `<g class="bubble${a.count ? '' : ' quiet'}${state.area === a.id ? ' sel' : ''}" data-area="${esc(a.id)}" style="--i:${order.length - 1 - i}" tabindex="0" role="button" aria-label="${esc(label)}">
         ${ring}<circle class="disc" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}" style="fill:color-mix(in srgb, ${c} ${a.count ? 30 : 12}%, transparent);stroke:${c}${a.count ? '' : ';stroke-dasharray:3 3'}"/>${flash}
-        <text class="name" style="font-size:${(a.count ? 15 : 13) * k}px" x="${x}" y="${ly.toFixed(1)}" text-anchor="middle">${esc(a.label)}</text>${meta}${more}${trk}${btag}
+        <text class="name" style="font-size:${(a.count ? 15 : 13) * k}px" x="${x}" y="${ly.toFixed(1)}" text-anchor="middle">${esc(a.label)}</text>${meta}${more}${trk}${btag}${advtag}
       </g>`;
     }).join('');
     state.flashes.clear();
@@ -921,7 +958,7 @@
     const t = topicOf(state.view), tIcon = t && state.api.live.iconOf(t.id), tAt = tIcon && state.api.live.placeOf(t.id);
     const backdrop = tAt && SCULPTURES[tIcon] ? (() => { const [x, y] = state.api.project(m, tAt.lon, tAt.lat); return sculpture(tIcon, x, y, 115 * s, 'sc backdrop'); })() : '';
     const landmarks = m.city ? m.city.monuments.filter((x) => /Monument/.test(x.name)).map((x) => sculpture('monument', x.xy[0], x.xy[1], 150 * s, 'sc landmark')).join('') : '';
-    return `<svg viewBox="${cam.x.toFixed(1)} ${cam.y.toFixed(1)} ${cam.w.toFixed(1)} ${cam.h.toFixed(1)}"${phone ? ' preserveAspectRatio="xMidYMid slice"' : ''} style="--s:${(phone ? k : s).toFixed(3)}" role="group" aria-label="Map of ${esc(topicOf(state.view)?.label || m.label)} with one bubble per ${what}">${NAT || mapId === 'world' ? SCULPT_DEFS : ''}${mapId === 'world' ? '<defs><linearGradient id="slabCa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FBE6E6"/><stop offset="1" stop-color="#F5C9C9"/></linearGradient><linearGradient id="slabG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E6EAFB"/><stop offset="1" stop-color="#C9D1F5"/></linearGradient></defs>' : ''}${countries}${extras}${landmarks}${backdrop}${dots}${leaders}${arcs(d.links, nodes, s, k)}${bubbles}</svg>`;
+    return `<svg viewBox="${cam.x.toFixed(1)} ${cam.y.toFixed(1)} ${cam.w.toFixed(1)} ${cam.h.toFixed(1)}"${phone ? ' preserveAspectRatio="xMidYMid slice"' : ''} style="--s:${(phone ? k : s).toFixed(3)}" role="group" aria-label="Map of ${esc(topicOf(state.view)?.label || m.label)} with one bubble per ${what}">${NAT || mapId === 'world' ? SCULPT_DEFS : ''}${mapId === 'world' ? '<defs><linearGradient id="slabCa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FBE6E6"/><stop offset="1" stop-color="#F5C9C9"/></linearGradient><linearGradient id="slabG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E6EAFB"/><stop offset="1" stop-color="#C9D1F5"/></linearGradient></defs>' : ''}${countries}${extras}${quakes}${landmarks}${backdrop}${dots}${leaders}${arcs(d.links, nodes, s, k)}${bubbles}</svg>`;
   }
 
   // A place drawn as a model: a glow on the ground in its status colour
@@ -1257,6 +1294,51 @@
     return [y && plural(y, 'year'), months && plural(months, 'month')].filter(Boolean).join(', ');
   }
 
+  // Free event data (events.json, scripts/events.js on our server).
+  const US_LV = { 1: 'Level 1: Normal precautions', 2: 'Level 2: Increased caution', 3: 'Level 3: Reconsider travel', 4: 'Level 4: Do not travel' };
+  const UK_LV = { 0: 'No warning', 1: 'All but essential travel to parts', 2: 'All travel to parts', 3: 'All but essential travel', 4: 'All travel' };
+  const EV_HOURS = 48;
+  const evDoc = () => state.api?.events?.() || null;
+  function adviceRaised(regionId) {
+    const ev = evDoc(), bg = state.bg?.regions?.[regionId];
+    if (!ev || !bg) return [];
+    const names = new Set([...(bg.focus || []), ...(bg.watch || [])]);
+    return (ev.changes || []).filter((c) => c.raised && names.has(c.country) && Date.now() - Date.parse(c.at) < EV_HOURS * 3_600_000);
+  }
+  function factsBlock(regionId, bg) {
+    const ev = evDoc();
+    if (!ev) return '';
+    const names = [...(bg.focus || []), ...(bg.watch || [])];
+    const rows = names.filter((n) => ev.advice?.[n]).map((n) => {
+      const a = ev.advice[n];
+      const us = a.us ? `<a href="${safeUrl(a.us.url)}" target="_blank" rel="noopener">${esc(US_LV[a.us.level])}</a>` : '–';
+      const uk = a.uk ? `<a href="${safeUrl(a.uk.url)}" target="_blank" rel="noopener">${esc(a.uk.level ? `Against ${UK_LV[a.uk.level].toLowerCase()}` : UK_LV[0])}</a>` : '–';
+      return `<tr><td>${esc(n)}</td><td class="lv l${a.us?.level || 0}">${us}</td><td class="lv${a.uk?.level >= 3 ? ' l4' : a.uk?.level ? ' l3' : ''}">${uk}</td></tr>`;
+    }).join('');
+    const changes = (ev.changes || []).filter((c) => names.includes(c.country)).slice(0, 3);
+    const advice = rows ? `<h3>Travel advice now</h3><table><thead><tr><th>Country</th><th>US State Department</th><th>UK Foreign Office</th></tr></thead><tbody>${rows}</tbody></table>
+      ${changes.length ? `<div class="chg">${changes.map((c) => `<div><strong>${esc(ago(c.at))}:</strong> <a href="${safeUrl(c.url)}" target="_blank" rel="noopener">${esc(c.text)}</a></div>`).join('')}</div>` : ''}
+      <p class="fine">A government telling its own citizens to stay away is an act, not a claim. Checked every 30 minutes. ${esc(ev.credits?.us || '')}. ${esc(ev.credits?.uk || '')}</p>` : '';
+    const months = ev.ucdp?.regions?.[regionId] || [];
+    let deaths = '';
+    if (months.length) {
+      const last = months.at(-1), prev = months.at(-2);
+      const max = Math.max(...months.map((m) => m.best), 1);
+      const mon = (m) => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(m.month.slice(5)) - 1];
+      const trend = prev ? (last.best > prev.best * 1.15 ? `deadlier than ${mon(prev)}` : last.best < prev.best * 0.85 ? `fewer than in ${mon(prev)}` : `about the same as ${mon(prev)}`) : '';
+      const top = Object.entries(ev.ucdp.countries || {}).filter(([n]) => names.includes(n)).map(([n, l]) => [n, l.find((m) => m.month === last.month)?.best || 0]).filter(([, b]) => b).sort((a, b) => b[1] - a[1]).slice(0, 4);
+      deaths = `<h3 style="margin-top:14px">Deaths in organised violence, by month</h3>
+        <div><span class="big">${last.best.toLocaleString()}</span> in ${esc(dateText(last.month))} <span class="muted">(range ${last.low.toLocaleString()} to ${last.high.toLocaleString()}${trend ? `, ${esc(trend)}` : ''})</span></div>
+        <div class="bars" role="img" aria-label="Deaths per month: ${esc(months.map((m) => `${mon(m)} ${m.best}`).join(', '))}">${months.map((m, i) => `<i class="${i === months.length - 1 ? 'last' : ''}" style="height:${Math.max(3, (m.best / max) * 100).toFixed(0)}%" title="${esc(dateText(m.month))}: ${m.best.toLocaleString()}"></i>`).join('')}</div>
+        <div class="months">${months.map((m) => `<span>${esc(mon(m).slice(0, 1))}</span>`).join('')}</div>
+        ${top.length ? `<p class="muted" style="margin:6px 0 0">${top.map(([n, b]) => `${esc(n)} ${b.toLocaleString()}`).join(' · ')}</p>` : ''}
+        <p class="fine">Best estimates from news and NGO reports, coded by researchers, about a month behind; not live, and not the same count as the figures below. ${esc(ev.credits?.ucdp || '')}.</p>`;
+    }
+    return advice || deaths ? `<div class="facts">${advice}${deaths}</div>` : '';
+  }
+  // A short list of what the event data says about one story.
+  const evidenceList = (s) => (s.evidence?.length ? `<div class="ev">${s.evidence.map((e) => `<a class="k-${esc(e.kind)}" href="${safeUrl(e.url)}" target="_blank" rel="noopener">${e.kind === 'fire' ? '🛰 ' : e.kind === 'quake' ? '〰 ' : '⚠ '}${esc(e.text)} <small>· ${esc(e.source)}</small></a>`).join('')}</div>` : '');
+
   function background() {
     const bg = state.bg?.regions?.[regionOf(state.view)?.id];
     if (!bg) return '';
@@ -1278,6 +1360,7 @@
       <p class="eyebrow">Background · start here</p>
       <h2 id="bgh">${esc(bg.title)}</h2>
       <p class="lede">${esc(bg.lede)}</p>
+      ${factsBlock(regionOf(state.view).id, bg)}
       ${conflicts}
       <p class="fine"><a href="/${esc(regionOf(state.view).id)}/">Read the background as a page you can share</a> · <a href="/about/">How In the Loop works</a></p>
       <p class="fine">Written by In the Loop on ${esc(dateText(state.bg.reviewed))} from the sources linked, and updated by hand. Figures are the latest we found that day, not live. Death tolls in wars are hard to verify and sources count differently, so we name who counted.</p>
@@ -1330,7 +1413,7 @@
     const stories = a.storylines.length
       ? `<ul class="plain">${a.storylines.map((s) => `<li>
           <div class="row"><span class="chip c-${esc(s.status)}">${esc(storyStatus(s))}</span><span>${esc(ago(s.firstSeen))}</span><span>${plural(s.posts, 'item')}${s.articles ? ` (${s.articles} ${s.articles === 1 ? 'article' : 'articles'})` : ''}${s.sources.length ? ` · ${s.sources.slice(0, 3).map((n) => esc(n) + (s.flags?.[n] || ['partisan', 'unverified'].includes(s.creds?.[n]?.short) ? stateTag(s.flags?.[n], false, s.creds?.[n]) : '')).join(', ')}` : ''}</span></div>
-          <a class="txt" href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(oneLine(s.text, 220))}</a>
+          <a class="txt" href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(oneLine(s.text, 220))}</a>${evidenceList(s)}
         </li>`).join('')}</ul>`
       : `<p class="muted" style="margin:0">Nothing from tracked voices in the last ${esc(state.window)}.</p>`;
     return `<section class="panel" aria-labelledby="dh">
@@ -2053,7 +2136,8 @@
 
   function refresh() {
     syncUrl();
-    state.data = state.api.live.view({ now: new Date(), windowHours: HOURS[state.window], region: state.view });
+    const v = state.api.live.view({ now: new Date(), windowHours: HOURS[state.window], region: state.view });
+    state.data = state.api.annotate ? state.api.annotate(v) : v;
     render();
   }
 
@@ -2104,6 +2188,10 @@
       if (!validView(state.view)) state.view = 'world';
       history.replaceState({ seg: SEG_KEY, view: state.view }, '', urlFor(state.view));
       refresh();
+      // Free event data (travel advice, quakes, fires, UCDP): drawn when it arrives.
+      const loadEv = () => state.api.loadEvents?.().then((doc) => { if (doc) refresh(); }).catch(() => {});
+      loadEv();
+      setInterval(loadEv, 10 * 60_000);
       // Any click of yours stops a running tour (except its own buttons).
       document.getElementById('app').addEventListener('click', (e) => {
         if (state.tour && e.isTrusted && !e.target.closest('.tourcap, [data-tour], .loop')) endTour(false, true);
