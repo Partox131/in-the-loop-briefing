@@ -10,18 +10,18 @@
 // as the fallback (src/snapshot.js). Add ?direct=1 to the URL to skip the
 // server, or ?snapshot=<url> to try another one.
 
-import { BskyClient } from './bsky.js?v=bc1901a1a3';
-import { buildBrief } from './brief.js?v=bc1901a1a3';
-import { DEMO_VOICES, demoFetch } from './demo.js?v=bc1901a1a3';
-import { evidenceFor, gazetteerFrom } from './events.js?v=bc1901a1a3';
-import { project } from './geo.js?v=bc1901a1a3';
-import { makeHierarchy } from './hierarchy.js?v=bc1901a1a3';
-import { subscribePosts } from './jetstream.js?v=bc1901a1a3';
-import { makeLive } from './live.js?v=bc1901a1a3';
-import { newsPosts } from './news.js?v=bc1901a1a3';
-import { SnapshotClient } from './snapshot.js?v=bc1901a1a3';
-import { makeVoice } from './voices.js?v=bc1901a1a3';
-import { briefView } from './view.js?v=bc1901a1a3';
+import { BskyClient } from './bsky.js?v=32ee60736c';
+import { buildBrief } from './brief.js?v=32ee60736c';
+import { DEMO_VOICES, demoFetch } from './demo.js?v=32ee60736c';
+import { evidenceFor, gazetteerFrom } from './events.js?v=32ee60736c';
+import { project } from './geo.js?v=32ee60736c';
+import { makeHierarchy } from './hierarchy.js?v=32ee60736c';
+import { subscribePosts } from './jetstream.js?v=32ee60736c';
+import { makeLive } from './live.js?v=32ee60736c';
+import { newsPosts } from './news.js?v=32ee60736c';
+import { SnapshotClient } from './snapshot.js?v=32ee60736c';
+import { makeVoice } from './voices.js?v=32ee60736c';
+import { briefView } from './view.js?v=32ee60736c';
 
 const SINCE_HOURS = { '6h': 6, '12h': 12, '24h': 24, '48h': 48, '7d': 168 };
 const CACHE_MS = 120_000;

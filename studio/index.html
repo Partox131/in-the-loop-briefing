@@ -190,8 +190,8 @@
           <input type="password" data-k="token" placeholder="Threads access token" autocomplete="off">
           <div class="row"><button data-connect>Connect</button>${a.threads.connected ? '<button class="quiet" data-remove>Disconnect</button>' : ''}</div></div>
         <div class="acct" data-acct="instagram"><div class="row"><strong>Instagram</strong>${st(a.instagram)}</div>
-          <p>A long-lived access token from our Meta app (Instagram API with Instagram login → Generate token). The account must be Professional. Studio renews it every week.</p>
-          <input type="password" data-k="token" placeholder="Instagram access token" autocomplete="off">
+          <p>An access token from our Meta app: either Instagram login (Generate token; Studio renews it every week) or the business route, Unified login (a system-user token; then also paste the Instagram account ID from Business settings → Instagram accounts). The account must be Professional.</p>
+          <input type="password" data-k="token" placeholder="Instagram access token" autocomplete="off"><input type="text" data-k="accountId" placeholder="Instagram account ID (business route only)" autocomplete="off" inputmode="numeric">
           <div class="row"><button data-connect>Connect</button>${a.instagram.connected ? '<button class="quiet" data-remove>Disconnect</button>' : ''}</div></div>
         <div class="acct" data-acct="buffer"><div class="row"><strong>Buffer</strong> <span class="muted">(X, TikTok, YouTube)</span>${st(a.buffer)}</div>
           ${buf ? `<p>${buf}</p>` : ''}
