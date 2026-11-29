@@ -8,9 +8,9 @@
 // each other. Embeddings and LLM claim extraction would plug in at
 // `mergeSimilar`/`claimsOf` later.
 
-import { mergeSimilar } from './similar.js?v=32ee60736c';
-import { roleOf } from './credibility.js?v=32ee60736c';
-import { markCopies } from './copies.js?v=32ee60736c';
+import { mergeSimilar } from './similar.js?v=a6626b9dec';
+import { roleOf } from './credibility.js?v=a6626b9dec';
+import { markCopies } from './copies.js?v=a6626b9dec';
 
 const TRACKING_PARAMS = /^(utm_|fbclid|gclid|ref|smid|cmpid|at_|taid|ito|mc_)/i;
 
@@ -26,6 +26,38 @@ export function canonicalUrl(url) {
   } catch {
     return undefined;
   }
+}
+
+/**
+ * Is this link an article rather than a site's front page? Some Telegram
+ * channels end every post with a sponsor or a channel link ("Rainbet.com",
+ * "geopoliticsprime.substack.com"): sharing it says nothing about the story,
+ * and joining on it once chained 50 unrelated posts (Starlink, Lebanon,
+ * Yemen, Taiwan) into one storyline (29 Nov 2026).
+ */
+export function isArticleLink(key) {
+  try {
+    const u = new URL(key);
+    return u.pathname.replace(/\/+$/, '') !== '' || u.search !== '';
+  } catch {
+    return false;
+  }
+}
+
+/** A source signs off many posts with the same link: that link is a footer, not a story. */
+export const FOOTER_MIN_POSTS = 5;
+function footerLinks(posts) {
+  const by = new Map();
+  for (const p of posts) {
+    const who = p.did || p.handle || '';
+    for (const key of new Set((p.links || []).map(canonicalUrl).filter(Boolean))) {
+      if (!by.has(key)) by.set(key, { who: new Set(), n: 0 });
+      const e = by.get(key);
+      e.who.add(who);
+      e.n++;
+    }
+  }
+  return new Set([...by].filter(([, e]) => e.who.size === 1 && e.n >= FOOTER_MIN_POSTS).map(([k]) => k));
 }
 
 class UnionFind {
@@ -194,11 +226,12 @@ export function buildStorylines(posts, { textMatch = true } = {}) {
   const uf = new UnionFind();
   const byUri = new Map(posts.map((p) => [p.uri, p]));
   const linkOwner = new Map();
+  const footers = footerLinks(posts);
   for (const p of posts) {
     uf.find(p.uri);
     for (const l of p.links || []) {
       const key = canonicalUrl(l);
-      if (!key || key.includes('bsky.app/')) continue;
+      if (!key || key.includes('bsky.app/') || !isArticleLink(key) || footers.has(key)) continue;
       if (linkOwner.has(key)) uf.union(p.uri, linkOwner.get(key));
       else linkOwner.set(key, p.uri);
     }

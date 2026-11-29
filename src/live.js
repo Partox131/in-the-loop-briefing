@@ -6,12 +6,12 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=32ee60736c';
-import { KEEP_PER_VOICE } from './snapshot.js?v=32ee60736c';
-import { rankPosts } from './rank.js?v=32ee60736c';
-import { buildStorylines } from './storylines.js?v=32ee60736c';
-import { byDid } from './voices.js?v=32ee60736c';
-import { conflictOfNode, roleOf } from './credibility.js?v=32ee60736c';
+import { buildBrief } from './brief.js?v=a6626b9dec';
+import { KEEP_PER_VOICE } from './snapshot.js?v=a6626b9dec';
+import { rankPosts } from './rank.js?v=a6626b9dec';
+import { buildStorylines } from './storylines.js?v=a6626b9dec';
+import { byDid } from './voices.js?v=a6626b9dec';
+import { conflictOfNode, roleOf } from './credibility.js?v=a6626b9dec';
 
 const HOUR = 3_600_000;
 
@@ -331,13 +331,17 @@ export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6,
   const stories = buildStorylines(day);
   const recent = day.filter((p) => Date.parse(p.createdAt) >= recentStart).length;
   const earlier = day.length - recent;
-  const placeLabel = (group) => {
+  // The place most of the posts are about. For a story, the place of the
+  // post its headline comes from wins, so the label above the headline
+  // (Today's loop, the daily clip) never names somewhere the headline isn't.
+  const placeLabel = (group, lead) => {
     const counts = new Map();
     for (const p of group) {
       const id = placeOf(h, p.topicId, under);
       if (id) counts.set(id, (counts.get(id) || 0) + 1);
     }
-    const [id] = [...counts].sort((a, b) => b[1] - a[1])[0] || [];
+    const leadId = lead && placeOf(h, lead.topicId, under);
+    const [id] = leadId ? [leadId] : [...counts].sort((a, b) => b[1] - a[1])[0] || [];
     return id ? { id, label: h.get(id).label, count: counts.get(id) } : null;
   };
   const ranked = [...stories].sort((a, b) => b.sources.length - a.sources.length || b.posts.length - a.posts.length || b.score - a.score);
@@ -364,8 +368,8 @@ export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6,
       claimedBy: s.claimedBy,
       posts: s.posts.length,
       articles: s.posts.filter((p) => p.source === 'news').length,
-      place: placeLabel(s.posts),
-      topicId: mainTopic(s.posts),
+      place: placeLabel(s.posts, s.lead),
+      topicId: s.lead.topicId && scope.has(s.lead.topicId) ? s.lead.topicId : mainTopic(s.posts),
       firstSeen: s.firstSeen,
       lastSeen: s.lastSeen,
     })),
