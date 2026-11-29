@@ -81,7 +81,10 @@
   const NAMES = { bluesky: 'Bluesky', threads: 'Threads', x: 'X', instagram: 'Instagram Reels', tiktok: 'TikTok', youtube: 'YouTube Shorts' };
   const LIMIT = { bluesky: 300, threads: 500, x: 280, instagram: 2200, tiktok: 2200, youtube: 5000 };
   const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('en', { granularity: 'grapheme' }) : null;
-  const len = (c, t) => c === 'x' ? [...t.replace(/https?:\/\/\S+/g, 'x'.repeat(23))].length : c === 'bluesky' && seg ? [...seg.segment(t)].length : [...t].length;
+  const XL = [[0, 4351], [8192, 8205], [8208, 8223], [8242, 8247]];
+  // X's own count: links 23, emoji 2, Latin 1, other symbols like • and € 2.
+  const xlen = (t) => { let n = 0; const s = t.normalize('NFC').replace(/https?:\/\/\S+/g, 'x'.repeat(23)); for (const g of seg ? [...seg.segment(s)].map((x) => x.segment) : [...s]) { if (/\p{Extended_Pictographic}/u.test(g)) { n += 2; continue; } for (const ch of g) { const c = ch.codePointAt(0); n += XL.some(([a, b]) => c >= a && c <= b) ? 1 : 2; } } return n; };
+  const len = (c, t) => c === 'x' ? xlen(t) : c === 'bluesky' && seg ? [...seg.segment(t)].length : [...t].length;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const app = document.getElementById('app');
   let token = null; try { token = localStorage.getItem(KEY); } catch {}
