@@ -27,8 +27,22 @@ const BUFFER = 'https://api.buffer.com';
 const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('en', { granularity: 'grapheme' }) : null;
 /** Characters as people count them (Bluesky counts graphemes). */
 export const graphemes = (s) => (segmenter ? [...segmenter.segment(s)].length : [...s].length);
-/** X counts every link as 23 characters. */
-export const xLength = (s) => [...s.replace(/https?:\/\/\S+/g, 'x'.repeat(23))].length;
+/**
+ * X's own count (twitter-text v3, which Buffer checks too): a link is 23, an
+ * emoji is 2, Latin and most punctuation 1, anything else 2 (so "•", "€" and
+ * "’" count as 2). Found 29 Nov 2026 when a 278-character post was refused.
+ */
+const X_LIGHT = [[0, 4351], [8192, 8205], [8208, 8223], [8242, 8247]];
+export const xLength = (s) => {
+  const t = s.normalize('NFC').replace(/https?:\/\/\S+/g, 'x'.repeat(23));
+  const parts = segmenter ? [...segmenter.segment(t)].map((g) => g.segment) : [...t];
+  let n = 0;
+  for (const g of parts) {
+    if (/\p{Extended_Pictographic}/u.test(g)) { n += 2; continue; }
+    for (const ch of g) { const c = ch.codePointAt(0); n += X_LIGHT.some(([a, b]) => c >= a && c <= b) ? 1 : 2; }
+  }
+  return n;
+};
 
 /** Length of `text` as `channel` counts it. */
 export function lengthFor(channel, text) {
@@ -170,9 +184,24 @@ export async function threadsMe(deps, token) {
   return call(deps, `${THREADS}/me?${form({ fields: 'id,username', access_token: token })}`, {}, 'Threads account');
 }
 
-export async function postThreads(deps, { token }, { text }) {
+/**
+ * Threads makes a draft, then publishes it. A draft published straight away can
+ * fail with "The requested resource does not exist" while Threads is still
+ * preparing it (seen 29 Nov 2026), so wait a little and try again: nothing was
+ * posted when that error comes back, so a retry can't post twice.
+ */
+export async function postThreads(deps, { token }, { text }, { waitMs = 5_000, tries = 6 } = {}) {
   const c = await call(deps, `${THREADS}/me/threads`, { method: 'POST', body: form({ media_type: 'TEXT', text, access_token: token }) }, 'Threads draft');
-  const p = await call(deps, `${THREADS}/me/threads_publish`, { method: 'POST', body: form({ creation_id: c.id, access_token: token }) }, 'Threads publish');
+  let p;
+  for (let i = 1; ; i++) {
+    await deps.sleep(i === 1 ? 2_000 : waitMs);
+    try {
+      p = await call(deps, `${THREADS}/me/threads_publish`, { method: 'POST', body: form({ creation_id: c.id, access_token: token }) }, 'Threads publish');
+      break;
+    } catch (e) {
+      if (i >= tries || !/does not exist|not ready|not found/i.test(e.message)) throw e;
+    }
+  }
   let url = null;
   try { url = (await call(deps, `${THREADS}/${p.id}?${form({ fields: 'permalink', access_token: token })}`)).permalink || null; } catch { /* the post is up anyway */ }
   return { id: p.id, url };
@@ -267,6 +296,9 @@ const CREATE = `mutation($input: CreatePostInput!) { createPost(input: $input) {
 } }`;
 
 /** The createPost input for one of our Buffer channels. */
+/** YouTube files a vertical clip under Shorts more reliably with #Shorts in the title (29 Nov 2026: one went up as a plain video). */
+export const shortsTitle = (t = '') => (/#shorts/i.test(t) ? t : [...`${t} #Shorts`].length <= LIMITS.youtubeTitle ? `${t} #Shorts` : t);
+
 export function bufferInput(channel, channelId, item, { videoUrl } = {}) {
   const input = { channelId, text: item.text, schedulingType: 'automatic', mode: 'shareNow', assets: [], source: 'in-the-loop-studio' };
   if (channel === 'x' && item.reply) input.metadata = { twitter: { thread: [{ text: item.text }, { text: item.reply }] } };
@@ -274,7 +306,7 @@ export function bufferInput(channel, channelId, item, { videoUrl } = {}) {
   if (channel === 'youtube') {
     input.assets = [{ video: { url: videoUrl } }];
     // 25 = News & Politics. Public Short, not for kids.
-    input.metadata = { youtube: { title: item.title, categoryId: '25', privacy: 'public', type: 'short', madeForKids: false, notifySubscribers: true } };
+    input.metadata = { youtube: { title: shortsTitle(item.title), categoryId: '25', privacy: 'public', type: 'short', madeForKids: false, notifySubscribers: true } };
   }
   return input;
 }
