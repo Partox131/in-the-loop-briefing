@@ -1479,7 +1479,7 @@
     return strip(d.breaking || [], false) + strip(d.hot || [], true);
   }
 
-  function statusText(d) {
+  function connText(d) {
     if (state.demo) return 'Demo · no live feed';
     if (state.conn === 'open') return `<strong style="color:var(--ink)">Live</strong> · following ${plural(d.voices, 'voice')}`;
     if (state.conn === 'reconnecting') return 'Reconnecting…';
@@ -1775,7 +1775,7 @@
         <div class="loopbars" style="--dur:${STOP_MS}ms;--el:${t.at ? t.at - Date.now() : 0}ms">${t.list.map((_, i) => `<i class="${i < t.i ? 'f' : i === t.i ? 'on' : ''}"><b></b></i>`).join('')}</div>
         <div class="loophead"><span><strong>${esc(where)}</strong>${region && region !== where ? `<small>${esc(region)}</small>` : ''}</span>${CLIP ? '' : '<button class="loopx" aria-label="Close Today\'s loop">✕</button>'}</div>
         <div class="loopcap">
-          <span class="chip c-${esc(x.status)}">${esc(STATUS[x.status] || x.status)}</span>
+          <span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span>
           <h2${CLIP ? ` data-full="${esc(String(x.headline || '').replace(/\s+/g, ' ').trim())}"` : ''}>${esc(oneLine(x.headline, 140))}</h2>
           <p>${plural(outlets, 'source')} · ${plural(x.posts, 'item')} · latest ${esc(ago(x.lastSeen))}</p>
           ${CLIP ? '<span class="loopread">inthelooplive.com</span>' : `<a class="loopread" href="${storyHref(x.topicId)}">Swipe up or tap to read the story ↑</a>`}
@@ -1876,7 +1876,7 @@
       banner: `${state.demo ? '<div class="banner" role="status">Demo mode: made-up sample posts from fictional accounts, run through the real pipeline.</div>' : ''}`,
       brand: `<a class="brand" href="index.html${state.demo ? '?demo=1' : ''}" title="Go to the home page"><svg class="dial" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width="9"/><path d="M32 12A20 20 0 1 1 12 32" fill="none" stroke="var(--loop)" stroke-width="9" stroke-linecap="round"/><circle cx="32" cy="32" r="7" fill="currentColor"/></svg>in the loop</a>`,
       brief: `<a class="brieflink" href="briefing.html?node=${encodeURIComponent(world ? SEG_NODE : d.node.id)}&since=24h${state.demo ? '&demo=1' : ''}" title="The topic briefing is still being worked on">${world ? (NAT ? esc(SEG.label) : 'Geopolitics') : esc(d.node.label)} briefing <span class="beta">In progress</span></a>`,
-      status: `<div class="status ${state.conn === 'open' && !state.demo ? 'on' : ''}" role="status"><span class="pulse-dot" aria-hidden="true"></span><span>${statusText(d)}</span></div>`,
+      status: `<div class="status ${state.conn === 'open' && !state.demo ? 'on' : ''}" role="status"><span class="pulse-dot" aria-hidden="true"></span><span>${connText(d)}</span></div>`,
       controls: `<nav class="seg segswitch" aria-label="Segment"><a href="index.html${state.demo ? '?demo=1' : ''}" data-goseg=""${NAT ? '' : ' aria-current="page"'}>Geopolitics</a>${Object.entries(SEGS).map(([k, g]) => `<a href="index.html?segment=${k}${state.demo ? '&demo=1' : ''}" data-goseg="${k}"${SEG_KEY === k ? ' aria-current="page"' : ''}>${esc(g.label)}</a>`).join('')}</nav><div class="seg" role="group" aria-label="Map">${[['world', HOME_LABEL], ...jumps().map((r) => [r.id, r.label])].map(([k, l]) => `<button data-view="${k}" aria-pressed="${k === here}">${esc(l)}</button>`).join('')}</div><div class="seg" role="group" aria-label="Time window">${Object.keys(HOURS).map((w) => `<button data-window="${w}" aria-pressed="${w === state.window}">Last ${w}</button>`).join('')}</div>`,
       legend: `<div class="legend">
               <span><i class="sw c-corroborated"></i>Mostly confirmed</span>
@@ -2151,7 +2151,7 @@
     if (!t || t.i < 0) return '';
     const x = t.list[t.i];
     const who = x.sources.length === 1 ? `by ${esc(x.sources[0])}` : `${plural(x.sources.length, 'source')}`;
-    return `<div class="tourcap" role="status" style="--dur:${STOP_MS}ms"><span class="tk">Today in ${esc(SEG?.capital || '')} · ${t.i + 1} of ${t.list.length}</span><a class="th" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.headline)}</a><span class="tb"><button class="stop">Stop</button><button class="next">${t.i + 1 < t.list.length ? 'Next ›' : 'Finish'}</button></span><span class="tm"><span class="chip c-${esc(x.status)}">${esc(statusText(x))}</span> ${who} · ${plural(x.posts, 'item')} · ${esc(x.place?.label || nodeLabel(x.topicId) || '')} · latest ${esc(ago(x.lastSeen))}</span><span class="bar2"><i></i></span></div>`;
+    return `<div class="tourcap" role="status" style="--dur:${STOP_MS}ms"><span class="tk">Today in ${esc(SEG?.capital || '')} · ${t.i + 1} of ${t.list.length}</span><a class="th" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.headline)}</a><span class="tb"><button class="stop">Stop</button><button class="next">${t.i + 1 < t.list.length ? 'Next ›' : 'Finish'}</button></span><span class="tm"><span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span> ${who} · ${plural(x.posts, 'item')} · ${esc(x.place?.label || nodeLabel(x.topicId) || '')} · latest ${esc(ago(x.lastSeen))}</span><span class="bar2"><i></i></span></div>`;
   }
 
   function refresh() {
