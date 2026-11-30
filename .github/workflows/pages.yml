@@ -67,6 +67,27 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
+  # Uptime check on our server's data (tools/check-server.js): fails, and
+  # opens a "Server data is stale" issue that emails Amir, when snapshot.json,
+  # stories.json or events.json is down or older than it should be; closes
+  # the issue once all are fresh. Independent of the build.
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the server's data is fresh
+        run: node tools/check-server.js --issue
+
   next:
     needs: deploy
     if: always()
