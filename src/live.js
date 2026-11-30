@@ -6,12 +6,12 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=1eedeb2c5c';
-import { KEEP_PER_VOICE } from './snapshot.js?v=1eedeb2c5c';
-import { rankPosts } from './rank.js?v=1eedeb2c5c';
-import { buildStorylines } from './storylines.js?v=1eedeb2c5c';
-import { byDid } from './voices.js?v=1eedeb2c5c';
-import { conflictOfNode, roleOf } from './credibility.js?v=1eedeb2c5c';
+import { buildBrief } from './brief.js?v=02dffd6dca';
+import { KEEP_PER_VOICE } from './snapshot.js?v=02dffd6dca';
+import { rankPosts } from './rank.js?v=02dffd6dca';
+import { buildStorylines } from './storylines.js?v=02dffd6dca';
+import { byDid } from './voices.js?v=02dffd6dca';
+import { conflictOfNode, roleOf } from './credibility.js?v=02dffd6dca';
 
 const HOUR = 3_600_000;
 
@@ -207,6 +207,8 @@ export function liveView({ posts, hierarchy: h, node, now, windowHours = 1, look
       spots: spotCounts(n, recent),
       // Where an ongoing fight stands, from the last day's reports.
       track: stageTrack(n, all),
+      // Who is covering it (the story panel's coverage rows).
+      coverage: coverageOf(stories, { top: 5 }),
       storylines: stories.slice(0, 3).map((s) => ({
         status: s.status,
         text: s.lead.text,
@@ -221,6 +223,9 @@ export function liveView({ posts, hierarchy: h, node, now, windowHours = 1, look
         claimedBy: s.claimedBy,
         posts: s.posts.length,
         firstSeen: s.firstSeen,
+        lastSeen: s.lastSeen,
+        firstBy: ((p) => p?.voice?.affiliation || p?.voice?.name || null)([...s.posts].sort((x, y) => Date.parse(x.createdAt) - Date.parse(y.createdAt))[0]),
+        tally: tallyOf(s),
       })),
     };
   });
@@ -372,7 +377,11 @@ export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6,
       topicId: s.lead.topicId && scope.has(s.lead.topicId) ? s.lead.topicId : mainTopic(s.posts),
       firstSeen: s.firstSeen,
       lastSeen: s.lastSeen,
+      firstBy: s.posts.length ? (([p]) => p.voice?.affiliation || p.voice?.name || null)([...s.posts].sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt))) : null,
+      tally: tallyOf(s),
+      coverage: coverageOf([s], { top: 5 }),
     })),
+    coverage: coverageOf(stories),
   };
 }
 
@@ -499,6 +508,51 @@ export function alertOf(s, now, { topicPace = null } = {}) {
   return hot ? { kind: 'hot', outlets: hot.witnesses } : null;
 }
 
+/**
+ * Who has reported a storyline, in the order they came in (Amir, 30 Nov 2026,
+ * from the Inspora review): one entry per independent source ('source', counts
+ * toward Breaking/Hot), per side making a claim ('claim', never counts) and per
+ * other voice ('other': analysts, partisan or state media from outside the
+ * conflict; shows reach, doesn't count). Drawn as a row of squares.
+ */
+export function tallyOf(s, max = 12) {
+  const byTime = s.posts.filter((p) => !Number.isNaN(timeOf(p))).sort((a, b) => timeOf(a) - timeOf(b));
+  const seen = new Set();
+  const out = [];
+  for (const p of byTime) {
+    const r = roleOf(p, s.conflict);
+    const name = p.voice?.affiliation || p.voice?.name || p.handle || 'Unknown';
+    const [kind, key] = r.witness ? ['source', r.witness] : r.claim ? ['claim', r.claim] : ['other', name];
+    if (seen.has(`${kind}:${key}`)) continue;
+    seen.add(`${kind}:${key}`);
+    out.push({ kind, name, at: p.createdAt, ...(p.voice?.stateAffiliated && p.voice.country ? { country: p.voice.country } : {}), ...(r.claim ? { side: r.claim } : {}) });
+  }
+  // Sources first if we must cut, so the count never drops.
+  if (out.length <= max) return out;
+  const keep = new Set([...out.filter((x) => x.kind === 'source'), ...out.filter((x) => x.kind !== 'source')].slice(0, max));
+  return out.filter((x) => keep.has(x));
+}
+
+/**
+ * Who is covering a set of storylines: one row per source with the status of
+ * the story behind each of its items, most items first ("coverage bars", Amir,
+ * 30 Nov 2026). A side's own posts count as 'claimed'.
+ */
+export function coverageOf(stories, { top = 6 } = {}) {
+  const rows = new Map();
+  for (const s of stories) {
+    for (const p of [...s.posts].sort((a, b) => timeOf(a) - timeOf(b))) {
+      if (!p.voice) continue;
+      const name = p.voice.affiliation || p.voice.name;
+      if (!name) continue;
+      const r = rows.get(name) || { name, items: [], ...(p.voice.stateAffiliated && p.voice.country ? { country: p.voice.country } : {}) };
+      r.items.push(roleOf(p, s.conflict).claim ? 'claimed' : s.status);
+      rows.set(name, r);
+    }
+  }
+  return [...rows.values()].sort((a, b) => b.items.length - a.items.length || a.name.localeCompare(b.name)).slice(0, top);
+}
+
 /** Outlets on a breaking storyline right now, or 0 (kept for older callers). */
 export function breakingCount(s, now) {
   return breakingOf(s, now)?.witnesses || 0;
@@ -551,6 +605,7 @@ export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREA
         // independent sources by name, for push notifications ("including Reuters and BBC")
         names: [...new Set(s.posts.filter((p) => witnessOf(p, s.conflict) && !p.voice.stateAffiliated).map((p) => p.voice.affiliation || p.voice.name).filter(Boolean))].slice(0, 3),
         uris: s.posts.map((p) => p.uri),
+        tally: tallyOf(s),
         status: s.status,
         firstSeen: s.firstSeen,
         ...(a.at ? { brokeAt: new Date(a.at).toISOString() } : {}),

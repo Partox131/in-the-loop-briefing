@@ -23,26 +23,27 @@
 <meta name="twitter:description" content="What credible voices and outlets are saying, story by story: what's confirmed, what's disputed, and what changed since you last checked.">
 <meta name="twitter:image" content="https://inthelooplive.com/og-image.png">
 <title>Briefing: geopolitics, US and Canadian politics · In the Loop</title>
-<script src="analytics.js?v=26c3aada9a"></script>
+<script src="analytics.js?v=c94960328f"></script>
 <script src="signup.js?v=75d20b6c98" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F5F6F8; --raise: #FFFFFF; --ink: #1D2147; --muted: #5B6080; --line: #E2E5EF; --track: #E2E5EF;
+    --bg: #FFFFFF; --raise: #FFFFFF; --panel: #F6F7F9; --ink: #141729; --muted: #5F6476; --line: #EAECF1; --track: #E2E5EF;
     --loop: #3047D6; --on-loop: #FFFFFF; --bars: #B9C1E6; --sea: #E9ECF8;
     --reported: #8A5608; --reported-dot: #C27A10;
     --confirmed: #0F6B5C; --disputed: #9B2C74; --new: #3047D6; --breaking: #C8102E; --hot: #C2410C;
     --warn: #8A5608; --banner-bg: #FBEFD8;
-    --display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
-    --body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wordmark: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+    --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --r1: #3047D6; --r2: #0F6B5C; --r3: #C27A10; --r4: #9B2C74; --r5: #5B6080; --r6: #7C8BE8;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #12142B; --raise: #1B1E3B; --ink: #E7E9F5; --muted: #A3A8C8; --line: #2C3056; --track: #2A2E52;
+      --bg: #12142B; --raise: #1B1E3B; --panel: #181A35; --ink: #E7E9F5; --muted: #A3A8C8; --line: #2A2D50; --track: #2A2E52;
       --loop: #7C8FFF; --on-loop: #12142B; --bars: #4A5390; --sea: #0D0F22;
       --reported: #F0C27A; --reported-dot: #E0A040;
       --confirmed: #7FD6C2; --disputed: #F0A8D6; --new: #9DB0FF; --breaking: #FF6B6B; --hot: #FFA05C;
@@ -57,7 +58,7 @@
   button { font: inherit; color: inherit; cursor: pointer; }
 
   header.top { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; padding: 18px 56px; max-width: 1360px; margin: 0 auto; }
-  .brand { display: flex; align-items: center; gap: 9px; font: 800 22px/1 var(--display); letter-spacing: -0.01em; color: inherit; text-decoration: none; border-radius: 6px; }
+  .brand { display: flex; align-items: center; gap: 9px; font: 800 22px/1 var(--wordmark); letter-spacing: -0.01em; color: inherit; text-decoration: none; border-radius: 6px; }
   .brand:hover { color: var(--loop); }
   .brand .dial { color: var(--ink); flex: none; }
   nav.crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 15px; }
@@ -79,11 +80,11 @@
   .mini svg { display: block; width: 100%; height: 100%; }
   .mini .land { fill: var(--bg); stroke: var(--line); }
   .mini .water { fill: var(--sea); stroke: none; } .mini .park { fill: color-mix(in srgb, var(--confirmed) 10%, var(--bg)); stroke: none; }
-  .mini .pin text { font-family: var(--body); font-weight: 800; fill: #fff; }
+  .mini .pin text { font-family: var(--body); font-weight: 700; fill: #fff; }
   .mini figcaption { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 14px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
   .mini figcaption a { color: var(--loop); font-weight: 600; text-decoration: none; white-space: nowrap; }
   .mini figcaption a:hover { text-decoration: underline; }
-  h1 { margin: 0; font: 800 clamp(48px, 7vw, 80px)/1 var(--display); letter-spacing: -0.03em; }
+  h1 { margin: 0; font: 600 clamp(40px, 6vw, 64px)/1.05 var(--display); letter-spacing: -0.025em; }
   .sub { margin: 14px 0 0; color: var(--muted); font-size: 17px; max-width: 60ch; }
   .breakingtag { display: inline-block; margin-bottom: 8px; padding: 2px 10px; border-radius: 999px; background: var(--breaking); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
   .breakingtag.hot { background: var(--hot); }
@@ -134,7 +135,7 @@
   .by { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
   .numbers { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 2px; background: var(--line); border: 2px solid var(--line); border-radius: 8px; overflow: hidden; max-width: 640px; }
   .numbers > div { background: var(--raise); padding: 14px 18px; }
-  .numbers .num { font: 800 44px/1 var(--display); }
+  .numbers .num { font: 650 44px/1 var(--display); }
   .numbers .who { margin-top: 6px; font-size: 15px; }
   .numbers a { font-size: 14px; }
   .numcap { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
@@ -203,7 +204,7 @@
 </head>
 <body>
 <div id="app"><div class="loading" role="status"><svg class="loopspin" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="20"/><circle class="a" cx="32" cy="32" r="20"/><circle class="d" cx="32" cy="32" r="7"/></svg><span>Loading the latest…</span></div></div>
-<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=1eedeb2c5c').then((m) => m.init({ search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=02dffd6dca').then((m) => m.init({ search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);

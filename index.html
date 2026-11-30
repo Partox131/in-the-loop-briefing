@@ -25,32 +25,35 @@
 <title>In the Loop: live map of world news, US and Canadian politics</title>
 <script>if (/[?&](node|since)=/.test(location.search)) location.replace('briefing.html' + location.search + location.hash);</script>
 <script src="/alerts.js?v=00824a0917" defer></script>
-<script src="analytics.js?v=26c3aada9a"></script>
+<script src="analytics.js?v=c94960328f"></script>
 <script src="signup.js?v=75d20b6c98" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://inthelooplive.com/#website","name":"In the Loop","url":"https://inthelooplive.com/","publisher":{"@id":"https://inthelooplive.com/#org"}},{"@type":"Organization","@id":"https://inthelooplive.com/#org","name":"In the Loop","url":"https://inthelooplive.com/","logo":"https://inthelooplive.com/og-image.png"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F5F6F8; --raise: #FFFFFF; --ink: #1D2147; --muted: #5B6080; --line: #E2E5EF; --track: #E2E5EF;
+    --bg: #FFFFFF; --raise: #FFFFFF; --panel: #F6F7F9; --ink: #141729; --muted: #5F6476; --line: #EAECF1; --track: #E2E5EF;
     --loop: #3047D6; --on-loop: #FFFFFF; --bars: #B9C1E6;
     --reported: #8A5608; --reported-dot: #C27A10;
     --confirmed: #0F6B5C; --disputed: #9B2C74; --new: #3047D6; --breaking: #C8102E; --hot: #C2410C;
     --warn: #8A5608; --banner-bg: #FBEFD8;
-    --display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
-    --body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --sea: #EAEEF7; --land: #FFFFFF; --border: #CDD3E6;
-    --sea-deep: #CBD3EA; --land-dim: #FFFFFF; --focus-land: #D6DDFF;
+    --pill-red: #FF6B78; --pill-hot: #FFA05C;
+    --display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wordmark: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+    --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --sea: #F1F3F7; --land: #FFFFFF; --border: #D4D8E3;
+    --sea-deep: #D3D8E6; --land-dim: #FFFFFF; --focus-land: #E1E6FC;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #12142B; --raise: #1B1E3B; --ink: #E7E9F5; --muted: #A3A8C8; --line: #2C3056; --track: #2A2E52;
+      --bg: #12142B; --raise: #1B1E3B; --panel: #181A35; --ink: #E7E9F5; --muted: #A3A8C8; --line: #2A2D50; --track: #2A2E52;
       --loop: #7C8FFF; --on-loop: #12142B; --bars: #4A5390;
       --reported: #F0C27A; --reported-dot: #E0A040;
       --confirmed: #7FD6C2; --disputed: #F0A8D6; --new: #9DB0FF; --breaking: #FF6B6B; --hot: #FFA05C;
       --warn: #F0C27A; --banner-bg: #3A2E14;
+      --pill-red: #C8102E; --pill-hot: #C2410C;
       --sea: #161935; --land: #23274A; --border: #343A6A;
       --sea-deep: #0A0B1C; --land-dim: #23274A; --focus-land: #353E85;
     }
@@ -63,7 +66,7 @@
   .wrap { max-width: 1440px; margin: 0 auto; padding: 0 40px; }
 
   header.top { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; padding: 18px 0; }
-  .brand { display: flex; align-items: center; gap: 9px; font: 800 22px/1 var(--display); letter-spacing: -0.01em; color: inherit; text-decoration: none; border-radius: 6px; }
+  .brand { display: flex; align-items: center; gap: 9px; font: 800 22px/1 var(--wordmark); letter-spacing: -0.01em; color: inherit; text-decoration: none; border-radius: 6px; }
   .brand:hover { color: var(--loop); }
   .brand .dial { color: var(--ink); flex: none; }
   nav.crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 15px; }
@@ -77,10 +80,10 @@
   @keyframes blink { 50% { opacity: .3; } }
 
   .bar { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between; padding: 8px 0 16px; }
-  h1 { margin: 0; font: 800 clamp(30px, 4vw, 46px)/1.05 var(--display); letter-spacing: -0.02em; }
+  h1 { margin: 0; font: 650 clamp(30px, 4vw, 46px)/1.05 var(--display); letter-spacing: -0.02em; }
   .sub { margin: 8px 0 0; color: var(--muted); font-size: 16px; max-width: 70ch; }
   .controls { display: flex; flex-wrap: wrap; gap: 12px; min-width: 0; max-width: 100%; }
-  .seg { display: flex; gap: 2px; background: var(--raise); border: 1px solid var(--line); border-radius: 999px; padding: 3px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .seg { display: flex; gap: 2px; background: var(--panel); border: 0; border-radius: 999px; padding: 3px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .seg button { border: 0; background: none; color: var(--muted); padding: 8px 14px; min-height: 40px; border-radius: 999px; font-size: 15px; white-space: nowrap; flex: none; }
   .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 600; }
 
@@ -136,26 +139,17 @@
   .cartouche { position: absolute; top: 14px; left: 14px; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 28px); background: color-mix(in srgb, var(--raise) 88%, transparent); backdrop-filter: blur(6px); border: 1px solid var(--line); border-radius: 14px; padding: 8px 14px 8px 8px; box-shadow: 0 6px 24px -12px rgba(20, 24, 60, .35); }
   .cartouche .back { border: 0; background: var(--ink); color: var(--bg); border-radius: 999px; min-height: 40px; padding: 0 14px; font-weight: 600; font-size: 14px; white-space: nowrap; }
   .cartouche .kick { display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--loop); }
-  .cartouche strong { display: block; font: 800 20px/1.1 var(--display); }
+  .cartouche strong { display: block; font: 650 20px/1.1 var(--display); }
   .cartouche small { display: block; color: var(--muted); font-size: 13px; max-width: 46ch; }
   .spot circle { fill-opacity: .55; stroke-width: calc(1.2px * var(--s, 1)); }
   .spot .tie { stroke-width: calc(1px * var(--s, 1)); stroke-dasharray: calc(2px * var(--s, 1)) calc(3px * var(--s, 1)); opacity: .55; }
   .spot text { font-family: var(--body); font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--focus-land); stroke-width: calc(3px * var(--s, 1)); stroke-linejoin: round; }
   .map.leaving .spot { opacity: 0; transition: opacity .2s; }
   .bring { fill: none; stroke: var(--breaking); stroke-width: calc(3px * var(--s, 1)); transform-box: fill-box; transform-origin: center; animation: ring 1.4s ease-out infinite; }
-  .bubble .btag { font-size: 11px; font-weight: 800; letter-spacing: .1em; fill: var(--breaking); }
-  .breaking { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 12px; padding: 10px 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--breaking) 45%, var(--line)); background: color-mix(in srgb, var(--breaking) 8%, var(--raise)); }
-  .breaking .tag { background: var(--breaking); color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-  .breaking .hl { border: 0; background: none; padding: 0; text-align: left; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--breaking) 50%, transparent); text-underline-offset: 3px; }
-  .breaking .meta { color: var(--muted); font-size: 14px; }
-  .breaking details { flex-basis: 100%; font-size: 14px; }
-  .breaking ul { margin: 6px 0 0; padding-left: 18px; }
+  .bubble .btag { font-size: 11px; font-weight: 700; letter-spacing: .1em; fill: var(--breaking); }
   /* Hot: widely covered right now (orange), next to Breaking (red) */
   .bring.hot { stroke: var(--hot); }
   .bubble .btag.hot { fill: var(--hot); }
-  .breaking.hot { border-color: color-mix(in srgb, var(--hot) 45%, var(--line)); background: color-mix(in srgb, var(--hot) 8%, var(--raise)); }
-  .breaking.hot .tag { background: var(--hot); }
-  .breaking.hot .hl { text-decoration-color: color-mix(in srgb, var(--hot) 50%, transparent); }
   .bubble .more { font-size: 12px; fill: var(--loop); font-weight: 700; }
   .crumbs button { border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
   .crumbs button:hover { color: var(--ink); }
@@ -169,11 +163,40 @@
   /* Backgrounders: the broad story of each region, for newcomers. */
   .sum { margin-top: 22px; padding: 22px 26px; }
   .sumlead { margin: 10px 0 0; display: flex; flex-direction: column; gap: 6px; }
-  .sumlead a { font: 700 21px/1.3 var(--display); color: var(--ink); text-decoration: none; max-width: 70ch; }
+  .sumlead a { font: 600 21px/1.3 var(--display); color: var(--ink); text-decoration: none; max-width: 70ch; }
   .sumlead a:hover { text-decoration: underline; }
   .sumstats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 16px 0 4px; }
   .sumstats div { background: var(--bg); border-radius: 10px; padding: 9px 11px; font-size: 13px; color: var(--muted); }
-  .sumstats strong { display: block; font: 800 24px/1.1 var(--display); color: var(--ink); }
+  .sumstats strong { display: block; font: 650 24px/1.1 var(--display); color: var(--ink); }
+  /* Facts rows, source tally, coverage bars (Inspora review, 30 Nov 2026). */
+  .frows { margin: 12px 0 4px; border-top: 1px solid var(--line); max-width: 640px; }
+  .frows > div { display: grid; grid-template-columns: minmax(96px, 8.5em) minmax(0, 1fr); gap: 4px 14px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .frows dt { color: var(--muted); }
+  .frows dd { margin: 0; min-width: 0; }
+  .frows small { display: block; color: var(--muted); font-size: 13px; }
+  .fstat { font-weight: 700; color: var(--reported); }
+  .fstat.c-corroborated, .fstat.c-official { color: var(--confirmed); } .fstat.c-disputed { color: var(--disputed); } .fstat.c-claimed { color: var(--muted); }
+  .tally { --sq: var(--confirmed); display: inline-flex; flex-wrap: wrap; gap: 3px; vertical-align: -1px; }
+  .sq { display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: var(--sq, var(--confirmed)); box-sizing: border-box; flex: none; }
+  .sq.k-claim { background: none; border: 1.5px dashed var(--muted); }
+  .sq.k-other { background: color-mix(in srgb, var(--muted) 35%, transparent); }
+  .who { font-size: 14px; color: var(--muted); }
+  .who > summary { list-style: none; cursor: pointer; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; border-radius: 6px; }
+  .who > summary::-webkit-details-marker { display: none; }
+  .who > summary > span:last-child { text-decoration: underline dotted; text-underline-offset: 3px; }
+  .who > summary:focus-visible { outline: 2px solid var(--loop); outline-offset: 2px; }
+  .wholist { list-style: none; margin: 8px 0 4px !important; padding: 8px 10px !important; border: 1px solid var(--line); border-radius: 10px; background: var(--raise); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 10px; align-items: center; color: var(--ink); max-width: 460px; }
+  .wholist li { display: contents; }
+  .wholist em { color: var(--muted); font-style: normal; }
+  .wholist .t { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .who .fine { margin: 4px 0 0; max-width: 460px; }
+  .cov { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr) auto; gap: 7px 12px; align-items: center; font-size: 14px; max-width: 640px; margin-top: 8px; }
+  .cov .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 14em; }
+  .cov .c { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ticks { display: flex; flex-wrap: wrap; gap: 3px; }
+  .tk { display: block; width: 7px; height: 16px; border-radius: 2px; background: var(--reported-dot); box-sizing: border-box; }
+  .tk.s-corroborated, .tk.s-official { background: var(--confirmed); } .tk.s-disputed { background: var(--disputed); }
+  .tk.s-claimed { background: none; border: 1.5px dashed var(--muted); }
   .sum h3 { margin: 16px 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .mapcol .bg { margin-top: 22px; padding: 22px 26px; }
   .mapcol .bg p, .mapcol .bg dl, .mapcol .bg ol.tl { max-width: 78ch; }
@@ -183,9 +206,9 @@
   details.conflict { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 4px; }
   details.conflict summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 8px 28px 8px 0; position: relative; }
   details.conflict summary::-webkit-details-marker { display: none; }
-  details.conflict summary::after { content: '+'; position: absolute; right: 4px; top: 8px; font: 700 20px/1 var(--display); color: var(--loop); }
+  details.conflict summary::after { content: '+'; position: absolute; right: 4px; top: 8px; font: 600 20px/1 var(--display); color: var(--loop); }
   details.conflict[open] summary::after { content: '−'; }
-  .ctitle { font: 700 18px/1.25 var(--display); }
+  .ctitle { font: 600 18px/1.25 var(--display); }
   .since { font-size: 13px; color: var(--muted); }
   details.conflict h3 { margin: 14px 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   details.conflict p { margin: 0 0 6px; font-size: 15px; line-height: 1.5; }
@@ -208,7 +231,7 @@
   .facts .bars i.last { background: var(--loop); }
   .facts .months { display: flex; gap: 4px; font-size: 11px; color: var(--muted); }
   .facts .months span { flex: 1; text-align: center; }
-  .facts .big { font: 800 22px/1.1 var(--display); }
+  .facts .big { font: 650 22px/1.1 var(--display); }
   .facts .fine, .facts .muted { font-size: 12px; color: var(--muted); }
   .ev { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
   .ev a { font-size: 13px; color: var(--ink); text-decoration: none; border-left: 3px solid var(--loop); padding: 2px 0 2px 8px; }
@@ -221,7 +244,7 @@
   .bubble .advtag text { fill: #fff; font-weight: 900; }
   .figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
   .fig { background: var(--bg); border-radius: 10px; padding: 9px 11px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
-  .fig strong { font: 800 22px/1.1 var(--display); color: var(--ink); }
+  .fig strong { font: 650 22px/1.1 var(--display); color: var(--ink); }
   .fig strong, .stats strong, .meta { font-variant-numeric: tabular-nums; }
   .fig span { color: var(--ink); }
   .fig a { color: var(--muted); font-size: 12px; }
@@ -239,7 +262,7 @@
   .regionlist { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .regionlist button { width: 100%; height: 100%; justify-content: flex-start; text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
   .regionlist button:hover { border-color: var(--loop); }
-  .regionlist strong { font: 700 17px/1.2 var(--display); }
+  .regionlist strong { font: 600 17px/1.2 var(--display); }
   .regionlist span { font-size: 14px; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) {
     .ring, .bring, .flash, .status.on .pulse-dot, .map.arrive .bubble, .map.arrive .country, .map.arrive .grat, .map.arrive .clabel, .map.arrive .cartouche { animation: none; }
@@ -260,13 +283,13 @@
   .area-tag { font-size: 13px; font-weight: 600; background: var(--track); border-radius: 6px; padding: 1px 8px; color: var(--ink); }
 
   aside { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
-  .panel { background: var(--raise); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
-  .panel h2 { margin: 0; font: 700 22px/1.2 var(--display); }
+  .panel { background: var(--panel); border: 0; border-radius: 16px; padding: 18px 20px; }
+  .panel h2 { margin: 0; font: 600 22px/1.2 var(--display); }
   .phead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .close { border: 0; background: var(--track); border-radius: 999px; min-width: 40px; min-height: 40px; font-size: 18px; }
   .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
   .stats div { background: var(--bg); border-radius: 10px; padding: 8px 10px; font-size: 13px; color: var(--muted); }
-  .stats strong { display: block; font: 800 24px/1.1 var(--display); color: var(--ink); }
+  .stats strong { display: block; font: 650 24px/1.1 var(--display); color: var(--ink); }
   ul.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   ul.plain li { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 5px; }
   ul.plain li:first-child { border-top: 0; }
@@ -293,6 +316,25 @@
   @keyframes loopcatch { 0% { stroke-dasharray: 94.25 125.66; transform: rotate(-90deg); } 50% { stroke-dasharray: 125.66 0; transform: rotate(-90deg); } 100% { stroke-dasharray: 94.25 125.66; transform: rotate(270deg); } }
   @keyframes loopbreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(.8); } }
   @media (prefers-reduced-motion: reduce) { .loopspin .a, .loopspin .d { animation-duration: 4s; } }
+  /* First load: grey placeholders shaped like the page, so nothing jumps when
+     it arrives (Inspora review, 30 Nov 2026); the Live dial turns in the map. */
+  .loading.skel { display: block; align-items: stretch; min-height: 100svh; padding: 24px max(4vw, 16px); }
+  .skhead { display: flex; flex-direction: column; gap: 12px; max-width: 1400px; margin: 40px auto 24px; }
+  .sk { display: block; height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--track) 0, color-mix(in srgb, var(--track) 40%, var(--raise)) 40%, var(--track) 80%) 0 0 / 200% 100%; animation: skshine 1.6s linear infinite; }
+  .sk.big { height: 30px; border-radius: 8px; }
+  @keyframes skshine { to { background-position: -200% 0; } }
+  .sklayout { display: flex; flex-wrap: wrap; gap: 24px; max-width: 1400px; margin: 0 auto; }
+  .skmap { flex: 2 1 560px; min-height: min(64vh, 640px); border: 1px solid var(--line); border-radius: 18px; background: var(--sea); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; font-size: 17px; color: var(--muted); }
+  .skmap .loopspin { width: clamp(110px, 22vmin, 180px); height: auto; aspect-ratio: 1; }
+  .skside { flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--raise); align-self: flex-start; }
+  @media (max-width: 640px) {
+    .loading.skel { padding: 0; display: flex; flex-direction: column; height: 100svh; }
+    .skhead { margin: 14px 16px 12px; gap: 10px; } .skhead .sk:last-child { display: none; }
+    .sklayout { flex: 1; flex-direction: column; flex-wrap: nowrap; gap: 0; position: relative; margin: 0; width: 100%; }
+    .skmap { flex: 1; border-radius: 0; border: 0; min-height: 0; }
+    .skside { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 22px 22px 0 0; height: 190px; overflow: hidden; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
   .crawl { max-width: 640px; margin: 0 auto; padding: 0 16px 48px; color: var(--muted); font-size: 14px; }
   .crawl h1 { font-size: 18px; color: var(--ink); }
   .crawl a { color: inherit; }
@@ -321,7 +363,7 @@
     .layout { flex-direction: column; gap: 18px; }
     .mapcol { display: contents; }
     .mapcol > * { order: 3; }
-    .mapcol > .breaking, .mapcol > .map, .mapcol > .tourcap, .mapcol > .legend { order: 1; }
+    .mapcol > .map, .mapcol > .tourcap, .mapcol > .legend { order: 1; }
     .map { margin: 0 -16px; border-radius: 0; border-left: 0; border-right: 0; }
     .legend { margin-top: 0; gap: 4px 14px; font-size: 13px; }
     aside { order: 2; flex: none; }
@@ -334,7 +376,7 @@
   .portal.armed .slabtop { transform: translateY(-3px); }
   .portal.armed .slabshadow { opacity: .3; }
   .taphint { position: absolute; z-index: 20; transform: translate(-50%, calc(-100% - 8px)); background: var(--ink); color: var(--bg); border-radius: 12px; padding: 8px 12px; font-size: 13px; line-height: 1.3; max-width: min(240px, calc(100% - 16px)); width: max-content; pointer-events: none; box-shadow: 0 8px 18px -8px rgba(10, 11, 28, .5); animation: fadein .2s ease-out both; }
-  .taphint strong { display: block; font: 700 15px/1.2 var(--display); }
+  .taphint strong { display: block; font: 600 15px/1.2 var(--display); }
   .taphint em { font-style: normal; opacity: .75; }
   /* ---- Phones: the map app (see phoneShell in the script). ---- */
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -346,7 +388,7 @@
   .pshell .prow { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px)); }
   .pshell .brand { font-size: 19px; flex: none; }
   .pshell .cartouche { position: static; flex: 1; min-width: 0; margin: 0; padding: 0; gap: 10px; border: 0; background: none; box-shadow: none; backdrop-filter: none; max-width: none; animation: none; }
-  .pshell .cartouche strong { font: 800 18px/1.1 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .pshell .cartouche strong { font: 650 18px/1.1 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
   .pshell .cartouche small, .pshell .cartouche .kick { display: none; }
   .pshell .cartouche > div { min-width: 0; }
   .pshell .cartouche .back { min-height: 36px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
@@ -368,7 +410,60 @@
   .pshell .ptop h1 { font-size: 22px; line-height: 1.12; }
   .pshell .phint { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
   .pshell .sheet .panel { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 14px 0 0; }
-  .pshell .sheet .breaking { margin: 0; }
+  /* Story panel (Inspora review, 30 Nov 2026): over the page on desktop, top of the sheet on phones. */
+  .spanel { position: fixed; z-index: 40; top: 0; right: 0; bottom: 0; width: min(480px, 42vw); background: var(--raise); border-left: 1px solid var(--line); box-shadow: -24px 0 60px -20px rgba(12, 14, 36, .35); display: flex; flex-direction: column; animation: spin .28s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes spin { from { transform: translateX(24px); opacity: 0; } }
+  .spanel .stop { display: flex; align-items: center; gap: 8px; padding: 12px 16px; padding-top: max(12px, env(safe-area-inset-top)); border-bottom: 1px solid var(--line); }
+  .spanel .ib { flex: none; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--raise); color: var(--ink); font-size: 18px; display: grid; place-items: center; }
+  .spanel .ib:disabled { opacity: .35; cursor: default; }
+  .spanel .spos { flex: 1; text-align: center; font-size: 14px; color: var(--muted); }
+  .spanel .spos b { color: var(--ink); }
+  .sdots { display: flex; justify-content: center; gap: 4px; margin-top: 5px; }
+  .sdots i { width: 16px; height: 3px; border-radius: 2px; background: var(--line); }
+  .sdots i.on { background: var(--ink); }
+  .spanel .sbody { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 22px 28px; padding-bottom: max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+  .spanel h2 { margin: 2px 0 0; font: 650 26px/1.15 var(--display); }
+  .spanel h3 { margin: 14px 0 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .spanel .about { margin: 0; color: var(--muted); }
+  .spanel .frows { margin: 4px 0 0; }
+  .spanel .btn { align-self: flex-start; margin-top: 12px; }
+  .chip.c-brkchip { background: var(--breaking); color: #fff; } .chip.c-hotchip { background: var(--hot); color: #fff; }
+  .pshell .spanel { position: static; width: auto; border: 0; box-shadow: none; animation: none; background: none; }
+  .pshell .spanel .stop { padding: 0 0 10px; }
+  .pshell .spanel .sbody { padding: 12px 0 0; overflow: visible; }
+  @media (prefers-reduced-motion: reduce) { .spanel { animation: none; } }
+  /* Live pill (Inspora review, 30 Nov 2026): one pill on the map for breaking
+     and hot news instead of strips above it; opens into a small card. */
+  .lpill, .lcard { position: absolute; z-index: 6; top: 14px; right: 14px; background: var(--ink); color: var(--bg); box-shadow: 0 12px 30px -8px rgba(12, 14, 36, .45); font-family: var(--body); }
+  .lpill { display: flex; align-items: center; gap: 9px; max-width: min(42%, 420px); border: 0; border-radius: 999px; padding: 8px 14px 8px 11px; min-height: 44px; font-size: 14px; font-weight: 600; text-align: left; }
+  .lpill .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--pill-red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pill-red) 30%, transparent); animation: lpulse 1.6s ease-in-out infinite; }
+  .lpill.hot .dot { background: var(--pill-hot); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pill-hot) 30%, transparent); }
+  /* With the story panel open on desktop, the pill moves under the map card so the panel never hides it. */
+  body:has(.spanel) .layout .lpill, body:has(.spanel) .layout .lcard { top: auto; bottom: 14px; right: auto; left: 14px; }
+  body:has(.spanel) .layout .lcard { max-height: 60%; overflow: auto; }
+  @keyframes lpulse { 50% { box-shadow: 0 0 0 7px transparent; } }
+  .lpill .k, .lcard .k { flex: none; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pill-red); }
+  .lpill.hot .k, .lcard .hot .k { color: var(--pill-hot); }
+  .lpill .h { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lpill .more { flex: none; color: color-mix(in srgb, var(--bg) 70%, transparent); font-weight: 500; padding-left: 9px; border-left: 1px solid color-mix(in srgb, var(--bg) 25%, transparent); white-space: nowrap; }
+  .lpill .tally, .lcard .tally { --sq: var(--pill-red); flex: none; }
+  .lpill.hot .tally, .lcard .hot .tally { --sq: var(--pill-hot); }
+  .lpill .sq.k-claim, .lcard .sq.k-claim { border-color: color-mix(in srgb, var(--bg) 60%, transparent); }
+  .lpill .sq.k-other, .lcard .sq.k-other { background: color-mix(in srgb, var(--bg) 35%, transparent); }
+  .lcard { width: min(460px, calc(100% - 28px)); border-radius: 20px; padding: 8px 10px 10px; max-height: calc(100% - 28px); overflow-y: auto; overscroll-behavior: contain; }
+  .lcard .lhead { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 6px 8px; font-size: 13px; color: color-mix(in srgb, var(--bg) 70%, transparent); }
+  .lcard .lhead button { border: 0; background: color-mix(in srgb, var(--bg) 12%, transparent); color: var(--bg); width: 36px; height: 36px; border-radius: 50%; font-size: 18px; }
+  .lcard ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .lcard li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 10px; border-radius: 14px; background: color-mix(in srgb, var(--bg) 7%, transparent); }
+  .lcard li.brk { background: color-mix(in srgb, var(--pill-red) 16%, transparent); }
+  .lcard .h { grid-column: 1; font-weight: 600; font-size: 15px; line-height: 1.3; }
+  .lcard .m { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: color-mix(in srgb, var(--bg) 72%, transparent); }
+  .lcard .go { grid-column: 2; grid-row: 1 / span 3; border: 0; border-radius: 999px; background: var(--bg); color: var(--ink); font-weight: 700; font-size: 14px; min-height: 40px; padding: 0 14px; white-space: nowrap; }
+  .lpill:focus-visible, .lcard button:focus-visible { outline: 3px solid var(--loop); outline-offset: 2px; }
+  .map:has(.lpill) > .cartouche { max-width: calc(100% - min(42%, 420px) - 42px); }
+  .pshell .lpill { left: 50%; right: auto; top: 10px; bottom: auto; transform: translateX(-50%); max-width: calc(100% - 24px); }
+  .pshell .lcard { left: 12px; right: 12px; top: 10px; bottom: auto; width: auto; }
+  @media (prefers-reduced-motion: reduce) { .lpill .dot { animation: none; } }
   .pshell .sheet .legend { margin: 0; }
   .pshell .sheet .banner { padding: 8px 12px; border-radius: 10px; }
   .pshell .sheet p:has(> .brieflink) { margin: 0; }
@@ -391,18 +486,18 @@
   @keyframes loopfill { from { width: 0; } to { width: 100%; } }
   .loophead { position: absolute; left: 14px; right: 8px; top: calc(22px + env(safe-area-inset-top, 0px)); display: flex; align-items: center; gap: 10px; }
   .loophead span { flex: 1; min-width: 0; }
-  .loophead strong { display: block; font: 700 16px/1.2 var(--display); }
+  .loophead strong { display: block; font: 600 16px/1.2 var(--display); }
   .loophead small { display: block; font-size: 13px; opacity: .85; }
   .loopx { pointer-events: auto; border: 0; background: rgba(255, 255, 255, .16); color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 17px; }
   .loopcap { position: absolute; left: 16px; right: 16px; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: auto; touch-action: none; }
-  .loopcap h2 { margin: 0; font: 800 25px/1.12 var(--display); text-wrap: balance; letter-spacing: -.01em; }
+  .loopcap h2 { margin: 0; font: 650 25px/1.12 var(--display); text-wrap: balance; letter-spacing: -.01em; }
   .loopcap p { margin: 0; font-size: 14px; opacity: .88; }
   .loopcap .chip { background: #fff; }
   .loopread { color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; align-self: stretch; text-align: center; padding: 10px 0 0; }
   .loopcount { align-self: stretch; text-align: center; font-size: 12px; opacity: .7; }
   .pshell .loopcover { position: absolute; inset: 0; z-index: 9; background: rgba(14, 16, 38, .9); color: #fff; backdrop-filter: blur(6px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; padding: 0 28px; pointer-events: auto; }
   .loopcover .kick { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #B9C1E6; }
-  .loopcover h2 { margin: 0; font: 800 34px/1.06 var(--display); text-wrap: balance; }
+  .loopcover h2 { margin: 0; font: 650 34px/1.06 var(--display); text-wrap: balance; }
   .loopcover p { margin: 0; font-size: 16px; opacity: .9; max-width: 32ch; }
   .loopcover .go { border: 0; background: #fff; color: #1D2147; border-radius: 999px; min-height: 48px; padding: 0 26px; font-weight: 700; font-size: 16px; }
   .loopcover .skip { border: 0; background: none; color: #fff; opacity: .8; min-height: 40px; padding: 0; font-size: 15px; text-decoration: underline; }
@@ -410,7 +505,7 @@
   .pshell .clipend { position: absolute; inset: 0; z-index: 10; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 0 24px; animation: fadein .6s ease-out both; }
   .pshell .clipend .brand { font-size: 38px; gap: 12px; }
   .pshell .clipend .brand svg { width: 44px; height: 44px; }
-  .pshell .clipend strong { font: 700 20px/1.25 var(--display); color: var(--muted); }
+  .pshell .clipend strong { font: 600 20px/1.25 var(--display); color: var(--muted); }
   .pshell .clipend > span:last-child { font: 700 22px/1 var(--body); color: var(--loop); }
   .statetag { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
   /* Segment switch: Geopolitics or US politics. */
@@ -485,7 +580,7 @@
   .portal:focus { outline: none; }
   .portal text { font-family: var(--body); fill: var(--ink); paint-order: stroke; stroke: #F4F6FF; stroke-width: 3.5px; stroke-linejoin: round; }
   @media (prefers-color-scheme: dark) { .portal text { fill: #1D2147; } }
-  .portal .pname { font-weight: 800; font-size: 15px; }
+  .portal .pname { font-weight: 700; font-size: 15px; }
   .portal .pgo { font-weight: 700; font-size: 12px; fill: var(--loop); }
   /* Progress of an ongoing fight: under its bubble, and as steps in the panel. */
   .bubble .trk { font-size: 12px; font-weight: 700; fill: var(--ink); }
@@ -505,8 +600,8 @@
   .tourbtn { border: 1px solid var(--line); background: var(--raise); color: var(--ink); border-radius: 999px; min-height: 40px; padding: 0 16px; font-weight: 600; font-size: 15px; white-space: nowrap; }
   .tourbtn:hover { border-color: var(--loop); color: var(--loop); }
   .tourcap { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: color-mix(in srgb, var(--raise) 94%, transparent); backdrop-filter: blur(6px); border: 1px solid color-mix(in srgb, var(--loop) 40%, var(--line)); border-radius: 14px; padding: 12px 14px; box-shadow: 0 10px 30px -14px rgba(20, 24, 60, .45); animation: slidein .4s ease-out both; }
-  .tourcap .tk { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--loop); }
-  .tourcap .th { flex: 1 1 320px; min-width: 0; font: 700 17px/1.3 var(--display); color: var(--ink); text-decoration: none; }
+  .tourcap .tk { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--loop); }
+  .tourcap .th { flex: 1 1 320px; min-width: 0; font: 600 17px/1.3 var(--display); color: var(--ink); text-decoration: none; }
   .tourcap .th:hover { text-decoration: underline; }
   .tourcap .tm { font-size: 13px; color: var(--muted); flex-basis: 100%; order: 3; }
   .tourcap .tb { display: flex; gap: 6px; margin-left: auto; }
@@ -523,14 +618,14 @@
 </style>
 </head>
 <body>
-<div id="app"><div class="loading" role="status"><svg class="loopspin" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="20"/><circle class="a" cx="32" cy="32" r="20"/><circle class="d" cx="32" cy="32" r="7"/></svg><span>Loading the live map…</span></div>
+<div id="app"><div class="loading skel" role="status"><div class="skhead" aria-hidden="true"><i class="sk" style="width:9em"></i><i class="sk big" style="width:min(30em,80%)"></i><i class="sk" style="width:min(40em,90%)"></i></div><div class="sklayout"><div class="skmap"><svg class="loopspin" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="20"/><circle class="a" cx="32" cy="32" r="20"/><circle class="d" cx="32" cy="32" r="7"/></svg><span>Loading the live map…</span></div><div class="skside" aria-hidden="true"><i class="sk big" style="width:60%"></i><i class="sk" style="width:35%"></i><i class="sk" style="width:95%"></i><i class="sk" style="width:70%"></i><i class="sk" style="width:35%"></i><i class="sk" style="width:90%"></i><i class="sk" style="width:60%"></i><i class="sk" style="width:35%"></i><i class="sk" style="width:85%"></i></div></div></div>
 <!-- Plain text for search engines and crawlers that don't run JavaScript; the map replaces it. -->
 <div class="crawl">
   <h1>In the Loop: what's moving around the world</h1>
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=1eedeb2c5c').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=02dffd6dca').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -620,6 +715,19 @@
   const claimText = (x) => { const names = (x.claimedBy?.length ? x.claimedBy : ['']).map(sideName); return `${names.join(' and ')} ${names.length > 1 || /s$/.test(names[0]) ? 'claim' : 'claims'}`; };
   const storyStatus = (x) => (x.status === 'claimed' ? claimText(x) : STATUS[x.status] || x.status);
   const COLOR = { corroborated: 'var(--confirmed)', reported: 'var(--reported-dot)', disputed: 'var(--disputed)', quiet: 'var(--muted)' };
+  // Source tally (Amir, 30 Nov 2026, from the Inspora review): one square per
+  // independent source in the order they reported; dashed = a side's claim,
+  // grey = a voice that doesn't count. `tally` comes from src/live.js tallyOf.
+  const tallyCounts = (t = []) => ({ sources: t.filter((x) => x.kind === 'source').length, claims: t.filter((x) => x.kind === 'claim').length, other: t.filter((x) => x.kind === 'other').length });
+  const squares = (t = []) => `<span class="tally" aria-hidden="true">${t.map((x) => `<i class="sq k-${esc(x.kind)}"></i>`).join('')}</span>`;
+  const tallyText = (t) => { const c = tallyCounts(t); return [plural(c.sources, 'independent source'), c.claims ? plural(c.claims, "side's claim") : '', c.other ? `${c.other} more that don't count` : ''].filter(Boolean).join(' · '); };
+  const whoReported = (t = []) => !t.length ? '' : `<details class="who"><summary>${squares(t)}<span>${esc(tallyText(t))}</span></summary>
+    <ol class="wholist">${t.map((x) => `<li><i class="sq k-${esc(x.kind)}"></i><span>${esc(x.name)}${x.country ? stateTag(x.country) : ''}${x.kind === 'claim' ? ' <em>claims</em>' : x.kind === 'other' ? " <em>doesn't count</em>" : ''}</span><span class="t">${esc(ago(x.at))}</span></li>`).join('')}</ol>
+    <p class="fine">One square per independent source, in the order they reported. Dashed: a side's own claim, which never counts. Grey: analysts and outside state or partisan media, shown for reach.</p></details>`;
+  // Coverage bars: one row per source, one tick per item, coloured by where its story stands.
+  const coverage = (rows = [], max = 24) => !rows.length ? '' : `<div class="cov">${rows.map((r) => `<span class="n">${esc(r.name)}${r.country ? stateTag(r.country) : ''}</span><span class="ticks" aria-hidden="true">${r.items.slice(0, max).map((s) => `<i class="tk s-${esc(s)}"></i>`).join('')}</span><span class="c">${r.items.length > max ? `+${r.items.length - max} · ` : ''}${plural(r.items.length, r.items.every((s) => s === 'claimed') ? 'claim' : 'item')}</span>`).join('')}</div>`;
+  // Facts rows: short label and value pairs (from the Inspora review).
+  const factRows = (rows) => `<dl class="frows">${rows.filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const paceText = (a) => (a.pace == null ? '' : `${a.pace}× usual`);
   // Needs history to compare with: the 24h window has none, so nothing pulses there.
   const isBusy = (a) => a.count >= 3 && a.pace != null && a.pace >= 1.5;
@@ -710,7 +818,7 @@
       <path d="M52.5 20 L57 25.5 L65 13.5" fill="none" stroke="#0F6B5C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
       <rect x="14" y="54" width="58" height="10" fill="#3047D6"/>
       <polygon points="72,54 88,44 88,54 72,64" fill="#2437A8"/>
-      <text x="43" y="61.6" text-anchor="middle" font-family="Figtree, system-ui, sans-serif" font-weight="800" font-size="7.5" letter-spacing="1" fill="#fff" stroke="none">VOTE</text>` },
+      <text x="43" y="61.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="7.5" letter-spacing="1" fill="#fff" stroke="none">VOTE</text>` },
     statehouse: { w: 110, h: 100, base: [55, 93], body: `
       <rect x="37" y="36" width="28" height="15" fill="url(#scF)" ${E}/>
       ${cols([39, 43, 47, 51, 55, 59, 63], 38, 50, 1.8)}
@@ -1388,18 +1496,28 @@
     };
     const story = (x) => `<div class="row"><span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span><span>${by(x)}</span>${x.place ? `<span class="area-tag">${esc(x.place.label)}</span>` : ''}<span>latest ${esc(ago(x.lastSeen))}</span></div>`;
     const [top, ...more] = s.top;
-    const paceTile = s.pace == null
-      ? '<strong>–</strong>no earlier posts to compare'
-      : `<strong>${s.pace}×</strong>the pace earlier in the day, over the last ${s.recentHours}h`;
+    // Facts rows (Amir, 30 Nov 2026, from the Inspora review): label and value
+    // pairs instead of number tiles, quicker to scan.
+    const statusCell = `<span class="fstat c-${esc(top.status)}">${esc(storyStatus(top))}</span><small>${by(top)}</small>`;
     return `<section class="panel sum" aria-labelledby="sumh">${head}
-      <div class="sumlead"><span class="muted" style="font-size:14px">Busiest story</span><a href="${safeUrl(top.url)}" target="_blank" rel="noopener">${esc(top.headline)}</a>${story(top)}</div>
-      <div class="sumstats">
-        <div><strong>${s.stories}</strong>${s.stories === 1 ? 'story' : 'stories'}: ${s.confirmed} confirmed by 2+ sources${s.disputed ? `, ${s.disputed} disputed` : ''}</div>
-        <div><strong>${s.newStories}</strong>new in the last ${s.recentHours}h</div>
-        <div>${paceTile}</div>
-        <div><strong>${esc(s.busiestPlace?.label || '–')}</strong>busiest story${s.busiestPlace ? `, ${plural(s.busiestPlace.count, 'item')}` : ''}</div>
-      </div>
+      <div class="sumlead"><span class="muted" style="font-size:14px">Busiest story</span><a href="${safeUrl(top.url)}" target="_blank" rel="noopener">${esc(top.headline)}</a></div>
+      ${factRows([
+        ['Status', statusCell],
+        ['Place', top.place ? esc(top.place.label) : ''],
+        ['First reported', `${esc(ago(top.firstSeen))}${top.firstBy ? `<small>by ${esc(top.firstBy)}</small>` : ''}`],
+        ['Latest update', esc(ago(top.lastSeen))],
+        ['Sides', top.claimedBy?.length ? esc(claimText(top)) : ''],
+        ['Who reported', whoReported(top.tally)],
+      ])}
+      <h3>Across the region</h3>
+      ${factRows([
+        ['Stories', `${s.stories}<small>${s.confirmed} confirmed by 2+ sources${s.disputed ? `, ${s.disputed} disputed` : ''}</small>`],
+        [`New in ${s.recentHours}h`, String(s.newStories)],
+        ['Pace', s.pace == null ? '<small>no earlier posts to compare</small>' : `${s.pace}×<small>the pace earlier in the day</small>`],
+        ['Busiest place', s.busiestPlace ? `${esc(s.busiestPlace.label)}<small>${plural(s.busiestPlace.count, 'item')}</small>` : ''],
+      ])}
       <p class="muted" style="margin:6px 0 0;font-size:14px">From ${plural(s.posts - s.articles, 'post')} and ${plural(s.articles, 'article')} by ${plural(s.sources, 'source')}.</p>
+      ${s.coverage?.length ? `<h3>Who's covering it</h3>${coverage(s.coverage)}<p class="fine">One tick per post or article, coloured by where its story stands. Dashed: a side's own claims.</p>` : ''}
       ${more.length ? `<h3>Also big today</h3><ul class="plain">${more.map((x) => `<li><a class="txt" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.headline)}</a>${story(x)}</li>`).join('')}</ul>` : ''}
     </section>`;
   }
@@ -1436,6 +1554,64 @@
     </section>`;
   }
 
+  // Story panel (Amir, 30 Nov 2026, from the Inspora review): a picked story
+  // opens in a panel over the page instead of the side column, with its own
+  // link (?area=), ✕ / Esc to close and ← → through today's biggest stories
+  // (live.tour), the map moving to each. On phones it is the top of the sheet.
+  const isStory = (a) => a && !a.topic;
+  function storySeq(id) {
+    // Stories only: a topic in the loop opens its own map, not this panel.
+    const list = state.api.live.tour({ now: new Date(), n: LOOP_N * 2 }).map((x) => x.topicId).filter((t) => !topicOf(t) && !regions().some((r) => r.id === t)).slice(0, LOOP_N);
+    if (!state.panelSeq || !state.panelSeq.includes(id)) state.panelSeq = list.includes(id) ? list : [id, ...list.slice(0, LOOP_N - 1)];
+    return state.panelSeq;
+  }
+  function storyPanel(d, a) {
+    const seq = storySeq(a.id);
+    const i = seq.indexOf(a.id);
+    const lead = a.storylines[0];
+    const st = a.count ? a.status : 'quiet';
+    const alert = [...(d.breaking || []), ...(d.hot || [])].find((b) => b.topicId === a.id || b.trail?.includes(a.id));
+    const parent = state.api.live.trail(a.id).at(-2);
+    const updates = a.storylines.length
+      ? `<ul class="plain">${a.storylines.map((x) => `<li>
+          <div class="row"><span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span><span>${esc(ago(x.firstSeen))}</span><span>${plural(x.posts, 'item')}${x.sources.length ? ` · ${x.sources.slice(0, 3).map((n) => esc(n) + (x.flags?.[n] || ['partisan', 'unverified'].includes(x.creds?.[n]?.short) ? stateTag(x.flags?.[n], false, x.creds?.[n]) : '')).join(', ')}` : ''}</span></div>
+          <a class="txt" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(oneLine(x.text, 220))}</a>${evidenceList(x)}
+        </li>`).join('')}</ul>`
+      : `<p class="muted" style="margin:0">Nothing from tracked voices in the last ${esc(state.window)}.</p>`;
+    const nav = seq.length > 1 ? `<div class="spos"><b>${i + 1} of ${seq.length}</b> today<span class="sdots" aria-hidden="true">${seq.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</span></div>
+        <button class="ib" data-step="-1" aria-label="Previous story"${i <= 0 ? ' disabled' : ''}>←</button><button class="ib" data-step="1" aria-label="Next story"${i >= seq.length - 1 ? ' disabled' : ''}>→</button>` : '<div class="spos"></div>';
+    return `<section class="spanel" role="dialog" aria-labelledby="sph" data-story="${esc(a.id)}">
+      <div class="stop"><button class="ib" id="close" aria-label="Close ${esc(a.label)}">×</button>${nav}</div>
+      <div class="sbody">
+        <div class="row">${alert ? `<span class="chip ${alert.kind === 'hot' ? 'c-hotchip' : 'c-brkchip'}">${alert.kind === 'hot' ? 'Hot' : 'Breaking'}</span>` : ''}<span class="chip c-${esc(st)}">${esc(lead ? storyStatus(lead) : STATUS[st])}</span></div>
+        <h2 id="sph">${esc(a.label)}</h2>
+        ${a.about ? `<p class="about">${esc(a.about)}</p>` : ''}
+        ${factRows([
+          ['Status', lead ? `<span class="fstat c-${esc(lead.status)}">${esc(storyStatus(lead))}</span><small>${plural(lead.sources.length, 'source')} on the main update</small>` : esc(STATUS[st])],
+          ['Place', `${esc(a.label)}${parent && parent.id !== SEG_NODE ? `<small>${esc(parent.label)}</small>` : ''}`],
+          ['First reported', lead ? `${esc(ago(lead.firstSeen))}${lead.firstBy ? `<small>by ${esc(lead.firstBy)}</small>` : ''}` : ''],
+          ['Latest update', a.latest ? esc(ago(a.latest)) : ''],
+          ['Pace', a.pace == null ? '' : `${a.pace}×<small>its usual pace, ${plural(a.count, 'item')} in ${esc(state.window)}</small>`],
+          ['Sides', lead?.claimedBy?.length ? esc(claimText(lead)) : ''],
+          ['Who reported', lead?.tally?.length ? whoReported(lead.tally) : ''],
+        ])}
+        ${steps(a.track)}
+        <h3>Latest updates</h3>
+        ${updates}
+        ${a.coverage?.length ? `<h3>Who's covering it</h3>${coverage(a.coverage)}` : ''}
+        <a class="btn" href="briefing.html?node=${encodeURIComponent(a.id)}&since=24h${state.demo ? '&demo=1' : ''}">Open the full story ›</a>
+      </div>
+    </section>`;
+  }
+  function stepStory(dir) {
+    const seq = state.panelSeq || [];
+    const id = seq[seq.indexOf(state.area) + dir];
+    if (!id) return;
+    window.itlTrack?.('story_step', { dir: dir > 0 ? 'next' : 'prev', story: id });
+    state.focusId = id; // the camera heads for it
+    pickNode(id).then(() => document.querySelector(`.spanel [data-step="${dir}"]:not([disabled])`)?.focus({ preventScroll: true }));
+  }
+
   // Where an ongoing fight stands: its steps, with the one reports last reached.
   function steps(t) {
     if (!t) return '';
@@ -1467,16 +1643,23 @@
   // Breaking and hot news anywhere we follow (src/live.js alertNews; Amir,
   // 27 Nov 2026). Breaking: a new event, 2+ independent sources within 30
   // minutes, for an hour. Hot: widely covered now, 4+ independent sources in
-  // 6 hours. One strip each, breaking first.
-  function breakingStrip(d) {
-    const strip = (list, hot) => {
-      if (!list.length) return '';
-      const item = (b) => `<button class="hl" data-pick="${esc(b.topicId)}">${esc(b.headline)}</button><span class="meta">${plural(b.outlets, 'source')} · first reported ${esc(ago(b.firstSeen))} · ${esc(b.topicLabel)}</span>`;
-      const [top, ...more] = list;
-      const word = hot ? 'Hot' : 'Breaking';
-      return `<div class="breaking${hot ? ' hot' : ''}" role="status" aria-label="${word} news"><span class="tag">${word}</span>${item(top)}${more.length ? `<details><summary>${plural(more.length, hot ? 'more hot story' : 'more breaking update')}</summary><ul>${more.map((b) => `<li>${item(b)}</li>`).join('')}</ul></details>` : ''}</div>`;
-    };
-    return strip(d.breaking || [], false) + strip(d.hot || [], true);
+  // 6 hours. Since 30 Nov 2026 (Inspora review) one pill on the map instead of
+  // a strip each above it: the most urgent item and "+N more"; tapping it opens
+  // a card with every item, its source tally and an Open button.
+  function livePill(d) {
+    const list = [...(d.breaking || []), ...(d.hot || [])];
+    if (!list.length || state.tour) return '';
+    const word = (b) => (b.kind === 'hot' ? 'Hot' : 'Breaking');
+    const meta = (b) => `${squares(b.tally)}<span>${plural(tallyCounts(b.tally).sources || b.outlets, 'source')}</span><span>${esc(b.topicLabel)}</span><span>${esc(ago(b.brokeAt || b.firstSeen))}</span>`;
+    if (state.pillOpen) {
+      return `<div class="lcard" role="dialog" aria-label="Breaking and hot news"><div class="lhead"><span>Live now · ${esc(d.node.label)}</span><button data-lpill aria-label="Close">×</button></div>
+        <ul>${list.slice(0, 8).map((b) => `<li class="${b.kind === 'hot' ? 'hot' : 'brk'}"><span class="k">● ${word(b)}</span><span class="h">${esc(b.headline)}</span><span class="m">${meta(b)}</span><button class="go" data-pick="${esc(b.topicId)}" aria-label="Open ${esc(b.headline)}">Open ›</button></li>`).join('')}</ul></div>`;
+    }
+    const [top] = list;
+    const rest = list.length - 1;
+    const hotRest = top.kind === 'hot' ? rest : (d.hot || []).length;
+    const moreText = !rest ? '' : top.kind === 'breaking' && hotRest === rest ? `+${rest} hot` : `+${rest} more`;
+    return `<div role="status"><button class="lpill${top.kind === 'hot' ? ' hot' : ''}" data-lpill aria-expanded="false" aria-label="${word(top)}: ${esc(top.headline)}${rest ? `, and ${rest} more` : ''}. Show all"><span class="dot"></span><span class="k">${word(top)}</span><span class="h">${esc(top.headline)}</span>${squares(top.tally)}${moreText ? `<span class="more">${moreText}</span>` : ''}</button></div>`;
   }
 
   function connText(d) {
@@ -1588,13 +1771,14 @@
   function phoneShell(d, parts, mapEl, world, topic) {
     const title = world ? (NAT ? `What's moving in ${esc(SEG.label)}` : "What's moving around the world") : topic ? esc(topic.label) : `What's moving in ${d.node.id === 'middle-east' ? 'the ' : ''}${esc(d.node.label)}`;
     const geoHome = world && !NAT;
-    const side = sideOf(state.view) ? `${geoHome ? '' : detail(d)}${feed(d)}` : '';
+    const pickedArea = d.areas.find((x) => x.id === state.area);
+    const side = sideOf(state.view) ? `${geoHome ? '' : isStory(pickedArea) && !state.tour ? storyPanel(d, pickedArea) : detail(d)}${feed(d)}` : '';
     const summary = geoHome ? '' : summaryPanel(d);
     const more = geoHome ? regionList() : background();
     const card = cartouche();
     const brand = card ? parts.brand.replace('in the loop</a>', '<span class="vh">in the loop</span></a>') : parts.brand;
     const picked = d.areas.some((x) => x.id === state.area);
-    const body = picked ? side + breakingStrip(d) + summary + more : breakingStrip(d) + summary + side + more;
+    const body = picked ? side + summary + more : summary + side + more;
     if (looping()) return loopShell(mapEl);
     const hint = geoHome ? 'Tap a region to see what it is, tap again to zoom in. Drag the map to look around.' : topic ? 'Tap a story to preview it.' : 'Tap a bubble to see what it is, tap again to zoom in.';
     return `<div class="pshell">
@@ -1602,12 +1786,12 @@
         <div class="prow">${brand}${card}<itl-alerts></itl-alerts></div>
         <div class="controls">${parts.controls}</div>
       </header>
-      ${mapEl(mapSvg(d))}
+      ${mapEl(mapSvg(d) + livePill(d))}
       ${tourCaption()}
       <section class="sheet is-${state.sheet || 'peek'}" aria-label="What's happening">
         <div class="grab" role="button" tabindex="0" aria-label="Show more"><span></span></div>
         <div class="sheetbody">
-          <div class="ptop"><h1>${title}</h1><p class="phint">${hint}</p><button class="loopbtn" data-tour>▶ Today's loop</button></div>
+          ${isStory(pickedArea) && !state.tour ? '' : `<div class="ptop"><h1>${title}</h1><p class="phint">${hint}</p><button class="loopbtn" data-tour>▶ Today's loop</button></div>`}
           ${body}
           <itl-signup source="sheet"></itl-signup>
           ${parts.legend}
@@ -1670,7 +1854,7 @@
     let drag = null;
     const down = (e) => { drag = { y: e.clientY, h: sheet.offsetHeight, moved: false, id: e.pointerId }; };
     sheet.querySelector('.grab').addEventListener('pointerdown', down);
-    shell.querySelector('.ptop').addEventListener('pointerdown', down);
+    shell.querySelector('.ptop, .spanel .stop')?.addEventListener('pointerdown', down);
     sheet.addEventListener('pointermove', (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       const dy = e.clientY - drag.y;
@@ -1890,6 +2074,7 @@
             </div>`,
       errs: `${d.errors?.length ? `<details class="footnote"><summary>${plural(d.errors.length, 'warning')}</summary><ul>${d.errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></details>` : ''}`,
     };
+    const pickedArea = d.areas.find((x) => x.id === state.area);
     const mapEl = (inner) => `<div class="map${world && !NAT ? '' : ' zoomed'}${state.api.maps[mapOf(state.view)].city ? ' city' : ''}${state.arrive && !reduceMotion() ? ` arrive${state.arrive === 'fresh' ? ' fresh' : ''}` : ''}" tabindex="-1">${inner}</div>`;
     app.innerHTML = PHONE() ? phoneShell(d, parts, mapEl, world, topic) : `
       ${parts.banner}
@@ -1909,23 +2094,33 @@
         </div>
         <div class="layout">
           <div class="mapcol">
-            ${breakingStrip(d)}
-            ${mapEl(mapSvg(d) + cartouche())}${tourCaption()}
+            ${mapEl(mapSvg(d) + cartouche() + livePill(d))}${tourCaption()}
             ${parts.legend}
             ${world && !NAT ? regionList() : summaryPanel(d) + background()}
             <itl-signup source="map"></itl-signup>
             ${parts.errs}
           </div>
-          ${sideOf(state.view) ? `<aside>${world && !NAT ? '' : detail(d)}${feed(d)}</aside>` : ''}
+          ${sideOf(state.view) ? `<aside>${world && !NAT ? '' : isStory(pickedArea) ? topicList(d) : detail(d)}${feed(d)}</aside>` : ''}
         </div>
+        ${isStory(pickedArea) && !state.tour ? storyPanel(d, pickedArea) : ''}
       </div>`;
     if (PHONE()) wirePhone(app);
 
     state.arrive = false;
     crossfade(app.querySelector('.map'));
     app.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => go(b.dataset.view)));
+    app.querySelectorAll('[data-lpill]').forEach((b) => b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.pillOpen = !state.pillOpen;
+      window.itlTrack?.('live_pill', { open: state.pillOpen });
+      render();
+      app.querySelector(state.pillOpen ? '.lcard .go' : '.lpill')?.focus({ preventScroll: true });
+    }));
+    app.querySelector('.lcard')?.addEventListener('keydown', (e) => { if (e.key === 'Escape') { state.pillOpen = false; render(); app.querySelector('.lpill')?.focus({ preventScroll: true }); } });
+    // Any other tap on the map closes the card.
+    if (state.pillOpen) app.querySelector('.map')?.addEventListener('pointerdown', (e) => { if (!e.target.closest('.lcard')) { state.pillOpen = false; render(); } }, { once: true, capture: true });
     app.querySelectorAll('[data-pick]').forEach((b) => {
-      b.addEventListener('click', () => pickNode(b.dataset.pick));
+      b.addEventListener('click', () => { if (b.closest('.lcard')) state.pillOpen = false; pickNode(b.dataset.pick); });
       if (b.tagName === 'path') b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickNode(b.dataset.pick); } });
     });
     app.querySelectorAll('[data-tour]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); window.itlTrack?.('tour_start', { trigger: 'button' }); startTour(); }));
@@ -1952,6 +2147,19 @@
       g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
     });
     app.querySelector('#close')?.addEventListener('click', () => { state.area = null; refresh(); });
+    app.querySelectorAll('.spanel [data-step]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); stepStory(Number(b.dataset.step)); }));
+    // Phones: swipe the story sideways for the next or previous one.
+    const sp = app.querySelector('.pshell .spanel');
+    if (sp) {
+      let x0 = null, y0 = 0;
+      sp.addEventListener('pointerdown', (e) => { x0 = e.clientX; y0 = e.clientY; });
+      sp.addEventListener('pointerup', (e) => {
+        if (x0 == null) return;
+        const dx = e.clientX - x0, dy = e.clientY - y0;
+        x0 = null;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) stepStory(dx < 0 ? 1 : -1);
+      });
+    }
     app.querySelectorAll('[data-seg]').forEach((b) => { if (b.tagName === 'BUTTON') b.addEventListener('click', () => toSeg(b.dataset.seg)); });
     // Segment links stay real links (open in a new tab works), but a plain
     // click moves the camera there without reloading the page.
@@ -2200,6 +2408,13 @@
     if (seen !== today) setTimeout(() => { if (!state.tour && SEG === g && state.view === 'world') { window.itlTrack?.('tour_start', { trigger: 'auto' }); startTour(); } }, 1800);
   }
 
+  // Story panel keys: Esc closes it, ← → step through today's stories.
+  document.addEventListener('keydown', (e) => {
+    if (!document.querySelector('.spanel') || looping() || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest?.('input, textarea, select, [contenteditable], .lcard, details > summary')) return;
+    if (e.key === 'Escape') { state.area = null; refresh(); document.querySelector('.map')?.focus({ preventScroll: true }); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stepStory(e.key === 'ArrowRight' ? 1 : -1); }
+  });
   async function start() {
     try {
       const bgLoad = fetch('backgrounders.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);

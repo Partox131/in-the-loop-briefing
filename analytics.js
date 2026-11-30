@@ -13,7 +13,7 @@
 // Ads storage and signals are always off: we run no ads.
 //
 // The pages report their own events with window.itlTrack(name, params):
-// segment_switch, map_zoom, story_preview, time_window, tour_start,
+// segment_switch, map_zoom, story_preview, story_step, live_pill, time_window, tour_start,
 // tour_skip, tour_end, briefing_filter, newsletter_signup,
 // newsletter_dismiss, alerts_open, alerts_on, alerts_update, alerts_off,
 // alerts_error. This file adds app_installed,
