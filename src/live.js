@@ -6,12 +6,12 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=02dffd6dca';
-import { KEEP_PER_VOICE } from './snapshot.js?v=02dffd6dca';
-import { rankPosts } from './rank.js?v=02dffd6dca';
-import { buildStorylines } from './storylines.js?v=02dffd6dca';
-import { byDid } from './voices.js?v=02dffd6dca';
-import { conflictOfNode, roleOf } from './credibility.js?v=02dffd6dca';
+import { buildBrief } from './brief.js?v=121cf28a47';
+import { KEEP_PER_VOICE } from './snapshot.js?v=121cf28a47';
+import { rankPosts } from './rank.js?v=121cf28a47';
+import { buildStorylines } from './storylines.js?v=121cf28a47';
+import { byDid } from './voices.js?v=121cf28a47';
+import { conflictOfNode, roleOf } from './credibility.js?v=121cf28a47';
 
 const HOUR = 3_600_000;
 
@@ -775,12 +775,15 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
       const home = world && h.get(node).map;
       const v = world && !home ? worldView({ ...args, node }) : liveView({ ...args, node: world ? node : region });
       const summary = world && !home ? null : regionSummary({ posts, hierarchy: h, node: world ? node : region, now, lookbackHours });
-      // Breaking and hot news anywhere we follow (the strip), and which bubbles
+      // Breaking and hot news anywhere we follow (the live pill), and which bubbles
       // they sit under. Worked out over the last day, so kept for a minute.
       const key = `${posts.length}|${posts.at(-1)?.uri}|${Math.floor(now.getTime() / 60_000)}`;
       if (alertCache.key !== key) alertCache = { key, list: alertNews({ posts, hierarchy: h, node, now }) };
-      const breaking = alertCache.list.filter((b) => b.kind === 'breaking');
-      const hot = alertCache.list.filter((b) => b.kind === 'hot');
+      // On the world map the pill lists everything; inside a region or topic
+      // only what sits under it (Amir, 30 Nov 2026).
+      const here = (b) => world || b.trail.includes(region);
+      const breaking = alertCache.list.filter((b) => b.kind === 'breaking' && here(b));
+      const hot = alertCache.list.filter((b) => b.kind === 'hot' && here(b));
       for (const a of v.areas) {
         a.breaking = breaking.filter((b) => b.trail.includes(a.id)).length;
         a.hot = hot.filter((b) => b.trail.includes(a.id)).length;
