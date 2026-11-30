@@ -9,7 +9,7 @@
 // server's snapshot and rewrites them with the last 24 hours. No AI: the
 // summary is counts and the lead headlines of the biggest stories, as on the map.
 
-import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=1eedeb2c5c';
+import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=02dffd6dca';
 
 export const SITE = 'https://inthelooplive.com/';
 
@@ -66,18 +66,19 @@ function shell({ path, title, description, body, jsonLd, analytics = '', signup 
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
 ${analytics}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F5F6F8; --raise: #FFFFFF; --ink: #1D2147; --muted: #5B6080; --line: #E2E5EF; --track: #E2E5EF;
+    --bg: #FFFFFF; --raise: #FFFFFF; --panel: #F6F7F9; --ink: #141729; --muted: #5F6476; --line: #EAECF1; --track: #E2E5EF;
     --loop: #3047D6; --on-loop: #FFFFFF;
     --reported: #8A5608; --confirmed: #0F6B5C; --disputed: #9B2C74;
-    --display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
-    --body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wordmark: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+    --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #12142B; --raise: #1B1E3B; --ink: #E7E9F5; --muted: #A3A8C8; --line: #2C3056; --track: #2A2E52;
+      --bg: #12142B; --raise: #1B1E3B; --panel: #181A35; --ink: #E7E9F5; --muted: #A3A8C8; --line: #2A2D50; --track: #2A2E52;
       --loop: #7C8FFF; --on-loop: #12142B;
       --reported: #F0C27A; --confirmed: #7FD6C2; --disputed: #F0A8D6;
     }
@@ -88,21 +89,21 @@ ${analytics}<link rel="preconnect" href="https://fonts.googleapis.com">
   :focus-visible { outline: 3px solid var(--loop); outline-offset: 2px; border-radius: 4px; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 64px; }
   header.top { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; padding: 18px 0; }
-  .brand { display: flex; align-items: center; gap: 9px; font: 800 22px/1 var(--display); color: inherit; text-decoration: none; }
+  .brand { display: flex; align-items: center; gap: 9px; font: 800 22px/1 var(--wordmark); color: inherit; text-decoration: none; }
   .brand:hover { color: var(--loop); }
   .brand .dial { color: var(--ink); flex: none; }
   nav.crumbs { color: var(--muted); font-size: 15px; }
   nav.crumbs a { color: inherit; }
-  h1 { font: 800 clamp(30px, 6vw, 44px)/1.1 var(--display); letter-spacing: -0.02em; margin: 16px 0 8px; }
-  h2 { font: 700 24px/1.2 var(--display); margin: 40px 0 12px; }
-  h3 { font: 700 19px/1.3 var(--display); margin: 28px 0 8px; }
+  h1 { font: 650 clamp(30px, 6vw, 44px)/1.1 var(--display); letter-spacing: -0.02em; margin: 16px 0 8px; }
+  h2 { font: 600 24px/1.2 var(--display); margin: 40px 0 12px; }
+  h3 { font: 600 19px/1.3 var(--display); margin: 28px 0 8px; }
   .kicker { color: var(--muted); font-weight: 600; margin: 0; }
   .lede { font-size: 19px; }
   form.forget { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
   form.forget input { flex: 1 1 220px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--raise); color: inherit; font: inherit; }
   form.forget button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
   .cta { display: inline-block; margin: 12px 0 4px; padding: 12px 20px; border-radius: 999px; background: var(--loop); color: var(--on-loop); font-weight: 700; text-decoration: none; }
-  .card { background: var(--raise); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 12px 0; }
+  .card { background: var(--panel); border: 0; border-radius: 14px; padding: 16px 20px; margin: 12px 0; }
   .stats { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 8px 0 0; padding: 0; list-style: none; color: var(--muted); }
   .stats b { color: var(--ink); font-size: 20px; }
   ol.stories { list-style: none; padding: 0; margin: 0; }
