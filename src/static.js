@@ -10,18 +10,18 @@
 // as the fallback (src/snapshot.js). Add ?direct=1 to the URL to skip the
 // server, or ?snapshot=<url> to try another one.
 
-import { BskyClient } from './bsky.js?v=a6626b9dec';
-import { buildBrief } from './brief.js?v=a6626b9dec';
-import { DEMO_VOICES, demoFetch } from './demo.js?v=a6626b9dec';
-import { evidenceFor, gazetteerFrom } from './events.js?v=a6626b9dec';
-import { project } from './geo.js?v=a6626b9dec';
-import { makeHierarchy } from './hierarchy.js?v=a6626b9dec';
-import { subscribePosts } from './jetstream.js?v=a6626b9dec';
-import { makeLive } from './live.js?v=a6626b9dec';
-import { newsPosts } from './news.js?v=a6626b9dec';
-import { SnapshotClient } from './snapshot.js?v=a6626b9dec';
-import { makeVoice } from './voices.js?v=a6626b9dec';
-import { briefView } from './view.js?v=a6626b9dec';
+import { BskyClient } from './bsky.js?v=1eedeb2c5c';
+import { buildBrief } from './brief.js?v=1eedeb2c5c';
+import { DEMO_VOICES, demoFetch } from './demo.js?v=1eedeb2c5c';
+import { evidenceFor, gazetteerFrom } from './events.js?v=1eedeb2c5c';
+import { project } from './geo.js?v=1eedeb2c5c';
+import { makeHierarchy } from './hierarchy.js?v=1eedeb2c5c';
+import { subscribePosts } from './jetstream.js?v=1eedeb2c5c';
+import { makeLive } from './live.js?v=1eedeb2c5c';
+import { newsPosts } from './news.js?v=1eedeb2c5c';
+import { SnapshotClient } from './snapshot.js?v=1eedeb2c5c';
+import { makeVoice } from './voices.js?v=1eedeb2c5c';
+import { briefView } from './view.js?v=1eedeb2c5c';
 
 const SINCE_HOURS = { '6h': 6, '12h': 12, '24h': 24, '48h': 48, '7d': 168 };
 const CACHE_MS = 120_000;
@@ -192,6 +192,7 @@ function liveBase(base, demo, search) {
       hierarchy: makeHierarchy(hierarchySpec),
       voices: (Array.isArray(voicesSpec) ? voicesSpec : voicesSpec.voices).map(makeVoice),
       maps,
+      ensureMap: mapLoader(base, maps.views),
       client: demo ? new BskyClient({ fetchImpl: demoFetch() }) : makeClient({ search }),
     }));
     ready.catch(() => sharedLive.delete(key));
@@ -201,12 +202,38 @@ function liveBase(base, demo, search) {
 }
 
 /**
+ * Region outlines load on demand (29 Nov 2026, site audit: the phone map
+ * waited for all of maps.json, 1 MB). The build (scripts/build-site.js) keeps
+ * the world map and what it draws in maps.json and moves each region's
+ * country outlines to maps/<id>.json, marking the view `lazy`. ensureMap(id)
+ * fetches them once and fills the view in; for a view that isn't lazy it
+ * resolves at once.
+ */
+export function mapLoader(base, views, fetchJson = getJson) {
+  const pending = new Map();
+  return (id) => {
+    const v = views[id];
+    if (!v?.lazy) return Promise.resolve(v);
+    if (!pending.has(id)) {
+      const p = fetchJson(`${base}/${v.lazy}`).then((part) => {
+        Object.assign(v, part);
+        delete v.lazy;
+        return v;
+      });
+      p.catch(() => pending.delete(id));
+      pending.set(id, p);
+    }
+    return pending.get(id);
+  };
+}
+
+/**
  * The live map page (public/live.html). Loads the last 24 hours once, then
  * follows the voices' new posts through Jetstream (skipped in demo mode).
  * Called once per segment; the calls share their config files and client.
  */
 export async function initLive({ base = '.', node = 'geopolitics', demo = false, search } = {}) {
-  const { hierarchy, voices, maps, client } = await liveBase(base, demo, search);
+  const { hierarchy, voices, maps, client, ensureMap } = await liveBase(base, demo, search);
   const live = makeLive({
     client,
     hierarchy,
@@ -224,6 +251,10 @@ export async function initLive({ base = '.', node = 'geopolitics', demo = false,
   return {
     live,
     maps: maps.views,
+    /** Load a lazy view's outlines (maps/<id>.json); resolves with the view. */
+    ensureMap,
+    /** Views whose outlines haven't loaded yet. */
+    lazyMaps: () => Object.keys(maps.views).filter((id) => maps.views[id].lazy),
     project,
     /** events.json, or null; refresh() fetches it again. */
     events: () => ev.doc || eventsCache?.value || null,

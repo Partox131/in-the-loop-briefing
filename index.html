@@ -5,6 +5,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12142B" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A live map of what credible voices and outlets are saying about geopolitics, US politics and Canadian politics: what's confirmed, what's disputed, and what changed.">
 <link rel="canonical" href="https://inthelooplive.com/">
 <meta property="og:type" content="website">
@@ -220,6 +222,7 @@
   .figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
   .fig { background: var(--bg); border-radius: 10px; padding: 9px 11px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
   .fig strong { font: 800 22px/1.1 var(--display); color: var(--ink); }
+  .fig strong, .stats strong, .meta { font-variant-numeric: tabular-nums; }
   .fig span { color: var(--ink); }
   .fig a { color: var(--muted); font-size: 12px; }
   ol.tl { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--track); display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
@@ -527,7 +530,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=a6626b9dec').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=1eedeb2c5c').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -934,7 +937,7 @@
       const st = a.count ? a.status : 'quiet';
       const c = COLOR[st] || COLOR.reported;
       const x = n.x.toFixed(1), y = n.y.toFixed(1);
-      const label = `${a.region || a.topic ? 'Zoom into ' : ''}${a.label}: ${plural(a.count, 'item')} in the last ${state.window}${a.pace == null ? '' : `, ${paceText(a)}`}, ${STATUS[st]}${a.topic ? `, ${plural(a.stories, 'story')}` : ''}${a.track ? `, stage: ${a.track.label}` : ''}${a.breaking ? ', breaking news' : a.hot ? ', hot story' : ''}`;
+      const label = `${a.label}${a.region || a.topic ? ', zoom in' : ''}: ${plural(a.count, 'item')} in the last ${state.window}${a.pace == null ? '' : `, ${paceText(a)}`}, ${STATUS[st]}${a.topic ? `, ${plural(a.stories, 'story')}` : ''}${a.track ? `, stage: ${a.track.label}` : ''}${a.breaking ? ', breaking news' : a.hot ? ', hot story' : ''}`;
       const ring = a.breaking || a.hot ? `<circle class="bring${a.breaking ? '' : ' hot'}" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}"/>` : isBusy(a) ? `<circle class="ring" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}" style="stroke:${c}"/>` : '';
       const btag = a.breaking || a.hot ? `<text class="btag${a.breaking ? '' : ' hot'}" style="font-size:${11 * k}px" x="${x}" y="${(n.y - n.r - 6 * k).toFixed(1)}" text-anchor="middle">${a.breaking ? 'BREAKING' : 'HOT'}</text>` : '';
       const raised = mapId === 'world' && a.region ? adviceRaised(a.id) : [];
@@ -968,7 +971,7 @@
     const st = a.count ? a.status : 'quiet';
     const c = COLOR[st] || COLOR.reported;
     const x = n.x.toFixed(1), y = n.y.toFixed(1), rx = n.r, ry = n.r * 0.36;
-    const label = `${a.region || a.topic ? 'Zoom into ' : ''}${a.label}: ${plural(a.count, 'item')} in the last ${state.window}${a.pace == null ? '' : `, ${paceText(a)}`}, ${STATUS[st]}${a.topic ? `, ${plural(a.stories, 'story')}` : ''}${a.breaking ? ', breaking news' : a.hot ? ', hot story' : ''}`;
+    const label = `${a.label}${a.region || a.topic ? ', zoom in' : ''}: ${plural(a.count, 'item')} in the last ${state.window}${a.pace == null ? '' : `, ${paceText(a)}`}, ${STATUS[st]}${a.topic ? `, ${plural(a.stories, 'story')}` : ''}${a.breaking ? ', breaking news' : a.hot ? ', hot story' : ''}`;
     const ell = (cls, style = '') => `<ellipse class="${cls}" cx="${x}" cy="${y}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}"${style}/>`;
     const ring = a.breaking ? ell('bring') : a.hot ? ell('bring hot') : isBusy(a) ? ell('ring', ` style="stroke:${c}"`) : '';
     const flash = state.flashes.has(a.id) ? ell('flash') : '';
@@ -989,7 +992,7 @@
     if (m.city) {
       return `<g class="city-base">${m.city.shapes.map((f) => `<path class="${f.kind}" d="${f.d}">${f.kind === 'building' ? t(f.name) : ''}</path>`).join('')}${m.city.monuments.map((x) => `<circle class="mon" cx="${x.xy[0]}" cy="${x.xy[1]}" r="${titles ? 3 : 0}">${t(x.name)}</circle>`).join('')}</g>`;
     }
-    return m.countries.map((c) => `<path class="${cls(c.name)}" d="${c.d}">${t(c.name)}</path>`).join('')
+    return (m.countries || []).map((c) => `<path class="${cls(c.name)}" d="${c.d}">${t(c.name)}</path>`).join('')
       + (m.states || []).map((c) => `<path class="state" d="${c.d}">${t(c.name)}</path>`).join('');
   }
   function cityLabels(m, k, s) {
@@ -1252,7 +1255,9 @@
     const from = state.view;
     state.area = null;
     state.sheet = 'peek';
+    const outlines = state.api.ensureMap?.(mapOf(to)).catch(() => {}); // fetched during the flight
     await fly(from, to);
+    await outlines;
     state.view = to;
     state.arrive = true;
     // Only the visitor's own moves: not the tour's, not the browser's back button.
@@ -1834,8 +1839,23 @@
     list.style.maxHeight = `${Math.max(240, end - list.getBoundingClientRect().top - below)}px`;
   }
 
+  // Region outlines arrive on demand (maps/<id>.json, src/static.js
+  // mapLoader): until they do the view draws without its land, then redraws.
+  function needMap(id) {
+    const api = state.api;
+    if (!api?.maps?.[id]?.lazy || !api.ensureMap) return null;
+    return api.ensureMap(id).then(() => { if (state.api === api && mapOf(state.view) === id) render(); }, () => {});
+  }
+  // After the first paint, fetch the rest in the background so zooms find them ready.
+  function prefetchMaps() {
+    const ids = state.api?.lazyMaps?.() || [];
+    const next = () => { const id = ids.shift(); if (id) state.api.ensureMap(id).catch(() => {}).then(() => setTimeout(next, 200)); };
+    (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(next, { timeout: 4000 });
+  }
+
   function render() {
     if (state.flying || state.switching) return;
+    needMap(mapOf(state.view));
     const d = state.data;
     const app = document.getElementById('app');
     const active = d.areas.filter((a) => a.count);
@@ -2167,7 +2187,7 @@
       const key = `itl-loop-${SEG_KEY || 'geo'}`, today = new Date().toISOString().slice(0, 10);
       let seen = null;
       try { seen = localStorage.getItem(key); localStorage.setItem(key, today); } catch {}
-      if (seen === today || new URLSearchParams(location.search).has('noloop')) return;
+      if (seen === today || new URLSearchParams(window.itlSearch ?? location.search).has('noloop')) return;
       const n = state.api.live.tour({ now: new Date(), n: LOOP_N }).length;
       if (n) { state.loopCover = { n }; render(); }
       return;
@@ -2199,6 +2219,7 @@
       maybeTour();
       follow();
       preloadSegs();
+      prefetchMaps();
       window.addEventListener('popstate', () => {
         const q = new URLSearchParams(location.search);
         const key = SEGS[q.get('segment')] ? q.get('segment') : null;
