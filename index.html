@@ -143,6 +143,9 @@
   .cartouche .kick { display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--loop); }
   .cartouche strong { display: block; font: 650 20px/1.1 var(--display); }
   .cartouche small { display: block; color: var(--muted); font-size: 13px; max-width: 46ch; }
+  .cartouche .playtour { margin-top: 6px; border: 1px solid var(--loop); background: var(--loop); color: var(--on-loop); border-radius: 999px; min-height: 32px; padding: 0 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .cartouche .playtour:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .pshell .cartouche .playtour { display: none; }
   .spot circle { fill-opacity: .55; stroke-width: calc(1.2px * var(--s, 1)); }
   .spot .tie { stroke-width: calc(1px * var(--s, 1)); stroke-dasharray: calc(2px * var(--s, 1)) calc(3px * var(--s, 1)); opacity: .55; }
   .spot text { font-family: var(--body); font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--focus-land); stroke-width: calc(3px * var(--s, 1)); stroke-linejoin: round; }
@@ -640,14 +643,14 @@
   const SEGS = {
     us: {
       node: 'us-politics', home: 'usa', homeLabel: 'United States', label: 'US politics', short: 'US', country: 'United States of America',
-      capital: 'Washington', model: 'capitol', modelAt: [-98, 38.2], tourKey: 'itl-us-tour',
+      capital: 'Washington', model: 'capitol', modelAt: [-98, 38.2],
       blurb: "Its own map: Washington's arenas on their real buildings, the elections and the states.",
       homeSmall: 'Washington, the elections and the states. Pick a bubble to zoom in.',
       homeSub: 'Washington, the elections and the states, from tracked voices and outlets across the spectrum. Bubble size is posts and articles; colour is where the main stories stand; a moving line joins two places that share a story. Zoom into Washington to see each arena on its real building.',
     },
     ca: {
       node: 'ca-politics', home: 'canada', homeLabel: 'Canada', label: 'Canadian politics', short: 'Canada', country: 'Canada',
-      capital: 'Ottawa', model: 'peace-tower', modelAt: [-106, 63], tourKey: 'itl-ca-tour',
+      capital: 'Ottawa', model: 'peace-tower', modelAt: [-106, 63],
       blurb: 'Its own map: Ottawa\'s arenas along Wellington Street, the provinces, the polls, and Canada and the US.',
       homeSmall: 'Ottawa, the provinces, the polls, and Canada and the US. Pick a bubble to zoom in.',
       homeSub: 'Ottawa, the provinces, the polls, and Canada and the US, from tracked voices and outlets across the spectrum, in English for now. Bubble size is posts and articles; colour is where the main stories stand; a moving line joins two places that share a story. Zoom into Ottawa to see each arena on its real building.',
@@ -1384,7 +1387,7 @@
   function cartouche() {
     if (state.view === 'world') {
       // A country's politics has a way back out to the world map.
-      return NAT ? `<div class="cartouche"><a class="back" href="index.html${state.demo ? '?demo=1' : ''}" data-goseg="" style="display:inline-flex;align-items:center;text-decoration:none" aria-label="Back to the world map (Geopolitics)">← World</a><div><span class="kick">${esc(SEG.label)}</span><strong>${esc(SEG.homeLabel)}</strong><small>${esc(SEG.homeSmall)}</small></div></div>` : '';
+      return NAT ? `<div class="cartouche"><a class="back" href="index.html${state.demo ? '?demo=1' : ''}" data-goseg="" style="display:inline-flex;align-items:center;text-decoration:none" aria-label="Back to the world map (Geopolitics)">← World</a><div><span class="kick">${esc(SEG.label)}</span><strong>${esc(SEG.homeLabel)}</strong><small>${esc(SEG.homeSmall)}</small>${!state.tour && state.api?.live?.tour({ now: new Date(), n: 3 }).length ? `<button class="playtour" data-tour>▶ Play today in ${esc(SEG.capital)}</button>` : ''}</div></div>` : '';
     }
     const r = regionOf(state.view);
     const t = topicOf(state.view);
@@ -2393,7 +2396,7 @@
     });
   }
 
-  // The first visit of the day to a country's politics starts its tour by itself.
+  // Phones get a once-a-day cover card offering Today's loop; nothing plays on its own.
   function maybeTour() {
     // Phones: "Today's loop" is offered once a day per segment, on a cover card.
     if (CLIP && PHONE()) { setTimeout(startTour, 1500); return; }
@@ -2406,12 +2409,8 @@
       if (n) { state.loopCover = { n }; render(); }
       return;
     }
-    if (!NAT || state.view !== 'world' || reduceMotion()) return;
-    let seen = null;
-    const today = new Date().toISOString().slice(0, 10);
-    try { seen = localStorage.getItem(SEG.tourKey); localStorage.setItem(SEG.tourKey, today); } catch {}
-    const g = SEG;
-    if (seen !== today) setTimeout(() => { if (!state.tour && SEG === g && state.view === 'world') { window.itlTrack?.('tour_start', { trigger: 'auto' }); startTour(); } }, 1800);
+    // Desktop: the "Today in Washington / Ottawa" tour only plays when the visitor
+    // presses "Take the tour" (Amir, 1 Dec 2026: no autoplay).
   }
 
   // Story panel keys: Esc closes it, ← → step through today's stories.
