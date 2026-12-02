@@ -10,25 +10,31 @@
 // as the fallback (src/snapshot.js). Add ?direct=1 to the URL to skip the
 // server, or ?snapshot=<url> to try another one.
 
-import { BskyClient } from './bsky.js?v=ff7ee5c94e';
-import { buildBrief } from './brief.js?v=ff7ee5c94e';
-import { DEMO_VOICES, demoFetch } from './demo.js?v=ff7ee5c94e';
-import { evidenceFor, gazetteerFrom } from './events.js?v=ff7ee5c94e';
-import { project } from './geo.js?v=ff7ee5c94e';
-import { makeHierarchy } from './hierarchy.js?v=ff7ee5c94e';
-import { subscribePosts } from './jetstream.js?v=ff7ee5c94e';
-import { makeLive } from './live.js?v=ff7ee5c94e';
-import { newsPosts } from './news.js?v=ff7ee5c94e';
-import { SnapshotClient } from './snapshot.js?v=ff7ee5c94e';
-import { makeVoice } from './voices.js?v=ff7ee5c94e';
-import { briefView } from './view.js?v=ff7ee5c94e';
+import { BskyClient } from './bsky.js?v=0774b46d5e';
+import { buildBrief } from './brief.js?v=0774b46d5e';
+import { DEMO_VOICES, demoFetch } from './demo.js?v=0774b46d5e';
+import { evidenceFor, gazetteerFrom } from './events.js?v=0774b46d5e';
+import { project } from './geo.js?v=0774b46d5e';
+import { makeHierarchy } from './hierarchy.js?v=0774b46d5e';
+import { subscribePosts } from './jetstream.js?v=0774b46d5e';
+import { makeLive } from './live.js?v=0774b46d5e';
+import { newsPosts } from './news.js?v=0774b46d5e';
+import { SnapshotClient } from './snapshot.js?v=0774b46d5e';
+import { makeVoice } from './voices.js?v=0774b46d5e';
+import { briefView } from './view.js?v=0774b46d5e';
 
 const SINCE_HOURS = { '6h': 6, '12h': 12, '24h': 24, '48h': 48, '7d': 168 };
 const CACHE_MS = 120_000;
 export const SNAPSHOT_URL = 'https://api.inthelooplive.com/snapshot.json';
+/** The live map's lighter copy: the last 25 hours, on-topic posts only (src/snapshot.js buildHome). */
+export const HOME_URL = SNAPSHOT_URL.replace(/snapshot\.json$/, 'home.json');
 
-/** The server's snapshot in front of Bluesky, unless the URL says ?direct=1. */
-export function makeClient({ search = globalThis.location?.search || '', url = SNAPSHOT_URL } = {}) {  const direct = new BskyClient();
+/**
+ * The server's snapshot in front of Bluesky, unless the URL says ?direct=1.
+ * `url` may be a list, tried in turn (the live map: home.json, then snapshot.json).
+ */
+export function makeClient({ search = globalThis.location?.search || '', url = SNAPSHOT_URL } = {}) {
+  const direct = new BskyClient();
   const q = new URLSearchParams(search);
   if (q.has('direct')) return direct;
   return new SnapshotClient({ url: q.get('snapshot') || url, fallback: direct });
@@ -193,7 +199,8 @@ function liveBase(base, demo, search) {
       voices: (Array.isArray(voicesSpec) ? voicesSpec : voicesSpec.voices).map(makeVoice),
       maps,
       ensureMap: mapLoader(base, maps.views),
-      client: demo ? new BskyClient({ fetchImpl: demoFetch() }) : makeClient({ search }),
+      // The map only looks back 24 hours: home.json first, the full snapshot if that's missing.
+      client: demo ? new BskyClient({ fetchImpl: demoFetch() }) : makeClient({ search, url: [HOME_URL, SNAPSHOT_URL] }),
     }));
     ready.catch(() => sharedLive.delete(key));
     sharedLive.set(key, ready);
