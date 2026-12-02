@@ -10,22 +10,22 @@
 // as the fallback (src/snapshot.js). Add ?direct=1 to the URL to skip the
 // server, or ?snapshot=<url> to try another one.
 
-import { BskyClient } from './bsky.js?v=7d2d594f9e';
-import { buildBrief } from './brief.js?v=7d2d594f9e';
-import { evidenceFor, gazetteerFrom } from './events.js?v=7d2d594f9e';
-import { project } from './geo.js?v=7d2d594f9e';
-import { makeHierarchy } from './hierarchy.js?v=7d2d594f9e';
-import { subscribePosts } from './jetstream.js?v=7d2d594f9e';
-import { makeLive } from './live.js?v=7d2d594f9e';
-import { newsPosts } from './news.js?v=7d2d594f9e';
-import * as shareCard from './share-card.js?v=7d2d594f9e';
-import { SnapshotClient } from './snapshot.js?v=7d2d594f9e';
-import { makeVoice } from './voices.js?v=7d2d594f9e';
-import { briefView } from './view.js?v=7d2d594f9e';
+import { BskyClient } from './bsky.js?v=227aa35b9e';
+import { buildBrief } from './brief.js?v=227aa35b9e';
+import { evidenceFor, gazetteerFrom } from './events.js?v=227aa35b9e';
+import { project } from './geo.js?v=227aa35b9e';
+import { makeHierarchy } from './hierarchy.js?v=227aa35b9e';
+import { subscribePosts } from './jetstream.js?v=227aa35b9e';
+import { makeLive } from './live.js?v=227aa35b9e';
+import { newsPosts } from './news.js?v=227aa35b9e';
+import * as shareCard from './share-card.js?v=227aa35b9e';
+import { SnapshotClient } from './snapshot.js?v=227aa35b9e';
+import { makeVoice } from './voices.js?v=227aa35b9e';
+import { briefView } from './view.js?v=227aa35b9e';
 
 // Sample data (?demo=1) is only fetched when asked for, not by every visitor
 // (project review B9).
-const demoData = () => import('./demo.js?v=7d2d594f9e');
+const demoData = () => import('./demo.js?v=227aa35b9e');
 
 const SINCE_HOURS = { '6h': 6, '12h': 12, '24h': 24, '48h': 48, '7d': 168 };
 const CACHE_MS = 120_000;
@@ -82,6 +82,32 @@ export function withHistory(view, doc) {
     return st ? { ...s, history: { id: st.id, firstSeen: st.firstSeen, lastSeen: st.lastSeen, status: st.status, events: st.events || [] } } : s;
   });
   return { ...view, stories, records: doc.records || {}, storiesAt: doc.generatedAt };
+}
+
+export const VIEWS_URL = SNAPSHOT_URL.replace(/snapshot\.json$/, 'views.json');
+const VIEWS_CACHE_MS = 60_000;
+let viewsCache = null;
+/**
+ * The server's views.json (every live map view, built after each poll,
+ * src/views.js), or null. Shared by the three segments and fetched at most
+ * once a minute. ?views=0 (or ?direct=1) skips it, so the page builds its own
+ * views; ?views=<url> tries another file.
+ */
+export function loadViews({ search = globalThis.location?.search || '', fetchImpl = globalThis.fetch } = {}) {
+  const q = new URLSearchParams(search);
+  if (q.get('views') === '0' || (q.has('direct') && !q.has('views'))) return Promise.resolve(null);
+  if (viewsCache && Date.now() - viewsCache.at < VIEWS_CACHE_MS) return viewsCache.value;
+  const url = q.get('views') || (q.get('snapshot') ? q.get('snapshot').replace(/snapshot\.json(\?.*)?$/, 'views.json') : VIEWS_URL);
+  const value = (async () => {
+    try {
+      const res = await fetchImpl(url, { cache: 'no-cache', signal: AbortSignal.timeout(8_000) });
+      return res.ok ? await res.json() : null;
+    } catch {
+      return null;
+    }
+  })();
+  viewsCache = { at: Date.now(), value };
+  return value;
 }
 
 export const EVENTS_URL = SNAPSHOT_URL.replace(/snapshot\.json$/, 'events.json');
@@ -255,6 +281,8 @@ export async function initLive({ base = '.', node = 'geopolitics', demo = false,
     voices: demo ? demoVoices : voices,
     node: hierarchy.nodes.has(node) ? node : 'geopolitics',
     loadNews: demo ? async () => null : () => loadNews(base, client),
+    // The views built on our server (views.json); the page builds its own if they're missing or old.
+    loadViews: demo ? null : () => loadViews({ search }),
   });
   // Free event data (events.json): kept here and refreshed every 10 minutes;
   // `annotate` adds evidence to the stories on a map view as it is drawn.

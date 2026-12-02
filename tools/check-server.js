@@ -20,10 +20,11 @@ const BASE = 'https://api.inthelooplive.com';
 const MIN = 60_000;
 
 // How old each file may get. The worker writes snapshot.json every few
-// minutes (and within 30 s of a live post), stories.json after each 10-minute
+// minutes (and within 30 s of a live post), views.json after each poll, stories.json after each 10-minute
 // news run, events.json every 30 minutes (scripts/worker.js).
 export const FILES = [
   { name: 'snapshot.json', maxAgeMin: 20, what: 'posts and articles the site shows' },
+  { name: 'views.json', maxAgeMin: 20, what: 'the live map, built on the server' },
   { name: 'stories.json', maxAgeMin: 45, what: 'storylines over days' },
   { name: 'events.json', maxAgeMin: 90, what: 'travel advice, fires, quakes' },
 ];

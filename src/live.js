@@ -6,12 +6,13 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=7d2d594f9e';
-import { KEEP_PER_VOICE } from './snapshot.js?v=7d2d594f9e';
-import { rankPosts } from './rank.js?v=7d2d594f9e';
-import { buildStorylines } from './storylines.js?v=7d2d594f9e';
-import { byDid } from './voices.js?v=7d2d594f9e';
-import { conflictOfNode, roleOf } from './credibility.js?v=7d2d594f9e';
+import { buildBrief } from './brief.js?v=227aa35b9e';
+import { KEEP_PER_VOICE } from './snapshot.js?v=227aa35b9e';
+import { rankPosts } from './rank.js?v=227aa35b9e';
+import { buildStorylines } from './storylines.js?v=227aa35b9e';
+import { byDid, voicesFor } from './voices.js?v=227aa35b9e';
+import { servedSegment, viewOf, windowKey } from './views.js?v=227aa35b9e';
+import { conflictOfNode, roleOf } from './credibility.js?v=227aa35b9e';
 
 const HOUR = 3_600_000;
 
@@ -149,7 +150,7 @@ function postLine(p, h) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=7d2d594f9e').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=227aa35b9e').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -698,6 +699,32 @@ export function worldView({ posts, hierarchy: h, node, now, windowHours = 1, loo
 }
 
 /**
+ * A view built on the server (views.json) with the posts that reached the
+ * page live since then added on top: each one goes to the top of the feed and
+ * counts towards its bubble, so it shows and flashes at once. The stories
+ * themselves are regrouped by the server's next views (every 3 minutes).
+ * `view` is left as it is.
+ */
+export function overlayLive(view, posts, { hierarchy: h, node, world, since, now = new Date() }) {
+  const t = now.getTime();
+  const scope = new Set([node, ...h.descendants(node)]);
+  const regionOf = (topicId) => regionsOf(h, node).find((r) => r === topicId || h.descendants(r).includes(topicId)) || null;
+  const known = new Set(view.feed.map((p) => p.uri));
+  const added = posts
+    .filter((p) => !known.has(p.uri) && scope.has(p.topicId) && Date.parse(p.createdAt) > since && Date.parse(p.createdAt) <= t + 5 * 60_000)
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+  if (!added.length) return view;
+  const lines = added.map((p) => ({ ...postLine(p, h), area: world ? regionOf(p.topicId) : childOf(h, p.topicId, node) }));
+  const areas = view.areas.map((a) => {
+    const mine = lines.filter((p) => p.area === a.id);
+    if (!mine.length) return a;
+    const latest = [a.latest, ...mine.map((p) => p.at)].filter(Boolean).sort().at(-1);
+    return { ...a, count: a.count + mine.length, latest, status: a.status === 'quiet' ? 'reported' : a.status };
+  });
+  return { ...view, areas, feed: [...lines, ...view.feed].slice(0, 30) };
+}
+
+/**
  * A pause for long loops: after about 30 ms of work it waits for the next
  * turn of the event loop, so a browser can draw and answer taps while a
  * day of posts is matched (one long task froze phones for seconds).
@@ -714,12 +741,12 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=7d2d594f9e').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=7d2d594f9e').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=7d2d594f9e').Voice[]} o.voices
+ * @param {import('./bsky.js?v=227aa35b9e').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=227aa35b9e').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=227aa35b9e').Voice[]} o.voices
  * @param {string} o.node
  */
-export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null }) {
+export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null }) {
   let posts = [];
   let voiceIndex = new Map();
   let meta = { voices: 0, articles: 0, outlets: 0, newsUpdatedAt: null, missingVoices: [], errors: [] };
@@ -727,10 +754,52 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
   // Each post's topic matches, kept between reloads: the 10-minute reload
   // only has to match the posts that are new since the last one.
   const matches = new Map();
+  // The server's views for this segment (src/views.js), while they are fresh:
+  // then the page needs neither the day's posts nor the grouping, only the
+  // posts that arrive live. null: the page builds its own views.
+  let served = null;
+  let fullAt = 0;
+  // A full reload builds every view on this device; with the server's views
+  // in use it isn't needed, and without them once every 10 minutes is enough.
+  const FULL_EVERY_MS = 9 * 60_000;
+  const recentLive = (now) => posts.filter((p) => p.source === 'live' && Date.parse(p.createdAt) >= now - lookbackHours * HOUR);
 
   return {
-    /** Full reload from Bluesky (author feeds of every voice). */
-    async load(now = new Date()) {
+    /**
+     * Load the day: the server's views when they are fresh (views.json),
+     * otherwise the posts themselves (snapshot or Bluesky), at most once
+     * every 9 minutes unless `force`.
+     */
+    async load(now = new Date(), { force = false } = {}) {
+      if (loadViews) {
+        let doc = null;
+        try {
+          doc = await loadViews();
+        } catch {
+          doc = null;
+        }
+        const seg = servedSegment(doc, node, now);
+        if (seg) {
+          served = seg;
+          fullAt = 0; // if the views go stale, the next load is a full one
+          // Jetstream needs the voices' DIDs: views.json carries them (the snapshot's profiles).
+          if (!voiceIndex.size) {
+            const known = new Map((doc.profiles || []).map((p) => [String(p.handle).toLowerCase(), p]));
+            voiceIndex = byDid(voicesFor(voices, h, node).map((v) => {
+              const p = v.did ? null : known.get(String(v.handle).toLowerCase());
+              return v.did || p ? { ...v, did: v.did || p.did, verified: Boolean(p?.verified) } : v;
+            }));
+          }
+          // Keep only what arrived live; the day's posts are in the views.
+          posts = recentLive(now);
+          const any = viewOf(seg, 'world', '1h');
+          if (any) meta = { ...meta, voices: any.voices, articles: any.articles, outlets: any.outlets, newsUpdatedAt: any.newsUpdatedAt, missingVoices: any.missingVoices || [], errors: [] };
+          return;
+        }
+        served = null;
+      }
+      if (loadViews && !force && fullAt && now - fullAt < FULL_EVERY_MS) return;
+      fullAt = now.getTime();
       let news = null;
       const newsErrors = [];
       try {
@@ -756,7 +825,7 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
       // Posts that arrived live and the reload didn't bring back: kept while
       // they are inside the look-back window (a tab left open for days drops them).
       const known = new Set(brief.posts.map((q) => q.uri));
-      const live = posts.filter((p) => p.source === 'live' && !known.has(p.uri) && Date.parse(p.createdAt) >= now - lookbackHours * HOUR);
+      const live = recentLive(now).filter((p) => !known.has(p.uri));
       posts = [...brief.posts, ...live];
       const articles = brief.posts.filter((p) => p.source === 'news');
       meta = {
@@ -768,6 +837,8 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
         errors: [...newsErrors, ...brief.errors],
       };
     },
+    /** True while the views come from the server (views.json). */
+    served: () => Boolean(served),
     /** DIDs to ask Jetstream for. */
     dids: () => [...voiceIndex.keys()],
     /** A post from Jetstream. Returns true if it's on topic and was added. */
@@ -794,6 +865,7 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
     home: () => h.get(node).map || 'world',
     /** The day's biggest stories under the segment (three, or `n`), one per place, for the guided tour and "Today's loop". */
     tour: ({ now = new Date(), n = 3 } = {}) => {
+      if (served?.tour) return served.tour.slice(0, n);
       const seen = new Set();
       return regionSummary({ posts, hierarchy: h, node, now, lookbackHours, topN: n * 3 }).top
         .filter((x) => x.topicId && x.topicId !== node && !seen.has(x.topicId) && seen.add(x.topicId))
@@ -815,6 +887,12 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
       // A segment with its own map (US politics) shows its own children at
       // home; Geopolitics shows one bubble per region on the world map.
       const home = world && h.get(node).map;
+      // Built on the server: draw it, with the posts that came in live since.
+      const ready = served && viewOf(served, world ? 'world' : region, windowKey(windowHours));
+      // Live posts from up to 5 minutes before the views were built may not be
+      // in them yet (the server builds them after each 3-minute poll); one that
+      // is will be in the feed, which overlayLive checks.
+      if (ready) return overlayLive(ready, posts, { hierarchy: h, node: world ? node : region, world: world && !home, since: Date.parse(served.generatedAt) - 5 * 60_000, now });
       const v = world && !home ? worldView({ ...args, node }) : liveView({ ...args, node: world ? node : region });
       const summary = world && !home ? null : regionSummary({ posts, hierarchy: h, node: world ? node : region, now, lookbackHours });
       // Breaking and hot news anywhere we follow (the live pill), and which bubbles

@@ -692,7 +692,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=7d2d594f9e').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=227aa35b9e').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2730,10 +2730,13 @@
       });
       setInterval(refresh, 60_000); // keep "x min ago" and the window current
       let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
-      setInterval(async () => { // full reload: engagement counts, missed posts
+      // Reload: the server's new views every 3 minutes (views.json), or, when the
+      // page builds its own, the day's posts every 10 (engagement counts, missed posts).
+      setInterval(async () => {
         const api = state.api, entry = segData[SEG_KEY || ''];
-        try { await api.live.load(); if (entry) entry.loadedAt = Date.now(); if (state.api === api) { follow(); refresh(); } } catch {}
-      }, 10 * 60_000);
+        const dids = api.live.dids().join();
+        try { await api.live.load(); if (entry) entry.loadedAt = Date.now(); if (state.api === api) { if (api.live.dids().join() !== dids) follow(); refresh(); } } catch {}
+      }, 3 * 60_000);
     } catch (err) {
       document.getElementById('app').innerHTML = `<p class="loading">Could not load the live map: ${esc(err.message)}</p>`;
     }
