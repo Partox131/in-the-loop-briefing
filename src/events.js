@@ -21,6 +21,16 @@
 //   Deaths          UCDP candidate events (CC BY 4.0, cite Hegre et al. 2020):
 //                   deaths in organised violence per region per month, about
 //                   a month behind. Backgrounders only, never Breaking or Hot.
+//   Internet        IODA (Georgia Tech, free public API): how many of a
+//                   country's networks answer pings, against its last week.
+//                   A sudden fall is a blackout or a big cut (2 Dec 2026, Amir,
+//                   from the OSIRIS review).
+//   Flights         adsb.lol (ODbL 1.0): planes seen over a country each
+//                   hour, against the same hour on other days. An emptied sky
+//                   is a closed airspace. No coverage over Iran, Iraq, Russia.
+//   Ship transits   IMF PortWatch (IMF data terms: free reuse with credit):
+//                   ships a day through Hormuz, Bab el-Mandeb, Suez and other
+//                   straits, about 3 days behind, against a year earlier.
 //
 // Parsing and matching only, so the same code runs on the server
 // (scripts/events.js writes events.json) and in the pages, with no network.
@@ -69,6 +79,21 @@ export const COUNTRIES = [
   { name: 'South Korea', region: 'east-asia', us: ['South Korea', 'Korea, South', 'Republic of Korea'], uk: 'south-korea', terms: ['south korea', 'seoul'] },
   { name: 'North Korea', region: 'east-asia', us: ['North Korea', 'Korea, North', 'Democratic People'], uk: 'north-korea', terms: ['north korea', 'pyongyang'] },
 ];
+
+// ISO codes (IODA) and a point near the capital for map badges.
+const COUNTRY_GEO = {
+  Iran: ['IR', 51.39, 35.69], Israel: ['IL', 34.78, 32.08], Palestine: ['PS', 34.45, 31.5], Lebanon: ['LB', 35.5, 33.89], Iraq: ['IQ', 44.37, 33.31],
+  Syria: ['SY', 36.29, 33.51], Yemen: ['YE', 44.21, 15.35], Bahrain: ['BH', 50.58, 26.22], Kuwait: ['KW', 47.98, 29.37], Qatar: ['QA', 51.53, 25.29],
+  'United Arab Emirates': ['AE', 54.37, 24.45], 'Saudi Arabia': ['SA', 46.72, 24.69], Jordan: ['JO', 35.93, 31.95], Oman: ['OM', 58.41, 23.59],
+  Ukraine: ['UA', 30.52, 50.45], Russia: ['RU', 37.62, 55.75], Poland: ['PL', 21.01, 52.23], Lithuania: ['LT', 25.28, 54.69], Latvia: ['LV', 24.11, 56.95],
+  Estonia: ['EE', 24.75, 59.44], Finland: ['FI', 24.94, 60.17], Belarus: ['BY', 27.56, 53.9], Romania: ['RO', 26.1, 44.43], Moldova: ['MD', 28.86, 47.01],
+  China: ['CN', 116.4, 39.9], Taiwan: ['TW', 121.56, 25.04], Philippines: ['PH', 120.98, 14.6], Japan: ['JP', 139.69, 35.69], Vietnam: ['VN', 105.85, 21.03],
+  'South Korea': ['KR', 126.98, 37.57], 'North Korea': ['KP', 125.75, 39.02],
+};
+for (const c of COUNTRIES) {
+  const g = COUNTRY_GEO[c.name];
+  if (g) [c.iso, c.lon, c.lat] = g;
+}
 
 export const US_LEVELS = { 1: 'Exercise normal precautions', 2: 'Exercise increased caution', 3: 'Reconsider travel', 4: 'Do not travel' };
 // The FCDO has no numbered levels; we rank what it says, worst first.
@@ -271,6 +296,185 @@ export const SEAS = [
 ];
 const SHIP = /\b(ships?|vessels?|tankers?|cargo|freighters?|carriers?|merchant|maritime|shipping|crew|UKMTO|hijack\w*|board(?:ed|ing)|seiz(?:ed|ure)|mines?)\b/i;
 
+// ----------------------------------------------------------- internet (IODA)
+
+// Signals we read: networks answering pings (active probing), and networks
+// announced in BGP routing. Google traffic swings with the time of day, so
+// it is left out.
+export const IODA_SIGNALS = { 'ping-slash24': 0.2, bgp: 0.1 };
+const median = (xs) => {
+  const v = xs.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!v.length) return null;
+  const m = v.length >> 1;
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+};
+
+/**
+ * One country's IODA signals (api /v2/signals/raw/country/<ISO>, a week): for
+ * each signal, its usual level (median over the week, leaving out the last
+ * 2 hours), its level now (median of the last 3 readings) and the drop.
+ * `since` is when the signal last went below the drop threshold.
+ */
+export function parseIoda(doc, { now = Date.now() } = {}) {
+  const out = {};
+  for (const x of (doc?.data || []).flat()) {
+    const thr = IODA_SIGNALS[x?.datasource];
+    if (thr == null || !Array.isArray(x.values) || !x.step) continue;
+    const pts = x.values.map((v, i) => ({ t: (x.from + i * x.step) * 1000, v: typeof v === 'number' ? v : null })).filter((p) => p.v != null && p.t <= now);
+    if (pts.length < 12) continue;
+    const usual = median(pts.filter((p) => p.t < now - 2 * HOUR).map((p) => p.v));
+    const last = pts.slice(-3);
+    const cur = median(last.map((p) => p.v));
+    if (!usual || cur == null || now - last.at(-1).t > 3 * HOUR) continue;
+    const drop = Math.max(0, 1 - cur / usual);
+    let since = null;
+    if (drop >= thr) {
+      let i = pts.length - 1;
+      while (i > 0 && pts[i - 1].v < usual * (1 - thr)) i--;
+      since = new Date(pts[i].t).toISOString();
+    }
+    out[x.datasource] = { usual: Math.round(usual), now: Math.round(cur), drop: Math.round(drop * 100) / 100, at: new Date(last.at(-1).t).toISOString(), since };
+  }
+  return out;
+}
+
+/** Is a country's internet down? The worst signal past its threshold, or null. */
+export function outageOf(signals) {
+  let worst = null;
+  for (const [k, sig] of Object.entries(signals || {})) {
+    // Tiny networks swing too much to read (a handful of answering blocks).
+    if (k === 'ping-slash24' && sig.usual < 50) continue;
+    if (sig.drop >= IODA_SIGNALS[k] && (!worst || sig.drop > worst.drop)) worst = { signal: k, ...sig };
+  }
+  return worst;
+}
+
+/**
+ * Keep a list of outages: one per country while it lasts. `current` maps a
+ * country name to outageOf(...) or null. Closed outages stay 7 days.
+ */
+export function updateOutages(list = [], current = {}, { now = new Date() } = {}) {
+  const out = list.filter((o) => !o.end || now - Date.parse(o.end) < 7 * 24 * HOUR).map((o) => ({ ...o }));
+  for (const c of COUNTRIES) {
+    if (!(c.name in current)) continue;
+    const cur = current[c.name];
+    const open = out.find((o) => o.country === c.name && !o.end);
+    if (cur) {
+      const pct = Math.round(cur.drop * 100);
+      if (open) Object.assign(open, { pct, worst: Math.max(open.worst, pct), signal: cur.signal, at: now.toISOString() });
+      else out.unshift({ country: c.name, iso: c.iso, region: c.region, lon: c.lon, lat: c.lat, start: cur.since || now.toISOString(), end: null, pct, worst: pct, signal: cur.signal, at: now.toISOString() });
+    } else if (open) open.end = now.toISOString();
+  }
+  return out;
+}
+
+// -------------------------------------------------------------- flights (adsb.lol)
+
+// Where adsb.lol's receivers see planes (checked 2 Dec 2026): none over Iran,
+// Iraq or Russia, and Ukraine's sky is closed. Radius in nautical miles (max 250).
+export const AIR_POINTS = [
+  { country: 'Israel', lat: 32.0, lon: 34.9, nm: 80 },
+  { country: 'Lebanon', lat: 33.85, lon: 35.85, nm: 60 },
+  { country: 'Jordan', lat: 31.6, lon: 36.3, nm: 100 },
+  { country: 'United Arab Emirates', lat: 24.6, lon: 54.8, nm: 120 },
+  { country: 'Qatar', lat: 25.6, lon: 51.0, nm: 80 },
+  { country: 'Kuwait', lat: 29.3, lon: 47.8, nm: 60 },
+  { country: 'Poland', lat: 52.1, lon: 19.4, nm: 200 },
+  { country: 'Lithuania', lat: 55.2, lon: 24.0, nm: 100 },
+  { country: 'Latvia', lat: 56.9, lon: 24.6, nm: 80 },
+  { country: 'Estonia', lat: 58.8, lon: 25.5, nm: 80 },
+  { country: 'Finland', lat: 61.5, lon: 25.5, nm: 150 },
+  { country: 'Romania', lat: 45.6, lon: 25.0, nm: 150 },
+  { country: 'Moldova', lat: 47.0, lon: 28.8, nm: 60 },
+  { country: 'Taiwan', lat: 23.8, lon: 121.0, nm: 120 },
+  { country: 'South Korea', lat: 36.5, lon: 127.8, nm: 120 },
+];
+
+/** Planes in the air in an adsb.lol answer ({ ac: [...] }), seen in the last minute. */
+export function countAircraft(doc) {
+  return (doc?.ac || []).filter((a) => a.alt_baro !== 'ground' && (a.seen == null || a.seen < 60)).length;
+}
+
+/** Military aircraft (adsb.lol /v2/mil) per region box. */
+export function militaryByRegion(doc, boxes = REGION_BOXES) {
+  const out = Object.fromEntries(Object.keys(boxes).map((k) => [k, 0]));
+  for (const a of doc?.ac || []) {
+    if (a.alt_baro === 'ground' || !Number.isFinite(a.lat) || !Number.isFinite(a.lon)) continue;
+    const r = regionAt(a.lon, a.lat, boxes);
+    if (r) out[r]++;
+  }
+  return out;
+}
+
+/**
+ * The usual number of planes over a point at this hour: the median of the
+ * readings within an hour of the same time of day on earlier days (at least
+ * 3), or null.
+ */
+export function usualAir(history = [], now = new Date()) {
+  const h = now.getUTCHours();
+  const same = history.filter((x) => now - Date.parse(x.at) > 20 * HOUR && Math.min(Math.abs(new Date(x.at).getUTCHours() - h), 24 - Math.abs(new Date(x.at).getUTCHours() - h)) <= 1).map((x) => x.n);
+  return same.length >= 3 ? median(same) : null;
+}
+
+/** An emptied sky: few planes where there are usually many. */
+export const airEmpty = (n, usual) => usual != null && usual >= 12 && n <= usual * 0.35;
+
+/** Like updateOutages, for emptied skies. `current` maps a country to { n, usual }. */
+export function updateAirspace(list = [], current = {}, { now = new Date() } = {}) {
+  const out = list.filter((o) => !o.end || now - Date.parse(o.end) < 7 * 24 * HOUR).map((o) => ({ ...o }));
+  for (const [country, { n, usual }] of Object.entries(current)) {
+    const open = out.find((o) => o.country === country && !o.end);
+    const c = COUNTRIES.find((x) => x.name === country);
+    const p = AIR_POINTS.find((x) => x.country === country);
+    if (airEmpty(n, usual)) {
+      if (open) Object.assign(open, { n, usual, low: Math.min(open.low, n), at: now.toISOString() });
+      else out.unshift({ country, region: c?.region || null, lon: p?.lon ?? c?.lon, lat: p?.lat ?? c?.lat, start: now.toISOString(), end: null, n, usual, low: n, at: now.toISOString() });
+    } else if (open && usual != null && n > usual * 0.5) open.end = now.toISOString();
+  }
+  return out;
+}
+
+// ------------------------------------------------------ ship transits (PortWatch)
+
+// IMF PortWatch chokepoints we follow (portid in its Daily_Chokepoints_Data).
+export const CHOKEPOINTS = [
+  { id: 'chokepoint6', name: 'Strait of Hormuz', short: 'Hormuz', region: 'middle-east', lon: 56.4, lat: 26.6, terms: ['Hormuz'] },
+  { id: 'chokepoint4', name: 'Bab el-Mandeb', short: 'Bab el-Mandeb', region: 'middle-east', lon: 43.3, lat: 12.6, terms: ['Bab el-Mandeb', 'Bab al-Mandab', 'Red Sea'] },
+  { id: 'chokepoint1', name: 'Suez Canal', short: 'Suez', region: 'middle-east', lon: 32.35, lat: 30.6, terms: ['Suez'] },
+  { id: 'chokepoint3', name: 'Bosporus', short: 'Bosporus', region: 'eastern-europe', lon: 29.05, lat: 41.1, terms: ['Bosporus', 'Bosphorus', 'Turkish Straits'] },
+  { id: 'chokepoint28', name: 'Kerch Strait', short: 'Kerch', region: 'eastern-europe', lon: 36.6, lat: 45.3, terms: ['Kerch'] },
+  { id: 'chokepoint11', name: 'Taiwan Strait', short: 'Taiwan Strait', region: 'east-asia', lon: 119.8, lat: 24.3, terms: ['Taiwan Strait'] },
+  { id: 'chokepoint14', name: 'Luzon Strait', short: 'Luzon', region: 'east-asia', lon: 121.3, lat: 20.6, terms: ['Luzon Strait', 'Bashi Channel'] },
+];
+
+/**
+ * PortWatch rows ({ attributes: { portid, date, n_total, n_tanker } }) for the
+ * last weeks and the same week a year earlier, into one line per chokepoint:
+ * ships a day over the latest 7 days, the same 7 days a year before, and the
+ * 28 days before the latest week.
+ */
+export function chokepointStats(recent = [], yearAgo = []) {
+  const rows = (fs) => (fs || []).map((f) => f.attributes || f).filter((a) => a && a.portid && a.date);
+  const avg = (xs, k = 'n_total') => (xs.length ? Math.round((xs.reduce((s, x) => s + (Number(x[k]) || 0), 0) / xs.length) * 10) / 10 : null);
+  const r = rows(recent), y = rows(yearAgo);
+  const out = {};
+  for (const c of CHOKEPOINTS) {
+    const mine = r.filter((a) => a.portid === c.id).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    if (!mine.length) continue;
+    const latest = String(mine[0].date).slice(0, 10);
+    const week = mine.slice(0, 7), before = mine.slice(7, 35);
+    const ya = y.filter((a) => a.portid === c.id);
+    const perDay = avg(week), year = avg(ya);
+    out[c.id] = {
+      name: c.name, short: c.short, region: c.region, lon: c.lon, lat: c.lat, latest,
+      perDay, tankers: avg(week, 'n_tanker'), yearAgo: year, before: avg(before),
+      change: year ? Math.round((perDay / year - 1) * 100) : null,
+    };
+  }
+  return out;
+}
+
 // ------------------------------------------------------------------------ fires
 
 /** Read a CSV (quoted fields allowed) into objects keyed by the header row. */
@@ -399,6 +603,10 @@ export function ucdpMonthly(rows) {
 
 const STRIKE = /\b(strikes?|struck|drones?|missiles?|explosions?|blasts?|fires?|ablaze|burn(?:s|ing|ed)?|attack(?:s|ed)?|hit|shelling|bomb(?:s|ed|ing)?|refinery|depot)\b/i;
 const BLAST = /\b(explosions?|blasts?|nuclear test|earthquake|tremor|seismic)\b/i;
+const NET = /\b(internet|blackout|connectivity|online|offline|telecoms?|telecommunications|communications?|mobile data|cut off|shutdown)\b/i;
+const AIR = /\b(airspace|flights?|airports?|airlines?|planes?|aircraft|aviation|air traffic|Ben Gurion|NOTAMs?)\b/i;
+const fmtDay = (n) => (n >= 10 ? String(Math.round(n)) : String(Math.round(n * 10) / 10));
+const dayText = (d) => { const t = new Date(`${d}T00:00:00Z`); return Number.isFinite(t.getTime()) ? `${t.getUTCDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][t.getUTCMonth()]}` : d; };
 
 // Places worth a fire check that aren't map spots: refineries, ports, bases.
 export const FIRE_PLACES = [
@@ -455,6 +663,14 @@ const agoText = (ms) => {
  *            sea area the story names (stories about ships or shipping)
  *   advice   the US or UK changed travel advice for a country the story names,
  *            within 12 h of its first report (not every story on that country for days)
+ *   internet IODA saw a country the story names lose much of its internet, the
+ *            outage starting from 12 h before the first report to 24 h after
+ *            (or still going, for stories about the internet itself)
+ *   air      planes over a country the story names fell to a third of usual,
+ *            from 6 h before the first report to 12 h after (strike and
+ *            airspace stories; or still empty, for airspace stories)
+ *   transit  ships through a strait the story names are a quarter or more
+ *            above or below a year earlier (IMF PortWatch, days behind)
  *
  * A side's claim with a fire at the place becomes "reported", never confirmed.
  */
@@ -496,6 +712,41 @@ export function evidenceFor(story, events, gazetteer = []) {
     for (const ch of events.changes) {
       const t = Date.parse(ch.at);
       if (names.has(ch.country) && Math.abs(t - t0) <= 12 * HOUR) out.push({ kind: 'advice', at: ch.at, text: ch.text, source: ch.by === 'US' ? 'U.S. Department of State' : 'UK Foreign Office', url: ch.url, raised: ch.raised });
+    }
+  }
+  const t1 = Date.parse(story.lastSeen) || t0;
+  const inText = countriesIn(text);
+  const hhmm = (iso) => `${new Date(iso).toISOString().slice(11, 16)} UTC`;
+  if (events.outages?.length && inText.length) {
+    const aboutNet = NET.test(text);
+    for (const o of events.outages) {
+      const c = inText.find((x) => x.name === o.country);
+      if (!c) continue;
+      const st = Date.parse(o.start), en = o.end ? Date.parse(o.end) : Infinity;
+      const fresh = st >= t0 - 12 * HOUR && st <= t0 + 24 * HOUR;
+      const during = aboutNet && st <= t1 && en >= t0;
+      if (!fresh && !during) continue;
+      out.push({ kind: 'internet', at: o.start, country: o.country, pct: o.worst, text: `IODA saw ${o.country}'s internet fall ${o.worst}% below its usual level from ${hhmm(o.start)}${fresh ? `, ${agoText(st - t0)} the first report` : ''}${o.end ? `, back by ${hhmm(o.end)}` : ''}`, source: 'IODA, Georgia Tech', url: `https://ioda.inetintel.cc.gatech.edu/country/${o.iso || c.iso}` });
+      break;
+    }
+  }
+  if (events.airspace?.length && inText.length && (AIR.test(text) || STRIKE.test(text))) {
+    for (const o of events.airspace) {
+      if (!inText.some((x) => x.name === o.country)) continue;
+      const st = Date.parse(o.start), en = o.end ? Date.parse(o.end) : Infinity;
+      const fresh = st >= t0 - 6 * HOUR && st <= t0 + 12 * HOUR;
+      if (!fresh && !(AIR.test(text) && st <= t1 && en >= t0)) continue;
+      const p = AIR_POINTS.find((x) => x.country === o.country);
+      out.push({ kind: 'air', at: o.start, country: o.country, text: `Planes seen over ${o.country} fell to ${o.low} from a usual ${o.usual} at that hour, from ${hhmm(o.start)}${fresh ? `, ${agoText(st - t0)} the first report` : ''}`, source: 'adsb.lol (ODbL)', url: p ? `https://adsb.lol/?lat=${p.lat}&lon=${p.lon}&zoom=7` : 'https://adsb.lol/' });
+      break;
+    }
+  }
+  if (events.transits) {
+    for (const c of CHOKEPOINTS) {
+      const x = events.transits[c.id];
+      if (!x || x.change == null || Math.abs(x.change) < 25 || !(x.yearAgo >= 5) || !c.terms.some((t) => new RegExp(`\\b${escRe(t)}\\b`, 'i').test(text))) continue;
+      out.push({ kind: 'transit', at: x.latest, text: `Ships through the ${x.name}: ${fmtDay(x.perDay)} a day in the week to ${dayText(x.latest)}, against ${fmtDay(x.yearAgo)} a year earlier (${x.change > 0 ? '+' : ''}${x.change}%)`, source: 'IMF PortWatch', url: 'https://portwatch.imf.org/' });
+      break;
     }
   }
   // A fire, or UKMTO recording an attack on a ship, makes a side's claim "reported", never confirmed.
