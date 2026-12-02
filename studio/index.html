@@ -71,6 +71,19 @@
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .signin { max-width: 420px; margin: 12vh auto 0; }
   .empty { text-align: center; color: var(--muted); padding: 24px 0; }
+  /* Auto-posted breaking and hot news (src/auto-post.js) */
+  .alerts h2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .al { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 6px; min-width: 0; }
+  .al .hl { font-weight: 600; overflow-wrap: anywhere; }
+  .al pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.45 var(--body); background: var(--bg); border-radius: 10px; padding: 10px 12px; }
+  .chip.held { background: var(--warn-bg); color: var(--warn); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 16px; }
+  .grid2 label, .opts label { display: flex; align-items: center; gap: 8px; font-size: 15px; cursor: pointer; }
+  .opts { display: flex; gap: 8px 18px; flex-wrap: wrap; }
+  .opts input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--loop); }
+  input[type=number] { width: 76px; font: 15px var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-variant-numeric: tabular-nums; }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+  legend { font-weight: 700; padding: 0; margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -127,7 +140,8 @@
       if (!j.ok) { app.innerHTML = `<p class="err">${esc(j.error || 'Could not load the drafts.')}</p>`; return; }
       S = j; render();
     } catch (e) { if (e.message !== 'signin') app.innerHTML = '<p class="err">Could not reach the server. Pull to refresh in a minute.</p>'; return; }
-    const busy = Object.values(S.sends).some((p) => Object.values(p).some((x) => x.status === 'sending'));
+    const busy = Object.values(S.sends).some((p) => Object.values(p).some((x) => x.status === 'sending'))
+      || (S.alerts?.items || []).some((a) => a.status === 'held' || Object.values(a.sends).some((x) => x.status === 'sending'));
     timer = setTimeout(load, busy ? 5000 : 60000);
   }
 
@@ -181,6 +195,7 @@
     const buf = a.buffer.connected ? ['x', 'tiktok', 'youtube'].map((c) => `${NAMES[c]}: ${a.buffer.channels[c] ? esc(a.buffer.channels[c]) : 'not in Buffer'}`).join(' · ') : '';
     app.innerHTML = `
       <header><div class="brand">in the loop <small>Studio</small></div><button class="quiet" id="out">Sign out</button></header>
+      ${alertsHtml()}
       <div><h1>${esc(day)}</h1><div class="meta">${esc(made)}</div></div>
       ${d.notes?.length ? `<section class="notes"><strong>Check before approving</strong><ul>${d.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></section>` : ''}
       ${posts || '<p class="empty">No drafts yet. They appear after the next routine run.</p>'}
@@ -206,6 +221,82 @@
       </details>`;
     document.getElementById('out').onclick = async () => { await api('/studio/logout', {}).catch(() => {}); setToken(null); signin(false); };
   }
+
+  // ---- Breaking news: what pushes and what posts on its own (Amir, 2 Dec 2026) ----
+  const ALERT_CH = ['bluesky', 'threads', 'x'];
+  let alOpen = false; // keep Settings open across refreshes
+  app.addEventListener('toggle', (ev) => { if (ev.target.matches?.('.alerts details')) alOpen = ev.target.open; }, true);
+  const STATUS = { held: ['held', 'Waiting'], sent: ['sent', 'Posted'], cancelled: ['off', 'Cancelled'], dropped: ['off', 'Dropped'], capped: ['off', 'Over the daily limit'], failed: ['failed', 'Failed'] };
+  const ago = (t) => { const m = Math.round((Date.now() - Date.parse(t)) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.floor(m / 60)} h ${m % 60} min ago`; };
+  function alertsHtml() {
+    if (!S.alerts) return '';
+    const st = S.alerts.settings, items = S.alerts.items;
+    const ck = (path, on, label) => `<label><input type="checkbox" data-set="${path}" ${on ? 'checked' : ''}>${label}</label>`;
+    const num = (path, v, label) => `<label><input type="number" min="0" data-set="${path}" value="${esc(v)}">${label}</label>`;
+    const rows = items.map((a) => {
+      const [cls, word] = STATUS[a.status] || ['off', a.status];
+      const left = Math.max(0, Math.ceil((Date.parse(a.dueAt) - Date.now()) / 60000));
+      const chans = Object.entries(a.sends).map(([c, x]) => `${NAMES[c]} ${chip(x, true)}`).join(' ');
+      return `<div class="al" data-alert="${esc(a.id)}">
+        <div class="row"><span class="chip ${cls}">${word}${a.status === 'held' ? ` · posts in ${left} min` : ''}</span><span class="when">${a.kind === 'hot' ? 'Hot' : 'Breaking'} · ${esc(a.item.areaLabel || '')} · ${ago(a.createdAt)}</span></div>
+        <div class="hl">${esc(a.item.headline)}</div>
+        ${a.status === 'held' || a.status === 'capped' ? `<pre>${esc(a.preview.bluesky.text)}</pre>` : ''}
+        ${chans ? `<div class="row">${chans}</div>` : ''}
+        ${a.note && !['held', 'capped'].includes(a.status) ? `<div class="muted">${esc(a.note)}</div>` : ''}
+        ${a.status === 'held' ? '<div class="actions"><button class="quiet" data-al="cancel">Cancel</button><button data-al="now">Post now</button></div>' : ''}
+        ${a.status === 'capped' ? '<div class="actions"><button class="quiet" data-al="now">Post it anyway</button></div>' : ''}
+      </div>`;
+    }).join('');
+    const where = ALERT_CH.filter((c) => st.channels[c] && S.ready[c]).map((c) => NAMES[c]);
+    return `<section class="card alerts" aria-labelledby="alh">
+      <h2 id="alh">Breaking news autopost <span class="chip ${st.autopost ? 'sent' : 'off'}">${st.autopost ? 'On' : 'Paused'}</span></h2>
+      <p class="muted" style="margin:0">Every Breaking and Hot story that pushes also posts to ${where.length ? where.join(', ') : 'no connected channel yet'} after a ${st.holdMinutes}-minute hold. Cancel it here before then.</p>
+      <div class="actions"><button class="${st.autopost ? 'quiet' : ''}" data-al="pause">${st.autopost ? 'Pause autopost' : 'Turn autopost on'}</button></div>
+      ${rows || '<p class="muted" style="margin:0">Nothing in the last 24 hours.</p>'}
+      <p class="err" id="alerr" role="status"></p>
+      <details ${alOpen ? 'open' : ''}><summary>Settings</summary>
+        <div style="display:grid;gap:14px;margin-top:12px">
+          <fieldset><legend>Push notifications</legend><div class="opts">${ck('breaking.push', st.breaking.push, 'Breaking')}${ck('hot.push', st.hot.push, 'Hot')}</div></fieldset>
+          <fieldset><legend>Post on socials</legend><div class="opts">${ck('breaking.post', st.breaking.post, 'Breaking')}${ck('hot.post', st.hot.post, 'Hot')}</div></fieldset>
+          <fieldset><legend>Channels</legend><div class="opts">${ALERT_CH.map((c) => ck(`channels.${c}`, st.channels[c], NAMES[c] + (S.ready[c] ? '' : ' (not connected)'))).join('')}</div></fieldset>
+          <fieldset><legend>Limits</legend><div class="grid2">
+            ${num('holdMinutes', st.holdMinutes, 'min hold before posting')}
+            ${num('gapMinutes', st.gapMinutes, 'min between posts (Breaking never waits)')}
+            ${num('hot.maxPerDay', st.hot.maxPerDay, 'Hot posts a day at most')}
+            ${num('maxPerDay', st.maxPerDay, 'posts a day at most, all kinds')}
+            ${num('maxAgeMinutes', st.maxAgeMinutes, 'min: skip stories older than this')}
+          </div></fieldset>
+          <div class="actions"><button data-al="save">Save settings</button><span class="muted" id="almsg" role="status"></span></div>
+        </div>
+      </details>
+    </section>`;
+  }
+  function readSettings() {
+    const st = structuredClone(S.alerts.settings);
+    document.querySelectorAll('[data-set]').forEach((i) => {
+      const path = i.dataset.set.split('.'); let o = st;
+      while (path.length > 1) o = o[path.shift()];
+      o[path[0]] = i.type === 'checkbox' ? i.checked : Number(i.value);
+    });
+    return st;
+  }
+  app.addEventListener('click', async (ev) => {
+    const b = ev.target.closest('[data-al]'); if (!b) return;
+    const act = b.dataset.al;
+    let j = null;
+    b.disabled = true;
+    if (act === 'save' || act === 'pause') {
+      const st = act === 'save' ? readSettings() : { ...S.alerts.settings, autopost: !S.alerts.settings.autopost };
+      j = await api('/studio/alerts/settings', { settings: st }).catch(() => null);
+      if (j?.ok && act === 'save') { S = j; render(); const m = document.getElementById('almsg'); if (m) m.textContent = 'Saved.'; return; }
+    } else {
+      j = await api(`/studio/alerts/${act === 'cancel' ? 'cancel' : 'now'}`, { id: b.closest('[data-alert]').dataset.alert }).catch(() => null);
+    }
+    if (j?.ok) { S = j; render(); clearTimeout(timer); timer = setTimeout(load, 4000); }
+    else { b.disabled = false; const m = document.getElementById('alerr'); if (m) m.textContent = j?.error || 'That did not work.'; }
+  });
+  // Don't redraw while the settings are being changed.
+  app.addEventListener('focusin', (ev) => { if (ev.target.closest('.alerts details')) { clearTimeout(timer); timer = setTimeout(load, 120000); } });
 
   app.addEventListener('input', (ev) => {
     const row = ev.target.closest('.ch'); if (!row) return;
