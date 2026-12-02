@@ -1863,6 +1863,70 @@
       "feeds": [
         "https://thenarwhal.ca/feed/"
       ]
+    },
+    {
+      "domain": "news.usni.org",
+      "name": "USNI News",
+      "affiliation": "USNI News",
+      "region": "US",
+      "topics": [
+        "geopolitics"
+      ],
+      "feeds": [
+        "https://news.usni.org/feed"
+      ]
+    },
+    {
+      "domain": "dailysabah.com",
+      "name": "Daily Sabah",
+      "affiliation": "Daily Sabah",
+      "region": "Turkey",
+      "stateAffiliated": true,
+      "country": "TR",
+      "topics": [
+        "geopolitics"
+      ],
+      "feeds": [
+        "https://www.dailysabah.com/rss/world"
+      ],
+      "note": "Privately owned (Turkuvaz) but government-aligned; labelled with Turkey's flag like Anadolu (Amir, 1 Dec 2026)"
+    },
+    {
+      "domain": "news.sky.com",
+      "name": "Sky News",
+      "affiliation": "Sky News",
+      "region": "UK",
+      "topics": [
+        "geopolitics"
+      ],
+      "feeds": [
+        "https://feeds.skynews.com/feeds/rss/world.xml"
+      ],
+      "note": "Its Bluesky account (news.sky.com) stopped posting on 16 Nov 2026, so RSS only"
+    },
+    {
+      "domain": "english.elpais.com",
+      "name": "El País",
+      "affiliation": "El País",
+      "region": "Spain",
+      "topics": [
+        "geopolitics"
+      ],
+      "feeds": [
+        "https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada"
+      ]
+    },
+    {
+      "domain": "ansa.it",
+      "name": "ANSA",
+      "affiliation": "ANSA",
+      "region": "Italy",
+      "topics": [
+        "geopolitics"
+      ],
+      "feeds": [
+        "https://www.ansa.it/english/news/english_nr_rss.xml"
+      ]
     }
   ],
   "telegram": {

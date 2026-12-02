@@ -13,6 +13,11 @@
 //   Earthquakes     USGS (public domain): quakes in our regions; USGS marks
 //                   explosions and nuclear tests, which we set next to
 //                   "explosion" or "nuclear test" stories.
+//   Shipping        UKMTO (UK Maritime Trade Operations, Royal Navy): attacks,
+//                   hijacks, boardings and warnings at sea, with coordinates,
+//                   around Hormuz, the Gulf, the Red Sea and the Gulf of Aden.
+//                   A neutral official record: a side's claim of an attack on a
+//                   ship that UKMTO also reports becomes "reported".
 //   Deaths          UCDP candidate events (CC BY 4.0, cite Hegre et al. 2020):
 //                   deaths in organised violence per region per month, about
 //                   a month behind. Backgrounders only, never Breaking or Hot.
@@ -219,6 +224,53 @@ export function parseQuakes(doc, { boxes = REGION_BOXES, minMag = 4.5, bigMag = 
   return out.sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
 }
 
+// --------------------------------------------------------------------- shipping
+
+// UKMTO incident types that record something done to a ship (not advisories).
+const SHIP_ACTS = /attack|hijack|board|explosion|incident|seiz|robbery|piracy|missile|drone|mine|fire/i;
+
+/**
+ * UKMTO's incident list (sccd.royalnavy.mod.uk/api/ukmto/all, as used by
+ * ukmto.org/recent-incidents): the last `days` of incidents, newest first.
+ */
+export function parseShipping(items, { days = 30, now = Date.now() } = {}) {
+  const out = [];
+  for (const x of Array.isArray(items) ? items : []) {
+    const lat = Number(x.locationLatitude), lon = Number(x.locationLongitude);
+    const at = Date.parse(x.utcDateOfIncident || x.utcDateCreated);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || !Number.isFinite(at) || now - at > days * 24 * HOUR) continue;
+    const type = String(x.incidentTypeName || 'Incident').trim();
+    const vessel = String(x.vesselType || '').trim();
+    out.push({
+      id: `ukmto-${x.incidentNumber ?? at}`,
+      number: x.incidentNumber ?? null,
+      type,
+      act: SHIP_ACTS.test(type),
+      place: String(x.place || '').trim(),
+      vessel: vessel === '.' ? '' : vessel,
+      at: new Date(at).toISOString(),
+      lat: Math.round(lat * 1000) / 1000,
+      lon: Math.round(lon * 1000) / 1000,
+      region: regionAt(lon, lat),
+      text: String(x.otherDetails || '').replace(/\s+/g, ' ').trim().slice(0, 400),
+      url: 'https://www.ukmto.org/recent-incidents',
+    });
+  }
+  return out.sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+}
+
+// Sea areas a shipping story names, with how far from each an incident still counts.
+export const SEAS = [
+  { name: 'Strait of Hormuz', terms: ['Hormuz'], lon: 56.4, lat: 26.6, km: 250 },
+  { name: 'Gulf of Oman', terms: ['Gulf of Oman', 'Fujairah', 'Muscat'], lon: 58, lat: 24.5, km: 350 },
+  { name: 'Persian Gulf', terms: ['Persian Gulf', 'Arabian Gulf', 'the Gulf'], lon: 51.5, lat: 27, km: 500 },
+  { name: 'Red Sea', terms: ['Red Sea', 'Hodeidah', 'Jeddah', 'Yanbu'], lon: 38.5, lat: 20, km: 900 },
+  { name: 'Bab el-Mandeb', terms: ['Bab el-Mandeb', 'Bab al-Mandab', 'Mocha'], lon: 43.3, lat: 12.6, km: 250 },
+  { name: 'Gulf of Aden', terms: ['Gulf of Aden', 'Aden'], lon: 48, lat: 12.5, km: 500 },
+  { name: 'Arabian Sea', terms: ['Arabian Sea', 'Somalia'], lon: 60, lat: 15, km: 1200 },
+];
+const SHIP = /\b(ships?|vessels?|tankers?|cargo|freighters?|carriers?|merchant|maritime|shipping|crew|UKMTO|hijack\w*|board(?:ed|ing)|seiz(?:ed|ure)|mines?)\b/i;
+
 // ------------------------------------------------------------------------ fires
 
 /** Read a CSV (quoted fields allowed) into objects keyed by the header row. */
@@ -399,6 +451,8 @@ const agoText = (ms) => {
  *            from 3 h before its first report to 24 h after (strike stories only)
  *   quake    USGS recorded a quake or blast within 150 km, 12 h either side
  *            (stories about explosions, blasts or a nuclear test)
+ *   ship     UKMTO recorded an incident at sea within 12 h either side, in a
+ *            sea area the story names (stories about ships or shipping)
  *   advice   the US or UK changed travel advice for a country the story names,
  *            within 12 h of its first report (not every story on that country for days)
  *
@@ -431,6 +485,12 @@ export function evidenceFor(story, events, gazetteer = []) {
       out.push({ kind: 'quake', at: q.at, lon: q.lon, lat: q.lat, mag: q.mag, type: q.type, text: `USGS recorded ${what} of magnitude ${q.mag}, ${q.place}${q.depth != null ? `, ${q.depth} km deep` : ''}`, source: 'USGS', url: q.url });
     }
   }
+  if (SHIP.test(text) && events.shipping?.length) {
+    const seas = SEAS.filter((sea) => sea.terms.some((t) => new RegExp(`\\b${escRe(t)}\\b`, 'i').test(text)));
+    const near = (x) => Math.abs(Date.parse(x.at) - t0) <= 12 * HOUR && seas.some((sea) => distanceKm(sea, x) <= sea.km);
+    const x = events.shipping.filter(near).sort((a, b) => b.act - a.act || Math.abs(Date.parse(a.at) - t0) - Math.abs(Date.parse(b.at) - t0))[0];
+    if (x) out.push({ kind: 'ship', at: x.at, lon: x.lon, lat: x.lat, act: x.act, text: `UKMTO recorded ${/^[aeiou]/i.test(x.type) ? 'an' : 'a'} ${x.type.toLowerCase()}${x.vessel ? ` involving a ${x.vessel.toLowerCase()}` : ''}${x.place ? `, ${x.place}` : ''}, ${agoText(Date.parse(x.at) - t0)} the first report`, source: 'UKMTO, Open Government Licence v3.0', url: x.url });
+  }
   if (events.changes?.length) {
     const names = new Set(countriesIn(text).map((c) => c.name));
     for (const ch of events.changes) {
@@ -438,7 +498,8 @@ export function evidenceFor(story, events, gazetteer = []) {
       if (names.has(ch.country) && Math.abs(t - t0) <= 12 * HOUR) out.push({ kind: 'advice', at: ch.at, text: ch.text, source: ch.by === 'US' ? 'U.S. Department of State' : 'UK Foreign Office', url: ch.url, raised: ch.raised });
     }
   }
-  const status = story.status === 'claimed' && out.some((e) => e.kind === 'fire') ? 'reported' : story.status;
+  // A fire, or UKMTO recording an attack on a ship, makes a side's claim "reported", never confirmed.
+  const status = story.status === 'claimed' && out.some((e) => e.kind === 'fire' || (e.kind === 'ship' && e.act)) ? 'reported' : story.status;
   return { evidence: out, status };
 }
 

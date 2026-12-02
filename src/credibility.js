@@ -14,7 +14,7 @@
 // outlet's feed, Bluesky account and Telegram channel count as one source.
 // Anything not listed is independent (tier 4 accounts are official).
 
-import { copyKeyOf, wireOf } from './copies.js?v=121cf28a47';
+import { copyKeyOf, wireOf } from './copies.js?v=cc11c940b3';
 
 /** Independence classes, most independent first. `short` is the label next to the source. */
 export const CLASSES = {
@@ -75,6 +75,8 @@ export const SOURCE_CLASS = {
   'Arab News': { independence: 'state-funded' },
   'The National': { independence: 'state-funded' },
   'Anadolu Agency': { independence: 'state-funded' },
+  // Privately owned but government-aligned; labelled like Anadolu (Amir, 1 Dec 2026).
+  'Daily Sabah': { independence: 'state-funded' },
   // Western and Asian state-funded outlets
   'France 24': { independence: 'state-funded' },
   'RFE/RL': { independence: 'state-funded' },
