@@ -692,7 +692,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=1fffff8c92').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=7def919ae2').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2635,9 +2635,10 @@
     return `<div class="tourcap" role="status" style="--dur:${STOP_MS}ms"><span class="tcap">Today in ${esc(SEG?.capital || '')} · ${t.i + 1} of ${t.list.length}</span><a class="th" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.headline)}</a><span class="tb"><button class="stop">Stop</button><button class="next">${t.i + 1 < t.list.length ? 'Next ›' : 'Finish'}</button></span><span class="tm"><span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span> ${who} · ${plural(x.posts, 'item')} · ${esc(x.place?.label || nodeLabel(x.topicId) || '')} · latest ${esc(ago(x.lastSeen))}</span><span class="bar2"><i></i></span></div>`;
   }
 
-  function refresh() {
+  // `v`: a view just worked out for the screen as it is, so it isn't done twice.
+  function refresh(v) {
     syncUrl();
-    const v = state.api.live.view({ now: new Date(), windowHours: HOURS[state.window], region: state.view });
+    v ??= state.api.live.view({ now: new Date(), windowHours: HOURS[state.window], region: state.view });
     state.data = state.api.annotate ? state.api.annotate(v) : v;
     render();
   }
@@ -2654,7 +2655,7 @@
         const v = api.live.view({ now: new Date(), windowHours: HOURS[state.window], region: state.view });
         const hit = v.feed.find((p) => p.uri === post.uri);
         if (hit?.area) state.flashes.add(hit.area);
-        refresh();
+        refresh(v);
       },
       onStatus: (s) => { state.conn = s.type; if (state.data) render(); },
     });

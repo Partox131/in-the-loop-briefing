@@ -60,7 +60,30 @@ export const BOOST = { name: 3, number: 2 };
  * capitalised mid-sentence (a name) or a number counts more. In a headline
  * written In Title Case every word is capitalised, so nothing is boosted.
  */
+// The map rebuilds storylines for each view from the same posts, so the same
+// texts are tokenised again and again (19% of its work on a real day, 2 Dec
+// 2026). Results are kept by text; callers only read them.
+const TOKEN_CACHE = new Map();
+const TOKEN_CACHE_MAX = 20_000;
+
 function tokensOf(text) {
+  const key = String(text || '');
+  const hit = TOKEN_CACHE.get(key);
+  if (hit) return hit;
+  const out = tokenize(key);
+  if (TOKEN_CACHE.size >= TOKEN_CACHE_MAX) TOKEN_CACHE.clear();
+  TOKEN_CACHE.set(key, out);
+  return out;
+}
+
+/** Does `raw` have nothing, or a sentence end, before position `i` (spaces skipped)? */
+function startsSentence(raw, i) {
+  let j = i - 1;
+  while (j >= 0 && /\s/.test(raw[j])) j--;
+  return j < 0 || /[.!?:;\n"“]/.test(raw[j]);
+}
+
+function tokenize(text) {
   const raw = String(text || '')
     .replace(/https?:\/\/\S+/g, ' ')
     .replace(/[#@]/g, ' ');
@@ -76,8 +99,7 @@ function tokensOf(text) {
     if (/^\d+$/.test(w) && (Number(w) < 3 || /^20\d\d$/.test(w))) continue;
     w = w.replace(/['’]s$/, '');
     w = DEMONYMS[w] || DEMONYMS[w.replace(/s$/, '')] || stem(w);
-    const before = raw.slice(0, m.index).trimEnd();
-    const sentenceStart = !before || /[.!?:;\n"“]$/.test(before);
+    const sentenceStart = startsSentence(raw, m.index);
     const boost = /\d/.test(w) ? BOOST.number : !titleCase && !sentenceStart && /^\p{Lu}/u.test(m[0]) ? BOOST.name : 1;
     out.push({ w, boost });
   }
@@ -172,14 +194,15 @@ function norm(v) {
   return Math.sqrt(s);
 }
 
-function cosine(a, b) {
+/** Cosine similarity; pass the vectors' lengths when already known (mergeSimilar keeps them). */
+function cosine(a, b, na = norm(a), nb = norm(b)) {
   if (a.size > b.size) [a, b] = [b, a];
   let dot = 0;
   for (const [k, x] of a) {
     const y = b.get(k);
     if (y) dot += x * y;
   }
-  const n = norm(a) * norm(b);
+  const n = na * nb;
   return n ? dot / n : 0;
 }
 
@@ -275,6 +298,34 @@ export const MATCH_DEFAULTS = {
  *   `matched` is true when text matching joined more than one group
  */
 export function mergeSimilar(groups, opts = {}) {
+  // The map works this out again every minute and for every view, mostly for
+  // the same posts: the same post objects in the same groups give the same
+  // answer, so the last few answers are kept (as group numbers).
+  const key = `${JSON.stringify(opts)}\n${groups.map((g) => g.map(idOf).join(',')).join(';')}`;
+  let hit = MERGE_CACHE.get(key);
+  if (hit) {
+    MERGE_CACHE.delete(key); // most recently used goes last
+    MERGE_CACHE.set(key, hit);
+  } else {
+    hit = merge(groups, opts);
+    MERGE_CACHE.set(key, hit);
+    if (MERGE_CACHE.size > 16) MERGE_CACHE.delete(MERGE_CACHE.keys().next().value);
+  }
+  return hit.map((s) => ({ posts: s.parts.flatMap((g) => groups[g]), matched: s.matched }));
+}
+
+// A number for each post object (posts are never changed once made, so the
+// same object means the same post).
+const POST_IDS = new WeakMap();
+let nextPostId = 0;
+const idOf = (p) => {
+  let id = POST_IDS.get(p);
+  if (id === undefined) POST_IDS.set(p, (id = nextPostId++));
+  return id;
+};
+const MERGE_CACHE = new Map();
+
+function merge(groups, opts) {
   const { threshold, sameSourceThreshold, minShared, windowHours } = { ...MATCH_DEFAULTS, ...opts };
   const all = groups.flat();
   const vecs = vectorize(all, opts);
@@ -282,7 +333,7 @@ export function mergeSimilar(groups, opts = {}) {
   const timeOf = (p) => Date.parse(p.createdAt) || 0;
 
   const sourceOf = (p) => p.voice?.affiliation || p.did;
-  const items = groups.map((posts) => {
+  const items = groups.map((posts, g) => {
     const v = new Map();
     const rare = new Set();
     const head = new Set();
@@ -299,19 +350,36 @@ export function mergeSimilar(groups, opts = {}) {
       for (const k of n.names) named.names.add(k);
       for (const k of n.words) named.words.add(k);
     }
-    return { posts, v, rare, head, named, sources: new Set(posts.map(sourceOf)), first: Math.min(...times), last: Math.max(...times) };
+    return { g, posts, v, len: norm(v), rare, head, named, sources: new Set(posts.map(sourceOf)), first: Math.min(...times), last: Math.max(...times) };
   });
   items.sort((a, b) => a.first - b.first);
 
   const window = windowHours * 3_600_000;
   const stories = [];
+  // Speed (project review, 2 Dec 2026: cosine was 35% of the map's work): a
+  // group can only join a storyline that shares at least one rare detail with
+  // one of its parts (the minShared check below), so look up those storylines
+  // through an index of rare details instead of comparing with every one.
+  // Candidates are visited in storyline order, so the result is the same.
+  const byRare = new Map(); // rare detail -> indexes of storylines with a part that has it
+  const index = (s) => { for (const k of s.parts.at(-1).rare) { if (!byRare.has(k)) byRare.set(k, new Set()); byRare.get(k).add(s.i); } };
   for (const it of items) {
     let best = null;
     let bestSim = threshold;
     if (it.v.size) {
-      for (const s of stories) {
+      let cand;
+      if (minShared > 0) {
+        // How many of its rare details each storyline has: fewer than
+        // minShared can't pass the check below (sharedDetails never counts
+        // more than the details both have).
+        const count = new Map();
+        for (const k of it.rare) for (const i of byRare.get(k) || []) count.set(i, (count.get(i) || 0) + 1);
+        cand = [...count].filter(([, c]) => c >= minShared).map(([i]) => i).sort((x, y) => x - y);
+      } else cand = stories.map((x) => x.i);
+      for (const i of cand) {
+        const s = stories[i];
         if (it.first - s.last > window || s.first - it.last > window) continue;
-        const sim = cosine(it.v, s.v);
+        const sim = cosine(it.v, s.v, it.len, s.len);
         if (sim < bestSim) continue;
         // One outlet's unrelated posts often share its own phrasing.
         const oneSource = s.sources.size === 1 && it.sources.size === 1 && s.sources.has([...it.sources][0]);
@@ -327,9 +395,10 @@ export function mergeSimilar(groups, opts = {}) {
       }
     }
     if (best) {
-      best.posts.push(...it.posts);
       for (const [k, x] of it.v) best.v.set(k, (best.v.get(k) || 0) + x);
+      best.len = norm(best.v);
       best.parts.push(it);
+      index(best);
       for (const k of it.named.words) best.named.words.add(k);
       for (const src of it.sources) best.sources.add(src);
       best.first = Math.min(best.first, it.first);
@@ -338,8 +407,10 @@ export function mergeSimilar(groups, opts = {}) {
     } else {
       // A storyline keeps its first report's names and everyone's words.
       const named = { names: new Set(it.named.names), words: new Set(it.named.words) };
-      stories.push({ ...it, posts: [...it.posts], v: new Map(it.v), parts: [it], named, sources: new Set(it.sources), matched: false });
+      const s = { ...it, i: stories.length, v: new Map(it.v), parts: [it], named, sources: new Set(it.sources), matched: false };
+      stories.push(s);
+      index(s);
     }
   }
-  return stories.map((s) => ({ posts: s.posts, matched: s.matched }));
+  return stories.map((s) => ({ parts: s.parts.map((it) => it.g), matched: s.matched }));
 }
