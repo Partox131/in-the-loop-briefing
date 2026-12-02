@@ -39,6 +39,12 @@
   .why { color: var(--muted); font-size: 14px; margin: 0; }
   .video .dl { display: inline-block; margin-top: 8px; font-size: 14px; }
   .video video { width: min(100%, 240px); aspect-ratio: 9 / 16; border-radius: 12px; background: #000; display: block; }
+  /* Story share card (src/share-card.js, drawn by the live map in a hidden frame) */
+  .cardpick { border-top: 1px solid var(--line); padding-top: 12px; }
+  .cardpick .cpbody { display: grid; gap: 10px; margin-top: 10px; }
+  .cardpick select { width: 100%; font: 15px var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .cardpick img { width: min(100%, 200px); aspect-ratio: 9 / 16; height: auto; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); display: block; }
+  .cardframe { position: fixed; left: -10000px; top: 0; width: 1280px; height: 860px; border: 0; visibility: hidden; }
   .ch { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 8px; min-width: 0; }
   .chhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .chhead label { display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; }
@@ -132,6 +138,81 @@
   let token = null; try { token = localStorage.getItem(KEY); } catch {}
   let S = null, timer = null;
   const edits = {}; // postId -> channel -> {text, reply, title, on}
+  const cards = {}; // postId -> {story, theme, blob, alt, src}: the share card picked for the post
+  const CARD_CH = ['bluesky', 'threads', 'x'];
+
+  // Share cards (Amir, 2 Dec 2026): the live map draws them (window.itlCards in
+  // public/live.html), so Studio loads it once, hidden, when a card is first wanted.
+  let cardsReady = null;
+  function cardsApi() {
+    if (cardsReady) return cardsReady;
+    cardsReady = new Promise((resolve, reject) => {
+      const f = document.createElement('iframe');
+      f.className = 'cardframe'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+      f.src = '/?noloop&cards=1';
+      document.body.append(f);
+      let n = 0;
+      const tick = () => {
+        let c = null; try { c = f.contentWindow?.itlCards; } catch {}
+        let ok = false; try { ok = Boolean(c && c.list().length); } catch {}
+        if (ok) return resolve(c);
+        if (++n > 120) { cardsReady = null; f.remove(); return reject(new Error('The map did not load.')); }
+        setTimeout(tick, 500);
+      };
+      f.onload = tick;
+    });
+    return cardsReady;
+  }
+  const words = (t) => new Set(String(t || '').toLowerCase().match(/[a-z]{4,}/g) || []);
+  /** Today's stories, the ones sharing most words with the post first. */
+  function storyOptions(list, p) {
+    const w = words(`${p.title} ${p.why || ''} ${Object.values(p.items).map((i) => i.text).join(' ')}`);
+    const score = (x) => [...words(`${x.label} ${x.headline}`)].filter((k) => w.has(k)).length;
+    return list.map((x, i) => ({ ...x, score: score(x), i })).sort((a, b) => b.score - a.score || a.i - b.i);
+  }
+  function cardHtml(p) {
+    if (p.video || !CARD_CH.some((c) => p.items[c])) return '';
+    const c = cards[p.id];
+    return `<details class="cardpick" data-cardpick="${esc(p.id)}" ${c ? 'open' : ''}><summary>Story card image${c?.story ? ' · attached' : ''}</summary>
+      <div class="cpbody"><p class="muted" style="margin:0">Adds the story's 9:16 card to Bluesky, Threads and X (in place of the link preview).</p>
+      <div class="cpsel">${c?.options ? cardSelect(c) : '<span class="muted">Loading today\'s stories…</span>'}</div>
+      ${c?.src ? `<img src="${c.src}" alt="${esc(c.alt)}">` : ''}
+      ${c?.err ? `<p class="err">${esc(c.err)}</p>` : ''}</div></details>`;
+  }
+  const cardSelect = (c) => `<select data-card="story" aria-label="Story"><option value="">No image</option>${c.options.map((x) => `<option value="${esc(x.id)}" ${c.story === x.id ? 'selected' : ''}>${esc(x.label)}: ${esc(x.headline.slice(0, 80))}</option>`).join('')}</select>
+      <select data-card="theme" aria-label="Colours"><option value="light" ${c.theme !== 'dark' ? 'selected' : ''}>Light</option><option value="dark" ${c.theme === 'dark' ? 'selected' : ''}>Dark</option></select>`;
+  async function openCardPick(id) {
+    const p = S.drafts.posts.find((x) => x.id === id);
+    const c = (cards[id] ||= { story: '', theme: 'light' });
+    if (c.options) return;
+    try { c.options = storyOptions((await cardsApi()).list(), p); } catch (e) { c.err = e.message; }
+    render();
+  }
+  async function makeCard(id) {
+    const c = cards[id];
+    if (c.src) URL.revokeObjectURL(c.src);
+    Object.assign(c, { blob: null, src: '', alt: '', err: '', url: '' });
+    if (c.story) {
+      try {
+        const r = await (await cardsApi()).jpeg(c.story, c.theme);
+        if (!r) throw new Error('That story is no longer on the map.');
+        Object.assign(c, { blob: r.blob, alt: r.alt, src: URL.createObjectURL(r.blob) });
+      } catch (e) { c.err = e.message; }
+    }
+    render();
+  }
+  /** Upload the picked card (once) and return {url, alt} for the approve call, or null. */
+  async function cardFor(id, items) {
+    const c = cards[id];
+    if (!c?.blob || !CARD_CH.some((ch) => items[ch])) return null;
+    if (!c.url) {
+      const r = await fetch(API + '/studio/card', { method: 'POST', headers: { 'Content-Type': 'image/jpeg', Authorization: 'Bearer ' + token }, body: c.blob });
+      const j = await r.json().catch(() => ({}));
+      if (!j.ok) throw new Error(j.error || 'Could not upload the card image.');
+      c.url = j.url;
+    }
+    return { url: c.url, alt: c.alt };
+  }
 
   async function api(path, body) {
     const r = await fetch(API + path, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: body ? JSON.stringify(body) : undefined });
@@ -214,6 +295,7 @@
         ${p.why ? `<p class="why">${esc(p.why)}</p>` : ''}
         ${p.video ? `<div class="video"><video controls playsinline preload="metadata" src="${esc(p.video)}"></video><a class="dl" href="${esc(p.video)}" download target="_blank" rel="noopener">Download the video</a></div>` : ''}
         ${rows}
+        ${allDone ? '' : cardHtml(p)}
         <div class="actions">${skipped ? `<button class="quiet" data-act="unskip">Undo skip</button>` : `<button data-act="approve">Approve</button><button class="quiet" data-act="skip">Skip</button>`}</div>
         <div class="err" data-msg></div>
       </article>`;
@@ -408,7 +490,12 @@
     clearTimeout(timer); timer = setTimeout(load, 120000); // don't redraw while typing
     const b = row.closest('article')?.querySelector('[data-act=approve]'); if (b) disarm(b);
   });
-  app.addEventListener('change', (ev) => { if (ev.target.dataset.f === 'on') ev.target.dispatchEvent(new Event('input', { bubbles: true })); });
+  app.addEventListener('change', (ev) => {
+    if (ev.target.dataset.f === 'on') ev.target.dispatchEvent(new Event('input', { bubbles: true }));
+    const pick = ev.target.closest('[data-cardpick]');
+    if (pick && ev.target.dataset.card) { cards[pick.dataset.cardpick][ev.target.dataset.card] = ev.target.value; clearTimeout(timer); timer = setTimeout(load, 120000); makeCard(pick.dataset.cardpick); }
+  });
+  app.addEventListener('toggle', (ev) => { const d = ev.target; if (d.matches?.('[data-cardpick]') && d.open) openCardPick(d.dataset.cardpick); }, true);
 
   function disarm(b) { b.classList.remove('armed'); b.textContent = 'Approve'; delete b.dataset.armed; }
   app.addEventListener('click', async (ev) => {
@@ -423,7 +510,9 @@
       if (!b.dataset.armed) { b.dataset.armed = '1'; b.classList.add('armed'); b.textContent = `Tap again to post to ${n} channel${n > 1 ? 's' : ''}`; setTimeout(() => disarm(b), 5000); return; }
       b.disabled = true; b.textContent = 'Posting…';
       try {
-        const j = await api('/studio/approve', { postId: id, items });
+        let card = null;
+        try { card = await cardFor(id, items); } catch (e) { msg.textContent = e.message; b.disabled = false; disarm(b); return; }
+        const j = await api('/studio/approve', { postId: id, items, ...(card ? { card } : {}) });
         if (!j.ok) { msg.textContent = j.error; b.disabled = false; disarm(b); return; }
         for (const c of j.started || []) delete edits[id][c];
         S = j; render();

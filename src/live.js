@@ -6,12 +6,12 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=0774b46d5e';
-import { KEEP_PER_VOICE } from './snapshot.js?v=0774b46d5e';
-import { rankPosts } from './rank.js?v=0774b46d5e';
-import { buildStorylines } from './storylines.js?v=0774b46d5e';
-import { byDid } from './voices.js?v=0774b46d5e';
-import { conflictOfNode, roleOf } from './credibility.js?v=0774b46d5e';
+import { buildBrief } from './brief.js?v=4f3e03fbb7';
+import { KEEP_PER_VOICE } from './snapshot.js?v=4f3e03fbb7';
+import { rankPosts } from './rank.js?v=4f3e03fbb7';
+import { buildStorylines } from './storylines.js?v=4f3e03fbb7';
+import { byDid } from './voices.js?v=4f3e03fbb7';
+import { conflictOfNode, roleOf } from './credibility.js?v=4f3e03fbb7';
 
 const HOUR = 3_600_000;
 
@@ -212,6 +212,7 @@ export function liveView({ posts, hierarchy: h, node, now, windowHours = 1, look
       storylines: stories.slice(0, 3).map((s) => ({
         status: s.status,
         text: s.lead.text,
+        headline: storyHeadline(s),
         url: s.lead.url,
         by: s.lead.voice?.name || s.lead.handle,
         news: s.lead.source === 'news',
