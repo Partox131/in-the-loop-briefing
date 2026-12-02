@@ -8,9 +8,9 @@
 // each other. Embeddings and LLM claim extraction would plug in at
 // `mergeSimilar`/`claimsOf` later.
 
-import { mergeSimilar } from './similar.js?v=cc11c940b3';
-import { roleOf } from './credibility.js?v=cc11c940b3';
-import { markCopies } from './copies.js?v=cc11c940b3';
+import { mergeSimilar } from './similar.js?v=44d6ceedf0';
+import { roleOf } from './credibility.js?v=44d6ceedf0';
+import { markCopies } from './copies.js?v=44d6ceedf0';
 
 const TRACKING_PARAMS = /^(utm_|fbclid|gclid|ref|smid|cmpid|at_|taid|ito|mc_)/i;
 
@@ -226,6 +226,7 @@ export function buildStorylines(posts, { textMatch = true } = {}) {
   const uf = new UnionFind();
   const byUri = new Map(posts.map((p) => [p.uri, p]));
   const linkOwner = new Map();
+  const rollupOwner = new Map();
   const footers = footerLinks(posts);
   for (const p of posts) {
     uf.find(p.uri);
@@ -236,6 +237,11 @@ export function buildStorylines(posts, { textMatch = true } = {}) {
       else linkOwner.set(key, p.uri);
     }
     for (const target of [p.quotedUri, p.replyParent]) if (target && byUri.has(target)) uf.union(p.uri, target);
+    // Ground reports from one province in one 6-hour block are one storyline (src/news.js rollupOf).
+    if (p.rollup?.key) {
+      if (rollupOwner.has(p.rollup.key)) uf.union(p.uri, rollupOwner.get(p.rollup.key));
+      else rollupOwner.set(p.rollup.key, p.uri);
+    }
   }
 
   const groups = new Map();
@@ -277,6 +283,8 @@ export function buildStorylines(posts, { textMatch = true } = {}) {
       matchedByText: matched,
       // items that count as another source's copy (agency reprints)
       ...(copies ? { copies } : {}),
+      // a group made only of ground reports: "Hormozgan Province: 6 ground reports"
+      ...(group.length > 1 && group.every((p) => p.rollup) ? { rollup: { place: group[0].rollup.place, n: group.length } } : {}),
     };
     if (story.disagreements.length) story.status = 'disputed';
     stories.push(story);

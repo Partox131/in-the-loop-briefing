@@ -11,8 +11,8 @@
 //
 // Browser-safe: no Node imports. No AI: parsing and matching are rules.
 
-import { canonicalUrl } from './storylines.js?v=cc11c940b3';
-import { makeVoice } from './voices.js?v=cc11c940b3';
+import { canonicalUrl } from './storylines.js?v=44d6ceedf0';
+import { makeVoice } from './voices.js?v=44d6ceedf0';
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
 
@@ -167,6 +167,23 @@ export function mergeArticles(...lists) {
   return [...byKey.values()];
 }
 
+const PROVINCE = /\b((?:[A-Z][\w'-]*\s){0,2}[A-Z][\w'-]*)\s+Province\b/;
+export const ROLLUP_HOURS = 6;
+/**
+ * Ground-report sources with many short reports (Shin's FromIran, Amir 1 Dec
+ * 2026) are grouped, not capped: one storyline per province per 6-hour block,
+ * so a burst of launch reports from Jask is one card, not twenty.
+ */
+export function rollupOf(text, published, by = 'province') {
+  if (by !== 'province') return null;
+  const t = Date.parse(published);
+  if (!Number.isFinite(t)) return null;
+  const place = String(text || '').match(PROVINCE)?.[1]?.trim() || 'Iran';
+  const block = Math.floor(t / (ROLLUP_HOURS * 3_600_000));
+  const label = place === 'Iran' ? 'Iran' : `${place} Province`;
+  return { key: `${label.toLowerCase()}|${block}`, place: label };
+}
+
 /** The voice an outlet's articles are attributed to (tier 1, keyed by "news:<domain>"). */
 export function outletVoice(o) {
   return {
@@ -219,6 +236,7 @@ export function newsPosts(doc) {
       source: 'news',
       via: a.via || [],
       ...(o.telegram ? { telegram: true, views: a.views } : {}),
+      ...(o.rollup ? { rollup: rollupOf(`${a.title}. ${a.summary || ''}`, a.published, o.rollup) } : {}),
     });
   }
   return { posts, voices, generatedAt: doc?.generatedAt || null };

@@ -1,8 +1,8 @@
 // Turn a brief (see brief.js) into the JSON the briefing web page renders.
 // Kept separate from the server so it's easy to test and to reuse.
 
-import { alertOf, headlineOf, isTopic, segmentOf, stageTrack, trail } from './live.js?v=cc11c940b3';
-import { TIER_NAME } from './voices.js?v=cc11c940b3';
+import { alertOf, headlineOf, isTopic, storyHeadline, segmentOf, stageTrack, trail } from './live.js?v=44d6ceedf0';
+import { TIER_NAME } from './voices.js?v=44d6ceedf0';
 
 const HOUR = 3_600_000;
 // Story statuses that make the Key developments list.
@@ -108,7 +108,7 @@ export function briefView(brief, h, { now = new Date() } = {}) {
     hot: alert?.kind === 'hot' ? alert.outlets : 0,
     lead: postView(s.lead),
     // a clean one-line headline: article or link-card title, else the post's first sentence, no web addresses
-    headline: headlineOf(s.lead),
+    headline: storyHeadline(s),
     topicId: s.lead.topicId,
     topicLabel: h.get(s.lead.topicId).label,
     lenses: [...new Set(s.posts.flatMap((p) => p.lenses || []))],

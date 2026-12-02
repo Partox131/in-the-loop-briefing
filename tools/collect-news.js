@@ -16,8 +16,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makeHierarchy } from '../src/hierarchy.js?v=cc11c940b3';
-import { makeOutlets, mergeArticles, parseFeed, parseGdelt, parseTelegram, telegramOutlets } from '../src/news.js?v=cc11c940b3';
+import { makeHierarchy } from '../src/hierarchy.js?v=44d6ceedf0';
+import { makeOutlets, mergeArticles, parseFeed, parseGdelt, parseTelegram, telegramOutlets } from '../src/news.js?v=44d6ceedf0';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'InTheLoopNewsCollector/0.1 (+https://inthelooplive.com/)';
@@ -72,7 +72,8 @@ export async function collectNews({ spec, hierarchy, node = 'politics', previous
     const jobs = spec.outlets.flatMap((o) => (o.feeds || []).map((url) => ({ o, url })));
     await pool(jobs, 6, async ({ o, url }) => {
       try {
-        const items = parseFeed(await get(url, { fetchImpl }));
+        const skip = o.skip ? new RegExp(o.skip, 'i') : null;
+        const items = parseFeed(await get(url, { fetchImpl })).filter((a) => !skip || !skip.test(a.title));
         found.push(...items.map((a) => ({ ...a, via: ['rss'] })));
         report.push({ kind: 'rss', outlet: o.domain, url, ok: items.length > 0, items: items.length, ...(items.length ? {} : { error: 'no items' }) });
       } catch (err) {
