@@ -14,7 +14,7 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=fc0bb7ccaf';
+import { lengthFor, LIMITS } from './social-publish.js?v=bea0b3c057';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -32,7 +32,13 @@ export const DEFAULT_SETTINGS = {
   breaking: { push: true, post: true },
   hot: { push: true, post: true, maxPerDay: 6 },
   channels: { bluesky: true, threads: true, x: true },
+  // The morning video (the daily clip in the drafts) goes to TikTok and YouTube on
+  // its own after the same hold (Amir, 2 Dec 2026: "tiktok and youtube can be the morning one for now").
+  video: { tiktok: true, youtube: true },
 };
+
+/** Video channels the morning clip may go to on its own. */
+export const VIDEO_CHANNELS = ['tiktok', 'youtube'];
 
 const int = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Math.round(Number(v)))) : d);
 const bool = (v, d) => (typeof v === 'boolean' ? v : d);
@@ -40,7 +46,7 @@ const bool = (v, d) => (typeof v === 'boolean' ? v : d);
 /** Settings from a file or a form, with every value in range and defaults filled in. */
 export function cleanSettings(o = {}) {
   const d = DEFAULT_SETTINGS;
-  const b = o.breaking || {}, h = o.hot || {}, c = o.channels || {};
+  const b = o.breaking || {}, h = o.hot || {}, c = o.channels || {}, v = o.video || {};
   return {
     autopost: bool(o.autopost, d.autopost),
     holdMinutes: int(o.holdMinutes, 0, 60, d.holdMinutes),
@@ -50,6 +56,7 @@ export function cleanSettings(o = {}) {
     breaking: { push: bool(b.push, d.breaking.push), post: bool(b.post, d.breaking.post) },
     hot: { push: bool(h.push, d.hot.push), post: bool(h.post, d.hot.post), maxPerDay: int(h.maxPerDay, 0, 50, d.hot.maxPerDay) },
     channels: Object.fromEntries(ALERT_CHANNELS.map((ch) => [ch, bool(c[ch], d.channels[ch])])),
+    video: Object.fromEntries(VIDEO_CHANNELS.map((ch) => [ch, bool(v[ch], d.video[ch])])),
   };
 }
 
