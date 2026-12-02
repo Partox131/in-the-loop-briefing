@@ -7,7 +7,7 @@
 // velocity means a reporter with 5k followers getting 500 likes outranks a
 // 2M-follower outlet getting 500 likes. See docs/design/topic-tracking.md 2.4.
 
-import { engagement } from './digest.js?v=90b0de37a0';
+import { engagement } from './digest.js?v=fc0bb7ccaf';
 
 /** Weight for accounts that are not in the voice registry (the open conversation). */
 export const NON_VOICE_WEIGHT = 0.15;
