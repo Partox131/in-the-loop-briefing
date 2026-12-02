@@ -6,12 +6,12 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=9c98396638';
-import { KEEP_PER_VOICE } from './snapshot.js?v=9c98396638';
-import { rankPosts } from './rank.js?v=9c98396638';
-import { buildStorylines } from './storylines.js?v=9c98396638';
-import { byDid } from './voices.js?v=9c98396638';
-import { conflictOfNode, roleOf } from './credibility.js?v=9c98396638';
+import { buildBrief } from './brief.js?v=bc13cd9063';
+import { KEEP_PER_VOICE } from './snapshot.js?v=bc13cd9063';
+import { rankPosts } from './rank.js?v=bc13cd9063';
+import { buildStorylines } from './storylines.js?v=bc13cd9063';
+import { byDid } from './voices.js?v=bc13cd9063';
+import { conflictOfNode, roleOf } from './credibility.js?v=bc13cd9063';
 
 const HOUR = 3_600_000;
 

@@ -103,7 +103,11 @@
 <div class="wrap" id="app"><p class="empty">Loading Studio…</p></div>
 <script>
 (() => {
-  const API = (new URLSearchParams(location.search).get('api') || 'https://api.inthelooplive.com').replace(/\/$/, '');
+  // ?api= points Studio at a local server for testing. Only honoured when the page
+  // itself runs on this computer: on the real site a crafted link could otherwise
+  // send the sign-in key or the password to another site.
+  const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const API = ((LOCAL && new URLSearchParams(location.search).get('api')) || 'https://api.inthelooplive.com').replace(/\/$/, '');
   const KEY = 'itl-studio-token';
   const NAMES = { bluesky: 'Bluesky', threads: 'Threads', x: 'X', instagram: 'Instagram Reels', tiktok: 'TikTok', youtube: 'YouTube Shorts' };
   const LIMIT = { bluesky: 300, threads: 500, x: 280, instagram: 2200, tiktok: 2200, youtube: 5000 };
