@@ -226,7 +226,7 @@
   const ALERT_CH = ['bluesky', 'threads', 'x'];
   let alOpen = false; // keep Settings open across refreshes
   app.addEventListener('toggle', (ev) => { if (ev.target.matches?.('.alerts details')) alOpen = ev.target.open; }, true);
-  const STATUS = { held: ['held', 'Waiting'], sent: ['sent', 'Posted'], cancelled: ['off', 'Cancelled'], dropped: ['off', 'Dropped'], capped: ['off', 'Over the daily limit'], failed: ['failed', 'Failed'] };
+  const STATUS = { held: ['held', 'Waiting'], sending: ['sending', 'Posting…'], sent: ['sent', 'Posted'], cancelled: ['off', 'Cancelled'], dropped: ['off', 'Dropped'], capped: ['off', 'Over the daily limit'], failed: ['failed', 'Failed'] };
   const ago = (t) => { const m = Math.round((Date.now() - Date.parse(t)) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.floor(m / 60)} h ${m % 60} min ago`; };
   function alertsHtml() {
     if (!S.alerts) return '';
@@ -238,9 +238,9 @@
       const left = Math.max(0, Math.ceil((Date.parse(a.dueAt) - Date.now()) / 60000));
       const chans = Object.entries(a.sends).map(([c, x]) => `${NAMES[c]} ${chip(x, true)}`).join(' ');
       return `<div class="al" data-alert="${esc(a.id)}">
-        <div class="row"><span class="chip ${cls}">${word}${a.status === 'held' ? ` · posts in ${left} min` : ''}</span><span class="when">${a.kind === 'hot' ? 'Hot' : 'Breaking'} · ${esc(a.item.areaLabel || '')} · ${ago(a.createdAt)}</span></div>
+        <div class="row"><span class="chip ${cls}">${word}${a.status === 'held' ? ` · posts in ${left} min` : ''}</span><span class="when">${a.kind === 'video' ? 'Morning video · TikTok and YouTube' : `${a.kind === 'hot' ? 'Hot' : 'Breaking'} · ${esc(a.item.areaLabel || '')}`} · ${ago(a.createdAt)}</span></div>
         <div class="hl">${esc(a.item.headline)}</div>
-        ${a.status === 'held' || a.status === 'capped' ? `<pre>${esc(a.preview.bluesky.text)}</pre>` : ''}
+        ${a.preview && (a.status === 'held' || a.status === 'capped') ? `<pre>${esc(a.preview.bluesky.text)}</pre>` : ''}
         ${chans ? `<div class="row">${chans}</div>` : ''}
         ${a.note && !['held', 'capped'].includes(a.status) ? `<div class="muted">${esc(a.note)}</div>` : ''}
         ${a.status === 'held' ? '<div class="actions"><button class="quiet" data-al="cancel">Cancel</button><button data-al="now">Post now</button></div>' : ''}
@@ -250,7 +250,7 @@
     const where = ALERT_CH.filter((c) => st.channels[c] && S.ready[c]).map((c) => NAMES[c]);
     return `<section class="card alerts" aria-labelledby="alh">
       <h2 id="alh">Breaking news autopost <span class="chip ${st.autopost ? 'sent' : 'off'}">${st.autopost ? 'On' : 'Paused'}</span></h2>
-      <p class="muted" style="margin:0">Every Breaking and Hot story that pushes also posts to ${where.length ? where.join(', ') : 'no connected channel yet'} after a ${st.holdMinutes}-minute hold. Cancel it here before then.</p>
+      <p class="muted" style="margin:0">Every Breaking and Hot story that pushes also posts to ${where.length ? where.join(', ') : 'no connected channel yet'}, and the morning video to ${['tiktok', 'youtube'].filter((c) => st.video?.[c]).map((c) => NAMES[c]).join(' and ') || 'nowhere'}, after a ${st.holdMinutes}-minute hold. Cancel it here before then.</p>
       <div class="actions"><button class="${st.autopost ? 'quiet' : ''}" data-al="pause">${st.autopost ? 'Pause autopost' : 'Turn autopost on'}</button></div>
       ${rows || '<p class="muted" style="margin:0">Nothing in the last 24 hours.</p>'}
       <p class="err" id="alerr" role="status"></p>
@@ -259,6 +259,7 @@
           <fieldset><legend>Push notifications</legend><div class="opts">${ck('breaking.push', st.breaking.push, 'Breaking')}${ck('hot.push', st.hot.push, 'Hot')}</div></fieldset>
           <fieldset><legend>Post on socials</legend><div class="opts">${ck('breaking.post', st.breaking.post, 'Breaking')}${ck('hot.post', st.hot.post, 'Hot')}</div></fieldset>
           <fieldset><legend>Channels</legend><div class="opts">${ALERT_CH.map((c) => ck(`channels.${c}`, st.channels[c], NAMES[c] + (S.ready[c] ? '' : ' (not connected)'))).join('')}</div></fieldset>
+          <fieldset><legend>Morning video, on its own</legend><div class="opts">${['tiktok', 'youtube'].map((c) => ck(`video.${c}`, st.video?.[c], NAMES[c] + (S.ready[c] ? '' : ' (not connected)'))).join('')}</div></fieldset>
           <fieldset><legend>Limits</legend><div class="grid2">
             ${num('holdMinutes', st.holdMinutes, 'min hold before posting')}
             ${num('gapMinutes', st.gapMinutes, 'min between posts (Breaking never waits)')}

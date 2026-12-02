@@ -1,8 +1,8 @@
 // Turn a brief (see brief.js) into the JSON the briefing web page renders.
 // Kept separate from the server so it's easy to test and to reuse.
 
-import { alertOf, headlineOf, isTopic, storyHeadline, segmentOf, stageTrack, trail } from './live.js?v=fc0bb7ccaf';
-import { TIER_NAME } from './voices.js?v=fc0bb7ccaf';
+import { alertOf, headlineOf, isTopic, storyHeadline, segmentOf, stageTrack, trail } from './live.js?v=bea0b3c057';
+import { TIER_NAME } from './voices.js?v=bea0b3c057';
 
 const HOUR = 3_600_000;
 // Story statuses that make the Key developments list.

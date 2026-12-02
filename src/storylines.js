@@ -8,9 +8,9 @@
 // each other. Embeddings and LLM claim extraction would plug in at
 // `mergeSimilar`/`claimsOf` later.
 
-import { mergeSimilar } from './similar.js?v=fc0bb7ccaf';
-import { roleOf } from './credibility.js?v=fc0bb7ccaf';
-import { markCopies } from './copies.js?v=fc0bb7ccaf';
+import { mergeSimilar } from './similar.js?v=bea0b3c057';
+import { roleOf } from './credibility.js?v=bea0b3c057';
+import { markCopies } from './copies.js?v=bea0b3c057';
 
 const TRACKING_PARAMS = /^(utm_|fbclid|gclid|ref|smid|cmpid|at_|taid|ito|mc_)/i;
 
