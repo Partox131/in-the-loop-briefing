@@ -158,6 +158,7 @@
   ol.dev a { color: inherit; text-decoration: none; } ol.dev a:hover { text-decoration: underline; }
   .muted { color: var(--muted); }
   .banner { background: var(--banner-bg); color: var(--reported); padding: 10px 56px; font-size: 14px; }
+  .sitefoot { max-width: 1360px; margin: 0 auto; padding: 0 56px 40px; font-size: 14px; color: var(--muted); }
   .footnote { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch; }
   .loading { padding: 64px 32px; text-align: center; color: var(--muted); }
   /* Loading: the Live dial "catching up" (Amir picked it, 26 Nov 2026). The arc closes the loop, then reopens a turn further on. */
@@ -177,7 +178,7 @@
     .mini { order: 2; width: 100%; max-width: 560px; }
   }
   @media (max-width: 640px) {
-    header.top, .hero, main { padding-left: 16px; padding-right: 16px; }
+    header.top, .hero, main, .sitefoot { padding-left: 16px; padding-right: 16px; }
     .banner { padding: 10px 16px; }
     article.story { grid-template-columns: 1fr; }
     ol.rail { display: flex; flex-wrap: wrap; gap: 6px 18px; }
@@ -503,7 +504,8 @@
           ${d.errors.length ? `<details class="notes"><summary>${plural(d.errors.length, 'warning')}</summary><ul>${d.errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></details>` : ''}
         </div>
         ${side(d)}
-      </main>`;
+      </main>
+      <footer class="sitefoot"><a href="/about/">About In the Loop and how it works</a> · <a href="/privacy/">Privacy</a></footer>`;
     app.querySelectorAll('[data-lens]').forEach((b) => b.addEventListener('click', () => { window.itlTrack?.('briefing_filter', { filter: 'lens', value: b.dataset.lens, node: d.node.id }); state.lens = b.dataset.lens; render(); }));
     app.querySelectorAll('[data-since]').forEach((b) => b.addEventListener('click', () => { window.itlTrack?.('briefing_filter', { filter: 'since', value: b.dataset.since, node: d.node.id }); state.since = b.dataset.since; load(); }));
     if (d.mini) fillMini(d);
