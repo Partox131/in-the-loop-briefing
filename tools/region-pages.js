@@ -9,7 +9,7 @@
 // server's snapshot and rewrites them with the last 24 hours. No AI: the
 // summary is counts and the lead headlines of the biggest stories, as on the map.
 
-import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=4f3e03fbb7';
+import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=1fffff8c92';
 
 export const SITE = 'https://inthelooplive.com/';
 
@@ -23,7 +23,29 @@ export const PAGES = [
   { slug: 'canadian-politics', node: 'ca-politics', segment: 'ca-politics', seg: 'ca', map: 'index.html?segment=ca', title: 'Canadian politics today: Ottawa and the provinces' },
 ];
 
-export const STATUS = { corroborated: 'Confirmed', official: 'Official', reported: 'Reported once', disputed: 'Sources disagree' };
+export const STATUS = { corroborated: 'Confirmed', official: 'Official', reported: 'Reported once', claimed: 'Claimed by one side', disputed: 'Sources disagree' };
+
+// Labelled the way the live map labels them (CLAUDE.md, state media): a side's
+// own claim reads "Iran claims", and a state-affiliated source names its state.
+const SIDE_NAME = { PS: 'Palestinians', US: 'The US' };
+const countryName = (c) => { try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(c); } catch { return c; } };
+const sideName = (c) => SIDE_NAME[c] || (/^[A-Z]{2}$/.test(c || '') ? countryName(c) : c || 'One side');
+
+/** "Iran claims", "Israel and The US claim", or the status word. */
+export function statusText(s) {
+  if (s.status !== 'claimed') return STATUS[s.status] || 'Reported';
+  const names = (s.claimedBy?.length ? s.claimedBy : ['']).map(sideName);
+  return `${names.join(' and ')} ${names.length > 1 || /s$/.test(names[0]) ? 'claim' : 'claims'}`;
+}
+
+/** A source's name, with "(Iran, state)" for state-affiliated ones. */
+export function sourceText(name, s) {
+  const c = s.flags?.[name];
+  if (!c) return name;
+  const cred = s.creds?.[name];
+  const word = cred?.short && cred.short !== 'state' ? cred.short : 'state';
+  return `${name} (${countryName(c)}, ${word})`;
+}
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -115,6 +137,7 @@ ${analytics}<link rel="preconnect" href="https://fonts.googleapis.com">
   .st.corroborated, .st.official { color: var(--confirmed); }
   .st.reported { color: var(--reported); }
   .st.disputed { color: var(--disputed); }
+  .st.claimed { color: var(--muted); font-style: italic; }
   ul.figures { padding-left: 20px; }
   .src { color: var(--muted); font-size: 14px; }
   ul.timeline { list-style: none; padding: 0; }
@@ -164,9 +187,10 @@ function summaryHtml(page, summary, now) {
   const stories = summary.top.length
     ? `<ol class="stories">${summary.top.map((s) => {
       const n = s.sources.length;
-      const who = n === 1 ? `by ${esc(s.sources[0])}` : `${n} sources: ${esc(s.sources.slice(0, 3).join(', '))}${n > 3 ? ' and others' : ''}`;
+      const names = s.sources.slice(0, 3).map((x) => sourceText(x, s));
+      const who = n === 1 ? `by ${esc(names[0])}` : `${n} sources: ${esc(names.join(', '))}${n > 3 ? ' and others' : ''}`;
       return `<li><a class="story" href="${esc(s.url)}" rel="nofollow noopener">${esc(s.headline)}</a>
-  <div class="meta"><span class="st ${esc(s.status)}">${esc(STATUS[s.status] || 'Reported')}</span> · ${who}${s.place ? ` · ${esc(s.place.label)}` : ''} · first seen <time datetime="${esc(s.firstSeen)}">${esc(stamp(new Date(s.firstSeen)))}</time></div></li>`;
+  <div class="meta"><span class="st ${esc(s.status)}">${esc(statusText(s))}</span> · ${who}${s.place ? ` · ${esc(s.place.label)}` : ''} · first seen <time datetime="${esc(s.firstSeen)}">${esc(stamp(new Date(s.firstSeen)))}</time></div></li>`;
     }).join('\n')}</ol>`
     : '<p>A quiet day: no story is being carried by several outlets right now.</p>';
   return `<h2>The last 24 hours</h2>
