@@ -115,7 +115,7 @@ function main() {
   console.log(`Wrote ${out}`);
 }
 
-module.exports = { lineFor, cleanHeadline, plan };
+module.exports = { lineFor, cleanHeadline, plan, synth };
 if (require.main === module) {
   try { main(); } catch (e) { console.error(e.message); process.exit(1); }
 }

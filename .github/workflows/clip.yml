@@ -2,7 +2,8 @@ name: Daily clip
 
 # Records "Today's loop" from the live site as a 1080 x 1920 video for TikTok,
 # YouTube Shorts and Instagram Reels, with a spoken voiceover of each story card
-# (Piper, free offline text-to-speech) and a music bed we make ourselves
+# (Kokoro or Piper, free offline text-to-speech), cut tight with zoom-through
+# changes and a whoosh (tools/edit-clip.cjs, sounds from tools/make-sfx.py), and a music bed we make ourselves
 # (scripts/make-music.py: pulse, drift, tension or bright). The videos are attached to the run as a
 # download ("clips") and the latest set is also kept on the `clips` branch;
 # nothing is posted anywhere. Built from deploy/clip.yml in
@@ -62,6 +63,7 @@ jobs:
           day=$(TZ=America/Toronto date +%F)
           case "$MUSIC" in pulse|drift|tension|bright|none) music="$MUSIC" ;; *) music=tension ;; esac
           if [ "$music" != none ]; then python3 tools/make-music.py "$RUNNER_TEMP/music" "$music"; fi
+          python3 tools/make-sfx.py "$RUNNER_TEMP/sfx"
           for seg in $(echo "${{ inputs.segments || 'geo' }}" | tr ',' ' '); do
             case "$seg" in
               us) q="?segment=us"; word="in US politics" ;;
@@ -70,7 +72,9 @@ jobs:
             esac
             url="https://inthelooplive.com/${q}&stop=${{ inputs.stop || '9000' }}&noloop"
             node tools/record-loop.cjs "$url" "clips/silent-$seg-$day.mp4" || continue
-            node tools/voiceover.cjs "clips/silent-$seg-$day.mp4" "clips/voice-$seg-$day.mp4" "$word" || continue
+            # Cut to the news: story 1 from the first frame, each story as long as
+            # its line, zoom-through changes with a whoosh (tools/edit-clip.cjs).
+            node tools/edit-clip.cjs "clips/silent-$seg-$day.mp4" "clips/voice-$seg-$day.mp4" "$word" "$RUNNER_TEMP/sfx" || continue
             mv "clips/voice-$seg-$day.script.txt" "clips/loop-$seg-$day.script.txt"
             if [ "$music" != none ]; then
               node tools/add-music.cjs "clips/voice-$seg-$day.mp4" "$RUNNER_TEMP/music/$music.wav" "clips/loop-$seg-$day.mp4" && rm "clips/voice-$seg-$day.mp4"
@@ -85,6 +89,8 @@ jobs:
           path: clips/
           retention-days: 14
       - name: Keep the latest clips on the clips branch
+        # Only from main: a test run from another branch must not replace the day's clips.
+        if: github.ref == 'refs/heads/main'
         continue-on-error: true
         run: |
           cd clips
