@@ -11,8 +11,8 @@
 //
 // Browser-safe: no Node imports. No AI: parsing and matching are rules.
 
-import { canonicalUrl } from './storylines.js?v=44d6ceedf0';
-import { makeVoice } from './voices.js?v=44d6ceedf0';
+import { canonicalUrl } from './storylines.js?v=90b0de37a0';
+import { makeVoice } from './voices.js?v=90b0de37a0';
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
 
@@ -167,21 +167,47 @@ export function mergeArticles(...lists) {
   return [...byKey.values()];
 }
 
-const PROVINCE = /\b((?:[A-Z][\w'-]*\s){0,2}[A-Z][\w'-]*)\s+Province\b/;
+// Iran's 31 provinces, each at its capital city (lon, lat), for grouping
+// ground reports and putting them on the map. Each pattern also takes the
+// usual other spellings; Fars only with "Province" (Fars is also a news agency).
+const PROVINCES = [
+  ['Tehran', /Tehran/, 51.39, 35.69], ['Isfahan', /[IE]sfahan/, 51.67, 32.65], ['Fars', /Fars(?= [Pp]rovince)|[Pp]rovince of Fars/, 52.53, 29.59],
+  ['Khuzestan', /Khuzestan|Khuzistan/, 48.67, 31.32], ['Hormozgan', /Hormozgan|Hormozgān/, 56.27, 27.18], ['Bushehr', /Bushehr/, 50.84, 28.92],
+  ['Kerman', /Kerman(?!shah)/, 57.08, 30.28], ['Sistan and Baluchestan', /Sistan|Balu[cč]h[ei]stan/, 60.86, 29.5], ['Kermanshah', /Kermanshah/, 47.07, 34.31],
+  ['Kurdistan', /Kurdistan|Kordestan/, 47.0, 35.31], ['Lorestan', /Lorestan|Luristan/, 48.36, 33.49], ['Ilam', /Ilam/, 46.42, 33.64],
+  ['Hamadan', /Hamadan|Hamedan/, 48.51, 34.8], ['Markazi', /Markazi/, 49.69, 34.09], ['Qom', /Qom/, 50.88, 34.64], ['Semnan', /Semnan/, 53.39, 35.57],
+  ['Mazandaran', /Mazandaran/, 53.06, 36.57], ['Gilan', /Gilan/, 49.58, 37.28], ['Golestan', /Golestan/, 54.43, 36.84], ['Ardabil', /Ardabil/, 48.29, 38.25],
+  ['East Azerbaijan', /East Azerbaijan|East Azarbaijan/, 46.29, 38.08], ['West Azerbaijan', /West Azerbaijan|West Azarbaijan/, 45.08, 37.55],
+  ['Zanjan', /Zanjan/, 48.48, 36.68], ['Qazvin', /Qazvin/, 50.0, 36.27], ['Alborz', /Alborz/, 50.99, 35.84],
+  ['Razavi Khorasan', /Razavi Khorasan|Khorasan Razavi/, 59.61, 36.3], ['North Khorasan', /North Khorasan/, 57.33, 37.47], ['South Khorasan', /South Khorasan/, 59.22, 32.87],
+  ['Yazd', /Yazd/, 54.37, 31.9], ['Chaharmahal and Bakhtiari', /Chaharmahal|Bakhtiari/, 50.86, 32.33], ['Kohgiluyeh and Boyer-Ahmad', /Kohgiluyeh|Boyer-?Ahmad/, 51.59, 30.67],
+].map(([name, re, lon, lat]) => ({ name, re: new RegExp(`\\b(?:${re.source})\\b`), lon, lat }));
+
+/** The Iranian province a report names first, or null. */
+export function provinceOf(text) {
+  let best = null;
+  for (const p of PROVINCES) {
+    const m = p.re.exec(String(text || ''));
+    if (m && (!best || m.index < best.at)) best = { ...p, at: m.index };
+  }
+  return best && { name: best.name, lon: best.lon, lat: best.lat };
+}
+
 export const ROLLUP_HOURS = 6;
 /**
  * Ground-report sources with many short reports (Shin's FromIran, Amir 1 Dec
  * 2026) are grouped, not capped: one storyline per province per 6-hour block,
- * so a burst of launch reports from Jask is one card, not twenty.
+ * so a burst of launch reports from Jask is one card, not twenty. Reports
+ * with a province also carry its spot, for the map's ground-report markers.
  */
 export function rollupOf(text, published, by = 'province') {
   if (by !== 'province') return null;
   const t = Date.parse(published);
   if (!Number.isFinite(t)) return null;
-  const place = String(text || '').match(PROVINCE)?.[1]?.trim() || 'Iran';
+  const pr = provinceOf(text);
   const block = Math.floor(t / (ROLLUP_HOURS * 3_600_000));
-  const label = place === 'Iran' ? 'Iran' : `${place} Province`;
-  return { key: `${label.toLowerCase()}|${block}`, place: label };
+  const label = pr ? `${pr.name} Province` : 'Iran';
+  return { key: `${label.toLowerCase()}|${block}`, place: label, ...(pr ? { lon: pr.lon, lat: pr.lat } : {}) };
 }
 
 /** The voice an outlet's articles are attributed to (tier 1, keyed by "news:<domain>"). */
