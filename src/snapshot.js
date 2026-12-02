@@ -63,6 +63,39 @@ export function buildSnapshot({ posts, profiles, news, now, hours = 48, perVoice
   };
 }
 
+/**
+ * How far back home.json goes: the live map looks back 24 hours, plus an
+ * hour so a page left open a while (or a late write) still has the whole day.
+ */
+export const HOME_HOURS = 25;
+
+/**
+ * home.json (project review, 2 Dec 2026, A1 step 1 and A2): the live map's
+ * own copy of the snapshot, with only what it can show. The full snapshot
+ * carries 48 hours of every voice's posts for the Briefing's longer windows
+ * and the server's own jobs; the map looks back 24 hours and drops posts that
+ * match no topic, so most of the file was downloaded and thrown away.
+ *
+ * `keep(post)` decides which posts stay (the worker passes the pages' own
+ * topic rule, hierarchy.classify, so the map ends up with the same posts it
+ * would have kept itself). News articles are already on topic (the collector
+ * keeps only those); they are cut to the same time.
+ */
+export function buildHome(snap, { keep = () => true, hours = HOME_HOURS } = {}) {
+  const cutoff = Date.parse(snap.generatedAt) - hours * 3_600_000;
+  const recent = (t) => Date.parse(t) >= cutoff;
+  const posts = snap.posts.filter((p) => recent(p.createdAt) && keep(p));
+  const news = snap.news ? { ...snap.news, articles: (snap.news.articles || []).filter((a) => a.published && recent(a.published)) } : null;
+  return {
+    ...snap,
+    about: `${snap.about} This is the live map's copy: the last ${hours} hours, on-topic posts only; snapshot.json has everything.`,
+    hours,
+    home: true,
+    posts,
+    news,
+  };
+}
+
 /** Is this snapshot fresh, and does it reach back to `since`? */
 export function snapshotCovers(snap, { now = new Date(), since } = {}) {
   if (!snap || snap.version !== SNAPSHOT_VERSION || !Array.isArray(snap.posts)) return false;
@@ -75,10 +108,21 @@ export function snapshotCovers(snap, { now = new Date(), since } = {}) {
 /**
  * A BskyClient look-alike backed by snapshot.json, falling back to `fallback`
  * (a real BskyClient) when the snapshot is missing, stale or too short.
+ *
+ * `url` may be a list: each is tried in turn until one answers (the live map
+ * asks for home.json, then snapshot.json, then goes to Bluesky).
+ *
+ * Time limits (since 2 Dec 2026): `timeoutMs` is how long the server may take
+ * to start answering; once it has, the download may take up to `bodyTimeoutMs`.
+ * A single 6-second limit on the whole download cut off phones on slow
+ * connections once the file passed 1 MB, and they fell back to about 77
+ * requests to Bluesky instead.
  */
 export class SnapshotClient {
-  constructor({ url, fallback, fetchImpl = globalThis.fetch, cacheMs = 60_000, timeoutMs = 6_000, now = () => new Date() }) {
+  constructor({ url, fallback, fetchImpl = globalThis.fetch, cacheMs = 60_000, timeoutMs = 6_000, bodyTimeoutMs = 45_000, now = () => new Date() }) {
     this.url = url;
+    this.urls = [url].flat().filter(Boolean);
+    this.bodyTimeoutMs = bodyTimeoutMs;
     this.fallback = fallback;
     this.fetch = fetchImpl === globalThis.fetch ? fetchImpl.bind(globalThis) : fetchImpl;
     this.cacheMs = cacheMs;
@@ -101,11 +145,9 @@ export class SnapshotClient {
     if (!this.pending) {
       this.pending = (async () => {
         let snap = null;
-        try {
-          const res = await this.fetch(this.url, { cache: 'no-cache', signal: AbortSignal.timeout(this.timeoutMs) });
-          if (res.ok) snap = await res.json();
-        } catch {
-          snap = null;
+        for (const url of this.urls) {
+          snap = await this.download(url);
+          if (snap) break;
         }
         // A failed fetch keeps the last good snapshot; snapshotCovers drops it once it's too old.
         if (!snap && this.cached?.snap) snap = this.cached.snap;
@@ -122,6 +164,24 @@ export class SnapshotClient {
       })();
     }
     return this.pending;
+  }
+
+  /** One file: null if the server doesn't start answering in time, says no, or the download stalls. */
+  async download(url) {
+    const ctrl = new AbortController();
+    let timer = setTimeout(() => ctrl.abort(), this.timeoutMs);
+    try {
+      const res = await this.fetch(url, { cache: 'no-cache', signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) return null;
+      timer = setTimeout(() => ctrl.abort(), this.bodyTimeoutMs);
+      const doc = await res.json();
+      return doc && typeof doc === 'object' ? doc : null;
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   /** The snapshot if it is fresh and reaches back to `since`, else null. */

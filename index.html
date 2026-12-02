@@ -25,7 +25,7 @@
 <title>In the Loop: live map of world news, US and Canadian politics</title>
 <script>if (/[?&](node|since)=/.test(location.search)) location.replace('briefing.html' + location.search + location.hash);</script>
 <script src="/alerts.js?v=00824a0917" defer></script>
-<script src="analytics.js?v=c94960328f"></script>
+<script src="analytics.js?v=91fe3d62c4"></script>
 <script src="signup.js?v=75d20b6c98" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://inthelooplive.com/#website","name":"In the Loop","url":"https://inthelooplive.com/","publisher":{"@id":"https://inthelooplive.com/#org"}},{"@type":"Organization","@id":"https://inthelooplive.com/#org","name":"In the Loop","url":"https://inthelooplive.com/","logo":"https://inthelooplive.com/og-image.png"}]}</script>
@@ -472,8 +472,27 @@
   .lpill .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--pill-red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pill-red) 30%, transparent); animation: lpulse 1.6s ease-in-out infinite; }
   .lpill.hot .dot { background: var(--pill-hot); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pill-hot) 30%, transparent); }
   /* With the story panel open on desktop, the pill moves under the map card so the panel never hides it. */
-  body:has(.spanel) .layout .lpill, body:has(.spanel) .layout .lcard { top: auto; bottom: 14px; right: auto; left: 14px; }
+  body:has(.spanel) .layout .lpill, body:has(.spanel) .layout .lcard { top: auto; bottom: 66px; right: auto; left: 14px; }
   body:has(.spanel) .layout .lcard { max-height: 60%; overflow: auto; }
+  /* Map key and scale bar (Inspora review, 2 Dec 2026). */
+  .kbtn, .kcard { position: absolute; z-index: 6; left: 14px; bottom: 14px; font-family: var(--body); color: var(--ink); background: var(--raise); box-shadow: 0 2px 12px rgba(12, 14, 36, .16); }
+  .kbtn { display: flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; min-height: 40px; padding: 0 14px 0 11px; font-size: 14px; font-weight: 600; }
+  .kbtn:hover { box-shadow: 0 2px 16px rgba(12, 14, 36, .24); }
+  .kdots { display: flex; gap: 3px; } .kdots i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .kcard { width: min(320px, calc(100% - 28px)); max-height: calc(100% - 28px); overflow: auto; border-radius: 16px; padding: 10px 14px 12px; box-shadow: 0 14px 36px rgba(12, 14, 36, .24); }
+  .kcard::after { content: ''; position: absolute; top: 0; right: 0; width: 22px; height: 22px; border-radius: 0 16px 0 6px; background: linear-gradient(225deg, var(--bg) 50%, var(--line) 50%); }
+  .kcard .khead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-right: 22px; font-size: 15px; }
+  .kcard .ib { flex: none; width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--line); background: var(--raise); color: var(--ink); font-size: 17px; display: grid; place-items: center; }
+  .kcard ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 7px; font-size: 13px; }
+  .kcard li { display: flex; align-items: center; gap: 10px; }
+  .kcard li > :first-child { flex: none; width: 14px; display: inline-flex; justify-content: center; }
+  .ksize { align-items: flex-end; gap: 1px; } .ksize i { display: block; border-radius: 50%; background: var(--bars); width: 4px; height: 4px; } .ksize i:nth-child(2) { width: 5px; height: 5px; } .ksize i:nth-child(3) { width: 7px; height: 7px; }
+  .mscale { position: absolute; z-index: 5; right: 14px; bottom: 14px; display: flex; align-items: flex-end; gap: 12px; padding: 6px 10px; border-radius: 10px; background: color-mix(in srgb, var(--raise) 78%, transparent); color: var(--ink); font: 600 11px/1 var(--body); font-variant-numeric: tabular-nums; pointer-events: none; }
+  .mscale .sb { display: grid; gap: 4px; }
+  .mscale .sl { display: flex; justify-content: space-between; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .mscale .sr { height: 7px; border: 1.5px solid var(--ink); border-radius: 2px; background: linear-gradient(90deg, var(--ink) 50%, var(--raise) 50%); }
+  .mscale .sn { display: grid; justify-items: center; gap: 1px; font-size: 10px; letter-spacing: .06em; }
+  .map:not(.zoomed) .mscale { display: none; }
   @keyframes lpulse { 50% { box-shadow: 0 0 0 7px transparent; } }
   .lpill .k, .lcard .k { flex: none; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pill-red); }
   .lpill.hot .k, .lcard .hot .k { color: var(--pill-hot); }
@@ -660,7 +679,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=ff7ee5c94e').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=0774b46d5e').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -1785,6 +1804,54 @@
     return `<div role="status"><button class="lpill${top.kind === 'hot' ? ' hot' : ''}" data-lpill aria-expanded="false" aria-label="${word(top)}: ${esc(top.headline)}${rest ? `, and ${rest} more` : ''}. Show all"><span class="dot"></span><span class="k">${word(top)}</span><span class="h">${esc(top.headline)}</span>${squares(top.tally)}${moreText ? `<span class="more">${moreText}</span>` : ''}</button></div>`;
   }
 
+  // The map key (Inspora review, 2 Dec 2026, from its "fabric map"): a small
+  // "Key" button in the map's corner that opens the legend in place, instead
+  // of a row of legend under the map. ✕, Esc or a tap on the map closes it.
+  function keyItems() {
+    const ring = (c) => `<i class="sw" style="background:none;border:2px solid ${c}"></i>`;
+    return [
+      ['<i class="sw c-corroborated"></i>', 'Mostly confirmed'],
+      ['<i class="sw c-reported"></i>', 'Mostly reported once'],
+      ['<i class="sw c-disputed"></i>', 'Sources disagree'],
+      ['<i class="sw c-quiet" style="background:none;border:2px dashed var(--muted)"></i>', 'Quiet'],
+      [ring('color-mix(in srgb, var(--muted) 60%, transparent)'), 'Pulsing ring: at least 1.5× its usual pace'],
+      [ring('var(--breaking)'), 'Breaking: a new event, 2+ sources within 30 min'],
+      [ring('var(--hot)'), 'Hot: 4+ sources in 6 hours'],
+      ['<span class="ksize"><i></i><i></i><i></i></span>', 'Bubble size: posts and articles'],
+      ...(NAT ? [['<i class="sw" style="background:none;border-radius:0;height:0;border-top:3px dashed var(--loop)"></i>', 'Shared story'], ['<b style="color:var(--loop);font-size:10px">●●●</b>', 'Where a fight stands']] : []),
+    ];
+  }
+  function mapKey() {
+    if (state.tour || looping()) return '';
+    if (!state.keyOpen) return `<button class="kbtn" data-key aria-expanded="false"><span class="kdots" aria-hidden="true"><i class="c-corroborated"></i><i class="c-reported"></i><i class="c-disputed"></i></span>Key</button>`;
+    return `<div class="kcard" role="dialog" aria-labelledby="kh"><div class="khead"><b id="kh">Map key</b><button class="ib" data-key aria-expanded="true" aria-label="Close map key">×</button></div><ul>${keyItems().map(([sw, t]) => `<li>${sw}<span>${esc(t)}</span></li>`).join('')}</ul></div>`;
+  }
+
+  // Scale bar and north arrow on region and topic maps (not the world map or
+  // the hand-drawn city maps). The map is equirectangular around its middle
+  // latitude, so a degree of latitude (111.32 km) gives the scale; it follows
+  // the camera (flights, phone pinch and drag) through the SVG's viewBox.
+  const scaleBar = () => (mapOf(state.view) === 'world' || state.api.maps[mapOf(state.view)].city || state.tour || looping() ? '' : '<div class="mscale" aria-hidden="true"></div>');
+  function sizeScale(app) {
+    const el = app.querySelector('.map .mscale'), svg = app.querySelector('.map > svg');
+    if (!el || !svg) return;
+    const m = state.api.maps[mapOf(state.view)];
+    const unitsPerKm = Math.abs(state.api.project(m, 0, 1)[1] - state.api.project(m, 0, 0)[1]) / 111.32;
+    let last = '';
+    const draw = () => {
+      const v = svg.viewBox.baseVal, r = svg.getBoundingClientRect();
+      if (!v.width || !r.width) return;
+      const fit = svg.getAttribute('preserveAspectRatio')?.includes('slice') ? Math.max : Math.min;
+      const pxPerKm = unitsPerKm * fit(r.width / v.width, r.height / v.height);
+      const km = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000].find((k) => k * pxPerKm >= (PHONE() ? 56 : 80)) || 2000;
+      const w = Math.round(km * pxPerKm);
+      const html = `<div class="sb"><div class="sl" style="width:${w}px"><span>0</span><span>${km.toLocaleString('en')} km</span></div><div class="sr" style="width:${w}px"></div></div><div class="sn"><svg width="12" height="16" viewBox="0 0 12 16"><path d="M6 0L12 14L6 10.5L0 14Z" fill="currentColor"/></svg>N</div>`;
+      if (html !== last) el.innerHTML = last = html;
+    };
+    draw();
+    new MutationObserver(draw).observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
+  }
+
   function connText(d) {
     if (state.demo) return 'Demo · no live feed';
     if (state.conn === 'open') return `<strong style="color:var(--ink)">Live</strong> · following ${plural(d.voices, 'voice')}`;
@@ -1909,7 +1976,7 @@
         <div class="prow">${brand}${card}${parts.about}<itl-alerts></itl-alerts></div>
         <div class="controls">${parts.controls}</div>
       </header>
-      ${mapEl(mapSvg(d) + livePill(d))}
+      ${mapEl(mapSvg(d) + livePill(d) + mapKey() + scaleBar())}
       ${tourCaption()}
       <section class="sheet is-${state.sheet || 'peek'}" aria-label="What's happening">
         <div class="grab" role="button" tabindex="0" aria-label="Show more"><span></span></div>
@@ -1917,7 +1984,6 @@
           ${isStory(pickedArea) && !state.tour ? '' : `<div class="ptop"><h1>${title}</h1><p class="phint">${hint}</p><button class="loopbtn" data-tour>▶ Today's loop</button></div>`}
           ${body}
           <itl-signup source="sheet"></itl-signup>
-          ${parts.legend}
           <p>${parts.brief}</p>
           ${parts.status}
           ${parts.banner}${parts.errs}
@@ -2186,16 +2252,6 @@
       about: '<a class="aboutlink" href="/about/">About</a>',
       status: `<div class="status ${state.conn === 'open' && !state.demo ? 'on' : ''}" role="status"><span class="pulse-dot" aria-hidden="true"></span><span>${connText(d)}</span></div>`,
       controls: `<nav class="seg segswitch" aria-label="Segment"><a href="index.html${state.demo ? '?demo=1' : ''}" data-goseg=""${NAT ? '' : ' aria-current="page"'}>Geopolitics</a>${Object.entries(SEGS).map(([k, g]) => `<a href="index.html?segment=${k}${state.demo ? '&demo=1' : ''}" data-goseg="${k}"${SEG_KEY === k ? ' aria-current="page"' : ''}>${esc(g.label)}</a>`).join('')}</nav><div class="seg" role="group" aria-label="Map">${[['world', HOME_LABEL], ...jumps().map((r) => [r.id, r.label])].map(([k, l]) => `<button data-view="${k}" aria-pressed="${k === here}">${esc(l)}</button>`).join('')}</div><div class="seg" role="group" aria-label="Time window">${Object.keys(HOURS).map((w) => `<button data-window="${w}" aria-pressed="${w === state.window}">Last ${w}</button>`).join('')}</div>`,
-      legend: `<div class="legend">
-              <span><i class="sw c-corroborated"></i>Mostly confirmed</span>
-              <span><i class="sw c-reported"></i>Mostly reported once</span>
-              <span><i class="sw c-disputed"></i>Sources disagree</span>
-              <span><i class="sw c-quiet" style="background:none;border:2px dashed var(--muted)"></i>Quiet</span>
-              <span>Pulsing ring: at least 1.5× its usual pace</span>
-              <span><i class="sw" style="background:none;border:2px solid var(--breaking)"></i>Breaking: a new event, 2+ sources within 30 min</span>
-              <span><i class="sw" style="background:none;border:2px solid var(--hot)"></i>Hot: 4+ sources in 6 hours</span>
-              ${NAT ? '<span><i class="sw" style="background:none;border-radius:0;height:0;border-top:3px dashed var(--loop)"></i>Shared story</span><span><b style="color:var(--loop)">●●</b>● Where a fight stands</span>' : ''}
-            </div>`,
       errs: `${d.errors?.length ? `<details class="footnote"><summary>${plural(d.errors.length, 'warning')}</summary><ul>${d.errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></details>` : ''}`,
     };
     const pickedArea = d.areas.find((x) => x.id === state.area);
@@ -2219,8 +2275,7 @@
         </div>
         <div class="layout">
           <div class="mapcol">
-            ${mapEl(mapSvg(d) + cartouche() + livePill(d))}${tourCaption()}
-            ${parts.legend}
+            ${mapEl(mapSvg(d) + cartouche() + livePill(d) + mapKey() + scaleBar())}${tourCaption()}
             ${world && !NAT ? regionList() : summaryPanel(d) + background()}
             <itl-signup source="map"></itl-signup>
             ${parts.errs}
@@ -2244,6 +2299,16 @@
     app.querySelector('.lcard')?.addEventListener('keydown', (e) => { if (e.key === 'Escape') { state.pillOpen = false; render(); app.querySelector('.lpill')?.focus({ preventScroll: true }); } });
     // Any other tap on the map closes the card.
     if (state.pillOpen) app.querySelector('.map')?.addEventListener('pointerdown', (e) => { if (!e.target.closest('.lcard')) { state.pillOpen = false; render(); } }, { once: true, capture: true });
+    app.querySelectorAll('[data-key]').forEach((b) => b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.keyOpen = !state.keyOpen;
+      window.itlTrack?.('map_key', { open: state.keyOpen });
+      render();
+      app.querySelector(state.keyOpen ? '.kcard [data-key]' : '.kbtn')?.focus({ preventScroll: true });
+    }));
+    app.querySelector('.kcard')?.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); state.keyOpen = false; render(); app.querySelector('.kbtn')?.focus({ preventScroll: true }); } });
+    if (state.keyOpen) app.querySelector('.map')?.addEventListener('pointerdown', (e) => { if (!e.target.closest('.kcard')) { state.keyOpen = false; render(); } }, { once: true, capture: true });
+    sizeScale(app);
     app.querySelectorAll('[data-pick]').forEach((b) => {
       b.addEventListener('click', () => { if (b.closest('.lcard')) state.pillOpen = false; pickNode(b.dataset.pick); });
       if (b.tagName === 'path') b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickNode(b.dataset.pick); } });
