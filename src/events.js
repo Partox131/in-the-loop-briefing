@@ -460,8 +460,13 @@ export function chokepointStats(recent = [], yearAgo = []) {
   const r = rows(recent), y = rows(yearAgo);
   const out = {};
   for (const c of CHOKEPOINTS) {
-    const mine = r.filter((a) => a.portid === c.id).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    let mine = r.filter((a) => a.portid === c.id).sort((a, b) => String(b.date).localeCompare(String(a.date)));
     if (!mine.length) continue;
+    // PortWatch's newest day is sometimes only partly filled (Bosporus 29 Nov 2026: 1 ship against ~50).
+    // Drop it when it is under a quarter of the median of the 7 days before it.
+    const prev = mine.slice(1, 8).map((a) => Number(a.n_total) || 0).sort((a, b) => a - b);
+    const med = prev.length >= 5 ? prev[Math.floor(prev.length / 2)] : null;
+    if (med != null && med >= 8 && (Number(mine[0].n_total) || 0) < med * 0.25) mine = mine.slice(1);
     const latest = String(mine[0].date).slice(0, 10);
     const week = mine.slice(0, 7), before = mine.slice(7, 35);
     const ya = y.filter((a) => a.portid === c.id);
