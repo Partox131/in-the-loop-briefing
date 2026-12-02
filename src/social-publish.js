@@ -163,12 +163,19 @@ async function blueskyCard(deps, session, text) {
   }
 }
 
-export async function postBluesky(deps, creds, { text }, { now = () => new Date() } = {}) {
+/** The story's share card as a Bluesky image embed (src/share-card.js; 1080×1920 JPEG under 1 MB). */
+async function blueskyImage(deps, session, image) {
+  const up = await call(deps, `${BSKY}/com.atproto.repo.uploadBlob`, { method: 'POST', headers: { 'Content-Type': 'image/jpeg', Authorization: `Bearer ${session.accessJwt}` }, body: image.bytes }, 'Bluesky image');
+  return { $type: 'app.bsky.embed.images', images: [{ alt: String(image.alt || '').slice(0, 1000), image: up.blob, aspectRatio: { width: 1080, height: 1920 } }] };
+}
+
+/** `image` ({ bytes, alt }): post the share card instead of the link card (the link stays clickable in the text). */
+export async function postBluesky(deps, creds, { text }, { now = () => new Date(), image = null } = {}) {
   const s = await blueskySession(deps, creds);
   const record = { $type: 'app.bsky.feed.post', text, createdAt: now().toISOString(), langs: ['en'] };
   const facets = linkFacets(text);
   if (facets.length) record.facets = facets;
-  const embed = await blueskyCard(deps, s, text);
+  const embed = image?.bytes ? await blueskyImage(deps, s, image) : await blueskyCard(deps, s, text);
   if (embed) record.embed = embed;
   const r = await call(deps, `${BSKY}/com.atproto.repo.createRecord`, {
     method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.accessJwt}` },
@@ -205,8 +212,10 @@ export async function postThreads(deps, creds, item, o = {}) {
 /** Curly quotes and apostrophes as plain ones. */
 export const plainQuotes = (s) => String(s).replace(/[\u2018\u2019\u201B\u2032]/g, "'").replace(/[\u201C\u201D\u201F\u2033]/g, '"');
 
-async function postThreadsOnce(deps, { token }, { text }, { waitMs = 5_000, tries = 6 } = {}) {
-  const c = await call(deps, `${THREADS}/me/threads`, { method: 'POST', body: form({ media_type: 'TEXT', text, access_token: token }) }, 'Threads draft');
+async function postThreadsOnce(deps, { token }, { text }, { waitMs = 5_000, tries = 6, imageUrl = null } = {}) {
+  // With the share card: an image post (Threads fetches it from our server; alt text up to 1,000 characters).
+  const media = imageUrl ? { media_type: 'IMAGE', image_url: imageUrl } : { media_type: 'TEXT' };
+  const c = await call(deps, `${THREADS}/me/threads`, { method: 'POST', body: form({ ...media, text, access_token: token }) }, 'Threads draft');
   let p;
   for (let i = 1; ; i++) {
     await deps.sleep(i === 1 ? 2_000 : waitMs);
@@ -314,8 +323,10 @@ const CREATE = `mutation($input: CreatePostInput!) { createPost(input: $input) {
 /** YouTube files a vertical clip under Shorts more reliably with #Shorts in the title (29 Nov 2026: one went up as a plain video). */
 export const shortsTitle = (t = '') => (/#shorts/i.test(t) ? t : [...`${t} #Shorts`].length <= LIMITS.youtubeTitle ? `${t} #Shorts` : t);
 
-export function bufferInput(channel, channelId, item, { videoUrl } = {}) {
+export function bufferInput(channel, channelId, item, { videoUrl, imageUrl } = {}) {
   const input = { channelId, text: item.text, schedulingType: 'automatic', mode: 'shareNow', assets: [], source: 'in-the-loop-studio' };
+  // The share card on X (Buffer fetches it from our server).
+  if (channel === 'x' && imageUrl) input.assets = [{ image: { url: imageUrl } }];
   if (channel === 'x' && item.reply) input.metadata = { twitter: { thread: [{ text: item.text }, { text: item.reply }] } };
   if (channel === 'tiktok') { input.assets = [{ video: { url: videoUrl } }]; input.metadata = { tiktok: { isAiGenerated: false } }; }
   if (channel === 'youtube') {
@@ -326,10 +337,10 @@ export function bufferInput(channel, channelId, item, { videoUrl } = {}) {
   return input;
 }
 
-export async function postBuffer(deps, { apiKey, channels }, channel, item, { videoUrl } = {}) {
+export async function postBuffer(deps, { apiKey, channels }, channel, item, { videoUrl, imageUrl } = {}) {
   const ch = channels?.[channel];
   if (!ch) throw new Error(`Buffer has no ${LABEL[channel]} channel connected`);
-  const d = await bufferQuery(deps, apiKey, CREATE, { input: bufferInput(channel, ch.id, item, { videoUrl }) });
+  const d = await bufferQuery(deps, apiKey, CREATE, { input: bufferInput(channel, ch.id, item, { videoUrl, imageUrl }) });
   const r = d.createPost;
   if (!r?.post) throw new Error(`Buffer: ${r?.message || 'post not created'}`);
   return { id: r.post.id, url: r.post.externalLink || null, status: r.post.status };

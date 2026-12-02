@@ -10,18 +10,19 @@
 // as the fallback (src/snapshot.js). Add ?direct=1 to the URL to skip the
 // server, or ?snapshot=<url> to try another one.
 
-import { BskyClient } from './bsky.js?v=0774b46d5e';
-import { buildBrief } from './brief.js?v=0774b46d5e';
-import { DEMO_VOICES, demoFetch } from './demo.js?v=0774b46d5e';
-import { evidenceFor, gazetteerFrom } from './events.js?v=0774b46d5e';
-import { project } from './geo.js?v=0774b46d5e';
-import { makeHierarchy } from './hierarchy.js?v=0774b46d5e';
-import { subscribePosts } from './jetstream.js?v=0774b46d5e';
-import { makeLive } from './live.js?v=0774b46d5e';
-import { newsPosts } from './news.js?v=0774b46d5e';
-import { SnapshotClient } from './snapshot.js?v=0774b46d5e';
-import { makeVoice } from './voices.js?v=0774b46d5e';
-import { briefView } from './view.js?v=0774b46d5e';
+import { BskyClient } from './bsky.js?v=4f3e03fbb7';
+import { buildBrief } from './brief.js?v=4f3e03fbb7';
+import { DEMO_VOICES, demoFetch } from './demo.js?v=4f3e03fbb7';
+import { evidenceFor, gazetteerFrom } from './events.js?v=4f3e03fbb7';
+import { project } from './geo.js?v=4f3e03fbb7';
+import { makeHierarchy } from './hierarchy.js?v=4f3e03fbb7';
+import { subscribePosts } from './jetstream.js?v=4f3e03fbb7';
+import { makeLive } from './live.js?v=4f3e03fbb7';
+import { newsPosts } from './news.js?v=4f3e03fbb7';
+import * as shareCard from './share-card.js?v=4f3e03fbb7';
+import { SnapshotClient } from './snapshot.js?v=4f3e03fbb7';
+import { makeVoice } from './voices.js?v=4f3e03fbb7';
+import { briefView } from './view.js?v=4f3e03fbb7';
 
 const SINCE_HOURS = { '6h': 6, '12h': 12, '24h': 24, '48h': 48, '7d': 168 };
 const CACHE_MS = 120_000;
@@ -263,6 +264,8 @@ export async function initLive({ base = '.', node = 'geopolitics', demo = false,
     /** Views whose outlines haven't loaded yet. */
     lazyMaps: () => Object.keys(maps.views).filter((id) => maps.views[id].lazy),
     project,
+    /** The share card (src/share-card.js): cardModel, drawCard, cardAlt… */
+    card: shareCard,
     /** events.json, or null; refresh() fetches it again. */
     events: () => ev.doc || eventsCache?.value || null,
     loadEvents: loadEv,

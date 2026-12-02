@@ -25,7 +25,7 @@
 <title>In the Loop: live map of world news, US and Canadian politics</title>
 <script>if (/[?&](node|since)=/.test(location.search)) location.replace('briefing.html' + location.search + location.hash);</script>
 <script src="/alerts.js?v=00824a0917" defer></script>
-<script src="analytics.js?v=91fe3d62c4"></script>
+<script src="analytics.js?v=3293927c3b"></script>
 <script src="signup.js?v=75d20b6c98" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://inthelooplive.com/#website","name":"In the Loop","url":"https://inthelooplive.com/","publisher":{"@id":"https://inthelooplive.com/#org"}},{"@type":"Organization","@id":"https://inthelooplive.com/#org","name":"In the Loop","url":"https://inthelooplive.com/","logo":"https://inthelooplive.com/og-image.png"}]}</script>
@@ -461,6 +461,19 @@
   .spanel .frows { margin: 4px 0 0; }
   .spanel .btn { align-self: flex-start; margin-top: 12px; }
   .chip.c-brkchip { background: var(--breaking); color: #fff; } .chip.c-hotchip { background: var(--hot); color: #fff; }
+  .spanel .sacts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn.ghost { background: transparent; color: var(--loop); border: 1px solid var(--line); }
+  /* Share card viewer */
+  .cardview { position: fixed; inset: 0; z-index: 90; background: rgba(12, 14, 36, .6); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+  .cardview .cvin { background: var(--raise); border-radius: 20px; padding: 14px; display: grid; gap: 12px; justify-items: center; max-height: 100%; min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .cardview img { height: 100%; max-height: min(72vh, 720px); width: auto; max-width: 100%; aspect-ratio: 9 / 16; object-fit: contain; border-radius: 12px; border: 1px solid var(--line); }
+  .cardview .cvtop, .cardview .cvacts { display: flex; gap: 10px; align-items: center; justify-content: space-between; width: 100%; }
+  .cardview .cvacts { justify-content: center; }
+  .cardview .cvacts .btn { margin-top: 0; }
+  .cardview .ib { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--raise); color: var(--ink); font-size: 18px; display: grid; place-items: center; }
+  .seg2 { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--panel); }
+  .seg2 button { border: 0; background: none; border-radius: 999px; padding: 0 14px; min-height: 36px; color: var(--muted); font-weight: 600; touch-action: manipulation; }
+  .seg2 button[aria-pressed="true"] { background: var(--raise); color: var(--ink); box-shadow: 0 1px 3px rgba(20, 23, 47, .15); }
   .pshell .spanel { position: static; width: auto; border: 0; box-shadow: none; animation: none; background: none; }
   .pshell .spanel .stop { padding: 0 0 10px; }
   .pshell .spanel .sbody { padding: 12px 0 0; overflow: visible; }
@@ -679,7 +692,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=0774b46d5e').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=4f3e03fbb7').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -1741,9 +1754,78 @@
         <h3>Latest updates</h3>
         ${updates}
         ${a.coverage?.length ? `<h3>Who's covering it</h3>${coverage(a.coverage)}` : ''}
-        <a class="btn" href="briefing.html?node=${encodeURIComponent(a.id)}&since=24h${state.demo ? '&demo=1' : ''}">Open the full story ›</a>
+        <div class="sacts"><a class="btn" href="briefing.html?node=${encodeURIComponent(a.id)}&since=24h${state.demo ? '&demo=1' : ''}">Open the full story ›</a><button class="btn ghost" data-card="${esc(a.id)}">Share card</button></div>
       </div>
     </section>`;
+  }
+
+  // Share card (Amir, 2 Dec 2026, second Inspora review): a 1080×1920 image of
+  // a story (src/share-card.js), from the story panel's "Share card" button, and
+  // for Studio, which loads this page hidden (?cards=1) and asks window.itlCards.
+  function cardInputs(id, v = state.data) {
+    const live = state.api.live;
+    const trail = live.trail(id);
+    const region = regions().find((r) => trail.some((t) => t.id === r.id));
+    const views = [v, ...[trail.at(-2)?.id, region?.id].filter(Boolean).map((r) => live.view({ now: new Date(), windowHours: 24, region: r }))];
+    for (const d of views) {
+      const a = d?.areas?.find((x) => x.id === id);
+      if (!a || a.topic) continue;
+      const alert = [...(d.breaking || []), ...(d.hot || [])].find((b) => b.topicId === id || b.trail?.includes(id));
+      const place = live.placeOf(id);
+      const model = state.api.card.cardModel({ story: { label: a.label, area: region?.label || (NAT ? SEG.label : ''), place }, lead: a.storylines[0], alert, statusText: storyStatus });
+      return { model, mapId: region?.map || mapOf(state.view) };
+    }
+    return null;
+  }
+  async function cardCanvas(id, theme = 'light') {
+    const x = cardInputs(id);
+    if (!x) return null;
+    const C = state.api.card;
+    const view = x.model.place ? await state.api.ensureMap(x.mapId).catch(() => null) || state.api.maps[x.mapId] : null;
+    await Promise.all(C.FONTS_NEEDED.map((f) => document.fonts?.load(f).catch(() => {})));
+    const cv = document.createElement('canvas');
+    cv.width = C.CARD.width; cv.height = C.CARD.height;
+    C.drawCard(cv.getContext('2d'), x.model, { theme, view: view?.countries ? view : null, project: state.api.project });
+    return { canvas: cv, model: x.model, alt: C.cardAlt(x.model) };
+  }
+  const canvasBlob = (cv, type = 'image/png', q) => new Promise((res) => cv.toBlob(res, type, q));
+  window.itlCards = {
+    /** Today's stories, biggest first: [{ id, label, headline }] */
+    list: () => state.api.live.tour({ now: new Date(), n: 40 }).filter((x) => !topicOf(x.topicId) && !regions().some((r) => r.id === x.topicId)).map((x) => ({ id: x.topicId, label: nodeLabel(x.topicId), headline: x.headline })),
+    /** A card as a JPEG (Studio uploads it): { blob, alt } or null. */
+    async jpeg(id, theme = 'light') { const r = await cardCanvas(id, theme); return r && { blob: await canvasBlob(r.canvas, 'image/jpeg', 0.9), alt: r.alt }; },
+  };
+  async function openCard(id, theme = 'light') {
+    window.itlTrack?.('share_card', { story: id, theme });
+    let box = document.querySelector('.cardview');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'cardview';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', 'Share card');
+      document.body.append(box);
+    }
+    box.innerHTML = '<div class="cvin"><p class="muted">Making the card…</p></div>';
+    const r = await cardCanvas(id, theme);
+    if (!r) { box.remove(); return; }
+    const blob = await canvasBlob(r.canvas);
+    const url = URL.createObjectURL(blob);
+    const name = `in-the-loop-${id}.png`;
+    const file = typeof File === 'function' ? new File([blob], name, { type: 'image/png' }) : null;
+    const canShare = file && navigator.canShare?.({ files: [file] });
+    box.innerHTML = `<div class="cvin">
+      <div class="cvtop"><div class="seg2" role="group" aria-label="Colours"><button data-theme-card="light" aria-pressed="${theme === 'light'}">Light</button><button data-theme-card="dark" aria-pressed="${theme === 'dark'}">Dark</button></div><button class="ib cvx" aria-label="Close">×</button></div>
+      <img src="${url}" alt="${esc(r.alt)}" width="1080" height="1920">
+      <div class="cvacts">${canShare ? '<button class="btn cvshare">Share</button>' : ''}<a class="btn${canShare ? ' ghost' : ''}" href="${url}" download="${esc(name)}">Download</a></div>
+    </div>`;
+    const close = () => { URL.revokeObjectURL(url); box.remove(); document.querySelector(`.spanel [data-card]`)?.focus({ preventScroll: true }); };
+    box.querySelector('.cvx').addEventListener('click', close);
+    box.addEventListener('click', (e) => { if (e.target === box) close(); });
+    box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+    box.querySelectorAll('[data-theme-card]').forEach((b) => b.addEventListener('click', () => { URL.revokeObjectURL(url); openCard(id, b.dataset.themeCard); }));
+    box.querySelector('.cvshare')?.addEventListener('click', () => navigator.share({ files: [file], title: r.model.headline, url: `https://inthelooplive.com/?area=${encodeURIComponent(id)}` }).catch(() => {}));
+    box.querySelector('.cvx').focus({ preventScroll: true });
   }
   function stepStory(dir) {
     const seq = state.panelSeq || [];
@@ -2338,6 +2420,7 @@
     });
     app.querySelector('#close')?.addEventListener('click', () => { state.area = null; refresh(); });
     app.querySelectorAll('.spanel [data-step]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); stepStory(Number(b.dataset.step)); }));
+    app.querySelector('.spanel [data-card]')?.addEventListener('click', (e) => { e.stopPropagation(); openCard(e.currentTarget.dataset.card); });
     // Phones: swipe the story sideways for the next or previous one.
     const sp = app.querySelector('.pshell .spanel');
     if (sp) {

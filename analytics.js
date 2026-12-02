@@ -2,7 +2,7 @@
 //
 // Loaded by both pages of the static site (the build adds it). It does
 // nothing until GA_ID holds the property's Measurement ID, nothing in demo
-// mode (?demo=1) and nothing on localhost.
+// mode (?demo=1), in Studio's hidden share-card frame (?cards=1) and nothing on localhost.
 //
 // Consent: analytics cookies start off ("denied") for visitors in the EEA,
 // the UK, Switzerland and Quebec (Law 25), and on elsewhere. A slim strip
@@ -13,7 +13,7 @@
 // Ads storage and signals are always off: we run no ads.
 //
 // The pages report their own events with window.itlTrack(name, params):
-// segment_switch, map_zoom, story_preview, story_step, live_pill, map_key, time_window, tour_start,
+// segment_switch, map_zoom, story_preview, story_step, live_pill, map_key, share_card, time_window, tour_start,
 // tour_skip, tour_end, briefing_filter, newsletter_signup,
 // newsletter_dismiss, alerts_open, alerts_on, alerts_update, alerts_off,
 // alerts_error. This file adds app_installed,
@@ -28,7 +28,7 @@
 
   window.itlTrack = () => {};
   const q = new URLSearchParams(window.itlSearch ?? location.search);
-  if (!/^G-[A-Z0-9]+$/.test(GA_ID) || q.has('demo') || /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+  if (!/^G-[A-Z0-9]+$/.test(GA_ID) || q.has('demo') || q.has('cards') || /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
 
   const appMode = () => { try { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'app' : 'browser'; } catch { return 'browser'; } };
   const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
