@@ -54,7 +54,7 @@ export function buildSnapshot({ posts, profiles, news, now, hours = 48, perVoice
   return {
     version: SNAPSHOT_VERSION,
     generatedAt: now.toISOString(),
-    about: 'In the Loop snapshot: posts from tracked Bluesky voices plus news articles (RSS, GDELT, Telegram), fetched once by the In the Loop server. No AI. Telegram content must not be used with AI (Telegram terms).',
+    about: 'In the Loop snapshot: posts from tracked Bluesky voices plus news articles (RSS, Telegram), fetched once by the In the Loop server. No AI. Telegram content must not be used with AI (Telegram terms).',
     hours,
     status,
     profiles: profiles.map(({ handle, did, verified }) => ({ handle, did, ...(verified ? { verified: true } : {}) })),

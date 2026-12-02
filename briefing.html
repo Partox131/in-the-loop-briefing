@@ -207,7 +207,7 @@
 </head>
 <body>
 <div id="app"><div class="loading" role="status"><svg class="loopspin" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="20"/><circle class="a" cx="32" cy="32" r="20"/><circle class="d" cx="32" cy="32" r="7"/></svg><span>Loading the latest…</span></div></div>
-<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=7def919ae2').then((m) => m.init({ search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=7d2d594f9e').then((m) => m.init({ search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -246,7 +246,7 @@
     return ` <span class="statetag" title="${esc(title)}">${img}${word}</span>`;
   };
   const tagged = (x) => x && (x.stateAffiliated || ['partisan', 'unverified'].includes(x.cred?.short));
-  const safeUrl = (u) => (/^https:\/\//.test(u || '') ? esc(u) : '#');
+  const safeUrl = (u) => (/^https?:\/\//.test(u || '') ? esc(u) : '#');
   const ago = (iso) => {
     const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
     if (m < 1) return 'just now';
@@ -267,7 +267,7 @@
   const loadSeen = (node) => { try { return JSON.parse(localStorage.getItem(storeKey(node))) || null; } catch { return null; } };
   const saveSeen = (node, d) => { try { localStorage.setItem(storeKey(node), JSON.stringify({ at: Date.now(), status: Object.fromEntries(d.stories.map((s) => [s.id, s.status])) })); } catch {} };
 
-  const STATE_LABEL = { disputed: 'Sources disagree', corroborated: 'Confirmed', reported: 'Reported once', official: 'Official statement', claimed: 'Claimed by one side' };
+  const STATE_LABEL = { disputed: 'Sources disagree', corroborated: 'Confirmed', reported: 'Reported once', official: 'Official', claimed: 'Claimed by one side' };
   const DAY = 86400000;
 
   // The mini map: the region's outlines (public/maps.json, loaded once, the
@@ -367,7 +367,7 @@
     claimed: 'Only one side says this so far',
     reported: 'Reported by one independent source',
     disputed: 'Sources disagree',
-    official: 'Official statement',
+    official: 'Official',
   };
   function moment(e, claimed) {
     const quote = e.text ? `: <a href="${safeUrl(e.url)}" target="_blank" rel="noopener">${esc(oneLine(e.text, 140))}</a>` : '';

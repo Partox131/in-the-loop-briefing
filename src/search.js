@@ -4,7 +4,7 @@
 // merge and de-duplicate by URI, then re-apply our own matcher so that
 // excludes, language filters and word-boundary rules match the live path.
 
-import { compileMatcher } from './topic.js?v=7def919ae2';
+import { compileMatcher } from './topic.js?v=7d2d594f9e';
 
 export function termToQuery(term) {
   if (term.startsWith('#')) return term; // hashtag search
@@ -12,8 +12,8 @@ export function termToQuery(term) {
 }
 
 /**
- * @param {import('./bsky.js').BskyClient} client
- * @param {import('./topic.js').Topic} topic
+ * @param {import('./bsky.js?v=7d2d594f9e').BskyClient} client
+ * @param {import('./topic.js?v=7d2d594f9e').Topic} topic
  * @param {{since?: Date, maxPerTerm?: number, sort?: 'latest'|'top'}} opts
  */
 export async function searchTopic(client, topic, { since, maxPerTerm = 100, sort = 'latest' } = {}) {

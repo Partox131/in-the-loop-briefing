@@ -1,5 +1,5 @@
 # In the Loop: live site
 
-Built files only. Source: the private in-the-loop repo (prototypes/bluesky-tracker, `npm run build:site`). The workflow in .github/workflows/pages.yml deploys on every push and every 15 minutes, collecting news articles (RSS feeds and GDELT) into news.json first.
+Built files only; don't edit them here. Source: the private in-the-loop repo (prototypes/bluesky-tracker, `npm run build:site`). The workflow in .github/workflows/pages.yml deploys on every push. The data comes from our server at https://api.inthelooplive.com; the workflow's own news collector (RSS feeds) is only a fallback.
 
-https://partox131.github.io/in-the-loop-briefing/
+https://inthelooplive.com

@@ -6,12 +6,12 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=7def919ae2';
-import { KEEP_PER_VOICE } from './snapshot.js?v=7def919ae2';
-import { rankPosts } from './rank.js?v=7def919ae2';
-import { buildStorylines } from './storylines.js?v=7def919ae2';
-import { byDid } from './voices.js?v=7def919ae2';
-import { conflictOfNode, roleOf } from './credibility.js?v=7def919ae2';
+import { buildBrief } from './brief.js?v=7d2d594f9e';
+import { KEEP_PER_VOICE } from './snapshot.js?v=7d2d594f9e';
+import { rankPosts } from './rank.js?v=7d2d594f9e';
+import { buildStorylines } from './storylines.js?v=7d2d594f9e';
+import { byDid } from './voices.js?v=7d2d594f9e';
+import { conflictOfNode, roleOf } from './credibility.js?v=7d2d594f9e';
 
 const HOUR = 3_600_000;
 
@@ -149,7 +149,7 @@ function postLine(p, h) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=7d2d594f9e').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -584,10 +584,6 @@ export function coverageOf(stories, { top = 6 } = {}) {
   return [...rows.values()].sort((a, b) => b.items.length - a.items.length || a.name.localeCompare(b.name)).slice(0, top);
 }
 
-/** Outlets on a breaking storyline right now, or 0 (kept for older callers). */
-export function breakingCount(s, now) {
-  return breakingOf(s, now)?.witnesses || 0;
-}
 
 /** How fast each topic under a node runs: posts in the last `paceHours` per hour against the rest of the day. */
 function topicPaces(posts, h, now, rules = HOT, lookbackHours = BREAKING.lookbackHours) {
@@ -647,15 +643,7 @@ export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREA
     });
 }
 
-/** Only the breaking ones (see alertNews). */
-export function breakingNews(o) {
-  return alertNews(o).filter((x) => x.kind === 'breaking');
-}
 
-/** Only the hot ones (see alertNews). */
-export function hotNews(o) {
-  return alertNews(o).filter((x) => x.kind === 'hot');
-}
 
 /** Regions under a node that have their own map (Middle East, Eastern Europe…). */
 export function regionsOf(h, root) {
@@ -726,9 +714,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js').Voice[]} o.voices
+ * @param {import('./bsky.js?v=7d2d594f9e').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=7d2d594f9e').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=7d2d594f9e').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null }) {
@@ -765,7 +753,10 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
         storylines: false, // view() groups its own stories
       });
       voiceIndex = byDid(brief.voices);
-      const live = posts.filter((p) => p.source === 'live' && !brief.posts.some((q) => q.uri === p.uri));
+      // Posts that arrived live and the reload didn't bring back: kept while
+      // they are inside the look-back window (a tab left open for days drops them).
+      const known = new Set(brief.posts.map((q) => q.uri));
+      const live = posts.filter((p) => p.source === 'live' && !known.has(p.uri) && Date.parse(p.createdAt) >= now - lookbackHours * HOUR);
       posts = [...brief.posts, ...live];
       const articles = brief.posts.filter((p) => p.source === 'news');
       meta = {

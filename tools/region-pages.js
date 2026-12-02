@@ -9,7 +9,7 @@
 // server's snapshot and rewrites them with the last 24 hours. No AI: the
 // summary is counts and the lead headlines of the biggest stories, as on the map.
 
-import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=7def919ae2';
+import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=7d2d594f9e';
 
 export const SITE = 'https://inthelooplive.com/';
 
