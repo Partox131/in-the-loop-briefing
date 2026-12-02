@@ -1,8 +1,8 @@
 // Turn a brief (see brief.js) into the JSON the briefing web page renders.
 // Kept separate from the server so it's easy to test and to reuse.
 
-import { alertOf, headlineOf, isTopic, storyHeadline, segmentOf, stageTrack, trail } from './live.js?v=a525580192';
-import { TIER_NAME } from './voices.js?v=a525580192';
+import { alertOf, headlineOf, isTopic, storyHeadline, segmentOf, stageTrack, trail } from './live.js?v=b3e650c89a';
+import { TIER_NAME } from './voices.js?v=b3e650c89a';
 
 const HOUR = 3_600_000;
 // Story statuses that make the Key developments list.
@@ -80,6 +80,43 @@ export function coverage(posts) {
   return [...counts.entries()]
     .map(([region, n]) => ({ region, posts: n, share: n / total }))
     .sort((a, b) => b.posts - a.posts);
+}
+
+/**
+ * Who you're hearing from (Amir, 2 Dec 2026: outlets, not countries): share of
+ * on-topic posts and articles per outlet (the voice's affiliation), most first.
+ * Each row keeps where the outlet is from (`region`) and, for state media, its
+ * flag (`country`). Outlets past `top`, or under half a percent, fold into
+ * `rest` so the list never ends in a run of 0% rows.
+ */
+export function outlets(posts, { top = 8 } = {}) {
+  const rows = new Map();
+  let total = 0;
+  for (const p of posts) {
+    if (!p.voice) continue;
+    const name = p.voice.affiliation || p.voice.name;
+    if (!name) continue;
+    const r = rows.get(name) || {
+      name,
+      region: p.voice.region,
+      ...(p.voice.stateAffiliated ? { stateAffiliated: true, country: p.voice.country } : {}),
+      ...(p.voice.cred ? { cred: p.voice.cred } : {}),
+      posts: 0,
+    };
+    r.posts++;
+    rows.set(name, r);
+    total++;
+  }
+  const all = [...rows.values()].map((r) => ({ ...r, share: r.posts / total })).sort((a, b) => b.posts - a.posts || a.name.localeCompare(b.name));
+  const shown = all.slice(0, top).filter((r) => r.share >= 0.005);
+  const others = all.slice(shown.length);
+  return {
+    total,
+    count: all.length,
+    places: new Set(all.map((r) => r.region)).size,
+    rows: shown,
+    rest: others.length ? { outlets: others.length, posts: others.reduce((a, r) => a + r.posts, 0), share: others.reduce((a, r) => a + r.share, 0) } : null,
+  };
 }
 
 /**
@@ -168,6 +205,7 @@ export function briefView(brief, h, { now = new Date() } = {}) {
     stories,
     activity: activity(brief.posts, now),
     coverage: coverage(brief.posts),
+    outlets: outlets(brief.posts),
     // Key developments: confirmed, official or disputed stories only (one
     // independent source, or only a side's own claim, is not enough), the most
     // widely covered first, each with a clean headline and its latest update time.
