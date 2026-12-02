@@ -12,13 +12,13 @@
 //                                                      ▼
 //                     breadth quota (fewer items per child higher up)
 
-import { ago, bold, cyan, dim, formatPost, green, magenta, yellow } from './format.js?v=1fffff8c92';
-import { applyQuota, rankPosts } from './rank.js?v=1fffff8c92';
-import { searchTopic } from './search.js?v=1fffff8c92';
-import { KEEP_PER_VOICE } from './snapshot.js?v=1fffff8c92';
-import { buildStorylines } from './storylines.js?v=1fffff8c92';
-import { byDid, resolveVoices, TIER_NAME, voicesFor } from './voices.js?v=1fffff8c92';
-import { conflictOfNode } from './credibility.js?v=1fffff8c92';
+import { ago, bold, cyan, dim, formatPost, green, magenta, yellow } from './format.js?v=7def919ae2';
+import { applyQuota, rankPosts } from './rank.js?v=7def919ae2';
+import { searchTopic } from './search.js?v=7def919ae2';
+import { KEEP_PER_VOICE } from './snapshot.js?v=7def919ae2';
+import { buildStorylines } from './storylines.js?v=7def919ae2';
+import { byDid, resolveVoices, TIER_NAME, voicesFor } from './voices.js?v=7def919ae2';
+import { conflictOfNode } from './credibility.js?v=7def919ae2';
 
 /**
  * @param {object} o
@@ -31,8 +31,15 @@ import { conflictOfNode } from './credibility.js?v=1fffff8c92';
  * @param {boolean} [o.search]   also pull the open conversation via search (default true)
  * @param {{posts: Array, voices: Map}} [o.news]  news articles as posts (see news.js newsPosts)
  * @param {boolean} [o.quota]   cap stories per child node (default true)
+ * @param {Map} [o.cache]   where each post's topic matches are kept between
+ *   calls (by uri and author), so a reload only matches the new posts.
+ * @param {boolean} [o.storylines]   group into storylines (default true);
+ *   the live map groups its own, so it skips this and gets `stories: []`
+ *   Only for the same `node` and voices.
+ * @param {() => Promise<void>} [o.pause]   awaited every so often while
+ *   matching, so a browser can draw and take clicks in between
  */
-export async function buildBrief({ client, hierarchy: h, node, voices, since, now = new Date(), search = true, perVoice = KEEP_PER_VOICE, perTerm = 100, news, quota = true }) {
+export async function buildBrief({ client, hierarchy: h, node, voices, since, now = new Date(), search = true, perVoice = KEEP_PER_VOICE, perTerm = 100, news, quota = true, cache = null, pause = null, storylines = true }) {
   const breadth = h.breadth(node);
   const scope = new Set([node, ...h.descendants(node)]);
   const errors = [];
@@ -74,14 +81,12 @@ export async function buildBrief({ client, hierarchy: h, node, voices, since, no
   const childUnder = (id) =>
     id === node ? node : h.children(node).find((c) => c === id || h.descendants(c).includes(id)) ?? node;
 
-  const onTopic = [];
-  for (const p of collected.values()) {
-    if (new Date(p.createdAt) < since) continue;
+  // What a post's topic matches add to it, or null when it is off topic.
+  const match = (p) => {
     const hits = h.classify(p, node, voiceIndex.get(p.did));
-    if (!hits.length) continue; // e.g. a correspondent posting about something else
+    if (!hits.length) return null; // e.g. a correspondent posting about something else
     const deepest = hits[0].id;
-    onTopic.push({
-      ...p,
+    return {
       topicId: deepest,
       // the conflict it is about, if any (src/credibility.js): sides' claims count differently
       conflict: conflictOfNode(h, deepest),
@@ -90,11 +95,27 @@ export async function buildBrief({ client, hierarchy: h, node, voices, since, no
       node: childUnder(deepest),
       matchedTerms: hits.flatMap((m) => m.terms),
       lenses: h.lensesFor(deepest, p),
-    });
+    };
+  };
+  if (cache && cache.size > 20_000) cache.clear();
+
+  const onTopic = [];
+  let n = 0;
+  for (const p of collected.values()) {
+    if (new Date(p.createdAt) < since) continue;
+    if (pause && ++n % 10 === 0) await pause();
+    // A post's text never changes, so its matches are kept by uri and author.
+    const key = `${p.uri}|${p.did}`;
+    let m = cache?.get(key);
+    if (m === undefined) {
+      m = match(p);
+      cache?.set(key, m);
+    }
+    if (m) onTopic.push({ ...p, ...m });
   }
 
   const ranked = rankPosts(onTopic, { voices: voiceIndex, now, halfLifeHours: breadth.halfLifeHours });
-  const all = buildStorylines(ranked);
+  const all = storylines ? buildStorylines(ranked) : [];
   // quota: false keeps every storyline (the server's storyline tracker, scripts/stories.js)
   const stories = quota ? applyQuota(all, { ...breadth, childOf: (s) => s.lead.node }) : all;
 

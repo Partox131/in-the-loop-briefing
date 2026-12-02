@@ -6,12 +6,12 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=1fffff8c92';
-import { KEEP_PER_VOICE } from './snapshot.js?v=1fffff8c92';
-import { rankPosts } from './rank.js?v=1fffff8c92';
-import { buildStorylines } from './storylines.js?v=1fffff8c92';
-import { byDid } from './voices.js?v=1fffff8c92';
-import { conflictOfNode, roleOf } from './credibility.js?v=1fffff8c92';
+import { buildBrief } from './brief.js?v=7def919ae2';
+import { KEEP_PER_VOICE } from './snapshot.js?v=7def919ae2';
+import { rankPosts } from './rank.js?v=7def919ae2';
+import { buildStorylines } from './storylines.js?v=7def919ae2';
+import { byDid } from './voices.js?v=7def919ae2';
+import { conflictOfNode, roleOf } from './credibility.js?v=7def919ae2';
 
 const HOUR = 3_600_000;
 
@@ -710,6 +710,20 @@ export function worldView({ posts, hierarchy: h, node, now, windowHours = 1, loo
 }
 
 /**
+ * A pause for long loops: after about 30 ms of work it waits for the next
+ * turn of the event loop, so a browser can draw and answer taps while a
+ * day of posts is matched (one long task froze phones for seconds).
+ */
+export function breather(sliceMs = 30, clock = () => performance.now()) {
+  let start = clock();
+  return async () => {
+    if (clock() - start < sliceMs) return;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    start = clock();
+  };
+}
+
+/**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
  * @param {import('./bsky.js').BskyClient} o.client
@@ -722,6 +736,9 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
   let voiceIndex = new Map();
   let meta = { voices: 0, articles: 0, outlets: 0, newsUpdatedAt: null, missingVoices: [], errors: [] };
   let alertCache = { key: null, list: [] };
+  // Each post's topic matches, kept between reloads: the 10-minute reload
+  // only has to match the posts that are new since the last one.
+  const matches = new Map();
 
   return {
     /** Full reload from Bluesky (author feeds of every voice). */
@@ -743,6 +760,9 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
         since: new Date(now - lookbackHours * HOUR),
         search: false,
         perVoice: KEEP_PER_VOICE,
+        cache: matches,
+        pause: breather(),
+        storylines: false, // view() groups its own stories
       });
       voiceIndex = byDid(brief.voices);
       const live = posts.filter((p) => p.source === 'live' && !brief.posts.some((q) => q.uri === p.uri));
