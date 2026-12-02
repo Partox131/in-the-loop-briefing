@@ -151,6 +151,8 @@
   .legend { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
   .legend li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
   .legend .sw { width: 12px; height: 12px; border-radius: 3px; }
+  .legend.outlets .from { color: var(--muted); font-size: 12px; }
+  .legend.outlets .rest { color: var(--muted); }
   .notes { font-size: 14px; color: var(--muted); }
   .warn { color: var(--warn); }
   ol.dev { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 15px; }
@@ -205,7 +207,7 @@
 </head>
 <body>
 <div id="app"><div class="loading" role="status"><svg class="loopspin" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="20"/><circle class="a" cx="32" cy="32" r="20"/><circle class="d" cx="32" cy="32" r="7"/></svg><span>Loading the latest…</span></div></div>
-<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=a525580192').then((m) => m.init({ search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=b3e650c89a').then((m) => m.init({ search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -422,16 +424,25 @@
   function side(d) {
     const colors = ['--r1', '--r2', '--r3', '--r4', '--r5', '--r6'];
     const col = (i) => `var(${colors[i % colors.length]})`;
-    const cov = d.coverage.length
-      ? `<div class="stack" role="img" aria-label="Share of posts by region">${d.coverage.map((r, i) => `<div style="width:${(r.share * 100).toFixed(1)}%;background:${col(i)}"></div>`).join('')}</div>
-         <ul class="legend">${d.coverage.map((r, i) => `<li><span class="sw" style="background:${col(i)}"></span><span>${esc(r.region)}</span><span class="muted">${Math.round(r.share * 100)}%</span></li>`).join('')}</ul>`
+    // Who you're hearing from: outlets, not countries (Amir, 2 Dec 2026). Each
+    // row says where the outlet is from; state media keep their flag tag.
+    const o = d.outlets;
+    const pct = (x) => (x < 0.01 ? '<1%' : `${Math.round(x * 100)}%`);
+    const cov = o?.rows.length
+      ? `<div class="stack" role="img" aria-label="Share of posts by outlet">${o.rows.map((r, i) => `<div style="width:${(r.share * 100).toFixed(1)}%;background:${col(i)}"></div>`).join('')}${o.rest ? `<div style="width:${(o.rest.share * 100).toFixed(1)}%;background:var(--track)"></div>` : ''}</div>
+         <ul class="legend outlets">${o.rows.map((r, i) => `<li><span class="sw" style="background:${col(i)}"></span><span>${esc(r.name)}${tagged(r) ? stateTag(r.country, false, r.cred, r.name) : ''}${r.region && r.region !== 'unknown' ? ` <span class="from">${esc(r.region)}</span>` : ''}</span><span class="muted">${pct(r.share)}</span></li>`).join('')}${o.rest ? `<li class="rest"><span class="sw" style="background:var(--track)"></span><span>${plural(o.rest.outlets, 'other outlet')}</span><span class="muted">${pct(o.rest.share)}</span></li>` : ''}</ul>
+         <p class="muted" style="margin:10px 0 0;font-size:13px">${plural(o.count, 'outlet')} from ${plural(o.places, 'place')}, by share of posts and articles.</p>`
       : '<p class="muted" style="margin:0">No tracked voices yet.</p>';
-    const thin = d.coverage.filter((r) => r.share < 0.1).map((r) => r.region);
+    // One short caveat, only when a single place supplies most of it.
+    const lead = d.coverage[0];
+    const thin = lead && lead.share > 0.5 && d.coverage.length > 1
+      ? `${Math.round(lead.share * 100)}% of this comes from one place (${lead.region}). Treat early claims with care.`
+      : '';
     const dev = d.developments.length
       ? `<ol class="dev">${d.developments.map((x) => `<li><span class="muted">${esc(clock(x.at))}</span><a href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(title(x.text))}</a></li>`).join('')}</ol>`
       : '<p class="muted" style="margin:0">Nothing confirmed yet: a story needs two independent sources, or an official one.</p>';
     return `<aside>
-      <section><h2>Who you're hearing from</h2>${cov}${thin.length ? `<p class="notes warn" style="margin:12px 0 0">Little coverage from ${esc(thin.join(', '))}. Treat early claims with care.</p>` : ''}</section>
+      <section><h2>Who you're hearing from</h2>${cov}${thin ? `<p class="notes warn" style="margin:12px 0 0">${esc(thin)}</p>` : ''}</section>
       <section><h2>Key developments</h2>${dev}</section>
     </aside>`;
   }
