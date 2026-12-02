@@ -247,6 +247,13 @@
   .quake text { fill: #6d28d9; font-weight: 700; }
   .ship path { fill: #0e7490; stroke: #fff; stroke-width: calc(1px * var(--s, 1)); }
   .ship.act path { fill: #b91c1c; }
+  /* Ground reports (Shin's FromIran, unverified): a dashed ring per province, drawn over the bubbles so none hides */
+  .ground circle { fill: color-mix(in srgb, #b45309 14%, transparent); stroke: #b45309; stroke-width: calc(1.4px * var(--s, 1)); stroke-dasharray: calc(3px * var(--s, 1)) calc(2px * var(--s, 1)); }
+  .ground .gname { font-weight: 600; }
+  .ground text { fill: #92400e; font-weight: 700; paint-order: stroke; stroke: var(--raise, #fff); stroke-width: calc(3px * var(--s, 1)); }
+  .ground:hover circle, .ground:focus-visible circle { fill: color-mix(in srgb, #b45309 30%, transparent); }
+  .ground:focus-visible { outline: none; }
+  .ground:focus-visible circle { stroke-width: calc(2.6px * var(--s, 1)); }
   .bubble .advtag circle { fill: var(--disputed); stroke: var(--raise, #fff); stroke-width: calc(2px * var(--s, 1)); }
   .bubble .advtag text { fill: #fff; font-weight: 900; }
   .figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
@@ -636,7 +643,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=44d6ceedf0').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=90b0de37a0').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -1045,6 +1052,13 @@
       const r = 5 * s;
       return `<g class="ship${x.act ? ' act' : ''}"><path d="M${px.toFixed(1)} ${(py - r).toFixed(1)}L${(px + r).toFixed(1)} ${py.toFixed(1)}L${px.toFixed(1)} ${(py + r).toFixed(1)}L${(px - r).toFixed(1)} ${py.toFixed(1)}Z"/><title>${esc(`UKMTO: ${x.type}${x.vessel ? `, ${x.vessel.toLowerCase()}` : ''}${x.place ? `, ${x.place}` : ''}, ${ago(x.at)}. UKMTO, Open Government Licence v3.0`)}</title></g>`;
     }).join('') : '';
+    // Ground reports (Shin's FromIran) of the last 12 hours: one dashed ring per Iranian province, unverified.
+    const ground = mapId !== 'world' && !m.city ? (d.ground || []).slice(0, 12).map((g) => {
+      const [x, y] = state.api.project(m, g.lon, g.lat);
+      const r = (8 + Math.min(8, Math.sqrt(g.count) * 2.5)) * k;
+      const label = `${g.place}: ${plural(g.count, 'ground report')} in the last 12 hours, latest ${ago(g.latest.at)}: “${g.latest.title}”. ${g.by}, unverified. Opens the latest report.`;
+      return `<a class="ground" href="${safeUrl(g.latest.url)}" target="_blank" rel="noopener" aria-label="${esc(label)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/><text x="${x.toFixed(1)}" y="${(y + 4 * k).toFixed(1)}" text-anchor="middle" style="font-size:${11 * k}px">${g.count}</text><text class="gname" x="${(x + r + 4 * k).toFixed(1)}" y="${(y + 4 * k).toFixed(1)}" style="font-size:${11 * k}px">${esc(g.place.replace(/ Province$/, ''))}</text><title>${esc(label)}</title></a>`;
+    }).join('') : '';
     const leaders = nodes.filter((n) => Math.hypot(n.x - n.x0, n.y - n.y0) > n.r * 0.6)
       .map((n) => `<line class="leader" x1="${n.x0.toFixed(1)}" y1="${n.y0.toFixed(1)}" x2="${n.x.toFixed(1)}" y2="${n.y.toFixed(1)}"/><circle class="anchor" cx="${n.x0.toFixed(1)}" cy="${n.y0.toFixed(1)}" r="3"/>`).join('');
     // A story that spans cities gets a small dot on each city its posts name,
@@ -1086,7 +1100,7 @@
     const t = topicOf(state.view), tIcon = t && state.api.live.iconOf(t.id), tAt = tIcon && state.api.live.placeOf(t.id);
     const backdrop = tAt && SCULPTURES[tIcon] ? (() => { const [x, y] = state.api.project(m, tAt.lon, tAt.lat); return sculpture(tIcon, x, y, 115 * s, 'sc backdrop'); })() : '';
     const landmarks = m.city ? m.city.monuments.filter((x) => /Monument/.test(x.name)).map((x) => sculpture('monument', x.xy[0], x.xy[1], 150 * s, 'sc landmark')).join('') : '';
-    return `<svg viewBox="${cam.x.toFixed(1)} ${cam.y.toFixed(1)} ${cam.w.toFixed(1)} ${cam.h.toFixed(1)}"${phone ? ' preserveAspectRatio="xMidYMid slice"' : ''} style="--s:${(phone ? k : s).toFixed(3)}" role="group" aria-label="Map of ${esc(topicOf(state.view)?.label || m.label)} with one bubble per ${what}">${NAT || mapId === 'world' ? SCULPT_DEFS : ''}${mapId === 'world' ? '<defs><linearGradient id="slabCa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FBE6E6"/><stop offset="1" stop-color="#F5C9C9"/></linearGradient><linearGradient id="slabG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E6EAFB"/><stop offset="1" stop-color="#C9D1F5"/></linearGradient></defs>' : ''}${countries}${extras}${quakes}${ships}${landmarks}${backdrop}${dots}${leaders}${arcs(d.links, nodes, s, k)}${bubbles}</svg>`;
+    return `<svg viewBox="${cam.x.toFixed(1)} ${cam.y.toFixed(1)} ${cam.w.toFixed(1)} ${cam.h.toFixed(1)}"${phone ? ' preserveAspectRatio="xMidYMid slice"' : ''} style="--s:${(phone ? k : s).toFixed(3)}" role="group" aria-label="Map of ${esc(topicOf(state.view)?.label || m.label)} with one bubble per ${what}">${NAT || mapId === 'world' ? SCULPT_DEFS : ''}${mapId === 'world' ? '<defs><linearGradient id="slabCa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FBE6E6"/><stop offset="1" stop-color="#F5C9C9"/></linearGradient><linearGradient id="slabG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E6EAFB"/><stop offset="1" stop-color="#C9D1F5"/></linearGradient></defs>' : ''}${countries}${extras}${quakes}${ships}${landmarks}${backdrop}${dots}${leaders}${arcs(d.links, nodes, s, k)}${bubbles}${ground}</svg>`;
   }
 
   // A place drawn as a model: a glow on the ground in its status colour

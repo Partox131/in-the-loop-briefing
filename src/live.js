@@ -6,12 +6,12 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=44d6ceedf0';
-import { KEEP_PER_VOICE } from './snapshot.js?v=44d6ceedf0';
-import { rankPosts } from './rank.js?v=44d6ceedf0';
-import { buildStorylines } from './storylines.js?v=44d6ceedf0';
-import { byDid } from './voices.js?v=44d6ceedf0';
-import { conflictOfNode, roleOf } from './credibility.js?v=44d6ceedf0';
+import { buildBrief } from './brief.js?v=90b0de37a0';
+import { KEEP_PER_VOICE } from './snapshot.js?v=90b0de37a0';
+import { rankPosts } from './rank.js?v=90b0de37a0';
+import { buildStorylines } from './storylines.js?v=90b0de37a0';
+import { byDid } from './voices.js?v=90b0de37a0';
+import { conflictOfNode, roleOf } from './credibility.js?v=90b0de37a0';
 
 const HOUR = 3_600_000;
 
@@ -249,7 +249,31 @@ export function liveView({ posts, hierarchy: h, node, now, windowHours = 1, look
     areas: areas.sort((a, b) => b.count - a.count),
     other: (byPlace.get('other') || []).filter((p) => Date.parse(p.createdAt) >= winStart).length,
     feed,
+    ground: groundSpots(posts.filter((p) => scope.has(p.topicId)), now),
   };
+}
+
+export const GROUND_HOURS = 12;
+/**
+ * Ground reports (Shin's FromIran, unverified) of the last 12 hours, one
+ * marker per province with how many came in and the newest one, for the map.
+ * They sit beside the story bubbles, never inside them: unverified reports
+ * don't make a place look busier than the outlets say it is.
+ */
+export function groundSpots(posts, now, hours = GROUND_HOURS) {
+  const t = now.getTime();
+  const by = new Map();
+  for (const p of posts) {
+    const r = p.rollup;
+    if (r?.lon == null) continue;
+    const at = Date.parse(p.createdAt);
+    if (!(at >= t - hours * HOUR && at <= t + 5 * 60_000)) continue;
+    const g = by.get(r.place) || { place: r.place, lon: r.lon, lat: r.lat, count: 0, latest: null, by: p.voice?.name || p.displayName || p.handle };
+    g.count++;
+    if (!g.latest || at > Date.parse(g.latest.at)) g.latest = { at: p.createdAt, title: p.title || headlineOf(p), url: p.url };
+    by.set(r.place, g);
+  }
+  return [...by.values()].sort((a, b) => b.count - a.count);
 }
 
 const round1 = (x) => Math.round(x * 10) / 10;
