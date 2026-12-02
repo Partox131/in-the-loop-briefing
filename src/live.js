@@ -6,12 +6,12 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=cc11c940b3';
-import { KEEP_PER_VOICE } from './snapshot.js?v=cc11c940b3';
-import { rankPosts } from './rank.js?v=cc11c940b3';
-import { buildStorylines } from './storylines.js?v=cc11c940b3';
-import { byDid } from './voices.js?v=cc11c940b3';
-import { conflictOfNode, roleOf } from './credibility.js?v=cc11c940b3';
+import { buildBrief } from './brief.js?v=44d6ceedf0';
+import { KEEP_PER_VOICE } from './snapshot.js?v=44d6ceedf0';
+import { rankPosts } from './rank.js?v=44d6ceedf0';
+import { buildStorylines } from './storylines.js?v=44d6ceedf0';
+import { byDid } from './voices.js?v=44d6ceedf0';
+import { conflictOfNode, roleOf } from './credibility.js?v=44d6ceedf0';
 
 const HOUR = 3_600_000;
 
@@ -284,7 +284,7 @@ export function linksBetween(h, posts, node, { max = 5, minPosts = 2 } = {}) {
     .filter((x) => x.posts >= minPosts)
     .sort((a, b) => b.posts - a.posts)
     .slice(0, max)
-    .map(({ lead, ...x }) => ({ ...x, headline: headlineOf(lead.lead), url: lead.lead.url, topicId: mainTopic(lead.posts) }));
+    .map(({ lead, ...x }) => ({ ...x, headline: storyHeadline(lead), url: lead.lead.url, topicId: mainTopic(lead.posts) }));
 }
 
 /** The topic most of a group of posts sit under. */
@@ -309,6 +309,12 @@ export function stripLinks(text) {
 }
 
 /** A story's headline: an article's title, a link card's title, or a post's first sentence. */
+/** A storyline's headline: a ground-report group gets a count, anything else its lead's headline. */
+export function storyHeadline(s) {
+  if (s?.rollup) return `${s.rollup.place}: ${s.rollup.n} ground reports (unverified)`;
+  return headlineOf(s.lead);
+}
+
 export function headlineOf(p) {
   const raw = (p.source !== 'news' && p.linkTitle) || p.text || '';
   const t = stripLinks(raw);
@@ -364,7 +370,7 @@ export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6,
     pace: earlier && recent ? round1(recent / recentHours / (earlier / (lookbackHours - recentHours))) : null,
     busiestPlace: placeLabel(day),
     top: ranked.slice(0, topN).map((s) => ({
-      headline: headlineOf(s.lead),
+      headline: storyHeadline(s),
       url: s.lead.url,
       status: s.status,
       sources: s.sources,
@@ -599,7 +605,7 @@ export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREA
       return {
         id: s.lead.uri,
         kind: a.kind,
-        headline: headlineOf(s.lead),
+        headline: storyHeadline(s),
         url: s.lead.url,
         outlets: a.outlets,
         // independent sources by name, for push notifications ("including Reuters and BBC")

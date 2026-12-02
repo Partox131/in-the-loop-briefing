@@ -14,7 +14,7 @@
 // outlet's feed, Bluesky account and Telegram channel count as one source.
 // Anything not listed is independent (tier 4 accounts are official).
 
-import { copyKeyOf, wireOf } from './copies.js?v=cc11c940b3';
+import { copyKeyOf, wireOf } from './copies.js?v=44d6ceedf0';
 
 /** Independence classes, most independent first. `short` is the label next to the source. */
 export const CLASSES = {
@@ -115,6 +115,8 @@ export const SOURCE_CLASS = {
   'OSINT Live': { independence: 'unverified' },
   'Alsaa Live News': { independence: 'unverified' },
   'Lebanese News and Updates': { independence: 'unverified' },
+  // Anonymous ground reports from inside Iran, via Shin's FromIran network (Amir, 1 Dec 2026).
+  'Shin (FromIran)': { independence: 'unverified' },
   // State media and officials added 28 Nov 2026
   'Mehr News': { independence: 'state-controlled' },
   WAM: { independence: 'state-controlled' },
