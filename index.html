@@ -73,6 +73,8 @@
   nav.crumbs .here { color: var(--ink); font-weight: 600; }
   .brieflink { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
   .brieflink:hover { border-color: var(--loop); }
+  .aboutlink { display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 6px; white-space: nowrap; }
+  .aboutlink:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .brieflink .beta { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--track); border-radius: 999px; padding: 2px 8px; }
   .status { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
   .pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
@@ -385,6 +387,8 @@
   html.phone #app { flex: 1; min-height: 0; position: relative; }
   .pshell { position: absolute; inset: 0; overflow: hidden; background: var(--sea); }
   .pshell .pbar { position: absolute; inset: 0 0 auto; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 0 8px; display: grid; gap: 8px; }
+  .pshell .prow .aboutlink { margin-left: auto; min-height: 40px; padding: 0 6px; font-size: 14px; }
+  .pshell .prow .aboutlink + itl-alerts { margin-left: 0; }
   .pshell .prow { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px)); }
   .pshell .brand { font-size: 19px; flex: none; }
   .pshell .cartouche { position: static; flex: 1; min-width: 0; margin: 0; padding: 0; gap: 10px; border: 0; background: none; box-shadow: none; backdrop-filter: none; max-width: none; animation: none; }
@@ -1783,7 +1787,7 @@
     const hint = geoHome ? 'Tap a region to see what it is, tap again to zoom in. Drag the map to look around.' : topic ? 'Tap a story to preview it.' : 'Tap a bubble to see what it is, tap again to zoom in.';
     return `<div class="pshell">
       <header class="pbar">
-        <div class="prow">${brand}${card}<itl-alerts></itl-alerts></div>
+        <div class="prow">${brand}${card}${parts.about}<itl-alerts></itl-alerts></div>
         <div class="controls">${parts.controls}</div>
       </header>
       ${mapEl(mapSvg(d) + livePill(d))}
@@ -2060,6 +2064,7 @@
       banner: `${state.demo ? '<div class="banner" role="status">Demo mode: made-up sample posts from fictional accounts, run through the real pipeline.</div>' : ''}`,
       brand: `<a class="brand" href="index.html${state.demo ? '?demo=1' : ''}" title="Go to the home page"><svg class="dial" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width="9"/><path d="M32 12A20 20 0 1 1 12 32" fill="none" stroke="var(--loop)" stroke-width="9" stroke-linecap="round"/><circle cx="32" cy="32" r="7" fill="currentColor"/></svg>in the loop</a>`,
       brief: `<a class="brieflink" href="briefing.html?node=${encodeURIComponent(world ? SEG_NODE : d.node.id)}&since=24h${state.demo ? '&demo=1' : ''}" title="The topic briefing is still being worked on">${world ? (NAT ? esc(SEG.label) : 'Geopolitics') : esc(d.node.label)} briefing <span class="beta">In progress</span></a>`,
+      about: '<a class="aboutlink" href="/about/">About</a>',
       status: `<div class="status ${state.conn === 'open' && !state.demo ? 'on' : ''}" role="status"><span class="pulse-dot" aria-hidden="true"></span><span>${connText(d)}</span></div>`,
       controls: `<nav class="seg segswitch" aria-label="Segment"><a href="index.html${state.demo ? '?demo=1' : ''}" data-goseg=""${NAT ? '' : ' aria-current="page"'}>Geopolitics</a>${Object.entries(SEGS).map(([k, g]) => `<a href="index.html?segment=${k}${state.demo ? '&demo=1' : ''}" data-goseg="${k}"${SEG_KEY === k ? ' aria-current="page"' : ''}>${esc(g.label)}</a>`).join('')}</nav><div class="seg" role="group" aria-label="Map">${[['world', HOME_LABEL], ...jumps().map((r) => [r.id, r.label])].map(([k, l]) => `<button data-view="${k}" aria-pressed="${k === here}">${esc(l)}</button>`).join('')}</div><div class="seg" role="group" aria-label="Time window">${Object.keys(HOURS).map((w) => `<button data-window="${w}" aria-pressed="${w === state.window}">Last ${w}</button>`).join('')}</div>`,
       legend: `<div class="legend">
@@ -2084,6 +2089,7 @@
           <nav class="crumbs" aria-label="Topic path"><span>Politics</span><span aria-hidden="true">/</span><span>${NAT ? esc(SEG.label) : 'Geopolitics'}</span>${crumbs.map(([id, l], i) => `<span aria-hidden="true">/</span>${i === crumbs.length - 1 ? `<span class="here">${esc(l)}</span>` : `<button data-view="${esc(id)}">${esc(l)}</button>`}`).join('')}</nav>
           ${parts.brief}
           ${parts.status}
+          ${parts.about}
           <itl-alerts></itl-alerts>
         </header>
         <div class="bar">
