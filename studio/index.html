@@ -82,6 +82,17 @@
   .opts { display: flex; gap: 8px 18px; flex-wrap: wrap; }
   .opts input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--loop); }
   input[type=number] { width: 76px; font: 15px var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-variant-numeric: tabular-nums; }
+  /* Tabs: Posts | Analytics */
+  .tabs { display: flex; gap: 4px; background: var(--raise); border: 1px solid var(--line); border-radius: 999px; padding: 4px; width: fit-content; }
+  .tabs button { background: transparent; color: var(--muted); padding: 8px 18px; min-height: 40px; }
+  .tabs button[aria-selected="true"] { background: var(--loop); color: var(--on-loop); }
+  .panel { display: grid; gap: 20px; min-width: 0; }
+  .engs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .eng { background: var(--bg); border-radius: 12px; padding: 10px 12px; display: grid; gap: 4px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .top { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+  .top .hl { font-weight: 600; overflow-wrap: anywhere; }
+  .pcs { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pcs a { color: var(--loop); }
   /* Analytics: posts per platform per day */
   .stats { overflow-x: auto; min-width: 0; max-width: 100%; contain: inline-size; } /* never widens the card on phones; scrolls instead */
   .stats th, .stats td { padding: 6px 6px; }
@@ -212,8 +223,13 @@
     const buf = a.buffer.connected ? ['x', 'tiktok', 'youtube'].map((c) => `${NAMES[c]}: ${a.buffer.channels[c] ? esc(a.buffer.channels[c]) : 'not in Buffer'}`).join(' · ') : '';
     app.innerHTML = `
       <header><div class="brand">in the loop <small>Studio</small></div><button class="quiet" id="out">Sign out</button></header>
+      <div class="tabs" role="tablist" aria-label="Studio">
+        <button role="tab" id="tab-posts" aria-controls="panel" aria-selected="${tab === 'posts'}" tabindex="${tab === 'posts' ? 0 : -1}" data-tab="posts">Posts</button>
+        <button role="tab" id="tab-analytics" aria-controls="panel" aria-selected="${tab === 'analytics'}" tabindex="${tab === 'analytics' ? 0 : -1}" data-tab="analytics">Analytics</button>
+      </div>
+      <div id="panel" role="tabpanel" aria-labelledby="tab-${tab}" class="panel">
+      ${tab === 'analytics' ? statsHtml() : `
       ${alertsHtml()}
-      ${statsHtml()}
       <div><h1>${esc(day)}</h1><div class="meta">${esc(made)}</div></div>
       ${d.notes?.length ? `<section class="notes"><strong>Check before approving</strong><ul>${d.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></section>` : ''}
       ${posts || '<p class="empty">No drafts yet. They appear after the next routine run.</p>'}
@@ -235,8 +251,13 @@
           <p>Buffer → Settings → API → create a key. Connect X, TikTok and YouTube in Buffer first. After adding a channel in Buffer, tap Refresh.</p>
           <input type="password" data-k="apiKey" placeholder="Buffer API key" autocomplete="off">
           <div class="row"><button data-connect>${a.buffer.connected ? 'Refresh' : 'Connect'}</button>${a.buffer.connected ? '<button class="quiet" data-remove>Disconnect</button>' : ''}</div></div>
+        <div class="acct" data-acct="youtubeApi"><div class="row"><strong>YouTube numbers</strong> <span class="muted">(Analytics only)</span>${st(a.youtubeApi || { connected: false })}</div>
+          <p>A free API key reads the views, likes and comments on our Shorts: Google Cloud console → APIs &amp; Services → enable "YouTube Data API v3" → Credentials → Create API key (restrict it to that API). Free up to 10,000 units a day; we use a handful.</p>
+          <input type="password" data-k="apiKey" placeholder="YouTube API key" autocomplete="off">
+          <div class="row"><button data-connect>Connect</button>${a.youtubeApi?.connected ? '<button class="quiet" data-remove>Disconnect</button>' : ''}</div></div>
         <p class="err" id="acctmsg"></p>
-      </details>`;
+      </details>`}
+      </div>`;
     document.getElementById('out').onclick = async () => { await api('/studio/logout', {}).catch(() => {}); setToken(null); signin(false); };
   }
 
@@ -300,17 +321,56 @@
     const day = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' });
     const cell = (v) => v.sent ? `<td>${v.sent}${v.auto ? `<small>${v.auto} auto</small>` : ''}</td>` : '<td class="zero">0</td>';
     const auto7 = shown.reduce((a, d) => a + d.auto, 0), failed7 = shown.reduce((a, d) => a + d.failed, 0);
-    return `<details class="card" ${statsOpen ? 'open' : ''} data-stats><summary>Analytics</summary>
+    return `<section class="card" aria-labelledby="posth"><h2 id="posth">Posts per day</h2>
       <div class="kpis"><div><strong>${shown[0]?.total || 0}</strong><span>posts today</span></div><div><strong>${st.last7}</strong><span>last 7 days</span></div><div><strong>${auto7}</strong><span>automatic (7 days)</span></div>${failed7 ? `<div><strong>${failed7}</strong><span>failed (7 days)</span></div>` : ''}</div>
       <div class="stats"><table aria-label="Posts per platform per day">
         <thead><tr><th scope="col">Day</th>${cols.map((c) => `<th scope="col">${short[c]}</th>`).join('')}<th scope="col">Total</th></tr></thead>
         <tbody>${shown.map((d) => `<tr><th scope="row" style="font-weight:600">${day(d.date)}</th>${cols.map((c) => cell(d.channels[c])).join('')}<td><strong>${d.total}</strong></td></tr>`).join('')}</tbody>
       </table></div>
       <p class="muted" style="margin:0">Posts that went out, per day, Toronto time. "auto" means autopost or the morning video.</p>
-    </details>`;
+    </section>
+    ${engagementHtml(st.engagement)}`;
   }
-  let statsOpen = false;
-  app.addEventListener('toggle', (ev) => { if (ev.target.matches?.('[data-stats]')) statsOpen = ev.target.open; }, true);
+
+  // ---- Engagement on our posts (Bluesky, Threads, YouTube; X and TikTok have no free route) ----
+  const fmt = (n) => n === null || n === undefined ? '–' : n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
+  function engagementHtml(e) {
+    if (!e) return '';
+    const short = { bluesky: 'Bluesky', threads: 'Threads', youtube: 'YouTube' };
+    const cards = Object.entries(e.channels).map(([c, x]) => `<div class="eng">
+        <div class="row"><strong>${short[c]}</strong><span class="muted">${x.posts} post${x.posts === 1 ? '' : 's'}</span></div>
+        ${x.views !== null ? `<div><b>${fmt(x.views)}</b> views</div>` : ''}
+        <div><b>${fmt(x.likes)}</b> likes${c === 'youtube' ? '' : ` · <b>${fmt(x.reposts)}</b> reposts`} · <b>${fmt(x.replies)}</b> ${c === 'youtube' ? 'comments' : 'replies'}</div>
+        ${x.error ? `<div class="err" style="font-size:13px">${esc(x.error)}</div>` : ''}
+      </div>`).join('');
+    const line = (ch) => Object.entries(ch).map(([c, m]) => `<span class="pc">${m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${short[c]}</a>` : short[c]}: ${m.views !== null ? `${fmt(m.views)} views, ` : ''}${fmt(m.likes)} ♥ ${m.reposts !== null ? `· ${fmt(m.reposts)} ↻ ` : ''}· ${fmt(m.replies)} 💬</span>`).join('');
+    const top = e.top.length ? e.top.map((p) => `<li><div class="hl">${esc(p.title || p.postId)}${p.auto ? ' <span class="chip off">auto</span>' : ''}</div><div class="pcs">${line(p.channels)}</div></li>`).join('') : '<li class="muted">No numbers yet. They are read every 3 hours.</li>';
+    const when = e.fetchedAt ? new Date(e.fetchedAt).toLocaleString('en-CA', { hour: 'numeric', minute: '2-digit', month: 'short', day: 'numeric' }) : 'not yet';
+    return `<section class="card" aria-labelledby="engh"><h2 id="engh">Engagement, last ${e.days} days</h2>
+      <div class="engs">${cards}</div>
+      <h3 style="margin:4px 0 0;font:700 16px var(--display)">Top posts</h3>
+      <ol class="top">${top}</ol>
+      <div class="actions"><button class="quiet" data-refresh>Refresh numbers</button><span class="muted" role="status" id="engmsg">Last read ${esc(when).replace(/\.$/, '')}. X and TikTok have no free way to read numbers.</span></div>
+    </section>`;
+  }
+
+  let tab = 'posts'; try { if (localStorage.getItem('itl-studio-tab') === 'analytics') tab = 'analytics'; } catch {}
+  function setTab(t, focus) {
+    tab = t; try { localStorage.setItem('itl-studio-tab', t); } catch {}
+    render(); if (focus) document.getElementById(`tab-${t}`)?.focus();
+  }
+  app.addEventListener('click', async (ev) => {
+    const t = ev.target.closest('[data-tab]'); if (t) return setTab(t.dataset.tab);
+    const r = ev.target.closest('[data-refresh]'); if (!r) return;
+    r.disabled = true; r.textContent = 'Reading…';
+    const j = await api('/studio/metrics/refresh', {}).catch(() => null);
+    if (j?.ok) { S = j; render(); const m = document.getElementById('engmsg'); if (m && !j.refreshed) m.textContent = 'Read less than 10 minutes ago; try again later.'; }
+    else { r.disabled = false; r.textContent = 'Refresh numbers'; }
+  });
+  app.addEventListener('keydown', (ev) => {
+    if (!ev.target.matches?.('[role=tab]') || !['ArrowLeft', 'ArrowRight'].includes(ev.key)) return;
+    setTab(tab === 'posts' ? 'analytics' : 'posts', true);
+  });
 
   function readSettings() {
     const st = structuredClone(S.alerts.settings);

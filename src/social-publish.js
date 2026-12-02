@@ -190,7 +190,22 @@ export async function threadsMe(deps, token) {
  * preparing it (seen 29 Nov 2026), so wait a little and try again: nothing was
  * posted when that error comes back, so a retry can't post twice.
  */
-export async function postThreads(deps, { token }, { text }, { waitMs = 5_000, tries = 6 } = {}) {
+export async function postThreads(deps, creds, item, o = {}) {
+  try {
+    return await postThreadsOnce(deps, creds, item, o);
+  } catch (e) {
+    // "400 Fatal" on publish (2 Dec 2026, twice in a day, both posts with curly
+    // apostrophes): the draft itself is broken, so make a new one once, with plain
+    // quotes, after a short wait.
+    if (!/Threads publish: .*fatal/i.test(e.message) || o.retried) throw e;
+    await deps.sleep(o.fatalWaitMs ?? 30_000);
+    return postThreadsOnce(deps, creds, { ...item, text: plainQuotes(item.text) }, { ...o, retried: true });
+  }
+}
+/** Curly quotes and apostrophes as plain ones. */
+export const plainQuotes = (s) => String(s).replace(/[\u2018\u2019\u201B\u2032]/g, "'").replace(/[\u201C\u201D\u201F\u2033]/g, '"');
+
+async function postThreadsOnce(deps, { token }, { text }, { waitMs = 5_000, tries = 6 } = {}) {
   const c = await call(deps, `${THREADS}/me/threads`, { method: 'POST', body: form({ media_type: 'TEXT', text, access_token: token }) }, 'Threads draft');
   let p;
   for (let i = 1; ; i++) {
