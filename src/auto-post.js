@@ -14,7 +14,7 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=4f3e03fbb7';
+import { lengthFor, LIMITS } from './social-publish.js?v=1fffff8c92';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -22,7 +22,7 @@ const HOUR = 60 * MIN;
 /** The channels alerts may go to: text posts only (no Instagram, TikTok, YouTube). */
 export const ALERT_CHANNELS = ['bluesky', 'threads', 'x'];
 
-/** Defaults (Amir to confirm, 2 Dec 2026). */
+/** Defaults (2 Dec 2026). Amir tunes them himself in Studio's Alerts section. */
 export const DEFAULT_SETTINGS = {
   autopost: true,          // master switch for social posts (Pause in Studio turns it off)
   holdMinutes: 5,          // a post waits this long in Studio, with Cancel, before it goes out
@@ -58,6 +58,31 @@ export function cleanSettings(o = {}) {
     channels: Object.fromEntries(ALERT_CHANNELS.map((ch) => [ch, bool(c[ch], d.channels[ch])])),
     video: Object.fromEntries(VIDEO_CHANNELS.map((ch) => [ch, bool(v[ch], d.video[ch])])),
   };
+}
+
+/**
+ * The settings from alert-settings.json's text (project review, 2 Dec 2026, A5a).
+ * No file yet (`text` null): the defaults. A file that exists but can't be read
+ * or isn't valid JSON: the defaults with autoposting **off** and `unreadable`
+ * set, so a broken file never posts on its own; Studio shows it and Amir saves
+ * the settings again.
+ */
+export function settingsFromText(text) {
+  if (text == null) return cleanSettings({});
+  try {
+    const o = JSON.parse(text);
+    if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error('not an object');
+    return cleanSettings(o);
+  } catch {
+    return { ...cleanSettings({}), autopost: false, unreadable: true };
+  }
+}
+
+/** Read alert-settings.json with settingsFromText. `read` is readFileSync (tests pass a fake). */
+export function readSettingsFile(file, read) {
+  let text;
+  try { text = read(file, 'utf8'); } catch (err) { text = err?.code === 'ENOENT' ? null : undefined; }
+  return text === undefined ? { ...cleanSettings({}), autopost: false, unreadable: true } : settingsFromText(text);
 }
 
 /** Which kinds push (for scripts/push.js). */
