@@ -6,8 +6,8 @@
 // it, but higher nodes use a longer time window and only surface the top few
 // items per child. See docs/design/topic-tracking.md.
 
-import { anyTerm, compileMatcher, compileTerm, makeTopic } from './topic.js?v=b3e650c89a';
-import { USA, WORLD } from './places.js?v=b3e650c89a';
+import { anyTerm, compileMatcher, compileTerm, makeTopic } from './topic.js?v=9c98396638';
+import { USA, WORLD } from './places.js?v=9c98396638';
 
 // "@world" / "@usa" in `abroad` stand for the place lists in src/places.js.
 const PLACE_LISTS = { '@world': WORLD, '@usa': USA };

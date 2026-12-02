@@ -207,7 +207,7 @@
 </head>
 <body>
 <div id="app"><div class="loading" role="status"><svg class="loopspin" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="20"/><circle class="a" cx="32" cy="32" r="20"/><circle class="d" cx="32" cy="32" r="7"/></svg><span>Loading the latest…</span></div></div>
-<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=b3e650c89a').then((m) => m.init({ search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=9c98396638').then((m) => m.init({ search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -389,10 +389,11 @@
   }
 
   // What free event data says (events.json): a satellite fire at the place a
-  // strike was reported, a USGS reading, a travel advice change.
+  // strike was reported, a USGS reading, a travel advice change, an internet
+  // outage (IODA), an emptied sky (adsb.lol), strait traffic (IMF PortWatch).
   function evidenceBlock(s) {
     if (!s.evidence?.length) return '';
-    const icon = { fire: '🛰', quake: '〰', ship: '⚓', advice: '⚠' };
+    const icon = { fire: '🛰', quake: '〰', ship: '⚓', advice: '⚠', internet: '🌐', air: '✈', transit: '🚢' };
     const lifted = s.statusBefore === 'claimed' ? `<p class="muted" style="margin:4px 0 0">${s.evidence.some((e) => e.kind === 'fire') ? 'Shown as reported, not confirmed: a satellite saw a fire there, but a fire can have other causes.' : 'Shown as reported, not confirmed: UKMTO recorded an incident there, but not who caused it.'}</p>` : '';
     return `<div class="sides evidence"><p class="sideshead">What the data shows</p><ul>${s.evidence.map((e) => `<li>${icon[e.kind] || ''} <a href="${safeUrl(e.url)}" target="_blank" rel="noopener">${esc(e.text)}</a> <span class="muted">· ${esc(e.source)}</span></li>`).join('')}</ul>${lifted}</div>`;
   }
