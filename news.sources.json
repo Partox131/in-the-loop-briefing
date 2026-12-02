@@ -1,25 +1,5 @@
 {
-  "_about": "News sources for In the Loop: outlets (RSS/Atom feeds, and which domains count from GDELT) and the GDELT queries per region. Read by scripts/collect-news.js. Only articles from outlets listed here are shown. stateAffiliated outlets are shown and labelled (Amir, 22 Nov 2026). affiliation matches voices.example.json so an outlet's Bluesky post and its article are one source, not two.",
-  "gdelt": {
-    "_about": "GDELT is switched off (queries moved to disabledQueries) since 23 Nov 2026: every call from GitHub's runners got HTTP 429, it has no Reuters, AP, Haaretz, Times of Israel, CNN or RFE/RL articles, and its index lagged many hours. Move the queries back to 'queries' to try again, e.g. from a server with its own address. See docs/research/news.md.",
-    "timespan": "4h",
-    "maxrecords": 250,
-    "disabledQueries": [
-      {
-        "id": "wires-middle-east",
-        "query": "(iran OR israel OR gaza OR lebanon OR syria OR yemen OR ukraine OR russia OR nato OR taiwan OR china) (domainis:reuters.com OR domainis:apnews.com OR domainis:haaretz.com OR domainis:timesofisrael.com OR domainis:ynetnews.com OR domainis:presstv.ir)"
-      },
-      {
-        "id": "europe-asia",
-        "query": "(iran OR israel OR gaza OR lebanon OR syria OR yemen OR ukraine OR russia OR nato OR taiwan OR china) (domainis:cnn.com OR domainis:rferl.org OR domainis:kyivpost.com OR domainis:focustaiwan.tw OR domainis:news.cn OR domainis:asia.nikkei.com)"
-      },
-      {
-        "id": "more",
-        "query": "(iran OR israel OR gaza OR lebanon OR syria OR yemen OR ukraine OR russia OR nato OR taiwan OR china) (domainis:axios.com OR domainis:economist.com OR domainis:ft.com OR domainis:independent.co.uk OR domainis:cbc.ca OR domainis:972mag.com)"
-      }
-    ],
-    "queries": []
-  },
+  "_about": "News sources for In the Loop: outlets and their RSS/Atom feeds. Read by scripts/collect-news.js. Only articles from outlets listed here are shown. stateAffiliated outlets are shown and labelled (Amir, 22 Nov 2026). affiliation matches voices.example.json so an outlet's Bluesky post and its article are one source, not two.",
   "outlets": [
     {
       "domain": "reuters.com",
@@ -194,7 +174,11 @@
       ],
       "feeds": [
         "https://www.cbc.ca/webfeed/rss/rss-world"
-      ]
+      ],
+      "parked": {
+        "since": "2026-12-02",
+        "reason": "feed gave no articles to the server or GitHub (project review B2)"
+      }
     },
     {
       "domain": "france24.com",
@@ -309,7 +293,11 @@
       ],
       "feeds": [
         "https://www.timesofisrael.com/feed/"
-      ]
+      ],
+      "parked": {
+        "since": "2026-12-02",
+        "reason": "feed gave no articles to the server or GitHub (project review B2)"
+      }
     },
     {
       "domain": "haaretz.com",
@@ -354,7 +342,11 @@
       ],
       "feeds": [
         "https://www.972mag.com/feed/"
-      ]
+      ],
+      "parked": {
+        "since": "2026-12-02",
+        "reason": "feed gave no articles to the server or GitHub (project review B2)"
+      }
     },
     {
       "domain": "middleeasteye.net",
@@ -871,7 +863,11 @@
       ],
       "feeds": [
         "https://www.thenation.com/feed/"
-      ]
+      ],
+      "parked": {
+        "since": "2026-12-02",
+        "reason": "feed gave no articles to the server or GitHub (project review B2)"
+      }
     },
     {
       "domain": "wsj.com",
@@ -1014,7 +1010,11 @@
       ],
       "feeds": [
         "https://www.washingtontimes.com/rss/headlines/news/politics/"
-      ]
+      ],
+      "parked": {
+        "since": "2026-12-02",
+        "reason": "feed gave no articles to the server or GitHub (project review B2)"
+      }
     },
     {
       "domain": "scotusblog.com",
@@ -1054,7 +1054,11 @@
         "https://nationalpost.com/category/news/feed",
         "https://nationalpost.com/feed"
       ],
-      "lean": "centre-right"
+      "lean": "centre-right",
+      "parked": {
+        "since": "2026-12-02",
+        "reason": "feed gave no articles to the server or GitHub (project review B2)"
+      }
     },
     {
       "domain": "torontosun.com",
@@ -1119,7 +1123,11 @@
       "feeds": [
         "https://www.hilltimes.com/feed/"
       ],
-      "lean": "centre"
+      "lean": "centre",
+      "parked": {
+        "since": "2026-12-02",
+        "reason": "feed gave no articles to the server or GitHub (project review B2)"
+      }
     },
     {
       "domain": "ipolitics.ca",
@@ -1132,7 +1140,11 @@
       "feeds": [
         "https://ipolitics.ca/feed/"
       ],
-      "lean": "centre"
+      "lean": "centre",
+      "parked": {
+        "since": "2026-12-02",
+        "reason": "feed gave no articles to the server or GitHub (project review B2)"
+      }
     },
     {
       "domain": "macleans.ca",
@@ -1145,7 +1157,11 @@
       "feeds": [
         "https://macleans.ca/politics/feed/"
       ],
-      "lean": "centre"
+      "lean": "centre",
+      "parked": {
+        "since": "2026-12-02",
+        "reason": "feed gave no articles to the server or GitHub (project review B2)"
+      }
     },
     {
       "domain": "thehub.ca",
@@ -1410,7 +1426,11 @@
       ],
       "feeds": [
         "https://english.kyodonews.net/list/feed/rss4kyodonews-fzone"
-      ]
+      ],
+      "parked": {
+        "since": "2026-12-02",
+        "reason": "HTTP 404, feed address gone (project review B2)"
+      }
     },
     {
       "domain": "japantoday.com",
@@ -1797,7 +1817,11 @@
       ],
       "feeds": [
         "https://calgaryherald.com/feed/"
-      ]
+      ],
+      "parked": {
+        "since": "2026-12-02",
+        "reason": "feed gave no articles to the server or GitHub (project review B2)"
+      }
     },
     {
       "domain": "edmontonjournal.com",
@@ -1810,7 +1834,11 @@
       ],
       "feeds": [
         "https://edmontonjournal.com/feed/"
-      ]
+      ],
+      "parked": {
+        "since": "2026-12-02",
+        "reason": "feed gave no articles to the server or GitHub (project review B2)"
+      }
     },
     {
       "domain": "theprovince.com",
@@ -1849,7 +1877,11 @@
       ],
       "feeds": [
         "https://financialpost.com/feed/"
-      ]
+      ],
+      "parked": {
+        "since": "2026-12-02",
+        "reason": "feed gave no articles to the server or GitHub (project review B2)"
+      }
     },
     {
       "domain": "thenarwhal.ca",

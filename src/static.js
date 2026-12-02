@@ -10,19 +10,22 @@
 // as the fallback (src/snapshot.js). Add ?direct=1 to the URL to skip the
 // server, or ?snapshot=<url> to try another one.
 
-import { BskyClient } from './bsky.js?v=7def919ae2';
-import { buildBrief } from './brief.js?v=7def919ae2';
-import { DEMO_VOICES, demoFetch } from './demo.js?v=7def919ae2';
-import { evidenceFor, gazetteerFrom } from './events.js?v=7def919ae2';
-import { project } from './geo.js?v=7def919ae2';
-import { makeHierarchy } from './hierarchy.js?v=7def919ae2';
-import { subscribePosts } from './jetstream.js?v=7def919ae2';
-import { makeLive } from './live.js?v=7def919ae2';
-import { newsPosts } from './news.js?v=7def919ae2';
-import * as shareCard from './share-card.js?v=7def919ae2';
-import { SnapshotClient } from './snapshot.js?v=7def919ae2';
-import { makeVoice } from './voices.js?v=7def919ae2';
-import { briefView } from './view.js?v=7def919ae2';
+import { BskyClient } from './bsky.js?v=7d2d594f9e';
+import { buildBrief } from './brief.js?v=7d2d594f9e';
+import { evidenceFor, gazetteerFrom } from './events.js?v=7d2d594f9e';
+import { project } from './geo.js?v=7d2d594f9e';
+import { makeHierarchy } from './hierarchy.js?v=7d2d594f9e';
+import { subscribePosts } from './jetstream.js?v=7d2d594f9e';
+import { makeLive } from './live.js?v=7d2d594f9e';
+import { newsPosts } from './news.js?v=7d2d594f9e';
+import * as shareCard from './share-card.js?v=7d2d594f9e';
+import { SnapshotClient } from './snapshot.js?v=7d2d594f9e';
+import { makeVoice } from './voices.js?v=7d2d594f9e';
+import { briefView } from './view.js?v=7d2d594f9e';
+
+// Sample data (?demo=1) is only fetched when asked for, not by every visitor
+// (project review B9).
+const demoData = () => import('./demo.js?v=7d2d594f9e');
 
 const SINCE_HOURS = { '6h': 6, '12h': 12, '24h': 24, '48h': 48, '7d': 168 };
 const CACHE_MS = 120_000;
@@ -155,7 +158,7 @@ export async function init({ base = '.', defaultNode = 'iran-war', search } = {}
   const gazetteer = gazetteerFrom(hierarchy);
   const voices = (Array.isArray(voicesSpec) ? voicesSpec : voicesSpec.voices).map(makeVoice);
   const live = makeClient({ search });
-  const demo = new BskyClient({ fetchImpl: demoFetch() });
+  let demo = null; // made on first use
   const cache = new Map();
 
   return async ({ node, since = '24h', demo: useDemo = false }) => {
@@ -165,12 +168,14 @@ export async function init({ base = '.', defaultNode = 'iran-war', search } = {}
     const hit = cache.get(key);
     if (hit && Date.now() - hit.at < CACHE_MS) return hit.value;
     const now = new Date();
+    const sample = useDemo ? await demoData() : null;
+    if (useDemo) demo ??= new BskyClient({ fetchImpl: sample.demoFetch() });
     const brief = await buildBrief({
       news: useDemo ? undefined : (await loadNews(base, live)) || undefined,
       client: useDemo ? demo : live,
       hierarchy,
       node: id,
-      voices: useDemo ? DEMO_VOICES : voices,
+      voices: useDemo ? sample.DEMO_VOICES : voices,
       now,
       since: new Date(now - hours * 3_600_000),
       search: false,
@@ -195,13 +200,15 @@ function liveBase(base, demo, search) {
       getJson(`${base}/topics.hierarchy.example.json`),
       getJson(`${base}/voices.example.json`),
       getJson(`${base}/maps.json`),
-    ]).then(([hierarchySpec, voicesSpec, maps]) => ({
+      demo ? demoData() : null,
+    ]).then(([hierarchySpec, voicesSpec, maps, sample]) => ({
       hierarchy: makeHierarchy(hierarchySpec),
       voices: (Array.isArray(voicesSpec) ? voicesSpec : voicesSpec.voices).map(makeVoice),
       maps,
       ensureMap: mapLoader(base, maps.views),
       // The map only looks back 24 hours: home.json first, the full snapshot if that's missing.
-      client: demo ? new BskyClient({ fetchImpl: demoFetch() }) : makeClient({ search, url: [HOME_URL, SNAPSHOT_URL] }),
+      client: demo ? new BskyClient({ fetchImpl: sample.demoFetch() }) : makeClient({ search, url: [HOME_URL, SNAPSHOT_URL] }),
+      demoVoices: sample?.DEMO_VOICES,
     }));
     ready.catch(() => sharedLive.delete(key));
     sharedLive.set(key, ready);
@@ -241,11 +248,11 @@ export function mapLoader(base, views, fetchJson = getJson) {
  * Called once per segment; the calls share their config files and client.
  */
 export async function initLive({ base = '.', node = 'geopolitics', demo = false, search } = {}) {
-  const { hierarchy, voices, maps, client, ensureMap } = await liveBase(base, demo, search);
+  const { hierarchy, voices, maps, client, ensureMap, demoVoices } = await liveBase(base, demo, search);
   const live = makeLive({
     client,
     hierarchy,
-    voices: demo ? DEMO_VOICES : voices,
+    voices: demo ? demoVoices : voices,
     node: hierarchy.nodes.has(node) ? node : 'geopolitics',
     loadNews: demo ? async () => null : () => loadNews(base, client),
   });

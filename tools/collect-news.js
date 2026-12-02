@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Collect news articles from outlets' RSS/Atom feeds, GDELT and public
+// Collect news articles from outlets' RSS/Atom feeds and public
 // Telegram channels (t.me/s/<channel> web previews) into one
 // news.json for the static site. Run every 15 minutes by the public site's
 // GitHub Actions workflow (deploy/pages.yml), free and with no AI.
@@ -7,7 +7,7 @@
 //   node scripts/collect-news.js [--sources news.sources.json]
 //     [--hierarchy topics.hierarchy.example.json] [--node politics]
 //     [--previous <url or file of the last news.json>] [--out news.json]
-//     [--hours 48] [--no-gdelt] [--no-feeds] [--no-telegram]
+//     [--hours 48] [--no-feeds] [--no-telegram]
 //
 // Feeds only carry their latest 20-50 items, so each run merges with the
 // previous news.json and keeps the last `--hours`. Only articles from listed
@@ -16,22 +16,18 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makeHierarchy } from '../src/hierarchy.js?v=7def919ae2';
-import { makeOutlets, mergeArticles, parseFeed, parseGdelt, parseTelegram, telegramOutlets } from '../src/news.js?v=7def919ae2';
+import { makeHierarchy } from '../src/hierarchy.js?v=7d2d594f9e';
+import { makeOutlets, mergeArticles, parseFeed, parseTelegram, telegramOutlets } from '../src/news.js?v=7d2d594f9e';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'InTheLoopNewsCollector/0.1 (+https://inthelooplive.com/)';
-const GDELT = 'https://api.gdeltproject.org/api/v2/doc/doc';
 const TELEGRAM_GAP_MS = 1_000; // one channel page a second, politely
-const GDELT_GAP_MS = 10_000; // GDELT asks for at most one request every 5 seconds
-// GDELT lists articles about 1 to 2 hours after publication, so a query
-// must look back further than that (news.sources.json: timespan 4h).
 
 function args(argv) {
-  const o = { sources: join(root, 'news.sources.json'), hierarchy: join(root, 'topics.hierarchy.example.json'), node: 'politics', out: 'news.json', hours: 48, gdelt: true, feeds: true, telegram: true };
+  const o = { sources: join(root, 'news.sources.json'), hierarchy: join(root, 'topics.hierarchy.example.json'), node: 'politics', out: 'news.json', hours: 48, feeds: true, telegram: true };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--no-gdelt') o.gdelt = false;
+    if (a === '--no-gdelt') continue; // GDELT is gone; old callers may still pass it
     else if (a === '--no-feeds') o.feeds = false;
     else if (a === '--no-telegram') o.telegram = false;
     else if (a.startsWith('--')) o[a.slice(2)] = argv[++i];
@@ -61,51 +57,43 @@ async function pool(items, n, fn) {
   return out;
 }
 
-export async function collectNews({ spec, hierarchy, node = 'politics', previous = null, now = new Date(), hours = 48, fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), gdelt = true, feeds = true, telegram = true }) {
+const PARKED_RETRY_MS = 7 * 24 * 3_600_000;
+
+/**
+ * Health of a news.json's sources, leaving parked feeds out of the count;
+ * `back` lists parked feeds that answered on their weekly retry.
+ */
+export function sourceHealth(doc) {
+  const live = (doc.sources || []).filter((s) => !s.parked);
+  return { ok: live.filter((s) => s.ok).length, total: live.length, back: (doc.sources || []).filter((s) => s.parked && s.ok) };
+}
+
+export async function collectNews({ spec, hierarchy, node = 'politics', previous = null, now = new Date(), hours = 48, fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), feeds = true, telegram = true }) {
   const channels = spec.telegram?.channels || [];
   const tgOutlets = telegramOutlets(channels);
   const outlets = makeOutlets([...spec.outlets, ...tgOutlets]);
   const report = [];
   const found = [];
 
+  // Parked outlets (feeds that stopped answering, project review B2) are
+  // skipped, and tried again once a week to see if one has come back.
+  const retry = !previous?.parkedCheckedAt || now - Date.parse(previous.parkedCheckedAt) >= PARKED_RETRY_MS;
+  const parkedCheckedAt = retry ? now.toISOString() : previous.parkedCheckedAt;
   if (feeds) {
-    const jobs = spec.outlets.flatMap((o) => (o.feeds || []).map((url) => ({ o, url })));
+    const jobs = spec.outlets
+      .filter((o) => !o.parked || retry)
+      .flatMap((o) => (o.feeds || []).map((url) => ({ o, url })));
     await pool(jobs, 6, async ({ o, url }) => {
+      const parked = o.parked ? { parked: true } : {};
       try {
         const skip = o.skip ? new RegExp(o.skip, 'i') : null;
         const items = parseFeed(await get(url, { fetchImpl })).filter((a) => !skip || !skip.test(a.title));
         found.push(...items.map((a) => ({ ...a, via: ['rss'] })));
-        report.push({ kind: 'rss', outlet: o.domain, url, ok: items.length > 0, items: items.length, ...(items.length ? {} : { error: 'no items' }) });
+        report.push({ kind: 'rss', outlet: o.domain, url, ok: items.length > 0, items: items.length, ...parked, ...(items.length ? {} : { error: 'no items' }) });
       } catch (err) {
-        report.push({ kind: 'rss', outlet: o.domain, url, ok: false, items: 0, error: String(err.message || err) });
+        report.push({ kind: 'rss', outlet: o.domain, url, ok: false, items: 0, ...parked, error: String(err.message || err) });
       }
     });
-  }
-
-  if (gdelt && spec.gdelt?.queries?.length) {
-    const g = spec.gdelt;
-    for (const [i, q] of g.queries.entries()) {
-      if (i) await sleep(GDELT_GAP_MS);
-      const params = new URLSearchParams({ query: q.query, mode: 'artlist', format: 'json', sort: 'datedesc', maxrecords: String(g.maxrecords || 250), timespan: g.timespan || '1h' });
-      const url = `${GDELT}?${params}`;
-      let entry = { kind: 'gdelt', id: q.id, ok: false, items: 0, listed: 0 };
-      // GitHub's runners share addresses, so GDELT sometimes says 429 even when we wait: back off and retry.
-      for (let attempt = 0; attempt < 3; attempt++) {
-        try {
-          const body = await get(url, { fetchImpl, timeoutMs: 30_000 });
-          // GDELT answers rate limits and bad queries with plain text, not JSON.
-          const items = parseGdelt(JSON.parse(body));
-          const listed = items.filter((a) => outlets.forUrl(a.url));
-          found.push(...listed.map((a) => ({ ...a, via: ['gdelt'] })));
-          entry = { kind: 'gdelt', id: q.id, ok: true, items: items.length, listed: listed.length };
-          break;
-        } catch (err) {
-          entry.error = String(err.message || err).slice(0, 200);
-          if (attempt < 2) await sleep(GDELT_GAP_MS * 3 * (attempt + 1));
-        }
-      }
-      report.push(entry);
-    }
   }
 
   if (telegram && channels.length) {
@@ -138,8 +126,9 @@ export async function collectNews({ spec, hierarchy, node = 'politics', previous
 
   return {
     generatedAt: now.toISOString(),
-    about: 'News articles for In the Loop, collected from outlet RSS feeds, GDELT and public Telegram channels every 15 minutes. Only listed outlets and channels, only items matching the topic hierarchy. Telegram posts are short excerpts linking to the post; Telegram content must not be used with AI (Telegram terms).',
+    about: 'News articles for In the Loop, collected from outlet RSS feeds and public Telegram channels every 15 minutes. Only listed outlets and channels, only items matching the topic hierarchy. Telegram posts are short excerpts linking to the post; Telegram content must not be used with AI (Telegram terms).',
     hours,
+    parkedCheckedAt,
     outlets: [...spec.outlets.map(({ feeds: _f, ...o }) => o), ...tgOutlets],
     sources: report.sort((a, b) => (a.kind + (a.outlet || a.id)).localeCompare(b.kind + (b.outlet || b.id))),
     articles: kept,
@@ -162,9 +151,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const spec = JSON.parse(readFileSync(o.sources, 'utf8'));
   const hierarchy = makeHierarchy(JSON.parse(readFileSync(o.hierarchy, 'utf8')));
   const previous = await readPrevious(o.previous);
-  const doc = await collectNews({ spec, hierarchy, node: o.node, previous, hours: o.hours, gdelt: o.gdelt, feeds: o.feeds, telegram: o.telegram });
+  const doc = await collectNews({ spec, hierarchy, node: o.node, previous, hours: o.hours, feeds: o.feeds, telegram: o.telegram });
   writeFileSync(o.out, JSON.stringify(doc));
-  const ok = doc.sources.filter((s) => s.ok).length;
-  console.log(`news.json: ${doc.articles.length} articles; ${ok} of ${doc.sources.length} sources answered.`);
-  for (const s of doc.sources.filter((x) => !x.ok)) console.log(`  failed: ${s.kind} ${s.outlet || s.id} ${s.url || ''} ${s.error || ''}`);
+  const { ok, total, back } = sourceHealth(doc);
+  console.log(`news.json: ${doc.articles.length} articles; ${ok} of ${total} sources answered.`);
+  for (const s of doc.sources.filter((x) => !x.ok && !x.parked)) console.log(`  failed: ${s.kind} ${s.outlet || s.id} ${s.url || ''} ${s.error || ''}`);
+  for (const s of back) console.log(`  parked feed answers again (unpark it in news.sources.json): ${s.outlet} ${s.url}`);
 }

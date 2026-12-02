@@ -692,7 +692,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=7def919ae2').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=7d2d594f9e').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -736,7 +736,7 @@
     area: params.get('area') || null,
     demo: params.has('demo'),
     conn: 'connecting',
-    fresh: new Set(),   // post uris that arrived live, highlighted for a while
+    fresh: new Map(),   // post uri -> when it arrived live; highlighted for FRESH_MS
     flashes: new Set(), // area ids to flash on the next render
     api: null,
     data: null,
@@ -764,7 +764,10 @@
     return ` <span class="statetag" title="${esc(title)}">${img}${word}</span>`;
   };
   const tagged = (x) => x && (x.stateAffiliated || ['partisan', 'unverified'].includes(x.cred?.short));
-  const safeUrl = (u) => (/^https:\/\//.test(u || '') ? esc(u) : '#');
+  const safeUrl = (u) => (/^https?:\/\//.test(u || '') ? esc(u) : '#');
+  // A live post wears its "Live" tag for 10 minutes.
+  const FRESH_MS = 10 * 60_000;
+  const isFresh = (uri) => Date.now() - (state.fresh.get(uri) ?? -Infinity) < FRESH_MS;
   const oneLine = (t, n = 200) => { const s = String(t || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/[\s,;:–-]+\S*$/, '') + '…' : s; };
   const ago = (iso) => {
     const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
@@ -1298,11 +1301,10 @@
   }
 
   /** "@us", "@ca": the flight from the world map into a country's section. */
-  // "Just in" is switched off on the geopolitics world map for now (Amir,
-  // 25 Nov 2026): people first pick what they want to follow, then get a
-  // list. The map takes the whole width there. Set to true to bring it back.
-  const FEED_ON_HOME = false;
-  const sideFor = (key, view) => FEED_ON_HOME || Boolean(SEGS[key]) || view !== 'world' || Boolean(intoSeg(view));
+  // No "Just in" list on the geopolitics world map (Amir, 25 Nov 2026):
+  // people first pick what they want to follow, then get a list. The map
+  // takes the whole width there.
+  const sideFor = (key, view) => Boolean(SEGS[key]) || view !== 'world' || Boolean(intoSeg(view));
   const sideOf = (view) => sideFor(SEG_KEY, view);
   // How wide the map will be: the side column takes 340px plus the 28px gap
   // when there is room for both (see .mapcol and aside in the CSS).
@@ -1739,7 +1741,7 @@
       <div class="stop"><button class="ib" id="close" aria-label="Close ${esc(a.label)}">×</button>${nav}</div>
       <div class="sbody">
         <div class="row">${alert ? `<span class="chip ${alert.kind === 'hot' ? 'c-hotchip' : 'c-brkchip'}">${alert.kind === 'hot' ? 'Hot' : 'Breaking'}</span>` : ''}<span class="chip c-${esc(st)}">${esc(lead ? storyStatus(lead) : STATUS[st])}</span></div>
-        <h2 id="sph">${esc(a.label)}</h2>
+        <h2 id="sph" tabindex="-1">${esc(a.label)}</h2>
         ${a.about ? `<p class="about">${esc(a.about)}</p>` : ''}
         ${factRows([
           ['Status', lead ? `<span class="fstat c-${esc(lead.status)}">${esc(storyStatus(lead))}</span><small>${plural(lead.sources.length, 'source')} on the main update</small>` : esc(STATUS[st])],
@@ -1857,8 +1859,8 @@
     const items = d.feed; // up to 30; the list scrolls
     return `<section class="panel" aria-labelledby="fh">
       <div class="phead"><h2 id="fh">Just in</h2><span class="muted" style="font-size:13px">newest first</span></div>
-      ${items.length ? `<ul class="plain feedlist" id="feedlist" tabindex="0" aria-label="Newest posts and articles" style="margin-top:8px">${items.map((p) => `<li class="${state.fresh.has(p.uri) ? 'fresh' : ''}">
-        <div class="row"><strong style="color:var(--ink)">${esc(ago(p.at))}</strong><span class="area-tag">${esc(p.topicLabel)}</span><span>${esc(p.who)}${tagged(p) ? stateTag(p.country, false, p.cred) : ''}${NAT ? leanTag(p.lean) : ''}</span>${p.telegram ? '<span class="area-tag news-tag">Telegram</span>' : p.news ? '<span class="area-tag news-tag">Article</span>' : ''}${state.fresh.has(p.uri) ? '<strong style="color:var(--loop)">Live</strong>' : ''}</div>
+      ${items.length ? `<ul class="plain feedlist" id="feedlist" tabindex="0" aria-label="Newest posts and articles" style="margin-top:8px">${items.map((p) => `<li class="${isFresh(p.uri) ? 'fresh' : ''}">
+        <div class="row"><strong style="color:var(--ink)">${esc(ago(p.at))}</strong><span class="area-tag">${esc(p.topicLabel)}</span><span>${esc(p.who)}${tagged(p) ? stateTag(p.country, false, p.cred) : ''}${NAT ? leanTag(p.lean) : ''}</span>${p.telegram ? '<span class="area-tag news-tag">Telegram</span>' : p.news ? '<span class="area-tag news-tag">Article</span>' : ''}${isFresh(p.uri) ? '<strong style="color:var(--loop)">Live</strong>' : ''}</div>
         <a class="txt" href="${safeUrl(p.url)}" target="_blank" rel="noopener">${esc(oneLine(p.text))}</a>
       </li>`).join('')}</ul>` : '<p class="muted" style="margin:8px 0 0">Nothing from tracked voices in the last day.</p>'}
     </section>`;
@@ -2303,6 +2305,11 @@
   }
   // After the first paint, fetch the rest in the background so zooms find them ready.
   function prefetchMaps() {
+    // The region maps are separate files to save download: only fetch them
+    // ahead on a fast connection that isn't saving data (phones on mobile
+    // data load each one when it is opened).
+    const c = navigator.connection;
+    if (c?.saveData || /(^|-)(2g|3g)$/.test(c?.effectiveType || '') || PHONE()) return;
     const ids = state.api?.lazyMaps?.() || [];
     const next = () => { const id = ids.shift(); if (id) state.api.ensureMap(id).catch(() => {}).then(() => setTimeout(next, 200)); };
     (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(next, { timeout: 4000 });
@@ -2412,13 +2419,21 @@
         state.area = state.area === g.dataset.area ? null : g.dataset.area;
         if (state.area) window.itlTrack?.('story_preview', { story: state.area, from_view: state.view });
         if (state.area && PHONE() && state.sheet !== 'full') { state.sheet = 'half'; state.sheetTop = 0; }
-        refresh(); app.querySelector(`.bubble[data-area="${CSS.escape(g.dataset.area)}"]`)?.focus();
+        refresh();
+        // An opened story panel takes focus (it is a dialog); otherwise the bubble keeps it.
+        (state.area && document.querySelector('.spanel #sph') || document.querySelector(`.bubble[data-area="${CSS.escape(g.dataset.area)}"]`))?.focus({ preventScroll: true });
       };
       g.addEventListener('click', pick);
       for (const [ev, on] of [['mouseenter', true], ['mouseleave', false], ['focus', true], ['blur', false]]) g.addEventListener(ev, () => frame(g.dataset.area, on));
       g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
     });
-    app.querySelector('#close')?.addEventListener('click', () => { state.area = null; refresh(); });
+    app.querySelector('#close')?.addEventListener('click', () => {
+      const was = state.area;
+      state.area = null;
+      refresh();
+      // Back to the story's bubble, so keyboard readers carry on where they were.
+      if (was) document.querySelector(`.bubble[data-area="${CSS.escape(was)}"]`)?.focus({ preventScroll: true });
+    });
     app.querySelectorAll('.spanel [data-step]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); stepStory(Number(b.dataset.step)); }));
     app.querySelector('.spanel [data-card]')?.addEventListener('click', (e) => { e.stopPropagation(); openCard(e.currentTarget.dataset.card); });
     // Phones: swipe the story sideways for the next or previous one.
@@ -2651,7 +2666,8 @@
     sub = api.follow({
       onPost: (post) => {
         if (!api.live.add(post) || state.api !== api) return;
-        state.fresh.add(post.uri);
+        state.fresh.set(post.uri, Date.now());
+        for (const [u, at] of state.fresh) if (Date.now() - at >= FRESH_MS) state.fresh.delete(u);
         const v = api.live.view({ now: new Date(), windowHours: HOURS[state.window], region: state.view });
         const hit = v.feed.find((p) => p.uri === post.uri);
         if (hit?.area) state.flashes.add(hit.area);
@@ -2666,7 +2682,7 @@
     // Phones: "Today's loop" is offered once a day per segment, on a cover card.
     if (CLIP && PHONE()) { setTimeout(startTour, 1500); return; }
     if (PHONE() && state.view === 'world') {
-      const key = `itl-loop-${SEG_KEY || 'geo'}`, today = new Date().toISOString().slice(0, 10);
+      const key = `itl-loop-${SEG_KEY || 'geo'}`, today = new Date().toLocaleDateString('en-CA'); // the reader's own date, YYYY-MM-DD
       let seen = null;
       try { seen = localStorage.getItem(key); localStorage.setItem(key, today); } catch {}
       if (seen === today || new URLSearchParams(window.itlSearch ?? location.search).has('noloop')) return;

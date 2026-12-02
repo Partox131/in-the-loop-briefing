@@ -1,9 +1,9 @@
-// News articles from outlets' RSS/Atom feeds and from GDELT, as a second
-// source next to Bluesky. Bluesky tells us what people react to; feeds and
-// GDELT tell us what was actually published.
+// News articles from outlets' RSS/Atom feeds and public Telegram channels, as
+// a second source next to Bluesky. Bluesky tells us what people react to;
+// feeds tell us what was actually published. (GDELT was a source until
+// 23 Nov 2026 and was removed on 2 Dec 2026: rate limits, missing outlets.)
 //
-// Browsers can't read most feeds (no CORS) and GDELT allows one request
-// every 5 seconds, so a scheduled job (scripts/collect-news.js, run by the
+// Browsers can't read most feeds (no CORS), so a scheduled job (scripts/collect-news.js, run by the
 // public site's GitHub Actions workflow) collects them into news.json. The
 // page then turns each article into a "post" from its outlet, so the
 // existing pipeline (classify, rank, storylines, map) handles it, and a
@@ -11,8 +11,8 @@
 //
 // Browser-safe: no Node imports. No AI: parsing and matching are rules.
 
-import { canonicalUrl } from './storylines.js?v=7def919ae2';
-import { makeVoice } from './voices.js?v=7def919ae2';
+import { canonicalUrl } from './storylines.js?v=7d2d594f9e';
+import { makeVoice } from './voices.js?v=7d2d594f9e';
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
 
@@ -84,27 +84,6 @@ export function parseFeed(xml) {
   return out;
 }
 
-/** GDELT seendate "20261122T213000Z" -> ISO. */
-export function gdeltDate(s) {
-  const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(s || '');
-  return m ? `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}.000Z` : null;
-}
-
-/** Articles from a GDELT DOC 2.0 API response (mode=artlist, format=json). */
-export function parseGdelt(json) {
-  return (json?.articles || [])
-    .filter((a) => a.url && a.title)
-    .map((a) => ({
-      title: plainText(a.title),
-      url: a.url,
-      summary: '',
-      published: gdeltDate(a.seendate),
-      domain: a.domain,
-      language: a.language,
-      sourceCountry: a.sourcecountry,
-    }));
-}
-
 export function hostOf(url) {
   try {
     return new URL(url).hostname.toLowerCase().replace(/^www\./, '');
@@ -140,7 +119,7 @@ export function makeOutlets(outlets = []) {
 
 /**
  * Merge article lists: one entry per canonical URL, the earliest time, every
- * source it came from (an article in a feed and in GDELT is one article).
+ * source it came from (an article in a feed and on Telegram is one article).
  */
 export function mergeArticles(...lists) {
   const byKey = new Map();
@@ -232,7 +211,7 @@ export function outletVoice(o) {
 
 /**
  * Turn news.json into posts the pipeline understands. Articles from outlets
- * we don't list are dropped (GDELT includes many sites of unknown standing).
+ * we don't list are dropped.
  * @returns {{ posts: Array, voices: Map<string, object>, generatedAt: string|null }}
  */
 export function newsPosts(doc) {

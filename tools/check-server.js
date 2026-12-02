@@ -5,7 +5,10 @@
 //   node tools/check-server.js [--base <url>] [--issue]
 //
 // It reads snapshot.json, stories.json and events.json and checks each one's
-// generatedAt against how often the server writes it. When something is down
+// generatedAt against how often the server writes it. Since 2 Dec 2026
+// (project review B7) it also asks Studio, alerts and sign-ups whether they
+// answer, and reads the worker's status block: disk space (under 20% free is a
+// problem) and the last backup (over 36 hours old is a problem). When something is down
 // or stale it fails the job, and with --issue (and GITHUB_TOKEN, GH_REPO set)
 // opens one GitHub issue "Server data is stale" in the public repo, which
 // emails Amir; it comments on it while the problem lasts only when the
@@ -24,6 +27,49 @@ export const FILES = [
   { name: 'stories.json', maxAgeMin: 45, what: 'storylines over days' },
   { name: 'events.json', maxAgeMin: 90, what: 'travel advice, fires, quakes' },
 ];
+
+// The other services, through the same address (deploy/server/Caddyfile).
+export const SERVICES = [
+  { name: 'Studio', path: '/studio/health', ok: (b) => b?.ok === true },
+  { name: 'Alerts', path: '/push/key', ok: (b) => typeof b?.key === 'string' && b.key.length > 0 },
+  { name: 'Sign-ups', path: '/signup-health', ok: (b) => b?.ok === true },
+];
+const MIN_DISK_FREE = 0.2;
+const MAX_BACKUP_AGE_H = 36;
+
+/**
+ * Judge the services' answers ([{ name, ok, status, body, error }]) and the
+ * snapshot's status block. Returns { problems, lines } like judge().
+ */
+export function judgeServer({ services = [], status = null }, now = new Date()) {
+  const problems = [];
+  const lines = [];
+  for (const s of SERVICES) {
+    const r = services.find((x) => x.name === s.name);
+    const good = r?.ok && s.ok(r.body);
+    const line = `${s.name} (${s.path}): ${good ? 'answers' : r?.ok ? 'answers, but not as expected' : `unreachable (${r?.error || `HTTP ${r?.status}`})`}`;
+    lines.push(line);
+    if (!good) problems.push(line);
+  }
+  if (status) {
+    const d = status.disk;
+    if (d?.totalBytes) {
+      const share = d.freeBytes / d.totalBytes;
+      const line = `Disk: ${Math.round(share * 100)}% free (${(d.freeBytes / 1e9).toFixed(1)} GB)`;
+      lines.push(line);
+      if (share < MIN_DISK_FREE) problems.push(`${line}, under ${MIN_DISK_FREE * 100}%`);
+    }
+    if (status.store) {
+      const at = Date.parse(status.lastBackupAt);
+      const age = Number.isFinite(at) ? (now - at) / 3_600_000 : Infinity;
+      const line = `Last backup: ${Number.isFinite(age) ? `${Math.round(age)} h ago` : 'none recorded'}`;
+      lines.push(line);
+      if (age > MAX_BACKUP_AGE_H && 'lastBackupAt' in status) problems.push(`${line}, over ${MAX_BACKUP_AGE_H} h`);
+    }
+    if (status.storeErrors) lines.push(`Failed store writes since the worker started: ${status.storeErrors}`);
+  }
+  return { problems, lines };
+}
 
 export const ISSUE_TITLE = 'Server data is stale';
 
@@ -61,9 +107,19 @@ async function fetchFile(base, name, fetchImpl = fetch) {
     const res = await fetchImpl(`${base}/${name}`, { signal: AbortSignal.timeout(30_000), headers: { 'cache-control': 'no-cache' } });
     if (!res.ok) return { name, ok: false, status: res.status };
     const doc = await res.json();
-    return { name, ok: true, generatedAt: doc?.generatedAt };
+    return { name, ok: true, generatedAt: doc?.generatedAt, ...(name === 'snapshot.json' ? { status: doc?.status || null } : {}) };
   } catch (err) {
     return { name, ok: false, error: err.message };
+  }
+}
+
+async function askService(base, s, fetchImpl = fetch) {
+  try {
+    const res = await fetchImpl(`${base}${s.path}`, { signal: AbortSignal.timeout(30_000) });
+    if (!res.ok) return { name: s.name, ok: false, status: res.status };
+    return { name: s.name, ok: true, body: await res.json().catch(() => null) };
+  } catch (err) {
+    return { name: s.name, ok: false, error: err.message };
   }
 }
 
@@ -111,7 +167,12 @@ export async function syncIssue({ verdict, repo, token, now = new Date(), fetchI
 async function main(argv) {
   const base = (argv.includes('--base') ? argv[argv.indexOf('--base') + 1] : BASE).replace(/\/$/, '');
   const results = await Promise.all(FILES.map((f) => fetchFile(base, f.name)));
+  const services = await Promise.all(SERVICES.map((s) => askService(base, s)));
   const verdict = judge(results);
+  const server = judgeServer({ services, status: results.find((r) => r.name === 'snapshot.json')?.status });
+  verdict.problems.push(...server.problems);
+  verdict.lines.push(...server.lines);
+  verdict.healthy = verdict.problems.length === 0;
   for (const l of verdict.lines) console.log(l);
   if (argv.includes('--issue') && process.env.GITHUB_TOKEN && process.env.GH_REPO) {
     try {
