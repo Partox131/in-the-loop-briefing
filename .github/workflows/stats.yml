@@ -2,7 +2,8 @@ name: Resource stats
 
 # Once a day, counts which sources feed the site (scripts/resource-stats.js in
 # the private in-the-loop repo, tools/resource-stats.js here) and pushes the
-# CSV files and social.json (the day's top stories, for the social post drafts)
+# CSV files and social.json (the day's top stories, for the social post drafts;
+# the Pages workflow also refreshes social.json about every 15 minutes)
 # to the "stats" branch, replacing the previous ones. Claude's daily
 # routine copies them into the "Resource breakdown" dashboard. Free: public
 # repos get Actions minutes at no cost. Built from deploy/stats.yml in the

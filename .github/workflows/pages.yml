@@ -88,6 +88,42 @@ jobs:
       - name: Check the server's data is fresh
         run: node tools/check-server.js --issue
 
+  # The day's top stories for the social post drafts (tools/social-brief.js),
+  # refreshed on every run (about every 15 minutes, ~20 s) and committed as
+  # social.json on the "stats" branch, where the Claude drafting routines read
+  # it. Until 2 Dec 2026 only the daily "Resource stats" workflow wrote it, and
+  # GitHub ran that schedule hours late or not at all, so every routine found
+  # social.json 6 to 12 hours old. Independent of the build; a failure here
+  # never blocks the site.
+  social:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: social-brief
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Top stories for the social post drafts
+        run: node tools/social-brief.js --voices voices.example.json --hierarchy topics.hierarchy.example.json --out "$RUNNER_TEMP/social"
+      - name: Commit social.json to the stats branch
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 -b stats "$url" "$RUNNER_TEMP/stats"
+          cp "$RUNNER_TEMP/social/social.json" "$RUNNER_TEMP/stats/social.json"
+          cd "$RUNNER_TEMP/stats"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add social.json
+          git commit -q -m "Social brief $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q "$url" stats
+
   next:
     needs: deploy
     if: always()
