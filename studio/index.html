@@ -82,6 +82,19 @@
   .opts { display: flex; gap: 8px 18px; flex-wrap: wrap; }
   .opts input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--loop); }
   input[type=number] { width: 76px; font: 15px var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-variant-numeric: tabular-nums; }
+  /* Analytics: posts per platform per day */
+  .stats { overflow-x: auto; min-width: 0; max-width: 100%; contain: inline-size; } /* never widens the card on phones; scrolls instead */
+  .stats th, .stats td { padding: 6px 6px; }
+  .stats table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stats th, .stats td { padding: 6px 8px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
+  .stats th:first-child, .stats td:first-child { text-align: left; }
+  .stats thead th { border-top: 0; color: var(--muted); font-weight: 600; font-size: 13px; }
+  .stats td.zero { color: var(--muted); }
+  .stats small { display: block; color: var(--muted); font-size: 11px; }
+  .kpis { display: flex; gap: 10px 24px; flex-wrap: wrap; }
+  .kpis div { display: grid; }
+  .kpis strong { font: 800 24px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+  .kpis span { color: var(--muted); font-size: 13px; }
   fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
   legend { font-weight: 700; padding: 0; margin-bottom: 4px; }
 </style>
@@ -196,6 +209,7 @@
     app.innerHTML = `
       <header><div class="brand">in the loop <small>Studio</small></div><button class="quiet" id="out">Sign out</button></header>
       ${alertsHtml()}
+      ${statsHtml()}
       <div><h1>${esc(day)}</h1><div class="meta">${esc(made)}</div></div>
       ${d.notes?.length ? `<section class="notes"><strong>Check before approving</strong><ul>${d.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></section>` : ''}
       ${posts || '<p class="empty">No drafts yet. They appear after the next routine run.</p>'}
@@ -272,6 +286,28 @@
       </details>
     </section>`;
   }
+  // ---- Analytics: how many posts went out on each platform, per day (Toronto time) ----
+  function statsHtml() {
+    const st = S.stats; if (!st) return '';
+    const shown = st.days.slice(0, 7);
+    const used = Object.keys(NAMES).filter((c) => st.days.some((d) => d.channels[c]?.sent));
+    const cols = used.length ? used : ['bluesky', 'threads', 'x'];
+    const short = { bluesky: 'Bluesky', threads: 'Threads', x: 'X', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
+    const day = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' });
+    const cell = (v) => v.sent ? `<td>${v.sent}${v.auto ? `<small>${v.auto} auto</small>` : ''}</td>` : '<td class="zero">0</td>';
+    const auto7 = shown.reduce((a, d) => a + d.auto, 0), failed7 = shown.reduce((a, d) => a + d.failed, 0);
+    return `<details class="card" ${statsOpen ? 'open' : ''} data-stats><summary>Analytics</summary>
+      <div class="kpis"><div><strong>${shown[0]?.total || 0}</strong><span>posts today</span></div><div><strong>${st.last7}</strong><span>last 7 days</span></div><div><strong>${auto7}</strong><span>automatic (7 days)</span></div>${failed7 ? `<div><strong>${failed7}</strong><span>failed (7 days)</span></div>` : ''}</div>
+      <div class="stats"><table aria-label="Posts per platform per day">
+        <thead><tr><th scope="col">Day</th>${cols.map((c) => `<th scope="col">${short[c]}</th>`).join('')}<th scope="col">Total</th></tr></thead>
+        <tbody>${shown.map((d) => `<tr><th scope="row" style="font-weight:600">${day(d.date)}</th>${cols.map((c) => cell(d.channels[c])).join('')}<td><strong>${d.total}</strong></td></tr>`).join('')}</tbody>
+      </table></div>
+      <p class="muted" style="margin:0">Posts that went out, per day, Toronto time. "auto" means autopost or the morning video.</p>
+    </details>`;
+  }
+  let statsOpen = false;
+  app.addEventListener('toggle', (ev) => { if (ev.target.matches?.('[data-stats]')) statsOpen = ev.target.open; }, true);
+
   function readSettings() {
     const st = structuredClone(S.alerts.settings);
     document.querySelectorAll('[data-set]').forEach((i) => {
