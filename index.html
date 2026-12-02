@@ -511,6 +511,8 @@
   .loopcover .go { border: 0; background: #fff; color: #1D2147; border-radius: 999px; min-height: 48px; padding: 0 26px; font-weight: 700; font-size: 16px; }
   .loopcover .skip { border: 0; background: none; color: #fff; opacity: .8; min-height: 40px; padding: 0; font-size: 15px; text-decoration: underline; }
   html.clip .itl-consent { display: none; }
+  /* The recorded clip is cut to each story's spoken line (scripts/edit-clip.cjs), so a timed fill would stop part-way: show the bars as steps. */
+  html.clip .loopbars i.on b { animation: none; }
   .pshell .clipend { position: absolute; inset: 0; z-index: 10; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 0 24px; animation: fadein .6s ease-out both; }
   .pshell .clipend .brand { font-size: 38px; gap: 12px; }
   .pshell .clipend .brand svg { width: 44px; height: 44px; }
