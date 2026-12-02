@@ -245,6 +245,8 @@
   .ev a small { color: var(--muted); }
   .quake circle { fill: none; stroke: #7c3aed; stroke-width: calc(1.6px * var(--s, 1)); opacity: .75; }
   .quake text { fill: #6d28d9; font-weight: 700; }
+  .ship path { fill: #0e7490; stroke: #fff; stroke-width: calc(1px * var(--s, 1)); }
+  .ship.act path { fill: #b91c1c; }
   .bubble .advtag circle { fill: var(--disputed); stroke: var(--raise, #fff); stroke-width: calc(2px * var(--s, 1)); }
   .bubble .advtag text { fill: #fff; font-weight: 900; }
   .figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
@@ -632,7 +634,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=121cf28a47').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=cc11c940b3').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -1035,6 +1037,12 @@
       const what = /explosion|blast/i.test(q.type) ? q.type : 'earthquake';
       return `<g class="quake"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 1.8).toFixed(1)}" style="opacity:.35"/><text x="${(x + r * 1.8 + 3 * s).toFixed(1)}" y="${(y + 4 * s).toFixed(1)}" style="font-size:${10 * k}px">M${esc(q.mag)}</text><title>${esc(`USGS: magnitude ${q.mag} ${what}, ${q.place}, ${ago(q.at)}. Not a conflict event.`)}</title></g>`;
     }).join('') : '';
+    // Shipping incidents (UKMTO) of the last week on a region's map: a small diamond, red for attacks and hijacks.
+    const ships = mapId !== 'world' && !m.city && rid ? (evDoc()?.shipping || []).filter((x) => x.region === rid && Date.now() - Date.parse(x.at) < 7 * 86_400_000).slice(0, 12).map((x) => {
+      const [px, py] = state.api.project(m, x.lon, x.lat);
+      const r = 5 * s;
+      return `<g class="ship${x.act ? ' act' : ''}"><path d="M${px.toFixed(1)} ${(py - r).toFixed(1)}L${(px + r).toFixed(1)} ${py.toFixed(1)}L${px.toFixed(1)} ${(py + r).toFixed(1)}L${(px - r).toFixed(1)} ${py.toFixed(1)}Z"/><title>${esc(`UKMTO: ${x.type}${x.vessel ? `, ${x.vessel.toLowerCase()}` : ''}${x.place ? `, ${x.place}` : ''}, ${ago(x.at)}. UKMTO, Open Government Licence v3.0`)}</title></g>`;
+    }).join('') : '';
     const leaders = nodes.filter((n) => Math.hypot(n.x - n.x0, n.y - n.y0) > n.r * 0.6)
       .map((n) => `<line class="leader" x1="${n.x0.toFixed(1)}" y1="${n.y0.toFixed(1)}" x2="${n.x.toFixed(1)}" y2="${n.y.toFixed(1)}"/><circle class="anchor" cx="${n.x0.toFixed(1)}" cy="${n.y0.toFixed(1)}" r="3"/>`).join('');
     // A story that spans cities gets a small dot on each city its posts name,
@@ -1076,7 +1084,7 @@
     const t = topicOf(state.view), tIcon = t && state.api.live.iconOf(t.id), tAt = tIcon && state.api.live.placeOf(t.id);
     const backdrop = tAt && SCULPTURES[tIcon] ? (() => { const [x, y] = state.api.project(m, tAt.lon, tAt.lat); return sculpture(tIcon, x, y, 115 * s, 'sc backdrop'); })() : '';
     const landmarks = m.city ? m.city.monuments.filter((x) => /Monument/.test(x.name)).map((x) => sculpture('monument', x.xy[0], x.xy[1], 150 * s, 'sc landmark')).join('') : '';
-    return `<svg viewBox="${cam.x.toFixed(1)} ${cam.y.toFixed(1)} ${cam.w.toFixed(1)} ${cam.h.toFixed(1)}"${phone ? ' preserveAspectRatio="xMidYMid slice"' : ''} style="--s:${(phone ? k : s).toFixed(3)}" role="group" aria-label="Map of ${esc(topicOf(state.view)?.label || m.label)} with one bubble per ${what}">${NAT || mapId === 'world' ? SCULPT_DEFS : ''}${mapId === 'world' ? '<defs><linearGradient id="slabCa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FBE6E6"/><stop offset="1" stop-color="#F5C9C9"/></linearGradient><linearGradient id="slabG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E6EAFB"/><stop offset="1" stop-color="#C9D1F5"/></linearGradient></defs>' : ''}${countries}${extras}${quakes}${landmarks}${backdrop}${dots}${leaders}${arcs(d.links, nodes, s, k)}${bubbles}</svg>`;
+    return `<svg viewBox="${cam.x.toFixed(1)} ${cam.y.toFixed(1)} ${cam.w.toFixed(1)} ${cam.h.toFixed(1)}"${phone ? ' preserveAspectRatio="xMidYMid slice"' : ''} style="--s:${(phone ? k : s).toFixed(3)}" role="group" aria-label="Map of ${esc(topicOf(state.view)?.label || m.label)} with one bubble per ${what}">${NAT || mapId === 'world' ? SCULPT_DEFS : ''}${mapId === 'world' ? '<defs><linearGradient id="slabCa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FBE6E6"/><stop offset="1" stop-color="#F5C9C9"/></linearGradient><linearGradient id="slabG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E6EAFB"/><stop offset="1" stop-color="#C9D1F5"/></linearGradient></defs>' : ''}${countries}${extras}${quakes}${ships}${landmarks}${backdrop}${dots}${leaders}${arcs(d.links, nodes, s, k)}${bubbles}</svg>`;
   }
 
   // A place drawn as a model: a glow on the ground in its status colour
@@ -1457,7 +1465,7 @@
     return advice || deaths ? `<div class="facts">${advice}${deaths}</div>` : '';
   }
   // A short list of what the event data says about one story.
-  const evidenceList = (s) => (s.evidence?.length ? `<div class="ev">${s.evidence.map((e) => `<a class="k-${esc(e.kind)}" href="${safeUrl(e.url)}" target="_blank" rel="noopener">${e.kind === 'fire' ? '🛰 ' : e.kind === 'quake' ? '〰 ' : '⚠ '}${esc(e.text)} <small>· ${esc(e.source)}</small></a>`).join('')}</div>` : '');
+  const evidenceList = (s) => (s.evidence?.length ? `<div class="ev">${s.evidence.map((e) => `<a class="k-${esc(e.kind)}" href="${safeUrl(e.url)}" target="_blank" rel="noopener">${e.kind === 'fire' ? '🛰 ' : e.kind === 'quake' ? '〰 ' : e.kind === 'ship' ? '⚓ ' : '⚠ '}${esc(e.text)} <small>· ${esc(e.source)}</small></a>`).join('')}</div>` : '');
 
   function background() {
     const bg = state.bg?.regions?.[regionOf(state.view)?.id];
