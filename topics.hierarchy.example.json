@@ -40,7 +40,8 @@
     "label": "Strikes on Iranian sites",
     "about": "Israeli and US strikes on Iran's nuclear sites, bases and cities, and the damage they do.",
     "parent": "iran-war",
-    "include": ["isfahan", "fordow", "natanz", "bushehr", "tabriz", "shiraz", "kermanshah", "arak", "bandar abbas", "nuclear site", "nuclear sites", "nuclear facility", "nuclear facilities", "اصفهان", "فردو", "نطنز", "بوشهر"],
+    "include": ["isfahan", "fordow", "natanz", "bushehr", "tabriz", "shiraz", "kermanshah", "arak", "bandar abbas", "اصفهان", "فردو", "نطنز", "بوشهر"],
+    "broad": ["nuclear site", "nuclear sites", "nuclear facility", "nuclear facilities"],
     "require": ["strike", "strikes", "struck", "attack", "attacks", "attacked", "missile", "missiles", "drone", "drones", "airstrike", "airstrikes", "bombing", "bombed", "explosion", "explosions", "damage", "damaged", "حمله", "انفجار"],
     "exclude": [],
     "spots": [
@@ -118,8 +119,9 @@
     "label": "Front line",
     "about": "The ground war in eastern and southern Ukraine: who is advancing where.",
     "parent": "ukraine-war",
-    "include": ["front line", "frontline", "pokrovsk", "kostiantynivka", "myrnohrad", "huliaipole", "zaporizhzhia", "donetsk", "donbas", "kupiansk", "siversk", "kramatorsk", "sloviansk", "lyman", "покровськ*", "костянтинівк*", "мирноград*", "гуляйпол*", "запоріж*", "донеччин*", "донецьк*", "донбас*", "куп'янськ*", "куп’янськ*", "сіверськ*", "краматорськ*", "слов'янськ*", "слов’янськ*", "лиман*"],
-    "require": ["ukraine", "ukrainian", "russia", "russian", "drone", "drones", "troops", "advance", "advances", "assault", "offensive", "shelling", "killed", "штурм*", "атак*", "обстріл*", "наступальн*", "окупант*", "ворог*", "бої", "боїв", "просув*", "дрон*", "бпла", "загибл*", "поранен*"],
+    "include": ["pokrovsk", "kostiantynivka", "myrnohrad", "huliaipole", "zaporizhzhia", "donetsk", "donbas", "kupiansk", "siversk", "kramatorsk", "sloviansk", "lyman", "покровськ*", "костянтинівк*", "мирноград*", "гуляйпол*", "запоріж*", "донеччин*", "донецьк*", "донбас*", "куп'янськ*", "куп’янськ*", "сіверськ*", "краматорськ*", "слов'янськ*", "слов’янськ*", "лиман*"],
+    "broad": ["front line", "frontline"],
+    "require": ["ukraine", "ukrainian", "russia", "russian", "drone", "drones", "troops", "advance", "advances", "assault", "offensive", "shelling", "killed", "clashes", "combat engagements", "fighting", "штурм*", "атак*", "обстріл*", "наступальн*", "окупант*", "ворог*", "бої", "боїв", "просув*", "дрон*", "бпла", "загибл*", "поранен*"],
     "exclude": [],
     "spots": [
       {"name": "Pokrovsk", "lon": 37.18, "lat": 48.28, "terms": ["pokrovsk", "покровськ*"]},
@@ -136,7 +138,8 @@
     "label": "Strikes on Ukrainian cities",
     "about": "Russian missile and drone attacks on Ukrainian cities and the power grid.",
     "parent": "ukraine-war",
-    "include": ["kyiv", "kharkiv", "dnipro", "lviv", "kryvyi rih", "sumy", "chernihiv", "power grid", "blackout", "blackouts", "energy infrastructure", "київ*", "києв*", "харків*", "дніпр*", "львів*", "одес*", "кривий ріг", "кривого рогу", "сум*", "чернігів*", "енергетик*", "енергосистем*", "знеструмлен*", "відключен* світла"],
+    "include": ["kyiv", "kharkiv", "dnipro", "lviv", "kryvyi rih", "sumy", "chernihiv", "київ*", "києв*", "харків*", "дніпр*", "львів*", "одес*", "кривий ріг", "кривого рогу", "сум*", "чернігів*", "енергетик*", "енергосистем*", "знеструмлен*", "відключен* світла"],
+    "broad": ["power grid", "blackout", "blackouts", "energy infrastructure"],
     "require": ["strike", "strikes", "attack", "attacks", "missile", "missiles", "drone", "drones", "ballistic", "explosion", "explosions", "shelling", "killed", "injured", "air raid", "outage", "outages", "blackout", "blackouts", "атак*", "удар*", "ракет*", "дрон*", "бпла", "шахед*", "обстріл*", "вибух*", "загибл*", "загинув", "загинули", "поранен*", "тривог*", "знеструмлен*"],
     "exclude": [],
     "spots": [
@@ -164,7 +167,8 @@
     "label": "Strikes inside Russia",
     "about": "Ukrainian drone and missile strikes on Russian refineries, bases and border regions.",
     "parent": "ukraine-war",
-    "include": ["belgorod", "kursk", "bryansk", "ryazan", "saratov", "tuapse", "refinery", "refineries", "oil depot", "бєлгород*", "курськ*", "брянськ*", "рязан*", "саратов*", "туапсе", "нпз", "нафтобаз*"],
+    "include": ["belgorod", "kursk", "bryansk", "ryazan", "saratov", "tuapse", "бєлгород*", "курськ*", "брянськ*", "рязан*", "саратов*", "туапсе", "нпз", "нафтобаз*"],
+    "broad": ["refinery", "refineries", "oil depot"],
     "require": ["ukraine", "ukrainian", "drone", "drones", "missile", "missiles", "дрон*", "бпла", "ракет*", "удар*", "вибух*", "атак*"],
     "exclude": [],
     "spots": [

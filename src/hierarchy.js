@@ -6,8 +6,8 @@
 // it, but higher nodes use a longer time window and only surface the top few
 // items per child. See docs/design/topic-tracking.md.
 
-import { compileMatcher, compileTerm, makeTopic } from './topic.js?v=bea0b3c057';
-import { USA, WORLD } from './places.js?v=bea0b3c057';
+import { anyTerm, compileMatcher, compileTerm, makeTopic } from './topic.js?v=a525580192';
+import { USA, WORLD } from './places.js?v=a525580192';
 
 // "@world" / "@usa" in `abroad` stand for the place lists in src/places.js.
 const PLACE_LISTS = { '@world': WORLD, '@usa': USA };
@@ -37,9 +37,18 @@ export function makeHierarchy(spec) {
   const nodes = new Map();
   for (const [id, n] of Object.entries(spec)) {
     const parents = n.parents ?? (n.parent ? [n.parent] : []);
-    const topic = n.include?.length
-      ? makeTopic({ id, label: n.label, include: n.include, exclude: n.exclude, langs: n.langs, require: n.require })
+    // broad: words that also turn up in other conflicts ("energy infrastructure",
+    // "refinery", "nuclear facility"). They match like `include`, but a post
+    // matched by broad words alone only counts here if it also names this
+    // story's own conflict: one of `anchor`, or a word from a parent topic's
+    // `include` ("Ukraine"). Keeps an Iranian commander's threat to hit
+    // regional energy infrastructure off "Strikes on Ukrainian cities".
+    const include = [...(n.include || []), ...(n.broad || [])];
+    const topic = include.length
+      ? makeTopic({ id, label: n.label, include, exclude: n.exclude, langs: n.langs, require: n.require })
       : null;
+    const broad = n.broad?.length ? new Set(n.broad.map((t) => t.toLowerCase())) : null;
+    const anchor = n.anchor || [];
     // place: where it sits on the live map ({ lon, lat }), for nodes tied to a place.
     // map: the live-map view a region is drawn with (src/geo.js MAP_VIEWS).
     // gate: terms a post must also contain to count anywhere under this node
@@ -63,7 +72,7 @@ export function makeHierarchy(spec) {
     // about: one hand-written line saying what a topic or story is (shown on the map and story page).
     // ownSources: a segment whose sources only cover it (Canadian outlets): their
     // posts pass its gate without naming Canada, and stay out of other segments.
-    nodes.set(id, { id, label: n.label || id, about: n.about || '', spots, stages, parents, topic, gate, ownSources: Boolean(n.ownSources), lenses: n.lenses || {}, abroad, home, place: n.place || null, map: n.map || null, icon: n.icon || null });
+    nodes.set(id, { id, label: n.label || id, about: n.about || '', spots, stages, parents, topic, gate, ownSources: Boolean(n.ownSources), lenses: n.lenses || {}, abroad, home, place: n.place || null, map: n.map || null, icon: n.icon || null, broad, anchor });
   }
   const children = new Map([...nodes.keys()].map((id) => [id, []]));
   for (const n of nodes.values()) {
@@ -111,6 +120,25 @@ export function makeHierarchy(spec) {
     [...nodes.values()].filter((n) => n.topic).map((n) => [n.id, compileMatcher(n.topic)]),
   );
 
+  // Nodes with broad words: the test that anchors them (own `anchor` words, or
+  // any parent topic's include words), built on first use.
+  const anchors = new Map();
+  const anchorOf = (id) => {
+    let test = anchors.get(id);
+    if (!test) {
+      const terms = [...get(id).anchor, ...ancestors(id).flatMap((a) => get(a).topic ? get(a).topic.include : [])];
+      test = terms.length ? anyTerm(terms) : () => false;
+      anchors.set(id, test);
+    }
+    return test;
+  };
+  /** Matched by broad words alone, and nothing names this story's conflict? */
+  const unanchored = (id, terms, post) => {
+    const { broad } = get(id);
+    if (!broad || !terms.every((t) => broad.has(t.toLowerCase()))) return false;
+    return !anchorOf(id)((post.text || '').toLowerCase(), new Set((post.tags || []).map((t) => t.toLowerCase())));
+  };
+
   const gated = [...nodes.values()].filter((n) => n.gate).map((n) => n.id);
   const under = (id, top) => id === top || ancestors(id).includes(top);
 
@@ -131,7 +159,7 @@ export function makeHierarchy(spec) {
     const hits = new Map();
     for (const [id, m] of matchers) {
       const r = m(post);
-      if (r.matched) hits.set(id, r.terms);
+      if (r.matched && !unanchored(id, r.terms, post)) hits.set(id, r.terms);
     }
     // Stories before broad topics: "Senate confirms the Fed chair nominee"
     // is about the nomination, not Congress in general. Otherwise file order.
