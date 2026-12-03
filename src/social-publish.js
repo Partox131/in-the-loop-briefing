@@ -8,16 +8,17 @@
 //   Bluesky    AT Protocol, app password            text + link card
 //   Threads    Threads API, own account as tester    text
 //   Instagram  Instagram API (Instagram login)       the daily video as a Reel
+//   Instagram Story (`igstory`)                      a story's 9:16 share card (Amir, 3 Dec 2026)
 //   X, TikTok, YouTube  Buffer's API (free plan, 3 channels): X text with the
 //              link in a reply (thread), the daily video on TikTok and as a Short
 //
 // Every function takes `deps` ({ fetch, sleep }) so tests can stand in for the
 // networks. No dependencies.
 
-export const LIMITS = { bluesky: 300, threads: 500, x: 280, instagram: 2200, tiktok: 2200, youtubeTitle: 100, youtube: 5000 };
-export const CHANNELS = ['bluesky', 'threads', 'x', 'instagram', 'tiktok', 'youtube'];
+export const LIMITS = { bluesky: 300, threads: 500, x: 280, instagram: 2200, igstory: 0, tiktok: 2200, youtubeTitle: 100, youtube: 5000 };
+export const CHANNELS = ['bluesky', 'threads', 'x', 'instagram', 'igstory', 'tiktok', 'youtube'];
 export const VIA_BUFFER = { x: 'twitter', tiktok: 'tiktok', youtube: 'youtube' };
-export const LABEL = { bluesky: 'Bluesky', threads: 'Threads', x: 'X', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
+export const LABEL = { bluesky: 'Bluesky', threads: 'Threads', x: 'X', instagram: 'Instagram', igstory: 'Instagram Story', tiktok: 'TikTok', youtube: 'YouTube' };
 
 const BSKY = 'https://bsky.social/xrpc';
 const THREADS = 'https://graph.threads.net/v1.0';
@@ -73,10 +74,12 @@ export function itemsOf(post) {
 }
 
 /** Problems with an item before it is sent (empty list = fine). */
-export function checkItem(channel, item, { video } = {}) {
+export function checkItem(channel, item, { video, image } = {}) {
   const errs = [];
   const text = String(item?.text || '');
   if (!CHANNELS.includes(channel)) return ['unknown channel'];
+  // A Story is the card alone: Instagram Stories take no caption (and no links from the API).
+  if (channel === 'igstory') return image?.url ? [] : ['needs a story card image'];
   if (!text.trim()) errs.push('text is empty');
   if (lengthFor(channel, text) > LIMITS[channel]) errs.push(`text is over ${LIMITS[channel]} characters`);
   if (channel === 'x' && item.reply && xLength(item.reply) > LIMITS.x) errs.push('reply is over 280 characters');
@@ -281,6 +284,28 @@ export async function postInstagram(deps, { token, api = 'instagram', userId }, 
     await deps.sleep(waitMs);
   }
   const p = await call(deps, `${base}/${node}/media_publish`, { method: 'POST', body: form({ creation_id: c.id, access_token: token }) }, 'Instagram publish');
+  let url = null;
+  try { url = (await call(deps, `${base}/${p.id}?${form({ fields: 'permalink', access_token: token })}`)).permalink || null; } catch { /* published anyway */ }
+  return { id: p.id, url };
+}
+
+/**
+ * A story's share card (1080×1920 JPEG on our media URL) as an Instagram Story
+ * (Amir, 3 Dec 2026: "can we try a breaking story card as story on instagram?").
+ * Same container / wait / publish steps as a Reel; Stories have no caption.
+ */
+export async function postInstagramStory(deps, { token, api = 'instagram', userId }, { imageUrl, waitMs = 3_000, tries = 20 } = {}) {
+  const base = api === 'facebook' ? FB : IG;
+  const node = api === 'facebook' ? userId : 'me';
+  const c = await call(deps, `${base}/${node}/media`, { method: 'POST', body: form({ media_type: 'STORIES', image_url: imageUrl, access_token: token }) }, 'Instagram Story upload');
+  for (let i = 0; ; i++) {
+    const st = await call(deps, `${base}/${c.id}?${form({ fields: 'status_code,status', access_token: token })}`, {}, 'Instagram Story processing');
+    if (st.status_code === 'FINISHED') break;
+    if (st.status_code === 'ERROR' || st.status_code === 'EXPIRED') throw new Error(`Instagram Story processing: ${st.status || st.status_code}`);
+    if (i >= tries) throw new Error('Instagram Story processing: still not ready after a minute');
+    await deps.sleep(waitMs);
+  }
+  const p = await call(deps, `${base}/${node}/media_publish`, { method: 'POST', body: form({ creation_id: c.id, access_token: token }) }, 'Instagram Story publish');
   let url = null;
   try { url = (await call(deps, `${base}/${p.id}?${form({ fields: 'permalink', access_token: token })}`)).permalink || null; } catch { /* published anyway */ }
   return { id: p.id, url };
