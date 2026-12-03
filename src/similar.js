@@ -135,7 +135,10 @@ export function aboutText(p) {
     const summary = p.title && p.text?.startsWith(p.title) ? p.text.slice(p.title.length) : '';
     return { head: stripOutletSuffix(p.title || p.text || '', p.displayName), body: summary.slice(0, 240) };
   }
-  return { head: stripOutletSuffix(p.linkTitle || ''), body: String(p.text || '').slice(0, 300) };
+  // Posts bridged from Mastodon link back with "Original post on <server>",
+  // which says nothing about the event (project review C3, 3 Dec 2026).
+  const title = /^original post on\b/i.test(p.linkTitle || '') ? '' : p.linkTitle;
+  return { head: stripOutletSuffix(title || ''), body: String(p.text || '').slice(0, 300) };
 }
 
 /** Words and word pairs of a post's headline (or the start of its text). */
@@ -195,7 +198,7 @@ function norm(v) {
 }
 
 /** Cosine similarity; pass the vectors' lengths when already known (mergeSimilar keeps them). */
-function cosine(a, b, na = norm(a), nb = norm(b)) {
+export function cosine(a, b, na = norm(a), nb = norm(b)) {
   if (a.size > b.size) [a, b] = [b, a];
   let dot = 0;
   for (const [k, x] of a) {
@@ -233,7 +236,10 @@ export function vectorize(posts, { maxShare = 0.12, rareShare = 0.03 } = {}) {
   }
   const n = posts.length;
   const cap = Math.max(3, n * maxShare);
-  const rare = Math.max(2, n * rareShare);
+  // At least 5: a story four or five outlets carry is still a rare detail in a
+  // quiet map bubble (project review C3, 3 Dec 2026: with 2, "N. Korea's state
+  // media covers Kim-Xi talks" from four outlets stayed four stories).
+  const rare = Math.max(5, n * rareShare);
   return terms.map((t, i) => {
     const v = new Map();
     v.rare = new Set();
@@ -412,5 +418,57 @@ function merge(groups, opts) {
       index(s);
     }
   }
-  return stories.map((s) => ({ parts: s.parts.map((it) => it.g), matched: s.matched }));
+  // Second pass (project review C3, 3 Dec 2026): two storylines that each
+  // grew from their own reports can be one event ("Pope condemns settler
+  // attacks on churches" from Press TV and from IRNA, each with its own
+  // reprints). Join a later storyline into an earlier one when some report of
+  // each passes the same bar as above.
+  const fits = (a, b) => {
+    if (a.first - b.last > window || b.first - a.last > window) return -1;
+    const sim = cosine(a.v, b.v, a.len, b.len);
+    if (sim < threshold) return -1;
+    const oneSource = a.sources.size === 1 && b.sources.size === 1 && a.sources.has([...b.sources][0]);
+    if (oneSource && sim < sameSourceThreshold) return -1;
+    if (!a.parts.some((x) => b.parts.some((y) => sharedDetails(x.rare, y.rare) >= minShared && overlaps(x.head, y.head)))) return -1;
+    if (namesConflict(a.named, b.named)) return -1;
+    return sim;
+  };
+  // Only storylines that share minShared rare details can pass, so look them
+  // up through the rare details, as in the first pass.
+  const rareOf = (st) => new Set(st.parts.flatMap((x) => [...x.rare]));
+  const seen = new Map(); // rare detail -> storylines (in order) that have it
+  const alive = [];
+  for (const st of stories) {
+    const mine = rareOf(st);
+    const count = new Map();
+    for (const k of mine) for (const o of seen.get(k) || []) count.set(o, (count.get(o) || 0) + 1);
+    let best = null;
+    let bestSim = -1;
+    for (const [o, c] of count) {
+      if (c < minShared) continue;
+      const sim = fits(st, o);
+      if (sim > bestSim) [best, bestSim] = [o, sim];
+    }
+    if (!best) {
+      alive.push(st);
+      for (const k of mine) {
+        if (!seen.has(k)) seen.set(k, []);
+        seen.get(k).push(st);
+      }
+      continue;
+    }
+    for (const [k, x] of st.v) best.v.set(k, (best.v.get(k) || 0) + x);
+    best.len = norm(best.v);
+    best.parts.push(...st.parts);
+    for (const k of st.named.words) best.named.words.add(k);
+    for (const src of st.sources) best.sources.add(src);
+    best.first = Math.min(best.first, st.first);
+    best.last = Math.max(best.last, st.last);
+    best.matched = true;
+    for (const k of mine) {
+      if (!seen.has(k)) seen.set(k, []);
+      if (!seen.get(k).includes(best)) seen.get(k).push(best);
+    }
+  }
+  return alive.map((s) => ({ parts: s.parts.map((it) => it.g), matched: s.matched }));
 }

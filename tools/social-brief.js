@@ -12,12 +12,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BskyClient } from '../src/bsky.js?v=227aa35b9e';
-import { buildBrief } from '../src/brief.js?v=227aa35b9e';
-import { makeHierarchy } from '../src/hierarchy.js?v=227aa35b9e';
-import { newsPosts } from '../src/news.js?v=227aa35b9e';
-import { makeVoice } from '../src/voices.js?v=227aa35b9e';
-import { alertNews, regionSummary, regionsOf } from '../src/live.js?v=227aa35b9e';
+import { BskyClient } from '../src/bsky.js?v=48516cbb53';
+import { buildBrief } from '../src/brief.js?v=48516cbb53';
+import { makeHierarchy } from '../src/hierarchy.js?v=48516cbb53';
+import { newsPosts } from '../src/news.js?v=48516cbb53';
+import { makeVoice } from '../src/voices.js?v=48516cbb53';
+import { alertNews, regionSummary, regionsOf } from '../src/live.js?v=48516cbb53';
+import { storyOfItem, storyUrl } from '../src/story-links.js?v=48516cbb53';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const HOUR = 3_600_000;
@@ -35,7 +36,8 @@ export function areasOf(h) {
 const STATUS_WORD = { corroborated: 'confirmed by several outlets', official: 'confirmed officially', disputed: 'disputed', reported: 'reported, not yet confirmed', claimed: "one side's claim" };
 
 /** Shape one area's summary for the drafts: plain fields, outlet names, no post bodies. */
-export function socialArea(area, sum, alerts) {
+export function socialArea(area, sum, alerts, stories = null) {
+  const pageOf = (uri) => { const st = storyOfItem(stories, uri); return st ? storyUrl(st.id, SITE.replace(/\/$/, '')) : null; };
   const pick = (b) => ({ headline: b.headline, url: b.url || null, outlets: b.outlets, names: b.names, place: b.topicLabel, firstSeen: b.firstSeen });
   const names = (s) => (s.sources || []).map((x) => (typeof x === 'string' ? x : x.name || x.affiliation || x.handle)).filter(Boolean);
   return {
@@ -49,6 +51,8 @@ export function socialArea(area, sum, alerts) {
     top: sum.top.map((s) => ({
       headline: s.headline,
       url: s.url || null,
+      // its page on our site when the server keeps it (project review D4): link this in posts
+      page: pageOf(s.uri),
       status: s.status,
       statusWords: STATUS_WORD[s.status] || s.status,
       outlets: names(s).slice(0, 6),
@@ -84,11 +88,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const spec = await readJson(o.voices);
   const voices = (Array.isArray(spec) ? spec : spec.voices).map(makeVoice);
   const newsDoc = await readJson(o.news);
+  // The storylines our server keeps (their pages, /story/<key>/); the drafts work without them.
+  const stories = await readJson(o.stories || 'https://api.inthelooplive.com/stories.json').catch(() => null);
   const now = new Date();
   const brief = await buildBrief({ client: new BskyClient(), hierarchy, node: 'politics', voices, now, since: new Date(now - 24 * HOUR), search: false, news: newsPosts(newsDoc), perVoice: 150 });
   const areas = areasOf(hierarchy).map((a) => socialArea(a,
     regionSummary({ posts: brief.posts, hierarchy, node: a.id, now, topN: 8 }),
-    alertNews({ posts: brief.posts, hierarchy, node: a.id, now })));
+    alertNews({ posts: brief.posts, hierarchy, node: a.id, now }), stories));
   const doc = { generatedAt: now.toISOString(), site: SITE, hours: 24, areas, errors: brief.errors.length };
   mkdirSync(o.out, { recursive: true });
   writeFileSync(join(o.out, 'social.json'), JSON.stringify(doc, null, 2) + '\n');

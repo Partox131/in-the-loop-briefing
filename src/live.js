@@ -6,13 +6,13 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=227aa35b9e';
-import { KEEP_PER_VOICE } from './snapshot.js?v=227aa35b9e';
-import { rankPosts } from './rank.js?v=227aa35b9e';
-import { buildStorylines } from './storylines.js?v=227aa35b9e';
-import { byDid, voicesFor } from './voices.js?v=227aa35b9e';
-import { servedSegment, viewOf, windowKey } from './views.js?v=227aa35b9e';
-import { conflictOfNode, roleOf } from './credibility.js?v=227aa35b9e';
+import { buildBrief } from './brief.js?v=48516cbb53';
+import { KEEP_PER_VOICE } from './snapshot.js?v=48516cbb53';
+import { rankPosts } from './rank.js?v=48516cbb53';
+import { buildStorylines } from './storylines.js?v=48516cbb53';
+import { byDid, voicesFor } from './voices.js?v=48516cbb53';
+import { servedSegment, viewOf, windowKey } from './views.js?v=48516cbb53';
+import { conflictOfNode, roleOf } from './credibility.js?v=48516cbb53';
 
 const HOUR = 3_600_000;
 
@@ -150,7 +150,7 @@ function postLine(p, h) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=227aa35b9e').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=48516cbb53').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -180,7 +180,10 @@ export function liveView({ posts, hierarchy: h, node, now, windowHours = 1, look
     const earlier = all.length - recent.length;
     const perHour = recent.length / windowHours;
     const usual = earlier / Math.max(lookbackHours - windowHours, 1);
-    const stories = buildStorylines(recent);
+    // Stories are grouped over the whole look-back, so a story's status is the
+    // same whichever window is open; the window only picks which are shown
+    // (project review C3: 10 of 15 lead stories changed status between windows).
+    const stories = buildStorylines(all).filter((s) => Date.parse(s.lastSeen) >= winStart);
     const n = h.get(id);
     return {
       id,
@@ -215,6 +218,8 @@ export function liveView({ posts, hierarchy: h, node, now, windowHours = 1, look
         text: s.lead.text,
         headline: storyHeadline(s),
         url: s.lead.url,
+        // the lead's id: finds the storyline the server keeps (stories.json, its page and timeline)
+        uri: s.lead.uri,
         by: s.lead.voice?.name || s.lead.handle,
         news: s.lead.source === 'news',
         telegram: Boolean(s.lead.telegram),
@@ -398,6 +403,8 @@ export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6,
     top: ranked.slice(0, topN).map((s) => ({
       headline: storyHeadline(s),
       url: s.lead.url,
+      // the lead's id: finds the storyline the server keeps (its page, src/story-links.js)
+      uri: s.lead.uri,
       status: s.status,
       sources: s.sources,
       flags: s.flags,
@@ -463,15 +470,19 @@ const EVENT_RE = new RegExp(
     'resign(?:s|ed)?', 'ousted', 'assassinat\\w*', 'arrest(?:s|ed)?', 'detain(?:s|ed)', 'coup', 'ceasefire', 'truce',
     'clos(?:e|es|ed) (?:the |its |two |all )?(?:border|airspace|strait|crossings?|embassy)', 'violat(?:es|ed) (?:\\w+ )?airspace',
     'deploy(?:s|ed)', 'mobiliz\\w*', 'declares?', 'released', 'freed',
-    'passe[sd]', 'vetoe[sd]', 'signs?', 'signed', 'blocks?', 'blocked', 'struck down', 'ruled?', 'rules', 'verdict', 'convicted', 'sentenced',
+    'passe[sd]', 'vetoe[sd]', 'signs?', 'signed', 'blocks?', 'blocked', 'struck down', 'ruled?', 'rules(?! committee)', 'verdict', 'convicted', 'sentenced',
     'indicted', 'impeach(?:ed)?', 'upholds?', 'upheld', 'overturn(?:s|ed)', 'strikes down', 'elected', 'wins', 'won', 'confirmed as', 'shutdown begins',
   ].join('|') + ')\\b',
   'i',
 );
 // Plans and maybes before the event word ("plans to", "threatens to").
-const MAYBE_RE = /\b(?:plans?|planning|threatens?|threatening|would|could|may|might|considering|weighs|mulls|proposes?|wants?|urges?|calls? for|vows?|warns?|if)\b/i;
+// "may" as a maybe, not the month ("On May 12", "in May", "May 3"; project review C3).
+const MAYBE_RE = /\b(?:plans?|planning|threatens?|threatening|would|could|(?<!\b(?:on|in|since|of|by|until|early|late|mid)[\s-])may(?!\s+\d)|might|considering|weighs|mulls|proposes?|wants?|urges?|calls? for|vows?|warns?|if)\b/i;
 // Old news and anniversaries.
-const OLD_RE = /\b(?:last (?:week|month|year)|yesterday|earlier this (?:week|month|year)|years? ago|anniversary|posthumous\w*|in (?:january|february|march|april|may|june|july|august|september|october|november|december) 20\d\d|in 20\d\d)\b/i;
+const OLD_RE = /\b(?:last (?:week|month|year)|yesterday|earlier this (?:week|month|year)|years? ago|anniversary|posthumous\w*)\b/i;
+// "in 2024", "in March 2025": old news only when the year is past ("first
+// attack in 2026" is this year's news; project review C3).
+const YEAR_RE = /\bin (?:(?:january|february|march|april|may|june|july|august|september|october|november|december) )?(20\d\d)\b/gi;
 
 /** The headline-ish text of a post (an article's title, a link card's title, or the post itself). */
 function eventText(p) {
@@ -480,9 +491,10 @@ function eventText(p) {
 }
 
 /** Does this text report a concrete event that just happened? */
-export function isEventText(text) {
+export function isEventText(text, now = new Date()) {
   const t = String(text || '');
   if (OLD_RE.test(t)) return false;
+  if ([...t.matchAll(YEAR_RE)].some((m) => Number(m[1]) < now.getUTCFullYear())) return false;
   const m = EVENT_RE.exec(t);
   if (!m) return false;
   const maybe = MAYBE_RE.exec(t);
@@ -510,7 +522,7 @@ export function breakingOf(s, now, rules = BREAKING) {
     if (timeOf(p) < start) continue;
     if (timeOf(p) - start > rules.withinMinutes * 60_000) break;
     const w = witnessOf(p, conflict);
-    if (!w || !isEventText(eventText(p))) continue;
+    if (!w || !isEventText(eventText(p), now)) continue;
     seen.add(w);
     if (seen.size >= rules.witnesses) { at = timeOf(p); break; }
   }
@@ -741,9 +753,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=227aa35b9e').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=227aa35b9e').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=227aa35b9e').Voice[]} o.voices
+ * @param {import('./bsky.js?v=48516cbb53').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=48516cbb53').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=48516cbb53').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null }) {

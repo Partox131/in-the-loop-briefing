@@ -14,7 +14,7 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=227aa35b9e';
+import { lengthFor, LIMITS } from './social-publish.js?v=48516cbb53';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -88,9 +88,10 @@ export function readSettingsFile(file, read) {
 /** Which kinds push (for scripts/push.js). */
 export const pushKinds = (s) => new Set(['breaking', 'hot'].filter((k) => cleanSettings(s)[k].push));
 
-/** The map link for a post, tagged so GA4 shows which channel brought the visit. */
+/** The map link for a post (its story, else its region), tagged so GA4 shows which channel brought the visit. */
 export function alertLink(item, channel) {
-  const u = new URL(item.mapUrl || item.url || 'https://inthelooplive.com/');
+  // the story's own panel on the map when the server keeps it (project review D4), else its region
+  const u = new URL(item.storyUrl || item.mapUrl || item.url || 'https://inthelooplive.com/');
   u.searchParams.set('utm_source', channel);
   u.searchParams.set('utm_medium', 'social');
   u.searchParams.set('utm_campaign', 'alert');

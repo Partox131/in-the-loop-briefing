@@ -20,6 +20,11 @@ self.addEventListener('notificationclick', (e) => {
   e.notification.close();
   const url = new URL(e.notification.data?.url || '/', self.location.origin);
   if (url.origin !== self.location.origin) return;
+  // Tagged so GA4 counts visits that came from an alert (project review D3).
+  if (!url.searchParams.has('utm_source')) {
+    url.searchParams.set('utm_source', 'alerts');
+    url.searchParams.set('utm_medium', 'push');
+  }
   e.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     const win = wins.find((w) => new URL(w.url).origin === url.origin);
