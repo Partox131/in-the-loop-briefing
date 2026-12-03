@@ -139,7 +139,7 @@ export function cardModel({ story, lead, alert = null, now = new Date(), statusT
   const tally = (lead?.tally || []).slice(0, 12);
   const independent = tally.filter((x) => x.kind === 'source').length;
   const rows = [];
-  if (tally.length) rows.push({ label: 'Who reported', tally: tally.map((x) => x.kind), value: plural(independent, 'source') });
+  if (tally.length) rows.push({ label: 'Who reported', tally: tally.map((x) => x.kind), value: plural(independent, 'independent source') }); // the words storyFacts uses (UI review S1)
   const names = [...new Set(tally.filter((x) => x.kind === 'source').map((x) => x.name))];
   const srcs = names.length ? names : (lead?.sources || []);
   if (srcs.length) rows.push({ label: 'Sources', value: srcs.slice(0, 3).join(', ') + (srcs.length > 3 ? ` +${srcs.length - 3}` : '') });

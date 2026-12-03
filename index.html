@@ -25,7 +25,7 @@
 <title>In the Loop: live map of world news, US and Canadian politics</title>
 <script>if (/[?&](node|since)=/.test(location.search)) location.replace('briefing.html' + location.search + location.hash);</script>
 <script src="/alerts.js?v=3cf843d629" defer></script>
-<script src="analytics.js?v=3293927c3b"></script>
+<script src="analytics.js?v=23f91723eb"></script>
 <script src="signup.js?v=75d20b6c98" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://inthelooplive.com/#website","name":"In the Loop","url":"https://inthelooplive.com/","publisher":{"@id":"https://inthelooplive.com/#org"}},{"@type":"Organization","@id":"https://inthelooplive.com/#org","name":"In the Loop","url":"https://inthelooplive.com/","logo":"https://inthelooplive.com/og-image.png"}]}</script>
@@ -53,7 +53,7 @@
       --reported: #F0C27A; --reported-dot: #E0A040;
       --confirmed: #7FD6C2; --disputed: #F0A8D6; --new: #9DB0FF; --breaking: #FF6B6B; --hot: #FFA05C;
       --warn: #F0C27A; --banner-bg: #3A2E14;
-      --pill-red: #C8102E; --pill-hot: #C2410C;
+      --pill-red: #A50E25; --pill-hot: #9A3412;
       --sea: #161935; --land: #23274A; --border: #343A6A;
       --sea-deep: #0A0B1C; --land-dim: #23274A; --focus-land: #353E85;
     }
@@ -90,6 +90,14 @@
   .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 600; }
 
   .layout { display: flex; flex-wrap: wrap; gap: 28px; padding-bottom: 48px; }
+  /* Desktop (UI review W1, W2, W4): two compact rows, then a map sized to the window. */
+  header.top .segswitch { margin-left: 4px; }
+  .controls.rows { justify-content: space-between; padding: 0 0 14px; }
+  .bar:has(> .vh:only-child) { display: contents; }
+  .mapcol .map > svg { max-height: var(--maph, none); }
+  @media (min-width: 1000px) { aside { position: sticky; top: 12px; align-self: flex-start; max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; } }
+  .brieffoot { margin: 0; font-size: 15px; }
+  .brieffoot .brieflink { border: 0; padding: 0; min-height: 0; color: var(--loop); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
   .mapcol { flex: 999 1 620px; min-width: 0; align-self: flex-start; }
   .map { position: relative; background: var(--sea); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
   .map svg { display: block; width: 100%; height: auto; }
@@ -258,7 +266,7 @@
   .sigm.net { color: #2563eb; } .sigm.air, .sigm.strait { color: #0891b2; }
   /* Night side of the world map (2 Dec 2026, from the OSIRIS review). */
   .night { fill: #0b1030; opacity: .1; pointer-events: none; }
-  @media (prefers-color-scheme: dark) { .night { fill: #000; opacity: .32; } .sigm.net text { fill: #93c5fd; } .sigm.air text, .sigm.strait text { fill: #67e8f9; } }
+  @media (prefers-color-scheme: dark) { .night { fill: #000; opacity: .32; } .sigm.net text { fill: #93c5fd; } .sigm.air text, .sigm.strait text { fill: #67e8f9; } .ground text { fill: #fdba74; stroke: var(--sea); } .ground circle { stroke: #f59e0b; } .quake text { fill: #c4b5fd; } .quake circle { stroke: #a78bfa; } }
   .ev a small { color: var(--muted); }
   .quake circle { fill: none; stroke: #7c3aed; stroke-width: calc(1.6px * var(--s, 1)); opacity: .75; }
   .quake text { fill: #6d28d9; font-weight: 700; }
@@ -424,11 +432,11 @@
   .pshell .cartouche strong { font: 650 18px/1.1 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
   .pshell .cartouche small, .pshell .cartouche .kick { display: none; }
   .pshell .cartouche > div { min-width: 0; }
-  .pshell .cartouche .back { min-height: 36px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
+  .pshell .cartouche .back { min-height: 44px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
   .pshell .controls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px; margin: 0; padding: 0 12px; width: 100%; max-width: none; }
   .pshell .controls::-webkit-scrollbar { display: none; }
   .pshell .seg { flex: none; overflow: visible; }
-  .pshell .seg button, .pshell .segswitch a { min-height: 34px; padding: 5px 12px; font-size: 14px; }
+  .pshell .seg button, .pshell .segswitch a { min-height: 44px; padding: 5px 12px; font-size: 14px; }
   .pshell .map { position: absolute; left: 0; right: 0; top: var(--hdr, 104px); bottom: var(--peek, 196px); margin: 0; border: 0; border-radius: 0; transition: none; }
   .pshell .map > svg { width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }
   .pshell .tourcap { position: absolute; z-index: 4; left: 8px; right: 8px; bottom: calc(var(--peek, 196px) + 8px); margin: 0; }
@@ -436,12 +444,32 @@
   .pshell .sheet.is-half { height: 56%; }
   .pshell .sheet.is-full { height: calc(100% - var(--hdr, 104px) + 12px); }
   .pshell .sheet.dragging { transition: none; }
-  .pshell .grab { flex: none; display: flex; justify-content: center; padding: 10px 0 6px; cursor: grab; touch-action: none; }
+  .pshell .grab { flex: none; display: flex; justify-content: center; align-items: center; min-height: 32px; padding: 12px 0; cursor: grab; touch-action: none; }
   .pshell .grab span { width: 42px; height: 5px; border-radius: 9px; background: var(--border); }
   .pshell .sheetbody { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 max(16px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 14px; }
   .pshell .ptop { touch-action: none; }
   .pshell .ptop h1 { font-size: 22px; line-height: 1.12; }
   .pshell .phint { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .pshell .twchip { flex: none; position: relative; margin-left: auto; }
+  .pshell .twchip select { appearance: none; -webkit-appearance: none; min-height: 40px; min-width: 52px; padding: 0 26px 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--raise) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center; color: var(--ink); font: 600 14px/1 var(--body); }
+  .pshell .twchip + itl-alerts { margin-left: 0; }
+  .pshell itl-alerts { flex: none; }
+  .pshell .pbar { grid-template-columns: minmax(0, 1fr); }
+  .pshell .prow { min-width: 0; }
+  .pshell .twchip select { padding: 0 24px 0 10px; background-position: right 9px center; }
+  /* With a place name in the bar, the bell keeps its words for screen readers only. */
+  .pshell .cartouche ~ itl-alerts .itl-bell span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pshell .rest { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 2px; }
+  .pshell .rest button { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 2px 8px; width: 100%; min-height: 44px; padding: 6px 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; }
+  .pshell .rest .sd { grid-row: 1 / span 2; width: 9px; height: 9px; margin-top: 6px; border-radius: 50%; background: var(--c, var(--muted)); }
+  .pshell .rest .h { font-weight: 600; font-size: 15px; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .pshell .rest .m { grid-column: 2; font-size: 13px; color: var(--muted); }
+  .pshell .pabout { margin: 0; font-size: 14px; }
+  .pshell .armcard { display: grid; gap: 6px; margin-bottom: 10px; }
+  .pshell .armcard strong { font: 650 20px/1.15 var(--display); }
+  .pshell .armcard .m { font-size: 14px; color: var(--muted); }
+  .pshell .armcard .top { font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .pshell .armcard .open { min-height: 48px; border: 0; border-radius: 14px; background: var(--ink); color: var(--bg); font: 700 16px/1 var(--body); }
   .pshell .sheet .panel { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 14px 0 0; }
   /* Story panel (Inspora review, 30 Nov 2026): over the page on desktop, top of the sheet on phones. */
   .spanel { position: fixed; z-index: 40; top: 0; right: 0; bottom: 0; width: min(480px, 42vw); background: var(--raise); border-left: 1px solid var(--line); box-shadow: -24px 0 60px -20px rgba(12, 14, 36, .35); display: flex; flex-direction: column; animation: spin .28s cubic-bezier(.2, .8, .2, 1) both; }
@@ -495,7 +523,10 @@
   /* Live pill (Inspora review, 30 Nov 2026): one pill on the map for breaking
      and hot news instead of strips above it; opens into a small card. */
   .lpill, .lcard { position: absolute; z-index: 6; top: 14px; right: 14px; background: var(--ink); color: var(--bg); box-shadow: 0 12px 30px -8px rgba(12, 14, 36, .45); font-family: var(--body); }
-  .lpill { display: flex; align-items: center; gap: 9px; max-width: min(42%, 420px); border: 0; border-radius: 999px; padding: 8px 14px 8px 11px; min-height: 44px; font-size: 14px; font-weight: 600; text-align: left; }
+  .lpill { display: flex; align-items: center; gap: 10px; width: max-content; min-width: 0; max-width: min(46%, 440px); border: 0; border-radius: 18px; padding: 8px 14px 9px 12px; min-height: 44px; font-size: 14px; font-weight: 600; text-align: left; }
+  .lpill .tx { display: grid; gap: 1px; min-width: 0; }
+  .lpill .ln { font-size: 12px; font-weight: 500; line-height: 1.3; color: color-mix(in srgb, var(--bg) 72%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lpill .ln .k { font-size: 12px; }
   .lpill .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--pill-red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pill-red) 30%, transparent); animation: lpulse 1.6s ease-in-out infinite; }
   .lpill.hot .dot { background: var(--pill-hot); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pill-hot) 30%, transparent); }
   /* With the story panel open on desktop, the pill moves under the map card so the panel never hides it. */
@@ -503,7 +534,7 @@
   body:has(.spanel) .layout .lcard { max-height: 60%; overflow: auto; }
   /* Map key and scale bar (Inspora review, 2 Dec 2026). */
   .kbtn, .kcard { position: absolute; z-index: 6; left: 14px; bottom: 14px; font-family: var(--body); color: var(--ink); background: var(--raise); box-shadow: 0 2px 12px rgba(12, 14, 36, .16); }
-  .kbtn { display: flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; min-height: 40px; padding: 0 14px 0 11px; font-size: 14px; font-weight: 600; }
+  .kbtn { display: flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; min-height: 44px; padding: 0 14px 0 11px; font-size: 14px; font-weight: 600; }
   .kbtn:hover { box-shadow: 0 2px 16px rgba(12, 14, 36, .24); }
   .kdots { display: flex; gap: 3px; } .kdots i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
   .kcard { width: min(320px, calc(100% - 28px)); max-height: calc(100% - 28px); overflow: auto; border-radius: 16px; padding: 10px 14px 12px; box-shadow: 0 14px 36px rgba(12, 14, 36, .24); }
@@ -523,7 +554,7 @@
   @keyframes lpulse { 50% { box-shadow: 0 0 0 7px transparent; } }
   .lpill .k, .lcard .k { flex: none; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pill-red); }
   .lpill.hot .k, .lcard .hot .k { color: var(--pill-hot); }
-  .lpill .h { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lpill .h { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; line-height: 1.3; overflow-wrap: anywhere; }
   .lpill .more { flex: none; color: color-mix(in srgb, var(--bg) 70%, transparent); font-weight: 500; padding-left: 9px; border-left: 1px solid color-mix(in srgb, var(--bg) 25%, transparent); white-space: nowrap; }
   .lpill .tally, .lcard .tally { --sq: var(--pill-red); flex: none; }
   .lpill.hot .tally, .lcard .hot .tally { --sq: var(--pill-hot); }
@@ -539,7 +570,7 @@
   .lcard .m { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: color-mix(in srgb, var(--bg) 72%, transparent); }
   .lcard .go { grid-column: 2; grid-row: 1 / span 3; border: 0; border-radius: 999px; background: var(--bg); color: var(--ink); font-weight: 700; font-size: 14px; min-height: 40px; padding: 0 14px; white-space: nowrap; }
   .lpill:focus-visible, .lcard button:focus-visible { outline: 3px solid var(--loop); outline-offset: 2px; }
-  .map:has(.lpill) > .cartouche { max-width: calc(100% - min(42%, 420px) - 42px); }
+  .map:has(.lpill) > .cartouche { max-width: calc(100% - min(46%, 440px) - 42px); }
   .pshell .lpill { left: 50%; right: auto; top: 10px; bottom: auto; transform: translateX(-50%); max-width: calc(100% - 24px); }
   .pshell .lcard { left: 12px; right: 12px; top: 10px; bottom: auto; width: auto; }
   @media (prefers-reduced-motion: reduce) { .lpill .dot { animation: none; } }
@@ -553,10 +584,12 @@
   .pshell .tourcap button { min-height: 32px; }
   /* Today's loop (phones): full-screen story cards over the map. Text sits on a dark shade in both themes. */
   .pshell.looping .map { top: 0; bottom: 0; }
-  .pshell .loopbtn { margin-top: 10px; border: 1px solid var(--line); background: var(--raise); color: var(--ink); border-radius: 999px; min-height: 36px; padding: 0 14px; font-weight: 600; font-size: 14px; }
+  .pshell .loopbtn { margin-top: 10px; border: 1px solid var(--line); background: var(--raise); color: var(--ink); border-radius: 999px; min-height: 44px; padding: 0 16px; font-weight: 600; font-size: 14px; }
   .loop { color: #fff; }
   .pshell .loop { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
-  .loopshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 16, 38, .6) 0, rgba(14, 16, 38, 0) 22%, rgba(14, 16, 38, 0) 46%, rgba(14, 16, 38, .88) 78%); }
+  .loopshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 16, 38, .6) 0, rgba(14, 16, 38, 0) 22%, rgba(14, 16, 38, 0) 42%, rgba(14, 16, 38, .94) 60%, rgba(14, 16, 38, .97) 100%); }
+  /* While a story plays only country names stay on the map (UI review P6): no label shows through the caption. */
+  .pshell.looping .bubble .lbl, .pshell.looping .btag, .pshell.looping .ground, .pshell.looping .sigm, .pshell.looping .arclabel, .pshell.looping .quake text, .pshell.looping .spot text, .pshell.looping .advtag { display: none; }
   .loopnav { position: absolute; inset: 0; pointer-events: auto; touch-action: none; }
   .loopbars { position: absolute; left: 12px; right: 12px; top: calc(10px + env(safe-area-inset-top, 0px)); display: flex; gap: 4px; }
   .loopbars i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .35); overflow: hidden; }
@@ -706,7 +739,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=48516cbb53').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=a1942bcb42').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -786,6 +819,21 @@
   // A live post wears its "Live" tag for 10 minutes.
   const FRESH_MS = 10 * 60_000;
   const isFresh = (uri) => Date.now() - (state.fresh.get(uri) ?? -Infinity) < FRESH_MS;
+  /**
+   * A headline short enough for Today's loop (UI review P6): whole if it is
+   * 95 characters or less, else cut at the last comma, dash, colon or clause
+   * word ("as", "after", "while", "amid"…) between 35 and 95 characters, so it
+   * ends on a phrase, not "…". No such break: cut at a word with "…".
+   */
+  function shortHead(t) {
+    const s = String(t || '').replace(/\s+/g, ' ').trim().replace(/[.]$/, '');
+    if (s.length <= 95) return s;
+    let cut = -1;
+    for (const m of s.matchAll(/[,;:]\s|\s[–—-]\s|\s(?=(?:as|after|while|during|amid|when|with|before|following|despite|because|which|who)\s)/g)) {
+      if (m.index >= 35 && m.index <= 95) cut = m.index;
+    }
+    return cut > 0 ? s.slice(0, cut).replace(/[\s,;:–—-]+$/, '') : oneLine(s, 96);
+  }
   const oneLine = (t, n = 200) => { const s = String(t || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/[\s,;:–-]+\S*$/, '') + '…' : s; };
   const ago = (iso) => {
     const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
@@ -801,6 +849,8 @@
   const SIDE_NAME = { PS: 'Palestinians', US: 'The US' };
   const sideName = (c) => SIDE_NAME[c] || (/^[A-Z]{2}$/.test(c || '') ? countryName(c) : c || 'One side');
   const claimText = (x) => { const names = (x.claimedBy?.length ? x.claimedBy : ['']).map(sideName); return `${names.join(' and ')} ${names.length > 1 || /s$/.test(names[0]) ? 'claim' : 'claims'}`; };
+  // One status and count per story, the same words everywhere (UI review S1; storyFacts in src/live.js).
+  const factsLine = (x) => state.api?.live?.facts?.(x).line || '';
   const storyStatus = (x) => (x.status === 'claimed' ? claimText(x) : STATUS[x.status] || x.status);
   const COLOR = { corroborated: 'var(--confirmed)', reported: 'var(--reported-dot)', disputed: 'var(--disputed)', quiet: 'var(--muted)' };
   // Source tally (Amir, 30 Nov 2026, from the Inspora review): one square per
@@ -817,6 +867,10 @@
   // Facts rows: short label and value pairs (from the Inspora review).
   const factRows = (rows) => `<dl class="frows">${rows.filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const paceText = (a) => (a.pace == null ? '' : `${a.pace}× usual`);
+  // Words on the map (UI review S4): "28 reports", and how busy only when it
+  // is unusual: "busier than usual" at 1.5× or more, "quiet" at under half.
+  const paceWord = (a) => (a.pace == null || a.count < 3 ? '' : a.pace >= 1.5 ? 'busier than usual' : a.pace < 0.5 ? 'quieter than usual' : '');
+  const metaText = (a) => `${plural(a.count, 'report')}${paceWord(a) ? ` · ${paceWord(a)}` : ''}`;
   // Needs history to compare with: the 24h window has none, so nothing pulses there.
   const isBusy = (a) => a.count >= 3 && a.pace != null && a.pace >= 1.5;
 
@@ -1100,6 +1154,7 @@
     // Today's loop: the story sits in the upper part of the screen, above its caption.
     const at = phone && looping() && nodes.find((n) => n.a.id === state.area);
     if (at) cam = { ...cam, x: at.x - cam.w / 2, y: at.y - cam.h * 0.36 };
+    state.drawnCam = cam;
     const k = phone ? cam.h / frameSize().h : s * Math.min(2.6, Math.max(1, 720 / (document.querySelector('.map')?.clientWidth || window.innerWidth)));
     const bg = state.bg?.regions?.[regionOf(state.view)?.id];
     const cls = (name) => (bg?.focus?.includes(name) ? 'country focus' : bg?.watch?.includes(name) ? 'country watch' : 'country');
@@ -1150,7 +1205,7 @@
       const [x, y] = state.api.project(m, g.lon, g.lat);
       const r = (8 + Math.min(8, Math.sqrt(g.count) * 2.5)) * k;
       const label = `${g.place}: ${plural(g.count, 'ground report')} in the last 12 hours, latest ${ago(g.latest.at)}: “${g.latest.title}”. ${g.by}, unverified. Opens the latest report.`;
-      return `<a class="ground" href="${safeUrl(g.latest.url)}" target="_blank" rel="noopener" aria-label="${esc(label)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/><text x="${x.toFixed(1)}" y="${(y + 4 * k).toFixed(1)}" text-anchor="middle" style="font-size:${11 * k}px">${g.count}</text><text class="gname" x="${(x + r + 4 * k).toFixed(1)}" y="${(y + 4 * k).toFixed(1)}" style="font-size:${11 * k}px">${esc(g.place.replace(/ Province$/, ''))}</text><title>${esc(label)}</title></a>`;
+      return `<a class="ground" href="${safeUrl(g.latest.url)}" target="_blank" rel="noopener" aria-label="${esc(label)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/><text x="${x.toFixed(1)}" y="${(y + 4 * k).toFixed(1)}" text-anchor="middle" style="font-size:${12 * k}px">${g.count}</text><text class="gname" x="${(x + r + 4 * k).toFixed(1)}" y="${(y + 4 * k).toFixed(1)}" style="font-size:${12 * k}px">${esc(g.place.replace(/ Province$/, ''))}</text><title>${esc(label)}</title></a>`;
     }).join('') : '';
     const leaders = nodes.filter((n) => Math.hypot(n.x - n.x0, n.y - n.y0) > n.r * 0.6)
       .map((n) => `<line class="leader" x1="${n.x0.toFixed(1)}" y1="${n.y0.toFixed(1)}" x2="${n.x.toFixed(1)}" y2="${n.y.toFixed(1)}"/><circle class="anchor" cx="${n.x0.toFixed(1)}" cy="${n.y0.toFixed(1)}" r="3"/>`).join('');
@@ -1169,22 +1224,22 @@
       const st = a.count ? a.status : 'quiet';
       const c = COLOR[st] || COLOR.reported;
       const x = n.x.toFixed(1), y = n.y.toFixed(1);
-      const label = `${a.label}${a.region || a.topic ? ', zoom in' : ''}: ${plural(a.count, 'item')} in the last ${state.window}${a.pace == null ? '' : `, ${paceText(a)}`}, ${STATUS[st]}${a.topic ? `, ${plural(a.stories, 'story')}` : ''}${a.track ? `, stage: ${a.track.label}` : ''}${a.breaking ? ', breaking news' : a.hot ? ', hot story' : ''}`;
+      const label = `${a.label}${a.region || a.topic ? ', zoom in' : ''}: ${plural(a.count, 'report')} in the last ${state.window}${paceWord(a) ? `, ${paceWord(a)}` : ''}, ${STATUS[st]}${a.topic ? `, ${plural(a.stories, 'story')}` : ''}${a.track ? `, stage: ${a.track.label}` : ''}${a.breaking ? ', breaking news' : a.hot ? ', hot story' : ''}`;
       const ring = a.breaking || a.hot ? `<circle class="bring${a.breaking ? '' : ' hot'}" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}"/>` : isBusy(a) ? `<circle class="ring" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}" style="stroke:${c}"/>` : '';
-      const btag = a.breaking || a.hot ? `<text class="btag${a.breaking ? '' : ' hot'}" style="font-size:${11 * k}px" x="${x}" y="${(n.y - n.r - 6 * k).toFixed(1)}" text-anchor="middle">${a.breaking ? 'BREAKING' : 'HOT'}</text>` : '';
+      const btag = a.breaking || a.hot ? `<text class="btag${a.breaking ? '' : ' hot'}" style="font-size:${12 * k}px" x="${x}" y="${(n.y - n.r - 6 * k).toFixed(1)}" text-anchor="middle">${a.breaking ? 'BREAKING' : 'HOT'}</text>` : '';
       const raised = mapId === 'world' && a.region ? adviceRaised(a.id) : [];
       // Travel advice raised for one of its countries in the last 48 hours: a small warning badge on the bubble's edge.
       const advtag = raised.length ? (() => { const bx = n.x + n.r * 0.72, by = n.y - n.r * 0.72, br = 9 * k; return `<g class="advtag"><title>${esc(raised.map((c) => c.text).join('; '))}</title><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(1)}"/><text x="${bx.toFixed(1)}" y="${(by + 4.5 * k).toFixed(1)}" text-anchor="middle" style="font-size:${11 * k}px">!</text></g>`; })() : '';
       const flash = state.flashes.has(a.id) ? `<circle class="flash" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}"/>` : '';
       const ly = n.y + n.r + 16 * k;
-      const meta = a.count ? `<text class="meta" style="font-size:${13 * k}px" x="${x}" y="${(ly + 15 * k).toFixed(1)}" text-anchor="middle">${plural(a.count, 'item')}${a.pace == null ? '' : ` · ${esc(paceText(a))}`}</text>` : '';
+      const meta = a.count ? `<text class="meta" style="font-size:${13 * k}px" x="${x}" y="${(ly + 15 * k).toFixed(1)}" text-anchor="middle">${esc(metaText(a))}</text>` : '';
       // A broad topic says it opens up into stories.
-      const more = a.topic || (a.region && a.stories) ? `<text class="more" style="font-size:${12 * k}px" x="${x}" y="${(ly + (a.count ? 30 : 15) * k).toFixed(1)}" text-anchor="middle">${a.topic ? plural(a.stories, 'story') : plural(a.stories, NAT ? 'arena' : 'topic')} ›</text>` : '';
+      const more = !phone && (a.topic || (a.region && a.stories)) ? `<text class="more" style="font-size:${12 * k}px" x="${x}" y="${(ly + (a.count ? 30 : 15) * k).toFixed(1)}" text-anchor="middle">${a.topic ? plural(a.stories, 'story') : plural(a.stories, NAT ? 'arena' : 'topic')} ›</text>` : '';
       // An ongoing fight: how far it has got (filled dots), and the step's name.
       const trk = a.track ? `<text class="trk" style="font-size:${12 * k}px" x="${x}" y="${(ly + (a.count ? 30 : 15) * k).toFixed(1)}" text-anchor="middle"><tspan class="on">${'●'.repeat(a.track.at + 1)}</tspan><tspan class="off">${'●'.repeat(a.track.stages.length - a.track.at - 1)}</tspan> ${esc(a.track.label)}</text>` : '';
-      return `<g class="bubble${a.count ? '' : ' quiet'}${state.area === a.id ? ' sel' : ''}" data-area="${esc(a.id)}" style="--i:${order.length - 1 - i}" tabindex="0" role="button" aria-label="${esc(label)}">
+      return `<g class="bubble${a.count ? '' : ' quiet'}${state.area === a.id ? ' sel' : ''}" data-area="${esc(a.id)}" data-cx="${x}" data-cy="${y}" data-r="${n.r.toFixed(1)}" style="--i:${order.length - 1 - i}" tabindex="0" role="button" aria-label="${esc(label)}">
         ${ring}<circle class="disc" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}" style="fill:color-mix(in srgb, ${c} ${a.count ? 30 : 12}%, transparent);stroke:${c}${a.count ? '' : ';stroke-dasharray:3 3'}"/>${flash}
-        <text class="name" style="font-size:${(a.count ? 15 : 13) * k}px" x="${x}" y="${ly.toFixed(1)}" text-anchor="middle">${esc(a.label)}</text>${meta}${more}${trk}${btag}${advtag}
+        <g class="lbl"><text class="name" style="font-size:${(a.count ? 15 : 13) * k}px" x="${x}" y="${ly.toFixed(1)}" text-anchor="middle">${esc(a.label)}</text>${meta}${more}${trk}</g>${btag}${advtag}
       </g>`;
     }).join('');
     state.flashes.clear();
@@ -1203,18 +1258,18 @@
     const st = a.count ? a.status : 'quiet';
     const c = COLOR[st] || COLOR.reported;
     const x = n.x.toFixed(1), y = n.y.toFixed(1), rx = n.r, ry = n.r * 0.36;
-    const label = `${a.label}${a.region || a.topic ? ', zoom in' : ''}: ${plural(a.count, 'item')} in the last ${state.window}${a.pace == null ? '' : `, ${paceText(a)}`}, ${STATUS[st]}${a.topic ? `, ${plural(a.stories, 'story')}` : ''}${a.breaking ? ', breaking news' : a.hot ? ', hot story' : ''}`;
+    const label = `${a.label}${a.region || a.topic ? ', zoom in' : ''}: ${plural(a.count, 'report')} in the last ${state.window}${paceWord(a) ? `, ${paceWord(a)}` : ''}, ${STATUS[st]}${a.topic ? `, ${plural(a.stories, 'story')}` : ''}${a.breaking ? ', breaking news' : a.hot ? ', hot story' : ''}`;
     const ell = (cls, style = '') => `<ellipse class="${cls}" cx="${x}" cy="${y}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}"${style}/>`;
     const ring = a.breaking ? ell('bring') : a.hot ? ell('bring hot') : isBusy(a) ? ell('ring', ` style="stroke:${c}"`) : '';
     const flash = state.flashes.has(a.id) ? ell('flash') : '';
     const ly = n.y + ry + 16 * k;
-    const meta = a.count ? `<text class="meta" style="font-size:${13 * k}px" x="${x}" y="${(ly + 15 * k).toFixed(1)}" text-anchor="middle">${plural(a.count, 'item')}${a.pace == null ? '' : ` · ${esc(paceText(a))}`}</text>` : '';
-    const more = a.topic || (a.region && a.stories) ? `<text class="more" style="font-size:${12 * k}px" x="${x}" y="${(ly + (a.count ? 30 : 15) * k).toFixed(1)}" text-anchor="middle">${a.topic ? plural(a.stories, 'story') : plural(a.stories, NAT ? 'arena' : 'topic')} ›</text>` : '';
-    const btag = a.breaking || a.hot ? `<text class="btag${a.breaking ? '' : ' hot'}" style="font-size:${11 * k}px" x="${x}" y="${(n.y - n.up - 6 * k).toFixed(1)}" text-anchor="middle">${a.breaking ? 'BREAKING' : 'HOT'}</text>` : '';
-    return `<g class="bubble sculpt${a.count ? '' : ' quiet'}${state.area === a.id ? ' sel' : ''}" data-area="${esc(a.id)}" style="--i:${total - 1 - i}" tabindex="0" role="button" aria-label="${esc(label)}">
+    const meta = a.count ? `<text class="meta" style="font-size:${13 * k}px" x="${x}" y="${(ly + 15 * k).toFixed(1)}" text-anchor="middle">${esc(metaText(a))}</text>` : '';
+    const more = !PHONE() && (a.topic || (a.region && a.stories)) ? `<text class="more" style="font-size:${12 * k}px" x="${x}" y="${(ly + (a.count ? 30 : 15) * k).toFixed(1)}" text-anchor="middle">${a.topic ? plural(a.stories, 'story') : plural(a.stories, NAT ? 'arena' : 'topic')} ›</text>` : '';
+    const btag = a.breaking || a.hot ? `<text class="btag${a.breaking ? '' : ' hot'}" style="font-size:${12 * k}px" x="${x}" y="${(n.y - n.up - 6 * k).toFixed(1)}" text-anchor="middle">${a.breaking ? 'BREAKING' : 'HOT'}</text>` : '';
+    return `<g class="bubble sculpt${a.count ? '' : ' quiet'}${state.area === a.id ? ' sel' : ''}" data-area="${esc(a.id)}" data-cx="${x}" data-cy="${y}" data-r="${rx.toFixed(1)}" data-up="${n.up.toFixed(1)}" style="--i:${total - 1 - i}" tabindex="0" role="button" aria-label="${esc(label)}">
       ${ring}${ell('disc', ` style="fill:color-mix(in srgb, ${c} ${a.count ? 32 : 12}%, transparent);stroke:${c}${a.count ? '' : ';stroke-dasharray:3 3'}"`)}${flash}
       ${sculpture(a.icon, n.x, n.y, n.size)}
-      <text class="name" style="font-size:${(a.count ? 15 : 13) * k}px" x="${x}" y="${ly.toFixed(1)}" text-anchor="middle">${esc(a.label)}</text>${meta}${more}${btag}
+      <g class="lbl"><text class="name" style="font-size:${(a.count ? 15 : 13) * k}px" x="${x}" y="${ly.toFixed(1)}" text-anchor="middle">${esc(a.label)}</text>${meta}${more}</g>${btag}
     </g>`;
   }
 
@@ -1438,7 +1493,7 @@
       const width = el.clientWidth, h0 = el.clientHeight;
       const sideNow = Boolean(document.querySelector('aside'));
       const w1 = PHONE() ? width : sideNow === side ? width : mapWidthFor(side) || width; // map grows or shrinks when the side column comes or goes
-      const h1 = PHONE() ? h0 : (w1 * target.height) / target.width; // a phone's map fills the screen: the frame stays
+      const h1 = PHONE() ? h0 : Math.min((w1 * target.height) / target.width, maxMapH(el)); // a phone's map fills the screen: the frame stays
       const A = fit(from, width / h0), B = fit(to, w1 / h1);
       el.style.height = `${h0}px`;
       if (w1 !== width) { el.style.width = `${width}px`; if (!side) document.querySelector('aside')?.remove(); }
@@ -1511,6 +1566,8 @@
       const up = r || { id: 'world', label: HOME_LABEL };
       return `<div class="cartouche"><button class="back" data-view="${esc(up.id)}" aria-label="Zoom out to ${esc(up.label)}">← ${esc(up.label)}</button><div><span class="kick">Topic · ${plural(t.stories.length, 'story')}</span><strong>${esc(t.label)}</strong>${state.data?.node?.about ? `<small>${esc(state.data.node.about)}</small>` : ''}</div></div>`;
     }
+    // Desktop region views have the tabs (UI review W2); phones keep it as their back button.
+    if (!PHONE()) return '';
     const bg = state.bg?.regions?.[state.view];
     const kicker = bg?.kicker || (NAT ? state.data?.node?.about : '');
     return `<div class="cartouche"><button class="back" data-view="world" aria-label="Zoom out to the ${NAT ? esc(SEG.short) : 'world'} map">← ${HOME_LABEL}</button><div><span class="kick">Zoomed in</span><strong>${esc(r?.label || '')}</strong>${kicker ? `<small>${esc(kicker)}</small>` : ''}</div></div>`;
@@ -1666,6 +1723,7 @@
     if (!s.posts) return `<section class="panel sum" aria-labelledby="sumh">${head}<p class="muted">Nothing from tracked voices or outlets in the last ${s.hours} hours.</p></section>`;
     const by = (x) => {
       const n = x.sources.length;
+      if (factsLine(x)) return esc(factsLine(x));
       // The chip already says the status; this says who.
       if (n === 1 && x.sources[0]) return `by ${esc(x.sources[0])}${x.flags?.[x.sources[0]] || ['partisan', 'unverified'].includes(x.creds?.[x.sources[0]]?.short) ? stateTag(x.flags?.[x.sources[0]], false, x.creds?.[x.sources[0]]) : ''}`;
       return `${x.status === 'corroborated' ? 'by ' : ''}${plural(n, 'source')}`;
@@ -1865,7 +1923,7 @@
         ${!lead && stored ? `<p class="about">No new reports in the last ${esc(state.window)}; last one ${esc(ago(stored.lastSeen))}.</p>` : ''}
         ${lead ? evidenceList(lead) : ''}
         ${factRows([
-          ['Status', lead ? `<span class="fstat c-${esc(lead.status)}">${esc(storyStatus(lead))}</span><small>${plural(lead.sources.length, 'source')}</small>` : stored ? `<span class="fstat c-${esc(stored.status)}">${esc(storyStatus(stored))}</span><small>${plural(stored.sources?.length || 0, 'source')}</small>` : esc(STATUS[st])],
+          ['Status', lead ? `<span class="fstat c-${esc(lead.status)}">${esc(storyStatus(lead))}</span><small>${esc(factsLine(lead) || plural(lead.sources.length, 'source'))}</small>` : stored ? `<span class="fstat c-${esc(stored.status)}">${esc(storyStatus(stored))}</span><small>${plural(stored.sources?.length || 0, 'source')}</small>` : esc(STATUS[st])],
           ['First reported', lead ? `${esc(ago(lead.firstSeen))}${lead.firstBy ? `<small>by ${esc(lead.firstBy)}</small>` : ''}` : stored ? esc(ago(stored.firstSeen)) : ''],
           ['Latest update', lead ? esc(ago(lead.lastSeen || a.latest)) : a.latest ? esc(ago(a.latest)) : ''],
           ['Pace', a.pace == null ? '' : `${a.pace}×<small>its usual pace, ${plural(a.count, 'item')} here in ${esc(state.window)}</small>`],
@@ -1996,7 +2054,7 @@
     const list = [...(d.breaking || []), ...(d.hot || [])];
     if (!list.length || state.tour) return '';
     const word = (b) => (b.kind === 'hot' ? 'Hot' : 'Breaking');
-    const meta = (b) => `${squares(b.tally)}<span>${plural(tallyCounts(b.tally).sources || b.outlets, 'source')}</span><span>${esc(b.topicLabel)}</span><span>${esc(ago(b.brokeAt || b.firstSeen))}</span>`;
+    const meta = (b) => `${squares(b.tally)}<span>${esc(factsLine(b) || plural(b.outlets, 'source'))}</span><span>${esc(b.topicLabel)}</span><span>${esc(ago(b.brokeAt || b.firstSeen))}</span>`;
     if (state.pillOpen) {
       return `<div class="lcard" role="dialog" aria-label="Breaking and hot news"><div class="lhead"><span>Live now · ${esc(d.node.label)}</span><button data-lpill aria-label="Close">×</button></div>
         <ul>${list.slice(0, 8).map((b) => `<li class="${b.kind === 'hot' ? 'hot' : 'brk'}"><span class="k">● ${word(b)}</span><span class="h">${esc(b.headline)}</span><span class="m">${meta(b)}</span><button class="go" data-pick="${esc(b.topicId)}" aria-label="Open ${esc(b.headline)}">Open ›</button></li>`).join('')}</ul></div>`;
@@ -2005,7 +2063,11 @@
     const rest = list.length - 1;
     const hotRest = top.kind === 'hot' ? rest : (d.hot || []).length;
     const moreText = !rest ? '' : top.kind === 'breaking' && hotRest === rest ? `+${rest} hot` : `+${rest} more`;
-    return `<div role="status"><button class="lpill${top.kind === 'hot' ? ' hot' : ''}" data-lpill aria-expanded="false" aria-label="${word(top)}: ${esc(top.headline)}${rest ? `, and ${rest} more` : ''}. Show all"><span class="dot"></span><span class="k">${word(top)}</span><span class="h">${esc(top.headline)}</span>${squares(top.tally)}${moreText ? `<span class="more">${moreText}</span>` : ''}</button></div>`;
+    // Two lines (UI review S5): "Hot · 8 sources · Yemen and Red Sea" in
+    // words, then the headline on up to two lines. The squares stay in the
+    // opened card, where they have a caption.
+    const n = factsLine(top) || plural(top.outlets, 'source');
+    return `<div role="status"><button class="lpill${top.kind === 'hot' ? ' hot' : ''}" data-lpill aria-expanded="false" aria-label="${word(top)}, ${esc(n)}: ${esc(top.headline)}${rest ? `, and ${rest} more` : ''}. Show all"><span class="dot"></span><span class="tx"><span class="ln"><span class="k">${word(top)}</span> · ${esc(n)}${top.topicLabel ? ` · ${esc(top.topicLabel)}` : ''}</span><span class="h">${esc(top.headline)}</span></span>${moreText ? `<span class="more">${moreText}</span>` : ''}</button></div>`;
   }
 
   // The map key (Inspora review, 2 Dec 2026, from its "fabric map"): a small
@@ -2036,6 +2098,93 @@
   // latitude, so a degree of latitude (111.32 km) gives the scale; it follows
   // the camera (flights, phone pinch and drag) through the SVG's viewBox.
   const scaleBar = () => (mapOf(state.view) === 'world' || state.api.maps[mapOf(state.view)].city || state.tour || looping() ? '' : '<div class="mscale" aria-hidden="true"></div>');
+  /**
+   * Labels that never sit on each other (UI review P2/W3, 3 Dec 2026, after
+   * Mapbox's label placement guide). Biggest bubbles first, each label tries
+   * below, above, right, then left of its bubble and takes the first spot
+   * that hits no bubble, no placed label, no map control (alert pill, Key,
+   * scale, caption card) and stays on screen. If none fits it stays below.
+   * Then the less important text (country names, ground-report and signal
+   * names, arc counts) hides where it would sit under a bubble's label.
+   * Works in the map's own units from getBBox, so a moving camera doesn't
+   * matter; the controls are mapped in through the camera it was drawn with.
+   */
+  function placeLabels(app) {
+    const svg = app.querySelector('.map > svg'), cam = state.drawnCam;
+    if (!svg || !cam) return;
+    const R = svg.getBoundingClientRect();
+    if (!R.width || !R.height) return;
+    const slice = svg.getAttribute('preserveAspectRatio')?.includes('slice');
+    const sc = (slice ? Math.max : Math.min)(R.width / cam.w, R.height / cam.h);
+    const ox = R.left + (R.width - cam.w * sc) / 2, oy = R.top + (R.height - cam.h * sc) / 2;
+    const toU = (b) => ({ x0: cam.x + (b.left - ox) / sc, y0: cam.y + (b.top - oy) / sc, x1: cam.x + (b.right - ox) / sc, y1: cam.y + (b.bottom - oy) / sc });
+    const gap = 4 / sc;
+    const hit = (a, b) => a.x0 < b.x1 + gap && b.x0 < a.x1 + gap && a.y0 < b.y1 + gap && b.y0 < a.y1 + gap;
+    const seen = toU(app.querySelector('.map').getBoundingClientRect());
+    const inside = (b) => b.x0 >= seen.x0 + gap && b.x1 <= seen.x1 - gap && b.y0 >= seen.y0 + gap && b.y1 <= seen.y1 - gap;
+    const controls = [...app.querySelectorAll('.map .lpill, .map .lcard, .map .kbtn, .map .kcard, .map .mscale > *, .map > .cartouche')]
+      .map((e) => e.getBoundingClientRect()).filter((b) => b.width).map(toU);
+    const box = (bb, dx = 0, dy = 0) => ({ x0: bb.x + dx, y0: bb.y + dy, x1: bb.x + bb.width + dx, y1: bb.y + bb.height + dy });
+    const items = [...svg.querySelectorAll('.bubble[data-cx]')].map((g) => {
+      const cx = +g.dataset.cx, cy = +g.dataset.cy, r = +g.dataset.r, up = +g.dataset.up || 0;
+      return { g, lbl: g.querySelector(':scope > .lbl'), cx, cy, r, disc: up ? { x0: cx - r, y0: cy - up, x1: cx + r, y1: cy + r * 0.36 } : { x0: cx - r, y0: cy - r, x1: cx + r, y1: cy + r } };
+    }).sort((p, q) => q.r - p.r);
+    // BREAKING / HOT tags over bubbles stay where they are: labels avoid them.
+    const tags = [...svg.querySelectorAll('.bubble .btag')].map((t) => { try { return box(t.getBBox()); } catch { return null; } }).filter(Boolean);
+    const placed = [...tags];
+    for (const it of items) {
+      if (!it.lbl) continue;
+      it.lbl.removeAttribute('transform');
+      let bb;
+      try { bb = it.lbl.getBBox(); } catch { continue; }
+      if (!bb.width) continue;
+      const midY = it.cy - (bb.y + bb.height / 2);
+      // Below or above may slide sideways to stay on screen (a label wider than the space by an edge).
+      const slide = Math.max(seen.x0 + gap - bb.x, Math.min(0, seen.x1 - gap - (bb.x + bb.width)));
+      const aboveY = it.disc.y0 - gap - (bb.y + bb.height);
+      const tries = [
+        [0, 0],
+        ...(slide ? [[slide, 0]] : []),
+        [0, aboveY],
+        ...(slide ? [[slide, aboveY]] : []),
+        [it.disc.x1 + gap - bb.x, midY],
+        [it.disc.x0 - gap - (bb.x + bb.width), midY],
+        // Corners: below, slid half a label to either side.
+        [bb.width / 2, 0],
+        [-bb.width / 2, 0],
+      ];
+      const cost = ([dx, dy]) => {
+        const b = box(bb, dx, dy);
+        return (inside(b) ? 0 : 3) + items.filter((o) => o !== it && hit(b, o.disc)).length + placed.filter((p) => hit(b, p)).length + controls.filter((c) => hit(b, c)).length;
+      };
+      let best = tries[0], bestCost = Infinity;
+      for (const t of tries) {
+        const c = cost(t);
+        if (c < bestCost) { best = t; bestCost = c; }
+        if (!c) break;
+      }
+      if (best[0] || best[1]) it.lbl.setAttribute('transform', `translate(${best[0].toFixed(1)} ${best[1].toFixed(1)})`);
+      placed.push(box(bb, best[0], best[1]));
+    }
+    // Less important text gives way to bubbles and their labels.
+    const taken = [...placed, ...items.map((o) => o.disc), ...controls];
+    svg.querySelectorAll('.clabel, .ground .gname, .sigm text, .arclabel, .spot text').forEach((el) => {
+      el.style.visibility = '';
+      let bb;
+      try { bb = el.getBBox(); } catch { return; }
+      if (taken.some((t) => hit(box(bb), t)) || !inside(box(bb))) el.style.visibility = 'hidden';
+    });
+  }
+  // Text widths change once the web font arrives.
+  document.fonts?.ready.then(() => { const app = document.getElementById('app'); if (app) placeLabels(app); });
+  // The label count a screenshot check can read: overlapping bubble labels on screen now.
+  window.itlLabelOverlaps = () => {
+    const els = [...document.querySelectorAll('.map .bubble .lbl')].map((e) => e.getBoundingClientRect()).filter((b) => b.width);
+    let n = 0;
+    for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) { const a = els[i], b = els[j]; if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) n++; }
+    return n;
+  };
+
   function sizeScale(app) {
     const el = app.querySelector('.map .mscale'), svg = app.querySelector('.map > svg');
     if (!el || !svg) return;
@@ -2071,7 +2220,7 @@
   let lastPointer = 'mouse';
   document.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; }, true);
   document.addEventListener('keydown', () => { lastPointer = 'key'; }, true);
-  document.addEventListener('click', (e) => { if (state.armed && !e.target.closest?.('.armed')) { state.armed = null; showArmed(); } }, true);
+  document.addEventListener('click', (e) => { if (state.armed && !e.target.closest?.('.armed, .armcard')) { state.armed = null; showArmed(); } }, true);
   function armFirst(id) {
     if (lastPointer !== 'touch' || state.armed === id) { if (state.armed) { state.armed = null; showArmed(); } return false; }
     state.armed = id;
@@ -2084,6 +2233,8 @@
     document.querySelector('.taphint')?.remove();
     map.querySelectorAll('.armed').forEach((x) => x.classList.remove('armed'));
     const id = state.armed;
+    const ptop = document.querySelector('.pshell .ptop');
+    if (ptop && state.ptopHtml != null && !id) { ptop.innerHTML = state.ptopHtml; state.ptopHtml = null; ptop.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => pickNode(b.dataset.pick))); ptop.querySelector('[data-tour]')?.addEventListener('click', (e) => { e.stopPropagation(); startTour(); }); }
     if (!id) return;
     const seg = id.startsWith('seg:') ? id.slice(4) : '';
     const el = map.querySelector(seg ? `.portal[data-seg="${CSS.escape(seg)}"]` : `.bubble[data-area="${CSS.escape(id)}"]`);
@@ -2092,6 +2243,17 @@
     if (!seg) map.querySelector(`[data-frame="${CSS.escape(id)}"]`)?.classList.add('on');
     const a = !seg && state.data.areas.find((x) => x.id === id);
     const name = seg ? SEGS[seg]?.label : a?.label;
+    // Phones (UI review P5): the first tap fills the resting sheet with what
+    // the place is and a full-size Open button; nothing covers the map.
+    const top = PHONE() && document.querySelector('.pshell .ptop');
+    if (top) {
+      state.ptopHtml ??= top.innerHTML;
+      const bits = seg ? [`Its own map of ${SEGS[seg]?.homeLabel}`] : a ? [`${plural(a.count, 'report')} in the last ${state.window}`, paceWord(a), a.stories ? plural(a.stories, a.region ? (NAT ? 'arena' : 'topic') : 'story') : ''] : [];
+      const lead = a?.storylines?.[0]?.headline || (a?.region && state.api.live.tour({ now: new Date(), n: 12 }).find((x) => state.api.live.trail(x.topicId).some((t) => t.id === a.id))?.headline);
+      top.innerHTML = `<div class="armcard" role="status"><strong>${esc(name || '')}</strong><span class="m">${esc(bits.filter(Boolean).join(' · '))}</span>${lead ? `<span class="top">${esc(lead)}</span>` : ''}<button class="open" data-armopen>Open ${esc(name || '')}</button></div>`;
+      top.querySelector('[data-armopen]').addEventListener('click', (e) => { e.stopPropagation(); el.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+      return;
+    }
     const meta = seg ? `Its own map of ${SEGS[seg]?.homeLabel}` : a ? `${plural(a.count, 'item')} in the last ${state.window}${a.count ? ` · ${STATUS[a.status] || ''}` : ''}` : '';
     const hint = document.createElement('div');
     hint.className = 'taphint';
@@ -2152,7 +2314,39 @@
     if (c && c.key === camKey(view) && Math.abs(c.box.w / c.box.h - aspect) < 0.02) return c.box;
     const m = state.api.maps[mapOf(view)];
     const b = view === 'world' ? { x: 0, y: 0, w: m.width, h: m.height } : cropOf(view);
-    return portrait(b, aspect, view === 'world' && !NAT ? m.width * WORLD_FOCUS : undefined);
+    const slice = portrait(b, aspect, view === 'world' && !NAT ? m.width * WORLD_FOCUS : undefined);
+    return frameBubbles(view, b, slice, f) || slice;
+  }
+  /**
+   * Frame the news, not the map (UI review P1, 3 Dec 2026): the box round all
+   * of a view's bubbles, with room for their labels, fitted into the part of
+   * the screen that is free (below the alert pill; the sheet is already left
+   * out of the frame). Never closer than the old tall slice, never further
+   * out than the camera may go. Null when a view has no bubbles.
+   */
+  function frameBubbles(view, b, slice, f) {
+    const m = state.api.maps[mapOf(view)];
+    const pts = (state.api.live.bubblePlaces?.(view) || []).map((p) => state.api.project(m, p.lon, p.lat));
+    if (!pts.length) return null;
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const lim = camLimits(view);
+    // Room round the outer bubbles: the bubble itself plus a two-line label
+    // about 150 px wide on screen. Worked out at the slice's zoom, then kept.
+    const u = slice.w / f.w; // map units per screen px
+    // US and Canada places are 3D models, wider than a bubble.
+    // Plus the biggest bubble's radius (it may be pushed off its spot by its neighbours).
+    const big = view === 'world' ? 44 : NAT ? 0 : 24;
+    const padX = (NAT ? 135 : 88) * u + big, padTop = (NAT ? 80 : 56) * u + big * 0.5, padBot = 78 * u + big * 0.5;
+    const top = 70; // px the alert pill takes at the top of the frame
+    const bb = { x0: Math.min(...xs) - padX, x1: Math.max(...xs) + padX, y0: Math.min(...ys) - padTop, y1: Math.max(...ys) + padBot };
+    const aspect = f.w / f.h, free = (f.h - top) / f.h;
+    let w = Math.max(bb.x1 - bb.x0, ((bb.y1 - bb.y0) / free) * aspect, slice.w);
+    w = Math.min(w, lim.wMax);
+    const h = w / aspect;
+    const cx = (bb.x0 + bb.x1) / 2;
+    // The bubbles' box sits in the free part: its middle at the free part's middle.
+    const cy = (bb.y0 + bb.y1) / 2 - (top / f.h) * h / 2;
+    return { x: cx - w / 2, y: cy - h / 2, w, h };
   }
   /** The camera as it is on screen now, for the start of a move. */
   const shownCam = (view) => (state.lastCam?.key === camKey(view) ? state.lastCam.box : phoneCam(view));
@@ -2161,6 +2355,24 @@
     const m = state.api.maps[mapOf(view)];
     const b = view === 'world' ? { x: 0, y: 0, w: m.width, h: m.height } : cropOf(view);
     return { x0: b.x - b.w * 0.1, x1: b.x + b.w * 1.1, y0: b.y - b.h * 0.25, y1: b.y + b.h * 1.25, wMin: b.w * 0.12, wMax: b.w * 1.3 };
+  }
+  /**
+   * The resting sheet's news (UI review P4): the next two biggest stories for
+   * the view, skipping the one already in the alert pill. Region and topic
+   * views use their summary; the world map the day's tour.
+   */
+  function restStories(d) {
+    const pill = [...(d.breaking || []), ...(d.hot || [])][0]?.headline;
+    const list = (d.summary?.top?.length ? d.summary.top : state.api.live.tour({ now: new Date(), n: 6 }))
+      .filter((x) => x.headline && x.headline !== pill && x.topicId).slice(0, 2);
+    if (!list.length) return '';
+    const row = (x) => {
+      const f = factsLine(x);
+      const st = STATUS[x.status] || '';
+      const what = /^Confirmed/.test(f) ? f : [st, f].filter(Boolean).join(' · ');
+      return `<li><button data-pick="${esc(x.topicId)}"><i class="sd c-${esc(x.status || 'reported')}" aria-hidden="true"></i><span class="h">${esc(x.headline)}</span><span class="m">${esc([what, x.place?.label || nodeLabel(x.topicId), ago(x.lastSeen || x.firstSeen)].filter(Boolean).join(' · '))}</span></button></li>`;
+    };
+    return `<ul class="rest" aria-label="Top stories">${list.map(row).join('')}</ul>`;
   }
   function phoneShell(d, parts, mapEl, world, topic) {
     const title = world ? (NAT ? `What's moving in ${esc(SEG.label)}` : "What's moving around the world") : topic ? esc(topic.label) : `What's moving in ${d.node.id === 'middle-east' ? 'the ' : ''}${esc(d.node.label)}`;
@@ -2174,23 +2386,23 @@
     const picked = d.areas.some((x) => x.id === state.area);
     const body = picked ? side + summary + more : summary + side + more;
     if (looping()) return loopShell(mapEl);
-    const hint = geoHome ? 'Tap a region to see what it is, tap again to zoom in. Drag the map to look around.' : topic ? 'Tap a story to preview it.' : 'Tap a bubble to see what it is, tap again to zoom in.';
     return `<div class="pshell">
       <header class="pbar">
-        <div class="prow">${brand}${card}${parts.about}<itl-alerts></itl-alerts></div>
-        <div class="controls">${parts.controls}</div>
+        <div class="prow">${brand}${card}${parts.windows}<itl-alerts></itl-alerts></div>
+        <div class="controls">${parts.controls.match(/<nav class="seg segswitch"[\s\S]*?<\/nav>/)[0]}</div>
       </header>
       ${mapEl(mapSvg(d) + livePill(d) + mapKey() + scaleBar())}
       ${tourCaption()}
       <section class="sheet is-${state.sheet || 'peek'}" aria-label="What's happening">
         <div class="grab" role="button" tabindex="0" aria-label="Show more"><span></span></div>
         <div class="sheetbody">
-          ${isStory(pickedArea) && !state.tour ? '' : `<div class="ptop"><h1>${title}</h1><p class="phint">${hint}</p><button class="loopbtn" data-tour>▶ Today's loop</button></div>`}
+          ${isStory(pickedArea) && !state.tour ? '' : `<div class="ptop"><h1 class="vh">${title}</h1>${restStories(d)}<button class="loopbtn" data-tour>▶ Today's loop</button></div>`}
           ${body}
           <itl-signup source="sheet"></itl-signup>
           <p>${parts.brief}</p>
           ${parts.status}
           ${parts.banner}${parts.errs}
+          <p class="pabout">${parts.about}</p>
         </div>
       </section>
       ${state.loopCover ? loopCover() : ''}
@@ -2353,8 +2565,8 @@
         <div class="loophead"><span><strong>${esc(where)}</strong>${region && region !== where ? `<small>${esc(region)}</small>` : ''}</span>${CLIP ? '' : '<button class="loopx" aria-label="Close Today\'s loop">✕</button>'}</div>
         <div class="loopcap">
           <span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span>
-          <h2${CLIP ? ` data-full="${esc(String(x.headline || '').replace(/\s+/g, ' ').trim())}"` : ''}>${esc(oneLine(x.headline, 140))}</h2>
-          <p>${plural(outlets, 'source')} · ${plural(x.posts, 'item')} · latest ${esc(ago(x.lastSeen))}</p>
+          <h2${CLIP ? ` data-full="${esc(String(x.headline || '').replace(/\s+/g, ' ').trim())}"` : ''}>${esc(shortHead(x.headline))}</h2>
+          <p>${esc(factsLine(x) || plural(outlets, 'source'))} · latest ${esc(ago(x.lastSeen))}</p>
           ${CLIP ? '<span class="loopread">inthelooplive.com</span>' : `<a class="loopread" href="${storyHref(x.topicId)}">Swipe up or tap to read the story ↑</a>`}
           <span class="loopcount">${t.i + 1} of ${t.list.length} · Today's loop</span>
         </div>
@@ -2403,6 +2615,17 @@
   // A drag of the map or the sheet is not a tap on what lies under the finger.
   document.addEventListener('click', (e) => { if (state.dragged && Date.now() - state.dragged < 350) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 
+  // Desktop (UI review W1): the map is never taller than the window below its
+  // top edge, so every bubble shows without scrolling; the SVG keeps its
+  // shape inside (sea either side on a wide map).
+  function maxMapH(el) {
+    const top = (el || document.querySelector('.mapcol .map'))?.getBoundingClientRect().top + window.scrollY;
+    return Number.isFinite(top) ? Math.max(420, window.innerHeight - top - 16) : Infinity;
+  }
+  function fitMapHeight(app) {
+    const map = app.querySelector('.mapcol .map');
+    if (map) document.documentElement.style.setProperty('--maph', `${Math.round(maxMapH(map))}px`);
+  }
   let feedObserver = null;
   function fitFeed() {
     const col = document.querySelector('.mapcol'), list = document.getElementById('feedlist'), aside = document.querySelector('aside');
@@ -2413,7 +2636,11 @@
     if (a.left < c.right) { list.style.maxHeight = '70vh'; return; } // stacked under the map
     const panel = list.closest('.panel');
     const below = panel.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom; // panel padding
-    list.style.maxHeight = `${Math.max(240, end - list.getBoundingClientRect().top - below)}px`;
+    // The side column stays in view as the page scrolls (UI review W4), so
+    // "Just in" fills it down to the window's bottom edge.
+    const inAside = list.getBoundingClientRect().top - a.top;
+    list.style.maxHeight = `${Math.max(240, window.innerHeight - 24 - inAside - below - 8)}px`;
+    void end;
   }
 
   // Region outlines arrive on demand (maps/<id>.json, src/static.js
@@ -2436,6 +2663,7 @@
   }
 
   function render() {
+    state.ptopHtml = null; // the sheet is drawn afresh
     if (state.flying || state.switching) return;
     // A story link's storyline stays the panel's lead only while its place is open.
     if (state.focus && state.area !== state.focus.area && !state.pending) state.focus = null;
@@ -2467,6 +2695,7 @@
       brief: `<a class="brieflink" href="briefing.html?node=${encodeURIComponent(world ? SEG_NODE : d.node.id)}&since=24h${state.demo ? '&demo=1' : ''}" title="The topic briefing is still being worked on">${world ? (NAT ? esc(SEG.label) : 'Geopolitics') : esc(d.node.label)} briefing <span class="beta">In progress</span></a>`,
       about: '<a class="aboutlink" href="/about/">About</a>',
       status: `<div class="status ${state.conn === 'open' && !state.demo ? 'on' : ''}" role="status"><span class="pulse-dot" aria-hidden="true"></span><span>${connText(d)}</span></div>`,
+      windows: `<label class="twchip"><span class="vh">Time window</span><select data-twin>${Object.keys(HOURS).map((w) => `<option value="${w}"${w === state.window ? ' selected' : ''}>${w}</option>`).join('')}</select></label>`,
       controls: `<nav class="seg segswitch" aria-label="Segment"><a href="index.html${state.demo ? '?demo=1' : ''}" data-goseg=""${NAT ? '' : ' aria-current="page"'}>Geopolitics</a>${Object.entries(SEGS).map(([k, g]) => `<a href="index.html?segment=${k}${state.demo ? '&demo=1' : ''}" data-goseg="${k}"${SEG_KEY === k ? ' aria-current="page"' : ''}>${esc(g.label)}</a>`).join('')}</nav><div class="seg" role="group" aria-label="Map">${[['world', HOME_LABEL], ...jumps().map((r) => [r.id, r.label])].map(([k, l]) => `<button data-view="${k}" aria-pressed="${k === here}">${esc(l)}</button>`).join('')}</div><div class="seg" role="group" aria-label="Time window">${Object.keys(HOURS).map((w) => `<button data-window="${w}" aria-pressed="${w === state.window}">Last ${w}</button>`).join('')}</div>`,
       errs: `${d.errors?.length ? `<details class="footnote"><summary>${plural(d.errors.length, 'warning')}</summary><ul>${d.errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></details>` : ''}`,
     };
@@ -2477,30 +2706,31 @@
       <div class="wrap">
         <header class="top">
           ${parts.brand}
-          <nav class="crumbs" aria-label="Topic path"><span>Politics</span><span aria-hidden="true">/</span><span>${NAT ? esc(SEG.label) : 'Geopolitics'}</span>${crumbs.map(([id, l], i) => `<span aria-hidden="true">/</span>${i === crumbs.length - 1 ? `<span class="here">${esc(l)}</span>` : `<button data-view="${esc(id)}">${esc(l)}</button>`}`).join('')}</nav>
-          ${parts.brief}
+          ${parts.controls.match(/<nav class="seg segswitch"[\s\S]*?<\/nav>/)[0]}
           ${parts.status}
           ${parts.about}
           <itl-alerts></itl-alerts>
         </header>
         <div class="bar">
-          <div><h1>${world ? (NAT ? `What's moving in ${esc(SEG.label)}` : "What's moving around the world") : topic ? esc(topic.label) : `What's moving in ${d.node.id === 'middle-east' ? 'the ' : ''}${esc(d.node.label)}`}</h1><p class="sub">${NAT ? (world ? esc(SEG.homeSub) : `${sub} Colour is where the main stories stand; a moving line joins two that share a story. ${how}`) : world ? `One bubble per tracked region: ${esc(regions().map((r) => r.label).join(', '))}. Click a bubble to zoom in. More regions come with more voices and keywords.` : `${sub} Bubble size is posts and articles; colour is where the main stories stand. ${how}`}</p></div>
-          <div class="controls">
-            ${parts.controls}
-          </div>
+          <div class="vh"><h1>${world ? (NAT ? `What's moving in ${esc(SEG.label)}` : "What's moving around the world") : topic ? esc(topic.label) : `What's moving in ${d.node.id === 'middle-east' ? 'the ' : ''}${esc(d.node.label)}`}</h1><p class="sub">${NAT ? (world ? esc(SEG.homeSub) : `${sub} Colour is where the main stories stand; a moving line joins two that share a story. ${how}`) : world ? `One bubble per tracked region: ${esc(regions().map((r) => r.label).join(', '))}. Click a bubble to zoom in. More regions come with more voices and keywords.` : `${sub} Bubble size is posts and articles; colour is where the main stories stand. ${how}`}</p></div>
         </div>
-        <div class="layout">
+        <div class="controls rows">
+          ${parts.controls.replace(/<nav class="seg segswitch"[\s\S]*?<\/nav>/, '')}
+        </div>
+        <main class="layout">
           <div class="mapcol">
             ${mapEl(mapSvg(d) + cartouche() + livePill(d) + mapKey() + scaleBar())}${tourCaption()}
             ${world && !NAT ? regionList() : summaryPanel(d) + background()}
             <itl-signup source="map"></itl-signup>
+            ${sideOf(state.view) ? '' : `<p class="brieffoot">${parts.brief}</p>`}
             ${parts.errs}
           </div>
-          ${sideOf(state.view) ? `<aside>${world && !NAT ? '' : isStory(pickedArea) ? topicList(d) : detail(d)}${feed(d)}</aside>` : ''}
-        </div>
+          ${sideOf(state.view) ? `<aside>${world && !NAT ? '' : isStory(pickedArea) ? topicList(d) : detail(d)}${feed(d)}<p class="brieffoot">${parts.brief}</p></aside>` : ''}
+        </main>
         ${isStory(pickedArea) && !state.tour ? storyPanel(d, pickedArea) : ''}
       </div>`;
     if (PHONE()) wirePhone(app);
+    else fitMapHeight(app);
 
     state.arrive = false;
     crossfade(app.querySelector('.map'));
@@ -2525,6 +2755,7 @@
     app.querySelector('.kcard')?.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); state.keyOpen = false; render(); app.querySelector('.kbtn')?.focus({ preventScroll: true }); } });
     if (state.keyOpen) app.querySelector('.map')?.addEventListener('pointerdown', (e) => { if (!e.target.closest('.kcard')) { state.keyOpen = false; render(); } }, { once: true, capture: true });
     sizeScale(app);
+    placeLabels(app);
     app.querySelectorAll('[data-pick]').forEach((b) => {
       b.addEventListener('click', () => { if (b.closest('.lcard')) state.pillOpen = false; pickNode(b.dataset.pick); });
       if (b.tagName === 'path') b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickNode(b.dataset.pick); } });
@@ -2538,6 +2769,7 @@
       portalEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     });
     const frame = (id, on) => app.querySelector(`[data-frame="${CSS.escape(id)}"]`)?.classList.toggle('on', on);
+    app.querySelector('[data-twin]')?.addEventListener('change', (e) => { const w = e.target.value; if (state.window !== w) window.itlTrack?.('time_window', { window: w, view: state.view }); state.window = w; refresh(); });
     app.querySelectorAll('[data-window]').forEach((b) => b.addEventListener('click', () => { if (state.window !== b.dataset.window) window.itlTrack?.('time_window', { window: b.dataset.window, view: state.view }); state.window = b.dataset.window; refresh(); }));
     app.querySelectorAll('.bubble').forEach((g) => {
       const pick = (e) => {
@@ -2609,6 +2841,8 @@
     if (!state.tour) window.itlTrack?.('story_preview', { story: id, from_view: state.view });
     refresh();
     if (!state.tour) document.querySelector('.map')?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' });
+    // Keyboard focus follows into the opened panel (UI review S9: from the side list it was left on the page).
+    if (!state.tour) document.querySelector('.spanel #sph')?.focus({ preventScroll: true });
     return Promise.resolve();
   }
 
@@ -2795,7 +3029,7 @@
     const t = state.tour;
     if (!t || t.i < 0) return '';
     const x = t.list[t.i];
-    const who = x.sources.length === 1 ? `by ${esc(x.sources[0])}` : `${plural(x.sources.length, 'source')}`;
+    const who = esc(factsLine(x)) || (x.sources.length === 1 ? `by ${esc(x.sources[0])}` : `${plural(x.sources.length, 'source')}`);
     return `<div class="tourcap" role="status" style="--dur:${STOP_MS}ms"><span class="tcap">Today in ${esc(SEG?.capital || '')} · ${t.i + 1} of ${t.list.length}</span><a class="th" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.headline)}</a><span class="tb"><button class="stop">Stop</button><button class="next">${t.i + 1 < t.list.length ? 'Next ›' : 'Finish'}</button></span><span class="tm"><span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span> ${who} · ${plural(x.posts, 'item')} · ${esc(x.place?.label || nodeLabel(x.topicId) || '')} · latest ${esc(ago(x.lastSeen))}</span><span class="bar2"><i></i></span></div>`;
   }
 

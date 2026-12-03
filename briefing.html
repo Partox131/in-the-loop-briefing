@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="What credible voices and outlets are saying, story by story: what's confirmed, what's disputed, and what changed since you last checked.">
 <meta name="twitter:image" content="https://inthelooplive.com/og-image.png">
 <title>Briefing: geopolitics, US and Canadian politics · In the Loop</title>
-<script src="analytics.js?v=3293927c3b"></script>
+<script src="analytics.js?v=23f91723eb"></script>
 <script src="signup.js?v=75d20b6c98" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -207,7 +207,7 @@
 </head>
 <body>
 <div id="app"><div class="loading" role="status"><svg class="loopspin" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="20"/><circle class="a" cx="32" cy="32" r="20"/><circle class="d" cx="32" cy="32" r="7"/></svg><span>Loading the latest…</span></div></div>
-<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=48516cbb53').then((m) => m.init({ search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=a1942bcb42').then((m) => m.init({ search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -499,7 +499,7 @@
         </div>
         <div class="seg" role="group" aria-label="Time window">${WINDOWS.map((w) => `<button data-since="${w}" aria-pressed="${w === state.since}">${w}</button>`).join('')}</div>
       </header>
-      <section class="hero${d.mini ? '' : ' one'}">
+      <section class="hero${d.mini ? '' : ' one'}" aria-label="${esc(d.node.label)}">
         ${d.mini ? miniMap(d) : ''}
         <div>
           ${d.node.kind ? `<p class="kind">${d.node.kind === 'story' ? `Story · ${esc(d.crumbs.at(-2)?.label || '')}` : d.node.kind === 'topic' ? 'Topic' : 'Region'}</p>` : ''}

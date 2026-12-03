@@ -6,13 +6,13 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=48516cbb53';
-import { KEEP_PER_VOICE } from './snapshot.js?v=48516cbb53';
-import { rankPosts } from './rank.js?v=48516cbb53';
-import { buildStorylines } from './storylines.js?v=48516cbb53';
-import { byDid, voicesFor } from './voices.js?v=48516cbb53';
-import { servedSegment, viewOf, windowKey } from './views.js?v=48516cbb53';
-import { conflictOfNode, roleOf } from './credibility.js?v=48516cbb53';
+import { buildBrief } from './brief.js?v=a1942bcb42';
+import { KEEP_PER_VOICE } from './snapshot.js?v=a1942bcb42';
+import { rankPosts } from './rank.js?v=a1942bcb42';
+import { buildStorylines } from './storylines.js?v=a1942bcb42';
+import { byDid, voicesFor } from './voices.js?v=a1942bcb42';
+import { servedSegment, viewOf, windowKey } from './views.js?v=a1942bcb42';
+import { conflictOfNode, roleOf } from './credibility.js?v=a1942bcb42';
 
 const HOUR = 3_600_000;
 
@@ -150,7 +150,7 @@ function postLine(p, h) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=48516cbb53').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=a1942bcb42').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -173,6 +173,18 @@ export function liveView({ posts, hierarchy: h, node, now, windowHours = 1, look
     byPlace.get(place).push(p);
   }
 
+  // Stories are built once over the whole view and each is shown under the
+  // place its lead report is about (UI review S1, 3 Dec 2026). Built per
+  // place, a story whose reports name two places split into two thinner ones,
+  // so the panel said "Reported once · 1 source" while the alert and the
+  // summary counted 8 sources for the same story.
+  const storiesAt = new Map();
+  for (const s of buildStorylines([...byPlace.values()].flat())) {
+    const at = childOf(h, s.lead.topicId, node) || 'other';
+    if (!storiesAt.has(at)) storiesAt.set(at, []);
+    storiesAt.get(at).push(s);
+  }
+
   const places = mapChildren(h, node);
   const areas = places.map((id) => {
     const all = byPlace.get(id) || [];
@@ -183,7 +195,7 @@ export function liveView({ posts, hierarchy: h, node, now, windowHours = 1, look
     // Stories are grouped over the whole look-back, so a story's status is the
     // same whichever window is open; the window only picks which are shown
     // (project review C3: 10 of 15 lead stories changed status between windows).
-    const stories = buildStorylines(all).filter((s) => Date.parse(s.lastSeen) >= winStart);
+    const stories = (storiesAt.get(id) || []).filter((s) => Date.parse(s.lastSeen) >= winStart);
     const n = h.get(id);
     return {
       id,
@@ -339,12 +351,37 @@ export function stripLinks(text) {
     .trim();
 }
 
-/** A story's headline: an article's title, a link card's title, or a post's first sentence. */
-/** A storyline's headline: a ground-report group gets a count, anything else its lead's headline. */
+/**
+ * True when text reads like a headline: at least four words with letters in
+ * them, and more letters than digits by a wide margin. A court filing number
+ * ("26A785") or "BREAKING:" alone does not (UI review S5, 3 Dec 2026).
+ */
+export function looksLikeHeadline(text) {
+  const t = String(text || '');
+  const words = t.split(/\s+/).filter((w) => /\p{L}{2,}/u.test(w));
+  const letters = (t.match(/\p{L}/gu) || []).length;
+  const digits = (t.match(/\p{N}/gu) || []).length;
+  return words.length >= 4 && letters >= digits * 4;
+}
+
+/**
+ * A storyline's headline: a ground-report group gets a count, anything else
+ * its lead's headline, or, when that doesn't read like one, the first other
+ * item's (articles first) that does.
+ */
 export function storyHeadline(s) {
   if (s?.rollup) return `${s.rollup.place}: ${s.rollup.n} ground reports (unverified)`;
-  return headlineOf(s.lead);
+  const lead = headlineOf(s.lead);
+  if (looksLikeHeadline(lead)) return lead;
+  const others = (s.posts || []).filter((p) => p !== s.lead).sort((a, b) => (b.source === 'news') - (a.source === 'news'));
+  for (const p of others) {
+    const h = headlineOf(p);
+    if (looksLikeHeadline(h)) return h;
+  }
+  return lead;
 }
+
+/** A story's headline: an article's title, a link card's title, or a post's first sentence. */
 
 export function headlineOf(p) {
   const raw = (p.source !== 'news' && p.linkTitle) || p.text || '';
@@ -658,6 +695,25 @@ export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREA
 
 
 
+/**
+ * A story's status and counts, said one way everywhere (UI review S1): the
+ * alert pill, the summary, the story panel, Today's loop, the resting sheet
+ * and the share card. Independent sources come from the story's source tally
+ * (`tallyOf`); a side's own claims and outside voices are counted apart and
+ * never as confirmation. `line` is the words: "Confirmed by 8 independent
+ * sources", "2 independent sources", "1 side's claim".
+ */
+export function storyFacts(x) {
+  const t = x?.tally || [];
+  const independent = t.filter((k) => k.kind === 'source').length;
+  const claims = t.filter((k) => k.kind === 'claim').length;
+  const other = t.filter((k) => k.kind === 'other').length;
+  const n = `${independent} independent source${independent === 1 ? '' : 's'}`;
+  const confirmed = x?.status === 'corroborated' || x?.status === 'official';
+  const line = independent ? (confirmed ? `Confirmed by ${n}` : n) : claims ? `${claims} side's claim${claims === 1 ? '' : 's'}` : '';
+  return { status: x?.status || null, independent, claims, other, line };
+}
+
 /** Regions under a node that have their own map (Middle East, Eastern Europe…). */
 export function regionsOf(h, root) {
   const under = new Set([root, ...h.descendants(root)]);
@@ -753,9 +809,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=48516cbb53').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=48516cbb53').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=48516cbb53').Voice[]} o.voices
+ * @param {import('./bsky.js?v=a1942bcb42').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=a1942bcb42').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=a1942bcb42').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null }) {
@@ -887,8 +943,15 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
     trail: (id) => trail(h, id),
     /** The 3D model a node is drawn as (the White House…), or null. */
     iconOf: (id) => (h.nodes.has(id) ? h.get(id).icon : null),
+    /** A story's status and counts in words (storyFacts). */
+    facts: storyFacts,
     /** Lon/lat of a node on the map, or null. */
     placeOf: (id) => (h.nodes.has(id) ? h.get(id).place : null),
+    /** Where a view's bubbles sit (lon/lat): a node's mapped children, or each region on the world map. */
+    bubblePlaces(view) {
+      const ids = view === 'world' ? (h.get(node).map ? mapChildren(h, node) : regionsOf(h, node)) : h.nodes.has(view) ? mapChildren(h, view) : [];
+      return ids.map((id) => h.get(id).place).filter(Boolean);
+    },
     /**
      * region: a region node id, a broad topic id (one bubble per story),
      * or "world" for one bubble per region.
