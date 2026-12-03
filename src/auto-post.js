@@ -15,7 +15,7 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=fc3e139189';
+import { lengthFor, LIMITS } from './social-publish.js?v=1bbb17e952';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -32,7 +32,7 @@ export const DEFAULT_SETTINGS = {
   autopost: true,          // master switch for social posts (Pause in Studio turns it off)
   holdMinutes: 5,          // a post waits this long in Studio, with Cancel, before it goes out
   gapMinutes: 20,          // at least this long between two hot posts (breaking never waits)
-  maxPerDay: 12,           // all alert posts in 24 hours
+  maxPerDay: 12,           // Hot posts in 24 hours, a second cap beside hot.maxPerDay (Breaking is never capped or counted)
   maxAgeMinutes: 60,       // only stories first seen alerting this recently
   breaking: { push: true, post: true },
   hot: { push: true, post: true, maxPerDay: 6 },
@@ -149,6 +149,8 @@ export function composeAlert(item, channel) {
  * @param {object[]} queued   alerts already queued in the last 24 hours: {key, kind, status, createdAt (ms)}
  * @param {object}   settings cleanSettings() output
  * @param {number}   now      ms
+ * Breaking is never capped and never counts toward a cap (Amir, 3 Dec 2026):
+ * the daily limits are for Hot only.
  * @returns {{post: object[], capped: object[]}} stories to post, and hot ones held back by a daily cap
  */
 export function pickAlerts(stories, queued, settings, now) {
@@ -157,18 +159,17 @@ export function pickAlerts(stories, queued, settings, now) {
   if (!s.autopost) return out;
   const seen = new Set(queued.map((q) => q.key));
   const counted = queued.filter((q) => ['held', 'sending', 'sent'].includes(q.status) && now - q.createdAt < 24 * HOUR);
-  let total = counted.length;
-  let hot = counted.filter((q) => q.kind === 'hot').length;
+  let hot = counted.filter((q) => q.kind === 'hot').length; // Breaking never counts (Amir, 3 Dec 2026)
   let last = Math.max(0, ...counted.map((q) => q.createdAt));
   const fresh = stories
     .filter((x) => !seen.has(x.key) && isCurrent(x, now) && now - x.firstAt <= s.maxAgeMinutes * MIN && s[kindOf(x)]?.post)
     .sort((a, b) => Number(kindOf(a) === 'hot') - Number(kindOf(b) === 'hot') || a.firstAt - b.firstAt);
   for (const x of fresh) {
     const isHot = kindOf(x) === 'hot';
-    if (total >= s.maxPerDay || (isHot && hot >= s.hot.maxPerDay)) { out.capped.push(x); continue; }
+    if (isHot && hot >= Math.min(s.maxPerDay, s.hot.maxPerDay)) { out.capped.push(x); continue; }
     if (isHot && now - last < s.gapMinutes * MIN) continue; // try again next round
     out.post.push(x);
-    total++; if (isHot) hot++; last = now;
+    if (isHot) hot++; last = now;
   }
   return out;
 }

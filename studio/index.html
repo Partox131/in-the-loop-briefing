@@ -78,6 +78,7 @@
   .signin { max-width: 420px; margin: 12vh auto 0; }
   .empty { text-align: center; color: var(--muted); padding: 24px 0; }
   /* Auto-posted breaking and hot news (src/auto-post.js) */
+  button.link { background: none; border: 0; padding: 0; min-height: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
   .alerts h2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .al { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 6px; min-width: 0; }
   .al .hl { font-weight: 600; overflow-wrap: anywhere; }
@@ -324,19 +325,9 @@
     const a = S.accounts;
     const st = (x, extra = '') => x.connected ? `<span class="chip sent">Connected${x.as ? ' as ' + esc(x.as) : ''}</span>${extra}` : '<span class="chip off">Not connected</span>';
     const buf = a.buffer.connected ? ['x', 'tiktok', 'youtube'].map((c) => `${NAMES[c]}: ${a.buffer.channels[c] ? esc(a.buffer.channels[c]) : 'not in Buffer'}`).join(' · ') : '';
-    app.innerHTML = `
-      <header><div class="brand">in the loop <small>Studio</small></div><button class="quiet" id="out">Sign out</button></header>
-      <div class="tabs" role="tablist" aria-label="Studio">
-        <button role="tab" id="tab-posts" aria-controls="panel" aria-selected="${tab === 'posts'}" tabindex="${tab === 'posts' ? 0 : -1}" data-tab="posts">Posts</button>
-        <button role="tab" id="tab-analytics" aria-controls="panel" aria-selected="${tab === 'analytics'}" tabindex="${tab === 'analytics' ? 0 : -1}" data-tab="analytics">Analytics</button>
-      </div>
-      <div id="panel" role="tabpanel" aria-labelledby="tab-${tab}" class="panel">
-      ${tab === 'analytics' ? statsHtml() : `
-      ${alertsHtml()}
-      <div><h1>${esc(day)}</h1><div class="meta">${esc(made)}</div>${draftsErr}</div>
-      ${d.notes?.length ? `<section class="notes"><strong>Check before approving</strong><ul>${d.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></section>` : ''}
-      ${posts || '<p class="empty">No drafts yet. They appear after the next routine run.</p>'}
-      <details class="card" id="accts" ${Object.values(S.ready).some(Boolean) ? '' : 'open'}><summary>Channels</summary>
+    const channels = `
+      <section class="card" aria-labelledby="acch"><h2 id="acch">Channels</h2>
+        <p class="muted" style="margin:0">The accounts Studio posts to and reads numbers from.</p>
         <div class="acct" data-acct="bluesky"><div class="row"><strong>Bluesky</strong>${st(a.bluesky)}</div>
           <p>Bluesky → Settings → Privacy and security → App passwords → Add. Paste it here with the handle.</p>
           <input type="text" data-k="identifier" placeholder="Handle, e.g. inthelooplive.com" autocomplete="off"><input type="password" data-k="appPassword" placeholder="App password" autocomplete="off">
@@ -364,7 +355,20 @@
           <input type="text" data-k="propertyId" placeholder="GA4 property ID, e.g. 412345678" autocomplete="off" inputmode="numeric">
           <div class="row"><button data-connect>Connect</button>${a.ga?.connected ? '<button class="quiet" data-remove>Disconnect</button>' : ''}</div></div>
         <p class="err" id="acctmsg"></p>
-      </details>`}
+      </section>`;
+    app.innerHTML = `
+      <header><div class="brand">in the loop <small>Studio</small></div><button class="quiet" id="out">Sign out</button></header>
+      <div class="tabs" role="tablist" aria-label="Studio">
+        <button role="tab" id="tab-posts" aria-controls="panel" aria-selected="${tab === 'posts'}" tabindex="${tab === 'posts' ? 0 : -1}" data-tab="posts">Posts</button>
+        <button role="tab" id="tab-analytics" aria-controls="panel" aria-selected="${tab === 'analytics'}" tabindex="${tab === 'analytics' ? 0 : -1}" data-tab="analytics">Analytics</button>
+        <button role="tab" id="tab-settings" aria-controls="panel" aria-selected="${tab === 'settings'}" tabindex="${tab === 'settings' ? 0 : -1}" data-tab="settings">Settings</button>
+      </div>
+      <div id="panel" role="tabpanel" aria-labelledby="tab-${tab}" class="panel">
+      ${tab === 'analytics' ? statsHtml() : tab === 'settings' ? `${alertSettingsHtml()}${channels}` : `
+      ${alertsHtml()}
+      <div><h1>${esc(day)}</h1><div class="meta">${esc(made)}</div>${draftsErr}</div>
+      ${d.notes?.length ? `<section class="notes"><strong>Check before approving</strong><ul>${d.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></section>` : ''}
+      ${posts || '<p class="empty">No drafts yet. They appear after the next routine run.</p>'}`}
       </div>`;
     document.getElementById('out').onclick = async () => { await api('/studio/logout', {}).catch(() => {}); setToken(null); signin(false); };
   }
@@ -372,15 +376,11 @@
   // ---- Breaking news: what pushes and what posts on its own (Amir, 2 Dec 2026) ----
   const ALERT_CH = ['bluesky', 'threads', 'x', 'igstory'];
   const VIDEO_CH = ['instagram', 'tiktok', 'youtube'];
-  let alOpen = false; // keep Settings open across refreshes
-  app.addEventListener('toggle', (ev) => { if (ev.target.matches?.('.alerts details')) alOpen = ev.target.open; }, true);
   const STATUS = { held: ['held', 'Waiting'], sending: ['sending', 'Posting…'], sent: ['sent', 'Posted'], cancelled: ['off', 'Cancelled'], dropped: ['off', 'Dropped'], capped: ['off', 'Over the daily limit'], failed: ['failed', 'Failed'] };
   const ago = (t) => { const m = Math.round((Date.now() - Date.parse(t)) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.floor(m / 60)} h ${m % 60} min ago`; };
   function alertsHtml() {
     if (!S.alerts) return '';
     const st = S.alerts.settings, items = S.alerts.items;
-    const ck = (path, on, label) => `<label><input type="checkbox" data-set="${path}" ${on ? 'checked' : ''}>${label}</label>`;
-    const num = (path, v, label) => `<label><input type="number" min="0" data-set="${path}" value="${esc(v)}">${label}</label>`;
     const rows = items.map((a) => {
       const [cls, word] = STATUS[a.status] || ['off', a.status];
       const left = Math.max(0, Math.ceil((Date.parse(a.dueAt) - Date.now()) / 60000));
@@ -399,26 +399,37 @@
     return `<section class="card alerts" aria-labelledby="alh">
       <h2 id="alh">Breaking news autopost <span class="chip ${st.autopost ? 'sent' : 'off'}">${st.autopost ? 'On' : 'Paused'}</span></h2>
       <p class="muted" style="margin:0">Every Breaking and Hot story that pushes also posts to ${where.length ? where.join(', ') : 'no connected channel yet'}, and the morning video to ${VIDEO_CH.filter((c) => st.video?.[c]).map((c) => NAMES[c]).join(', ').replace(/, ([^,]*)$/, ' and $1') || 'nowhere'}, after a ${st.holdMinutes}-minute hold. Cancel it here before then.</p>
-      ${st.unreadable ? '<p class="err" style="margin:0">The settings file on the server could not be read, so autopost is off. Check the settings below and save them to turn it back on.</p>' : ''}
+      ${st.unreadable ? '<p class="err" style="margin:0">The settings file on the server could not be read, so autopost is off. Check them in Settings and save them to turn it back on.</p>' : ''}
       <div class="actions"><button class="${st.autopost ? 'quiet' : ''}" data-al="pause">${st.autopost ? 'Pause autopost' : 'Turn autopost on'}</button></div>
       ${rows || '<p class="muted" style="margin:0">Nothing in the last 24 hours.</p>'}
       <p class="err" id="alerr" role="status"></p>
-      <details ${alOpen ? 'open' : ''}><summary>Settings</summary>
-        <div style="display:grid;gap:14px;margin-top:12px">
+      <p class="muted" style="margin:0">What pushes, what posts, the channels and the daily limits are in <button class="link" data-tab="settings">Settings</button>.</p>
+    </section>`;
+  }
+  /** Settings tab: what pushes and posts on its own, and the limits (Amir, 3 Dec 2026: "give settings and channels their own tab"). */
+  function alertSettingsHtml() {
+    if (!S.alerts) return '';
+    const st = S.alerts.settings;
+    const ck = (path, on, label) => `<label><input type="checkbox" data-set="${path}" ${on ? 'checked' : ''}>${label}</label>`;
+    const num = (path, v, label) => `<label><input type="number" min="0" data-set="${path}" value="${esc(v)}">${label}</label>`;
+    return `<section class="card alerts setform" aria-labelledby="seth">
+      <h2 id="seth">Autopost and push <span class="chip ${st.autopost ? 'sent' : 'off'}">${st.autopost ? 'On' : 'Paused'}</span></h2>
+      ${st.unreadable ? '<p class="err" style="margin:0">The settings file on the server could not be read, so autopost is off. Check the settings below and save them to turn it back on.</p>' : ''}
+        <div style="display:grid;gap:14px">
           <fieldset><legend>Push notifications</legend><div class="opts">${ck('breaking.push', st.breaking.push, 'Breaking')}${ck('hot.push', st.hot.push, 'Hot')}</div></fieldset>
           <fieldset><legend>Post on socials</legend><div class="opts">${ck('breaking.post', st.breaking.post, 'Breaking')}${ck('hot.post', st.hot.post, 'Hot')}</div></fieldset>
-          <fieldset><legend>Channels</legend><div class="opts">${ALERT_CH.map((c) => ck(`channels.${c}`, st.channels[c], NAMES[c] + (S.ready[c] ? '' : ' (not connected)'))).join('')}</div></fieldset>
+          <fieldset><legend>Post alerts to</legend><div class="opts">${ALERT_CH.map((c) => ck(`channels.${c}`, st.channels[c], NAMES[c] + (S.ready[c] ? '' : ' (not connected)'))).join('')}</div></fieldset>
           <fieldset><legend>Morning video, on its own</legend><div class="opts">${VIDEO_CH.map((c) => ck(`video.${c}`, st.video?.[c], NAMES[c] + (S.ready[c] ? '' : ' (not connected)'))).join('')}</div></fieldset>
           <fieldset><legend>Limits</legend><div class="grid2">
             ${num('holdMinutes', st.holdMinutes, 'min hold before posting')}
             ${num('gapMinutes', st.gapMinutes, 'min between posts (Breaking never waits)')}
             ${num('hot.maxPerDay', st.hot.maxPerDay, 'Hot posts a day at most')}
-            ${num('maxPerDay', st.maxPerDay, 'posts a day at most, all kinds')}
+            ${num('maxPerDay', st.maxPerDay, 'Hot posts a day at most, second cap (Breaking never counts)')}
             ${num('maxAgeMinutes', st.maxAgeMinutes, 'min: skip stories older than this')}
           </div></fieldset>
           <div class="actions"><button data-al="save">Save settings</button><span class="muted" id="almsg" role="status"></span></div>
+          <p class="err" id="alerr" role="status"></p>
         </div>
-      </details>
     </section>`;
   }
   // ---- Analytics: how many posts went out on each platform, per day (Toronto time) ----
@@ -464,7 +475,7 @@
   const SITE = 'https://inthelooplive.com';
   function siteHtml(x) {
     if (!x) return '';
-    if (!x.connected) return `<section class="card site" aria-labelledby="siteh"><h2 id="siteh">Site visitors</h2><p class="muted" style="margin:0">Connect <b>Site numbers</b> under Channels (a free Google service account) to see visitors, where they came from and what they do on the map, here.</p></section>`;
+    if (!x.connected) return `<section class="card site" aria-labelledby="siteh"><h2 id="siteh">Site visitors</h2><p class="muted" style="margin:0">Connect <b>Site numbers</b> in Settings → Channels (a free Google service account) to see visitors, where they came from and what they do on the map, here.</p></section>`;
     if (!x.week) return `<section class="card site" aria-labelledby="siteh"><h2 id="siteh">Site visitors</h2>${x.error ? `<p class="err">Could not read Google Analytics: ${esc(x.error)}</p>` : '<p class="muted">First read is on its way (a minute or two).</p>'}</section>`;
     const ch = (a, b) => { if (b === null || b === undefined) return ''; if (!b) return a ? '<em class="up">new</em>' : ''; const p = Math.round((a - b) / b * 100); return p ? `<em class="${p > 0 ? 'up' : 'down'}">${p > 0 ? '+' : ''}${p}% vs last week</em>` : '<em>same as last week</em>'; };
     const w = x.week, pv = x.prev || {};
@@ -523,7 +534,8 @@
     </section>`;
   }
 
-  let tab = 'posts'; try { if (localStorage.getItem('itl-studio-tab') === 'analytics') tab = 'analytics'; } catch {}
+  const TABS = ['posts', 'analytics', 'settings'];
+  let tab = 'posts'; try { const t = localStorage.getItem('itl-studio-tab'); if (TABS.includes(t)) tab = t; } catch {}
   function setTab(t, focus) {
     tab = t; try { localStorage.setItem('itl-studio-tab', t); } catch {}
     render(); if (focus) document.getElementById(`tab-${t}`)?.focus();
@@ -538,7 +550,7 @@
   });
   app.addEventListener('keydown', (ev) => {
     if (!ev.target.matches?.('[role=tab]') || !['ArrowLeft', 'ArrowRight'].includes(ev.key)) return;
-    setTab(tab === 'posts' ? 'analytics' : 'posts', true);
+    setTab(TABS[(TABS.indexOf(tab) + (ev.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length], true);
   });
 
   function readSettings() {
@@ -566,7 +578,7 @@
     else { b.disabled = false; const m = document.getElementById('alerr'); if (m) m.textContent = j?.error || 'That did not work.'; }
   });
   // Don't redraw while the settings are being changed.
-  app.addEventListener('focusin', (ev) => { if (ev.target.closest('.alerts details')) { clearTimeout(timer); timer = setTimeout(load, 120000); } });
+  app.addEventListener('focusin', (ev) => { if (ev.target.closest('.setform, [data-acct]')) { clearTimeout(timer); timer = setTimeout(load, 120000); } });
 
   app.addEventListener('input', (ev) => {
     const row = ev.target.closest('.ch'); if (!row) return;
@@ -622,7 +634,7 @@
       b.disabled = true; const label = b.textContent; b.textContent = 'Checking…';
       const j = await api('/studio/accounts', body).catch(() => null);
       b.disabled = false; b.textContent = label;
-      if (j?.ok) { for (const k of Object.keys(edits)) delete edits[k]; load(); document.getElementById('accts')?.setAttribute('open', ''); }
+      if (j?.ok) { for (const k of Object.keys(edits)) delete edits[k]; load(); }
       else document.getElementById('acctmsg').textContent = j?.error || 'Could not connect.';
     }
   });
