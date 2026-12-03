@@ -6,8 +6,8 @@
 // it, but higher nodes use a longer time window and only surface the top few
 // items per child. See docs/design/topic-tracking.md.
 
-import { anyTerm, compileMatcher, compileTerm, makeTopic } from './topic.js?v=5aad99bb2a';
-import { USA, WORLD } from './places.js?v=5aad99bb2a';
+import { anyTerm, compileMatcher, compileTerm, makeTopic } from './topic.js?v=76d6cd0fd3';
+import { USA, WORLD } from './places.js?v=76d6cd0fd3';
 
 // "@world" / "@usa" in `abroad` stand for the place lists in src/places.js.
 const PLACE_LISTS = { '@world': WORLD, '@usa': USA };
@@ -28,7 +28,7 @@ const compileHome = (term) => {
  * @property {string} id
  * @property {string} label
  * @property {string[]} parents
- * @property {import('./topic.js?v=5aad99bb2a').Topic|null} topic  own matching rules, null for pure categories
+ * @property {import('./topic.js?v=76d6cd0fd3').Topic|null} topic  own matching rules, null for pure categories
  * @property {Record<string,string[]>} lenses         lens name -> terms
  */
 

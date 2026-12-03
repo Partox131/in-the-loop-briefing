@@ -14,7 +14,7 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=5aad99bb2a';
+import { lengthFor, LIMITS } from './social-publish.js?v=76d6cd0fd3';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -32,13 +32,15 @@ export const DEFAULT_SETTINGS = {
   breaking: { push: true, post: true },
   hot: { push: true, post: true, maxPerDay: 6 },
   channels: { bluesky: true, threads: true, x: true },
-  // The morning video (the daily clip in the drafts) goes to TikTok and YouTube on
-  // its own after the same hold (Amir, 2 Dec 2026: "tiktok and youtube can be the morning one for now").
-  video: { tiktok: true, youtube: true },
+  // The morning video (the daily clip in the drafts) goes to Instagram (as a Reel),
+  // TikTok and YouTube on its own after the same hold (Amir, 2 Dec 2026: "tiktok and
+  // youtube can be the morning one for now"; Instagram added 3 Dec 2026 once its
+  // connection worked: "make sure instagram posts also upload automatically").
+  video: { instagram: true, tiktok: true, youtube: true },
 };
 
 /** Video channels the morning clip may go to on its own. */
-export const VIDEO_CHANNELS = ['tiktok', 'youtube'];
+export const VIDEO_CHANNELS = ['instagram', 'tiktok', 'youtube'];
 
 const int = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Math.round(Number(v)))) : d);
 const bool = (v, d) => (typeof v === 'boolean' ? v : d);
