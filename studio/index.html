@@ -316,7 +316,7 @@
         ${p.why ? `<p class="why">${esc(p.why)}</p>` : ''}
         ${p.video ? `<div class="video"><video controls playsinline preload="metadata" src="${esc(p.video)}"></video><a class="dl" href="${esc(p.video)}" download target="_blank" rel="noopener">Download the video</a></div>` : ''}
         ${rows}
-        ${allDone ? '' : cardHtml(p)}
+        ${allDone && ['sent', 'sending'].includes(sends.igstory?.status) ? '' : cardHtml(p)}
         <div class="actions">${skipped ? `<button class="quiet" data-act="unskip">Undo skip</button>` : `<button data-act="approve">Approve</button><button class="quiet" data-act="skip">Skip</button>`}</div>
         <div class="err" data-msg></div>
       </article>`;
@@ -370,7 +370,7 @@
   }
 
   // ---- Breaking news: what pushes and what posts on its own (Amir, 2 Dec 2026) ----
-  const ALERT_CH = ['bluesky', 'threads', 'x'];
+  const ALERT_CH = ['bluesky', 'threads', 'x', 'igstory'];
   const VIDEO_CH = ['instagram', 'tiktok', 'youtube'];
   let alOpen = false; // keep Settings open across refreshes
   app.addEventListener('toggle', (ev) => { if (ev.target.matches?.('.alerts details')) alOpen = ev.target.open; }, true);
