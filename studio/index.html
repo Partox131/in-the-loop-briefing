@@ -138,8 +138,8 @@
   const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   const API = ((LOCAL && new URLSearchParams(location.search).get('api')) || 'https://api.inthelooplive.com').replace(/\/$/, '');
   const KEY = 'itl-studio-token';
-  const NAMES = { bluesky: 'Bluesky', threads: 'Threads', x: 'X', instagram: 'Instagram Reels', tiktok: 'TikTok', youtube: 'YouTube Shorts' };
-  const LIMIT = { bluesky: 300, threads: 500, x: 280, instagram: 2200, tiktok: 2200, youtube: 5000 };
+  const NAMES = { bluesky: 'Bluesky', threads: 'Threads', x: 'X', instagram: 'Instagram Reels', igstory: 'Instagram Story', tiktok: 'TikTok', youtube: 'YouTube Shorts' };
+  const LIMIT = { bluesky: 300, threads: 500, x: 280, instagram: 2200, igstory: 0, tiktok: 2200, youtube: 5000 };
   const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('en', { granularity: 'grapheme' }) : null;
   const XL = [[0, 4351], [8192, 8205], [8208, 8223], [8242, 8247]];
   // X's own count: links 23, emoji 2, Latin 1, other symbols like • and € 2.
@@ -186,10 +186,18 @@
     if (p.video || !CARD_CH.some((c) => p.items[c])) return '';
     const c = cards[p.id];
     return `<details class="cardpick" data-cardpick="${esc(p.id)}" ${c ? 'open' : ''}><summary>Story card image${c?.story ? ' · attached' : ''}</summary>
-      <div class="cpbody"><p class="muted" style="margin:0">Adds the story's 9:16 card to Bluesky, Threads and X (in place of the link preview).</p>
+      <div class="cpbody"><p class="muted" style="margin:0">Adds the story's 9:16 card to Bluesky, Threads and X (in place of the link preview), and can post it as an Instagram Story.</p>
       <div class="cpsel">${c?.options ? cardSelect(c) : '<span class="muted">Loading today\'s stories…</span>'}</div>
       ${c?.src ? `<img src="${c.src}" alt="${esc(c.alt)}">` : ''}
+      ${c?.blob ? igStoryHtml(p, c) : ''}
       ${c?.err ? `<p class="err">${esc(c.err)}</p>` : ''}</div></details>`;
+  }
+  // The same card as an Instagram Story (Amir, 3 Dec 2026). Stories take no caption or link.
+  function igStoryHtml(p, c) {
+    const s = S.sends[p.id]?.igstory;
+    const locked = s && (s.status === 'sent' || s.status === 'sending');
+    return `<div class="chhead"><label><input type="checkbox" data-cardig ${c.ig && !locked ? 'checked' : ''} ${locked || !S.ready.igstory ? 'disabled' : ''}>Also post this card as an Instagram Story</label>${chip(s, S.ready.igstory)}</div>
+      ${s?.status === 'failed' ? `<div class="err">${esc(s.error || '')}. Tick it and approve again to retry.</div>` : ''}`;
   }
   const cardSelect = (c) => `<select data-card="story" aria-label="Story"><option value="">No image</option>${c.options.map((x) => `<option value="${esc(x.id)}" ${c.story === x.id ? 'selected' : ''}>${esc(x.label)}: ${esc(x.headline.slice(0, 80))}</option>`).join('')}</select>
       <select data-card="theme" aria-label="Colours"><option value="light" ${c.theme !== 'dark' ? 'selected' : ''}>Light</option><option value="dark" ${c.theme === 'dark' ? 'selected' : ''}>Dark</option></select>`;
@@ -216,7 +224,7 @@
   /** Upload the picked card (once) and return {url, alt} for the approve call, or null. */
   async function cardFor(id, items) {
     const c = cards[id];
-    if (!c?.blob || !CARD_CH.some((ch) => items[ch])) return null;
+    if (!c?.blob || !(CARD_CH.some((ch) => items[ch]) || items.igstory)) return null;
     if (!c.url) {
       const r = await fetch(API + '/studio/card', { method: 'POST', headers: { 'Content-Type': 'image/jpeg', Authorization: 'Bearer ' + token }, body: c.blob });
       const j = await r.json().catch(() => ({}));
@@ -419,7 +427,7 @@
     const shown = st.days.slice(0, 7);
     const used = Object.keys(NAMES).filter((c) => st.days.some((d) => d.channels[c]?.sent));
     const cols = used.length ? used : ['bluesky', 'threads', 'x'];
-    const short = { bluesky: 'Bluesky', threads: 'Threads', x: 'X', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
+    const short = { bluesky: 'Bluesky', threads: 'Threads', x: 'X', instagram: 'Instagram', igstory: 'IG Story', tiktok: 'TikTok', youtube: 'YouTube' };
     const day = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' });
     const cell = (v) => v.sent ? `<td>${v.sent}${v.auto ? `<small>${v.auto} auto</small>` : ''}</td>` : '<td class="zero">0</td>';
     const auto7 = shown.reduce((a, d) => a + d.auto, 0), failed7 = shown.reduce((a, d) => a + d.failed, 0);
@@ -572,6 +580,7 @@
   app.addEventListener('change', (ev) => {
     if (ev.target.dataset.f === 'on') ev.target.dispatchEvent(new Event('input', { bubbles: true }));
     const pick = ev.target.closest('[data-cardpick]');
+    if (pick && ev.target.hasAttribute('data-cardig')) { cards[pick.dataset.cardpick].ig = ev.target.checked; const b = pick.closest('article')?.querySelector('[data-act=approve]'); if (b) disarm(b); return; }
     if (pick && ev.target.dataset.card) { cards[pick.dataset.cardpick][ev.target.dataset.card] = ev.target.value; clearTimeout(timer); timer = setTimeout(load, 120000); makeCard(pick.dataset.cardpick); }
   });
   app.addEventListener('toggle', (ev) => { const d = ev.target; if (d.matches?.('[data-cardpick]') && d.open) openCardPick(d.dataset.cardpick); }, true);
@@ -584,6 +593,7 @@
     if (b.dataset.act === 'approve') {
       const id = card.dataset.id;
       const items = Object.fromEntries(Object.entries(edits[id] || {}).filter(([, e]) => e.on).map(([c, e]) => [c, { text: e.text, ...(c === 'x' && e.reply ? { reply: e.reply } : {}), ...(c === 'youtube' ? { title: e.title } : {}) }]));
+      if (cards[id]?.ig && cards[id].blob) items.igstory = { text: '' };
       const n = Object.keys(items).length;
       if (!n) { msg.textContent = 'Tick at least one channel.'; return; }
       if (!b.dataset.armed) { b.dataset.armed = '1'; b.classList.add('armed'); b.textContent = `Tap again to post to ${n} channel${n > 1 ? 's' : ''}`; setTimeout(() => disarm(b), 5000); return; }
@@ -593,7 +603,7 @@
         try { card = await cardFor(id, items); } catch (e) { msg.textContent = e.message; b.disabled = false; disarm(b); return; }
         const j = await api('/studio/approve', { postId: id, items, ...(card ? { card } : {}) });
         if (!j.ok) { msg.textContent = j.error; b.disabled = false; disarm(b); return; }
-        for (const c of j.started || []) delete edits[id][c];
+        for (const c of j.started || []) { if (c === 'igstory') { if (cards[id]) cards[id].ig = false; } else delete edits[id][c]; }
         S = j; render();
         const refused = Object.entries(j.refused || {});
         if (refused.length) document.querySelector(`article[data-id="${CSS.escape(id)}"] [data-msg]`).textContent = 'Not posted: ' + refused.map(([c, why]) => `${NAMES[c]} (${why})`).join('; ');
