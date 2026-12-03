@@ -3,12 +3,10 @@
 // notifications on or off. Our server sends them (scripts/push.js); the plan
 // is docs/research/push-notifications.md.
 //
-// Phase 1 (26 Nov 2026): the bell only shows after visiting the site once with
-// ?alerts=1 (remembered in this browser; ?alerts=0 hides it again), or when
-// the site is opened from the home screen, while Amir tries it. It never shows in demo mode or clip recordings.
-//
-// 26 Nov 2026: no daily cap or hour gap for now (server RULES.limits), so the
-// "At most N a day" picker is hidden; `max` is still sent for when it returns.
+// Open to everyone since 3 Dec 2026 (project review C5/D5, Amir: "do 1, 2 and
+// 3"); from 26 Nov it only showed after a visit with ?alerts=1 while Amir
+// tried it. It never shows in demo mode or clip recordings. The daily cap
+// (1, 3 or 5) and the hour between alerts are back on (server RULES.limits).
 //
 // Rules: permission is asked only when the reader presses "Turn on alerts".
 // On iPhone and iPad, web pages can only get alerts once added to the home
@@ -17,14 +15,12 @@
   if (window.customElements?.get('itl-alerts')) return;
   const API = 'https://api.inthelooplive.com/push';
   const KEY = 'itl-alerts';          // saved choices: {on, topics, max, quiet}
-  const BETA = 'itl-alerts-beta';    // phase 1 switch
   const q = new URLSearchParams(window.itlSearch ?? location.search);
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch {} },
   };
-  if (q.get('alerts') === '1') store.set(BETA, '1');
-  if (q.get('alerts') === '0') store.set(BETA, null);
+  store.set('itl-alerts-beta', null); // the old ?alerts=1 switch, no longer needed
 
   const TOPICS = [
     ['geopolitics', 'Geopolitics', 'All regions'],
@@ -46,9 +42,7 @@
   const ua = navigator.userAgent || '';
   const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const standalone = window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
-  // Phase 1: shown with ?alerts=1, and always in the site installed on a home
-  // screen (it has its own storage on iPhone, so it can't remember ?alerts=1).
-  const off = q.has('demo') || q.has('clip') || (store.get(BETA) !== '1' && !standalone);
+  const off = q.has('demo') || q.has('clip');
   const supported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 
   const css = `
@@ -155,7 +149,7 @@ itl-alerts[hidden]{display:none}
 <form>
 <fieldset><legend>Alert me about</legend>${TOPICS.map(box).join('')}</fieldset>
 <fieldset><legend>When</legend>
-<input type="hidden" name="max" value="${esc(s.max)}">
+<label><span>At most <select name="max" aria-label="Alerts a day at most">${[1, 3, 5].map((n) => `<option value="${n}"${Number(s.max) === n ? ' selected' : ''}>${n}</option>`).join('')}</select> a day<small>At least an hour apart; if more break at once, they come together</small></span></label>
 <label><input type="checkbox" name="quiet"${s.quiet ? ' checked' : ''}><span>Quiet at night<small>Nothing between 11 PM and 7 AM; one morning alert for what happened overnight</small></span></label>
 </fieldset>
 <div class="row"><button type="submit"${ui.busy ? ' disabled' : ''}>${s.on ? 'Save' : 'Turn on alerts'}</button>${s.on ? `<button type="button" class="plain" data-off${ui.busy ? ' disabled' : ''}>Turn off alerts</button>` : ''}<button type="button" class="plain" data-close>Close</button></div>
