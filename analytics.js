@@ -77,6 +77,10 @@
     try { u = new URL(a.href, location.href); } catch { return; }
     if (u.origin !== location.origin) {
       if (/^https?:$/.test(u.protocol)) window.itlTrack('source_click', { source_host: u.hostname.replace(/^www\./, ''), link_url: u.href.slice(0, 300) });
+    } else if (/^\/story\/[\w-]+\/?$/.test(u.pathname)) {
+      // A story's own page (/story/<key>/, since 3 Dec 2026): from the map's
+      // story panel, the briefing's "Last 24 hours" list or another page.
+      window.itlTrack('story_page_open', { story: u.pathname.split('/')[2], from_page: location.pathname.startsWith('/briefing') ? 'briefing' : location.pathname === '/' || location.pathname.endsWith('index.html') ? 'map' : 'page' });
     } else if (/briefing\.html$/.test(u.pathname)) {
       window.itlTrack(a.classList.contains('brieflink') ? 'briefing_open' : 'story_open', { node: u.searchParams.get('node') || '' });
     }
