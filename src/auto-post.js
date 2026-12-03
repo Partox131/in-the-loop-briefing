@@ -8,19 +8,24 @@
 // The push service (scripts/push.js) records every breaking or hot storyline in
 // push.db (`stories`). Studio reads that table every minute, picks what to post
 // under the settings below, holds each post for a few minutes so Amir can cancel
-// it, then publishes it to Bluesky, Threads and X (text channels only).
+// it, then publishes it to Bluesky, Threads and X, and its share card as an
+// Instagram Story (3 Dec 2026).
 // Both services read the same settings file (alert-settings.json): Studio edits
 // it, and push.js uses its `push` switches.
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=5ad50010ab';
+import { lengthFor, LIMITS } from './social-publish.js?v=fc3e139189';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
 
-/** The channels alerts may go to: text posts only (no Instagram, TikTok, YouTube). */
-export const ALERT_CHANNELS = ['bluesky', 'threads', 'x'];
+/**
+ * The channels alerts may go to: text posts, plus the story's share card as an
+ * Instagram Story (`igstory`, Amir, 3 Dec 2026), drawn on the server by
+ * src/card-render.js. No Instagram feed, TikTok or YouTube (they need video).
+ */
+export const ALERT_CHANNELS = ['bluesky', 'threads', 'x', 'igstory'];
 
 /** Defaults (2 Dec 2026). Amir tunes them himself in Studio's Alerts section. */
 export const DEFAULT_SETTINGS = {
@@ -31,7 +36,8 @@ export const DEFAULT_SETTINGS = {
   maxAgeMinutes: 60,       // only stories first seen alerting this recently
   breaking: { push: true, post: true },
   hot: { push: true, post: true, maxPerDay: 6 },
-  channels: { bluesky: true, threads: true, x: true },
+  // igstory off until Amir has tested Stories by hand and switches it on (3 Dec 2026: "I only want to do a test").
+  channels: { bluesky: true, threads: true, x: true, igstory: false },
   // The morning video (the daily clip in the drafts) goes to Instagram (as a Reel),
   // TikTok and YouTube on its own after the same hold (Amir, 2 Dec 2026: "tiktok and
   // youtube can be the morning one for now"; Instagram added 3 Dec 2026 once its
@@ -127,6 +133,7 @@ function fit(channel, s, n) {
  * Bluesky shows a card), {text, reply} for X (link in the reply: X buries links).
  */
 export function composeAlert(item, channel) {
+  if (channel === 'igstory') return { text: '' }; // the card alone: Stories take no caption
   const head = alertLabel(item);
   const by = reportedBy(item);
   const link = alertLink(item, channel);
