@@ -739,7 +739,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=a1942bcb42').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=ea907c469e').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -753,14 +753,14 @@
       capital: 'Washington', model: 'capitol', modelAt: [-98, 38.2],
       blurb: "Its own map: Washington's arenas on their real buildings, the elections and the states.",
       homeSmall: 'Washington, the elections and the states. Pick a bubble to zoom in.',
-      homeSub: 'Washington, the elections and the states, from tracked voices and outlets across the spectrum. Bubble size is posts and articles; colour is where the main stories stand; a moving line joins two places that share a story. Zoom into Washington to see each arena on its real building.',
+      homeSub: 'Washington, the elections and the states, from tracked voices and outlets across the spectrum. Bubble size is posts and articles; colour is where its top story stands; a moving line joins two places that share a story. Zoom into Washington to see each arena on its real building.',
     },
     ca: {
       node: 'ca-politics', home: 'canada', homeLabel: 'Canada', label: 'Canadian politics', short: 'Canada', country: 'Canada',
       capital: 'Ottawa', model: 'peace-tower', modelAt: [-106, 63],
       blurb: 'Its own map: Ottawa\'s arenas along Wellington Street, the provinces, the polls, and Canada and the US.',
       homeSmall: 'Ottawa, the provinces, the polls, and Canada and the US. Pick a bubble to zoom in.',
-      homeSub: 'Ottawa, the provinces, the polls, and Canada and the US, from tracked voices and outlets across the spectrum, in English for now. Bubble size is posts and articles; colour is where the main stories stand; a moving line joins two places that share a story. Zoom into Ottawa to see each arena on its real building.',
+      homeSub: 'Ottawa, the provinces, the polls, and Canada and the US, from tracked voices and outlets across the spectrum, in English for now. Bubble size is posts and articles; colour is where its top story stands; a moving line joins two places that share a story. Zoom into Ottawa to see each arena on its real building.',
     },
   };
   // The segment on screen. The page switches segments in place (no reload),
@@ -852,7 +852,7 @@
   // One status and count per story, the same words everywhere (UI review S1; storyFacts in src/live.js).
   const factsLine = (x) => state.api?.live?.facts?.(x).line || '';
   const storyStatus = (x) => (x.status === 'claimed' ? claimText(x) : STATUS[x.status] || x.status);
-  const COLOR = { corroborated: 'var(--confirmed)', reported: 'var(--reported-dot)', disputed: 'var(--disputed)', quiet: 'var(--muted)' };
+  const COLOR = { corroborated: 'var(--confirmed)', reported: 'var(--reported-dot)', claimed: 'var(--muted)', disputed: 'var(--disputed)', quiet: 'var(--muted)' };
   // Source tally (Amir, 30 Nov 2026, from the Inspora review): one square per
   // independent source in the order they reported; dashed = a side's claim,
   // grey = a voice that doesn't count. `tally` comes from src/live.js tallyOf.
@@ -1781,7 +1781,7 @@
         <div><strong>${a.pace == null ? '–' : `${a.pace}×`}</strong>${a.pace == null ? 'no earlier posts' : 'its usual pace'}</div>
         <div><strong>${a.voices}</strong>${a.voices === 1 ? 'outlet' : 'outlets'}</div>
       </div>
-      <div class="row" style="margin-bottom:8px"><span class="chip c-${st}">${esc(STATUS[st])}</span><span>overall, by share of posts</span></div>
+      <div class="row" style="margin-bottom:8px"><span class="chip c-${st}">${esc(STATUS[st])}</span><span>its top story</span></div>
       ${steps(a.track)}
       ${stories}
       ${a.topic ? `<button class="btn" data-view="${esc(a.id)}">See its ${plural(a.stories, 'story')}${NAT ? '' : ' on the map'}</button>` : `<a class="btn" href="briefing.html?node=${encodeURIComponent(a.id)}&since=24h${state.demo ? '&demo=1' : ''}">Open the story</a>`}
@@ -2076,9 +2076,10 @@
   function keyItems() {
     const ring = (c) => `<i class="sw" style="background:none;border:2px solid ${c}"></i>`;
     return [
-      ['<i class="sw c-corroborated"></i>', 'Mostly confirmed'],
-      ['<i class="sw c-reported"></i>', 'Mostly reported once'],
-      ['<i class="sw c-disputed"></i>', 'Sources disagree'],
+      ['<i class="sw c-corroborated"></i>', 'Top story confirmed'],
+      ['<i class="sw c-reported"></i>', 'Top story reported once'],
+      ['<i class="sw c-disputed"></i>', 'Top story: sources disagree'],
+      ['<i class="sw" style="background:var(--muted)"></i>', 'Top story: one side\'s claim'],
       ['<i class="sw c-quiet" style="background:none;border:2px dashed var(--muted)"></i>', 'Quiet'],
       [ring('color-mix(in srgb, var(--muted) 60%, transparent)'), 'Pulsing ring: at least 1.5× its usual pace'],
       [ring('var(--breaking)'), 'Breaking: a new event, 2+ sources within 30 min'],
@@ -2712,7 +2713,7 @@
           <itl-alerts></itl-alerts>
         </header>
         <div class="bar">
-          <div class="vh"><h1>${world ? (NAT ? `What's moving in ${esc(SEG.label)}` : "What's moving around the world") : topic ? esc(topic.label) : `What's moving in ${d.node.id === 'middle-east' ? 'the ' : ''}${esc(d.node.label)}`}</h1><p class="sub">${NAT ? (world ? esc(SEG.homeSub) : `${sub} Colour is where the main stories stand; a moving line joins two that share a story. ${how}`) : world ? `One bubble per tracked region: ${esc(regions().map((r) => r.label).join(', '))}. Click a bubble to zoom in. More regions come with more voices and keywords.` : `${sub} Bubble size is posts and articles; colour is where the main stories stand. ${how}`}</p></div>
+          <div class="vh"><h1>${world ? (NAT ? `What's moving in ${esc(SEG.label)}` : "What's moving around the world") : topic ? esc(topic.label) : `What's moving in ${d.node.id === 'middle-east' ? 'the ' : ''}${esc(d.node.label)}`}</h1><p class="sub">${NAT ? (world ? esc(SEG.homeSub) : `${sub} Colour is where its top story stands; a moving line joins two that share a story. ${how}`) : world ? `One bubble per tracked region: ${esc(regions().map((r) => r.label).join(', '))}. Click a bubble to zoom in. More regions come with more voices and keywords.` : `${sub} Bubble size is posts and articles; colour is where its top story stands. ${how}`}</p></div>
         </div>
         <div class="controls rows">
           ${parts.controls.replace(/<nav class="seg segswitch"[\s\S]*?<\/nav>/, '')}
