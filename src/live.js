@@ -6,13 +6,13 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=a1942bcb42';
-import { KEEP_PER_VOICE } from './snapshot.js?v=a1942bcb42';
-import { rankPosts } from './rank.js?v=a1942bcb42';
-import { buildStorylines } from './storylines.js?v=a1942bcb42';
-import { byDid, voicesFor } from './voices.js?v=a1942bcb42';
-import { servedSegment, viewOf, windowKey } from './views.js?v=a1942bcb42';
-import { conflictOfNode, roleOf } from './credibility.js?v=a1942bcb42';
+import { buildBrief } from './brief.js?v=ea907c469e';
+import { KEEP_PER_VOICE } from './snapshot.js?v=ea907c469e';
+import { rankPosts } from './rank.js?v=ea907c469e';
+import { buildStorylines } from './storylines.js?v=ea907c469e';
+import { byDid, voicesFor } from './voices.js?v=ea907c469e';
+import { servedSegment, viewOf, windowKey } from './views.js?v=ea907c469e';
+import { conflictOfNode, roleOf } from './credibility.js?v=ea907c469e';
 
 const HOUR = 3_600_000;
 
@@ -115,14 +115,15 @@ export function trail(h, id) {
   return out[0] && h.get(out[0].id).map ? out : [];
 }
 
-/** Mostly confirmed, mostly single-source, or contested: by share of posts. */
-export function overallStatus(stories) {
-  const total = stories.reduce((s, x) => s + x.posts.length, 0);
-  if (!total) return 'quiet';
-  const share = (...st) => stories.filter((x) => st.includes(x.status)).reduce((s, x) => s + x.posts.length, 0) / total;
-  if (share('disputed') >= 0.3) return 'disputed';
-  if (share('corroborated', 'official') >= 0.5) return 'corroborated';
-  return 'reported';
+/**
+ * Bubble colour (UI review S3, Amir 3 Dec 2026: "Colour by the top story"):
+ * the status of the place's biggest story, so green means its main story is
+ * confirmed. Official counts as confirmed; a one-sided claim stays 'claimed'.
+ */
+export function topStatus(stories) {
+  const top = stories[0];
+  if (!top) return 'quiet';
+  return top.status === 'official' ? 'corroborated' : top.status || 'reported';
 }
 
 function postLine(p, h) {
@@ -150,7 +151,7 @@ function postLine(p, h) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=a1942bcb42').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=ea907c469e').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -216,7 +217,7 @@ export function liveView({ posts, hierarchy: h, node, now, windowHours = 1, look
       usualPerHour: Math.round(usual * 10) / 10,
       // null when there's no history to compare with
       pace: usual > 0 ? Math.round((perHour / usual) * 10) / 10 : null,
-      status: overallStatus(stories),
+      status: topStatus(stories),
       voices: new Set(recent.filter((p) => p.voice).map((p) => p.voice.affiliation)).size,
       latest: recent.length ? recent.map((p) => p.createdAt).sort().at(-1) : null,
       // Cities this story spans, with how many of its posts name each one.
@@ -731,8 +732,9 @@ export function worldView({ posts, hierarchy: h, node, now, windowHours = 1, loo
     const count = v.areas.reduce((s, a) => s + a.count, 0);
     const perHour = v.areas.reduce((s, a) => s + a.perHour, 0);
     const usual = v.areas.reduce((s, a) => s + a.usualPerHour, 0);
-    const share = (st) => v.areas.filter((a) => a.status === st).reduce((s, a) => s + a.count, 0) / Math.max(count, 1);
-    const status = !count ? 'quiet' : share('disputed') >= 0.3 ? 'disputed' : share('corroborated') >= 0.5 ? 'corroborated' : 'reported';
+    // a region takes the colour of its busiest place's top story (S3)
+    const busiest = v.areas.filter((a) => a.count && a.status !== 'quiet').sort((a, b) => b.count - a.count)[0];
+    const status = !count ? 'quiet' : busiest ? busiest.status : 'reported';
     return {
       id,
       region: true,
@@ -809,9 +811,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=a1942bcb42').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=a1942bcb42').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=a1942bcb42').Voice[]} o.voices
+ * @param {import('./bsky.js?v=ea907c469e').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=ea907c469e').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=ea907c469e').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null }) {
