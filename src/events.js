@@ -31,6 +31,14 @@
 //   Ship transits   IMF PortWatch (IMF data terms: free reuse with credit):
 //                   ships a day through Hormuz, Bab el-Mandeb, Suez and other
 //                   straits, about 3 days behind, against a year earlier.
+//   Airspace        EASA Conflict Zone Information Bulletins (EU Aviation
+//   warnings        Safety Agency; reproduction allowed with the source
+//                   acknowledged): the countries whose airspace the EU warns
+//                   airlines about. A new or withdrawn bulletin is a change,
+//                   like travel advice (3 Dec 2026, Amir, weekly source discovery).
+//   Air raid        alerts.in.ua (volunteer-run, official sources; free token,
+//   alerts          our server proxies it): when each Ukrainian oblast had an
+//                   air raid alert. Read every 3 minutes by the worker.
 //
 // Parsing and matching only, so the same code runs on the server
 // (scripts/events.js writes events.json) and in the pages, with no network.
@@ -604,6 +612,112 @@ export function ucdpMonthly(rows) {
   return { regions: sorted(regions), countries: sorted(countries) };
 }
 
+// ------------------------------------------------------------ EASA airspace
+
+const EASA_NAMES = { "Democratic People's Republic of Korea": 'North Korea', 'Republic of Korea': 'South Korea', 'Russian Federation': 'Russia', UAE: 'United Arab Emirates' };
+const unHtml = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&#0?39;|&apos;/g, "'").replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+
+/**
+ * EASA's conflict zone list (easa.europa.eu/en/domains/air-operations/czibs,
+ * "Download JSON"): every bulletin, active or withdrawn, with our country
+ * names for the countries it covers.
+ * @returns {{ id: string, name: string, active: boolean, countries: string[], issued: string|null, updated: string|null, validUntil: string, url: string }[]}
+ */
+export function parseCzibs(doc) {
+  const known = new Set(COUNTRIES.map((c) => c.name));
+  const out = [];
+  for (const z of doc?.conflict_zones || []) {
+    const id = String(z.Nid || '').trim();
+    if (!/^\d+$/.test(id)) continue;
+    const countries = unHtml(z.country).split(/\s*,\s*/).map((c) => EASA_NAMES[c] || c).filter((c) => known.has(c));
+    const upd = String(z.updated || '').match(/datetime="([^"]+)"/)?.[1] || unHtml(z.updated);
+    const iso = (v) => { const t = Date.parse(v); return Number.isFinite(t) ? new Date(t).toISOString() : null; };
+    out.push({ id, name: unHtml(z.name), active: /^active$/i.test(String(z.status || '').trim()), countries, issued: iso(z.issued_date), updated: iso(upd), validUntil: unHtml(z.valid_until_date), url: `https://www.easa.europa.eu/en/node/${id}` });
+  }
+  return out;
+}
+
+/**
+ * New and withdrawn bulletins since the last list, as travel-advice-style
+ * changes ({ country, by: 'EASA', raised, at, url, text }), one per country.
+ * Revisions of a bulletin that stays active are not changes (EASA renews them
+ * all every few months). The first list (no earlier one) gives none.
+ */
+export function czibChanges(before, after, { now = new Date() } = {}) {
+  if (!before?.length) return [];
+  const old = new Map(before.map((z) => [z.id, z]));
+  const out = [];
+  for (const z of after) {
+    const was = old.get(z.id);
+    const opened = z.active && !was?.active, closed = !z.active && was?.active;
+    if (!opened && !closed) continue;
+    const at = z.updated && Math.abs(Date.parse(z.updated) - now.getTime()) < 3 * 24 * HOUR ? z.updated : now.toISOString();
+    for (const country of z.countries) {
+      out.push({ country, by: 'EASA', raised: opened, at, url: z.url, text: opened ? `EU aviation safety agency warned airlines about ${country}'s airspace` : `EU aviation safety agency withdrew its warning on ${country}'s airspace` });
+    }
+  }
+  return out;
+}
+
+/** Countries with an active EASA bulletin: { country: url }. */
+export const czibActive = (list = []) => Object.fromEntries(list.filter((z) => z.active).flatMap((z) => z.countries.map((c) => [c, z.url])));
+
+// ------------------------------------------------------------ Ukraine air raid alerts
+
+/** Oblasts by alerts.in.ua location uid, with words that name them in English text. */
+export const UA_OBLASTS = {
+  3: ['Khmelnytskyi Oblast', ['khmelnytskyi']], 4: ['Vinnytsia Oblast', ['vinnytsia']], 5: ['Rivne Oblast', ['rivne']], 8: ['Volyn Oblast', ['volyn', 'lutsk']],
+  9: ['Dnipropetrovsk Oblast', ['dnipropetrovsk', 'dnipro', 'kryvyi rih', 'nikopol', 'pavlohrad']], 10: ['Zhytomyr Oblast', ['zhytomyr']], 11: ['Zakarpattia Oblast', ['zakarpattia', 'uzhhorod']],
+  12: ['Zaporizhzhia Oblast', ['zaporizhzhia', 'zaporizhia']], 13: ['Ivano-Frankivsk Oblast', ['ivano-frankivsk', 'burshtyn']], 14: ['Kyiv Oblast', ['kyiv oblast', 'kyiv region', 'bila tserkva', 'brovary', 'boryspil']],
+  15: ['Kirovohrad Oblast', ['kirovohrad', 'kropyvnytskyi']], 16: ['Luhansk Oblast', ['luhansk']], 17: ['Mykolaiv Oblast', ['mykolaiv']], 18: ['Odesa Oblast', ['odesa', 'odessa', 'izmail', 'chornomorsk']],
+  19: ['Poltava Oblast', ['poltava', 'kremenchuk']], 20: ['Sumy Oblast', ['sumy', 'shostka', 'okhtyrka']], 21: ['Ternopil Oblast', ['ternopil']], 22: ['Kharkiv Oblast', ['kharkiv', 'kupiansk', 'izium', 'chuhuiv']],
+  23: ['Kherson Oblast', ['kherson']], 24: ['Cherkasy Oblast', ['cherkasy']], 25: ['Chernihiv Oblast', ['chernihiv']], 26: ['Chernivtsi Oblast', ['chernivtsi']], 27: ['Lviv Oblast', ['lviv']],
+  28: ['Donetsk Oblast', ['donetsk', 'kramatorsk', 'sloviansk', 'pokrovsk', 'kostiantynivka']], 29: ['Crimea', ['crimea']], 30: ['Sevastopol', ['sevastopol']], 31: ['Kyiv City', ['kyiv']],
+};
+
+/**
+ * alerts.in.ua /v1/alerts/active.json: the oblasts with an alert now, one row
+ * each: { uid, name, start, whole (the whole oblast, not only some districts), types }.
+ */
+export function parseUaAlerts(doc) {
+  const by = new Map();
+  for (const a of doc?.alerts || []) {
+    const uid = Number(a.location_oblast_uid || (a.location_type === 'oblast' ? a.location_uid : 0));
+    if (!UA_OBLASTS[uid] || a.finished_at) continue;
+    const start = Date.parse(a.started_at);
+    if (!Number.isFinite(start)) continue;
+    const row = by.get(uid) || { uid, name: UA_OBLASTS[uid][0], start: new Date(start).toISOString(), whole: false, types: [] };
+    if (start < Date.parse(row.start)) row.start = new Date(start).toISOString();
+    if (a.location_type === 'oblast' || String(a.location_uid) === String(uid)) row.whole = true;
+    if (a.alert_type && !row.types.includes(a.alert_type)) row.types.push(a.alert_type);
+    by.set(uid, row);
+  }
+  return [...by.values()].sort((p, q) => p.uid - q.uid);
+}
+
+/**
+ * Keep alert episodes per oblast ({ uid, name, start, end, whole, types }):
+ * one opens when an oblast first shows an alert and closes (end = now) when a
+ * later read no longer has it. Closed ones are kept `hours` after they end.
+ */
+export function updateUaAlerts(list = [], current = [], { now = new Date(), hours = 48 } = {}) {
+  const live = new Map(current.map((c) => [c.uid, c]));
+  const out = [];
+  for (const e of list) {
+    if (e.end) {
+      if (now - Date.parse(e.end) <= hours * HOUR) out.push(e);
+      continue;
+    }
+    const c = live.get(e.uid);
+    if (c) {
+      out.push({ ...e, whole: e.whole || c.whole, types: [...new Set([...(e.types || []), ...c.types])] });
+      live.delete(e.uid);
+    } else out.push({ ...e, end: now.toISOString() });
+  }
+  for (const c of live.values()) out.push({ ...c, end: null });
+  return out.sort((p, q) => Date.parse(q.start) - Date.parse(p.start));
+}
+
 // --------------------------------------------------------------- story matching
 
 const STRIKE = /\b(strikes?|struck|drones?|missiles?|explosions?|blasts?|fires?|ablaze|burn(?:s|ing|ed)?|attack(?:s|ed)?|hit|shelling|bomb(?:s|ed|ing)?|refinery|depot)\b/i;
@@ -716,7 +830,7 @@ export function evidenceFor(story, events, gazetteer = []) {
     const names = new Set(countriesIn(text).map((c) => c.name));
     for (const ch of events.changes) {
       const t = Date.parse(ch.at);
-      if (names.has(ch.country) && Math.abs(t - t0) <= 12 * HOUR) out.push({ kind: 'advice', at: ch.at, text: ch.text, source: ch.by === 'US' ? 'U.S. Department of State' : 'UK Foreign Office', url: ch.url, raised: ch.raised });
+      if (names.has(ch.country) && Math.abs(t - t0) <= 12 * HOUR) out.push({ kind: 'advice', at: ch.at, text: ch.text, source: ch.by === 'US' ? 'U.S. Department of State' : ch.by === 'EASA' ? 'EASA' : 'UK Foreign Office', url: ch.url, raised: ch.raised });
     }
   }
   const t1 = Date.parse(story.lastSeen) || t0;
@@ -745,6 +859,16 @@ export function evidenceFor(story, events, gazetteer = []) {
       out.push({ kind: 'air', at: o.start, country: o.country, text: `Planes seen over ${o.country} fell to ${o.low} from a usual ${o.usual} at that hour, from ${hhmm(o.start)}${fresh ? `, ${agoText(st - t0)} the first report` : ''}`, source: 'adsb.lol (ODbL)', url: p ? `https://adsb.lol/?lat=${p.lat}&lon=${p.lon}&zoom=7` : 'https://adsb.lol/' });
       break;
     }
+  }
+  if (events.uaAlerts?.episodes?.length && STRIKE.test(text) && /\b(ukraine|ukrainian|russian|russia)\b/i.test(text)) {
+    const t = ` ${text.toLowerCase()} `;
+    // "Kyiv" alone is the city; "Kyiv Oblast" or "Kyiv region" is the oblast around it.
+    const city = t.replace(/kyiv\s+(oblast|region)/g, ' ');
+    const oblast = Object.entries(UA_OBLASTS).filter(([uid, [, words]]) => (uid === '31' ? /\bkyiv\b/.test(city) : words.some((w) => new RegExp(`\\b${escRe(w)}\\b`).test(t)))).map(([uid]) => Number(uid));
+    const e = events.uaAlerts.episodes
+      .filter((x) => oblast.includes(x.uid) && Date.parse(x.start) >= t0 - 6 * HOUR && Date.parse(x.start) <= t0 + 2 * HOUR)
+      .sort((p, q) => Math.abs(Date.parse(p.start) - t0) - Math.abs(Date.parse(q.start) - t0))[0];
+    if (e) out.push({ kind: 'alert', at: e.start, text: `Air raid alert in ${e.name}${e.whole ? '' : ' (parts)'} from ${hhmm(e.start)}${e.end ? ` to ${hhmm(e.end)}` : ', still on'}, ${agoText(Date.parse(e.start) - t0)} the first report`, source: 'alerts.in.ua', url: 'https://alerts.in.ua/en' });
   }
   if (events.transits) {
     for (const c of CHOKEPOINTS) {

@@ -739,7 +739,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=ea907c469e').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=5aad99bb2a').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -1677,12 +1677,22 @@
       rows.push(['Ships a day', straits.map(([, x]) => `<span${x.change != null && x.change <= -25 ? ' class="down"' : ''}>${esc(x.short)} ${esc(String(Math.round(x.perDay)))}${x.yearAgo != null ? ` <span class="muted">(${esc(String(Math.round(x.yearAgo)))} a year ago)</span>` : ''}</span>`).join(' · ') + ` <span class="muted">· week to ${esc(dateText(straits[0][1].latest))}</span>`]);
       credits.push('Ships: Source: International Monetary Fund, PortWatch, about 3 days behind');
     }
+    const warned = names.filter((n) => ev.airspaceWarnings?.[n]);
+    if (ev.airspaceWarnings) {
+      rows.push(['EU airspace warnings', warned.length ? warned.map((n) => `<a href="${safeUrl(ev.airspaceWarnings[n])}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ') : 'None for this region']);
+      credits.push('Airspace: EASA conflict zone bulletins, warnings to European airlines');
+    }
+    if (regionId === 'eastern-europe' && ev.uaAlerts?.at) {
+      const on = (ev.uaAlerts.episodes || []).filter((e) => !e.end);
+      rows.push(['Air raid alerts in Ukraine', `${on.length ? `${on.length} of 27 oblasts: ${on.slice(0, 6).map((e) => esc(e.name.replace(/ Oblast$/, ''))).join(', ')}${on.length > 6 ? '…' : ''}` : 'None'} <span class="muted">· ${esc(ago(ev.uaAlerts.at))}</span>`]);
+      credits.push('Alerts: alerts.in.ua, from official Ukrainian sources');
+    }
     if (!rows.length) return '';
     return `<h3>Live signals</h3><dl class="sig">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>
       <p class="fine" style="margin-bottom:12px">Measurements, not news: they show that something changed, not why. ${esc(credits.join('. '))}.</p>`;
   }
   // A short list of what the event data says about one story.
-  const EV_ICON = { fire: '🛰', quake: '〰', ship: '⚓', advice: '⚠', internet: '🌐', air: '✈', transit: '🚢' };
+  const EV_ICON = { fire: '🛰', quake: '〰', ship: '⚓', advice: '⚠', internet: '🌐', air: '✈', transit: '🚢', alert: '🚨' };
   const evidenceList = (s) => (s.evidence?.length ? `<div class="ev">${s.evidence.map((e) => `<a class="k-${esc(e.kind)}" href="${safeUrl(e.url)}" target="_blank" rel="noopener">${EV_ICON[e.kind] || '⚠'} ${esc(e.text)} <small>· ${esc(e.source)}</small></a>`).join('')}</div>` : '');
 
   function background() {

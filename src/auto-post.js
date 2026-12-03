@@ -14,7 +14,7 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=ea907c469e';
+import { lengthFor, LIMITS } from './social-publish.js?v=5aad99bb2a';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
