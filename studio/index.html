@@ -112,6 +112,18 @@
   .kpis div { display: grid; }
   .kpis strong { font: 800 24px/1.1 var(--display); font-variant-numeric: tabular-nums; }
   .kpis span { color: var(--muted); font-size: 13px; }
+  /* Analytics: the site's GA4 numbers */
+  .kpis em { font-style: normal; font-size: 12px; color: var(--muted); }
+  .kpis em.up { color: var(--ok); } .kpis em.down { color: var(--bad); }
+  .bars { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .bars i { display: block; height: 10px; border-radius: 5px; background: var(--loop); min-width: 2px; }
+  .cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .cols2 h3, .site h3 { margin: 4px 0 6px; font: 700 16px var(--display); }
+  .cols2 ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; overflow-wrap: anywhere; }
+  .cols2 a { color: var(--loop); }
+  .site .stats th:first-child { white-space: normal; min-width: 9em; }
+  .note { background: var(--warn-bg); color: var(--warn); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+  .note code { font-size: 13px; }
   fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
   legend { font-weight: 700; padding: 0; margin-bottom: 4px; }
 </style>
@@ -338,6 +350,11 @@
           <p>A free API key reads the views, likes and comments on our Shorts: Google Cloud console → APIs &amp; Services → enable "YouTube Data API v3" → Credentials → Create API key (restrict it to that API). Free up to 10,000 units a day; we use a handful.</p>
           <input type="password" data-k="apiKey" placeholder="YouTube API key" autocomplete="off">
           <div class="row"><button data-connect>Connect</button>${a.youtubeApi?.connected ? '<button class="quiet" data-remove>Disconnect</button>' : ''}</div></div>
+        <div class="acct" data-acct="ga"><div class="row"><strong>Site numbers</strong> <span class="muted">(Google Analytics, Analytics tab only)</span>${st(a.ga || { connected: false })}</div>
+          <p>A free Google service account reads our GA4 numbers. Google Cloud console → APIs &amp; Services → enable "Google Analytics Data API" → Credentials → Create credentials → Service account → its Keys tab → Add key → JSON (a file downloads). In GA4: Admin → Property access management → + → add the account's email as <b>Viewer</b>. Paste the whole file and the property ID (Admin → Property details, a number, not the G- ID).</p>
+          <textarea data-k="key" placeholder='Service account key: the whole .json file, starting with {"type": "service_account"' autocomplete="off" spellcheck="false" style="min-height:72px"></textarea>
+          <input type="text" data-k="propertyId" placeholder="GA4 property ID, e.g. 412345678" autocomplete="off" inputmode="numeric">
+          <div class="row"><button data-connect>Connect</button>${a.ga?.connected ? '<button class="quiet" data-remove>Disconnect</button>' : ''}</div></div>
         <p class="err" id="acctmsg"></p>
       </details>`}
       </div>`;
@@ -405,7 +422,7 @@
     const day = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' });
     const cell = (v) => v.sent ? `<td>${v.sent}${v.auto ? `<small>${v.auto} auto</small>` : ''}</td>` : '<td class="zero">0</td>';
     const auto7 = shown.reduce((a, d) => a + d.auto, 0), failed7 = shown.reduce((a, d) => a + d.failed, 0);
-    return `<section class="card" aria-labelledby="posth"><h2 id="posth">Posts per day</h2>
+    return `${subscribersHtml(st.subscribers)}${siteHtml(st.site)}<section class="card" aria-labelledby="posth"><h2 id="posth">Posts per day</h2>
       <div class="kpis"><div><strong>${shown[0]?.total || 0}</strong><span>posts today</span></div><div><strong>${st.last7}</strong><span>last 7 days</span></div><div><strong>${auto7}</strong><span>automatic (7 days)</span></div>${failed7 ? `<div><strong>${failed7}</strong><span>failed (7 days)</span></div>` : ''}</div>
       <div class="stats"><table aria-label="Posts per platform per day">
         <thead><tr><th scope="col">Day</th>${cols.map((c) => `<th scope="col">${short[c]}</th>`).join('')}<th scope="col">Total</th></tr></thead>
@@ -414,6 +431,65 @@
       <p class="muted" style="margin:0">Posts that went out, per day, Toronto time. "auto" means autopost or the morning video.</p>
     </section>
     ${engagementHtml(st.engagement)}`;
+  }
+
+  // ---- Email sign-ups (Amir, 3 Dec 2026): totals and by day, counts only ----
+  function subscribersHtml(e) {
+    const head = '<section class="card" aria-labelledby="subh"><h2 id="subh">Email sign-ups</h2>';
+    if (!e) return `${head}<p class="muted" style="margin:0">No sign-up list on this server yet.</p></section>`;
+    if (e.error) return `${head}<p class="err" style="margin:0">${esc(e.error)}</p></section>`;
+    const day = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' });
+    const n = (v) => v ? `<td>${v}</td>` : '<td class="zero">0</td>';
+    return `${head}
+      <div class="kpis"><div><strong>${e.total}</strong><span>on the list now</span></div><div><strong>${e.last7.subscribed}</strong><span>signed up (7 days)</span></div><div><strong>${e.unsubscribedEver}</strong><span>unsubscribed (all time)</span></div><div><strong>${e.signedUpEver}</strong><span>signed up (all time)</span></div></div>
+      <div class="stats"><table aria-label="Email sign-ups and unsubscribes per day">
+        <thead><tr><th scope="col">Day</th><th scope="col">Signed up</th><th scope="col">Unsubscribed</th></tr></thead>
+        <tbody>${e.days.map((d) => `<tr><th scope="row" style="font-weight:600">${day(d.date)}</th>${n(d.subscribed)}${n(d.unsubscribed)}</tr>`).join('')}</tbody>
+      </table></div>
+      <p class="muted" style="margin:0">Toronto time. Unsubscribed includes addresses removed on the privacy page. ${e.confirmed ? `${e.confirmed} confirmed, ${e.pending} waiting to confirm.` : 'Nobody is confirmed yet because no email has been sent.'} Addresses are not shown here.</p>
+    </section>`;
+  }
+
+  // ---- The site's own numbers from Google Analytics (scripts/ga.js, read every 3 hours) ----
+  const nice = (id) => String(id || '').replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
+  const SITE = 'https://inthelooplive.com';
+  function siteHtml(x) {
+    if (!x) return '';
+    if (!x.connected) return `<section class="card site" aria-labelledby="siteh"><h2 id="siteh">Site visitors</h2><p class="muted" style="margin:0">Connect <b>Site numbers</b> under Channels (a free Google service account) to see visitors, where they came from and what they do on the map, here.</p></section>`;
+    if (!x.week) return `<section class="card site" aria-labelledby="siteh"><h2 id="siteh">Site visitors</h2>${x.error ? `<p class="err">Could not read Google Analytics: ${esc(x.error)}</p>` : '<p class="muted">First read is on its way (a minute or two).</p>'}</section>`;
+    const ch = (a, b) => { if (b === null || b === undefined) return ''; if (!b) return a ? '<em class="up">new</em>' : ''; const p = Math.round((a - b) / b * 100); return p ? `<em class="${p > 0 ? 'up' : 'down'}">${p > 0 ? '+' : ''}${p}% vs last week</em>` : '<em>same as last week</em>'; };
+    const w = x.week, pv = x.prev || {};
+    const kpi = (v, label, prev) => `<div><strong>${fmt(v)}</strong><span>${label}</span>${ch(v, prev)}</div>`;
+    const max = Math.max(1, ...x.days.map((d) => d.users));
+    const day = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'short', day: 'numeric' });
+    const bars = x.days.slice().reverse().map((d) => `<span>${esc(day(d.date))}</span><i style="width:${Math.round(d.users / max * 100)}%"></i><span>${d.users}</span>`).join('');
+    const used = x.events.filter((e) => e.count || e.prev);
+    const evRows = used.map((e) => `<tr><th scope="row">${esc(e.label)}<small>${esc(e.name)}</small></th><td>${fmt(e.count)}</td><td>${fmt(e.users)}</td><td${e.prev ? '' : ' class="zero"'}>${fmt(e.prev)}</td></tr>`).join('');
+    const ev = (n) => x.events.find((e) => e.name === n) || { count: 0 };
+    const list = (rows) => rows?.length ? `<ol>${rows.map((r) => `<li><a href="${SITE}/?area=${encodeURIComponent(r.story)}" target="_blank" rel="noopener">${esc(nice(r.story))}</a> <span class="muted">${r.count}</span></li>`).join('')}</ol>` : `<p class="muted" style="margin:0;font-size:14px">${x.missingDimensions?.includes('story') ? 'Needs the <code>story</code> custom dimension (below).' : 'None yet.'}</p>`;
+    const saves = x.cardSaves || {};
+    const srcs = x.sources.length ? `<ol>${x.sources.map((r) => `<li>${esc(r.source)} <span class="muted">/ ${esc(r.medium)} · ${r.sessions}</span></li>`).join('')}</ol>` : '<p class="muted" style="margin:0">None yet.</p>';
+    const dev = Object.entries(x.devices || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(nice(k))} ${v}`).join(' · ');
+    const via = Object.entries(x.linkVia || {}).map(([k, v]) => `${esc(k.replace('_', ' '))} ${v}`).join(' · ');
+    const when = x.fetchedAt ? new Date(x.fetchedAt).toLocaleString('en-CA', { hour: 'numeric', minute: '2-digit', month: 'short', day: 'numeric' }) : '';
+    return `<section class="card site" aria-labelledby="siteh"><h2 id="siteh">Site visitors, last 7 days</h2>
+      ${x.error ? `<p class="err" style="margin:0">Last read failed (showing the one before): ${esc(x.error)}</p>` : ''}
+      <div class="kpis">${kpi(w.users, 'visitors', pv.users)}${kpi(x.visitors?.returning || 0, 'returning visitors')}${kpi(w.sessions, 'visits', pv.sessions)}${kpi(w.views, 'page views', pv.views)}${kpi(w.engagedMinutes, 'minutes spent', pv.engagedMinutes)}</div>
+      <h3>Visitors per day</h3><div class="bars" role="img" aria-label="Visitors per day, last 14 days">${bars}</div>
+      <div class="cols2">
+        <div><h3>Share card</h3><p style="margin:0 0 6px;font-size:14px"><b>${fmt(ev('share_card').count)}</b> opened · <b>${fmt(ev('share_card_save').count)}</b> saved${saves.download || saves.share ? ` (${saves.download || 0} downloaded, ${saves.share || 0} shared)` : ''}</p>${list(x.stories?.shared)}</div>
+        <div><h3>Stories opened on the map</h3>${list(x.stories?.opened)}</div>
+        <div><h3>Story pages read</h3>${x.storyPages?.length ? `<ol>${x.storyPages.map((r) => `<li><a href="${SITE}${encodeURI(r.path)}" target="_blank" rel="noopener">${esc(r.title || r.path)}</a> <span class="muted">${r.views}</span></li>`).join('')}</ol>` : '<p class="muted" style="margin:0;font-size:14px">None yet.</p>'}${via ? `<p class="muted" style="margin:6px 0 0;font-size:13px">Story links opened the map from: ${via}</p>` : ''}</div>
+        <div><h3>Where visits came from</h3>${srcs}${dev ? `<p class="muted" style="margin:6px 0 0;font-size:13px">${dev}</p>` : ''}</div>
+      </div>
+      <h3>What people did</h3>
+      <div class="stats"><table aria-label="Site events, last 7 days">
+        <thead><tr><th scope="col">Event</th><th scope="col">Times</th><th scope="col">People</th><th scope="col">Wk before</th></tr></thead>
+        <tbody>${evRows || '<tr><td colspan="4" class="zero">No events yet.</td></tr>'}</tbody>
+      </table></div>
+      ${x.missingDimensions?.length ? `<p class="note">To see which stories and how cards were saved, register these as custom dimensions in GA4 (Admin → Custom definitions → Create custom dimension, scope Event, same name for the dimension and the parameter): ${x.missingDimensions.map((d) => `<code>${esc(d)}</code>`).join(', ')}. Numbers show from the day they are added.</p>` : ''}
+      <p class="muted" style="margin:0">From Google Analytics, read every 3 hours${when ? ` (last ${esc(when).replace(/\.$/, '')})` : ''}. Visitors who said "No thanks" to cookies are not counted.</p>
+    </section>`;
   }
 
   // ---- Engagement on our posts (Bluesky, Threads, YouTube; X and TikTok have no free route) ----
