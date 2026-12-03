@@ -90,8 +90,8 @@
 .itl-consent p{margin:0}
 .itl-consent a{color:inherit}
 @media (max-width:640px){.itl-consent .more{display:none}}
-.itl-consent button{font:inherit;min-height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line,#e2e5ef);background:transparent;color:var(--ink,#1d2147);cursor:pointer}
-.itl-consent button.ok{background:var(--ink,#1d2147);color:var(--bg,#f5f6f8);border-color:transparent;font-weight:600}`;
+.itl-consent button{font:inherit;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#e2e5ef);background:transparent;color:var(--ink,#1d2147);cursor:pointer}
+.itl-consent button.ok{font-weight:600}`;
   const show = () => {
     if (document.querySelector('.itl-consent')) return;
     const style = document.createElement('style');
