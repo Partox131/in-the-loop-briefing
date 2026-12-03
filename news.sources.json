@@ -1975,6 +1975,104 @@
       "skip": "^Retweeted by",
       "rollup": "province",
       "note": "Anonymous ground reports from inside Iran via Shin's FromIran network, public 120 s after paying subscribers. Unverified: shown, never confirms. Grouped one storyline per province per 6 hours (Amir, 1 Dec 2026). docs/research/shin.md"
+    },
+    {
+      "domain": "washingtonsun.com",
+      "domains": [
+        "notus.org"
+      ],
+      "name": "The Washington Sun",
+      "affiliation": "The Washington Sun",
+      "region": "US",
+      "lean": "centre",
+      "topics": [
+        "us-politics"
+      ],
+      "feeds": [
+        "https://www.washingtonsun.com/all-notus-stories.rss"
+      ],
+      "note": "Added 3 Dec 2026 from the weekly source discovery (Amir picked it). Formerly NOTUS (Allbritton Journalism Institute, nonprofit); relaunched Sept 2026 with former Washington Post staff."
+    },
+    {
+      "domain": "iranintl.com",
+      "name": "Iran International",
+      "affiliation": "Iran International",
+      "region": "UK (Iran coverage)",
+      "topics": [
+        "middle-east"
+      ],
+      "feeds": [
+        "https://www.iranintl.com/en/feed"
+      ],
+      "note": "Added 3 Dec 2026 from the weekly source discovery (Amir picked it). London-based Persian-language broadcaster, English site. Opposition-aligned, reported Saudi-linked funding: labelled partisan, its claims about Iran show as claims."
+    },
+    {
+      "domain": "militarnyi.com",
+      "name": "Militarnyi",
+      "affiliation": "Militarnyi",
+      "region": "Ukraine",
+      "topics": [
+        "eastern-europe"
+      ],
+      "feeds": [
+        "https://militarnyi.com/en/news/feed/"
+      ],
+      "note": "Added 3 Dec 2026 from the weekly source discovery (Amir picked it). Ukrainian military news in English (the /en/feed/ address is empty; /en/news/feed/ works)."
+    },
+    {
+      "domain": "novayagazeta.eu",
+      "name": "Novaya Gazeta Europe",
+      "affiliation": "Novaya Gazeta Europe",
+      "region": "Russia (independent, in exile)",
+      "topics": [
+        "eastern-europe"
+      ],
+      "feeds": [
+        "https://novayagazeta.eu/feed/rss/en"
+      ],
+      "note": "Added 3 Dec 2026 from the weekly source discovery (Amir picked it). English articles only (the main feed is Russian)."
+    },
+    {
+      "domain": "hongkongfp.com",
+      "name": "Hong Kong Free Press",
+      "affiliation": "Hong Kong Free Press",
+      "region": "Hong Kong",
+      "topics": [
+        "east-asia"
+      ],
+      "feeds": [
+        "https://hongkongfp.com/feed/"
+      ],
+      "note": "Added 3 Dec 2026 from the weekly source discovery (Amir picked it)."
+    },
+    {
+      "domain": "dailynk.com",
+      "name": "Daily NK",
+      "affiliation": "Daily NK",
+      "region": "South Korea (North Korea coverage)",
+      "topics": [
+        "east-asia"
+      ],
+      "feeds": [
+        "https://www.dailynk.com/english/feed/"
+      ],
+      "note": "Added 3 Dec 2026 from the weekly source discovery (Amir picked it). Seoul-based, sources inside North Korea."
+    },
+    {
+      "domain": "english.president.gov.tw",
+      "name": "Taiwan Presidential Office",
+      "affiliation": "Taiwan Government",
+      "region": "Taiwan",
+      "tier": 4,
+      "stateAffiliated": true,
+      "country": "TW",
+      "topics": [
+        "east-asia"
+      ],
+      "feeds": [
+        "https://english.president.gov.tw/RSSNEWS.aspx"
+      ],
+      "note": "Added 3 Dec 2026 from the weekly source discovery (Amir picked it). Official statements in English, a few a week."
     }
   ],
   "telegram": {
