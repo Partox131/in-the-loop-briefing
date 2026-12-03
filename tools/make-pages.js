@@ -10,15 +10,16 @@
 // backgrounder and topics, no live summary) and exits cleanly: it never calls
 // Bluesky directly. Pages and plan: scripts/region-pages.js, docs/research/seo.md.
 
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { makeHierarchy } from '../src/hierarchy.js?v=227aa35b9e';
-import { makeLive } from '../src/live.js?v=227aa35b9e';
-import { newsPosts } from '../src/news.js?v=227aa35b9e';
-import { SnapshotClient } from '../src/snapshot.js?v=227aa35b9e';
-import { makeVoice } from '../src/voices.js?v=227aa35b9e';
-import { PAGES, renderPage, sitemap } from './region-pages.js';
+import { makeHierarchy } from '../src/hierarchy.js?v=48516cbb53';
+import { makeLive } from '../src/live.js?v=48516cbb53';
+import { newsPosts } from '../src/news.js?v=48516cbb53';
+import { SnapshotClient } from '../src/snapshot.js?v=48516cbb53';
+import { makeVoice } from '../src/voices.js?v=48516cbb53';
+import { PAGES, renderPage, renderStoryPage, sitemap } from './region-pages.js';
+import { storyKey, storyOfItem } from '../src/story-links.js?v=48516cbb53';
 
 const SNAPSHOT_URL = 'https://api.inthelooplive.com/snapshot.json';
 
@@ -35,7 +36,7 @@ const noDirect = {
  * Render every region and segment page with live data. Returns
  * { [path]: html }, or null when the data client has nothing usable.
  */
-export async function livePages({ client, loadNews, hierarchy: h, voices, backgrounders, now = new Date(), analytics = '' }) {
+export async function livePages({ client, loadNews, hierarchy: h, voices, backgrounders, now = new Date(), analytics = '', stories = null }) {
   const out = {};
   const bySegment = new Map();
   for (const page of PAGES) {
@@ -46,15 +47,41 @@ export async function livePages({ client, loadNews, hierarchy: h, voices, backgr
     }
     const live = bySegment.get(page.segment);
     const v = live.view({ now, region: page.node === page.segment ? 'world' : page.node });
+    // Most covered stories link to their own pages when the server keeps them (project review D4).
+    const summary = v.summary && stories ? { ...v.summary, top: v.summary.top.map((t) => { const st = storyOfItem(stories, t.uri); return st ? { ...t, page: `/story/${storyKey(st.id)}/` } : t; }) } : v.summary;
     out[`${page.slug}/index.html`] = renderPage({
       page,
       h,
       bg: backgrounders?.regions?.[page.node] || null,
       reviewed: backgrounders?.reviewed,
-      summary: v.summary,
+      summary,
       now,
       analytics,
     });
+  }
+  return out;
+}
+
+/** A JSON document from a URL, or null. */
+async function getJson(url, fetchImpl = fetch) {
+  try {
+    const res = await fetchImpl(url, { signal: AbortSignal.timeout(20_000) });
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Story pages from the server's stories.json: { 'story/<key>/index.html': html }. */
+export async function storyPages({ url, doc = null, hierarchy, now = new Date(), analytics = '', dir = null, fetchImpl = fetch }) {
+  if (!doc && url) doc = await getJson(url, fetchImpl);
+  if (doc?.version !== 1 || !Array.isArray(doc.storylines)) return {};
+  const out = {};
+  for (const st of doc.storylines) {
+    const key = storyKey(st.id);
+    // the region's own preview image when the build made one (scripts/make-og-regions.cjs)
+    const image = dir && existsSync(join(dir, `og/${st.region}.png`)) ? `og/${st.region}.png` : 'og-image.png';
+    out[`story/${key}/index.html`] = renderStoryPage({ st, key, h: hierarchy, now, analytics, image });
   }
   return out;
 }
@@ -84,16 +111,23 @@ async function main() {
     const n = await client.news();
     return n ? newsPosts(n) : null;
   };
-  const pages = await livePages({ client, loadNews, hierarchy, voices, backgrounders, now, analytics });
+  const storiesDoc = await getJson(opt.stories || opt.snapshot.replace(/snapshot\.json$/, 'stories.json'));
+  const pages = await livePages({ client, loadNews, hierarchy, voices, backgrounders, now, analytics, stories: storiesDoc });
   for (const [path, html] of Object.entries(pages)) {
     mkdirSync(join(dir, path, '..'), { recursive: true });
     writeFileSync(join(dir, path), html);
   }
-  writeFileSync(join(dir, 'sitemap.xml'), sitemap(now));
-  console.log(`Wrote ${Object.keys(pages).length} pages and the sitemap.`);
+  // A page per storyline the server keeps (project review D4).
+  const stories = await storyPages({ doc: storiesDoc, hierarchy, now, analytics, dir });
+  for (const [path, html] of Object.entries(stories)) {
+    mkdirSync(join(dir, path, '..'), { recursive: true });
+    writeFileSync(join(dir, path), html);
+  }
+  writeFileSync(join(dir, 'sitemap.xml'), sitemap(now, Object.keys(stories).map((p) => `https://inthelooplive.com/${p.replace(/index\.html$/, '')}`)));
+  console.log(`Wrote ${Object.keys(pages).length} pages, ${Object.keys(stories).length} story pages and the sitemap.`);
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((err) => {
     // Never fail the deploy over these pages: the built ones stay.
     console.error(`make-pages: ${err.message}`);

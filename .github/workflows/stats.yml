@@ -2,7 +2,7 @@ name: Resource stats
 
 # Once a day, counts which sources feed the site (scripts/resource-stats.js in
 # the private in-the-loop repo, tools/resource-stats.js here) and pushes the
-# CSV files and social.json (the day's top stories, for the social post drafts;
+# CSV files, numbers.csv (audience numbers, one row a day, kept) and social.json (the day's top stories, for the social post drafts;
 # the Pages workflow also refreshes social.json about every 15 minutes)
 # to the "stats" branch, replacing the previous ones. Claude's daily
 # routine copies them into the "Resource breakdown" dashboard. Free: public
@@ -33,6 +33,15 @@ jobs:
       - name: Top stories for the social post drafts
         continue-on-error: true
         run: node tools/social-brief.js --voices voices.example.json --hierarchy topics.hierarchy.example.json --out "$RUNNER_TEMP/stats"
+      # Email sign-ups, alert subscribers and Bluesky followers, one row a day
+      # (project review D3). The history is kept: the last numbers.csv is read
+      # from the stats branch first. Never blocks the stats.
+      - name: Audience numbers
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/stats"
+          git fetch -q origin stats && git show origin/stats:numbers.csv > "$RUNNER_TEMP/numbers-previous.csv" || true
+          node tools/numbers.js --previous "$RUNNER_TEMP/numbers-previous.csv" --out "$RUNNER_TEMP/stats/numbers.csv"
       - name: Push to the stats branch
         env:
           GH_TOKEN: ${{ github.token }}

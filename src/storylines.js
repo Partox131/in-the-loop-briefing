@@ -8,9 +8,9 @@
 // each other. Embeddings and LLM claim extraction would plug in at
 // `mergeSimilar`/`claimsOf` later.
 
-import { mergeSimilar } from './similar.js?v=227aa35b9e';
-import { roleOf } from './credibility.js?v=227aa35b9e';
-import { markCopies } from './copies.js?v=227aa35b9e';
+import { mergeSimilar } from './similar.js?v=48516cbb53';
+import { roleOf } from './credibility.js?v=48516cbb53';
+import { markCopies } from './copies.js?v=48516cbb53';
 
 const TRACKING_PARAMS = /^(utm_|fbclid|gclid|ref|smid|cmpid|at_|taid|ito|mc_)/i;
 
@@ -91,8 +91,13 @@ const CLAIM_RE = new RegExp(
 /** Extract simple numeric claims ("12 killed", "40 drones") from a post. */
 export function claimsOf(text) {
   const out = [];
-  for (const m of (text || '').matchAll(CLAIM_RE)) {
-    out.push({ kind: CLAIM_NOUNS[m[2].toLowerCase()], value: Number(m[1].replace(/,/g, '')) });
+  const t = text || '';
+  for (const m of t.matchAll(CLAIM_RE)) {
+    // The rest of the sentence after the number: "70,000 killed since October 2023".
+    const after = t.slice(m.index, m.index + m[0].length + 60).split(/[.;\n]/)[0];
+    const before = t.slice(Math.max(0, m.index - 30), m.index);
+    const cumulative = CUMULATIVE_RE.test(after) || /\b(?:total of|overall|cumulative)\s*$/i.test(before);
+    out.push({ kind: CLAIM_NOUNS[m[2].toLowerCase()], value: Number(m[1].replace(/,/g, '')), ...(cumulative ? { cumulative: true } : {}) });
   }
   return out;
 }
@@ -110,15 +115,40 @@ export function claimsOf(text) {
  * State media from one country count as one source; outside a conflict every
  * source reports in its own voice, as before.
  */
+// Opinion, analysis and columns: they discuss a story, they don't report it,
+// so they never count towards "Confirmed" (project review C3: an opinion piece
+// showed as "Confirmed · 9 sources").
+const OPINION_PATH = /\/(?:opinions?|commentary|comment|analysis|editorials?|columns?|columnists?|blogs?|op-?eds?|perspectives?|ideas)(?:\/|-|$)/i;
+const OPINION_TITLE = /^\s*(?:opinion|analysis|editorial|comment|commentary|column|op-ed|perspective|letters?)\s*[:|—–-]|\|\s*(?:opinion|analysis|editorial)\b/i;
+
+/** Is this item an opinion or analysis piece rather than a report? */
+export function isOpinion(p) {
+  let path = '';
+  try {
+    path = new URL(p?.url || '').pathname;
+  } catch {
+    path = '';
+  }
+  // Bluesky posts link out through `linkUrl` (the card); articles carry their own url.
+  let linkPath = '';
+  try {
+    linkPath = p?.linkUrl ? new URL(p.linkUrl).pathname : '';
+  } catch {
+    linkPath = '';
+  }
+  return OPINION_PATH.test(path) || OPINION_PATH.test(linkPath) || OPINION_TITLE.test(p?.title || '') || OPINION_TITLE.test(p?.linkTitle || '') || OPINION_TITLE.test(p?.text || '');
+}
+
 export function statusOf(posts, conflict) {
   const witnesses = new Set();
   const claims = new Set();
   for (const p of posts) {
+    if (isOpinion(p)) continue;
     const r = roleOf(p, conflict);
     if (r.claim) claims.add(r.claim);
     else if (r.witness && p.voice?.tier !== 4) witnesses.add(r.witness);
   }
-  const official = posts.some((p) => p.voice?.tier === 4 && !roleOf(p, conflict).claim);
+  const official = posts.some((p) => p.voice?.tier === 4 && !isOpinion(p) && !roleOf(p, conflict).claim);
   let status = 'reported';
   if (witnesses.size >= 2 || (witnesses.size >= 1 && claims.size >= 1)) status = 'corroborated';
   else if (witnesses.size === 1) status = 'reported';
@@ -316,18 +346,29 @@ function rising(reports) {
   return true;
 }
 
+// Words that say a quote or reply pushes back rather than passes on
+// (project review C3: any quote between outlets used to count).
+const PUSHBACK_RE = /\b(?:false|falsely|wrong|untrue|not true|misleading|mislead\w*|den(?:y|ies|ied)|refut\w*|reject\w*|disput\w*|debunk\w*|fake|lie|lies|lying|no evidence|contradict\w*|correction|incorrect|inaccurate|actually|in fact)\b/i;
+// A running total ("since October", "so far") isn't the same count as one
+// day's incident, so it can't disagree with it.
+const CUMULATIVE_RE = /\b(?:since|so far|in total|total|overall|cumulative|to date|throughout|over the (?:past|last)|during the war|of the war)\b/i;
+// Two numbers this far apart are counting different things (5 killed today,
+// 70,000 over two years), not disagreeing.
+const SAME_THING_RATIO = 10;
+
 /**
  * Two cheap signals (the design doc lists two more for later):
- *  - a voice quoting or replying to a voice from a different outlet
- *    ("pushback": a candidate, to be confirmed by an LLM stance check)
- *  - different numbers for the same thing from different outlets
+ *  - a voice quoting or replying to a voice from a different outlet in words
+ *    that push back ("false", "denies", "no evidence")
+ *  - different numbers for the same thing from different outlets, within
+ *    10× of each other and neither a running total
  */
 export function findDisagreements(group) {
   const out = [];
   const byUri = new Map(group.map((p) => [p.uri, p]));
   for (const p of group) {
     const target = byUri.get(p.quotedUri) || byUri.get(p.replyParent);
-    if (p.voice && target?.voice && p.voice.affiliation !== target.voice.affiliation) {
+    if (p.voice && target?.voice && p.voice.affiliation !== target.voice.affiliation && PUSHBACK_RE.test(p.text || '')) {
       out.push({ type: 'pushback', from: p, to: target });
     }
   }
@@ -337,6 +378,7 @@ export function findDisagreements(group) {
   for (const p of group) {
     if (!p.voice) continue;
     for (const c of claimsOf(p.text)) {
+      if (c.cumulative) continue;
       if (!claims.has(c.kind)) claims.set(c.kind, new Map());
       const m = claims.get(c.kind);
       if (!m.has(c.value)) m.set(c.value, new Set());
@@ -352,6 +394,10 @@ export function findDisagreements(group) {
     if (new Set([...values.values()].flatMap((x) => [...x])).size < 2) continue;
     // Nor is a toll that only goes up over time ("rises to 11", then "15 killed").
     if (TOLLS.has(kind) && rising(reports.get(kind))) continue;
+    // Two outlets with numbers close enough to be counting the same thing.
+    const list = [...values.entries()];
+    const clash = list.some(([a, sa], i) => list.slice(i + 1).some(([b, sb]) => a !== b && Math.max(a, b) < SAME_THING_RATIO * Math.max(1, Math.min(a, b)) && [...sa, ...sb].length > 1 && new Set([...sa, ...sb]).size > 1));
+    if (!clash) continue;
     const sides = [...values.entries()]
       .sort((a, b) => a[0] - b[0])
       .map(([value, sources]) => ({ value, sources: [...sources], post: examples.get(`${kind}:${value}`) }));

@@ -9,7 +9,7 @@
 // server's snapshot and rewrites them with the last 24 hours. No AI: the
 // summary is counts and the lead headlines of the biggest stories, as on the map.
 
-import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=227aa35b9e';
+import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=48516cbb53';
 
 export const SITE = 'https://inthelooplive.com/';
 
@@ -55,13 +55,13 @@ const stamp = (d) => `${d.toLocaleString('en-GB', { day: 'numeric', month: 'long
 /** Every page URL, for the sitemap. */
 export const pageUrls = () => [...PAGES.map((p) => `${SITE}${p.slug}/`), `${SITE}about/`];
 
-export function sitemap(now = new Date()) {
+export function sitemap(now = new Date(), extra = []) {
   const lastmod = now.toISOString().slice(0, 10);
-  const urls = [SITE, `${SITE}briefing.html`, ...pageUrls()];
+  const urls = [SITE, `${SITE}briefing.html`, ...pageUrls(), ...extra];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>\n`).join('')}</urlset>\n`;
 }
 
-function shell({ path, title, description, body, jsonLd, analytics = '', signup = true }) {
+function shell({ path, title, description, body, jsonLd, analytics = '', signup = true, image = 'og-image.png', type = 'website' }) {
   const url = `${SITE}${path}`;
   return `<!doctype html>
 <html lang="en">
@@ -73,18 +73,18 @@ function shell({ path, title, description, body, jsonLd, analytics = '', signup 
 <title>${esc(title)} · In the Loop</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${type}">
 <meta property="og:site_name" content="In the Loop">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}og-image.png">
+<meta property="og:image" content="${SITE}${image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${SITE}og-image.png">
+<meta name="twitter:image" content="${SITE}${image}">
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
 ${analytics}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,7 +189,7 @@ function summaryHtml(page, summary, now) {
       const n = s.sources.length;
       const names = s.sources.slice(0, 3).map((x) => sourceText(x, s));
       const who = n === 1 ? `by ${esc(names[0])}` : `${n} sources: ${esc(names.join(', '))}${n > 3 ? ' and others' : ''}`;
-      return `<li><a class="story" href="${esc(s.url)}" rel="nofollow noopener">${esc(s.headline)}</a>
+      return `<li>${s.page ? `<a class="story" href="${esc(s.page)}">${esc(s.headline)}</a>` : `<a class="story" href="${esc(s.url)}" rel="nofollow noopener">${esc(s.headline)}</a>`}
   <div class="meta"><span class="st ${esc(s.status)}">${esc(statusText(s))}</span> · ${who}${s.place ? ` · ${esc(s.place.label)}` : ''} · first seen <time datetime="${esc(s.firstSeen)}">${esc(stamp(new Date(s.firstSeen)))}</time></div></li>`;
     }).join('\n')}</ol>`
     : '<p>A quiet day: no story is being carried by several outlets right now.</p>';
@@ -352,4 +352,97 @@ export function renderPrivacy({ analytics = '', updated = '26 November 2026' } =
     analytics,
     signup: false,
   });
+}
+
+// ---- Story pages (project review D4, 3 Dec 2026) ----
+// One plain page per storyline the server keeps (stories.json, 7 days), at
+// /story/<key>/ (src/story-links.js): the headline, where it stands, who
+// reported it and how it developed. Written by tools/make-pages.js every 15
+// minutes with the region pages. No AI: headlines and excerpts are the
+// outlets' own words, with links; Telegram excerpts stay short.
+
+const oneLine = (t, n) => { const x = String(t || '').replace(/\s+/g, ' ').trim(); return x.length > n ? `${x.slice(0, n - 1).replace(/[\s,;:–-]+\S*$/, '')}…` : x; };
+const MOMENT = {
+  corroborated: 'Now confirmed by two independent sources',
+  claimed: 'Only one side says this so far',
+  reported: 'Reported by one independent source',
+  disputed: 'Sources disagree',
+  official: 'Official',
+};
+
+/** The moments of a stored storyline worth showing, oldest first (like the briefing's "How it developed"). */
+export function momentsOf(st) {
+  let events = (st.events || []).filter((e) => !(e.kind === 'status' && !e.from));
+  const first = events.find((e) => e.kind === 'first');
+  const same = first && events.find((e) => (e.kind === 'claim' || e.kind === 'witness') && e.at === first.at && e.by === first.by);
+  if (same) events = events.filter((e) => e !== first).map((e) => (e === same ? { ...e, isFirst: true } : e));
+  return events.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+}
+
+/** One moment as a sentence (HTML). */
+export function momentHtml(e, claimed) {
+  const quote = e.text ? `: <a href="${esc(e.url)}" rel="nofollow noopener">${esc(oneLine(e.text, 160))}</a>` : '';
+  const lead = e.isFirst ? 'First report: ' : '';
+  if (e.kind === 'first') return `<b>First reported</b> by ${esc(e.by)}${quote}`;
+  if (e.kind === 'claim') return `<b>${lead}${esc(sideName(e.side))} ${/s$/.test(sideName(e.side)) ? 'claim' : 'claims'}</b>, via ${esc(e.by)}${quote}`;
+  if (e.kind === 'witness') return `<b>${lead}${e.isFirst ? 'independent' : 'Independent'} report</b> from ${esc(e.by)}${quote}`;
+  if (e.to === 'corroborated') return `<b>${claimed ? 'Now confirmed: a source outside the conflict reports it too' : MOMENT.corroborated}</b>${e.by ? ` (${esc(e.by)})` : ''}`;
+  return `<b>${esc(MOMENT[e.to] || e.to)}</b>`;
+}
+
+/** Where a storyline sits: its place and region labels, from the hierarchy. */
+export function placeOfStory(h, st) {
+  const id = st.topicId && h.nodes.has(st.topicId) ? st.topicId : st.region;
+  const place = h.nodes.has(id) ? h.get(id).label : '';
+  const region = h.nodes.has(st.region) ? h.get(st.region).label : '';
+  return { place, region: region && region !== place ? region : '' };
+}
+
+/**
+ * A storyline's page. `st` is one stories.json storyline, `key` its short key,
+ * `image` the preview image's path on the site.
+ */
+export function renderStoryPage({ st, key, h, now = new Date(), analytics = '', image = 'og-image.png' }) {
+  const { place, region } = placeOfStory(h, st);
+  const headline = oneLine(st.headline, 160);
+  const n = st.sources?.length || 0;
+  const status = statusText(st);
+  const moments = momentsOf(st);
+  const claimed = moments.some((e) => e.kind === 'claim');
+  const firstBy = moments[0]?.by;
+  const description = `${status}${n ? `, ${plural(n, 'source')}` : ''}. ${place}${region ? `, ${region}` : ''}. First reported ${stamp(new Date(st.firstSeen))}${firstBy ? ` by ${firstBy}` : ''}.`;
+  const sides = st.sides?.length
+    ? `<h2>What each side says</h2><ul>${st.sides.map((x) => `<li><b>${esc(sideName(x.side))}</b>, via ${esc(x.by)} (<time datetime="${esc(x.at)}">${esc(stamp(new Date(x.at)))}</time>): <a href="${esc(x.url)}" rel="nofollow noopener">${esc(oneLine(x.text, 200))}</a></li>`).join('')}</ul>${st.status === 'claimed' ? '<p class="meta">No source outside the conflict has reported this yet.</p>' : ''}`
+    : '';
+  const disputed = st.disputed?.length ? `<p class="meta">Sources disagree on this story; their reports are below, side by side.</p>` : '';
+  const timeline = moments.length
+    ? `<h2>How it developed</h2><ul class="timeline">${moments.map((e) => `<li><time datetime="${esc(e.at)}">${esc(stamp(new Date(e.at)))}</time>${momentHtml(e, claimed)}</li>`).join('')}</ul>`
+    : '';
+  const body = `<p class="kicker">${esc(place)}${region ? ` · ${esc(region)}` : ''}</p>
+<h1>${esc(headline)}</h1>
+<ul class="stats">
+  <li><span class="st ${esc(st.status)}">${esc(status)}</span></li>
+  <li><b>${n}</b> ${n === 1 ? 'source' : 'sources'}</li>
+  <li><b>${st.postCount || 0}</b> reports</li>
+  <li>First reported <time datetime="${esc(st.firstSeen)}">${esc(stamp(new Date(st.firstSeen)))}</time></li>
+  <li>Latest <time datetime="${esc(st.lastSeen)}">${esc(stamp(new Date(st.lastSeen)))}</time></li>
+</ul>
+<a class="cta" href="/index.html?story=${esc(key)}">Open it on the live map</a>
+${disputed}
+${n ? `<h2>Who reported it</h2><p>${st.sources.map(esc).join(', ')}</p>` : ''}
+${sides}
+${timeline}
+${st.url ? `<p><a href="${esc(st.url)}" rel="nofollow noopener">Read the main report</a></p>` : ''}
+<p class="meta">Updated <time datetime="${now.toISOString()}">${esc(stamp(now))}</time>. Reports are grouped across outlets by shared links, quotes and wording, and "confirmed" means two independent sources; <a href="/about/">how it works</a>. No AI.</p>`;
+  const path = `story/${key}/`;
+  const url = `${SITE}${path}`;
+  const regionPage = PAGES.find((p) => p.node === st.region);
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': url, url, name: headline, description, isPartOf: { '@id': `${SITE}#website` }, datePublished: st.firstSeen, dateModified: st.lastSeen },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'In the Loop', item: SITE }, ...(region ? [{ '@type': 'ListItem', position: 2, name: region, item: regionPage ? `${SITE}${regionPage.slug}/` : SITE }] : []), { '@type': 'ListItem', position: region ? 3 : 2, name: headline, item: url }] },
+    ],
+  };
+  return shell({ path, title: headline, description, body, jsonLd, analytics, image, type: 'article' });
 }

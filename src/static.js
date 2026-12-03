@@ -10,22 +10,23 @@
 // as the fallback (src/snapshot.js). Add ?direct=1 to the URL to skip the
 // server, or ?snapshot=<url> to try another one.
 
-import { BskyClient } from './bsky.js?v=227aa35b9e';
-import { buildBrief } from './brief.js?v=227aa35b9e';
-import { evidenceFor, gazetteerFrom } from './events.js?v=227aa35b9e';
-import { project } from './geo.js?v=227aa35b9e';
-import { makeHierarchy } from './hierarchy.js?v=227aa35b9e';
-import { subscribePosts } from './jetstream.js?v=227aa35b9e';
-import { makeLive } from './live.js?v=227aa35b9e';
-import { newsPosts } from './news.js?v=227aa35b9e';
-import * as shareCard from './share-card.js?v=227aa35b9e';
-import { SnapshotClient } from './snapshot.js?v=227aa35b9e';
-import { makeVoice } from './voices.js?v=227aa35b9e';
-import { briefView } from './view.js?v=227aa35b9e';
+import { BskyClient } from './bsky.js?v=48516cbb53';
+import { buildBrief } from './brief.js?v=48516cbb53';
+import { evidenceFor, gazetteerFrom } from './events.js?v=48516cbb53';
+import { project } from './geo.js?v=48516cbb53';
+import { makeHierarchy } from './hierarchy.js?v=48516cbb53';
+import { subscribePosts } from './jetstream.js?v=48516cbb53';
+import { makeLive } from './live.js?v=48516cbb53';
+import { newsPosts } from './news.js?v=48516cbb53';
+import * as shareCard from './share-card.js?v=48516cbb53';
+import * as storyLinks from './story-links.js?v=48516cbb53';
+import { SnapshotClient } from './snapshot.js?v=48516cbb53';
+import { makeVoice } from './voices.js?v=48516cbb53';
+import { briefView } from './view.js?v=48516cbb53';
 
 // Sample data (?demo=1) is only fetched when asked for, not by every visitor
 // (project review B9).
-const demoData = () => import('./demo.js?v=227aa35b9e');
+const demoData = () => import('./demo.js?v=48516cbb53');
 
 const SINCE_HOURS = { '6h': 6, '12h': 12, '24h': 24, '48h': 48, '7d': 168 };
 const CACHE_MS = 120_000;
@@ -319,6 +320,10 @@ export async function initLive({ base = '.', node = 'geopolitics', demo = false,
       });
       return { ...d, areas };
     },
+    /** stories.json (storylines kept over days: timelines, track records), or null. */
+    loadStories: () => (demo && !new URLSearchParams(search ?? globalThis.location?.search ?? '').has('stories') ? Promise.resolve(null) : loadStories({ search })),
+    /** Story addresses (src/story-links.js): storyKey, storyByKey, storyOfItem. */
+    links: storyLinks,
     /** Start following new posts; returns { close() }, or null in demo mode. */
     follow: ({ onPost, onStatus }) => (demo ? null : subscribePosts({ dids: live.dids(), onPost, onStatus })),
   };

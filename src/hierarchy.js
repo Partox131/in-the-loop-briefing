@@ -6,8 +6,8 @@
 // it, but higher nodes use a longer time window and only surface the top few
 // items per child. See docs/design/topic-tracking.md.
 
-import { anyTerm, compileMatcher, compileTerm, makeTopic } from './topic.js?v=227aa35b9e';
-import { USA, WORLD } from './places.js?v=227aa35b9e';
+import { anyTerm, compileMatcher, compileTerm, makeTopic } from './topic.js?v=48516cbb53';
+import { USA, WORLD } from './places.js?v=48516cbb53';
 
 // "@world" / "@usa" in `abroad` stand for the place lists in src/places.js.
 const PLACE_LISTS = { '@world': WORLD, '@usa': USA };
@@ -28,7 +28,7 @@ const compileHome = (term) => {
  * @property {string} id
  * @property {string} label
  * @property {string[]} parents
- * @property {import('./topic.js?v=227aa35b9e').Topic|null} topic  own matching rules, null for pure categories
+ * @property {import('./topic.js?v=48516cbb53').Topic|null} topic  own matching rules, null for pure categories
  * @property {Record<string,string[]>} lenses         lens name -> terms
  */
 
@@ -54,6 +54,12 @@ export function makeHierarchy(spec) {
     // gate: terms a post must also contain to count anywhere under this node
     // (Geopolitics uses it so "Taiwan" film-award news stays off the map).
     const gate = n.gate?.length ? n.gate.map(compileTerm) : null;
+    // gateIgnore: phrases that contain a gate word but aren't about it ("price
+    // war", "first aid"); blanked out before the gate is checked (project
+    // review C3, 3 Dec 2026).
+    // One regex for all of them (applied to every post, so kept cheap).
+    const ignore = (n.gateIgnore || []).map((t) => t.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'));
+    const gateIgnore = ignore.length ? new RegExp(`(^|[^\\p{L}\\p{N}_])(?:${ignore.join('|')})(?![\\p{L}\\p{N}_])`, 'gu') : null;
     // abroad + home: a post that names somewhere else (the UK, Venice) only
     // counts under this gated node if it also names a `home` term, something
     // unmistakably from here ("Trump", "Congress"). Words like "immigration"
@@ -72,7 +78,7 @@ export function makeHierarchy(spec) {
     // about: one hand-written line saying what a topic or story is (shown on the map and story page).
     // ownSources: a segment whose sources only cover it (Canadian outlets): their
     // posts pass its gate without naming Canada, and stay out of other segments.
-    nodes.set(id, { id, label: n.label || id, about: n.about || '', spots, stages, parents, topic, gate, ownSources: Boolean(n.ownSources), lenses: n.lenses || {}, abroad, home, place: n.place || null, map: n.map || null, icon: n.icon || null, broad, anchor });
+    nodes.set(id, { id, label: n.label || id, about: n.about || '', spots, stages, parents, topic, gate, gateIgnore, ownSources: Boolean(n.ownSources), lenses: n.lenses || {}, abroad, home, place: n.place || null, map: n.map || null, icon: n.icon || null, broad, anchor });
   }
   const children = new Map([...nodes.keys()].map((id) => [id, []]));
   for (const n of nodes.values()) {
@@ -180,7 +186,14 @@ export function makeHierarchy(spec) {
       const { abroad, home } = get(g);
       return !abroad || !abroad.some((test) => test(text, tags)) || home.some((test) => test(text, tags, raw));
     };
-    const pass = new Map(gates.map((g) => [g, (ownedBy(source, g) || get(g).gate.some((test) => test(text, tags))) && local(g)]));
+    const gateText = (g) => {
+      const re = get(g).gateIgnore;
+      return re ? text.replace(re, '$1 ') : text;
+    };
+    const pass = new Map(gates.map((g) => {
+      const t = gateText(g);
+      return [g, (ownedBy(source, g) || get(g).gate.some((test) => test(t, tags))) && local(g)];
+    }));
     return out.filter((m) => gates.every((g) => !under(m.id, g) || pass.get(g)));
   };
 
