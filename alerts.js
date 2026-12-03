@@ -172,7 +172,8 @@ ${ui.msg ? `<p class="msg${ui.err ? ' err' : ''}" role="status">${esc(ui.msg)}</
   }
 
   function open() {
-    window.itlTrack?.('alerts_open', { alerts_on: Boolean(saved()?.on) });
+    // can_push: yes, or needs_install (iPhone/iPad in Safari, home screen first), or no (browser can't).
+    window.itlTrack?.('alerts_open', { alerts_on: Boolean(saved()?.on), can_push: supported ? 'yes' : ios && !standalone ? 'needs_install' : 'no' });
     if (!dialog) {
       dialog = document.createElement('dialog');
       dialog.className = 'itl-al';

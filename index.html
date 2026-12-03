@@ -24,8 +24,8 @@
 <meta name="twitter:image" content="https://inthelooplive.com/og-image.png">
 <title>In the Loop: live map of world news, US and Canadian politics</title>
 <script>if (/[?&](node|since)=/.test(location.search)) location.replace('briefing.html' + location.search + location.hash);</script>
-<script src="/alerts.js?v=3cf843d629" defer></script>
-<script src="analytics.js?v=23f91723eb"></script>
+<script src="/alerts.js?v=a82559fb90" defer></script>
+<script src="analytics.js?v=0d45e148b4"></script>
 <script src="signup.js?v=75d20b6c98" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://inthelooplive.com/#website","name":"In the Loop","url":"https://inthelooplive.com/","publisher":{"@id":"https://inthelooplive.com/#org"}},{"@type":"Organization","@id":"https://inthelooplive.com/#org","name":"In the Loop","url":"https://inthelooplive.com/","logo":"https://inthelooplive.com/og-image.png"}]}</script>
@@ -1986,8 +1986,9 @@
     /** A card as a JPEG (Studio uploads it): { blob, alt } or null. */
     async jpeg(id, theme = 'light') { const r = await cardCanvas(id, theme); return r && { blob: await canvasBlob(r.canvas, 'image/jpeg', 0.9), alt: r.alt }; },
   };
-  async function openCard(id, theme = 'light') {
-    window.itlTrack?.('share_card', { story: id, theme });
+  async function openCard(id, theme = 'light', again = false) {
+    // Opens only: switching Light/Dark redraws without counting another open.
+    if (!again) window.itlTrack?.('share_card', { story: id, theme });
     let box = document.querySelector('.cardview');
     if (!box) {
       box = document.createElement('div');
@@ -2008,14 +2009,19 @@
     box.innerHTML = `<div class="cvin">
       <div class="cvtop"><div class="seg2" role="group" aria-label="Colours"><button data-theme-card="light" aria-pressed="${theme === 'light'}">Light</button><button data-theme-card="dark" aria-pressed="${theme === 'dark'}">Dark</button></div><button class="ib cvx" aria-label="Close">×</button></div>
       <img src="${url}" alt="${esc(r.alt)}" width="1080" height="1920">
-      <div class="cvacts">${canShare ? '<button class="btn cvshare">Share</button>' : ''}<a class="btn${canShare ? ' ghost' : ''}" href="${url}" download="${esc(name)}">Download</a></div>
+      <div class="cvacts">${canShare ? '<button class="btn cvshare">Share</button>' : ''}<a class="btn${canShare ? ' ghost' : ''} cvdl" href="${url}" download="${esc(name)}">Download</a></div>
     </div>`;
     const close = () => { URL.revokeObjectURL(url); box.remove(); document.querySelector(`.spanel [data-card]`)?.focus({ preventScroll: true }); };
     box.querySelector('.cvx').addEventListener('click', close);
     box.addEventListener('click', (e) => { if (e.target === box) close(); });
     box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
-    box.querySelectorAll('[data-theme-card]').forEach((b) => b.addEventListener('click', () => { URL.revokeObjectURL(url); openCard(id, b.dataset.themeCard); }));
-    box.querySelector('.cvshare')?.addEventListener('click', () => navigator.share({ files: [file], title: r.model.headline, url: `https://inthelooplive.com/?area=${encodeURIComponent(id)}` }).catch(() => {}));
+    box.querySelectorAll('[data-theme-card]').forEach((b) => b.addEventListener('click', () => { URL.revokeObjectURL(url); openCard(id, b.dataset.themeCard, true); }));
+    // What people do with a card: saved it, or sent it through the share sheet
+    // (counted once the sheet reports it went; cancelling sends nothing).
+    box.querySelector('.cvdl')?.addEventListener('click', () => window.itlTrack?.('share_card_save', { story: id, theme, method: 'download' }));
+    // The link carries utm tags so GA4 counts the visits shared cards bring.
+    box.querySelector('.cvshare')?.addEventListener('click', () => navigator.share({ files: [file], title: r.model.headline, url: `https://inthelooplive.com/?area=${encodeURIComponent(id)}&utm_source=share_card&utm_medium=share` })
+      .then(() => window.itlTrack?.('share_card_save', { story: id, theme, method: 'share' })).catch(() => {}));
     box.querySelector('.cvx').focus({ preventScroll: true });
   }
   function stepStory(dir) {
@@ -2459,6 +2465,8 @@
     body.addEventListener('scroll', () => { state.sheetTop = body.scrollTop; }, { passive: true });
     const sizes = () => { const H = shell.clientHeight, hdr = shell.querySelector('.pbar').offsetHeight; return { peek: PEEK, half: Math.round(H * 0.56), full: H - hdr + 12 }; };
     const setSheet = (name) => {
+      // Phones (UI review P4: the news lives in the sheet): how far people pull it up.
+      if (name !== (state.sheet || 'peek')) window.itlTrack?.('sheet_size', { size: name, from_size: state.sheet || 'peek', view: state.view });
       state.sheet = name;
       sheet.classList.remove('is-peek', 'is-half', 'is-full');
       sheet.classList.add(`is-${name}`);
@@ -2867,7 +2875,9 @@
     const live = state.api.live;
     const id = [st.topicId, st.region].find((x) => x && live.trail(x).length);
     if (!id) return;
-    window.itlTrack?.('story_link_open', { story: key, node: id });
+    // via: the story page's "Open it on the live map", an alert or a social post (utm_medium), or any other link.
+    const via = /\/story\//.test(document.referrer) ? 'story_page' : params.get('utm_medium') || 'link';
+    window.itlTrack?.('story_link_open', { story: key, node: id, via });
     const path = live.trail(id);
     // Its place on a map: a story on its topic's map, a topic on its region's map.
     const home = path.length >= 2 ? path.at(-2).id : null;
