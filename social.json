@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T20:27:30.487Z",
+  "generatedAt": "2026-12-04T20:43:14.532Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 491,
-      "posts": 764,
-      "confirmed": 37,
+      "stories": 487,
+      "posts": 770,
+      "confirmed": 39,
       "disputed": 0,
-      "newStories": 130,
+      "newStories": 129,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -29,10 +29,10 @@
             "Mehr News",
             "The Cradle"
           ],
-          "outletCount": 15,
+          "outletCount": 16,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-03T21:00:01.698Z",
-          "lastSeen": "2026-12-04T20:00:32.000Z"
+          "lastSeen": "2026-12-04T20:27:48.000Z"
         },
         {
           "headline": "Attacks on Saudi Arabia are an attack on all of humanity: Mauritian ambassador.",
@@ -54,6 +54,25 @@
           "lastSeen": "2026-12-04T15:53:02.000Z"
         },
         {
+          "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
+          "url": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269",
+          "page": "https://inthelooplive.com/story/ravw193n/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "The New Arab",
+            "South China Morning Post",
+            "Al-Monitor",
+            "Anadolu Agency",
+            "Euronews"
+          ],
+          "outletCount": 9,
+          "place": "West Bank",
+          "firstSeen": "2026-12-04T04:36:06.000Z",
+          "lastSeen": "2026-12-04T20:20:11.000Z"
+        },
+        {
           "headline": "Rezaei: Strait of Hormuz to remain closed until Iran's conditions are fully met.",
           "url": "https://www.tehrantimes.com/news/532816/Rezaei-Strait-of-Hormuz-to-remain-closed-until-Iran-s-conditions",
           "page": "https://inthelooplive.com/story/hyub08a6/",
@@ -73,61 +92,23 @@
           "lastSeen": "2026-12-04T17:41:28.000Z"
         },
         {
-          "headline": "West Bank Christian town celebrates Christmas despite attacks.",
-          "url": "https://www.newarab.com/news/west-bank-christian-town-celebrates-christmas-despite-attacks",
-          "page": "https://inthelooplive.com/story/ravw193n/",
+          "headline": "❗️ Iranian delegation arrives in Beirut amid political tensions over Dahr al-Baydar case.",
+          "url": "https://t.me/thecradlemedia/71968",
+          "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "The New Arab",
-            "South China Morning Post",
-            "Al-Monitor",
-            "Anadolu Agency",
-            "Euronews",
-            "Daily Sabah"
-          ],
-          "outletCount": 8,
-          "place": "West Bank",
-          "firstSeen": "2026-12-04T04:36:06.000Z",
-          "lastSeen": "2026-12-04T19:18:48.000Z"
-        },
-        {
-          "headline": "Anti-government protesters gather across Lebanon in 'day of rage' called by Hezbollah",
-          "url": "https://bsky.app/profile/reuters.com/post/3n3u53otp4w2y",
-          "page": "https://inthelooplive.com/story/eczfse42/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Reuters",
-            "DW",
-            "Arab News",
-            "Al-Monitor",
-            "Middle East Eye",
-            "The Cradle"
-          ],
-          "outletCount": 7,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-04T10:23:36.000Z",
-          "lastSeen": "2026-12-04T17:30:00.000Z"
-        },
-        {
-          "headline": "Third day of protests sweeps Beirut as anger mounts over government’s anti-Hezbollah move.",
-          "url": "https://t.me/presstv/217397",
-          "page": "https://inthelooplive.com/story/nehk1z3v/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
+            "The Cradle",
             "Press TV",
             "Naharnet",
             "The National",
             "The New Arab",
-            "Liveuamap",
-            "WarFront Witness"
+            "Liveuamap"
           ],
-          "outletCount": 6,
+          "outletCount": 7,
           "place": "Lebanon",
-          "firstSeen": "2026-12-03T20:43:05.000Z",
-          "lastSeen": "2026-12-04T15:16:23.697Z"
+          "firstSeen": "2026-12-04T08:56:51.000Z",
+          "lastSeen": "2026-12-04T15:50:40.000Z"
         },
         {
           "headline": "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM.",
@@ -165,42 +146,54 @@
           "place": "Syria",
           "firstSeen": "2026-12-04T13:07:41.000Z",
           "lastSeen": "2026-12-04T17:37:57.000Z"
+        },
+        {
+          "headline": "Protests, clashes in Lebanon as Hezbollah calls 'day of rage'.",
+          "url": "https://www.dw.com/en/protests-clashes-in-lebanon-as-hezbollah-calls-day-of-rage/a-80144708?maca=en-rss-en-world-4025-rdf",
+          "page": "https://inthelooplive.com/story/ewumfiwt/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "DW",
+            "Middle East Eye",
+            "The Cradle",
+            "Geopolitics Prime",
+            "Al-Monitor"
+          ],
+          "outletCount": 5,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-04T10:23:36.000Z",
+          "lastSeen": "2026-12-04T17:30:00.000Z"
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
+          "url": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269",
+          "outlets": 3,
+          "names": [
+            "The New Arab",
+            "South China Morning Post",
+            "Al-Monitor"
+          ],
+          "place": "West Bank",
+          "firstSeen": "2026-12-04T04:36:06.000Z"
+        }
+      ]
     },
     {
       "id": "eastern-europe",
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 378,
+      "stories": 381,
       "posts": 568,
-      "confirmed": 30,
+      "confirmed": 29,
       "disputed": 0,
-      "newStories": 101,
+      "newStories": 100,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
-        {
-          "headline": "Rubio tells European diplomats Russia not ‘serious’ about ending war: WSJ",
-          "url": "https://bsky.app/profile/semafor.com/post/3n3ssgwalky2x",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Semafor",
-            "Korea Times",
-            "Arab News",
-            "Meduza",
-            "Kyiv Independent",
-            "Ukrinform"
-          ],
-          "outletCount": 8,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-03T20:38:00.000Z",
-          "lastSeen": "2026-12-04T14:30:03.000Z"
-        },
         {
           "headline": "Lithuania suspends army mission to reinforce border with Russia — president.",
           "url": "https://tass.com/world/2229865",
@@ -219,6 +212,25 @@
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-04T05:52:27.000Z",
           "lastSeen": "2026-12-04T17:10:25.000Z"
+        },
+        {
+          "headline": "Rubio tells European diplomats Russia not ‘serious’ about ending war: WSJ",
+          "url": "https://bsky.app/profile/semafor.com/post/3n3ssgwalky2x",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Semafor",
+            "Korea Times",
+            "Arab News",
+            "Meduza",
+            "Kyiv Independent",
+            "Alsaa Live News"
+          ],
+          "outletCount": 7,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-03T21:02:31.000Z",
+          "lastSeen": "2026-12-04T14:30:03.000Z"
         },
         {
           "headline": "Ukrainian drones hit a military plant in the Nizhny Novgorod region and a port in the Krasnodar region — Meduza",
@@ -335,11 +347,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 48,
-      "posts": 61,
+      "stories": 49,
+      "posts": 62,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 15,
+      "newStories": 14,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -450,14 +462,14 @@
           "lastSeen": "2026-12-04T19:00:21.615Z"
         },
         {
-          "headline": "Germany's ties with Taiwan are not up to China, top diplomat in Taipei says",
-          "url": "https://bsky.app/profile/asia.nikkei.com/post/3n3tjseegak24",
+          "headline": "German Diplomat in Taipei Says Taiwan Ties Are Not up to China.",
+          "url": "https://t.me/ClashReport/108701",
           "page": "https://inthelooplive.com/story/c9yzvex1/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
-            "Nikkei",
-            "Clash Report"
+            "Clash Report",
+            "Nikkei"
           ],
           "outletCount": 2,
           "place": "Taiwan",
@@ -473,8 +485,8 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 397,
-      "posts": 612,
+      "stories": 394,
+      "posts": 604,
       "confirmed": 50,
       "disputed": 0,
       "newStories": 117,
@@ -488,16 +500,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "USA Today",
+            "Bloomberg",
             "CNN",
-            "The Hill",
             "Associated Press",
-            "Guardian",
-            "Wall Street Journal"
+            "New York Times",
+            "Guardian"
           ],
-          "outletCount": 22,
+          "outletCount": 24,
           "place": "Supreme Court",
           "firstSeen": "2026-12-03T21:17:29.000Z",
-          "lastSeen": "2026-12-04T19:58:04.754Z"
+          "lastSeen": "2026-12-04T20:30:17.000Z"
         },
         {
           "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
@@ -508,8 +520,8 @@
           "outlets": [
             "NBC News",
             "States Newsroom",
-            "Politico",
             "USA Today",
+            "Politico",
             "NPR",
             "CNA"
           ],
@@ -519,8 +531,8 @@
           "lastSeen": "2026-12-04T18:51:40.000Z"
         },
         {
-          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
-          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
+          "headline": "Former national security adviser John Bolton was sentenced to six months in prison and ordered to pay a $2.25 million fine after pleading guilty this summer to retaining sensitive…",
+          "url": "https://bsky.app/profile/thehill.com/post/3n3umfmiw4j2c",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
@@ -533,7 +545,7 @@
             "New York Times"
           ],
           "outletCount": 9,
-          "place": "Rulings on the administration",
+          "place": "White House",
           "firstSeen": "2026-12-04T13:32:06.000Z",
           "lastSeen": "2026-12-04T20:19:17.098Z"
         },
@@ -602,8 +614,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Associated Press",
-            "Bloomberg",
             "PBS",
+            "Bloomberg",
             "Al Jazeera",
             "NBC News",
             "Washington Examiner"
@@ -638,11 +650,11 @@
         {
           "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
-          "outlets": 18,
+          "outlets": 20,
           "names": [
             "USA Today",
-            "CNN",
-            "The Hill"
+            "Bloomberg",
+            "CNN"
           ],
           "place": "Supreme Court",
           "firstSeen": "2026-12-03T21:17:29.000Z"
@@ -660,8 +672,8 @@
           "firstSeen": "2026-12-04T17:14:04.000Z"
         },
         {
-          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
-          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
+          "headline": "Former national security adviser John Bolton was sentenced to six months in prison and ordered to pay a $2.25 million fine after pleading guilty this summer to retaining sensitive…",
+          "url": "https://bsky.app/profile/thehill.com/post/3n3umfmiw4j2c",
           "outlets": 7,
           "names": [
             "The Hill",
@@ -678,12 +690,12 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 143,
-      "posts": 169,
-      "confirmed": 10,
+      "stories": 140,
+      "posts": 164,
+      "confirmed": 11,
       "disputed": 0,
-      "newStories": 54,
-      "busiestPlace": "PM and cabinet",
+      "newStories": 57,
+      "busiestPlace": "Bills in Parliament",
       "top": [
         {
           "headline": "Canada will not meet 2030 climate targets, prime minister says.",
@@ -718,21 +730,6 @@
           "lastSeen": "2026-12-04T20:14:36.459Z"
         },
         {
-          "headline": "Bank of Canada set for rate hike after November broke 'ugly streak' for jobs: BMO",
-          "url": "https://www.nationalobserver.com/2026/12/04/news/bank-canada-set-rate-hike-after-november-broke-ugly-streak-jobs-bmo",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "National Observer",
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 2,
-          "place": "Interest rates",
-          "firstSeen": "2026-12-04T09:00:09.000Z",
-          "lastSeen": "2026-12-04T19:49:55.000Z"
-        },
-        {
           "headline": "Returning players mean Senators coach Green will have to make tough decisions",
           "url": "https://www.winnipegfreepress.com/sports/hockey/2026/12/04/returning-players-mean-senators-coach-green-will-have-to-make-tough-decisions",
           "page": null,
@@ -746,21 +743,6 @@
           "place": "Senate",
           "firstSeen": "2026-12-04T03:07:20.000Z",
           "lastSeen": "2026-12-04T10:00:10.000Z"
-        },
-        {
-          "headline": "Carney unveils climate plan as major projects bill heads to final vote.",
-          "url": "https://www.nationalobserver.com/2026/12/03/news/carney-climate-plan-bill-c-39",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "National Observer",
-            "iPolitics"
-          ],
-          "outletCount": 2,
-          "place": "Bills in Parliament",
-          "firstSeen": "2026-12-03T20:41:18.000Z",
-          "lastSeen": "2026-12-03T22:36:07.000Z"
         },
         {
           "headline": "Defence firm wins $17M contract to build mine-detecting drone for Canadian military.",
@@ -793,6 +775,21 @@
           "lastSeen": "2026-12-04T20:08:50.000Z"
         },
         {
+          "headline": "Statistics Canada is set to publish November jobs data",
+          "url": "https://www.nationalobserver.com/2026/12/04/news/statistics-canada-set-publish-november-jobs-data",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "National Observer",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "Agencies and the Bank",
+          "firstSeen": "2026-12-04T09:00:09.000Z",
+          "lastSeen": "2026-12-04T11:49:26.000Z"
+        },
+        {
           "headline": "Toronto's bid to host defence bank includes $1-billion deal sweetener from province.",
           "url": "https://www.thestar.com/news/ontario/toronto-s-bid-to-host-defence-bank-includes-1-billion-deal-sweetener-from-province/article_c1760add-1d9c-50fa-8bbf-10a69ea27cf8.html",
           "page": null,
@@ -806,6 +803,21 @@
           "place": "Defence and foreign policy",
           "firstSeen": "2026-12-03T22:26:58.000Z",
           "lastSeen": "2026-12-03T22:26:58.000Z"
+        },
+        {
+          "headline": "Quebec legislature blocked from adopting motion denouncing Manitoba Premier Kinew",
+          "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/03/quebec-legislature-blocked-from-adopting-motion-denouncing-manitoba-premier-kinew",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "Toronto Star"
+          ],
+          "outletCount": 2,
+          "place": "Quebec",
+          "firstSeen": "2026-12-03T21:58:00.000Z",
+          "lastSeen": "2026-12-03T21:58:34.000Z"
         }
       ],
       "breaking": [],
