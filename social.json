@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T20:14:46.470Z",
+  "generatedAt": "2026-12-04T20:27:30.487Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,35 +8,16 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 494,
-      "posts": 770,
+      "stories": 491,
+      "posts": 764,
       "confirmed": 37,
       "disputed": 0,
-      "newStories": 136,
+      "newStories": 130,
       "busiestPlace": "Lebanon",
       "top": [
         {
-          "headline": "Attacks on Saudi Arabia are an attack on all of humanity: Mauritian ambassador.",
-          "url": "https://www.arabnews.com/saudi-arabia/attacks-on-saudi-arabia-are-an-attack-on-all-of-humanity-mauritian-ambassador-3015224",
-          "page": "https://inthelooplive.com/story/nu0g6ze4/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Arab News",
-            "Al Jazeera",
-            "Middle East Monitor",
-            "The New Arab",
-            "WAM",
-            "The National"
-          ],
-          "outletCount": 18,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-03T20:18:15.000Z",
-          "lastSeen": "2026-12-04T15:53:02.000Z"
-        },
-        {
-          "headline": "IRGC Navy says three offending oil tankers have been exploded and caught fire after striking naval mines in the Strait of Hormuz.",
-          "url": "https://t.me/presstv/217395",
+          "headline": "Iran’s IRGC: Oil tanker explodes east of Strait of Hormuz during ship-to-ship transfer",
+          "url": "https://t.me/presstv/217428",
           "page": "https://inthelooplive.com/story/x06xiti4/",
           "status": "claimed",
           "statusWords": "one side's claim",
@@ -51,7 +32,26 @@
           "outletCount": 15,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-03T21:00:01.698Z",
-          "lastSeen": "2026-12-04T19:31:53.000Z"
+          "lastSeen": "2026-12-04T20:00:32.000Z"
+        },
+        {
+          "headline": "Attacks on Saudi Arabia are an attack on all of humanity: Mauritian ambassador.",
+          "url": "https://www.arabnews.com/saudi-arabia/attacks-on-saudi-arabia-are-an-attack-on-all-of-humanity-mauritian-ambassador-3015224",
+          "page": "https://inthelooplive.com/story/nu0g6ze4/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "Al Jazeera",
+            "Middle East Monitor",
+            "The New Arab",
+            "WAM",
+            "CGTN"
+          ],
+          "outletCount": 14,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-03T21:01:28.000Z",
+          "lastSeen": "2026-12-04T15:53:02.000Z"
         },
         {
           "headline": "Rezaei: Strait of Hormuz to remain closed until Iran's conditions are fully met.",
@@ -176,10 +176,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 378,
-      "posts": 570,
+      "posts": 568,
       "confirmed": 30,
       "disputed": 0,
-      "newStories": 102,
+      "newStories": 101,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -221,25 +221,6 @@
           "lastSeen": "2026-12-04T17:10:25.000Z"
         },
         {
-          "headline": "Germany will send Ukraine more IRIS-T air defense missiles after a Russian drone came down near its embassy in Kyiv — Meduza",
-          "url": "https://bsky.app/profile/meduza.io/post/3n3tnft743m22",
-          "page": "https://inthelooplive.com/story/wp18ugrw/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Meduza",
-            "Ukrinform",
-            "Ukrainska Pravda",
-            "Militarnyi",
-            "WarFront Witness",
-            "OSINT Live"
-          ],
-          "outletCount": 6,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-03T20:26:08.000Z",
-          "lastSeen": "2026-12-04T13:32:37.000Z"
-        },
-        {
           "headline": "Ukrainian drones hit a military plant in the Nizhny Novgorod region and a port in the Krasnodar region — Meduza",
           "url": "https://bsky.app/profile/meduza.io/post/3n3tpkiqmvs2r",
           "page": "https://inthelooplive.com/story/y2b1yib4/",
@@ -274,6 +255,24 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-03T23:29:00.000Z",
           "lastSeen": "2026-12-04T14:11:38.644Z"
+        },
+        {
+          "headline": "Germany will send Ukraine more IRIS-T air defense missiles after a Russian drone came down near its embassy in Kyiv — Meduza",
+          "url": "https://bsky.app/profile/meduza.io/post/3n3tnft743m22",
+          "page": "https://inthelooplive.com/story/wp18ugrw/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Meduza",
+            "Ukrinform",
+            "Ukrainska Pravda",
+            "Militarnyi",
+            "WarFront Witness"
+          ],
+          "outletCount": 5,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-03T20:55:06.000Z",
+          "lastSeen": "2026-12-04T13:32:37.000Z"
         },
         {
           "headline": "Estonia warns NATO would block Russia’s access to the Baltic Sea if Moscow attacks an EU or NATO member.",
@@ -336,11 +335,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 49,
-      "posts": 62,
+      "stories": 48,
+      "posts": 61,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 16,
+      "newStories": 15,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -421,21 +420,6 @@
           "lastSeen": "2026-12-04T17:02:03.000Z"
         },
         {
-          "headline": "Taiwan Votes: Reading the 2026 Taiwan Local Elections",
-          "url": "https://bsky.app/profile/csis.org/post/3n3uhyigx6m25",
-          "page": "https://inthelooplive.com/story/ozf6l1xz/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CSIS",
-            "The Diplomat"
-          ],
-          "outletCount": 2,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-04T17:25:01.404Z",
-          "lastSeen": "2026-12-04T19:00:21.615Z"
-        },
-        {
           "headline": "Southeast Asia Is Stuck in the G-2.",
           "url": "https://www.foreignaffairs.com/southeast-asia/southeast-asia-stuck-g-2",
           "page": "https://inthelooplive.com/story/cy6ywkxi/",
@@ -449,6 +433,21 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T09:00:00.000Z",
           "lastSeen": "2026-12-04T11:46:12.464Z"
+        },
+        {
+          "headline": "Taiwan Votes: Reading the 2026 Taiwan Local Elections",
+          "url": "https://bsky.app/profile/csis.org/post/3n3uhyigx6m25",
+          "page": "https://inthelooplive.com/story/ozf6l1xz/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CSIS",
+            "The Diplomat"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-04T17:25:01.404Z",
+          "lastSeen": "2026-12-04T19:00:21.615Z"
         },
         {
           "headline": "Germany's ties with Taiwan are not up to China, top diplomat in Taipei says",
@@ -474,11 +473,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 398,
-      "posts": 614,
+      "stories": 397,
+      "posts": 612,
       "confirmed": 50,
       "disputed": 0,
-      "newStories": 116,
+      "newStories": 117,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -508,16 +507,35 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "NBC News",
-            "Politico",
             "States Newsroom",
+            "Politico",
             "USA Today",
-            "CNA",
-            "NPR"
+            "NPR",
+            "CNA"
           ],
           "outletCount": 17,
           "place": "Congress",
           "firstSeen": "2026-12-04T00:26:14.000Z",
           "lastSeen": "2026-12-04T18:51:40.000Z"
+        },
+        {
+          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
+          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Hill",
+            "Press TV",
+            "Guardian",
+            "South China Morning Post",
+            "Washington Examiner",
+            "New York Times"
+          ],
+          "outletCount": 9,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-04T13:32:06.000Z",
+          "lastSeen": "2026-12-04T20:19:17.098Z"
         },
         {
           "headline": "The Trump administration will be able to close the Kennedy Center for two years for renovations, a federal judge has said – an abrupt turn in the yearlong court battle over the fu…",
@@ -539,25 +557,6 @@
           "lastSeen": "2026-12-04T19:17:57.000Z"
         },
         {
-          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
-          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Hill",
-            "Guardian",
-            "South China Morning Post",
-            "Washington Examiner",
-            "New York Times",
-            "NBC News"
-          ],
-          "outletCount": 8,
-          "place": "Rulings on the administration",
-          "firstSeen": "2026-12-04T13:32:06.000Z",
-          "lastSeen": "2026-12-04T19:20:09.000Z"
-        },
-        {
           "headline": "A federal judge has further blocked construction of President Donald Trump's proposed triumphal arch following a similar order last month amid legal challenges against the content…",
           "url": "https://bsky.app/profile/cnn.com/post/3n3tn5xr7xs2t",
           "page": null,
@@ -568,8 +567,8 @@
             "Associated Press",
             "Washington Examiner",
             "PBS",
-            "The Hill",
-            "NBC News"
+            "NBC News",
+            "The Hill"
           ],
           "outletCount": 8,
           "place": "Rulings on the administration",
@@ -586,8 +585,8 @@
             "Al Jazeera",
             "Anadolu Agency",
             "Gulf News",
-            "CNA",
             "Reuters",
+            "CNA",
             "South China Morning Post"
           ],
           "outletCount": 7,
@@ -669,7 +668,7 @@
             "Guardian",
             "South China Morning Post"
           ],
-          "place": "Rulings on the administration",
+          "place": "White House",
           "firstSeen": "2026-12-04T13:32:06.000Z"
         }
       ]
@@ -679,11 +678,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 139,
-      "posts": 165,
+      "stories": 143,
+      "posts": 169,
       "confirmed": 10,
       "disputed": 0,
-      "newStories": 51,
+      "newStories": 54,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
