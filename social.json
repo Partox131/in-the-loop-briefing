@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T20:43:14.532Z",
+  "generatedAt": "2026-12-04T20:58:46.353Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 487,
-      "posts": 770,
-      "confirmed": 39,
+      "stories": 486,
+      "posts": 766,
+      "confirmed": 41,
       "disputed": 0,
-      "newStories": 129,
+      "newStories": 126,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -32,7 +32,7 @@
           "outletCount": 16,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-03T21:00:01.698Z",
-          "lastSeen": "2026-12-04T20:27:48.000Z"
+          "lastSeen": "2026-12-04T20:31:37.000Z"
         },
         {
           "headline": "Attacks on Saudi Arabia are an attack on all of humanity: Mauritian ambassador.",
@@ -148,22 +148,21 @@
           "lastSeen": "2026-12-04T17:37:57.000Z"
         },
         {
-          "headline": "Protests, clashes in Lebanon as Hezbollah calls 'day of rage'.",
-          "url": "https://www.dw.com/en/protests-clashes-in-lebanon-as-hezbollah-calls-day-of-rage/a-80144708?maca=en-rss-en-world-4025-rdf",
-          "page": "https://inthelooplive.com/story/ewumfiwt/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "headline": "BREAKING | Lebanese Army Intelligence has begun making arrests targeting protesters in front of the Grand Serail in Beirut.",
+          "url": "https://t.me/thecradlemedia/71949",
+          "page": "https://inthelooplive.com/story/o7vezbet/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "DW",
-            "Middle East Eye",
             "The Cradle",
-            "Geopolitics Prime",
-            "Al-Monitor"
+            "Naharnet",
+            "WarFront Witness",
+            "OSINT Live"
           ],
-          "outletCount": 5,
+          "outletCount": 4,
           "place": "Lebanon",
-          "firstSeen": "2026-12-04T10:23:36.000Z",
-          "lastSeen": "2026-12-04T17:30:00.000Z"
+          "firstSeen": "2026-12-04T10:10:39.000Z",
+          "lastSeen": "2026-12-04T18:08:35.000Z"
         }
       ],
       "breaking": [],
@@ -187,11 +186,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 381,
-      "posts": 568,
-      "confirmed": 29,
+      "stories": 377,
+      "posts": 565,
+      "confirmed": 28,
       "disputed": 0,
-      "newStories": 100,
+      "newStories": 101,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -269,26 +268,8 @@
           "lastSeen": "2026-12-04T14:11:38.644Z"
         },
         {
-          "headline": "Germany will send Ukraine more IRIS-T air defense missiles after a Russian drone came down near its embassy in Kyiv — Meduza",
-          "url": "https://bsky.app/profile/meduza.io/post/3n3tnft743m22",
-          "page": "https://inthelooplive.com/story/wp18ugrw/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Meduza",
-            "Ukrinform",
-            "Ukrainska Pravda",
-            "Militarnyi",
-            "WarFront Witness"
-          ],
-          "outletCount": 5,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-03T20:55:06.000Z",
-          "lastSeen": "2026-12-04T13:32:37.000Z"
-        },
-        {
-          "headline": "Estonia warns NATO would block Russia’s access to the Baltic Sea if Moscow attacks an EU or NATO member.",
-          "url": "https://meduza.io/en/news/2026/12/04/estonia-warns-nato-would-block-russia-s-access-to-the-baltic-sea-if-moscow-attacks-an-eu-or-nato-member",
+          "headline": "Estonia warns NATO would block Russia’s access to the Baltic Sea if Moscow attacks an EU or NATO member — Meduza",
+          "url": "https://bsky.app/profile/meduza.io/post/3n3uoj3yfw42s",
           "page": "https://inthelooplive.com/story/ucrhjmul/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
@@ -302,7 +283,24 @@
           "outletCount": 5,
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-04T07:17:00.000Z",
-          "lastSeen": "2026-12-04T18:00:03.000Z"
+          "lastSeen": "2026-12-04T20:57:01.107Z"
+        },
+        {
+          "headline": "Trump says it's up to Poland whether to shoot down Russian missiles",
+          "url": "https://bsky.app/profile/euronews.com/post/3n3uocydhzc2p",
+          "page": "https://inthelooplive.com/story/9gov6qzs/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Euronews",
+            "Ukrainska Pravda",
+            "Kyiv Independent",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Poland",
+          "firstSeen": "2026-12-03T23:39:09.000Z",
+          "lastSeen": "2026-12-04T20:53:29.000Z"
         },
         {
           "headline": "⚡️ At least 11 killed, 77 injured in Russian attacks across Ukraine over past day, as Moscow ramps up strikes on Ukrainian energy infrastructure..",
@@ -485,28 +483,28 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 394,
-      "posts": 604,
+      "stories": 392,
+      "posts": 602,
       "confirmed": 50,
       "disputed": 0,
-      "newStories": 117,
+      "newStories": 114,
       "busiestPlace": "Congress",
       "top": [
         {
-          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
+          "headline": "Supreme Court Allows Fort Hood Shooter’s Firing Squad Execution",
+          "url": "https://bsky.app/profile/bloomberg.com/post/3n3umzcgoml26",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "USA Today",
             "Bloomberg",
+            "USA Today",
             "CNN",
             "Associated Press",
-            "New York Times",
-            "Guardian"
+            "Guardian",
+            "NBC News"
           ],
-          "outletCount": 24,
+          "outletCount": 25,
           "place": "Supreme Court",
           "firstSeen": "2026-12-03T21:17:29.000Z",
           "lastSeen": "2026-12-04T20:30:17.000Z"
@@ -520,8 +518,8 @@
           "outlets": [
             "NBC News",
             "States Newsroom",
-            "USA Today",
             "Politico",
+            "USA Today",
             "NPR",
             "CNA"
           ],
@@ -531,8 +529,8 @@
           "lastSeen": "2026-12-04T18:51:40.000Z"
         },
         {
-          "headline": "Former national security adviser John Bolton was sentenced to six months in prison and ordered to pay a $2.25 million fine after pleading guilty this summer to retaining sensitive…",
-          "url": "https://bsky.app/profile/thehill.com/post/3n3umfmiw4j2c",
+          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
+          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
@@ -545,7 +543,7 @@
             "New York Times"
           ],
           "outletCount": 9,
-          "place": "White House",
+          "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T13:32:06.000Z",
           "lastSeen": "2026-12-04T20:19:17.098Z"
         },
@@ -596,8 +594,8 @@
           "outlets": [
             "Al Jazeera",
             "Anadolu Agency",
-            "Gulf News",
             "Reuters",
+            "Gulf News",
             "CNA",
             "South China Morning Post"
           ],
@@ -648,12 +646,12 @@
       "breaking": [],
       "hot": [
         {
-          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
-          "outlets": 20,
+          "headline": "Supreme Court Allows Fort Hood Shooter’s Firing Squad Execution",
+          "url": "https://bsky.app/profile/bloomberg.com/post/3n3umzcgoml26",
+          "outlets": 21,
           "names": [
-            "USA Today",
             "Bloomberg",
+            "USA Today",
             "CNN"
           ],
           "place": "Supreme Court",
@@ -672,8 +670,8 @@
           "firstSeen": "2026-12-04T17:14:04.000Z"
         },
         {
-          "headline": "Former national security adviser John Bolton was sentenced to six months in prison and ordered to pay a $2.25 million fine after pleading guilty this summer to retaining sensitive…",
-          "url": "https://bsky.app/profile/thehill.com/post/3n3umfmiw4j2c",
+          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
+          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
           "outlets": 7,
           "names": [
             "The Hill",
@@ -692,10 +690,10 @@
       "label": "Canadian politics",
       "stories": 140,
       "posts": 164,
-      "confirmed": 11,
+      "confirmed": 10,
       "disputed": 0,
-      "newStories": 57,
-      "busiestPlace": "Bills in Parliament",
+      "newStories": 61,
+      "busiestPlace": "PM and cabinet",
       "top": [
         {
           "headline": "Canada will not meet 2030 climate targets, prime minister says.",
@@ -706,12 +704,13 @@
           "outlets": [
             "Anadolu Agency",
             "Japan Times",
+            "CTV News",
             "South China Morning Post",
-            "Japan Today"
+            "BBC"
           ],
-          "outletCount": 4,
+          "outletCount": 5,
           "place": "PM and cabinet",
-          "firstSeen": "2026-12-03T21:17:36.000Z",
+          "firstSeen": "2026-12-03T22:01:10.000Z",
           "lastSeen": "2026-12-04T10:45:59.000Z"
         },
         {
