@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T19:59:08.129Z",
+  "generatedAt": "2026-12-04T20:14:46.470Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 499,
-      "posts": 779,
-      "confirmed": 38,
+      "stories": 494,
+      "posts": 770,
+      "confirmed": 37,
       "disputed": 0,
-      "newStories": 143,
+      "newStories": 136,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -27,9 +27,9 @@
             "Middle East Monitor",
             "The New Arab",
             "WAM",
-            "CGTN"
+            "The National"
           ],
-          "outletCount": 16,
+          "outletCount": 18,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-03T20:18:15.000Z",
           "lastSeen": "2026-12-04T15:53:02.000Z"
@@ -52,25 +52,6 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-03T21:00:01.698Z",
           "lastSeen": "2026-12-04T19:31:53.000Z"
-        },
-        {
-          "headline": "US forces strike Iranian sea drone laying mines in Hormuz.",
-          "url": "https://www.arabnews.com/middle-east/us-forces-strike-iranian-sea-drone-laying-mines-in-hormuz-3015260",
-          "page": "https://inthelooplive.com/story/z8d1ske2/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Arab News",
-            "Anadolu Agency",
-            "Middle East Eye",
-            "gCaptain",
-            "Abu Ali Express",
-            "OSINT Live"
-          ],
-          "outletCount": 9,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T18:04:54.000Z",
-          "lastSeen": "2026-12-04T18:53:38.000Z"
         },
         {
           "headline": "Rezaei: Strait of Hormuz to remain closed until Iran's conditions are fully met.",
@@ -111,23 +92,23 @@
           "lastSeen": "2026-12-04T19:18:48.000Z"
         },
         {
-          "headline": "US general says 500 troops could deploy to Gaza within 60 days.",
-          "url": "https://www.france24.com/en/video/20261204-us-general-says-500-troops-could-deploy-to-gaza-within-60-days",
-          "page": "https://inthelooplive.com/story/tg8rsc6u/",
+          "headline": "Anti-government protesters gather across Lebanon in 'day of rage' called by Hezbollah",
+          "url": "https://bsky.app/profile/reuters.com/post/3n3u53otp4w2y",
+          "page": "https://inthelooplive.com/story/eczfse42/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "France 24",
-            "The National",
-            "Japan Today",
-            "The New Arab",
-            "Middle East Monitor",
-            "Guardian"
+            "Reuters",
+            "DW",
+            "Arab News",
+            "Al-Monitor",
+            "Middle East Eye",
+            "The Cradle"
           ],
           "outletCount": 7,
-          "place": "Gaza",
-          "firstSeen": "2026-12-03T20:04:33.347Z",
-          "lastSeen": "2026-12-04T12:40:46.000Z"
+          "place": "Lebanon",
+          "firstSeen": "2026-12-04T10:23:36.000Z",
+          "lastSeen": "2026-12-04T17:30:00.000Z"
         },
         {
           "headline": "Third day of protests sweeps Beirut as anger mounts over government’s anti-Hezbollah move.",
@@ -149,50 +130,56 @@
           "lastSeen": "2026-12-04T15:16:23.697Z"
         },
         {
-          "headline": "Protests, clashes in Lebanon as Hezbollah calls 'day of rage'.",
-          "url": "https://www.dw.com/en/protests-clashes-in-lebanon-as-hezbollah-calls-day-of-rage/a-80144708?maca=en-rss-en-world-4025-rdf",
-          "page": "https://inthelooplive.com/story/ewumfiwt/",
+          "headline": "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM.",
+          "url": "https://www.aa.com.tr/en/middle-east/us-forces-destroy-2nd-iranian-mine-laying-sea-drone-in-strait-of-hormuz-says-centcom/4148315",
+          "page": "https://inthelooplive.com/story/z8d1ske2/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "DW",
-            "Arab News",
-            "Middle East Eye",
-            "The Cradle",
-            "Geopolitics Prime",
-            "Al-Monitor"
+            "Anadolu Agency",
+            "gCaptain",
+            "Gulf News",
+            "Abu Ali Express",
+            "Clash Report",
+            "WarFront Witness"
           ],
           "outletCount": 6,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-04T10:23:36.000Z",
-          "lastSeen": "2026-12-04T17:30:00.000Z"
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T03:25:53.000Z",
+          "lastSeen": "2026-12-04T18:43:38.000Z"
+        },
+        {
+          "headline": "Israeli army kills at least four people near southern Syria buffer zone.",
+          "url": "https://www.aljazeera.com/news/2026/12/4/israeli-army-kills-at-least-four-people-near-southern-syria-buffer-zone?traffic_source=rss",
+          "page": "https://inthelooplive.com/story/d4jz2s8g/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Daily Sabah",
+            "Quds News Network",
+            "Anadolu Agency",
+            "Middle East Spectator"
+          ],
+          "outletCount": 5,
+          "place": "Syria",
+          "firstSeen": "2026-12-04T13:07:41.000Z",
+          "lastSeen": "2026-12-04T17:37:57.000Z"
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "US forces strike Iranian sea drone laying mines in Hormuz.",
-          "url": "https://www.arabnews.com/middle-east/us-forces-strike-iranian-sea-drone-laying-mines-in-hormuz-3015260",
-          "outlets": 4,
-          "names": [
-            "Middle East Eye",
-            "gCaptain"
-          ],
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T18:04:54.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "eastern-europe",
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 375,
-      "posts": 572,
-      "confirmed": 31,
+      "stories": 378,
+      "posts": 570,
+      "confirmed": 30,
       "disputed": 0,
-      "newStories": 110,
+      "newStories": 102,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -271,24 +258,6 @@
           "lastSeen": "2026-12-04T13:37:20.000Z"
         },
         {
-          "headline": "Russia summoned the French and British ambassadors on Friday over a purported transcript of a call between Emmanuel Macron and Andy Burnham, slammed by Paris and London as fake.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n3u3cdfkx227",
-          "page": "https://inthelooplive.com/story/jcf4syuy/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "France 24",
-            "Press TV",
-            "Anadolu Agency",
-            "Guardian"
-          ],
-          "outletCount": 5,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-03T20:00:46.000Z",
-          "lastSeen": "2026-12-04T16:30:03.000Z"
-        },
-        {
           "headline": "EU to hold call with Witkoff and Kushner on Ukraine peace talks",
           "url": "https://bsky.app/profile/politico.eu/post/3n3txuab42p2h",
           "page": null,
@@ -307,24 +276,6 @@
           "lastSeen": "2026-12-04T14:11:38.644Z"
         },
         {
-          "headline": "Russia struck Ukraine's energy facilities 40+ times in December's first three days, minister says Russia also aims repeat strikes at repair crews, Energy Minister Denys Shmyhal sa…",
-          "url": "https://bsky.app/profile/euromaidanpress.bsky.social/post/3n3uigaxwrr23",
-          "page": "https://inthelooplive.com/story/wk2q3319/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Euromaidan Press",
-            "Ukrinform",
-            "Ukrainska Pravda",
-            "Arab News",
-            "Alsaa Live News"
-          ],
-          "outletCount": 5,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-03T20:03:09.000Z",
-          "lastSeen": "2026-12-04T19:08:03.645Z"
-        },
-        {
           "headline": "Estonia warns NATO would block Russia’s access to the Baltic Sea if Moscow attacks an EU or NATO member.",
           "url": "https://meduza.io/en/news/2026/12/04/estonia-warns-nato-would-block-russia-s-access-to-the-baltic-sea-if-moscow-attacks-an-eu-or-nato-member",
           "page": "https://inthelooplive.com/story/ucrhjmul/",
@@ -341,6 +292,40 @@
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-04T07:17:00.000Z",
           "lastSeen": "2026-12-04T18:00:03.000Z"
+        },
+        {
+          "headline": "⚡️ At least 11 killed, 77 injured in Russian attacks across Ukraine over past day, as Moscow ramps up strikes on Ukrainian energy infrastructure..",
+          "url": "https://t.me/KyivIndependent_official/57389",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Ukrinform",
+            "Ukrainska Pravda",
+            "Alsaa Live News"
+          ],
+          "outletCount": 4,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-03T21:18:00.000Z",
+          "lastSeen": "2026-12-04T13:07:52.000Z"
+        },
+        {
+          "headline": "Russia expands military infrastructure near the borders with Finland and Norway, with signs of construction at five sites — Meduza",
+          "url": "https://bsky.app/profile/meduza.io/post/3n3ucxhedwp2z",
+          "page": "https://inthelooplive.com/story/rdgml59r/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Meduza",
+            "Militarnyi",
+            "Daily Sabah",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Nordics",
+          "firstSeen": "2026-12-04T08:56:00.000Z",
+          "lastSeen": "2026-12-04T17:30:17.779Z"
         }
       ],
       "breaking": [],
@@ -355,7 +340,7 @@
       "posts": 62,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 17,
+      "newStories": 16,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -489,11 +474,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 405,
-      "posts": 619,
+      "stories": 398,
+      "posts": 614,
       "confirmed": 50,
       "disputed": 0,
-      "newStories": 121,
+      "newStories": 116,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -506,11 +491,11 @@
             "USA Today",
             "CNN",
             "The Hill",
-            "Guardian",
             "Associated Press",
+            "Guardian",
             "Wall Street Journal"
           ],
-          "outletCount": 20,
+          "outletCount": 22,
           "place": "Supreme Court",
           "firstSeen": "2026-12-03T21:17:29.000Z",
           "lastSeen": "2026-12-04T19:58:04.754Z"
@@ -523,8 +508,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "NBC News",
-            "States Newsroom",
             "Politico",
+            "States Newsroom",
             "USA Today",
             "CNA",
             "NPR"
@@ -533,25 +518,6 @@
           "place": "Congress",
           "firstSeen": "2026-12-04T00:26:14.000Z",
           "lastSeen": "2026-12-04T18:51:40.000Z"
-        },
-        {
-          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
-          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Hill",
-            "Guardian",
-            "South China Morning Post",
-            "Washington Examiner",
-            "New York Times",
-            "NBC News"
-          ],
-          "outletCount": 8,
-          "place": "Rulings on the administration",
-          "firstSeen": "2026-12-04T13:32:06.000Z",
-          "lastSeen": "2026-12-04T19:20:09.000Z"
         },
         {
           "headline": "The Trump administration will be able to close the Kennedy Center for two years for renovations, a federal judge has said – an abrupt turn in the yearlong court battle over the fu…",
@@ -573,6 +539,25 @@
           "lastSeen": "2026-12-04T19:17:57.000Z"
         },
         {
+          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
+          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Hill",
+            "Guardian",
+            "South China Morning Post",
+            "Washington Examiner",
+            "New York Times",
+            "NBC News"
+          ],
+          "outletCount": 8,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-04T13:32:06.000Z",
+          "lastSeen": "2026-12-04T19:20:09.000Z"
+        },
+        {
           "headline": "A federal judge has further blocked construction of President Donald Trump's proposed triumphal arch following a similar order last month amid legal challenges against the content…",
           "url": "https://bsky.app/profile/cnn.com/post/3n3tn5xr7xs2t",
           "page": null,
@@ -583,8 +568,8 @@
             "Associated Press",
             "Washington Examiner",
             "PBS",
-            "Guardian",
-            "The Hill"
+            "The Hill",
+            "NBC News"
           ],
           "outletCount": 8,
           "place": "Rulings on the administration",
@@ -602,8 +587,8 @@
             "Anadolu Agency",
             "Gulf News",
             "CNA",
-            "South China Morning Post",
-            "Reuters"
+            "Reuters",
+            "South China Morning Post"
           ],
           "outletCount": 7,
           "place": "Hearings and investigations",
@@ -654,7 +639,7 @@
         {
           "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
-          "outlets": 16,
+          "outlets": 18,
           "names": [
             "USA Today",
             "CNN",
@@ -694,11 +679,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 141,
-      "posts": 164,
-      "confirmed": 9,
+      "stories": 139,
+      "posts": 165,
+      "confirmed": 10,
       "disputed": 0,
-      "newStories": 52,
+      "newStories": 51,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -719,20 +704,19 @@
           "lastSeen": "2026-12-04T10:45:59.000Z"
         },
         {
-          "headline": "Poilievre wrapping Washington trip after meeting with U.S.",
-          "url": "https://www.winnipegfreepress.com/business/2026/12/04/poilievre-wrapping-washington-trip-after-meeting-with-u-s-lawmakers",
+          "headline": "Six by-elections will be held on Monday, December 7, in Quebec, Ontario, and Saskatchewan.",
+          "url": "https://bsky.app/profile/cpac.ca/post/3n3ulw6d7sk24",
           "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "Winnipeg Free Press",
-            "CTV News",
-            "CPAC"
+            "CPAC",
+            "338Canada"
           ],
-          "outletCount": 3,
-          "place": "House of Commons",
-          "firstSeen": "2026-12-03T21:09:38.000Z",
-          "lastSeen": "2026-12-04T16:03:09.000Z"
+          "outletCount": 2,
+          "place": "Elections and polls",
+          "firstSeen": "2026-12-04T11:58:53.684Z",
+          "lastSeen": "2026-12-04T20:14:36.459Z"
         },
         {
           "headline": "Bank of Canada set for rate hike after November broke 'ugly streak' for jobs: BMO",
@@ -748,6 +732,21 @@
           "place": "Interest rates",
           "firstSeen": "2026-12-04T09:00:09.000Z",
           "lastSeen": "2026-12-04T19:49:55.000Z"
+        },
+        {
+          "headline": "Returning players mean Senators coach Green will have to make tough decisions",
+          "url": "https://www.winnipegfreepress.com/sports/hockey/2026/12/04/returning-players-mean-senators-coach-green-will-have-to-make-tough-decisions",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "Ottawa Citizen"
+          ],
+          "outletCount": 2,
+          "place": "Senate",
+          "firstSeen": "2026-12-04T03:07:20.000Z",
+          "lastSeen": "2026-12-04T10:00:10.000Z"
         },
         {
           "headline": "Carney unveils climate plan as major projects bill heads to final vote.",
@@ -780,6 +779,21 @@
           "lastSeen": "2026-12-04T19:52:09.000Z"
         },
         {
+          "headline": "Poilievre wrapping Washington trip after meeting with U.S.",
+          "url": "https://www.ctvnews.ca/politics/article/poilievre-wrapping-washington-trip-after-meeting-with-us-lawmakers/",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CTV News",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "House of Commons",
+          "firstSeen": "2026-12-04T16:03:09.000Z",
+          "lastSeen": "2026-12-04T20:08:50.000Z"
+        },
+        {
           "headline": "Toronto's bid to host defence bank includes $1-billion deal sweetener from province.",
           "url": "https://www.thestar.com/news/ontario/toronto-s-bid-to-host-defence-bank-includes-1-billion-deal-sweetener-from-province/article_c1760add-1d9c-50fa-8bbf-10a69ea27cf8.html",
           "page": null,
@@ -793,36 +807,6 @@
           "place": "Defence and foreign policy",
           "firstSeen": "2026-12-03T22:26:58.000Z",
           "lastSeen": "2026-12-03T22:26:58.000Z"
-        },
-        {
-          "headline": "Quebec legislature blocked from adopting motion denouncing Manitoba Premier Kinew",
-          "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/03/quebec-legislature-blocked-from-adopting-motion-denouncing-manitoba-premier-kinew",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Winnipeg Free Press",
-            "Toronto Star"
-          ],
-          "outletCount": 2,
-          "place": "Quebec",
-          "firstSeen": "2026-12-03T21:58:00.000Z",
-          "lastSeen": "2026-12-03T21:58:34.000Z"
-        },
-        {
-          "headline": "Mark Carney says tariff-free trade with the U.S.",
-          "url": "https://www.thestar.com/politics/mark-carney-says-tariff-free-trade-with-the-u-s-isn-t-coming-back-even-with-a-deal-in-sight/article_673963a1-e859-48ca-828b-00d4bb3028c9.html",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Toronto Star",
-            "CPAC"
-          ],
-          "outletCount": 2,
-          "place": "Tariffs",
-          "firstSeen": "2026-12-03T23:45:00.000Z",
-          "lastSeen": "2026-12-04T14:18:56.971Z"
         }
       ],
       "breaking": [],
