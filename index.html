@@ -74,6 +74,23 @@
   .brieflink { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
   .brieflink:hover { border-color: var(--loop); }
   .aboutlink { display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 6px; white-space: nowrap; }
+  .tlway ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .tlway .tlhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .tlway .tlhead h2 { margin: 0; }
+  .tlway .tlhead a { font-size: 14px; font-weight: 700; color: var(--loop); text-decoration: none; white-space: nowrap; }
+  .tlrow { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--raise); color: var(--ink); text-decoration: none; }
+  .tlrow:hover { border-color: var(--loop); }
+  .tlrow strong { display: block; font-size: 15px; line-height: 1.25; }
+  .tlrow small { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .tlplay { flex: none; margin-left: auto; width: 36px; height: 36px; border-radius: 50%; background: var(--loop); color: var(--on-loop); display: inline-flex; align-items: center; justify-content: center; }
+  .tlplay svg { margin-left: 2px; }
+  .tlread { flex: none; margin-left: auto; font-size: 14px; font-weight: 700; color: var(--loop); }
+  .tlpanel { background: var(--panel); border-radius: 16px; padding: 16px 18px 14px; margin-bottom: 18px; }
+  .tlpanel .tlhead h2 { font-size: 20px; }
+  .tlsheet { margin-top: 14px; }
+  .tlsheet .tlhead h2 { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--loop); }
+  .tlall { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--raise); color: var(--ink); text-decoration: none; }
+  .tlall span { font-size: 13.5px; color: var(--muted); }
   .aboutlink:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .brieflink .beta { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--track); border-radius: 999px; padding: 2px 8px; }
   .status { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
@@ -742,7 +759,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=2a01e079a2').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=013bb6a97e').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -1710,6 +1727,29 @@
   const EV_ICON = { fire: '🛰', quake: '〰', ship: '⚓', advice: '⚠', internet: '🌐', air: '✈', transit: '🚢', alert: '🚨' };
   const evidenceList = (s) => (s.evidence?.length ? `<div class="ev">${s.evidence.map((e) => `<a class="k-${esc(e.kind)}" href="${safeUrl(e.url)}" target="_blank" rel="noopener">${EV_ICON[e.kind] || '⚠'} ${esc(e.text)} <small>· ${esc(e.source)}</small></a>`).join('')}</div>` : '');
 
+  // The way into Timelines (docs/research/timelines.md, mock-up 7; Amir, 4 Dec 2026):
+  // a row in the phone sheet and a panel at the top of the right column on desktop,
+  // listing the region's stories. Nothing shows until timelines.json is there.
+  const PLAY_SVG = '<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/></svg>';
+  function tlDay(x) {
+    if (!x.since) return x.sinceText || '';
+    const t = new Date(), d = Math.floor((Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()) - Date.parse(`${x.since}T00:00:00Z`)) / 864e5) + 1;
+    return `Day ${d.toLocaleString('en')}`;
+  }
+  function timelinesHere() {
+    if (!state.tl || NAT) return [];
+    const r = regionOf(state.view)?.id;
+    return state.tl.stories.filter((x) => !r || x.region === r);
+  }
+  function timelineRows(cls) {
+    const list = timelinesHere();
+    if (!list.length) return '';
+    const region = regionOf(state.view);
+    const item = (x) => `<li><a class="tlrow" href="/timelines/${esc(x.slug)}/${x.play ? 'play/' : ''}"><span><strong>${esc(x.title)}</strong><small>${esc(tlDay(x))}${x.last ? ` · last turn ${esc(dateText(x.last.date))}` : ''}</small></span>${x.play ? `<span class="tlplay" aria-label="Play">${PLAY_SVG}</span>` : '<span class="tlread">Read ›</span>'}</a></li>`;
+    if (!region) return `<a class="tlall ${cls}" href="/timelines/"><strong>Timelines</strong><span>How each story on the map started and where it stands · ${list.length} stories ›</span></a>`;
+    return `<section class="tlway ${cls}" aria-labelledby="tlh-${cls}"><div class="tlhead"><h2 id="tlh-${cls}">Timelines${cls === 'tlsheet' ? ` · ${esc(region.label)}` : ''}</h2><a href="/timelines/">All timelines ›</a></div>${cls === 'tlpanel' ? '<p class="fine" style="margin:0 0 4px">How each story in this region started and where it stands.</p>' : ''}<ul>${list.map(item).join('')}</ul></section>`;
+  }
+
   function background() {
     const bg = state.bg?.regions?.[regionOf(state.view)?.id];
     if (!bg) return '';
@@ -2441,7 +2481,7 @@
       <section class="sheet is-${state.sheet || 'peek'}" aria-label="What's happening">
         <div class="grab" role="button" tabindex="0" aria-label="Show more"><span></span></div>
         <div class="sheetbody">
-          ${isStory(pickedArea) && !state.tour ? '' : `<div class="ptop"><h1 class="vh">${title}</h1>${restStories(d)}<button class="loopbtn" data-tour>▶ Today's loop</button></div>`}
+          ${isStory(pickedArea) && !state.tour ? '' : `<div class="ptop"><h1 class="vh">${title}</h1>${restStories(d)}<button class="loopbtn" data-tour>▶ Today's loop</button>${topic ? '' : timelineRows('tlsheet')}</div>`}
           ${body}
           <itl-signup source="sheet"></itl-signup>
           <p>${parts.brief}</p>
@@ -2724,7 +2764,7 @@
       banner: `${state.demo ? '<div class="banner" role="status">Demo mode: made-up sample posts from fictional accounts, run through the real pipeline.</div>' : ''}`,
       brand: `<a class="brand" href="index.html${state.demo ? '?demo=1' : ''}" title="Go to the home page"><svg class="dial" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width="9"/><path d="M32 12A20 20 0 1 1 12 32" fill="none" stroke="var(--loop)" stroke-width="9" stroke-linecap="round"/><circle cx="32" cy="32" r="7" fill="currentColor"/></svg>in the loop</a>`,
       brief: `<a class="brieflink" href="briefing.html?node=${encodeURIComponent(world ? SEG_NODE : d.node.id)}&since=24h${state.demo ? '&demo=1' : ''}" title="The topic briefing is still being worked on">${world ? (NAT ? esc(SEG.label) : 'Geopolitics') : esc(d.node.label)} briefing <span class="beta">In progress</span></a>`,
-      about: '<a class="aboutlink" href="/about/">About</a>',
+      about: `${state.tl && !NAT ? '<a class="aboutlink tlnav" href="/timelines/">Timelines</a>' : ''}<a class="aboutlink" href="/about/">About</a>`,
       status: `<div class="status ${state.conn === 'open' && !state.demo ? 'on' : ''}" role="status"><span class="pulse-dot" aria-hidden="true"></span><span>${connText(d)}</span></div>`,
       windows: `<label class="twchip"><span class="vh">Time window</span><select data-twin>${Object.keys(HOURS).map((w) => `<option value="${w}"${w === state.window ? ' selected' : ''}>${w}</option>`).join('')}</select></label>`,
       controls: `<nav class="seg segswitch" aria-label="Segment"><a href="index.html${state.demo ? '?demo=1' : ''}" data-goseg=""${NAT ? '' : ' aria-current="page"'}>Geopolitics</a>${Object.entries(SEGS).map(([k, g]) => `<a href="index.html?segment=${k}${state.demo ? '&demo=1' : ''}" data-goseg="${k}"${SEG_KEY === k ? ' aria-current="page"' : ''}>${esc(g.label)}</a>`).join('')}</nav><div class="seg" role="group" aria-label="Map">${[['world', HOME_LABEL], ...jumps().map((r) => [r.id, r.label])].map(([k, l]) => `<button data-view="${k}" aria-pressed="${k === here}">${esc(l)}</button>`).join('')}</div><div class="seg" role="group" aria-label="Time window">${Object.keys(HOURS).map((w) => `<button data-window="${w}" aria-pressed="${w === state.window}">Last ${w}</button>`).join('')}</div>`,
@@ -2756,7 +2796,7 @@
             ${sideOf(state.view) ? '' : `<p class="brieffoot">${parts.brief}</p>`}
             ${parts.errs}
           </div>
-          ${sideOf(state.view) ? `<aside>${world && !NAT ? '' : isStory(pickedArea) ? topicList(d) : detail(d)}${feed(d)}<p class="brieffoot">${parts.brief}</p></aside>` : ''}
+          ${sideOf(state.view) ? `<aside>${topic ? '' : timelineRows('tlpanel')}${world && !NAT ? '' : isStory(pickedArea) ? topicList(d) : detail(d)}${feed(d)}<p class="brieffoot">${parts.brief}</p></aside>` : ''}
         </main>
         ${isStory(pickedArea) && !state.tour ? storyPanel(d, pickedArea) : ''}
       </div>`;
@@ -3137,6 +3177,9 @@
       if (!validView(state.view)) state.view = 'world';
       history.replaceState({ seg: SEG_KEY, view: state.view }, '', urlFor(state.view));
       refresh();
+      // Timelines (timelines.json, written by build-site.js while the section is on):
+      // the way in from each region. Fetched after the first draw so the map comes first.
+      setTimeout(() => fetch('/timelines.json').then((r) => (r.ok ? r.json() : null)).then((doc) => { if (doc?.stories?.length) { state.tl = doc; refresh(); } }).catch(() => {}), 1200);
       // A story's own link: stories.json first (it names the place to open).
       if (state.story) needStories().then(() => openStoryLink(state.story));
       // Free event data (travel advice, quakes, fires, UCDP): drawn when it arrives.
