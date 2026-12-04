@@ -6,13 +6,13 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=013bb6a97e';
-import { KEEP_PER_VOICE } from './snapshot.js?v=013bb6a97e';
-import { rankPosts } from './rank.js?v=013bb6a97e';
-import { buildStorylines } from './storylines.js?v=013bb6a97e';
-import { byDid, voicesFor } from './voices.js?v=013bb6a97e';
-import { servedSegment, viewOf, windowKey } from './views.js?v=013bb6a97e';
-import { conflictOfNode, roleOf } from './credibility.js?v=013bb6a97e';
+import { buildBrief } from './brief.js?v=afc2e5cf86';
+import { KEEP_PER_VOICE } from './snapshot.js?v=afc2e5cf86';
+import { rankPosts } from './rank.js?v=afc2e5cf86';
+import { buildStorylines } from './storylines.js?v=afc2e5cf86';
+import { byDid, voicesFor } from './voices.js?v=afc2e5cf86';
+import { servedSegment, viewOf, windowKey } from './views.js?v=afc2e5cf86';
+import { conflictOfNode, roleOf } from './credibility.js?v=afc2e5cf86';
 
 const HOUR = 3_600_000;
 
@@ -180,7 +180,7 @@ function storyCard(s) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=013bb6a97e').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=afc2e5cf86').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -285,7 +285,7 @@ export function liveView({ posts, hierarchy: h, node, now, windowHours = 1, look
 export const GROUND_HOURS = 12;
 /**
  * Ground reports (Shin's FromIran, unverified) of the last 12 hours, one
- * marker per province with how many came in and the newest one, for the map.
+ * marker per province with how many came in and the newest three, for the map.
  * They sit beside the story bubbles, never inside them: unverified reports
  * don't make a place look busier than the outlets say it is.
  */
@@ -297,10 +297,16 @@ export function groundSpots(posts, now, hours = GROUND_HOURS) {
     if (r?.lon == null) continue;
     const at = Date.parse(p.createdAt);
     if (!(at >= t - hours * HOUR && at <= t + 5 * 60_000)) continue;
-    const g = by.get(r.place) || { place: r.place, lon: r.lon, lat: r.lat, count: 0, latest: null, by: p.voice?.name || p.displayName || p.handle };
+    const g = by.get(r.place) || { place: r.place, lon: r.lon, lat: r.lat, count: 0, latest: null, recent: [], by: p.voice?.name || p.displayName || p.handle };
     g.count++;
-    if (!g.latest || at > Date.parse(g.latest.at)) g.latest = { at: p.createdAt, title: p.title || headlineOf(p), url: p.url };
+    g.recent.push({ at: p.createdAt, title: p.title || headlineOf(p), url: p.url });
     by.set(r.place, g);
+  }
+  // The newest few, for the card a tap on the marker opens (Amir, 4 Dec 2026).
+  for (const g of by.values()) {
+    g.recent.sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+    g.recent = g.recent.slice(0, 3);
+    g.latest = g.recent[0];
   }
   return [...by.values()].sort((a, b) => b.count - a.count);
 }
@@ -822,9 +828,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=013bb6a97e').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=013bb6a97e').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=013bb6a97e').Voice[]} o.voices
+ * @param {import('./bsky.js?v=afc2e5cf86').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=afc2e5cf86').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=afc2e5cf86').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null }) {
