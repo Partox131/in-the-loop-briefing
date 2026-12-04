@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T20:58:46.353Z",
+  "generatedAt": "2026-12-04T21:14:26.273Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,31 +8,31 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 486,
-      "posts": 766,
+      "stories": 481,
+      "posts": 757,
       "confirmed": 41,
       "disputed": 0,
-      "newStories": 126,
+      "newStories": 121,
       "busiestPlace": "Lebanon",
       "top": [
         {
-          "headline": "Iran’s IRGC: Oil tanker explodes east of Strait of Hormuz during ship-to-ship transfer",
-          "url": "https://t.me/presstv/217428",
+          "headline": "Iran’s Revolutionary Guard says oil tanker explodes east of Strait of Hormuz.",
+          "url": "https://www.aa.com.tr/en/us-israel-iran-war/iran-s-revolutionary-guard-says-oil-tanker-explodes-east-of-strait-of-hormuz/4148437",
           "page": "https://inthelooplive.com/story/x06xiti4/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
+            "Anadolu Agency",
             "Press TV",
             "Arab News",
             "TASS",
             "The National",
-            "Mehr News",
-            "The Cradle"
+            "Mehr News"
           ],
           "outletCount": 16,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-03T21:00:01.698Z",
-          "lastSeen": "2026-12-04T20:31:37.000Z"
+          "firstSeen": "2026-12-03T23:00:01.231Z",
+          "lastSeen": "2026-12-04T20:44:37.000Z"
         },
         {
           "headline": "Attacks on Saudi Arabia are an attack on all of humanity: Mauritian ambassador.",
@@ -48,10 +48,10 @@
             "WAM",
             "CGTN"
           ],
-          "outletCount": 14,
+          "outletCount": 11,
           "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-03T21:01:28.000Z",
-          "lastSeen": "2026-12-04T15:53:02.000Z"
+          "firstSeen": "2026-12-03T21:17:23.000Z",
+          "lastSeen": "2026-12-04T15:04:18.000Z"
         },
         {
           "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
@@ -186,11 +186,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 377,
+      "stories": 375,
       "posts": 565,
       "confirmed": 28,
       "disputed": 0,
-      "newStories": 101,
+      "newStories": 104,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -223,12 +223,12 @@
             "Korea Times",
             "Arab News",
             "Meduza",
-            "Kyiv Independent",
-            "Alsaa Live News"
+            "Alsaa Live News",
+            "Jerusalem Post"
           ],
-          "outletCount": 7,
+          "outletCount": 6,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-03T21:02:31.000Z",
+          "firstSeen": "2026-12-03T21:47:10.000Z",
           "lastSeen": "2026-12-04T14:30:03.000Z"
         },
         {
@@ -345,8 +345,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 49,
-      "posts": 62,
+      "stories": 50,
+      "posts": 64,
       "confirmed": 5,
       "disputed": 0,
       "newStories": 14,
@@ -369,20 +369,20 @@
           "lastSeen": "2026-12-04T19:09:19.000Z"
         },
         {
-          "headline": "Trump again hints at possibility of meeting N.",
-          "url": "https://www.koreatimes.co.kr/world/20261205/trump-again-hints-at-possibility-of-meeting-n-korean-leader?utm_source=rss",
+          "headline": "NEW: The People’s Liberation Army (PLA) announced on Dec 2 that the Eastern Theater Command conducted a combat readiness patrol in the East China Sea in response to Japan’s “illeg…",
+          "url": "https://bsky.app/profile/thestudyofwar.bsky.social/post/3n3ugc4zfnl2x",
           "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "Korea Times",
-            "The Korea Herald",
-            "CNA"
+            "Institute for the Study of War",
+            "South China Morning Post",
+            "Jamestown Foundation"
           ],
           "outletCount": 3,
           "place": "Beijing and US–China",
-          "firstSeen": "2026-12-03T22:00:00.000Z",
-          "lastSeen": "2026-12-04T16:47:02.000Z"
+          "firstSeen": "2026-12-04T08:00:12.000Z",
+          "lastSeen": "2026-12-04T20:45:43.000Z"
         },
         {
           "headline": "Nvidia controversy complicates US-China relations",
@@ -430,6 +430,21 @@
           "lastSeen": "2026-12-04T17:02:03.000Z"
         },
         {
+          "headline": "N. Korean leader returns home after state visit to China: KCNA.",
+          "url": "https://www.koreaherald.com/article/10958988",
+          "page": "https://inthelooplive.com/story/kkgsorn2/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Korea Herald",
+            "CNA"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-03T22:00:00.000Z",
+          "lastSeen": "2026-12-04T01:05:03.000Z"
+        },
+        {
           "headline": "Southeast Asia Is Stuck in the G-2.",
           "url": "https://www.foreignaffairs.com/southeast-asia/southeast-asia-stuck-g-2",
           "page": "https://inthelooplive.com/story/cy6ywkxi/",
@@ -458,21 +473,6 @@
           "place": "Taiwan",
           "firstSeen": "2026-12-04T17:25:01.404Z",
           "lastSeen": "2026-12-04T19:00:21.615Z"
-        },
-        {
-          "headline": "German Diplomat in Taipei Says Taiwan Ties Are Not up to China.",
-          "url": "https://t.me/ClashReport/108701",
-          "page": "https://inthelooplive.com/story/c9yzvex1/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Clash Report",
-            "Nikkei"
-          ],
-          "outletCount": 2,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-04T10:00:03.867Z",
-          "lastSeen": "2026-12-04T10:05:31.000Z"
         }
       ],
       "breaking": [],
@@ -484,27 +484,27 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 392,
-      "posts": 602,
-      "confirmed": 50,
+      "posts": 603,
+      "confirmed": 49,
       "disputed": 0,
-      "newStories": 114,
+      "newStories": 109,
       "busiestPlace": "Congress",
       "top": [
         {
-          "headline": "Supreme Court Allows Fort Hood Shooter’s Firing Squad Execution",
-          "url": "https://bsky.app/profile/bloomberg.com/post/3n3umzcgoml26",
+          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Bloomberg",
             "USA Today",
+            "Bloomberg",
             "CNN",
             "Associated Press",
             "Guardian",
             "NBC News"
           ],
-          "outletCount": 25,
+          "outletCount": 26,
           "place": "Supreme Court",
           "firstSeen": "2026-12-03T21:17:29.000Z",
           "lastSeen": "2026-12-04T20:30:17.000Z"
@@ -545,7 +545,7 @@
           "outletCount": 9,
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T13:32:06.000Z",
-          "lastSeen": "2026-12-04T20:19:17.098Z"
+          "lastSeen": "2026-12-04T20:52:51.000Z"
         },
         {
           "headline": "The Trump administration will be able to close the Kennedy Center for two years for renovations, a federal judge has said – an abrupt turn in the yearlong court battle over the fu…",
@@ -567,14 +567,14 @@
           "lastSeen": "2026-12-04T19:17:57.000Z"
         },
         {
-          "headline": "A federal judge has further blocked construction of President Donald Trump's proposed triumphal arch following a similar order last month amid legal challenges against the content…",
-          "url": "https://bsky.app/profile/cnn.com/post/3n3tn5xr7xs2t",
+          "headline": "Second federal judge blocks Trump's proposed arch, adding another barrier to the contentious project",
+          "url": "https://bsky.app/profile/apnews.com/post/3n3t6piy74d2h",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "CNN",
             "Associated Press",
+            "CNN",
             "Washington Examiner",
             "PBS",
             "NBC News",
@@ -593,8 +593,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Al Jazeera",
-            "Anadolu Agency",
             "Reuters",
+            "Anadolu Agency",
             "Gulf News",
             "CNA",
             "South China Morning Post"
@@ -618,9 +618,9 @@
             "NBC News",
             "Washington Examiner"
           ],
-          "outletCount": 7,
+          "outletCount": 6,
           "place": "White House",
-          "firstSeen": "2026-12-03T21:13:36.000Z",
+          "firstSeen": "2026-12-03T21:33:57.000Z",
           "lastSeen": "2026-12-04T16:19:39.000Z"
         },
         {
@@ -646,12 +646,12 @@
       "breaking": [],
       "hot": [
         {
-          "headline": "Supreme Court Allows Fort Hood Shooter’s Firing Squad Execution",
-          "url": "https://bsky.app/profile/bloomberg.com/post/3n3umzcgoml26",
-          "outlets": 21,
+          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
+          "outlets": 22,
           "names": [
-            "Bloomberg",
             "USA Today",
+            "Bloomberg",
             "CNN"
           ],
           "place": "Supreme Court",
@@ -678,7 +678,7 @@
             "Guardian",
             "South China Morning Post"
           ],
-          "place": "White House",
+          "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T13:32:06.000Z"
         }
       ]
@@ -688,9 +688,9 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 140,
+      "stories": 137,
       "posts": 164,
-      "confirmed": 10,
+      "confirmed": 12,
       "disputed": 0,
       "newStories": 61,
       "busiestPlace": "PM and cabinet",
@@ -706,12 +706,28 @@
             "Japan Times",
             "CTV News",
             "South China Morning Post",
-            "BBC"
+            "Japan Today"
           ],
           "outletCount": 5,
           "place": "PM and cabinet",
-          "firstSeen": "2026-12-03T22:01:10.000Z",
+          "firstSeen": "2026-12-03T21:17:36.000Z",
           "lastSeen": "2026-12-04T10:45:59.000Z"
+        },
+        {
+          "headline": "Poilievre wrapping Washington trip after meeting with U.S.",
+          "url": "https://www.ctvnews.ca/politics/article/poilievre-wrapping-washington-trip-after-meeting-with-us-lawmakers/",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CTV News",
+            "Winnipeg Free Press",
+            "CPAC"
+          ],
+          "outletCount": 3,
+          "place": "House of Commons",
+          "firstSeen": "2026-12-04T04:39:28.000Z",
+          "lastSeen": "2026-12-04T20:08:50.000Z"
         },
         {
           "headline": "Six by-elections will be held on Monday, December 7, in Quebec, Ontario, and Saskatchewan.",
@@ -744,6 +760,21 @@
           "lastSeen": "2026-12-04T10:00:10.000Z"
         },
         {
+          "headline": "Alberta NDP files lawsuit asking court to reject controversial new electoral map.",
+          "url": "https://www.nationalobserver.com/2026/12/04/news/alberta-ndp-files-lawsuit-asking-courts-urgent-hearing-rejection-electoral-map",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "National Observer",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "Alberta",
+          "firstSeen": "2026-12-04T17:31:24.000Z",
+          "lastSeen": "2026-12-04T20:51:33.000Z"
+        },
+        {
           "headline": "Defence firm wins $17M contract to build mine-detecting drone for Canadian military.",
           "url": "https://www.ctvnews.ca/vancouver/article/ottawa-awards-17m-contract-to-deliver-sea-mine-drone-to-royal-canadian-navy/",
           "page": null,
@@ -757,21 +788,6 @@
           "place": "PM and cabinet",
           "firstSeen": "2026-12-04T16:28:47.000Z",
           "lastSeen": "2026-12-04T19:52:09.000Z"
-        },
-        {
-          "headline": "Poilievre wrapping Washington trip after meeting with U.S.",
-          "url": "https://www.ctvnews.ca/politics/article/poilievre-wrapping-washington-trip-after-meeting-with-us-lawmakers/",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CTV News",
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 2,
-          "place": "House of Commons",
-          "firstSeen": "2026-12-04T16:03:09.000Z",
-          "lastSeen": "2026-12-04T20:08:50.000Z"
         },
         {
           "headline": "Statistics Canada is set to publish November jobs data",
@@ -789,23 +805,8 @@
           "lastSeen": "2026-12-04T11:49:26.000Z"
         },
         {
-          "headline": "Toronto's bid to host defence bank includes $1-billion deal sweetener from province.",
-          "url": "https://www.thestar.com/news/ontario/toronto-s-bid-to-host-defence-bank-includes-1-billion-deal-sweetener-from-province/article_c1760add-1d9c-50fa-8bbf-10a69ea27cf8.html",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Toronto Star",
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 2,
-          "place": "Defence and foreign policy",
-          "firstSeen": "2026-12-03T22:26:58.000Z",
-          "lastSeen": "2026-12-03T22:26:58.000Z"
-        },
-        {
-          "headline": "Quebec legislature blocked from adopting motion denouncing Manitoba Premier Kinew",
-          "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/03/quebec-legislature-blocked-from-adopting-motion-denouncing-manitoba-premier-kinew",
+          "headline": "In the news today: Bill C-39 passes, cyber update, November jobs data, HIV funding",
+          "url": "https://www.winnipegfreepress.com/canada/2026/12/04/in-the-news-today-bill-c-39-passes-cyber-update-november-jobs-data-hiv-funding",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
@@ -814,9 +815,9 @@
             "Toronto Star"
           ],
           "outletCount": 2,
-          "place": "Quebec",
-          "firstSeen": "2026-12-03T21:58:00.000Z",
-          "lastSeen": "2026-12-03T21:58:34.000Z"
+          "place": "Bills in Parliament",
+          "firstSeen": "2026-12-04T09:00:10.000Z",
+          "lastSeen": "2026-12-04T09:31:37.000Z"
         }
       ],
       "breaking": [],
