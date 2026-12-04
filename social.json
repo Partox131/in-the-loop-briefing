@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:35:46.659Z",
+  "generatedAt": "2026-12-04T22:51:06.554Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 494,
-      "posts": 769,
+      "stories": 490,
+      "posts": 767,
       "confirmed": 40,
       "disputed": 0,
-      "newStories": 110,
+      "newStories": 100,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -48,10 +48,29 @@
             "Anadolu Agency",
             "Euronews"
           ],
-          "outletCount": 9,
+          "outletCount": 10,
           "place": "West Bank",
           "firstSeen": "2026-12-04T04:36:06.000Z",
-          "lastSeen": "2026-12-04T20:20:11.000Z"
+          "lastSeen": "2026-12-04T22:26:01.000Z"
+        },
+        {
+          "headline": "Syria buries four army officers killed in Saudi training accident as allies offer condolences.",
+          "url": "https://www.arabnews.com/middle-east/syria-buries-four-army-officers-killed-in-saudi-training-accident-as-allies-offer-condolences-3015284",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "Al Jazeera",
+            "The New Arab",
+            "The Cradle",
+            "Anadolu Agency",
+            "Press TV"
+          ],
+          "outletCount": 10,
+          "place": "Syria",
+          "firstSeen": "2026-12-03T23:36:01.000Z",
+          "lastSeen": "2026-12-04T21:57:48.000Z"
         },
         {
           "headline": "Rezaei: Strait of Hormuz to remain closed until Iran's conditions are fully met.",
@@ -90,25 +109,6 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-04T08:56:51.000Z",
           "lastSeen": "2026-12-04T15:50:40.000Z"
-        },
-        {
-          "headline": "Bodies of Syrian officers killed in Saudi Arabia return to Damascus.",
-          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/4/4-12-clip-syrian-officers-killed-saudi-naval-base-bodies-return?traffic_source=rss",
-          "page": "https://inthelooplive.com/story/bgv93qa5/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "The New Arab",
-            "The Cradle",
-            "Anadolu Agency",
-            "Press TV",
-            "Abu Ali Express"
-          ],
-          "outletCount": 7,
-          "place": "Syria",
-          "firstSeen": "2026-12-03T23:36:01.000Z",
-          "lastSeen": "2026-12-04T12:27:00.000Z"
         },
         {
           "headline": "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM.",
@@ -173,9 +173,9 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 373,
-      "posts": 562,
-      "confirmed": 28,
+      "stories": 376,
+      "posts": 563,
+      "confirmed": 27,
       "disputed": 0,
       "newStories": 95,
       "busiestPlace": "Ukraine–Russia war",
@@ -333,11 +333,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 46,
-      "posts": 62,
+      "stories": 45,
+      "posts": 61,
       "confirmed": 6,
       "disputed": 0,
-      "newStories": 9,
+      "newStories": 8,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -472,11 +472,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 384,
-      "posts": 596,
-      "confirmed": 44,
+      "stories": 380,
+      "posts": 592,
+      "confirmed": 43,
       "disputed": 0,
-      "newStories": 114,
+      "newStories": 113,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -495,7 +495,7 @@
           ],
           "outletCount": 26,
           "place": "Supreme Court",
-          "firstSeen": "2026-12-04T08:31:29.000Z",
+          "firstSeen": "2026-12-04T11:01:29.000Z",
           "lastSeen": "2026-12-04T22:25:11.000Z"
         },
         {
@@ -584,8 +584,8 @@
             "Al Jazeera",
             "Anadolu Agency",
             "Gulf News",
-            "Reuters",
             "CNA",
+            "Associated Press",
             "South China Morning Post"
           ],
           "outletCount": 7,
@@ -637,14 +637,14 @@
         {
           "headline": "US Supreme Court clears way for Fort Hood shooter's execution",
           "url": "https://bsky.app/profile/reuters.com/post/3n3utgrdfce2b",
-          "outlets": 23,
+          "outlets": 22,
           "names": [
             "Reuters",
             "USA Today",
             "Associated Press"
           ],
           "place": "Supreme Court",
-          "firstSeen": "2026-12-04T08:31:29.000Z"
+          "firstSeen": "2026-12-04T11:01:29.000Z"
         },
         {
           "headline": "Judge allows Kennedy Center to close for renovations",
@@ -677,11 +677,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 148,
-      "posts": 167,
+      "stories": 144,
+      "posts": 163,
       "confirmed": 10,
       "disputed": 0,
-      "newStories": 72,
+      "newStories": 71,
       "busiestPlace": "Elections and polls",
       "top": [
         {
