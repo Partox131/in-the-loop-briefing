@@ -158,6 +158,11 @@
   .spot .tie { stroke-width: calc(1px * var(--s, 1)); stroke-dasharray: calc(2px * var(--s, 1)) calc(3px * var(--s, 1)); opacity: .55; }
   .spot text { font-family: var(--body); font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--focus-land); stroke-width: calc(3px * var(--s, 1)); stroke-linejoin: round; }
   .map.leaving .spot { opacity: 0; transition: opacity .2s; }
+  .town { pointer-events: none; }
+  .town circle { fill: var(--muted); opacity: .7; }
+  .town text { font-family: var(--body); font-weight: 500; fill: var(--muted); paint-order: stroke; stroke: var(--focus-land); stroke-width: calc(2.5px * var(--s, 1)); stroke-linejoin: round; }
+  .town.big text { font-weight: 650; fill: color-mix(in srgb, var(--ink) 75%, var(--muted)); }
+  .map.leaving .town { opacity: 0; transition: opacity .2s; }
   .bring { fill: none; stroke: var(--breaking); stroke-width: calc(3px * var(--s, 1)); transform-box: fill-box; transform-origin: center; animation: ring 1.4s ease-out infinite; }
   .bubble .btag { font-size: 11px; font-weight: 700; letter-spacing: .1em; fill: var(--breaking); }
   /* Hot: widely covered right now (orange), next to Breaking (red) */
@@ -1080,6 +1085,11 @@
   // What part of its map a view shows, in that map's pixels. A region shows
   // all of it; a broad topic crops to its stories (same aspect, so the frame
   // keeps its height as the camera moves in).
+  // Topics the map zooms far into (Amir, 4 Dec 2026): the narrowest crop as a
+  // share of the region map (0.42 for the rest). Close up, the region's
+  // `detail` (scripts/make-detail.js) swaps in sharper outlines and town names.
+  const CLOSE = { 'israel-gaza': 0.13 };
+  const closeUp = (view, m) => Boolean(CLOSE[topicOf(view)?.id] && m.detail);
   function cropOf(view) {
     const m = state.api.maps[mapOf(view)];
     const full = { x: 0, y: 0, w: m.width, h: m.height };
@@ -1087,9 +1097,10 @@
     if (!t) return full;
     const pts = [t.id, ...t.stories].map((id) => state.api.live.placeOf(id)).filter(Boolean).map((p) => state.api.project(m, p.lon, p.lat));
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
-    const pad = m.city ? 90 : 150; // room for bubbles and labels round the edge
-    let b = { x: Math.min(...xs) - pad, y: Math.min(...ys) - pad, w: Math.max(...xs) - Math.min(...xs) + 2 * pad, h: Math.max(...ys) - Math.min(...ys) + 2 * pad + 40 };
-    if (b.w < m.width * 0.42) { b.x -= (m.width * 0.42 - b.w) / 2; b.w = m.width * 0.42; }
+    const min = CLOSE[t.id] || 0.42; // narrowest crop, as a share of the region map
+    const pad = (m.city ? 90 : 150) * Math.min(1, min / 0.42); // room for bubbles and labels round the edge
+    let b = { x: Math.min(...xs) - pad, y: Math.min(...ys) - pad, w: Math.max(...xs) - Math.min(...xs) + 2 * pad, h: Math.max(...ys) - Math.min(...ys) + 2 * pad + 40 * Math.min(1, min / 0.42) };
+    if (b.w < m.width * min) { b.x -= (m.width * min - b.w) / 2; b.w = m.width * min; }
     b = fit(b, m.width / m.height);
     if (b.w >= m.width) return full;
     b.x = Math.min(m.width - b.w, Math.max(0, b.x));
@@ -1101,7 +1112,8 @@
   function layout(areas, view, box, s) {
     const m = state.api.maps[view];
     const max = Math.max(1, ...areas.map((a) => a.count));
-    const top = view === 'world' ? 44 : state.api.maps[view].city ? 46 : 70;
+    // Close-ups (CLOSE) keep bubbles smaller so the towns under them show.
+    const top = view === 'world' ? 44 : state.api.maps[view].city || closeUp(state.view, state.api.maps[view]) ? 46 : 70;
     const nodes = areas.map((a) => {
       const [x0, y0] = state.api.project(m, a.place.lon, a.place.lat);
       const r = (a.count ? 12 + (top - 12) * Math.sqrt(a.count / max) : 7) * s;
@@ -1158,9 +1170,12 @@
     const k = phone ? cam.h / frameSize().h : s * Math.min(2.6, Math.max(1, 720 / (document.querySelector('.map')?.clientWidth || window.innerWidth)));
     const bg = state.bg?.regions?.[regionOf(state.view)?.id];
     const cls = (name) => (bg?.focus?.includes(name) ? 'country focus' : bg?.watch?.includes(name) ? 'country watch' : 'country');
-    const countries = baseShapes(m, cls, true);
+    const near = closeUp(state.view, m);
+    const countries = baseShapes(near ? { countries: m.detail.countries } : m, cls, true);
+    // Town names on a close-up: a dot and a name, the big cities a little bolder.
+    const towns = near ? m.detail.places.map((p) => `<g class="town${p.rank === 1 ? ' big' : ''}"><circle cx="${p.xy[0]}" cy="${p.xy[1]}" r="${((p.rank === 1 ? 3 : 2.2) * k).toFixed(2)}"/><text x="${(p.xy[0] + 5 * k).toFixed(1)}" y="${(p.xy[1] + 3.5 * k).toFixed(1)}" style="font-size:${((p.rank === 1 ? 11.5 : 10.5) * k).toFixed(2)}px">${esc(p.name)}</text></g>`).join('') : '';
     const frames = mapId === 'world' ? regions().map((r) => lift(r, m, d) || (() => { const b = boxOf(r.id); return `<rect class="frame" data-frame="${esc(r.id)}" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}" rx="6"/>`; })()).join('') : '';
-    const extras = mapId === 'world' ? frames + portals() : m.city ? cityLabels(m, k, s) : graticule(m) + (bg?.labels || []).map((l) => {
+    const extras = mapId === 'world' ? frames + portals() : m.city ? cityLabels(m, k, s) : graticule(m) + towns + (bg?.labels || []).map((l) => {
       const [x, y] = state.api.project(m, l.lon, l.lat);
       return `<text class="clabel" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" style="font-size:${(l.size || 15) * Math.min(k, 1.6 * s)}px">${esc(l.text.toUpperCase())}</text>`;
     }).join('');
@@ -2185,11 +2200,12 @@
     }
     // Less important text gives way to bubbles and their labels.
     const taken = [...placed, ...items.map((o) => o.disc), ...controls];
-    svg.querySelectorAll('.clabel, .ground .gname, .sigm text, .arclabel, .spot text').forEach((el) => {
-      el.style.visibility = '';
+    svg.querySelectorAll('.clabel, .ground .gname, .sigm text, .arclabel, .spot text, .town text').forEach((el) => {
+      const tgt = el.closest('.town') || el; // a town hides with its dot
+      tgt.style.visibility = '';
       let bb;
       try { bb = el.getBBox(); } catch { return; }
-      if (taken.some((t) => hit(box(bb), t)) || !inside(box(bb))) el.style.visibility = 'hidden';
+      if (taken.some((t) => hit(box(bb), t)) || !inside(box(bb))) tgt.style.visibility = 'hidden';
     });
   }
   // Text widths change once the web font arrives.
