@@ -616,12 +616,6 @@
   .loopcap .chip { background: #fff; }
   .loopread { color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; align-self: stretch; text-align: center; padding: 10px 0 0; }
   .loopcount { align-self: stretch; text-align: center; font-size: 12px; opacity: .7; }
-  .pshell .loopcover { position: absolute; inset: 0; z-index: 9; background: rgba(14, 16, 38, .9); color: #fff; backdrop-filter: blur(6px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; padding: 0 28px; pointer-events: auto; }
-  .loopcover .kick { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #B9C1E6; }
-  .loopcover h2 { margin: 0; font: 650 34px/1.06 var(--display); text-wrap: balance; }
-  .loopcover p { margin: 0; font-size: 16px; opacity: .9; max-width: 32ch; }
-  .loopcover .go { border: 0; background: #fff; color: #1D2147; border-radius: 999px; min-height: 48px; padding: 0 26px; font-weight: 700; font-size: 16px; }
-  .loopcover .skip { border: 0; background: none; color: #fff; opacity: .8; min-height: 40px; padding: 0; font-size: 15px; text-decoration: underline; }
   html.clip .itl-consent { display: none; }
   /* The recorded clip is cut to each story's spoken line (scripts/edit-clip.cjs), so a timed fill would stop part-way: show the bars as steps. */
   html.clip .loopbars i.on b { animation: none; }
@@ -2456,7 +2450,6 @@
           <p class="pabout">${parts.about}</p>
         </div>
       </section>
-      ${state.loopCover ? loopCover() : ''}
       ${state.clipEnd ? `<div class="clipend"><span class="brand">${parts.brand.match(/<svg[\s\S]*?<\/svg>/)?.[0] || ''}in the loop</span><strong>What's moving ${esc(segWord())}, live</strong><span>inthelooplive.com</span></div>` : ''}
     </div>`;
   }
@@ -2468,7 +2461,6 @@
     const pin = () => { if (shell.scrollTop || shell.scrollLeft) shell.scrollTo(0, 0); if (app.scrollTop) app.scrollTop = 0; };
     pin();
     shell.addEventListener('scroll', pin);
-    if (state.loopCover) wireCover(shell);
     // Same map, new camera (the next story, a picked bubble): glide there
     // instead of jumping, like a maps app.
     const msvg = shell.querySelector('.map > svg');
@@ -2625,20 +2617,6 @@
         </div>
       </div>
     </div>`;
-  }
-  function loopCover() {
-    const n = state.loopCover.n;
-    return `<div class="loopcover" role="dialog" aria-label="Today's loop">
-      <span class="kick">Today's loop · ${esc(dayText())}</span>
-      <h2>${n} ${n === 1 ? 'story' : 'stories'} moving ${esc(segWord())} today</h2>
-      <p>About ${Math.max(1, Math.round((n * STOP_MS) / 60000))} minute${n * STOP_MS > 90000 ? 's' : ''}. Tap to go on, swipe up on a story to read it.</p>
-      <button class="go" data-loopstart>▶ Start</button>
-      <button class="skip" data-loopskip>Skip to the map</button>
-    </div>`;
-  }
-  function wireCover(shell) {
-    shell.querySelector('[data-loopstart]')?.addEventListener('click', () => { window.itlTrack?.('tour_start', { trigger: 'loop_cover' }); startTour(); });
-    shell.querySelector('[data-loopskip]')?.addEventListener('click', () => { window.itlTrack?.('tour_skip', { stories: state.loopCover?.n || 0 }); state.loopCover = null; render(); });
   }
   function wireLoop(shell) {
     const nav = shell.querySelector('.loopnav'), cap = shell.querySelector('.loopcap');
@@ -3069,7 +3047,6 @@
   const STOP_MS = (CLIP && Math.min(15000, Math.max(3000, Number(new URLSearchParams(location.search).get('stop')) || 0))) || 6500;
   function startTour() {
     const list = state.api.live.tour({ now: new Date(), n: PHONE() ? LOOP_N : 3 });
-    state.loopCover = null;
     if (!list.length) { render(); return; }
     endTour(false, true);
     state.cam = null; // the loop drives the camera
@@ -3138,21 +3115,11 @@
     });
   }
 
-  // Phones get a once-a-day cover card offering Today's loop; nothing plays on its own.
   function maybeTour() {
-    // Phones: "Today's loop" is offered once a day per segment, on a cover card.
-    if (CLIP && PHONE()) { setTimeout(startTour, 1500); return; }
-    if (PHONE() && state.view === 'world') {
-      const key = `itl-loop-${SEG_KEY || 'geo'}`, today = new Date().toLocaleDateString('en-CA'); // the reader's own date, YYYY-MM-DD
-      let seen = null;
-      try { seen = localStorage.getItem(key); localStorage.setItem(key, today); } catch {}
-      if (seen === today || new URLSearchParams(window.itlSearch ?? location.search).has('noloop')) return;
-      const n = state.api.live.tour({ now: new Date(), n: LOOP_N }).length;
-      if (n) { state.loopCover = { n }; render(); }
-      return;
-    }
-    // Desktop: the "Today in Washington / Ottawa" tour only plays when the visitor
-    // presses "Take the tour" (Amir, 1 Dec 2026: no autoplay).
+    // Today's loop is never offered on its own (Amir, 4 Dec 2026): phones start it
+    // with the "▶ Today's loop" button, desktop with "Take the tour" (no autoplay,
+    // Amir, 1 Dec 2026). Only ?clip=1 (recording the daily clip) plays it by itself.
+    if (CLIP && PHONE()) setTimeout(startTour, 1500);
   }
 
   // Story panel keys: Esc closes it, ← → step through today's stories.
