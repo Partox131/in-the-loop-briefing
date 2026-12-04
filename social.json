@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:11:17.978Z",
+  "generatedAt": "2026-12-04T22:22:56.504Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 496,
+      "stories": 494,
       "posts": 769,
-      "confirmed": 41,
+      "confirmed": 40,
       "disputed": 0,
-      "newStories": 121,
+      "newStories": 113,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -73,25 +73,6 @@
           "lastSeen": "2026-12-04T17:41:28.000Z"
         },
         {
-          "headline": "Bodies of Syrian officers killed in Saudi Arabia return to Damascus.",
-          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/4/4-12-clip-syrian-officers-killed-saudi-naval-base-bodies-return?traffic_source=rss",
-          "page": "https://inthelooplive.com/story/bgv93qa5/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "The New Arab",
-            "The Cradle",
-            "Anadolu Agency",
-            "Press TV",
-            "Abu Ali Express"
-          ],
-          "outletCount": 8,
-          "place": "Syria",
-          "firstSeen": "2026-12-03T23:36:01.000Z",
-          "lastSeen": "2026-12-04T15:53:02.000Z"
-        },
-        {
           "headline": "❗️ Iranian delegation arrives in Beirut amid political tensions over Dahr al-Baydar case.",
           "url": "https://t.me/thecradlemedia/71968",
           "page": null,
@@ -109,6 +90,25 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-04T08:56:51.000Z",
           "lastSeen": "2026-12-04T15:50:40.000Z"
+        },
+        {
+          "headline": "Bodies of Syrian officers killed in Saudi Arabia return to Damascus.",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/4/4-12-clip-syrian-officers-killed-saudi-naval-base-bodies-return?traffic_source=rss",
+          "page": "https://inthelooplive.com/story/bgv93qa5/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "The New Arab",
+            "The Cradle",
+            "Anadolu Agency",
+            "Press TV",
+            "Abu Ali Express"
+          ],
+          "outletCount": 7,
+          "place": "Syria",
+          "firstSeen": "2026-12-03T23:36:01.000Z",
+          "lastSeen": "2026-12-04T12:27:00.000Z"
         },
         {
           "headline": "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM.",
@@ -173,11 +173,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 378,
-      "posts": 563,
+      "stories": 376,
+      "posts": 564,
       "confirmed": 29,
       "disputed": 0,
-      "newStories": 101,
+      "newStories": 98,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -198,6 +198,25 @@
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-04T05:52:27.000Z",
           "lastSeen": "2026-12-04T17:10:25.000Z"
+        },
+        {
+          "headline": "Estonia warns NATO would block Russia’s access to the Baltic Sea if Moscow attacks an EU or NATO member — Meduza",
+          "url": "https://bsky.app/profile/meduza.io/post/3n3uoj3yfw42s",
+          "page": "https://inthelooplive.com/story/ucrhjmul/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Meduza",
+            "Ukrinform",
+            "Militarnyi",
+            "ERR News",
+            "Anadolu Agency",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 7,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-04T07:17:00.000Z",
+          "lastSeen": "2026-12-04T21:26:00.000Z"
         },
         {
           "headline": "Ukrainian drones hit a military plant in the Nizhny Novgorod region and a port in the Krasnodar region — Meduza",
@@ -234,24 +253,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-03T23:29:00.000Z",
           "lastSeen": "2026-12-04T14:11:38.644Z"
-        },
-        {
-          "headline": "Estonia warns NATO would block Russia’s access to the Baltic Sea if Moscow attacks an EU or NATO member — Meduza",
-          "url": "https://bsky.app/profile/meduza.io/post/3n3uoj3yfw42s",
-          "page": "https://inthelooplive.com/story/ucrhjmul/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Meduza",
-            "Militarnyi",
-            "ERR News",
-            "Anadolu Agency",
-            "Ukrainska Pravda"
-          ],
-          "outletCount": 5,
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-04T07:17:00.000Z",
-          "lastSeen": "2026-12-04T20:57:01.107Z"
         },
         {
           "headline": "Rubio tells European diplomats Russia not ‘serious’ about ending war: WSJ",
@@ -335,7 +336,7 @@
       "posts": 63,
       "confirmed": 6,
       "disputed": 0,
-      "newStories": 12,
+      "newStories": 11,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -470,11 +471,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 381,
-      "posts": 591,
-      "confirmed": 44,
+      "stories": 382,
+      "posts": 593,
+      "confirmed": 43,
       "disputed": 0,
-      "newStories": 104,
+      "newStories": 109,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -485,9 +486,9 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "USA Today",
+            "Bloomberg",
             "Associated Press",
             "CNN",
-            "Bloomberg",
             "Financial Times",
             "Guardian"
           ],
@@ -513,7 +514,7 @@
           "outletCount": 17,
           "place": "Congress",
           "firstSeen": "2026-12-04T00:26:14.000Z",
-          "lastSeen": "2026-12-04T18:51:40.000Z"
+          "lastSeen": "2026-12-04T21:46:49.000Z"
         },
         {
           "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
@@ -564,8 +565,8 @@
             "CNN",
             "Japan Today",
             "Washington Examiner",
-            "PBS",
-            "NBC News"
+            "NBC News",
+            "PBS"
           ],
           "outletCount": 9,
           "place": "Rulings on the administration",
@@ -618,15 +619,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Washington Post",
+            "Washington Examiner",
             "Guardian",
             "The Hill",
             "Anadolu Agency",
             "CBS News"
           ],
-          "outletCount": 5,
+          "outletCount": 6,
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T00:57:00.000Z",
-          "lastSeen": "2026-12-04T19:25:01.000Z"
+          "lastSeen": "2026-12-04T21:57:49.000Z"
         }
       ],
       "breaking": [],
@@ -637,8 +639,8 @@
           "outlets": 23,
           "names": [
             "USA Today",
-            "Associated Press",
-            "CNN"
+            "Bloomberg",
+            "Associated Press"
           ],
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T08:31:29.000Z"
@@ -674,11 +676,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 143,
-      "posts": 163,
+      "stories": 146,
+      "posts": 166,
       "confirmed": 10,
       "disputed": 0,
-      "newStories": 69,
+      "newStories": 73,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
