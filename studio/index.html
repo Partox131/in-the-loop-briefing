@@ -227,7 +227,7 @@
     const c = cards[id];
     if (!c?.blob || !(CARD_CH.some((ch) => items[ch]) || items.igstory)) return null;
     if (!c.url) {
-      const r = await fetch(API + '/studio/card', { method: 'POST', headers: { 'Content-Type': 'image/jpeg', Authorization: 'Bearer ' + token }, body: c.blob });
+      const r = await fetch(API + '/studio/card', { method: 'POST', headers: { 'Content-Type': 'image/jpeg', Authorization: 'Bearer ' + token }, body: c.blob }).catch(() => { throw new Error('Could not upload the card image (no answer from the server). Try again.'); });
       const j = await r.json().catch(() => ({}));
       if (!j.ok) throw new Error(j.error || 'Could not upload the card image.');
       c.url = j.url;
