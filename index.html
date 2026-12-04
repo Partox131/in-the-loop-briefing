@@ -592,7 +592,8 @@
   .pshell .loopbtn { margin-top: 10px; border: 1px solid var(--line); background: var(--raise); color: var(--ink); border-radius: 999px; min-height: 44px; padding: 0 16px; font-weight: 600; font-size: 14px; }
   .loop { color: #fff; }
   .pshell .loop { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
-  .loopshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 16, 38, .6) 0, rgba(14, 16, 38, 0) 22%, rgba(14, 16, 38, 0) 42%, rgba(14, 16, 38, .94) 60%, rgba(14, 16, 38, .97) 100%); }
+  /* Shade fades in from the middle (Amir, 4 Dec 2026: the solid panel from UI review P6 made the bottom of the daily clip too dark). */
+  .loopshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 16, 38, .6) 0, rgba(14, 16, 38, 0) 22%, rgba(14, 16, 38, 0) 46%, rgba(14, 16, 38, .88) 78%); }
   /* While a story plays only country names stay on the map (UI review P6): no label shows through the caption. */
   .pshell.looping .bubble .lbl, .pshell.looping .btag, .pshell.looping .ground, .pshell.looping .sigm, .pshell.looping .arclabel, .pshell.looping .quake text, .pshell.looping .spot text, .pshell.looping .advtag { display: none; }
   .loopnav { position: absolute; inset: 0; pointer-events: auto; touch-action: none; }
@@ -744,7 +745,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=1bbb17e952').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=709ad0e092').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);

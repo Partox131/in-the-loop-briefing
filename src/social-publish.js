@@ -15,6 +15,8 @@
 // Every function takes `deps` ({ fetch, sleep }) so tests can stand in for the
 // networks. No dependencies.
 
+import { tagLinks } from './utm.js?v=709ad0e092';
+
 export const LIMITS = { bluesky: 300, threads: 500, x: 280, instagram: 2200, igstory: 0, tiktok: 2200, youtubeTitle: 100, youtube: 5000 };
 export const CHANNELS = ['bluesky', 'threads', 'x', 'instagram', 'igstory', 'tiktok', 'youtube'];
 export const VIA_BUFFER = { x: 'twitter', tiktok: 'tiktok', youtube: 'youtube' };
@@ -70,6 +72,21 @@ export function itemsOf(post) {
     else if (name === 'youtube description') out.youtube = { ...(out.youtube || {}), text: p.text };
   }
   if (!post.video) { delete out.tiktok; delete out.instagram; delete out.youtube; }
+  return out;
+}
+
+/**
+ * The item with UTM tags on every link to our site (src/utm.js), so GA4 shows the channel:
+ * utm_source=<channel>, utm_medium=social, utm_campaign=<campaign> unless the link already has them.
+ * Never pushes a text over its channel's limit (falls back to shorter tags, then none).
+ */
+export function tagItem(channel, item, campaign) {
+  if (!item || channel === 'igstory') return item;
+  const limit = (c) => (c === 'youtube' ? LIMITS.youtube : LIMITS[c]);
+  const fits = (t) => !limit(channel) || lengthFor(channel, t) <= limit(channel);
+  const out = { ...item };
+  if (out.text) out.text = tagLinks(out.text, channel, { campaign, fits });
+  if (out.reply) out.reply = tagLinks(out.reply, channel, { campaign, fits });
   return out;
 }
 

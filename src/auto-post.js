@@ -15,7 +15,8 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=1bbb17e952';
+import { lengthFor, LIMITS } from './social-publish.js?v=709ad0e092';
+import { tagUrl } from './utm.js?v=709ad0e092';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -36,13 +37,15 @@ export const DEFAULT_SETTINGS = {
   maxAgeMinutes: 60,       // only stories first seen alerting this recently
   breaking: { push: true, post: true },
   hot: { push: true, post: true, maxPerDay: 6 },
-  // igstory off until Amir has tested Stories by hand and switches it on (3 Dec 2026: "I only want to do a test").
-  channels: { bluesky: true, threads: true, x: true, igstory: false },
+  // igstory: the alert's share card as an Instagram Story. Off for Amir's test on 3 Dec 2026, on since
+  // 4 Dec 2026 ("I want breaking news and hot news cards to be automatically be posted on instagram's stories").
+  channels: { bluesky: true, threads: true, x: true, igstory: true },
   // The morning video (the daily clip in the drafts) goes to Instagram (as a Reel),
   // TikTok and YouTube on its own after the same hold (Amir, 2 Dec 2026: "tiktok and
   // youtube can be the morning one for now"; Instagram added 3 Dec 2026 once its
   // connection worked: "make sure instagram posts also upload automatically").
   video: { instagram: true, tiktok: true, youtube: true },
+  v: 2,                    // settings version: files without it predate Instagram Stories being on
 };
 
 /** Video channels the morning clip may go to on its own. */
@@ -63,8 +66,10 @@ export function cleanSettings(o = {}) {
     maxAgeMinutes: int(o.maxAgeMinutes, 10, 360, d.maxAgeMinutes),
     breaking: { push: bool(b.push, d.breaking.push), post: bool(b.post, d.breaking.post) },
     hot: { push: bool(h.push, d.hot.push), post: bool(h.post, d.hot.post), maxPerDay: int(h.maxPerDay, 0, 50, d.hot.maxPerDay) },
-    channels: Object.fromEntries(ALERT_CHANNELS.map((ch) => [ch, bool(c[ch], d.channels[ch])])),
+    // A file saved before version 2 (4 Dec 2026) had Instagram Story off only for the test, so it turns on.
+    channels: Object.fromEntries(ALERT_CHANNELS.map((ch) => [ch, ch === 'igstory' && !(o.v >= 2) ? true : bool(c[ch], d.channels[ch])])),
     video: Object.fromEntries(VIDEO_CHANNELS.map((ch) => [ch, bool(v[ch], d.video[ch])])),
+    v: 2,
   };
 }
 
@@ -99,11 +104,7 @@ export const pushKinds = (s) => new Set(['breaking', 'hot'].filter((k) => cleanS
 /** The map link for a post (its story, else its region), tagged so GA4 shows which channel brought the visit. */
 export function alertLink(item, channel) {
   // the story's own panel on the map when the server keeps it (project review D4), else its region
-  const u = new URL(item.storyUrl || item.mapUrl || item.url || 'https://inthelooplive.com/');
-  u.searchParams.set('utm_source', channel);
-  u.searchParams.set('utm_medium', 'social');
-  u.searchParams.set('utm_campaign', 'alert');
-  return u.toString();
+  return tagUrl(item.storyUrl || item.mapUrl || item.url || 'https://inthelooplive.com/', channel, { campaign: 'alert' });
 }
 
 /** "Reported by Reuters, AP and 2 more outlets" (never "confirmed": alerts are reports). */
