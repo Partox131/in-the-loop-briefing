@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T19:53:40.303Z",
+  "generatedAt": "2026-12-04T19:59:08.129Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 508,
-      "posts": 784,
-      "confirmed": 39,
+      "stories": 499,
+      "posts": 779,
+      "confirmed": 38,
       "disputed": 0,
-      "newStories": 141,
+      "newStories": 143,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -149,22 +149,23 @@
           "lastSeen": "2026-12-04T15:16:23.697Z"
         },
         {
-          "headline": "Israeli army kills at least four people near southern Syria buffer zone.",
-          "url": "https://www.aljazeera.com/news/2026/12/4/israeli-army-kills-at-least-four-people-near-southern-syria-buffer-zone?traffic_source=rss",
-          "page": "https://inthelooplive.com/story/d4jz2s8g/",
+          "headline": "Protests, clashes in Lebanon as Hezbollah calls 'day of rage'.",
+          "url": "https://www.dw.com/en/protests-clashes-in-lebanon-as-hezbollah-calls-day-of-rage/a-80144708?maca=en-rss-en-world-4025-rdf",
+          "page": "https://inthelooplive.com/story/ewumfiwt/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Al Jazeera",
-            "Daily Sabah",
-            "Quds News Network",
-            "Anadolu Agency",
-            "Middle East Spectator"
+            "DW",
+            "Arab News",
+            "Middle East Eye",
+            "The Cradle",
+            "Geopolitics Prime",
+            "Al-Monitor"
           ],
-          "outletCount": 5,
-          "place": "Syria",
-          "firstSeen": "2026-12-04T13:07:41.000Z",
-          "lastSeen": "2026-12-04T17:37:57.000Z"
+          "outletCount": 6,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-04T10:23:36.000Z",
+          "lastSeen": "2026-12-04T17:30:00.000Z"
         }
       ],
       "breaking": [],
@@ -188,10 +189,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 375,
-      "posts": 571,
-      "confirmed": 32,
+      "posts": 572,
+      "confirmed": 31,
       "disputed": 0,
-      "newStories": 111,
+      "newStories": 110,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -306,6 +307,24 @@
           "lastSeen": "2026-12-04T14:11:38.644Z"
         },
         {
+          "headline": "Russia struck Ukraine's energy facilities 40+ times in December's first three days, minister says Russia also aims repeat strikes at repair crews, Energy Minister Denys Shmyhal sa…",
+          "url": "https://bsky.app/profile/euromaidanpress.bsky.social/post/3n3uigaxwrr23",
+          "page": "https://inthelooplive.com/story/wk2q3319/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Euromaidan Press",
+            "Ukrinform",
+            "Ukrainska Pravda",
+            "Arab News",
+            "Alsaa Live News"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-03T20:03:09.000Z",
+          "lastSeen": "2026-12-04T19:08:03.645Z"
+        },
+        {
           "headline": "Estonia warns NATO would block Russia’s access to the Baltic Sea if Moscow attacks an EU or NATO member.",
           "url": "https://meduza.io/en/news/2026/12/04/estonia-warns-nato-would-block-russia-s-access-to-the-baltic-sea-if-moscow-attacks-an-eu-or-nato-member",
           "page": "https://inthelooplive.com/story/ucrhjmul/",
@@ -322,23 +341,6 @@
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-04T07:17:00.000Z",
           "lastSeen": "2026-12-04T18:00:03.000Z"
-        },
-        {
-          "headline": "Russia struck Ukraine's energy facilities 40+ times in December's first three days, minister says Russia also aims repeat strikes at repair crews, Energy Minister Denys Shmyhal sa…",
-          "url": "https://bsky.app/profile/euromaidanpress.bsky.social/post/3n3uigaxwrr23",
-          "page": "https://inthelooplive.com/story/wk2q3319/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Euromaidan Press",
-            "Ukrinform",
-            "Ukrainska Pravda",
-            "Arab News"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-03T19:59:00.000Z",
-          "lastSeen": "2026-12-04T19:08:03.645Z"
         }
       ],
       "breaking": [],
@@ -487,11 +489,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 408,
-      "posts": 617,
-      "confirmed": 49,
+      "stories": 405,
+      "posts": 619,
+      "confirmed": 50,
       "disputed": 0,
-      "newStories": 122,
+      "newStories": 121,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -504,14 +506,14 @@
             "USA Today",
             "CNN",
             "The Hill",
-            "Associated Press",
             "Guardian",
-            "Washington Post"
+            "Associated Press",
+            "Wall Street Journal"
           ],
-          "outletCount": 19,
+          "outletCount": 20,
           "place": "Supreme Court",
           "firstSeen": "2026-12-03T21:17:29.000Z",
-          "lastSeen": "2026-12-04T19:46:30.000Z"
+          "lastSeen": "2026-12-04T19:58:04.754Z"
         },
         {
           "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
@@ -601,7 +603,7 @@
             "Gulf News",
             "CNA",
             "South China Morning Post",
-            "Associated Press"
+            "Reuters"
           ],
           "outletCount": 7,
           "place": "Hearings and investigations",
@@ -652,7 +654,7 @@
         {
           "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
-          "outlets": 15,
+          "outlets": 16,
           "names": [
             "USA Today",
             "CNN",
@@ -692,8 +694,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 144,
-      "posts": 166,
+      "stories": 141,
+      "posts": 164,
       "confirmed": 9,
       "disputed": 0,
       "newStories": 52,
@@ -733,6 +735,21 @@
           "lastSeen": "2026-12-04T16:03:09.000Z"
         },
         {
+          "headline": "Bank of Canada set for rate hike after November broke 'ugly streak' for jobs: BMO",
+          "url": "https://www.nationalobserver.com/2026/12/04/news/bank-canada-set-rate-hike-after-november-broke-ugly-streak-jobs-bmo",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "National Observer",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "Interest rates",
+          "firstSeen": "2026-12-04T09:00:09.000Z",
+          "lastSeen": "2026-12-04T19:49:55.000Z"
+        },
+        {
           "headline": "Carney unveils climate plan as major projects bill heads to final vote.",
           "url": "https://www.nationalobserver.com/2026/12/03/news/carney-climate-plan-bill-c-39",
           "page": null,
@@ -761,21 +778,6 @@
           "place": "PM and cabinet",
           "firstSeen": "2026-12-04T16:28:47.000Z",
           "lastSeen": "2026-12-04T19:52:09.000Z"
-        },
-        {
-          "headline": "Statistics Canada is set to publish November jobs data",
-          "url": "https://www.nationalobserver.com/2026/12/04/news/statistics-canada-set-publish-november-jobs-data",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "National Observer",
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 2,
-          "place": "Agencies and the Bank",
-          "firstSeen": "2026-12-04T09:00:09.000Z",
-          "lastSeen": "2026-12-04T11:49:26.000Z"
         },
         {
           "headline": "Toronto's bid to host defence bank includes $1-billion deal sweetener from province.",
