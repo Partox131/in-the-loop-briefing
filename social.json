@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T19:30:17.919Z",
+  "generatedAt": "2026-12-04T19:45:49.157Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,13 +8,32 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 506,
-      "posts": 786,
+      "stories": 503,
+      "posts": 784,
       "confirmed": 40,
       "disputed": 0,
-      "newStories": 150,
+      "newStories": 140,
       "busiestPlace": "Lebanon",
       "top": [
+        {
+          "headline": "Attacks on Saudi Arabia are an attack on all of humanity: Mauritian ambassador.",
+          "url": "https://www.arabnews.com/saudi-arabia/attacks-on-saudi-arabia-are-an-attack-on-all-of-humanity-mauritian-ambassador-3015224",
+          "page": "https://inthelooplive.com/story/nu0g6ze4/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "Al Jazeera",
+            "Middle East Monitor",
+            "The New Arab",
+            "WAM",
+            "CGTN"
+          ],
+          "outletCount": 16,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-03T20:18:15.000Z",
+          "lastSeen": "2026-12-04T15:53:02.000Z"
+        },
         {
           "headline": "IRGC Navy says three offending oil tankers have been exploded and caught fire after striking naval mines in the Strait of Hormuz.",
           "url": "https://t.me/presstv/217395",
@@ -35,28 +54,9 @@
           "lastSeen": "2026-12-04T14:54:01.000Z"
         },
         {
-          "headline": "Bodies of Syrian officers killed in Saudi Arabia return to Damascus.",
-          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/4/4-12-clip-syrian-officers-killed-saudi-naval-base-bodies-return?traffic_source=rss",
-          "page": "https://inthelooplive.com/story/bgv93qa5/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Middle East Monitor",
-            "The New Arab",
-            "Press TV",
-            "Japan Today",
-            "CNA"
-          ],
-          "outletCount": 11,
-          "place": "Syria",
-          "firstSeen": "2026-12-03T19:32:01.000Z",
-          "lastSeen": "2026-12-04T12:27:00.000Z"
-        },
-        {
           "headline": "US forces strike Iranian sea drone laying mines in Hormuz.",
           "url": "https://www.arabnews.com/middle-east/us-forces-strike-iranian-sea-drone-laying-mines-in-hormuz-3015260",
-          "page": "https://inthelooplive.com/story/gg4sriop/",
+          "page": "https://inthelooplive.com/story/z8d1ske2/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -92,23 +92,23 @@
           "lastSeen": "2026-12-04T17:41:28.000Z"
         },
         {
-          "headline": "Christian town in West Bank celebrates Christmas despite settler attacks.",
-          "url": "https://www.scmp.com/news/world/middle-east/article/3376929/christian-town-west-bank-celebrates-christmas-despite-settler-attacks",
+          "headline": "West Bank Christian town celebrates Christmas despite attacks.",
+          "url": "https://www.newarab.com/news/west-bank-christian-town-celebrates-christmas-despite-attacks",
           "page": "https://inthelooplive.com/story/ravw193n/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "The New Arab",
             "South China Morning Post",
             "Al-Monitor",
             "Anadolu Agency",
             "Euronews",
-            "Daily Sabah",
-            "Al Jazeera"
+            "Daily Sabah"
           ],
-          "outletCount": 7,
+          "outletCount": 8,
           "place": "West Bank",
-          "firstSeen": "2026-12-03T19:35:00.000Z",
-          "lastSeen": "2026-12-04T15:41:18.000Z"
+          "firstSeen": "2026-12-04T04:36:06.000Z",
+          "lastSeen": "2026-12-04T19:18:48.000Z"
         },
         {
           "headline": "US general says 500 troops could deploy to Gaza within 60 days.",
@@ -187,10 +187,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 373,
-      "posts": 568,
+      "posts": 567,
       "confirmed": 32,
       "disputed": 0,
-      "newStories": 115,
+      "newStories": 109,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -352,7 +352,7 @@
       "posts": 60,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 16,
+      "newStories": 15,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -486,11 +486,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 411,
-      "posts": 595,
-      "confirmed": 50,
+      "stories": 404,
+      "posts": 601,
+      "confirmed": 48,
       "disputed": 0,
-      "newStories": 118,
+      "newStories": 116,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -511,6 +511,63 @@
           "place": "Congress",
           "firstSeen": "2026-12-04T00:26:14.000Z",
           "lastSeen": "2026-12-04T18:51:40.000Z"
+        },
+        {
+          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "USA Today",
+            "CNN",
+            "Associated Press",
+            "Washington Post",
+            "NBC News",
+            "Law Dork"
+          ],
+          "outletCount": 13,
+          "place": "Supreme Court",
+          "firstSeen": "2026-12-03T21:17:29.000Z",
+          "lastSeen": "2026-12-04T19:44:46.490Z"
+        },
+        {
+          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
+          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Hill",
+            "Guardian",
+            "South China Morning Post",
+            "Washington Examiner",
+            "New York Times",
+            "NBC News"
+          ],
+          "outletCount": 8,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-04T13:32:06.000Z",
+          "lastSeen": "2026-12-04T19:20:09.000Z"
+        },
+        {
+          "headline": "The Trump administration will be able to close the Kennedy Center for two years for renovations, a federal judge has said – an abrupt turn in the yearlong court battle over the fu…",
+          "url": "https://bsky.app/profile/cnn.com/post/3n3uea7ps3e2w",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNN",
+            "Associated Press",
+            "Washington Post",
+            "NBC News",
+            "Washington Examiner",
+            "PBS"
+          ],
+          "outletCount": 8,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-04T17:14:04.000Z",
+          "lastSeen": "2026-12-04T19:17:57.000Z"
         },
         {
           "headline": "A federal judge has further blocked construction of President Donald Trump's proposed triumphal arch following a similar order last month amid legal challenges against the content…",
@@ -540,8 +597,8 @@
           "outlets": [
             "Al Jazeera",
             "Anadolu Agency",
-            "Gulf News",
             "Reuters",
+            "Gulf News",
             "CNA",
             "South China Morning Post"
           ],
@@ -549,25 +606,6 @@
           "place": "Hearings and investigations",
           "firstSeen": "2026-12-04T03:19:02.000Z",
           "lastSeen": "2026-12-04T12:30:04.305Z"
-        },
-        {
-          "headline": "The Trump administration will be able to close the Kennedy Center for two years for renovations, a federal judge has said – an abrupt turn in the yearlong court battle over the fu…",
-          "url": "https://bsky.app/profile/cnn.com/post/3n3uea7ps3e2w",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CNN",
-            "Associated Press",
-            "Washington Post",
-            "NBC News",
-            "PBS",
-            "The Hill"
-          ],
-          "outletCount": 7,
-          "place": "Rulings on the administration",
-          "firstSeen": "2026-12-04T17:14:04.000Z",
-          "lastSeen": "2026-12-04T18:25:38.000Z"
         },
         {
           "headline": "Trump signs 63 pardons and commutations, including for drug charges and Clean Air Act violations",
@@ -589,25 +627,6 @@
           "lastSeen": "2026-12-04T16:19:39.000Z"
         },
         {
-          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
-          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Hill",
-            "Washington Examiner",
-            "New York Times",
-            "NBC News",
-            "PBS",
-            "New York Post"
-          ],
-          "outletCount": 6,
-          "place": "Rulings on the administration",
-          "firstSeen": "2026-12-04T13:32:06.000Z",
-          "lastSeen": "2026-12-04T18:50:14.000Z"
-        },
-        {
           "headline": "Trump Fumes Over Whether He Really Has to Sign Epstein Files Bill",
           "url": "https://bsky.app/profile/newrepublic.com/post/3n3u64tjyl22s",
           "page": null,
@@ -625,33 +644,26 @@
           "place": "Congress",
           "firstSeen": "2026-12-04T14:32:42.000Z",
           "lastSeen": "2026-12-04T17:20:29.000Z"
-        },
-        {
-          "headline": "California AG Bonta says death penalty violates state constitution, refuses to defend it in court.",
-          "url": "https://www.foxnews.com/politics/california-ag-bonta-death-penalty-violates-state-constitution-refuses-defend-court",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Fox News",
-            "New York Post",
-            "Politico",
-            "The Hill",
-            "Washington Post",
-            "Wall Street Journal"
-          ],
-          "outletCount": 6,
-          "place": "Justice Department and FBI",
-          "firstSeen": "2026-12-03T20:30:19.697Z",
-          "lastSeen": "2026-12-04T08:00:41.000Z"
         }
       ],
       "breaking": [],
       "hot": [
         {
+          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
+          "outlets": 11,
+          "names": [
+            "USA Today",
+            "CNN",
+            "Associated Press"
+          ],
+          "place": "Supreme Court",
+          "firstSeen": "2026-12-03T21:17:29.000Z"
+        },
+        {
           "headline": "The Trump administration will be able to close the Kennedy Center for two years for renovations, a federal judge has said – an abrupt turn in the yearlong court battle over the fu…",
           "url": "https://bsky.app/profile/cnn.com/post/3n3uea7ps3e2w",
-          "outlets": 6,
+          "outlets": 7,
           "names": [
             "CNN",
             "Associated Press",
@@ -663,26 +675,14 @@
         {
           "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
           "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
-          "outlets": 6,
+          "outlets": 7,
           "names": [
             "The Hill",
-            "Washington Examiner",
-            "New York Times"
+            "Guardian",
+            "South China Morning Post"
           ],
-          "place": "White House",
+          "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T13:32:06.000Z"
-        },
-        {
-          "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
-          "url": "https://bsky.app/profile/nbcnews.com/post/3n3ua5tsuw52r",
-          "outlets": 5,
-          "names": [
-            "NBC News",
-            "States Newsroom",
-            "Politico"
-          ],
-          "place": "Midterm results",
-          "firstSeen": "2026-12-04T00:26:14.000Z"
         }
       ]
     },
@@ -691,11 +691,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 147,
-      "posts": 165,
-      "confirmed": 7,
+      "stories": 144,
+      "posts": 164,
+      "confirmed": 8,
       "disputed": 0,
-      "newStories": 46,
+      "newStories": 51,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -730,6 +730,21 @@
           "place": "House of Commons",
           "firstSeen": "2026-12-03T21:09:38.000Z",
           "lastSeen": "2026-12-04T16:03:09.000Z"
+        },
+        {
+          "headline": "Carney unveils climate plan as major projects bill heads to final vote.",
+          "url": "https://www.nationalobserver.com/2026/12/03/news/carney-climate-plan-bill-c-39",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "National Observer",
+            "iPolitics"
+          ],
+          "outletCount": 2,
+          "place": "Bills in Parliament",
+          "firstSeen": "2026-12-03T20:41:18.000Z",
+          "lastSeen": "2026-12-03T22:36:07.000Z"
         },
         {
           "headline": "Statistics Canada is set to publish November jobs data",
@@ -804,20 +819,6 @@
           "place": "Bills in Parliament",
           "firstSeen": "2026-12-03T21:45:41.000Z",
           "lastSeen": "2026-12-04T15:31:33.246Z"
-        },
-        {
-          "headline": "“It takes a long time to build an organization.",
-          "url": "https://bsky.app/profile/cpac.ca/post/3n3udjtcg5c25",
-          "page": null,
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "CPAC"
-          ],
-          "outletCount": 1,
-          "place": "RCMP, CSIS and foreign interference",
-          "firstSeen": "2026-12-04T14:02:21.334Z",
-          "lastSeen": "2026-12-04T17:40:34.680Z"
         }
       ],
       "breaking": [],
