@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T19:45:49.157Z",
+  "generatedAt": "2026-12-04T19:53:40.303Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 503,
+      "stories": 508,
       "posts": 784,
-      "confirmed": 40,
+      "confirmed": 39,
       "disputed": 0,
-      "newStories": 140,
+      "newStories": 141,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -48,10 +48,10 @@
             "Mehr News",
             "The Cradle"
           ],
-          "outletCount": 14,
+          "outletCount": 15,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-03T21:00:01.698Z",
-          "lastSeen": "2026-12-04T14:54:01.000Z"
+          "lastSeen": "2026-12-04T19:31:53.000Z"
         },
         {
           "headline": "US forces strike Iranian sea drone laying mines in Hormuz.",
@@ -63,13 +63,13 @@
             "Arab News",
             "Anadolu Agency",
             "Middle East Eye",
+            "gCaptain",
             "Abu Ali Express",
-            "OSINT Live",
-            "The Defender Dome"
+            "OSINT Live"
           ],
           "outletCount": 9,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T18:02:34.000Z",
+          "firstSeen": "2026-12-04T18:04:54.000Z",
           "lastSeen": "2026-12-04T18:53:38.000Z"
         },
         {
@@ -172,12 +172,13 @@
         {
           "headline": "US forces strike Iranian sea drone laying mines in Hormuz.",
           "url": "https://www.arabnews.com/middle-east/us-forces-strike-iranian-sea-drone-laying-mines-in-hormuz-3015260",
-          "outlets": 3,
+          "outlets": 4,
           "names": [
-            "Middle East Eye"
+            "Middle East Eye",
+            "gCaptain"
           ],
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T18:02:34.000Z"
+          "firstSeen": "2026-12-04T18:04:54.000Z"
         }
       ]
     },
@@ -186,11 +187,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 373,
-      "posts": 567,
+      "stories": 375,
+      "posts": 571,
       "confirmed": 32,
       "disputed": 0,
-      "newStories": 109,
+      "newStories": 111,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -348,11 +349,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 47,
-      "posts": 60,
+      "stories": 49,
+      "posts": 62,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 15,
+      "newStories": 17,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -486,13 +487,32 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 404,
-      "posts": 601,
-      "confirmed": 48,
+      "stories": 408,
+      "posts": 617,
+      "confirmed": 49,
       "disputed": 0,
-      "newStories": 116,
+      "newStories": 122,
       "busiestPlace": "Congress",
       "top": [
+        {
+          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "USA Today",
+            "CNN",
+            "The Hill",
+            "Associated Press",
+            "Guardian",
+            "Washington Post"
+          ],
+          "outletCount": 19,
+          "place": "Supreme Court",
+          "firstSeen": "2026-12-03T21:17:29.000Z",
+          "lastSeen": "2026-12-04T19:46:30.000Z"
+        },
         {
           "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
           "url": "https://bsky.app/profile/nbcnews.com/post/3n3ua5tsuw52r",
@@ -511,25 +531,6 @@
           "place": "Congress",
           "firstSeen": "2026-12-04T00:26:14.000Z",
           "lastSeen": "2026-12-04T18:51:40.000Z"
-        },
-        {
-          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "USA Today",
-            "CNN",
-            "Associated Press",
-            "Washington Post",
-            "NBC News",
-            "Law Dork"
-          ],
-          "outletCount": 13,
-          "place": "Supreme Court",
-          "firstSeen": "2026-12-03T21:17:29.000Z",
-          "lastSeen": "2026-12-04T19:44:46.490Z"
         },
         {
           "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
@@ -578,9 +579,9 @@
           "outlets": [
             "CNN",
             "Associated Press",
-            "Guardian",
             "Washington Examiner",
             "PBS",
+            "Guardian",
             "The Hill"
           ],
           "outletCount": 8,
@@ -597,10 +598,10 @@
           "outlets": [
             "Al Jazeera",
             "Anadolu Agency",
-            "Reuters",
             "Gulf News",
             "CNA",
-            "South China Morning Post"
+            "South China Morning Post",
+            "Associated Press"
           ],
           "outletCount": 7,
           "place": "Hearings and investigations",
@@ -615,8 +616,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Associated Press",
-            "PBS",
             "Bloomberg",
+            "PBS",
             "Al Jazeera",
             "NBC News",
             "Washington Examiner"
@@ -651,11 +652,11 @@
         {
           "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
-          "outlets": 11,
+          "outlets": 15,
           "names": [
             "USA Today",
             "CNN",
-            "Associated Press"
+            "The Hill"
           ],
           "place": "Supreme Court",
           "firstSeen": "2026-12-03T21:17:29.000Z"
@@ -692,10 +693,10 @@
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
       "stories": 144,
-      "posts": 164,
-      "confirmed": 8,
+      "posts": 166,
+      "confirmed": 9,
       "disputed": 0,
-      "newStories": 51,
+      "newStories": 52,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -745,6 +746,21 @@
           "place": "Bills in Parliament",
           "firstSeen": "2026-12-03T20:41:18.000Z",
           "lastSeen": "2026-12-03T22:36:07.000Z"
+        },
+        {
+          "headline": "Defence firm wins $17M contract to build mine-detecting drone for Canadian military.",
+          "url": "https://www.ctvnews.ca/vancouver/article/ottawa-awards-17m-contract-to-deliver-sea-mine-drone-to-royal-canadian-navy/",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CTV News",
+            "Toronto Star"
+          ],
+          "outletCount": 2,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-04T16:28:47.000Z",
+          "lastSeen": "2026-12-04T19:52:09.000Z"
         },
         {
           "headline": "Statistics Canada is set to publish November jobs data",
@@ -805,20 +821,6 @@
           "place": "Tariffs",
           "firstSeen": "2026-12-03T23:45:00.000Z",
           "lastSeen": "2026-12-04T14:18:56.971Z"
-        },
-        {
-          "headline": "Bill C-39 is a test of our resolve.",
-          "url": "https://bsky.app/profile/maxfawcett.bsky.social/post/3n3u4d4ds3k2v",
-          "page": null,
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "National Observer"
-          ],
-          "outletCount": 1,
-          "place": "Bills in Parliament",
-          "firstSeen": "2026-12-03T21:45:41.000Z",
-          "lastSeen": "2026-12-04T15:31:33.246Z"
         }
       ],
       "breaking": [],
