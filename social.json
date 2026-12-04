@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:51:06.554Z",
+  "generatedAt": "2026-12-04T23:06:37.482Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,10 +9,10 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 490,
-      "posts": 767,
+      "posts": 763,
       "confirmed": 40,
       "disputed": 0,
-      "newStories": 100,
+      "newStories": 98,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -31,7 +31,7 @@
           ],
           "outletCount": 16,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-03T23:00:01.231Z",
+          "firstSeen": "2026-12-04T00:00:00.000Z",
           "lastSeen": "2026-12-04T20:44:37.000Z"
         },
         {
@@ -173,11 +173,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 376,
-      "posts": 563,
+      "stories": 375,
+      "posts": 562,
       "confirmed": 27,
       "disputed": 0,
-      "newStories": 95,
+      "newStories": 88,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -333,13 +333,30 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 45,
+      "stories": 44,
       "posts": 61,
       "confirmed": 6,
       "disputed": 0,
       "newStories": 8,
       "busiestPlace": "Beijing and US–China",
       "top": [
+        {
+          "headline": "Trump says Taiwanese chipmaker TSMC's US investment reaches $365B.",
+          "url": "https://www.aa.com.tr/en/americas/trump-says-taiwanese-chipmaker-tsmcs-us-investment-reaches-365b/4148506",
+          "page": "https://inthelooplive.com/story/irt63go1/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Anadolu Agency",
+            "The Hill",
+            "Washington Examiner",
+            "Korea Times"
+          ],
+          "outletCount": 4,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-04T16:47:02.000Z",
+          "lastSeen": "2026-12-04T22:43:00.000Z"
+        },
         {
           "headline": "Trump again hints at possibility of meeting N.",
           "url": "https://www.koreatimes.co.kr/world/20261205/trump-again-hints-at-possibility-of-meeting-n-korean-leader?utm_source=rss",
@@ -355,22 +372,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-03T23:42:02.000Z",
           "lastSeen": "2026-12-04T19:28:03.056Z"
-        },
-        {
-          "headline": "Watch live: Trump helps break ground on Arizona chip factory.",
-          "url": "https://thehill.com/homenews/administration/6259996-watch-live-donald-trump-arizona-groundbreaking-semiconductor-factory/",
-          "page": "https://inthelooplive.com/story/irt63go1/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Hill",
-            "Washington Examiner",
-            "Korea Times"
-          ],
-          "outletCount": 3,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-04T16:47:02.000Z",
-          "lastSeen": "2026-12-04T19:09:19.000Z"
         },
         {
           "headline": "NEW: The People’s Liberation Army (PLA) announced on Dec 2 that the Eastern Theater Command conducted a combat readiness patrol in the East China Sea in response to Japan’s “illeg…",
@@ -472,11 +473,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 380,
-      "posts": 592,
+      "stories": 377,
+      "posts": 587,
       "confirmed": 43,
       "disputed": 0,
-      "newStories": 113,
+      "newStories": 109,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -585,8 +586,8 @@
             "Anadolu Agency",
             "Gulf News",
             "CNA",
-            "Associated Press",
-            "South China Morning Post"
+            "South China Morning Post",
+            "Associated Press"
           ],
           "outletCount": 7,
           "place": "Hearings and investigations",
@@ -657,18 +658,6 @@
           ],
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T17:14:04.000Z"
-        },
-        {
-          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
-          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
-          "outlets": 7,
-          "names": [
-            "The Hill",
-            "Japan Today",
-            "Guardian"
-          ],
-          "place": "White House",
-          "firstSeen": "2026-12-04T13:32:06.000Z"
         }
       ]
     },
@@ -677,8 +666,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 144,
-      "posts": 163,
+      "stories": 148,
+      "posts": 167,
       "confirmed": 10,
       "disputed": 0,
       "newStories": 71,
