@@ -1,0 +1,826 @@
+{
+  "generatedAt": "2026-12-04T19:25:10.268Z",
+  "site": "https://inthelooplive.com/",
+  "hours": 24,
+  "areas": [
+    {
+      "id": "middle-east",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=middle-east",
+      "label": "Middle East",
+      "stories": 513,
+      "posts": 789,
+      "confirmed": 39,
+      "disputed": 0,
+      "newStories": 152,
+      "busiestPlace": "Lebanon",
+      "top": [
+        {
+          "headline": "IRGC Navy says three offending oil tankers have been exploded and caught fire after striking naval mines in the Strait of Hormuz.",
+          "url": "https://t.me/presstv/217395",
+          "page": "https://inthelooplive.com/story/x06xiti4/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Press TV",
+            "Arab News",
+            "TASS",
+            "The National",
+            "Mehr News",
+            "The Cradle"
+          ],
+          "outletCount": 14,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-03T21:00:01.698Z",
+          "lastSeen": "2026-12-04T14:54:01.000Z"
+        },
+        {
+          "headline": "Bodies of Syrian officers killed in Saudi Arabia return to Damascus.",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/4/4-12-clip-syrian-officers-killed-saudi-naval-base-bodies-return?traffic_source=rss",
+          "page": "https://inthelooplive.com/story/bgv93qa5/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Middle East Monitor",
+            "The New Arab",
+            "Press TV",
+            "Japan Today",
+            "CNA"
+          ],
+          "outletCount": 11,
+          "place": "Syria",
+          "firstSeen": "2026-12-03T19:32:01.000Z",
+          "lastSeen": "2026-12-04T12:27:00.000Z"
+        },
+        {
+          "headline": "US forces strike Iranian sea drone laying mines in Hormuz.",
+          "url": "https://www.arabnews.com/middle-east/us-forces-strike-iranian-sea-drone-laying-mines-in-hormuz-3015260",
+          "page": "https://inthelooplive.com/story/gg4sriop/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "Anadolu Agency",
+            "Middle East Eye",
+            "Abu Ali Express",
+            "OSINT Live",
+            "The Defender Dome"
+          ],
+          "outletCount": 9,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T18:02:34.000Z",
+          "lastSeen": "2026-12-04T18:53:38.000Z"
+        },
+        {
+          "headline": "Rezaei: Strait of Hormuz to remain closed until Iran's conditions are fully met.",
+          "url": "https://www.tehrantimes.com/news/532816/Rezaei-Strait-of-Hormuz-to-remain-closed-until-Iran-s-conditions",
+          "page": "https://inthelooplive.com/story/hyub08a6/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Tehran Times",
+            "Press TV",
+            "TASS",
+            "Mehr News",
+            "Geopolitics Prime",
+            "Alsaa Live News"
+          ],
+          "outletCount": 8,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T07:52:48.000Z",
+          "lastSeen": "2026-12-04T17:41:28.000Z"
+        },
+        {
+          "headline": "Christian town in West Bank celebrates Christmas despite settler attacks.",
+          "url": "https://www.scmp.com/news/world/middle-east/article/3376929/christian-town-west-bank-celebrates-christmas-despite-settler-attacks",
+          "page": "https://inthelooplive.com/story/ravw193n/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "South China Morning Post",
+            "Al-Monitor",
+            "Anadolu Agency",
+            "Euronews",
+            "Daily Sabah",
+            "Al Jazeera"
+          ],
+          "outletCount": 7,
+          "place": "West Bank",
+          "firstSeen": "2026-12-03T19:35:00.000Z",
+          "lastSeen": "2026-12-04T15:41:18.000Z"
+        },
+        {
+          "headline": "Third day of protests sweeps Beirut as anger mounts over government’s anti-Hezbollah move.",
+          "url": "https://t.me/presstv/217397",
+          "page": "https://inthelooplive.com/story/nehk1z3v/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Press TV",
+            "Naharnet",
+            "The National",
+            "The New Arab",
+            "Liveuamap",
+            "WarFront Witness"
+          ],
+          "outletCount": 6,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-03T20:43:05.000Z",
+          "lastSeen": "2026-12-04T15:16:23.697Z"
+        },
+        {
+          "headline": "Israeli army kills at least four people near southern Syria buffer zone.",
+          "url": "https://www.aljazeera.com/news/2026/12/4/israeli-army-kills-at-least-four-people-near-southern-syria-buffer-zone?traffic_source=rss",
+          "page": "https://inthelooplive.com/story/d4jz2s8g/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Daily Sabah",
+            "Quds News Network",
+            "Anadolu Agency",
+            "Middle East Spectator"
+          ],
+          "outletCount": 5,
+          "place": "Syria",
+          "firstSeen": "2026-12-04T13:07:41.000Z",
+          "lastSeen": "2026-12-04T17:37:57.000Z"
+        },
+        {
+          "headline": "Iranian president says Tehran welcomes US talks, wants peaceful resolution to months of fighting.",
+          "url": "https://www.foxnews.com/politics/iranian-president-says-tehran-welcomes-us-talks-wants-peaceful-resolution-months-fighting",
+          "page": "https://inthelooplive.com/story/nqtp059i/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Fox News",
+            "Korea Times",
+            "The New Arab",
+            "Al-Monitor"
+          ],
+          "outletCount": 4,
+          "place": "War in Iran",
+          "firstSeen": "2026-12-04T15:46:43.000Z",
+          "lastSeen": "2026-12-04T18:14:09.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": [
+        {
+          "headline": "US forces strike Iranian sea drone laying mines in Hormuz.",
+          "url": "https://www.arabnews.com/middle-east/us-forces-strike-iranian-sea-drone-laying-mines-in-hormuz-3015260",
+          "outlets": 3,
+          "names": [
+            "Middle East Eye"
+          ],
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T18:02:34.000Z"
+        }
+      ]
+    },
+    {
+      "id": "eastern-europe",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=eastern-europe",
+      "label": "Eastern Europe",
+      "stories": 372,
+      "posts": 568,
+      "confirmed": 32,
+      "disputed": 0,
+      "newStories": 114,
+      "busiestPlace": "Ukraine–Russia war",
+      "top": [
+        {
+          "headline": "Rubio tells European diplomats Russia not ‘serious’ about ending war: WSJ",
+          "url": "https://bsky.app/profile/semafor.com/post/3n3ssgwalky2x",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Semafor",
+            "Korea Times",
+            "Arab News",
+            "Meduza",
+            "Kyiv Independent",
+            "Ukrinform"
+          ],
+          "outletCount": 8,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-03T20:38:00.000Z",
+          "lastSeen": "2026-12-04T14:30:03.000Z"
+        },
+        {
+          "headline": "Lithuania suspends army mission to reinforce border with Russia — president.",
+          "url": "https://tass.com/world/2229865",
+          "page": "https://inthelooplive.com/story/ejqh57nn/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "TASS",
+            "Militarnyi",
+            "Meduza",
+            "Ukrainska Pravda",
+            "Kyiv Post",
+            "OSINT Live"
+          ],
+          "outletCount": 7,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-04T05:52:27.000Z",
+          "lastSeen": "2026-12-04T17:10:25.000Z"
+        },
+        {
+          "headline": "Germany will send Ukraine more IRIS-T air defense missiles after a Russian drone came down near its embassy in Kyiv — Meduza",
+          "url": "https://bsky.app/profile/meduza.io/post/3n3tnft743m22",
+          "page": "https://inthelooplive.com/story/wp18ugrw/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Meduza",
+            "Ukrinform",
+            "Ukrainska Pravda",
+            "Militarnyi",
+            "WarFront Witness",
+            "OSINT Live"
+          ],
+          "outletCount": 6,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-03T20:26:08.000Z",
+          "lastSeen": "2026-12-04T13:32:37.000Z"
+        },
+        {
+          "headline": "Ukrainian drones hit a military plant in the Nizhny Novgorod region and a port in the Krasnodar region — Meduza",
+          "url": "https://bsky.app/profile/meduza.io/post/3n3tpkiqmvs2r",
+          "page": "https://inthelooplive.com/story/y2b1yib4/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Meduza",
+            "Ukrinform",
+            "Militarnyi",
+            "OSINT Live",
+            "WarFront Witness"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T01:13:49.000Z",
+          "lastSeen": "2026-12-04T13:37:20.000Z"
+        },
+        {
+          "headline": "Russia summoned the French and British ambassadors on Friday over a purported transcript of a call between Emmanuel Macron and Andy Burnham, slammed by Paris and London as fake.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3u3cdfkx227",
+          "page": "https://inthelooplive.com/story/jcf4syuy/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "France 24",
+            "Press TV",
+            "Anadolu Agency",
+            "Guardian"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-03T20:00:46.000Z",
+          "lastSeen": "2026-12-04T16:30:03.000Z"
+        },
+        {
+          "headline": "EU to hold call with Witkoff and Kushner on Ukraine peace talks",
+          "url": "https://bsky.app/profile/politico.eu/post/3n3txuab42p2h",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "POLITICO Europe",
+            "Ukrinform",
+            "Meduza",
+            "Ukrainska Pravda",
+            "WarFront Witness"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-03T23:29:00.000Z",
+          "lastSeen": "2026-12-04T14:11:38.644Z"
+        },
+        {
+          "headline": "Estonia warns NATO would block Russia’s access to the Baltic Sea if Moscow attacks an EU or NATO member.",
+          "url": "https://meduza.io/en/news/2026/12/04/estonia-warns-nato-would-block-russia-s-access-to-the-baltic-sea-if-moscow-attacks-an-eu-or-nato-member",
+          "page": "https://inthelooplive.com/story/ucrhjmul/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Meduza",
+            "Militarnyi",
+            "ERR News",
+            "Anadolu Agency",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 5,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-04T07:17:00.000Z",
+          "lastSeen": "2026-12-04T18:00:03.000Z"
+        },
+        {
+          "headline": "Russia struck Ukraine's energy facilities 40+ times in December's first three days, minister says Russia also aims repeat strikes at repair crews, Energy Minister Denys Shmyhal sa…",
+          "url": "https://bsky.app/profile/euromaidanpress.bsky.social/post/3n3uigaxwrr23",
+          "page": "https://inthelooplive.com/story/wk2q3319/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Euromaidan Press",
+            "Ukrinform",
+            "Ukrainska Pravda",
+            "Arab News"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-03T19:59:00.000Z",
+          "lastSeen": "2026-12-04T19:08:03.645Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "east-asia",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=east-asia",
+      "label": "East Asia",
+      "stories": 46,
+      "posts": 59,
+      "confirmed": 5,
+      "disputed": 0,
+      "newStories": 16,
+      "busiestPlace": "Beijing and US–China",
+      "top": [
+        {
+          "headline": "Trump again hints at possibility of meeting N.",
+          "url": "https://www.koreatimes.co.kr/world/20261205/trump-again-hints-at-possibility-of-meeting-n-korean-leader?utm_source=rss",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Korea Times",
+            "The Korea Herald",
+            "CNA"
+          ],
+          "outletCount": 3,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-03T22:00:00.000Z",
+          "lastSeen": "2026-12-04T16:47:02.000Z"
+        },
+        {
+          "headline": "Watch live: Trump helps break ground on Arizona chip factory.",
+          "url": "https://thehill.com/homenews/administration/6259996-watch-live-donald-trump-arizona-groundbreaking-semiconductor-factory/",
+          "page": "https://inthelooplive.com/story/irt63go1/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Hill",
+            "Washington Examiner",
+            "Korea Times"
+          ],
+          "outletCount": 3,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-04T16:47:02.000Z",
+          "lastSeen": "2026-12-04T19:09:19.000Z"
+        },
+        {
+          "headline": "Nvidia controversy complicates US-China relations",
+          "url": "https://bsky.app/profile/semafor.com/post/3n3u6emszkz2u",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Semafor",
+            "Anadolu Agency"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-04T12:57:45.000Z",
+          "lastSeen": "2026-12-04T16:08:11.076Z"
+        },
+        {
+          "headline": "The PLA super-sizes its weapons displays it at China’s biennial air show.",
+          "url": "https://www.defensenews.com/global/asia-pacific/2026/12/04/the-pla-super-sizes-its-weapons-displays-it-at-chinas-biennial-air-show/",
+          "page": "https://inthelooplive.com/story/8b187zzd/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Defense News",
+            "Military Times"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-04T11:34:32.000Z",
+          "lastSeen": "2026-12-04T11:34:32.000Z"
+        },
+        {
+          "headline": "China fired satellite weapon at missile in unprecedented space test, sources say.",
+          "url": "https://www.koreatimes.co.kr/world/20261205/china-fired-satellite-weapon-at-missile-in-unprecedented-space-test-sources-say?utm_source=rss",
+          "page": "https://inthelooplive.com/story/lk1yk5pe/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Korea Times",
+            "Fox News"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-04T02:41:25.000Z",
+          "lastSeen": "2026-12-04T17:02:03.000Z"
+        },
+        {
+          "headline": "Taiwan Votes: Reading the 2026 Taiwan Local Elections",
+          "url": "https://bsky.app/profile/csis.org/post/3n3uhyigx6m25",
+          "page": "https://inthelooplive.com/story/ozf6l1xz/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CSIS",
+            "The Diplomat"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-04T17:25:01.404Z",
+          "lastSeen": "2026-12-04T19:00:21.615Z"
+        },
+        {
+          "headline": "Southeast Asia Is Stuck in the G-2.",
+          "url": "https://www.foreignaffairs.com/southeast-asia/southeast-asia-stuck-g-2",
+          "page": "https://inthelooplive.com/story/cy6ywkxi/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Foreign Affairs",
+            "International Crisis Group"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-04T09:00:00.000Z",
+          "lastSeen": "2026-12-04T11:46:12.464Z"
+        },
+        {
+          "headline": "Germany's ties with Taiwan are not up to China, top diplomat in Taipei says",
+          "url": "https://bsky.app/profile/asia.nikkei.com/post/3n3tjseegak24",
+          "page": "https://inthelooplive.com/story/c9yzvex1/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Nikkei",
+            "Clash Report"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-04T10:00:03.867Z",
+          "lastSeen": "2026-12-04T10:05:31.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "us-politics",
+      "segment": "US politics",
+      "link": "https://inthelooplive.com/?segment=us",
+      "label": "US politics",
+      "stories": 413,
+      "posts": 595,
+      "confirmed": 49,
+      "disputed": 0,
+      "newStories": 117,
+      "busiestPlace": "Congress",
+      "top": [
+        {
+          "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n3ua5tsuw52r",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "NBC News",
+            "States Newsroom",
+            "Politico",
+            "USA Today",
+            "CNA",
+            "NPR"
+          ],
+          "outletCount": 17,
+          "place": "Congress",
+          "firstSeen": "2026-12-04T00:26:14.000Z",
+          "lastSeen": "2026-12-04T18:51:40.000Z"
+        },
+        {
+          "headline": "A federal judge has further blocked construction of President Donald Trump's proposed triumphal arch following a similar order last month amid legal challenges against the content…",
+          "url": "https://bsky.app/profile/cnn.com/post/3n3tn5xr7xs2t",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNN",
+            "Associated Press",
+            "Guardian",
+            "Washington Examiner",
+            "PBS",
+            "The Hill"
+          ],
+          "outletCount": 8,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-04T06:41:36.000Z",
+          "lastSeen": "2026-12-04T17:44:20.000Z"
+        },
+        {
+          "headline": "Philippine VP Duterte blasts ‘persecution’ at impeachment trial.",
+          "url": "https://www.aljazeera.com/news/2026/12/4/philippine-vp-duterte-blasts-persecution-at-impeachment-trial?traffic_source=rss",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Associated Press",
+            "Anadolu Agency",
+            "Gulf News",
+            "Reuters",
+            "CNA"
+          ],
+          "outletCount": 7,
+          "place": "Hearings and investigations",
+          "firstSeen": "2026-12-04T03:19:02.000Z",
+          "lastSeen": "2026-12-04T12:30:04.305Z"
+        },
+        {
+          "headline": "The Trump administration will be able to close the Kennedy Center for two years for renovations, a federal judge has said – an abrupt turn in the yearlong court battle over the fu…",
+          "url": "https://bsky.app/profile/cnn.com/post/3n3uea7ps3e2w",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNN",
+            "Associated Press",
+            "Washington Post",
+            "NBC News",
+            "PBS",
+            "The Hill"
+          ],
+          "outletCount": 7,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-04T17:14:04.000Z",
+          "lastSeen": "2026-12-04T18:25:38.000Z"
+        },
+        {
+          "headline": "Trump signs 63 pardons and commutations, including for drug charges and Clean Air Act violations",
+          "url": "https://bsky.app/profile/apnews.com/post/3n3u5wmywnh25",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Associated Press",
+            "PBS",
+            "Bloomberg",
+            "Al Jazeera",
+            "NBC News",
+            "Washington Examiner"
+          ],
+          "outletCount": 7,
+          "place": "White House",
+          "firstSeen": "2026-12-03T21:13:36.000Z",
+          "lastSeen": "2026-12-04T16:19:39.000Z"
+        },
+        {
+          "headline": "Supreme Court allows Nidal Hasan execution to move forward",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n3ujc37qz326",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "NBC News",
+            "Law Dork",
+            "France 24",
+            "One First (Georgetown Law)",
+            "Japan Today",
+            "USA Today"
+          ],
+          "outletCount": 6,
+          "place": "Supreme Court",
+          "firstSeen": "2026-12-03T19:30:40.000Z",
+          "lastSeen": "2026-12-04T19:23:37.000Z"
+        },
+        {
+          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
+          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Hill",
+            "Washington Examiner",
+            "New York Times",
+            "NBC News",
+            "PBS",
+            "New York Post"
+          ],
+          "outletCount": 6,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-04T13:32:06.000Z",
+          "lastSeen": "2026-12-04T18:50:14.000Z"
+        },
+        {
+          "headline": "Trump Fumes Over Whether He Really Has to Sign Epstein Files Bill",
+          "url": "https://bsky.app/profile/newrepublic.com/post/3n3u64tjyl22s",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The New Republic",
+            "Washington Examiner",
+            "Washington Post",
+            "The Hill",
+            "The Cradle",
+            "DD Geopolitics"
+          ],
+          "outletCount": 6,
+          "place": "Congress",
+          "firstSeen": "2026-12-04T14:32:42.000Z",
+          "lastSeen": "2026-12-04T17:20:29.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": [
+        {
+          "headline": "The Trump administration will be able to close the Kennedy Center for two years for renovations, a federal judge has said – an abrupt turn in the yearlong court battle over the fu…",
+          "url": "https://bsky.app/profile/cnn.com/post/3n3uea7ps3e2w",
+          "outlets": 6,
+          "names": [
+            "CNN",
+            "Associated Press",
+            "Washington Post"
+          ],
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-04T17:14:04.000Z"
+        },
+        {
+          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
+          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
+          "outlets": 6,
+          "names": [
+            "The Hill",
+            "Washington Examiner",
+            "New York Times"
+          ],
+          "place": "White House",
+          "firstSeen": "2026-12-04T13:32:06.000Z"
+        },
+        {
+          "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n3ua5tsuw52r",
+          "outlets": 6,
+          "names": [
+            "NBC News",
+            "States Newsroom",
+            "Politico"
+          ],
+          "place": "Midterm results",
+          "firstSeen": "2026-12-04T00:26:14.000Z"
+        }
+      ]
+    },
+    {
+      "id": "ca-politics",
+      "segment": "Canadian politics",
+      "link": "https://inthelooplive.com/?segment=ca",
+      "label": "Canadian politics",
+      "stories": 148,
+      "posts": 166,
+      "confirmed": 8,
+      "disputed": 0,
+      "newStories": 47,
+      "busiestPlace": "PM and cabinet",
+      "top": [
+        {
+          "headline": "Canada will not meet 2030 climate targets, prime minister says.",
+          "url": "https://www.aa.com.tr/en/americas/canada-will-not-meet-2030-climate-targets-prime-minister-says/4147761",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Anadolu Agency",
+            "Japan Times",
+            "South China Morning Post",
+            "Japan Today"
+          ],
+          "outletCount": 4,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-03T21:17:36.000Z",
+          "lastSeen": "2026-12-04T10:45:59.000Z"
+        },
+        {
+          "headline": "Poilievre wrapping Washington trip after meeting with U.S.",
+          "url": "https://www.winnipegfreepress.com/business/2026/12/04/poilievre-wrapping-washington-trip-after-meeting-with-u-s-lawmakers",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "CTV News",
+            "CPAC"
+          ],
+          "outletCount": 3,
+          "place": "House of Commons",
+          "firstSeen": "2026-12-03T21:09:38.000Z",
+          "lastSeen": "2026-12-04T16:03:09.000Z"
+        },
+        {
+          "headline": "Statistics Canada is set to publish November jobs data",
+          "url": "https://www.nationalobserver.com/2026/12/04/news/statistics-canada-set-publish-november-jobs-data",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "National Observer",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "Agencies and the Bank",
+          "firstSeen": "2026-12-04T09:00:09.000Z",
+          "lastSeen": "2026-12-04T11:49:26.000Z"
+        },
+        {
+          "headline": "Toronto's bid to host defence bank includes $1-billion deal sweetener from province.",
+          "url": "https://www.thestar.com/news/ontario/toronto-s-bid-to-host-defence-bank-includes-1-billion-deal-sweetener-from-province/article_c1760add-1d9c-50fa-8bbf-10a69ea27cf8.html",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Toronto Star",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "Defence and foreign policy",
+          "firstSeen": "2026-12-03T22:26:58.000Z",
+          "lastSeen": "2026-12-03T22:26:58.000Z"
+        },
+        {
+          "headline": "Quebec legislature blocked from adopting motion denouncing Manitoba Premier Kinew",
+          "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/03/quebec-legislature-blocked-from-adopting-motion-denouncing-manitoba-premier-kinew",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "Toronto Star"
+          ],
+          "outletCount": 2,
+          "place": "Quebec",
+          "firstSeen": "2026-12-03T21:58:00.000Z",
+          "lastSeen": "2026-12-03T21:58:34.000Z"
+        },
+        {
+          "headline": "Mark Carney says tariff-free trade with the U.S.",
+          "url": "https://www.thestar.com/politics/mark-carney-says-tariff-free-trade-with-the-u-s-isn-t-coming-back-even-with-a-deal-in-sight/article_673963a1-e859-48ca-828b-00d4bb3028c9.html",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Toronto Star",
+            "CPAC"
+          ],
+          "outletCount": 2,
+          "place": "Tariffs",
+          "firstSeen": "2026-12-03T23:45:00.000Z",
+          "lastSeen": "2026-12-04T14:18:56.971Z"
+        },
+        {
+          "headline": "Bill C-39 is a test of our resolve.",
+          "url": "https://bsky.app/profile/maxfawcett.bsky.social/post/3n3u4d4ds3k2v",
+          "page": null,
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "National Observer"
+          ],
+          "outletCount": 1,
+          "place": "Bills in Parliament",
+          "firstSeen": "2026-12-03T21:45:41.000Z",
+          "lastSeen": "2026-12-04T15:31:33.246Z"
+        },
+        {
+          "headline": "“It takes a long time to build an organization.",
+          "url": "https://bsky.app/profile/cpac.ca/post/3n3udjtcg5c25",
+          "page": null,
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "CPAC"
+          ],
+          "outletCount": 1,
+          "place": "RCMP, CSIS and foreign interference",
+          "firstSeen": "2026-12-04T14:02:21.334Z",
+          "lastSeen": "2026-12-04T17:40:34.680Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    }
+  ],
+  "errors": 0
+}
