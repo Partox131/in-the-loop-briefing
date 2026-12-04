@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T21:14:26.273Z",
+  "generatedAt": "2026-12-04T21:29:57.753Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 481,
-      "posts": 757,
+      "stories": 489,
+      "posts": 760,
       "confirmed": 41,
       "disputed": 0,
-      "newStories": 121,
+      "newStories": 119,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -33,25 +33,6 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-03T23:00:01.231Z",
           "lastSeen": "2026-12-04T20:44:37.000Z"
-        },
-        {
-          "headline": "Attacks on Saudi Arabia are an attack on all of humanity: Mauritian ambassador.",
-          "url": "https://www.arabnews.com/saudi-arabia/attacks-on-saudi-arabia-are-an-attack-on-all-of-humanity-mauritian-ambassador-3015224",
-          "page": "https://inthelooplive.com/story/nu0g6ze4/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Arab News",
-            "Al Jazeera",
-            "Middle East Monitor",
-            "The New Arab",
-            "WAM",
-            "CGTN"
-          ],
-          "outletCount": 11,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-03T21:17:23.000Z",
-          "lastSeen": "2026-12-04T15:04:18.000Z"
         },
         {
           "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
@@ -90,6 +71,25 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T07:52:48.000Z",
           "lastSeen": "2026-12-04T17:41:28.000Z"
+        },
+        {
+          "headline": "Bodies of Syrian officers killed in Saudi Arabia return to Damascus.",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/4/4-12-clip-syrian-officers-killed-saudi-naval-base-bodies-return?traffic_source=rss",
+          "page": "https://inthelooplive.com/story/bgv93qa5/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "The New Arab",
+            "The Cradle",
+            "Anadolu Agency",
+            "Press TV",
+            "Abu Ali Express"
+          ],
+          "outletCount": 8,
+          "place": "Syria",
+          "firstSeen": "2026-12-03T23:36:01.000Z",
+          "lastSeen": "2026-12-04T15:53:02.000Z"
         },
         {
           "headline": "❗️ Iranian delegation arrives in Beirut amid political tensions over Dahr al-Baydar case.",
@@ -166,31 +166,18 @@
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
-          "url": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269",
-          "outlets": 3,
-          "names": [
-            "The New Arab",
-            "South China Morning Post",
-            "Al-Monitor"
-          ],
-          "place": "West Bank",
-          "firstSeen": "2026-12-04T04:36:06.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "eastern-europe",
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 375,
-      "posts": 565,
-      "confirmed": 28,
+      "stories": 376,
+      "posts": 562,
+      "confirmed": 27,
       "disputed": 0,
-      "newStories": 104,
+      "newStories": 106,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -303,23 +290,6 @@
           "lastSeen": "2026-12-04T20:53:29.000Z"
         },
         {
-          "headline": "⚡️ At least 11 killed, 77 injured in Russian attacks across Ukraine over past day, as Moscow ramps up strikes on Ukrainian energy infrastructure..",
-          "url": "https://t.me/KyivIndependent_official/57389",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Independent",
-            "Ukrinform",
-            "Ukrainska Pravda",
-            "Alsaa Live News"
-          ],
-          "outletCount": 4,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-03T21:18:00.000Z",
-          "lastSeen": "2026-12-04T13:07:52.000Z"
-        },
-        {
           "headline": "Russia expands military infrastructure near the borders with Finland and Norway, with signs of construction at five sites — Meduza",
           "url": "https://bsky.app/profile/meduza.io/post/3n3ucxhedwp2z",
           "page": "https://inthelooplive.com/story/rdgml59r/",
@@ -335,6 +305,23 @@
           "place": "Nordics",
           "firstSeen": "2026-12-04T08:56:00.000Z",
           "lastSeen": "2026-12-04T17:30:17.779Z"
+        },
+        {
+          "headline": "European Commission transferred 1.79 bln euro to Kiev for missiles, drones.",
+          "url": "https://tass.com/world/2229695",
+          "page": "https://inthelooplive.com/story/7yc8id6s/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "TASS",
+            "Anadolu Agency",
+            "Ukrainska Pravda",
+            "DD Geopolitics"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T11:49:00.000Z",
+          "lastSeen": "2026-12-04T12:57:34.000Z"
         }
       ],
       "breaking": [],
@@ -345,11 +332,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 50,
-      "posts": 64,
+      "stories": 49,
+      "posts": 63,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 13,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -483,11 +470,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 392,
-      "posts": 603,
-      "confirmed": 49,
+      "stories": 391,
+      "posts": 604,
+      "confirmed": 48,
       "disputed": 0,
-      "newStories": 109,
+      "newStories": 108,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -499,15 +486,15 @@
           "outlets": [
             "USA Today",
             "Bloomberg",
-            "CNN",
+            "Financial Times",
             "Associated Press",
-            "Guardian",
-            "NBC News"
+            "CNN",
+            "Guardian"
           ],
           "outletCount": 26,
           "place": "Supreme Court",
-          "firstSeen": "2026-12-03T21:17:29.000Z",
-          "lastSeen": "2026-12-04T20:30:17.000Z"
+          "firstSeen": "2026-12-04T08:31:29.000Z",
+          "lastSeen": "2026-12-04T21:20:50.947Z"
         },
         {
           "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
@@ -536,16 +523,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "The Hill",
+            "Japan Today",
             "Press TV",
             "Guardian",
             "South China Morning Post",
-            "Washington Examiner",
-            "New York Times"
+            "Washington Examiner"
           ],
-          "outletCount": 9,
+          "outletCount": 10,
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T13:32:06.000Z",
-          "lastSeen": "2026-12-04T20:52:51.000Z"
+          "lastSeen": "2026-12-04T20:58:15.000Z"
         },
         {
           "headline": "The Trump administration will be able to close the Kennedy Center for two years for renovations, a federal judge has said – an abrupt turn in the yearlong court battle over the fu…",
@@ -558,13 +545,13 @@
             "Associated Press",
             "Washington Post",
             "NBC News",
-            "Washington Examiner",
-            "PBS"
+            "Japan Today",
+            "Washington Examiner"
           ],
-          "outletCount": 8,
+          "outletCount": 9,
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T17:14:04.000Z",
-          "lastSeen": "2026-12-04T19:17:57.000Z"
+          "lastSeen": "2026-12-04T20:57:51.000Z"
         },
         {
           "headline": "Second federal judge blocks Trump's proposed arch, adding another barrier to the contentious project",
@@ -575,25 +562,25 @@
           "outlets": [
             "Associated Press",
             "CNN",
+            "Japan Today",
             "Washington Examiner",
             "PBS",
-            "NBC News",
-            "The Hill"
+            "NBC News"
           ],
-          "outletCount": 8,
+          "outletCount": 9,
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T06:41:36.000Z",
-          "lastSeen": "2026-12-04T17:44:20.000Z"
+          "lastSeen": "2026-12-04T20:58:04.000Z"
         },
         {
-          "headline": "Philippine VP Duterte blasts ‘persecution’ at impeachment trial.",
-          "url": "https://www.aljazeera.com/news/2026/12/4/philippine-vp-duterte-blasts-persecution-at-impeachment-trial?traffic_source=rss",
+          "headline": "Philippine Vice President Sara Duterte took the stand in her impeachment trial, calling the process ‘politicized’ and promising to refute allegations that she accumulated unexplai…",
+          "url": "https://bsky.app/profile/reuters.com/post/3n3th7vhppc2w",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Al Jazeera",
             "Reuters",
+            "Al Jazeera",
             "Anadolu Agency",
             "Gulf News",
             "CNA",
@@ -648,19 +635,19 @@
         {
           "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
-          "outlets": 22,
+          "outlets": 23,
           "names": [
             "USA Today",
             "Bloomberg",
-            "CNN"
+            "Financial Times"
           ],
           "place": "Supreme Court",
-          "firstSeen": "2026-12-03T21:17:29.000Z"
+          "firstSeen": "2026-12-04T08:31:29.000Z"
         },
         {
           "headline": "The Trump administration will be able to close the Kennedy Center for two years for renovations, a federal judge has said – an abrupt turn in the yearlong court battle over the fu…",
           "url": "https://bsky.app/profile/cnn.com/post/3n3uea7ps3e2w",
-          "outlets": 7,
+          "outlets": 8,
           "names": [
             "CNN",
             "Associated Press",
@@ -672,13 +659,13 @@
         {
           "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
           "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
-          "outlets": 7,
+          "outlets": 8,
           "names": [
             "The Hill",
-            "Guardian",
-            "South China Morning Post"
+            "Japan Today",
+            "Guardian"
           ],
-          "place": "Rulings on the administration",
+          "place": "White House",
           "firstSeen": "2026-12-04T13:32:06.000Z"
         }
       ]
@@ -688,11 +675,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 137,
+      "stories": 139,
       "posts": 164,
-      "confirmed": 12,
+      "confirmed": 11,
       "disputed": 0,
-      "newStories": 61,
+      "newStories": 64,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -706,11 +693,11 @@
             "Japan Times",
             "CTV News",
             "South China Morning Post",
-            "Japan Today"
+            "BBC"
           ],
           "outletCount": 5,
           "place": "PM and cabinet",
-          "firstSeen": "2026-12-03T21:17:36.000Z",
+          "firstSeen": "2026-12-03T22:01:10.000Z",
           "lastSeen": "2026-12-04T10:45:59.000Z"
         },
         {
@@ -743,21 +730,6 @@
           "place": "Elections and polls",
           "firstSeen": "2026-12-04T11:58:53.684Z",
           "lastSeen": "2026-12-04T20:14:36.459Z"
-        },
-        {
-          "headline": "Returning players mean Senators coach Green will have to make tough decisions",
-          "url": "https://www.winnipegfreepress.com/sports/hockey/2026/12/04/returning-players-mean-senators-coach-green-will-have-to-make-tough-decisions",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Winnipeg Free Press",
-            "Ottawa Citizen"
-          ],
-          "outletCount": 2,
-          "place": "Senate",
-          "firstSeen": "2026-12-04T03:07:20.000Z",
-          "lastSeen": "2026-12-04T10:00:10.000Z"
         },
         {
           "headline": "Alberta NDP files lawsuit asking court to reject controversial new electoral map.",
@@ -818,6 +790,21 @@
           "place": "Bills in Parliament",
           "firstSeen": "2026-12-04T09:00:10.000Z",
           "lastSeen": "2026-12-04T09:31:37.000Z"
+        },
+        {
+          "headline": "Toronto's bid to host defence bank includes $1-billion deal sweetener from province.",
+          "url": "https://www.thestar.com/news/ontario/toronto-s-bid-to-host-defence-bank-includes-1-billion-deal-sweetener-from-province/article_c1760add-1d9c-50fa-8bbf-10a69ea27cf8.html",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Toronto Star",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "Defence and foreign policy",
+          "firstSeen": "2026-12-03T22:26:58.000Z",
+          "lastSeen": "2026-12-03T22:26:58.000Z"
         }
       ],
       "breaking": [],
