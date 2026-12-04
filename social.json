@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T21:29:57.753Z",
+  "generatedAt": "2026-12-04T21:40:03.242Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 489,
-      "posts": 760,
+      "stories": 493,
+      "posts": 765,
       "confirmed": 41,
       "disputed": 0,
-      "newStories": 119,
+      "newStories": 123,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -173,11 +173,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 376,
-      "posts": 562,
+      "stories": 384,
+      "posts": 567,
       "confirmed": 27,
       "disputed": 0,
-      "newStories": 106,
+      "newStories": 108,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -237,24 +237,6 @@
           "lastSeen": "2026-12-04T13:37:20.000Z"
         },
         {
-          "headline": "EU to hold call with Witkoff and Kushner on Ukraine peace talks",
-          "url": "https://bsky.app/profile/politico.eu/post/3n3txuab42p2h",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "POLITICO Europe",
-            "Ukrinform",
-            "Meduza",
-            "Ukrainska Pravda",
-            "WarFront Witness"
-          ],
-          "outletCount": 5,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-03T23:29:00.000Z",
-          "lastSeen": "2026-12-04T14:11:38.644Z"
-        },
-        {
           "headline": "Estonia warns NATO would block Russia’s access to the Baltic Sea if Moscow attacks an EU or NATO member — Meduza",
           "url": "https://bsky.app/profile/meduza.io/post/3n3uoj3yfw42s",
           "page": "https://inthelooplive.com/story/ucrhjmul/",
@@ -307,21 +289,38 @@
           "lastSeen": "2026-12-04T17:30:17.779Z"
         },
         {
-          "headline": "European Commission transferred 1.79 bln euro to Kiev for missiles, drones.",
-          "url": "https://tass.com/world/2229695",
-          "page": "https://inthelooplive.com/story/7yc8id6s/",
+          "headline": "Witkoff, Kushner discuss ending Ukraine war with UK, French, German representatives.",
+          "url": "https://www.ukrinform.net/rubric-polytics/4191610-witkoff-kushner-discuss-ending-ukraine-war-with-uk-french-german-representatives.html",
+          "page": "https://inthelooplive.com/story/lu5y755d/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrinform",
+            "Meduza",
+            "Ukrainska Pravda",
+            "WarFront Witness"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-03T23:29:00.000Z",
+          "lastSeen": "2026-12-04T10:03:32.454Z"
+        },
+        {
+          "headline": "US allows Patriot missile deliveries to Ukraine — NATO secretary general’s chief of staff.",
+          "url": "https://tass.com/world/2229507",
+          "page": "https://inthelooplive.com/story/kypumrg4/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "TASS",
-            "Anadolu Agency",
+            "Ukrinform",
             "Ukrainska Pravda",
             "DD Geopolitics"
           ],
           "outletCount": 4,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T11:49:00.000Z",
-          "lastSeen": "2026-12-04T12:57:34.000Z"
+          "firstSeen": "2026-12-04T03:37:00.000Z",
+          "lastSeen": "2026-12-04T09:41:49.000Z"
         }
       ],
       "breaking": [],
@@ -332,11 +331,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 49,
-      "posts": 63,
+      "stories": 50,
+      "posts": 64,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 13,
+      "newStories": 14,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -370,6 +369,22 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T08:00:12.000Z",
           "lastSeen": "2026-12-04T20:45:43.000Z"
+        },
+        {
+          "headline": "Trump again hints at possibility of meeting N.",
+          "url": "https://www.koreatimes.co.kr/world/20261205/trump-again-hints-at-possibility-of-meeting-n-korean-leader?utm_source=rss",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Korea Times",
+            "The Korea Herald",
+            "CNA"
+          ],
+          "outletCount": 3,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-03T22:00:00.000Z",
+          "lastSeen": "2026-12-04T16:47:02.000Z"
         },
         {
           "headline": "Nvidia controversy complicates US-China relations",
@@ -417,21 +432,6 @@
           "lastSeen": "2026-12-04T17:02:03.000Z"
         },
         {
-          "headline": "N. Korean leader returns home after state visit to China: KCNA.",
-          "url": "https://www.koreaherald.com/article/10958988",
-          "page": "https://inthelooplive.com/story/kkgsorn2/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Korea Herald",
-            "CNA"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-03T22:00:00.000Z",
-          "lastSeen": "2026-12-04T01:05:03.000Z"
-        },
-        {
           "headline": "Southeast Asia Is Stuck in the G-2.",
           "url": "https://www.foreignaffairs.com/southeast-asia/southeast-asia-stuck-g-2",
           "page": "https://inthelooplive.com/story/cy6ywkxi/",
@@ -471,10 +471,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 391,
-      "posts": 604,
-      "confirmed": 48,
+      "posts": 601,
+      "confirmed": 47,
       "disputed": 0,
-      "newStories": 108,
+      "newStories": 106,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -504,8 +504,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "NBC News",
-            "States Newsroom",
             "Politico",
+            "States Newsroom",
             "USA Today",
             "NPR",
             "CNA"
@@ -573,42 +573,23 @@
           "lastSeen": "2026-12-04T20:58:04.000Z"
         },
         {
-          "headline": "Philippine Vice President Sara Duterte took the stand in her impeachment trial, calling the process ‘politicized’ and promising to refute allegations that she accumulated unexplai…",
-          "url": "https://bsky.app/profile/reuters.com/post/3n3th7vhppc2w",
+          "headline": "Philippine VP Duterte blasts ‘persecution’ at impeachment trial.",
+          "url": "https://www.aljazeera.com/news/2026/12/4/philippine-vp-duterte-blasts-persecution-at-impeachment-trial?traffic_source=rss",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Reuters",
             "Al Jazeera",
             "Anadolu Agency",
             "Gulf News",
             "CNA",
+            "Reuters",
             "South China Morning Post"
           ],
           "outletCount": 7,
           "place": "Hearings and investigations",
           "firstSeen": "2026-12-04T03:19:02.000Z",
           "lastSeen": "2026-12-04T12:30:04.305Z"
-        },
-        {
-          "headline": "Trump signs 63 pardons and commutations, including for drug charges and Clean Air Act violations",
-          "url": "https://bsky.app/profile/apnews.com/post/3n3u5wmywnh25",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Associated Press",
-            "PBS",
-            "Bloomberg",
-            "Al Jazeera",
-            "NBC News",
-            "Washington Examiner"
-          ],
-          "outletCount": 6,
-          "place": "White House",
-          "firstSeen": "2026-12-03T21:33:57.000Z",
-          "lastSeen": "2026-12-04T16:19:39.000Z"
         },
         {
           "headline": "Trump Fumes Over Whether He Really Has to Sign Epstein Files Bill",
@@ -628,6 +609,24 @@
           "place": "Congress",
           "firstSeen": "2026-12-04T14:32:42.000Z",
           "lastSeen": "2026-12-04T17:20:29.000Z"
+        },
+        {
+          "headline": "Princeton student ordered released from ICE custody",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3smhjyu2e2z",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "Guardian",
+            "The Hill",
+            "Anadolu Agency",
+            "CBS News"
+          ],
+          "outletCount": 5,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-04T00:57:00.000Z",
+          "lastSeen": "2026-12-04T19:25:01.000Z"
         }
       ],
       "breaking": [],
@@ -659,7 +658,7 @@
         {
           "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
           "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
-          "outlets": 8,
+          "outlets": 7,
           "names": [
             "The Hill",
             "Japan Today",
@@ -675,11 +674,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 139,
-      "posts": 164,
+      "stories": 142,
+      "posts": 166,
       "confirmed": 11,
       "disputed": 0,
-      "newStories": 64,
+      "newStories": 66,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -692,12 +691,11 @@
             "Anadolu Agency",
             "Japan Times",
             "CTV News",
-            "South China Morning Post",
-            "BBC"
+            "South China Morning Post"
           ],
-          "outletCount": 5,
+          "outletCount": 4,
           "place": "PM and cabinet",
-          "firstSeen": "2026-12-03T22:01:10.000Z",
+          "firstSeen": "2026-12-03T23:40:51.000Z",
           "lastSeen": "2026-12-04T10:45:59.000Z"
         },
         {
