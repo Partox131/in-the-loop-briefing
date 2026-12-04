@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T23:06:37.482Z",
+  "generatedAt": "2026-12-04T23:22:11.500Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,30 +9,30 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 490,
-      "posts": 763,
-      "confirmed": 40,
+      "posts": 774,
+      "confirmed": 42,
       "disputed": 0,
-      "newStories": 98,
+      "newStories": 94,
       "busiestPlace": "Lebanon",
       "top": [
         {
-          "headline": "Iran’s Revolutionary Guard says oil tanker explodes east of Strait of Hormuz.",
-          "url": "https://www.aa.com.tr/en/us-israel-iran-war/iran-s-revolutionary-guard-says-oil-tanker-explodes-east-of-strait-of-hormuz/4148437",
+          "headline": "Explosion occurs on tanker while transshipping oil in Strait of Hormuz — IRGC.",
+          "url": "https://tass.com/world/2229979",
           "page": "https://inthelooplive.com/story/x06xiti4/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
+            "TASS",
             "Anadolu Agency",
             "Press TV",
             "Arab News",
-            "TASS",
             "The National",
             "Mehr News"
           ],
           "outletCount": 16,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T00:00:00.000Z",
-          "lastSeen": "2026-12-04T20:44:37.000Z"
+          "lastSeen": "2026-12-04T20:52:41.000Z"
         },
         {
           "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
@@ -54,23 +54,23 @@
           "lastSeen": "2026-12-04T22:26:01.000Z"
         },
         {
-          "headline": "Syria buries four army officers killed in Saudi training accident as allies offer condolences.",
-          "url": "https://www.arabnews.com/middle-east/syria-buries-four-army-officers-killed-in-saudi-training-accident-as-allies-offer-condolences-3015284",
+          "headline": "A U.S. F-16 fighter jet went down near the Strait of Hormuz and the pilot was rescued by an American drone boat.",
+          "url": "https://bsky.app/profile/wsj.com/post/3n3uvh3o6zc27",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Arab News",
-            "Al Jazeera",
-            "The New Arab",
-            "The Cradle",
-            "Anadolu Agency",
-            "Press TV"
+            "Wall Street Journal",
+            "New York Post",
+            "Washington Post",
+            "CNN",
+            "WarFront Witness",
+            "Clash Report"
           ],
-          "outletCount": 10,
-          "place": "Syria",
-          "firstSeen": "2026-12-03T23:36:01.000Z",
-          "lastSeen": "2026-12-04T21:57:48.000Z"
+          "outletCount": 9,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T23:01:10.005Z",
+          "lastSeen": "2026-12-04T23:21:38.046Z"
         },
         {
           "headline": "Rezaei: Strait of Hormuz to remain closed until Iran's conditions are fully met.",
@@ -111,6 +111,25 @@
           "lastSeen": "2026-12-04T15:50:40.000Z"
         },
         {
+          "headline": "Bodies of Syrian officers killed in Saudi Arabia return to Damascus.",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/4/4-12-clip-syrian-officers-killed-saudi-naval-base-bodies-return?traffic_source=rss",
+          "page": "https://inthelooplive.com/story/bgv93qa5/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "The New Arab",
+            "The Cradle",
+            "Anadolu Agency",
+            "Press TV",
+            "Abu Ali Express"
+          ],
+          "outletCount": 7,
+          "place": "Syria",
+          "firstSeen": "2026-12-03T23:36:01.000Z",
+          "lastSeen": "2026-12-04T12:27:00.000Z"
+        },
+        {
           "headline": "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM.",
           "url": "https://www.aa.com.tr/en/middle-east/us-forces-destroy-2nd-iranian-mine-laying-sea-drone-in-strait-of-hormuz-says-centcom/4148315",
           "page": "https://inthelooplive.com/story/z8d1ske2/",
@@ -146,27 +165,34 @@
           "place": "Syria",
           "firstSeen": "2026-12-04T13:07:41.000Z",
           "lastSeen": "2026-12-04T17:37:57.000Z"
-        },
-        {
-          "headline": "BREAKING | Lebanese Army Intelligence has begun making arrests targeting protesters in front of the Grand Serail in Beirut.",
-          "url": "https://t.me/thecradlemedia/71949",
-          "page": "https://inthelooplive.com/story/o7vezbet/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The Cradle",
-            "Naharnet",
-            "WarFront Witness",
-            "OSINT Live"
-          ],
-          "outletCount": 4,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-04T10:10:39.000Z",
-          "lastSeen": "2026-12-04T18:08:35.000Z"
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "A U.S. F-16 fighter jet went down near the Strait of Hormuz and the pilot was rescued by an American drone boat.",
+          "url": "https://bsky.app/profile/wsj.com/post/3n3uvh3o6zc27",
+          "outlets": 4,
+          "names": [
+            "Wall Street Journal",
+            "New York Post",
+            "CNN"
+          ],
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T23:01:10.005Z"
+        },
+        {
+          "headline": "Qatari emir, US president discuss regional tensions, maritime navigation, Gaza in call.",
+          "url": "https://www.aa.com.tr/en/middle-east/qatari-emir-us-president-discuss-regional-tensions-maritime-navigation-gaza-in-call/4148507",
+          "outlets": 4,
+          "names": [
+            "Middle East Eye",
+            "Al-Monitor"
+          ],
+          "place": "Gaza",
+          "firstSeen": "2026-12-04T20:46:41.000Z"
+        }
+      ]
     },
     {
       "id": "eastern-europe",
@@ -174,10 +200,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 375,
-      "posts": 562,
+      "posts": 561,
       "confirmed": 27,
       "disputed": 0,
-      "newStories": 88,
+      "newStories": 82,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -273,24 +299,6 @@
           "lastSeen": "2026-12-04T14:11:38.644Z"
         },
         {
-          "headline": "Rubio tells European diplomats Russia not ‘serious’ about ending war: WSJ",
-          "url": "https://bsky.app/profile/semafor.com/post/3n3ssgwalky2x",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Semafor",
-            "Korea Times",
-            "Arab News",
-            "Alsaa Live News",
-            "Jerusalem Post"
-          ],
-          "outletCount": 5,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-03T23:22:03.000Z",
-          "lastSeen": "2026-12-04T14:30:03.000Z"
-        },
-        {
           "headline": "Trump says it's up to Poland whether to shoot down Russian missiles",
           "url": "https://bsky.app/profile/euronews.com/post/3n3uocydhzc2p",
           "page": "https://inthelooplive.com/story/9gov6qzs/",
@@ -323,6 +331,23 @@
           "place": "Nordics",
           "firstSeen": "2026-12-04T08:56:00.000Z",
           "lastSeen": "2026-12-04T17:30:17.779Z"
+        },
+        {
+          "headline": "Drones Attack Temryuk Port, From Which Russia Ships Cargo to Occupied Crimea.",
+          "url": "https://militarnyi.com/en/news/drones-attack-temryuk-port-from-which-russia-ships-cargo-to-occupied-crimea/?utm_source=rss&utm_medium=rss&utm_campaign=drones-attack-temryuk-port-from-which-russia-ships-cargo-to-occupied-crimea",
+          "page": "https://inthelooplive.com/story/wce4rrwl/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Militarnyi",
+            "Ukrinform",
+            "Ukrainska Pravda",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Black Sea and Crimea",
+          "firstSeen": "2026-12-04T05:10:00.000Z",
+          "lastSeen": "2026-12-04T21:43:43.000Z"
         }
       ],
       "breaking": [],
@@ -473,11 +498,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 377,
-      "posts": 587,
+      "stories": 375,
+      "posts": 584,
       "confirmed": 43,
       "disputed": 0,
-      "newStories": 109,
+      "newStories": 107,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -491,8 +516,8 @@
             "USA Today",
             "Associated Press",
             "Bloomberg",
-            "CNN",
-            "Financial Times"
+            "Financial Times",
+            "NBC News"
           ],
           "outletCount": 26,
           "place": "Supreme Court",
@@ -666,11 +691,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 148,
-      "posts": 167,
+      "stories": 146,
+      "posts": 165,
       "confirmed": 10,
       "disputed": 0,
-      "newStories": 71,
+      "newStories": 70,
       "busiestPlace": "Elections and polls",
       "top": [
         {
