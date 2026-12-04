@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T23:37:56.180Z",
+  "generatedAt": "2026-12-04T23:53:15.954Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,31 +8,31 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 501,
-      "posts": 787,
+      "stories": 498,
+      "posts": 792,
       "confirmed": 42,
       "disputed": 0,
-      "newStories": 94,
+      "newStories": 88,
       "busiestPlace": "Lebanon",
       "top": [
         {
-          "headline": "A US F-16 fighter jet went down near the Strait of Hormuz on Friday and the US military conducted a successful operation to rescue the pilot, two sources familiar with the matter …",
-          "url": "https://bsky.app/profile/cnn.com/post/3n3uwgh7iib23",
-          "page": "https://inthelooplive.com/story/cec0htkr/",
+          "headline": "F-16 goes down over Strait of Hormuz, pilot rescued by U.S.",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n3uxabhwtc2h",
+          "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "NBC News",
             "CNN",
             "Wall Street Journal",
             "Washington Post",
             "New York Post",
-            "NBC News",
-            "Arab News"
+            "Middle East Eye"
           ],
-          "outletCount": 17,
+          "outletCount": 19,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T18:02:34.000Z",
-          "lastSeen": "2026-12-04T23:33:08.000Z"
+          "lastSeen": "2026-12-04T23:48:39.302Z"
         },
         {
           "headline": "Iran’s Revolutionary Guard says oil tanker explodes east of Strait of Hormuz.",
@@ -166,13 +166,13 @@
       "breaking": [],
       "hot": [
         {
-          "headline": "A US F-16 fighter jet went down near the Strait of Hormuz on Friday and the US military conducted a successful operation to rescue the pilot, two sources familiar with the matter …",
-          "url": "https://bsky.app/profile/cnn.com/post/3n3uwgh7iib23",
-          "outlets": 6,
+          "headline": "F-16 goes down over Strait of Hormuz, pilot rescued by U.S.",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n3uxabhwtc2h",
+          "outlets": 8,
           "names": [
+            "NBC News",
             "CNN",
-            "Wall Street Journal",
-            "New York Post"
+            "Wall Street Journal"
           ],
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T18:02:34.000Z"
@@ -195,11 +195,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 375,
-      "posts": 562,
-      "confirmed": 27,
+      "stories": 374,
+      "posts": 556,
+      "confirmed": 26,
       "disputed": 0,
-      "newStories": 80,
+      "newStories": 74,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -277,23 +277,6 @@
           "lastSeen": "2026-12-04T13:37:20.000Z"
         },
         {
-          "headline": "Trump says it's up to Poland whether to shoot down Russian missiles",
-          "url": "https://bsky.app/profile/euronews.com/post/3n3uocydhzc2p",
-          "page": "https://inthelooplive.com/story/9gov6qzs/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Euronews",
-            "Ukrainska Pravda",
-            "Kyiv Independent",
-            "OSINT Live"
-          ],
-          "outletCount": 4,
-          "place": "Poland",
-          "firstSeen": "2026-12-03T23:39:09.000Z",
-          "lastSeen": "2026-12-04T20:53:29.000Z"
-        },
-        {
           "headline": "Russia expands military infrastructure near the borders with Finland and Norway, with signs of construction at five sites — Meduza",
           "url": "https://bsky.app/profile/meduza.io/post/3n3ucxhedwp2z",
           "page": "https://inthelooplive.com/story/rdgml59r/",
@@ -343,6 +326,23 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T11:34:30.000Z",
           "lastSeen": "2026-12-04T21:48:50.000Z"
+        },
+        {
+          "headline": "US allows Patriot missile deliveries to Ukraine — NATO secretary general’s chief of staff.",
+          "url": "https://tass.com/world/2229507",
+          "page": "https://inthelooplive.com/story/kypumrg4/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "TASS",
+            "Ukrinform",
+            "Ukrainska Pravda",
+            "DD Geopolitics"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T03:37:00.000Z",
+          "lastSeen": "2026-12-04T09:41:49.000Z"
         }
       ],
       "breaking": [],
@@ -353,8 +353,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 46,
-      "posts": 62,
+      "stories": 47,
+      "posts": 61,
       "confirmed": 5,
       "disputed": 0,
       "newStories": 9,
@@ -378,22 +378,6 @@
           "lastSeen": "2026-12-04T22:43:00.000Z"
         },
         {
-          "headline": "Trump again hints at possibility of meeting N.",
-          "url": "https://www.koreatimes.co.kr/world/20261205/trump-again-hints-at-possibility-of-meeting-n-korean-leader?utm_source=rss",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Korea Times",
-            "The Korea Herald",
-            "The Diplomat"
-          ],
-          "outletCount": 3,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-03T23:42:02.000Z",
-          "lastSeen": "2026-12-04T19:28:03.056Z"
-        },
-        {
           "headline": "NEW: The People’s Liberation Army (PLA) announced on Dec 2 that the Eastern Theater Command conducted a combat readiness patrol in the East China Sea in response to Japan’s “illeg…",
           "url": "https://bsky.app/profile/thestudyofwar.bsky.social/post/3n3ugc4zfnl2x",
           "page": null,
@@ -410,14 +394,14 @@
           "lastSeen": "2026-12-04T20:45:43.000Z"
         },
         {
-          "headline": "Nvidia controversy complicates US-China relations",
-          "url": "https://bsky.app/profile/semafor.com/post/3n3u6emszkz2u",
+          "headline": "Beijing opposes politicizing trade, technology issues after Nvidia CEO says China poses threat to US national security.",
+          "url": "https://www.aa.com.tr/en/asia-pacific/beijing-opposes-politicizing-trade-technology-issues-after-nvidia-ceo-says-china-poses-threat-to-us-national-security/4147931",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Semafor",
-            "Anadolu Agency"
+            "Anadolu Agency",
+            "Semafor"
           ],
           "outletCount": 2,
           "place": "Beijing and US–China",
@@ -453,6 +437,21 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T02:41:25.000Z",
           "lastSeen": "2026-12-04T17:02:03.000Z"
+        },
+        {
+          "headline": "Trump again hints at possibility of meeting N.",
+          "url": "https://www.koreatimes.co.kr/world/20261205/trump-again-hints-at-possibility-of-meeting-n-korean-leader?utm_source=rss",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Korea Times",
+            "The Korea Herald"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-04T01:05:03.000Z",
+          "lastSeen": "2026-12-04T16:47:02.000Z"
         },
         {
           "headline": "Southeast Asia Is Stuck in the G-2.",
@@ -493,26 +492,26 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 371,
-      "posts": 581,
-      "confirmed": 43,
+      "stories": 369,
+      "posts": 575,
+      "confirmed": 41,
       "disputed": 0,
-      "newStories": 107,
+      "newStories": 104,
       "busiestPlace": "Congress",
       "top": [
         {
-          "headline": "US Supreme Court clears way for Fort Hood shooter's execution",
-          "url": "https://bsky.app/profile/reuters.com/post/3n3utgrdfce2b",
+          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Reuters",
             "USA Today",
+            "Reuters",
             "Associated Press",
+            "The Nation",
             "Financial Times",
-            "Bloomberg",
-            "CNN"
+            "Bloomberg"
           ],
           "outletCount": 28,
           "place": "Supreme Court",
@@ -539,6 +538,25 @@
           "lastSeen": "2026-12-04T21:46:49.000Z"
         },
         {
+          "headline": "Judge allows Kennedy Center to close for renovations",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3us2wae242p",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "USA Today",
+            "Associated Press",
+            "CNN",
+            "Washington Post",
+            "NBC News",
+            "CNA"
+          ],
+          "outletCount": 11,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-04T17:14:04.000Z",
+          "lastSeen": "2026-12-04T23:34:34.000Z"
+        },
+        {
           "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
           "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
           "page": null,
@@ -558,25 +576,6 @@
           "lastSeen": "2026-12-04T20:58:15.000Z"
         },
         {
-          "headline": "Judge allows Kennedy Center to close for renovations",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3us2wae242p",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "USA Today",
-            "Associated Press",
-            "CNN",
-            "Washington Post",
-            "NBC News",
-            "Japan Today"
-          ],
-          "outletCount": 10,
-          "place": "Rulings on the administration",
-          "firstSeen": "2026-12-04T17:14:04.000Z",
-          "lastSeen": "2026-12-04T22:00:40.000Z"
-        },
-        {
           "headline": "Second federal judge blocks Trump's proposed arch, adding another barrier to the contentious project",
           "url": "https://bsky.app/profile/apnews.com/post/3n3t6piy74d2h",
           "page": null,
@@ -594,25 +593,6 @@
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T06:41:36.000Z",
           "lastSeen": "2026-12-04T20:58:04.000Z"
-        },
-        {
-          "headline": "Philippine VP Duterte blasts ‘persecution’ at impeachment trial.",
-          "url": "https://www.aljazeera.com/news/2026/12/4/philippine-vp-duterte-blasts-persecution-at-impeachment-trial?traffic_source=rss",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Anadolu Agency",
-            "Gulf News",
-            "CNA",
-            "Associated Press",
-            "South China Morning Post"
-          ],
-          "outletCount": 7,
-          "place": "Hearings and investigations",
-          "firstSeen": "2026-12-04T03:19:02.000Z",
-          "lastSeen": "2026-12-04T12:30:04.305Z"
         },
         {
           "headline": "Princeton student ordered released from ICE custody",
@@ -651,17 +631,36 @@
           "place": "Congress",
           "firstSeen": "2026-12-04T14:32:42.000Z",
           "lastSeen": "2026-12-04T21:31:20.000Z"
+        },
+        {
+          "headline": "Philippine VP Duterte blasts ‘persecution’ at impeachment trial.",
+          "url": "https://www.aljazeera.com/news/2026/12/4/philippine-vp-duterte-blasts-persecution-at-impeachment-trial?traffic_source=rss",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Anadolu Agency",
+            "Gulf News",
+            "CNA",
+            "Associated Press",
+            "South China Morning Post"
+          ],
+          "outletCount": 6,
+          "place": "Hearings and investigations",
+          "firstSeen": "2026-12-04T03:19:02.000Z",
+          "lastSeen": "2026-12-04T12:30:04.305Z"
         }
       ],
       "breaking": [],
       "hot": [
         {
-          "headline": "US Supreme Court clears way for Fort Hood shooter's execution",
-          "url": "https://bsky.app/profile/reuters.com/post/3n3utgrdfce2b",
+          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
           "outlets": 24,
           "names": [
-            "Reuters",
             "USA Today",
+            "Reuters",
             "Associated Press"
           ],
           "place": "Supreme Court",
@@ -670,7 +669,7 @@
         {
           "headline": "Judge allows Kennedy Center to close for renovations",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3us2wae242p",
-          "outlets": 7,
+          "outlets": 5,
           "names": [
             "USA Today",
             "Associated Press",
@@ -686,30 +685,13 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 147,
-      "posts": 166,
-      "confirmed": 10,
+      "stories": 146,
+      "posts": 161,
+      "confirmed": 9,
       "disputed": 0,
       "newStories": 67,
       "busiestPlace": "Elections and polls",
       "top": [
-        {
-          "headline": "Canada will not meet 2030 climate targets, prime minister says.",
-          "url": "https://www.aa.com.tr/en/americas/canada-will-not-meet-2030-climate-targets-prime-minister-says/4147761",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Anadolu Agency",
-            "Japan Times",
-            "CTV News",
-            "South China Morning Post"
-          ],
-          "outletCount": 4,
-          "place": "PM and cabinet",
-          "firstSeen": "2026-12-03T23:40:51.000Z",
-          "lastSeen": "2026-12-04T10:45:59.000Z"
-        },
         {
           "headline": "Poilievre wrapping Washington trip after meeting with U.S.",
           "url": "https://www.ctvnews.ca/politics/article/poilievre-wrapping-washington-trip-after-meeting-with-us-lawmakers/",
@@ -815,6 +797,21 @@
           "place": "Bills in Parliament",
           "firstSeen": "2026-12-04T09:00:10.000Z",
           "lastSeen": "2026-12-04T09:31:37.000Z"
+        },
+        {
+          "headline": "Carney unveils new climate plan, says Canada to miss emissions targets.",
+          "url": "https://www.japantimes.co.jp/environment/2026/12/04/climate-change/carney-canada-emissions-target/",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Japan Times",
+            "CTV News"
+          ],
+          "outletCount": 2,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-04T01:09:53.000Z",
+          "lastSeen": "2026-12-04T01:31:00.000Z"
         }
       ],
       "breaking": [],
