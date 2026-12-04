@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T21:40:03.242Z",
+  "generatedAt": "2026-12-04T21:55:40.157Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,10 +9,10 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 493,
-      "posts": 765,
+      "posts": 766,
       "confirmed": 41,
       "disputed": 0,
-      "newStories": 123,
+      "newStories": 121,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -173,11 +173,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 384,
+      "stories": 381,
       "posts": 567,
-      "confirmed": 27,
+      "confirmed": 29,
       "disputed": 0,
-      "newStories": 108,
+      "newStories": 106,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -207,16 +207,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Semafor",
+            "New York Post",
             "Korea Times",
             "Arab News",
             "Meduza",
-            "Alsaa Live News",
-            "Jerusalem Post"
+            "Alsaa Live News"
           ],
-          "outletCount": 6,
+          "outletCount": 7,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-03T21:47:10.000Z",
-          "lastSeen": "2026-12-04T14:30:03.000Z"
+          "firstSeen": "2026-12-03T21:57:00.744Z",
+          "lastSeen": "2026-12-04T14:38:52.000Z"
         },
         {
           "headline": "Ukrainian drones hit a military plant in the Nizhny Novgorod region and a port in the Krasnodar region — Meduza",
@@ -306,21 +306,21 @@
           "lastSeen": "2026-12-04T10:03:32.454Z"
         },
         {
-          "headline": "US allows Patriot missile deliveries to Ukraine — NATO secretary general’s chief of staff.",
-          "url": "https://tass.com/world/2229507",
-          "page": "https://inthelooplive.com/story/kypumrg4/",
+          "headline": "Is Russia creeping back into international sports competitions?",
+          "url": "https://bsky.app/profile/euronews.com/post/3n3urg27bas27",
+          "page": "https://inthelooplive.com/story/d307myck/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "TASS",
+            "Euronews",
             "Ukrinform",
-            "Ukrainska Pravda",
-            "DD Geopolitics"
+            "The Moscow Times",
+            "TASS"
           ],
           "outletCount": 4,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T03:37:00.000Z",
-          "lastSeen": "2026-12-04T09:41:49.000Z"
+          "firstSeen": "2026-12-04T11:34:30.000Z",
+          "lastSeen": "2026-12-04T21:48:50.000Z"
         }
       ],
       "breaking": [],
@@ -470,11 +470,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 391,
-      "posts": 601,
-      "confirmed": 47,
+      "stories": 384,
+      "posts": 593,
+      "confirmed": 48,
       "disputed": 0,
-      "newStories": 106,
+      "newStories": 104,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -486,15 +486,15 @@
           "outlets": [
             "USA Today",
             "Bloomberg",
-            "Financial Times",
             "Associated Press",
+            "Financial Times",
             "CNN",
             "Guardian"
           ],
           "outletCount": 26,
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T08:31:29.000Z",
-          "lastSeen": "2026-12-04T21:20:50.947Z"
+          "lastSeen": "2026-12-04T21:30:28.000Z"
         },
         {
           "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
@@ -582,8 +582,8 @@
             "Al Jazeera",
             "Anadolu Agency",
             "Gulf News",
-            "CNA",
             "Reuters",
+            "CNA",
             "South China Morning Post"
           ],
           "outletCount": 7,
@@ -638,7 +638,7 @@
           "names": [
             "USA Today",
             "Bloomberg",
-            "Financial Times"
+            "Associated Press"
           ],
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T08:31:29.000Z"
@@ -674,8 +674,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 142,
-      "posts": 166,
+      "stories": 140,
+      "posts": 162,
       "confirmed": 11,
       "disputed": 0,
       "newStories": 66,
