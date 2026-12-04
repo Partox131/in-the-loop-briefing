@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:22:56.504Z",
+  "generatedAt": "2026-12-04T22:35:46.659Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -12,7 +12,7 @@
       "posts": 769,
       "confirmed": 40,
       "disputed": 0,
-      "newStories": 113,
+      "newStories": 110,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -173,11 +173,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 376,
-      "posts": 564,
-      "confirmed": 29,
+      "stories": 373,
+      "posts": 562,
+      "confirmed": 28,
       "disputed": 0,
-      "newStories": 98,
+      "newStories": 95,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -217,6 +217,24 @@
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-04T07:17:00.000Z",
           "lastSeen": "2026-12-04T21:26:00.000Z"
+        },
+        {
+          "headline": "Ukraine war latest: Operation Whale 'eliminates' 16,000 Russian troops, Ukraine says",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n3ul4zxhwk2b",
+          "page": "https://inthelooplive.com/story/bbwzcvlq/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Kyiv Post",
+            "Militarnyi",
+            "Ukrinform",
+            "OSINT Live"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T09:00:46.000Z",
+          "lastSeen": "2026-12-04T19:57:50.000Z"
         },
         {
           "headline": "Ukrainian drones hit a military plant in the Nizhny Novgorod region and a port in the Krasnodar region — Meduza",
@@ -305,23 +323,6 @@
           "place": "Nordics",
           "firstSeen": "2026-12-04T08:56:00.000Z",
           "lastSeen": "2026-12-04T17:30:17.779Z"
-        },
-        {
-          "headline": "Drones Attack Temryuk Port, From Which Russia Ships Cargo to Occupied Crimea.",
-          "url": "https://militarnyi.com/en/news/drones-attack-temryuk-port-from-which-russia-ships-cargo-to-occupied-crimea/?utm_source=rss&utm_medium=rss&utm_campaign=drones-attack-temryuk-port-from-which-russia-ships-cargo-to-occupied-crimea",
-          "page": "https://inthelooplive.com/story/wce4rrwl/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Militarnyi",
-            "Ukrinform",
-            "Ukrainska Pravda",
-            "OSINT Live"
-          ],
-          "outletCount": 4,
-          "place": "Black Sea and Crimea",
-          "firstSeen": "2026-12-04T05:10:00.000Z",
-          "lastSeen": "2026-12-04T21:43:43.000Z"
         }
       ],
       "breaking": [],
@@ -332,11 +333,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 47,
-      "posts": 63,
+      "stories": 46,
+      "posts": 62,
       "confirmed": 6,
       "disputed": 0,
-      "newStories": 11,
+      "newStories": 9,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -471,31 +472,31 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 382,
-      "posts": 593,
-      "confirmed": 43,
+      "stories": 384,
+      "posts": 596,
+      "confirmed": 44,
       "disputed": 0,
-      "newStories": 109,
+      "newStories": 114,
       "busiestPlace": "Congress",
       "top": [
         {
-          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
+          "headline": "US Supreme Court clears way for Fort Hood shooter's execution",
+          "url": "https://bsky.app/profile/reuters.com/post/3n3utgrdfce2b",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Reuters",
             "USA Today",
-            "Bloomberg",
             "Associated Press",
+            "Bloomberg",
             "CNN",
-            "Financial Times",
-            "Guardian"
+            "Financial Times"
           ],
           "outletCount": 26,
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T08:31:29.000Z",
-          "lastSeen": "2026-12-04T21:30:28.000Z"
+          "lastSeen": "2026-12-04T22:25:11.000Z"
         },
         {
           "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
@@ -543,8 +544,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "USA Today",
-            "CNN",
             "Associated Press",
+            "CNN",
             "Washington Post",
             "NBC News",
             "Japan Today"
@@ -564,8 +565,8 @@
             "Associated Press",
             "CNN",
             "Japan Today",
-            "Washington Examiner",
             "NBC News",
+            "Washington Examiner",
             "PBS"
           ],
           "outletCount": 9,
@@ -593,6 +594,25 @@
           "lastSeen": "2026-12-04T12:30:04.305Z"
         },
         {
+          "headline": "Princeton student ordered released from ICE custody",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3smhjyu2e2z",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "South China Morning Post",
+            "Washington Examiner",
+            "Guardian",
+            "The Hill",
+            "Anadolu Agency"
+          ],
+          "outletCount": 7,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-04T00:57:00.000Z",
+          "lastSeen": "2026-12-04T22:14:40.000Z"
+        },
+        {
           "headline": "Trump Fumes Over Whether He Really Has to Sign Epstein Files Bill",
           "url": "https://bsky.app/profile/newrepublic.com/post/3n3u64tjyl22s",
           "page": null,
@@ -610,36 +630,17 @@
           "place": "Congress",
           "firstSeen": "2026-12-04T14:32:42.000Z",
           "lastSeen": "2026-12-04T21:31:20.000Z"
-        },
-        {
-          "headline": "Princeton student ordered released from ICE custody",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3smhjyu2e2z",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Washington Post",
-            "Washington Examiner",
-            "Guardian",
-            "The Hill",
-            "Anadolu Agency",
-            "CBS News"
-          ],
-          "outletCount": 6,
-          "place": "Rulings on the administration",
-          "firstSeen": "2026-12-04T00:57:00.000Z",
-          "lastSeen": "2026-12-04T21:57:49.000Z"
         }
       ],
       "breaking": [],
       "hot": [
         {
-          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
+          "headline": "US Supreme Court clears way for Fort Hood shooter's execution",
+          "url": "https://bsky.app/profile/reuters.com/post/3n3utgrdfce2b",
           "outlets": 23,
           "names": [
+            "Reuters",
             "USA Today",
-            "Bloomberg",
             "Associated Press"
           ],
           "place": "Supreme Court",
@@ -651,8 +652,8 @@
           "outlets": 9,
           "names": [
             "USA Today",
-            "CNN",
-            "Associated Press"
+            "Associated Press",
+            "CNN"
           ],
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T17:14:04.000Z"
@@ -676,12 +677,12 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 146,
-      "posts": 166,
+      "stories": 148,
+      "posts": 167,
       "confirmed": 10,
       "disputed": 0,
-      "newStories": 73,
-      "busiestPlace": "PM and cabinet",
+      "newStories": 72,
+      "busiestPlace": "Elections and polls",
       "top": [
         {
           "headline": "Canada will not meet 2030 climate targets, prime minister says.",
@@ -730,6 +731,21 @@
           "place": "Elections and polls",
           "firstSeen": "2026-12-04T11:58:53.684Z",
           "lastSeen": "2026-12-04T20:14:36.459Z"
+        },
+        {
+          "headline": "Man charged under new hate crime law in attack on Muslim woman in Edmonton | Globalnews.ca",
+          "url": "https://bsky.app/profile/globalnews.ca/post/3n3utjne3jk2k",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Global News",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "Alberta",
+          "firstSeen": "2026-12-04T18:10:02.000Z",
+          "lastSeen": "2026-12-04T22:26:48.470Z"
         },
         {
           "headline": "Alberta NDP files lawsuit asking court to reject controversial new electoral map.",
@@ -790,21 +806,6 @@
           "place": "Bills in Parliament",
           "firstSeen": "2026-12-04T09:00:10.000Z",
           "lastSeen": "2026-12-04T09:31:37.000Z"
-        },
-        {
-          "headline": "Toronto's bid to host defence bank includes $1-billion deal sweetener from province.",
-          "url": "https://www.thestar.com/news/ontario/toronto-s-bid-to-host-defence-bank-includes-1-billion-deal-sweetener-from-province/article_c1760add-1d9c-50fa-8bbf-10a69ea27cf8.html",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Toronto Star",
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 2,
-          "place": "Defence and foreign policy",
-          "firstSeen": "2026-12-03T22:26:58.000Z",
-          "lastSeen": "2026-12-03T22:26:58.000Z"
         }
       ],
       "breaking": [],
