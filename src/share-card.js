@@ -129,7 +129,7 @@ const plural = (n, w) => `${n} ${n === 1 ? w : `${w}s`}`;
  * Telegram text never goes on the card (Telegram's terms; Amir, 2 Dec 2026):
  * a Telegram-led story is titled by its place.
  */
-export function cardModel({ story, lead, alert = null, now = new Date(), statusText = (s) => s, url = 'inthelooplive.com' }) {
+export function cardModel({ story, lead, alert = null, now = new Date(), statusText = (s) => s, url = 'inthelooplive.com', bio = false }) {
   const fromTelegram = Boolean(lead?.telegram);
   const headline = clean(String((!fromTelegram && (alert?.headline || lead?.headline)) || `What's happening in ${story.label}`).replace(/https?:\/\/\S+/g, ''));
   const chips = [];
@@ -151,7 +151,9 @@ export function cardModel({ story, lead, alert = null, now = new Date(), statusT
     headline,
     place: story.place && Number.isFinite(story.place.lon) ? { lon: story.place.lon, lat: story.place.lat, label: story.label } : null,
     rows,
-    url,
+    // An Instagram Story can't carry a link (Amir, 4 Dec 2026): it points to the profile's bio link, which opens this story.
+    url: bio ? 'Full story: link in bio' : url,
+    bio,
   };
 }
 
@@ -364,8 +366,8 @@ export function drawCard(ctx, m, { theme = 'light', view = null, project = null 
   ctx.font = `800 46px ${FONT.wordmark}`;
   ctx.fillStyle = t.ink;
   ctx.fillText('in the loop', PAD + 86, fy + 34);
-  ctx.font = `500 34px ${FONT.body}`;
-  ctx.fillStyle = t.muted;
+  ctx.font = `${m.bio ? 700 : 500} 34px ${FONT.body}`;
+  ctx.fillStyle = m.bio ? t.loop : t.muted;
   ctx.fillText(m.url, CARD.width - PAD - ctx.measureText(m.url).width, fy + 34);
   ctx.restore();
 }

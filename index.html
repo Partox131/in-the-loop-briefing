@@ -745,7 +745,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=2a63296200').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=2a01e079a2').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -1973,7 +1973,8 @@
   // Share card (Amir, 2 Dec 2026, second Inspora review): a 1080×1920 image of
   // a story (src/share-card.js), from the story panel's "Share card" button, and
   // for Studio, which loads this page hidden (?cards=1) and asks window.itlCards.
-  // `given` (the server's autopost, src/card-render.js): the alert it is posting, { kind, headline }.
+  // `given` (the server's autopost, src/card-render.js): the alert it is posting, { kind, headline, bio }
+  // (bio: an Instagram Story, which can't carry a link, so the footer says "Full story: link in bio").
   // With it, a place without a story of its own gives no card (Amir, 4 Dec 2026: a Story read
   // "What's happening in Rulings on the administration" with nothing else on it).
   function cardInputs(id, v = state.data, given = null) {
@@ -1988,7 +1989,7 @@
       const alert = [...(d.breaking || []), ...(d.hot || [])].find((b) => b.topicId === id || b.trail?.includes(id))
         || (given?.kind ? { kind: given.kind === 'hot' ? 'hot' : 'breaking', headline: given.headline } : null);
       const place = live.placeOf(id);
-      const model = state.api.card.cardModel({ story: { label: a.label, area: region?.label || (NAT ? SEG.label : ''), place }, lead: a.storylines[0], alert, statusText: storyStatus });
+      const model = state.api.card.cardModel({ story: { label: a.label, area: region?.label || (NAT ? SEG.label : ''), place }, lead: a.storylines[0], alert, statusText: storyStatus, bio: Boolean(given?.bio) });
       return { model, mapId: region?.map || mapOf(state.view) };
     }
     return null;
