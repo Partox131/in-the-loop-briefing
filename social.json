@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T21:55:40.157Z",
+  "generatedAt": "2026-12-04T22:11:17.978Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,8 +8,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 493,
-      "posts": 766,
+      "stories": 496,
+      "posts": 769,
       "confirmed": 41,
       "disputed": 0,
       "newStories": 121,
@@ -173,11 +173,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 381,
-      "posts": 567,
+      "stories": 378,
+      "posts": 563,
       "confirmed": 29,
       "disputed": 0,
-      "newStories": 106,
+      "newStories": 101,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -200,25 +200,6 @@
           "lastSeen": "2026-12-04T17:10:25.000Z"
         },
         {
-          "headline": "Rubio tells European diplomats Russia not ‘serious’ about ending war: WSJ",
-          "url": "https://bsky.app/profile/semafor.com/post/3n3ssgwalky2x",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Semafor",
-            "New York Post",
-            "Korea Times",
-            "Arab News",
-            "Meduza",
-            "Alsaa Live News"
-          ],
-          "outletCount": 7,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-03T21:57:00.744Z",
-          "lastSeen": "2026-12-04T14:38:52.000Z"
-        },
-        {
           "headline": "Ukrainian drones hit a military plant in the Nizhny Novgorod region and a port in the Krasnodar region — Meduza",
           "url": "https://bsky.app/profile/meduza.io/post/3n3tpkiqmvs2r",
           "page": "https://inthelooplive.com/story/y2b1yib4/",
@@ -237,6 +218,24 @@
           "lastSeen": "2026-12-04T13:37:20.000Z"
         },
         {
+          "headline": "EU to hold call with Witkoff and Kushner on Ukraine peace talks",
+          "url": "https://bsky.app/profile/politico.eu/post/3n3txuab42p2h",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "POLITICO Europe",
+            "Ukrinform",
+            "Meduza",
+            "Ukrainska Pravda",
+            "WarFront Witness"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-03T23:29:00.000Z",
+          "lastSeen": "2026-12-04T14:11:38.644Z"
+        },
+        {
           "headline": "Estonia warns NATO would block Russia’s access to the Baltic Sea if Moscow attacks an EU or NATO member — Meduza",
           "url": "https://bsky.app/profile/meduza.io/post/3n3uoj3yfw42s",
           "page": "https://inthelooplive.com/story/ucrhjmul/",
@@ -253,6 +252,24 @@
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-04T07:17:00.000Z",
           "lastSeen": "2026-12-04T20:57:01.107Z"
+        },
+        {
+          "headline": "Rubio tells European diplomats Russia not ‘serious’ about ending war: WSJ",
+          "url": "https://bsky.app/profile/semafor.com/post/3n3ssgwalky2x",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Semafor",
+            "Korea Times",
+            "Arab News",
+            "Alsaa Live News",
+            "Jerusalem Post"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-03T23:22:03.000Z",
+          "lastSeen": "2026-12-04T14:30:03.000Z"
         },
         {
           "headline": "Trump says it's up to Poland whether to shoot down Russian missiles",
@@ -289,38 +306,21 @@
           "lastSeen": "2026-12-04T17:30:17.779Z"
         },
         {
-          "headline": "Witkoff, Kushner discuss ending Ukraine war with UK, French, German representatives.",
-          "url": "https://www.ukrinform.net/rubric-polytics/4191610-witkoff-kushner-discuss-ending-ukraine-war-with-uk-french-german-representatives.html",
-          "page": "https://inthelooplive.com/story/lu5y755d/",
+          "headline": "Drones Attack Temryuk Port, From Which Russia Ships Cargo to Occupied Crimea.",
+          "url": "https://militarnyi.com/en/news/drones-attack-temryuk-port-from-which-russia-ships-cargo-to-occupied-crimea/?utm_source=rss&utm_medium=rss&utm_campaign=drones-attack-temryuk-port-from-which-russia-ships-cargo-to-occupied-crimea",
+          "page": "https://inthelooplive.com/story/wce4rrwl/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Militarnyi",
             "Ukrinform",
-            "Meduza",
             "Ukrainska Pravda",
-            "WarFront Witness"
+            "OSINT Live"
           ],
           "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-03T23:29:00.000Z",
-          "lastSeen": "2026-12-04T10:03:32.454Z"
-        },
-        {
-          "headline": "Is Russia creeping back into international sports competitions?",
-          "url": "https://bsky.app/profile/euronews.com/post/3n3urg27bas27",
-          "page": "https://inthelooplive.com/story/d307myck/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Euronews",
-            "Ukrinform",
-            "The Moscow Times",
-            "TASS"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T11:34:30.000Z",
-          "lastSeen": "2026-12-04T21:48:50.000Z"
+          "place": "Black Sea and Crimea",
+          "firstSeen": "2026-12-04T05:10:00.000Z",
+          "lastSeen": "2026-12-04T21:43:43.000Z"
         }
       ],
       "breaking": [],
@@ -331,13 +331,29 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 50,
-      "posts": 64,
-      "confirmed": 5,
+      "stories": 47,
+      "posts": 63,
+      "confirmed": 6,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 12,
       "busiestPlace": "Beijing and US–China",
       "top": [
+        {
+          "headline": "Trump again hints at possibility of meeting N.",
+          "url": "https://www.koreatimes.co.kr/world/20261205/trump-again-hints-at-possibility-of-meeting-n-korean-leader?utm_source=rss",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Korea Times",
+            "The Korea Herald",
+            "The Diplomat"
+          ],
+          "outletCount": 3,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-03T23:42:02.000Z",
+          "lastSeen": "2026-12-04T19:28:03.056Z"
+        },
         {
           "headline": "Watch live: Trump helps break ground on Arizona chip factory.",
           "url": "https://thehill.com/homenews/administration/6259996-watch-live-donald-trump-arizona-groundbreaking-semiconductor-factory/",
@@ -371,20 +387,19 @@
           "lastSeen": "2026-12-04T20:45:43.000Z"
         },
         {
-          "headline": "Trump again hints at possibility of meeting N.",
-          "url": "https://www.koreatimes.co.kr/world/20261205/trump-again-hints-at-possibility-of-meeting-n-korean-leader?utm_source=rss",
+          "headline": "Trump praises Lutnick amid Nvidia scrutiny.",
+          "url": "https://thehill.com/homenews/administration/6260419-trump-praises-lutnick-nvidia-export-controls/",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Korea Times",
-            "The Korea Herald",
-            "CNA"
+            "The Hill",
+            "PBS"
           ],
-          "outletCount": 3,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-03T22:00:00.000Z",
-          "lastSeen": "2026-12-04T16:47:02.000Z"
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-04T16:35:06.000Z",
+          "lastSeen": "2026-12-04T21:23:20.000Z"
         },
         {
           "headline": "Nvidia controversy complicates US-China relations",
@@ -445,21 +460,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T09:00:00.000Z",
           "lastSeen": "2026-12-04T11:46:12.464Z"
-        },
-        {
-          "headline": "Taiwan Votes: Reading the 2026 Taiwan Local Elections",
-          "url": "https://bsky.app/profile/csis.org/post/3n3uhyigx6m25",
-          "page": "https://inthelooplive.com/story/ozf6l1xz/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CSIS",
-            "The Diplomat"
-          ],
-          "outletCount": 2,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-04T17:25:01.404Z",
-          "lastSeen": "2026-12-04T19:00:21.615Z"
         }
       ],
       "breaking": [],
@@ -470,9 +470,9 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 384,
-      "posts": 593,
-      "confirmed": 48,
+      "stories": 381,
+      "posts": 591,
+      "confirmed": 44,
       "disputed": 0,
       "newStories": 104,
       "busiestPlace": "Congress",
@@ -485,10 +485,10 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "USA Today",
-            "Bloomberg",
             "Associated Press",
-            "Financial Times",
             "CNN",
+            "Bloomberg",
+            "Financial Times",
             "Guardian"
           ],
           "outletCount": 26,
@@ -504,8 +504,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "NBC News",
-            "Politico",
             "States Newsroom",
+            "Politico",
             "USA Today",
             "NPR",
             "CNA"
@@ -535,23 +535,23 @@
           "lastSeen": "2026-12-04T20:58:15.000Z"
         },
         {
-          "headline": "The Trump administration will be able to close the Kennedy Center for two years for renovations, a federal judge has said – an abrupt turn in the yearlong court battle over the fu…",
-          "url": "https://bsky.app/profile/cnn.com/post/3n3uea7ps3e2w",
+          "headline": "Judge allows Kennedy Center to close for renovations",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3us2wae242p",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "USA Today",
             "CNN",
             "Associated Press",
             "Washington Post",
             "NBC News",
-            "Japan Today",
-            "Washington Examiner"
+            "Japan Today"
           ],
-          "outletCount": 9,
+          "outletCount": 10,
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T17:14:04.000Z",
-          "lastSeen": "2026-12-04T20:57:51.000Z"
+          "lastSeen": "2026-12-04T22:00:40.000Z"
         },
         {
           "headline": "Second federal judge blocks Trump's proposed arch, adding another barrier to the contentious project",
@@ -599,16 +599,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "The New Republic",
+            "Guardian",
             "Washington Examiner",
             "Washington Post",
             "The Hill",
-            "The Cradle",
-            "DD Geopolitics"
+            "The Cradle"
           ],
-          "outletCount": 6,
+          "outletCount": 7,
           "place": "Congress",
           "firstSeen": "2026-12-04T14:32:42.000Z",
-          "lastSeen": "2026-12-04T17:20:29.000Z"
+          "lastSeen": "2026-12-04T21:31:20.000Z"
         },
         {
           "headline": "Princeton student ordered released from ICE custody",
@@ -637,20 +637,20 @@
           "outlets": 23,
           "names": [
             "USA Today",
-            "Bloomberg",
-            "Associated Press"
+            "Associated Press",
+            "CNN"
           ],
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T08:31:29.000Z"
         },
         {
-          "headline": "The Trump administration will be able to close the Kennedy Center for two years for renovations, a federal judge has said – an abrupt turn in the yearlong court battle over the fu…",
-          "url": "https://bsky.app/profile/cnn.com/post/3n3uea7ps3e2w",
-          "outlets": 8,
+          "headline": "Judge allows Kennedy Center to close for renovations",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3us2wae242p",
+          "outlets": 9,
           "names": [
+            "USA Today",
             "CNN",
-            "Associated Press",
-            "Washington Post"
+            "Associated Press"
           ],
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T17:14:04.000Z"
@@ -674,11 +674,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 140,
-      "posts": 162,
-      "confirmed": 11,
+      "stories": 143,
+      "posts": 163,
+      "confirmed": 10,
       "disputed": 0,
-      "newStories": 66,
+      "newStories": 69,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -706,12 +706,12 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "CTV News",
-            "Winnipeg Free Press",
-            "CPAC"
+            "Toronto Star",
+            "Winnipeg Free Press"
           ],
           "outletCount": 3,
           "place": "House of Commons",
-          "firstSeen": "2026-12-04T04:39:28.000Z",
+          "firstSeen": "2026-12-04T16:03:09.000Z",
           "lastSeen": "2026-12-04T20:08:50.000Z"
         },
         {
