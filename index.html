@@ -242,7 +242,7 @@
   .facts table { width: 100%; border-collapse: collapse; font-size: 14px; }
   .facts th, .facts td { text-align: left; padding: 4px 6px 4px 0; vertical-align: top; border-top: 1px solid var(--line); }
   .facts th { font-weight: 600; color: var(--muted); font-size: 12px; border-top: 0; }
-  .facts td.lv { white-space: nowrap; font-weight: 700; }
+  .facts td.lv { font-weight: 700; } /* may wrap: nowrap made the table wider than a phone and the sheet slid sideways (4 Dec 2026) */
   .facts td.lv.l4 { color: var(--disputed); }
   .facts td.lv.l3 { color: var(--hot, #c2410c); }
   .facts .chg { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--disputed) 10%, transparent); }
@@ -453,7 +453,7 @@
   .pshell .sheet.dragging { transition: none; }
   .pshell .grab { flex: none; display: flex; justify-content: center; align-items: center; min-height: 32px; padding: 12px 0; cursor: grab; touch-action: none; }
   .pshell .grab span { width: 42px; height: 5px; border-radius: 9px; background: var(--border); }
-  .pshell .sheetbody { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 max(16px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 14px; }
+  .pshell .sheetbody { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 0 max(16px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 14px; }
   .pshell .ptop { touch-action: none; }
   .pshell .ptop h1 { font-size: 22px; line-height: 1.12; }
   .pshell .phint { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
@@ -490,7 +490,7 @@
   .sdots { display: flex; justify-content: center; gap: 4px; margin-top: 5px; }
   .sdots i { width: 16px; height: 3px; border-radius: 2px; background: var(--line); }
   .sdots i.on { background: var(--ink); }
-  .spanel .sbody { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 22px 28px; padding-bottom: max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+  .spanel .sbody { flex: 1; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 18px 22px 28px; padding-bottom: max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
   .spanel h2 { margin: 2px 0 0; font: 650 26px/1.15 var(--display); }
   .spanel h3 { margin: 14px 0 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .spanel .about { margin: 0; color: var(--muted); }
