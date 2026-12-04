@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T19:25:10.268Z",
+  "generatedAt": "2026-12-04T19:30:17.919Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 513,
-      "posts": 789,
-      "confirmed": 39,
+      "stories": 506,
+      "posts": 786,
+      "confirmed": 40,
       "disputed": 0,
-      "newStories": 152,
+      "newStories": 150,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -111,6 +111,25 @@
           "lastSeen": "2026-12-04T15:41:18.000Z"
         },
         {
+          "headline": "US general says 500 troops could deploy to Gaza within 60 days.",
+          "url": "https://www.france24.com/en/video/20261204-us-general-says-500-troops-could-deploy-to-gaza-within-60-days",
+          "page": "https://inthelooplive.com/story/tg8rsc6u/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "France 24",
+            "The National",
+            "Japan Today",
+            "The New Arab",
+            "Middle East Monitor",
+            "Guardian"
+          ],
+          "outletCount": 7,
+          "place": "Gaza",
+          "firstSeen": "2026-12-03T20:04:33.347Z",
+          "lastSeen": "2026-12-04T12:40:46.000Z"
+        },
+        {
           "headline": "Third day of protests sweeps Beirut as anger mounts over government’s anti-Hezbollah move.",
           "url": "https://t.me/presstv/217397",
           "page": "https://inthelooplive.com/story/nehk1z3v/",
@@ -146,23 +165,6 @@
           "place": "Syria",
           "firstSeen": "2026-12-04T13:07:41.000Z",
           "lastSeen": "2026-12-04T17:37:57.000Z"
-        },
-        {
-          "headline": "Iranian president says Tehran welcomes US talks, wants peaceful resolution to months of fighting.",
-          "url": "https://www.foxnews.com/politics/iranian-president-says-tehran-welcomes-us-talks-wants-peaceful-resolution-months-fighting",
-          "page": "https://inthelooplive.com/story/nqtp059i/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Fox News",
-            "Korea Times",
-            "The New Arab",
-            "Al-Monitor"
-          ],
-          "outletCount": 4,
-          "place": "War in Iran",
-          "firstSeen": "2026-12-04T15:46:43.000Z",
-          "lastSeen": "2026-12-04T18:14:09.000Z"
         }
       ],
       "breaking": [],
@@ -184,11 +186,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 372,
+      "stories": 373,
       "posts": 568,
       "confirmed": 32,
       "disputed": 0,
-      "newStories": 114,
+      "newStories": 115,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -346,29 +348,13 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 46,
-      "posts": 59,
+      "stories": 47,
+      "posts": 60,
       "confirmed": 5,
       "disputed": 0,
       "newStories": 16,
       "busiestPlace": "Beijing and US–China",
       "top": [
-        {
-          "headline": "Trump again hints at possibility of meeting N.",
-          "url": "https://www.koreatimes.co.kr/world/20261205/trump-again-hints-at-possibility-of-meeting-n-korean-leader?utm_source=rss",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Korea Times",
-            "The Korea Herald",
-            "CNA"
-          ],
-          "outletCount": 3,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-03T22:00:00.000Z",
-          "lastSeen": "2026-12-04T16:47:02.000Z"
-        },
         {
           "headline": "Watch live: Trump helps break ground on Arizona chip factory.",
           "url": "https://thehill.com/homenews/administration/6259996-watch-live-donald-trump-arizona-groundbreaking-semiconductor-factory/",
@@ -384,6 +370,22 @@
           "place": "Taiwan",
           "firstSeen": "2026-12-04T16:47:02.000Z",
           "lastSeen": "2026-12-04T19:09:19.000Z"
+        },
+        {
+          "headline": "Trump again hints at possibility of meeting N.",
+          "url": "https://www.koreatimes.co.kr/world/20261205/trump-again-hints-at-possibility-of-meeting-n-korean-leader?utm_source=rss",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Korea Times",
+            "The Korea Herald",
+            "CNA"
+          ],
+          "outletCount": 3,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-03T22:00:00.000Z",
+          "lastSeen": "2026-12-04T16:47:02.000Z"
         },
         {
           "headline": "Nvidia controversy complicates US-China relations",
@@ -484,11 +486,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 413,
+      "stories": 411,
       "posts": 595,
-      "confirmed": 49,
+      "confirmed": 50,
       "disputed": 0,
-      "newStories": 117,
+      "newStories": 118,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -537,11 +539,11 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Al Jazeera",
-            "Associated Press",
             "Anadolu Agency",
             "Gulf News",
             "Reuters",
-            "CNA"
+            "CNA",
+            "South China Morning Post"
           ],
           "outletCount": 7,
           "place": "Hearings and investigations",
@@ -587,25 +589,6 @@
           "lastSeen": "2026-12-04T16:19:39.000Z"
         },
         {
-          "headline": "Supreme Court allows Nidal Hasan execution to move forward",
-          "url": "https://bsky.app/profile/nbcnews.com/post/3n3ujc37qz326",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "NBC News",
-            "Law Dork",
-            "France 24",
-            "One First (Georgetown Law)",
-            "Japan Today",
-            "USA Today"
-          ],
-          "outletCount": 6,
-          "place": "Supreme Court",
-          "firstSeen": "2026-12-03T19:30:40.000Z",
-          "lastSeen": "2026-12-04T19:23:37.000Z"
-        },
-        {
           "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
           "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
           "page": null,
@@ -642,6 +625,25 @@
           "place": "Congress",
           "firstSeen": "2026-12-04T14:32:42.000Z",
           "lastSeen": "2026-12-04T17:20:29.000Z"
+        },
+        {
+          "headline": "California AG Bonta says death penalty violates state constitution, refuses to defend it in court.",
+          "url": "https://www.foxnews.com/politics/california-ag-bonta-death-penalty-violates-state-constitution-refuses-defend-court",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Fox News",
+            "New York Post",
+            "Politico",
+            "The Hill",
+            "Washington Post",
+            "Wall Street Journal"
+          ],
+          "outletCount": 6,
+          "place": "Justice Department and FBI",
+          "firstSeen": "2026-12-03T20:30:19.697Z",
+          "lastSeen": "2026-12-04T08:00:41.000Z"
         }
       ],
       "breaking": [],
@@ -673,7 +675,7 @@
         {
           "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
           "url": "https://bsky.app/profile/nbcnews.com/post/3n3ua5tsuw52r",
-          "outlets": 6,
+          "outlets": 5,
           "names": [
             "NBC News",
             "States Newsroom",
@@ -689,11 +691,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 148,
-      "posts": 166,
-      "confirmed": 8,
+      "stories": 147,
+      "posts": 165,
+      "confirmed": 7,
       "disputed": 0,
-      "newStories": 47,
+      "newStories": 46,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
