@@ -745,7 +745,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=709ad0e092').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=7c1b0befbc').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -1065,7 +1065,7 @@
     if (view !== 'world') q.set('view', view);
     if (state.window !== '6h') q.set('window', state.window);
     if (state.area) q.set('area', state.area);
-    if (state.focus && state.focus.area === state.area) q.set('story', state.focus.key);
+    if (state.focus?.key && state.focus.area === state.area) q.set('story', state.focus.key);
     if (state.demo) q.set('demo', '1');
     return `${location.pathname}${q.size ? `?${q}` : ''}`;
   }
@@ -1884,16 +1884,19 @@
   function storedOf(a, lead) {
     const L = state.api.links;
     if (!L || !state.stories) return null;
-    if (state.focus?.area === a.id) return state.focus.st;
+    if (state.focus?.area === a.id && state.focus.st) return state.focus.st;
     const st = lead?.uri ? L.storyOfItem(state.stories, lead.uri) : null;
     return st ? st : null;
   }
   // The lead of a story panel: the storyline a story link points at when it is
   // on the map, else the biggest.
+  // An alert's Open button leads with the story the alert carries, so the
+  // panel names the same headline and sources as the alert.
   function leadOf(a) {
     const f = state.focus;
     if (f?.area === a.id) {
-      const items = new Set(f.st.items || []);
+      if (f.alert) return f.alert;
+      const items = new Set(f.st?.items || f.uris || []);
       const hit = a.storylines.find((x) => x.uri && items.has(x.uri));
       if (hit) return hit;
     }
@@ -1928,7 +1931,8 @@
     // leads with the news. The place is a small line above; its fixed
     // description moves down to "About this place".
     const title = lead ? lead.headline : stored ? oneLine(stored.headline, 160) : a.label;
-    const others = a.storylines.filter((x) => x !== lead);
+    const same = new Set(state.focus?.area === a.id ? state.focus.uris || [] : []);
+    const others = a.storylines.filter((x) => x !== lead && !same.has(x.uri));
     const updates = others.length
       ? `<ul class="plain">${others.map((x) => `<li>
           <div class="row"><span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span><span>${esc(ago(x.firstSeen))}</span><span>${plural(x.posts, 'item')}${x.sources.length ? ` · ${x.sources.slice(0, 3).map((n) => esc(n) + (x.flags?.[n] || ['partisan', 'unverified'].includes(x.creds?.[n]?.short) ? stateTag(x.flags?.[n], false, x.creds?.[n]) : '')).join(', ')}` : ''}</span></div>
@@ -2089,7 +2093,7 @@
     const meta = (b) => `${squares(b.tally)}<span>${esc(factsLine(b) || plural(b.outlets, 'source'))}</span><span>${esc(b.topicLabel)}</span><span>${esc(ago(b.brokeAt || b.firstSeen))}</span>`;
     if (state.pillOpen) {
       return `<div class="lcard" role="dialog" aria-label="Breaking and hot news"><div class="lhead"><span>Live now · ${esc(d.node.label)}</span><button data-lpill aria-label="Close">×</button></div>
-        <ul>${list.slice(0, 8).map((b) => `<li class="${b.kind === 'hot' ? 'hot' : 'brk'}"><span class="k">● ${word(b)}</span><span class="h">${esc(b.headline)}</span><span class="m">${meta(b)}</span><button class="go" data-pick="${esc(b.topicId)}" aria-label="Open ${esc(b.headline)}">Open ›</button></li>`).join('')}</ul></div>`;
+        <ul>${list.slice(0, 8).map((b) => `<li class="${b.kind === 'hot' ? 'hot' : 'brk'}"><span class="k">● ${word(b)}</span><span class="h">${esc(b.headline)}</span><span class="m">${meta(b)}</span><button class="go" data-alert="${esc(b.id)}" aria-label="Open ${esc(b.headline)}">Open ›</button></li>`).join('')}</ul></div>`;
     }
     const [top] = list;
     const rest = list.length - 1;
@@ -2792,6 +2796,7 @@
     if (state.keyOpen) app.querySelector('.map')?.addEventListener('pointerdown', (e) => { if (!e.target.closest('.kcard')) { state.keyOpen = false; render(); } }, { once: true, capture: true });
     sizeScale(app);
     placeLabels(app);
+    app.querySelectorAll('[data-alert]').forEach((b) => b.addEventListener('click', () => openAlert(b.dataset.alert)));
     app.querySelectorAll('[data-pick]').forEach((b) => {
       b.addEventListener('click', () => { if (b.closest('.lcard')) state.pillOpen = false; pickNode(b.dataset.pick); });
       if (b.tagName === 'path') b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickNode(b.dataset.pick); } });
@@ -2899,11 +2904,33 @@
     // Its place on a map: a story on its topic's map, a topic on its region's map.
     const home = path.length >= 2 ? path.at(-2).id : null;
     if (!home) return go(id);
-    state.focus = { key, st, area: id };
+    showFocus(id, home, { key, st, area: id });
+  }
+  // Open the story panel for `id` on its home map, led by focus's storyline.
+  function showFocus(id, home, focus) {
+    state.focus = focus;
     const view = home === SEG_NODE ? 'world' : home;
     if (view !== state.view) { state.pending = id; return go(view); }
     state.area = id;
     refresh();
+    document.querySelector('.spanel #sph')?.focus({ preventScroll: true });
+  }
+
+  // A Breaking or Hot alert's Open button (Amir, 4 Dec 2026): straight to the
+  // story it names, the panel open and the map on its place, not just the
+  // place's map with its biggest story.
+  function openAlert(alertId) {
+    const d = state.data;
+    const b = [...(d?.breaking || []), ...(d?.hot || [])].find((x) => x.id === alertId);
+    state.pillOpen = false;
+    if (!b) return refresh();
+    const path = state.api.live.trail(b.topicId);
+    if (!path.length) return refresh();
+    window.itlTrack?.('alert_open', { story: b.topicId, kind: b.kind });
+    const home = path.length >= 2 ? path.at(-2).id : null;
+    if (!home) return go(b.topicId);
+    state.focusId = b.topicId; // the camera heads for its place
+    showFocus(b.topicId, home, { area: b.topicId, uris: b.uris || [], alert: b.story || null });
   }
 
   // From the world map into a country's politics: the camera flies to the
