@@ -4,7 +4,7 @@
   "regions": {
     "middle-east": {
       "title": "Why we're watching the Middle East",
-      "kicker": "War with Iran · Gaza · Lebanon",
+      "kicker": "War with Iran · Israel, Gaza and Lebanon",
       "teaser": "A US–Israeli war with Iran since February 2026, which has choked the Strait of Hormuz, on top of the Gaza war and fighting in Lebanon.",
       "lede": "Several linked wars run through this map. The biggest is the war between the US and Israel on one side and Iran on the other, which began in February 2026 and has nearly shut one of the world's main oil routes. It sits on top of the Gaza war, which began in October 2023, and a new war in Lebanon. Iraq, Syria and Yemen are on the map because armed groups there are part of the same fight.",
       "focus": ["Iran", "Israel", "Palestine", "Lebanon"],
@@ -49,56 +49,40 @@
           "places": ["iran-war", "hormuz", "iraq", "red-sea"]
         },
         {
-          "id": "gaza",
-          "title": "The Gaza war",
+          "id": "israel-gaza-lebanon",
+          "title": "Israel, Gaza and Lebanon",
           "since": "2023-10-07",
           "started": [
             "On 7 October 2023 Hamas, the armed group that ran Gaza, led an attack on southern Israel that killed about 1,200 people and took around 250 hostages. Israel responded with a bombing campaign and a ground invasion of Gaza that destroyed much of the territory.",
-            "A ceasefire brokered by the US began on 10 October 2025. The living hostages were freed in its first days, but Israeli troops still hold part of Gaza behind a boundary called the Yellow Line, and the next steps (disarming Hamas, who governs Gaza, an international force) are stuck."
+            "A ceasefire brokered by the US began on 10 October 2025. The living hostages were freed in its first days, but Israeli troops still hold part of Gaza behind a boundary called the Yellow Line, and the next steps (disarming Hamas, who governs Gaza, an international force) are stuck.",
+            "On 2 March 2026, two days into the Iran war, Hezbollah, the Iran-backed armed group and political party in Lebanon, fired on northern Israel for the first time since a 2024 ceasefire. Israel struck Beirut and the south, and sent ground troops into southern Lebanon from mid-March."
           ],
           "goals": [
-            { "side": "Israel", "text": "Make sure Hamas can never attack again. Defence Minister Israel Katz says Israel will not withdraw until Hamas is dismantled." },
+            { "side": "Israel", "text": "In Gaza: make sure Hamas can never attack again. Defence Minister Israel Katz says Israel will not withdraw until Hamas is dismantled. In Lebanon: push Hezbollah away from the border and hold a security zone up to the Litani River until it is no longer a threat." },
             { "side": "Hamas", "text": "Survive as a force, end the war and get Israel to withdraw fully. It has resisted giving up its weapons." },
-            { "side": "Palestinians in Gaza", "text": "Most of the 2 million people need shelter, food and medical care; many live in tents through winter storms." }
+            { "side": "Hezbollah", "text": "Force Israel to stop its attacks and leave Lebanese land. It rejected a US framework calling for its full disarmament." },
+            { "side": "Palestinians in Gaza", "text": "Most of the 2 million people need shelter, food and medical care; many live in tents through winter storms." },
+            { "side": "Lebanon's government", "text": "Get Israeli troops out and bring the south under the Lebanese army." }
           ],
           "figures": [
             { "value": "74,695", "label": "Palestinians killed in Gaza since 7 Oct 2023", "source": "Gaza Health Ministry, via Next Century Foundation", "asOf": "2026-11-14", "url": "https://www.nextcenturyfoundation.org/gaza-information-index-20-november-2026/" },
             { "value": "1,643", "label": "of them killed since the October 2025 ceasefire", "source": "Gaza Health Ministry, via Next Century Foundation", "asOf": "2026-11-14", "url": "https://www.nextcenturyfoundation.org/gaza-information-index-20-november-2026/" },
-            { "value": "1,806", "label": "Israelis killed since 7 Oct 2023", "source": "Israeli figures, via Next Century Foundation", "asOf": "2026-11-12", "url": "https://www.nextcenturyfoundation.org/gaza-information-index-20-november-2026/" }
-          ],
-          "timeline": [
-            { "date": "2023-10-07", "text": "Hamas-led attack on Israel; Israel declares war." },
-            { "date": "2023-10-27", "text": "Israel's ground invasion of Gaza begins." },
-            { "date": "2025-10-10", "text": "US-brokered ceasefire takes effect." },
-            { "date": "2026-11-18", "text": "Israel's first ground operation beyond the Yellow Line since the ceasefire; Hamas calls it a flagrant violation." }
-          ],
-          "now": "The ceasefire is fragile. People are still killed most weeks, aid is limited (about 1,000 trucks a week in mid-November), and Israel's 18 November raid beyond the Yellow Line raised fears the deal could collapse.",
-          "places": ["gaza", "west-bank"]
-        },
-        {
-          "id": "lebanon",
-          "title": "Israel and Hezbollah in Lebanon",
-          "since": "2026-03-02",
-          "started": [
-            "Two days into the Iran war, Hezbollah, the Iran-backed armed group and political party in Lebanon, fired on northern Israel for the first time since a 2024 ceasefire. Israel struck Beirut and the south, and sent ground troops into southern Lebanon from mid-March."
-          ],
-          "goals": [
-            { "side": "Israel", "text": "Push Hezbollah away from the border and hold a security zone up to the Litani River until it is no longer a threat." },
-            { "side": "Hezbollah", "text": "Force Israel to stop its attacks and leave Lebanese land. It rejected a US framework calling for its full disarmament." },
-            { "side": "Lebanon's government", "text": "Get Israeli troops out and bring the south under the Lebanese army." }
-          ],
-          "figures": [
+            { "value": "1,806", "label": "Israelis killed since 7 Oct 2023", "source": "Israeli figures, via Next Century Foundation", "asOf": "2026-11-12", "url": "https://www.nextcenturyfoundation.org/gaza-information-index-20-november-2026/" },
             { "value": "4,390", "label": "killed in Lebanon (civilians and fighters not separated)", "source": "Lebanese Health Ministry, via The Boston Report", "asOf": "2026-11-05", "url": "https://thebostonreport.com/warfare/iran-war-tracker/" },
             { "value": "1 million+", "label": "people displaced in Lebanon", "source": "Wikipedia", "asOf": "2026-10", "url": "https://en.wikipedia.org/wiki/2026_Lebanon_war" }
           ],
           "timeline": [
+            { "date": "2023-10-07", "text": "Hamas-led attack on Israel; Israel declares war." },
+            { "date": "2023-10-27", "text": "Israel's ground invasion of Gaza begins." },
+            { "date": "2025-10-10", "text": "US-brokered ceasefire in Gaza takes effect." },
             { "date": "2026-03-02", "text": "Hezbollah fires on Israel; Israel strikes Beirut." },
             { "date": "2026-03-16", "text": "Israeli ground operations in southern Lebanon begin." },
             { "date": "2026-04-16", "text": "A 10-day Israel–Lebanon ceasefire starts and is later extended." },
-            { "date": "2026-07-20", "text": "Israel hands parts of its buffer zone to the Lebanese army." }
+            { "date": "2026-07-20", "text": "Israel hands parts of its buffer zone to the Lebanese army." },
+            { "date": "2026-11-18", "text": "Israel's first ground operation beyond the Yellow Line since the Gaza ceasefire; Hamas calls it a flagrant violation." }
           ],
-          "now": "A temporary ceasefire holds on paper, but Israeli air strikes continue and Israeli troops still hold parts of the south. The UN peacekeeping force's mandate ends on 31 December 2026.",
-          "places": ["lebanon", "syria"]
+          "now": "In Gaza the ceasefire is fragile. People are still killed most weeks, aid is limited (about 1,000 trucks a week in mid-November), and Israel's 18 November raid beyond the Yellow Line raised fears the deal could collapse. In Lebanon a temporary ceasefire holds on paper, but Israeli air strikes continue and Israeli troops still hold parts of the south. The UN peacekeeping force's mandate there ends on 31 December 2026.",
+          "places": ["gaza", "west-bank", "lebanon", "syria"]
         }
       ]
     },
