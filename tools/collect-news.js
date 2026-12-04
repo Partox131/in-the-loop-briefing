@@ -16,8 +16,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makeHierarchy } from '../src/hierarchy.js?v=7c1b0befbc';
-import { makeOutlets, mergeArticles, parseFeed, parseTelegram, telegramOutlets } from '../src/news.js?v=7c1b0befbc';
+import { makeHierarchy } from '../src/hierarchy.js?v=2a63296200';
+import { makeOutlets, mergeArticles, parseFeed, parseTelegram, telegramOutlets } from '../src/news.js?v=2a63296200';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'InTheLoopNewsCollector/0.1 (+https://inthelooplive.com/)';

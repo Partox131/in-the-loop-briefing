@@ -178,6 +178,23 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+/**
+ * Where the place's name goes beside the marker: right of it, else left, else
+ * centred under it, always inside the map (cut with "…" if it is wider than the
+ * map). Amir, 4 Dec 2026: a Story showed "s on the administration", cut by the edge.
+ */
+export function labelSpot(label, measure, { x, y }, box, gap = 84, edge = 20) {
+  const room = box.w - 2 * edge;
+  let text = String(label || '');
+  if (measure(text) > room) { while (text && measure(`${text}…`) > room) text = text.slice(0, -1).trimEnd(); text = `${text}…`; }
+  const w = measure(text);
+  if (x + gap + w <= box.x + box.w - edge) return { text, x: x + gap, y };
+  if (x - gap - w >= box.x + edge) return { text, x: x - gap - w, y };
+  const lx = Math.min(Math.max(x - w / 2, box.x + edge), box.x + box.w - edge - w);
+  const below = y + gap + 10 <= box.y + box.h - edge;
+  return { text, x: lx, y: below ? y + gap + 10 : y - gap - 10 };
+}
+
 function drawMap(ctx, m, t, view, project, top, h = MAP_H) {
   const box = { x: PAD, y: top, w: INNER, h };
   ctx.save();
@@ -216,15 +233,12 @@ function drawMap(ctx, m, t, view, project, top, h = MAP_H) {
   ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.fill();
   ctx.lineWidth = 5; ctx.strokeStyle = t.bg; ctx.stroke();
   ctx.font = `600 34px ${FONT.body}`;
-  const label = m.place.label;
-  const lw = ctx.measureText(label).width;
-  const right = x + 84 + lw < box.x + box.w - 20;
-  const lx = right ? x + 84 : x - 84 - lw;
+  const at2 = labelSpot(m.place.label, (s) => ctx.measureText(s).width, { x, y }, box);
   ctx.textBaseline = 'middle';
   ctx.lineWidth = 10; ctx.strokeStyle = t.sea; ctx.lineJoin = 'round';
-  ctx.strokeText(label, lx, y);
+  ctx.strokeText(at2.text, at2.x, at2.y);
   ctx.fillStyle = t.ink;
-  ctx.fillText(label, lx, y);
+  ctx.fillText(at2.text, at2.x, at2.y);
   ctx.restore();
   roundRect(ctx, box.x, box.y, box.w, box.h, 36);
   ctx.lineWidth = 2; ctx.strokeStyle = t.line; ctx.stroke();
