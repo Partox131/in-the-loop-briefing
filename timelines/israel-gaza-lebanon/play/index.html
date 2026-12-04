@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Israel, Gaza and Lebanon: the story on the map · In the Loop</title>
+<script src="/analytics.js?v=0d45e148b4"></script>
+<script src="/signup.js?v=75d20b6c98" defer></script>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF; --panel: #F6F7F9; --ink: #141729; --muted: #5F6476; --line: #EAECF1; --track: #E2E5EF;
+    --loop: #3047D6; --on-loop: #FFFFFF; --disputed: #9B2C74; --reported: #8A5608;
+    --sea: #F1F3F7; --sea-deep: #D3D8E6; --land: #FFFFFF; --focus-land: #E1E6FC; --border: #D4D8E3;
+    --side-a: #3047D6; --side-b: #141729;
+    --model-hi: #FFFFFF; --model-lo: #DDE1EC; --model-side: #AEB5CA; --model-line: #6B7493;
+    --card: rgba(255,255,255,.94); --shadow: 0 10px 34px rgba(20,23,41,.16);
+    --body: 'Inter', system-ui, sans-serif; --wordmark: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --bg: #12142B; --panel: #181A35; --ink: #E7E9F5; --muted: #A3A8C8; --line: #2A2D50; --track: #2A2E52;
+    --loop: #7C8FFF; --on-loop: #12142B; --disputed: #F0A8D6; --reported: #F0C27A;
+    --sea: #161935; --sea-deep: #0A0B1C; --land: #23274A; --focus-land: #353E85; --border: #343A6A;
+    --side-a: #8FA0FF; --side-b: #F4F1E6;
+    --model-hi: #F4F6FF; --model-lo: #B9C1E6; --model-side: #7C86B8; --model-line: #0A0B1C;
+    --card: rgba(27,30,59,.94); --shadow: 0 10px 34px rgba(0,0,0,.5);
+  } }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font-family: var(--body); color: var(--ink); background: var(--sea); overflow: hidden; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--loop); outline-offset: 2px; }
+  #stage { position: fixed; inset: 0; background: var(--sea); transition: background .5s; }
+  #map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* Map */
+  .country { fill: var(--land); stroke: var(--border); stroke-width: calc(var(--u) * .9px); transition: fill .5s, stroke .5s; }
+  .country.story { fill: color-mix(in srgb, var(--muted) 22%, var(--land)); stroke: color-mix(in srgb, var(--muted) 60%, var(--border)); stroke-width: calc(var(--u) * 1.2px); }
+  .zone.n, .zoneglow.n { stroke: var(--muted); }
+  .country.focus { fill: var(--focus-land); stroke: color-mix(in srgb, var(--loop) 55%, var(--border)); stroke-width: calc(var(--u) * 1.2px); }
+  .clabel { font: 700 12px var(--body); letter-spacing: .16em; fill: var(--muted); opacity: .55; text-anchor: middle; }
+  .clabel.focus { fill: var(--loop); opacity: .8; font-size: 12px; }
+  .lab { font: 650 12px var(--body); fill: var(--ink); paint-order: stroke; stroke: var(--sea); stroke-width: 4px; stroke-linejoin: round; }
+  .scar .lab { fill: var(--ink); stroke: var(--sea); stroke-width: 4px; }
+  .lab .sub { font-weight: 500; font-size: 12px; fill: var(--muted); }
+  .lab .tag { font-weight: 500; font-size: 12px; font-style: italic; fill: var(--muted); }
+  .lab.big { font-size: 14px; font-weight: 700; }
+  .arc { fill: none; stroke-linecap: round; stroke-width: calc(var(--u) * 2.2px); }
+  .arc.a, .ring.a, .scar.a { stroke: var(--side-a); }
+  .arc.b, .ring.b, .scar.b { stroke: var(--side-b); }
+  .arc.n { stroke: var(--muted); stroke-dasharray: none; opacity: .7; }
+  .ring { fill: none; stroke-width: calc(var(--u) * 2px); }
+  .scar { stroke-width: 1.4px; stroke-linejoin: round; }
+  .scar.a { stroke: var(--side-a); fill: color-mix(in srgb, var(--side-a) 30%, var(--land)); }
+  .scar.b { stroke: var(--side-b); fill: color-mix(in srgb, var(--side-b) 30%, var(--land)); }
+  .scar text { stroke: var(--sea); }
+  .area { opacity: 0; } .area.a { fill: var(--side-a); } .area.b { fill: var(--side-b); }
+  .arc.push { stroke-width: calc(var(--u) * 4.5px); }
+  .tip.a { fill: var(--side-a); } .tip.b { fill: var(--side-b); } .tip.n { fill: var(--muted); }
+  .ring.n { stroke: var(--muted); } .scar.n { stroke: var(--muted); fill: color-mix(in srgb, var(--muted) 30%, var(--land)); } .siden { fill: var(--muted); }
+  .dot { stroke: var(--sea); stroke-width: 1.5px; }
+  .zone { fill: none; stroke: var(--side-a); stroke-width: calc(var(--u) * 3px); stroke-linecap: round; stroke-dasharray: calc(var(--u) * 2px) calc(var(--u) * 7px); }
+  .zone.b { stroke: var(--side-b); }
+  .zoneglow { fill: none; stroke: var(--side-a); opacity: .16; stroke-width: calc(var(--u) * 14px); stroke-linecap: round; }
+  .zoneglow.b { stroke: var(--side-b); }
+  .m-hi { fill: url(#gF); stroke: var(--model-line); stroke-width: .9px; stroke-linejoin: round; }
+  .m-lo { fill: url(#gS); stroke: var(--model-line); stroke-width: .9px; stroke-linejoin: round; }
+  .m-sh { fill: #0A0B1C; opacity: .16; }
+  .sidea { fill: var(--side-a); } .sideb { fill: var(--side-b); }
+
+  /* Chrome */
+  .top { position: absolute; left: 0; right: 0; top: 0; padding: 10px 14px 0; pointer-events: none; }
+  .segs { display: flex; gap: 4px; }
+  .segs i { flex: 1; height: 3px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 16%, transparent); overflow: hidden; }
+  .segs i b { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 999px; }
+  .head { display: flex; align-items: center; gap: 10px; margin-top: 10px; pointer-events: auto; }
+  .brand { font: 800 19px/1 var(--wordmark); letter-spacing: -.01em; }
+  .back { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 700; text-decoration: none; }
+  .brand { color: inherit; text-decoration: none; }
+  body.embed .head, body.embed .ctl, body.embed .strip, body.embed .tap, body.embed .cta, body.embed .src, body.embed .nums, body.embed .chips, body.embed .legend { display: none; }
+  body.embed .segs { display: none; }
+  body.embed .daybox { top: 14px; }
+  body.embed .cap { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 10px 14px; }
+  body.embed .cap h2 { font-size: 17px; margin-bottom: 2px; } body.embed .cap p { font-size: 13.5px; }
+  .crumb { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sp { flex: 1; }
+  .look { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px; box-shadow: var(--shadow); }
+  .look button { border: 0; background: none; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 650; color: var(--muted); cursor: pointer; min-height: 32px; }
+  .look button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .daybox { position: absolute; left: 14px; top: 76px; pointer-events: none; }
+  .daybox .d { font: 800 30px/1 var(--wordmark); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .daybox .w { font-size: 12.5px; font-weight: 650; color: var(--muted); margin-top: 3px; }
+
+  .tap { position: absolute; top: 120px; bottom: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .tap.prev { left: 0; width: 30%; } .tap.next { right: 0; width: 70%; }
+
+  .cap { position: absolute; left: 14px; bottom: 14px; width: min(430px, calc(100% - 28px)); background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 14px 16px 12px; backdrop-filter: blur(8px); transition: background .5s; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--loop); }
+  .cap h2 { font-size: 21px; line-height: 1.18; font-weight: 700; letter-spacing: -.01em; margin: 4px 0 6px; text-wrap: balance; }
+  .cap p { font-size: 14.5px; line-height: 1.45; margin: 0; color: var(--ink); }
+  .chips { display: flex; flex-direction: column; gap: 5px; margin-top: 9px; }
+  .chip { font-size: 12.5px; line-height: 1.35; color: var(--ink); display: flex; gap: 7px; align-items: baseline; }
+  .chip b { flex: none; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; border-radius: 6px; padding: 2px 6px; border: 1px solid currentColor; }
+  .chip.disputed b { color: var(--disputed); } .chip.claim b, .chip.note b { color: var(--reported); }
+  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin-top: 10px; }
+  .nums div { font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .nums strong { display: block; font-size: 19px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .src { font-size: 12px; color: var(--muted); margin-top: 9px; line-height: 1.35; }
+  .strip { margin-top: 11px; }
+  .chs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .chs button { border: 0; border-radius: 6px; min-height: 26px; padding: 0 2px; font-size: 12px; font-weight: 700; letter-spacing: 0; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: color-mix(in srgb, var(--loop) 14%, var(--bg)); color: var(--ink); }
+  .chs button.done { background: color-mix(in srgb, var(--loop) 34%, var(--bg)); }
+  .chs button[aria-current="true"] { background: var(--loop); color: var(--on-loop); }
+  .segs i.gap { margin-left: 7px; }
+  .axis { position: relative; height: 14px; }
+  .axis i { position: absolute; top: 3px; width: 2px; height: 7px; margin-left: -1px; background: var(--muted); border-radius: 1px; opacity: .6; }
+  .axis .now { position: absolute; top: 0; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ink); border: 2px solid var(--bg); transition: left .8s cubic-bezier(.4,0,.2,1); }
+  .ctl { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .ctl button { min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-size: 14px; font-weight: 650; display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; }
+  .ctl .play { background: var(--loop); color: var(--on-loop); border-color: var(--loop); padding: 0 16px; gap: 7px; }
+  .ctl .count { margin-left: auto; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ctl svg { width: 14px; height: 14px; fill: currentColor; }
+  .cta { display: none; margin-top: 10px; text-decoration: none; background: var(--ink); color: var(--bg); border-radius: 999px; padding: 11px 16px; font-size: 14px; font-weight: 650; text-align: center; }
+  .cap.last .cta { display: block; }
+
+  .legend { position: absolute; right: 14px; top: 150px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; font-size: 12px; color: var(--muted); display: grid; gap: 5px; box-shadow: var(--shadow); }
+  .legend span { display: flex; align-items: center; gap: 8px; }
+  .legend i { width: 22px; height: 0; border-top: 3px solid var(--side-a); border-radius: 2px; } .legend i.b { border-color: var(--side-b); }
+  .legend em { font-style: italic; } .legend { max-width: 250px; } .legend i { flex: none; }
+  @media (max-width: 760px) {
+    .legend { display: none; }
+    .cap { left: 8px; right: 8px; bottom: 8px; width: auto; padding: 12px 14px 10px; }
+    .cap h2 { font-size: 19px; } .cap p { font-size: 14px; }
+    .crumb { display: none; }
+    .daybox { top: 70px; } .daybox .d { font-size: 25px; } .look.story { top: 124px; } .daybox .d.txt { font-size: 19px; line-height: 25px; }
+    .nums strong { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .axis .now { transition: none; } }
+</style>
+</head>
+<body data-story="levant" data-map-url="/timeline-maps/lv.json?v=4cd73cfe77">
+<div id="stage">
+  <svg id="map" aria-hidden="true">
+    <defs>
+      <linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--model-hi)"/><stop offset="1" stop-color="var(--model-lo)"/></linearGradient>
+      <linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--model-lo)"/><stop offset="1" stop-color="var(--model-side)"/></linearGradient>
+      <clipPath id="clipFocus"></clipPath>
+      <filter id="soft" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="2.4"/></filter>
+      <!-- Things that fly: seen from above, nose to the right -->
+      <g id="i-jet"><path class="m-sh" transform="translate(3 6)" d="M18 0L8-2.2L2-3L-6-13L-10-13L-6-3L-13-2.5L-16-7L-18-7L-16.5 0L-18 7L-16 7L-13 2.5L-6 3L-10 13L-6 13L2 3L8 2.2Z"/><path class="m-hi" d="M18 0L8-2.2L2-3L-6-13L-10-13L-6-3L-13-2.5L-16-7L-18-7L-16.5 0L-18 7L-16 7L-13 2.5L-6 3L-10 13L-6 13L2 3L8 2.2Z"/><path class="m-lo" d="M12 0L6-1.2L-4-1.2L-4 1.2L6 1.2Z"/></g>
+      <g id="i-missile"><path class="m-sh" transform="translate(2 5)" d="M16 0L10-2.4L-10-2.4L-15-6.5L-16.5-6.5L-14 0L-16.5 6.5L-15 6.5L-10 2.4L10 2.4Z"/><path class="m-hi" d="M16 0L10-2.4L-10-2.4L-15-6.5L-16.5-6.5L-14 0L-16.5 6.5L-15 6.5L-10 2.4L10 2.4Z"/><path class="m-lo" d="M16 0L10-2.4L10 2.4Z"/></g>
+      <g id="i-drone"><path class="m-sh" transform="translate(2 5)" d="M13 0L-8-12L-11-11L-7-2.2L-12-2.2L-12 2.2L-7 2.2L-11 11L-8 12Z"/><path class="m-hi" d="M13 0L-8-12L-11-11L-7-2.2L-12-2.2L-12 2.2L-7 2.2L-11 11L-8 12Z"/><path class="m-lo" d="M8 0L-6-1.6L-6 1.6Z"/></g>
+      <!-- Things on the ground or the water: seen from the side -->
+      <g id="i-carrier"><ellipse class="m-sh" cx="0" cy="9" rx="30" ry="3"/><path class="m-lo" d="M-26-2L25-2L20 7L-22 7Z"/><path class="m-hi" d="M-30-5.5L30-5.5L26-2L-27-2Z"/><path class="m-hi" d="M3-5.5L3-12L6-12L6-17L8.5-17L8.5-12L12-12L12-5.5Z"/><path class="m-hi" transform="translate(-14 -8.6) scale(.34)" d="M18 0L8-2.2L2-3L-6-13L-10-13L-6-3L-13-2.5L-16-7L-18-7L-16.5 0L-18 7L-16 7L-13 2.5L-6 3L-10 13L-6 13L2 3L8 2.2Z"/></g>
+      <g id="i-warship"><ellipse class="m-sh" cx="0" cy="9" rx="24" ry="2.6"/><path class="m-lo" d="M-22 1L24 1L18 7.5L-19 7.5Z"/><path class="m-hi" d="M-21 1L-21-2L-11-2L-11-6L-4-6L-4-10L1-10L1-16L3-16L3-10L8-10L8-6L14-6L14-2L25-2L24 1Z"/><path class="m-lo" d="M15-2L15-4.5L21-4.5L21-2Z"/></g>
+      <g id="i-tanker"><ellipse class="m-sh" cx="0" cy="9" rx="26" ry="2.6"/><path class="m-lo" d="M-24 0L26 0L22 7.5L-21 7.5Z"/><path class="m-hi" d="M-24 0L-24-2.5L-12-2.5L26-2.5L26 0Z"/><path class="m-hi" d="M-22-2.5L-22-11L-13-11L-13-2.5Z"/><path class="m-lo" d="M-19-11L-19-14.5L-16-14.5L-16-11Z"/><path class="m-lo" d="M-8-2.5L-8-5L-2-5L-2-2.5ZM2-2.5L2-5L8-5L8-2.5ZM12-2.5L12-5L18-5L18-2.5Z"/></g>
+      <g id="i-launcher"><ellipse class="m-sh" cx="0" cy="8.5" rx="18" ry="2.4"/><path class="m-lo" d="M-15 5L13 5L13 0L-15 0Z"/><path class="m-hi" d="M6 0L6-6.5L11-6.5L13-3L13 0Z"/><path class="m-hi" d="M-14-1.5L5-14L7.2-10.8L-11.8 1.7Z"/><circle class="m-lo" cx="-9" cy="6" r="2.6"/><circle class="m-lo" cx="-2" cy="6" r="2.6"/><circle class="m-lo" cx="8" cy="6" r="2.6"/></g>
+      <g id="i-dome"><ellipse class="m-sh" cx="0" cy="10" rx="18" ry="2.6"/><path class="m-lo" d="M-15 9L-15 0L15 0L15 9Z"/><path class="m-hi" d="M-9 0A9 9.5 0 0 1 9 0Z"/><path class="m-hi" d="M-17 0L17 0L17-2L-17-2Z"/><path class="m-lo" d="M-.8-9.5L-.8-14L.8-14L.8-9.5Z"/><path class="m-hi" d="M-11 9L-11 3A2 2 0 0 1-7 3L-7 9ZM-2 9L-2 3A2 2 0 0 1 2 3L2 9ZM7 9L7 3A2 2 0 0 1 11 3L11 9Z"/></g>
+      <g id="i-base"><ellipse class="m-sh" cx="0" cy="8" rx="15" ry="2.2"/><path class="m-hi" d="M-13 7L-13 0A13 9 0 0 1 13 0L13 7Z"/><path class="m-lo" d="M-7 7L-7 1.5L7 1.5L7 7Z"/></g>
+      <g id="i-talks"><path class="m-hi" d="M-15-10L3-10A3 3 0 0 1 6-7L6 0A3 3 0 0 1 3 3L-7 3L-12 8L-12 3L-15 3A3 3 0 0 1-18 0L-18-7A3 3 0 0 1-15-10Z"/><path class="m-lo" d="M0-3L15-3A3 3 0 0 1 18 0L18 7A3 3 0 0 1 15 10L12 10L12 15L7 10L0 10A3 3 0 0 1-3 7L-3 0A3 3 0 0 1 0-3Z"/></g>
+      <g id="i-troops"><ellipse class="m-sh" cx="0" cy="10" rx="9" ry="2"/><path class="m-lo" d="M-3 1L-4 9.5L-1.4 9.5L0 3.5L1.4 9.5L4 9.5L3 1Z"/><path class="m-hi" d="M-4-7L4-7L4.6 1.5L-4.6 1.5Z"/><circle class="m-hi" cx="0" cy="-10.5" r="3"/><path class="m-lo" d="M-3.8-10.3A3.8 3.8 0 0 1 3.8-10.3Z"/><path class="m-lo" d="M-8 .5L8-8L8.8-6.6L-7.2 1.9Z"/></g>
+      <g id="i-tank"><ellipse class="m-sh" cx="0" cy="9.5" rx="19" ry="2.4"/><path class="m-lo" d="M-17 3L17 3L13 8.5L-13 8.5Z"/><path class="m-hi" d="M-14 3L-11-2L10-2L14 3Z"/><path class="m-hi" d="M-6-2L-4-7.5L5-7.5L7-2Z"/><path class="m-lo" d="M6.5-6L21-6L21-4.2L6.5-4.2Z"/></g>
+      <g id="i-burst"><path d="M0-9L2.4-3.6L8-6L4.6-1.4L10 1L4.2 2.2L5.6 8L1 4.4L-2.6 9.4L-2.8 3.6L-8.6 5L-4.8.6L-9.6-3L-3.8-3.2L-5-8.8Z"/></g>
+    </defs>
+    <g id="cam">
+      <g id="land"></g><g clip-path="url(#clipFocus)"><g id="areas" filter="url(#soft)"></g></g><g id="areas2" filter="url(#soft)"></g><g id="clabels"></g><g id="zones"></g><g id="scars"></g><g id="arcs"></g><g id="rings"></g><g id="marks"></g><g id="fliers"></g>
+    </g>
+  </svg>
+
+  <button class="tap prev" aria-label="Previous moment"></button>
+  <button class="tap next" aria-label="Next moment"></button>
+
+  <div class="top">
+    <div class="segs" id="segs"></div>
+    <div class="head">
+      <a class="back" id="back" href="../">← <span>Timeline</span></a>
+      <a class="brand" href="/" title="Go to the live map">In the Loop</a>
+      <span class="crumb" id="crumb"></span>
+      <span class="sp"></span>
+    </div>
+  </div>
+  <div class="daybox"><div class="d" id="dayn"></div><div class="w" id="dayw"></div></div>
+
+  <div class="legend" aria-hidden="true">
+    <span><i></i><span id="lg-a"></span></span>
+    <span><i class="b"></i><span id="lg-b"></span></span>
+    <span><em id="lg-n"></em></span>
+  </div>
+
+  <section class="cap" id="cap">
+    <div aria-live="polite">
+      <div class="eyebrow" id="c-eye"></div>
+      <h2 id="c-title"></h2>
+      <p id="c-text"></p>
+      <div class="nums" id="c-nums" hidden></div>
+      <div class="chips" id="c-chips"></div>
+      <div class="src" id="c-src"></div>
+    </div>
+    <a class="cta" id="cta" href="/">See what is happening now on the live map</a>
+    <div class="strip">
+      <div class="chs" id="chs" role="group" aria-label="Chapters"></div>
+      <div class="axis" id="axis"><span class="now" id="now"></span></div>
+    </div>
+    <div class="ctl">
+      <button type="button" id="b-prev" aria-label="Previous moment"><svg viewBox="0 0 14 14"><path d="M9.5 1.5L3.5 7l6 5.5z"/></svg></button>
+      <button type="button" class="play" id="b-play"><svg viewBox="0 0 14 14" id="ic-play"><path d="M3 1.5l9 5.5-9 5.5z"/></svg><span id="t-play">Play</span></button>
+      <button type="button" id="b-next" aria-label="Next moment"><svg viewBox="0 0 14 14"><path d="M4.5 1.5l6 5.5-6 5.5z"/></svg></button>
+      <span class="count" id="count"></span>
+    </div>
+  </section>
+</div>
+
+<script type="module">
+// The story played on the map (Timelines, idea T3; docs/research/timelines-visual-recap.md).
+// build-site.js writes this page once per played story, at /timelines/<slug>/play/,
+// with <body data-story data-map> naming its script (src/timeline-scripts.js) and
+// map shapes (timeline-maps/). ?embed: the story page's map on desktop, which the
+// page steers by message (one moment at a time) with no controls of its own.
+import { recapOf } from '/src/timeline-scripts.js?v=013bb6a97e';
+
+let GEN = 0;
+const EMBED = new URLSearchParams(location.search).has('embed');
+if (EMBED) document.body.classList.add('embed');
+async function boot(SID, first) {
+  const gen = ++GEN;
+  const M = await (await fetch(document.body.dataset.mapUrl || `/timeline-maps/${document.body.dataset.map}.json`)).json();
+  if (gen !== GEN) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); if (parent) parent.appendChild(n); return n; };
+  const P = ([lon, lat]) => [(lon - M.west) * M.sx, (M.north - lat) * M.sy];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const A = 'a', B = 'b';
+  const PHONE = () => innerWidth <= 760;
+
+  const STORY = structuredClone(recapOf(SID));
+  const { ALL, LAST_DAY, CHAPTERS } = STORY;
+  const LIST = ALL; // one version of each story, every moment (Amir, 4 Dec 2026)
+
+  // ---------- map ----------
+  const svg = $('map');
+  for (const id of ['land', 'clabels', 'scars', 'zones', 'arcs', 'rings', 'marks', 'fliers', 'areas', 'areas2', 'clipFocus']) $(id).replaceChildren();
+  for (const cv of STORY.carve || []) { // a part of one country's shape drawn as its own piece
+    const src = M.countries.find((c) => c.name === cv.from), parts = src.d.split(/(?=M)/), pt = svg.createSVGPoint();
+    [pt.x, pt.y] = P(cv.point);
+    const hit = parts.findIndex((d) => { const p = el('path', { d }, $('land')); const inside = p.isPointInFill(pt); p.remove(); return inside; });
+    if (hit >= 0) { M.countries.push({ name: cv.name, d: parts[hit] }); src.d = parts.filter((_, i) => i !== hit).join(''); }
+  }
+  for (const c of M.countries) { const f = STORY.focus.includes(c.name); el('path', { class: 'country' + (f ? ' focus' : '') + (STORY.tint?.includes(c.name) ? ' story' : ''), d: c.d }, $('land')); if ((STORY.clip || STORY.focus).includes(c.name)) el('path', { d: c.d }, $('clipFocus')); }
+  $('soft').firstElementChild.setAttribute('stdDeviation', STORY.soft || 2.4);
+  $('crumb').textContent = STORY.crumb; $('cta').href = STORY.cta; ['lg-a', 'lg-b', 'lg-n'].forEach((id, i) => { $(id).textContent = STORY.legend[i]; });
+  const CL = STORY.labels;
+  const fixed = []; // elements that keep their size on screen
+  const fix = (parent, at, cls = '') => { const [x, y] = P(at); const g = el('g', { class: cls }, parent); g._x = x; g._y = y; g._k = 1; fixed.push(g); return g; };
+  for (const [name, at, f] of CL) { const g = fix($('clabels'), at); el('text', { class: 'clabel' + (f ? ' focus' : '') }, g).textContent = name; }
+
+  let U = 1; // map units per screen pixel
+  let view = null;
+  const place = (g) => g.setAttribute('transform', `translate(${g._x.toFixed(2)} ${g._y.toFixed(2)}) rotate(${g._r || 0}) scale(${(U * g._k).toFixed(4)})`);
+  function setView(v) {
+    view = v; U = v.w / svg.clientWidth;
+    svg.setAttribute('viewBox', `${v.x.toFixed(2)} ${v.y.toFixed(2)} ${v.w.toFixed(2)} ${v.h.toFixed(2)}`);
+    svg.style.setProperty('--u', U.toFixed(5));
+    for (const g of fixed) if (g.isConnected) place(g);
+  }
+  // Fit a box of longitudes and latitudes into the part of the screen the caption leaves free.
+  const camOf = (sc) => (PHONE() && sc.camPhone) || sc.cam;
+  function camFor(box) {
+    const W = svg.clientWidth, H = svg.clientHeight, cap = $('cap').getBoundingClientRect();
+    const phone = W <= 760;
+    const safe = phone ? { l: 16, t: 156, r: 16, b: H - cap.top + 14 } : { l: cap.right + 24, t: 96, r: 28, b: 28 };
+    const [x0, y0] = P([box[0], box[3]]), [x1, y1] = P([box[2], box[1]]);
+    const sw = Math.max(80, W - safe.l - safe.r), sh = Math.max(80, H - safe.t - safe.b);
+    const s = Math.min(sw / (x1 - x0), sh / (y1 - y0));
+    return { x: x0 - (safe.l + (sw - (x1 - x0) * s) / 2) / s, y: y0 - (safe.t + (sh - (y1 - y0) * s) / 2) / s, w: W / s, h: H / s };
+  }
+
+  // ---------- drawing the acts ----------
+  const ease = (t) => (t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+  const clamp = (t) => Math.max(0, Math.min(1, t));
+  function label(g, a) {
+    if (!a.label) return;
+    const lp = (PHONE() && a.lpPhone) || a.lp || 'r', off = a.off || 16;
+    const t = el('text', { class: 'lab' + (a.big ? ' big' : '') }, g);
+    const lines = [[a.label, ''], ...(a.sub ? [[a.sub, 'sub']] : []), ...(a.tag ? [[a.tag, 'tag']] : [])];
+    const x = lp === 'r' ? off : lp === 'l' ? -off : 0, anchor = lp === 'r' ? 'start' : lp === 'l' ? 'end' : 'middle';
+    const y0 = lp === 't' ? -off - (lines.length - 1) * 14 - 2 : lp === 'b' ? off + 10 : lp === 'c' ? 4 : 4 - (lines.length - 1) * 7;
+    t.setAttribute('text-anchor', anchor);
+    lines.forEach(([s, c], i) => { const ts = el('tspan', { x, y: y0 + i * 14, class: c }, t); ts.textContent = s; });
+  }
+  function scar(at, side, parent = $('scars'), k = 1) { const g = fix(parent, at, 'scar ' + side); g._k = k; el('use', { href: '#i-burst' }, g); return g; }
+  function arcPath(from, to, bend) {
+    const [x0, y0] = P(from), [x1, y1] = P(to), dx = x1 - x0, dy = y1 - y0;
+    return `M${x0.toFixed(1)} ${y0.toFixed(1)}Q${((x0 + x1) / 2 + dy * bend).toFixed(1)} ${((y0 + y1) / 2 - dx * bend).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+  }
+  let live = []; // what the current scene animates: { draw(t) }
+  function build(scene) {
+    for (const id of ['zones', 'arcs', 'rings', 'marks', 'fliers', 'areas', 'areas2']) $(id).replaceChildren();
+    for (let i = fixed.length - 1; i >= 0; i--) if (!fixed[i].isConnected) fixed.splice(i, 1);
+    live = [];
+    const fade = (g, a) => (t) => { const o = clamp((t - a.t) / .45) * (a.out != null ? 1 - clamp((t - a.out) / .6) : 1); g.style.opacity = o; };
+    const hit = (a) => {
+      const ring = el('circle', { class: 'ring ' + a.side, cx: P(a.at)[0], cy: P(a.at)[1], r: 0 }, $('rings'));
+      const s = scar(a.at, a.side, $('marks'), a.big ? 1.3 : 1); label(s, { ...a, off: a.big ? 16 : 13 });
+      live.push({ draw(t) { const k = clamp((t - a.t) / 1.1); ring.setAttribute('r', (U * (4 + ease(k) * (a.big ? 46 : 26))).toFixed(2)); ring.style.opacity = t < a.t ? 0 : 1 - k; s.style.opacity = clamp((t - a.t) / .3); } });
+    };
+    for (const a of scene.acts) {
+      if (a.type === 'mark' || a.type === 'note') {
+        const g = fix($('marks'), a.at), k = a.size || 1;
+        if (a.icon) el('use', { href: '#i-' + a.icon, transform: `scale(${k})` }, g);
+        if (a.dot) el('circle', { class: 'dot side' + a.dot, r: 4 }, g);
+        if (a.side && a.icon) el('circle', { class: 'side' + a.side, cx: 0, cy: (a.icon === 'jet' ? 19 : 15) * k, r: 2.6 }, g);
+        label(g, a.icon ? { ...a, off: (a.lp === 'b' ? 14 : 30) * k } : { ...a, off: a.dot ? 13 : 6 });
+        live.push({ draw: fade(g, a) });
+      } else if (a.type === 'hit') hit(a);
+      else if (a.type === 'pulse') {
+        const ring = el('circle', { class: 'ring ' + a.side, cx: P(a.at)[0], cy: P(a.at)[1], r: 0 }, $('rings'));
+        const g = fix($('marks'), a.at); el('circle', { class: 'side' + a.side, r: 4 }, g); label(g, { ...a, off: 10 });
+        live.push({ draw(t) { const k = t < a.t ? 0 : ((t - a.t) % 1.6) / 1.6; ring.setAttribute('r', (U * (4 + k * 24)).toFixed(2)); ring.style.opacity = t < a.t ? 0 : 1 - k; g.style.opacity = clamp((t - a.t) / .3); } });
+      } else if (a.type === 'arc') {
+        const p = el('path', { class: 'arc ' + a.side, d: arcPath(a.from, a.to, a.bend), pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, $('arcs'));
+        const len = p.getTotalLength();
+        const f = fix($('fliers'), a.from); el('use', { href: '#i-' + a.icon }, f); f._k = .9;
+        live.push({ draw(t) {
+          const k = clamp((t - a.t) / a.d), e = ease(k);
+          p.setAttribute('stroke-dashoffset', (1 - e).toFixed(4)); p.style.opacity = t < a.t ? 0 : k >= 1 ? Math.max(.28, 1 - (t - a.t - a.d) / 1.2) : 1;
+          const q = p.getPointAtLength(len * e), q2 = p.getPointAtLength(Math.min(len, len * e + .5));
+          f._x = q.x; f._y = q.y; if (k < 1) f._r = Math.atan2(q2.y - q.y, q2.x - q.x) * 180 / Math.PI; place(f);
+          f.style.opacity = t < a.t ? 0 : k >= 1 ? 1 - clamp((t - a.t - a.d) / .25) : 1;
+        } });
+        if (a.hit) hit({ ...a.hit, at: a.to, side: a.side, t: a.t + a.d });
+      } else if (a.type === 'area') {
+        const z = el('path', { class: 'area ' + a.side, d: 'M' + a.pts.map((q) => P(q).map((n) => n.toFixed(1)).join(' ')).join('L') + 'Z' }, $(a.clip ? 'areas' : 'areas2'));
+        const top = a.side === 'b' ? .3 : .5;
+        live.push({ draw(t) { z.style.opacity = top * clamp((t - a.t) / .9 + (a.t ? 0 : 1)) * (a.out != null ? 1 - clamp((t - a.out) / .9) : 1); } });
+      } else if (a.type === 'push') {
+        const p = el('path', { class: 'arc push ' + a.side, d: arcPath(a.from, a.to, a.bend ?? .08), pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, $('arcs'));
+        const len = p.getTotalLength(), back = P(a.to)[0] < P(a.from)[0];
+        const tip = fix($('fliers'), a.from, 'tip ' + a.side); el('path', { d: 'M7 0L-5 -7L-5 7Z' }, tip);
+        const f = fix($('fliers'), a.from); el('use', { href: '#i-' + a.icon, transform: back ? 'scale(-1 1)' : '' }, f); f._k = PHONE() ? .6 : .8;
+        live.push({ draw(t) {
+          const k = clamp((t - a.t) / a.d), e = ease(k), q = p.getPointAtLength(len * e), q0 = p.getPointAtLength(Math.max(0, len * e - 1));
+          p.setAttribute('stroke-dashoffset', (1 - e).toFixed(4)); p.style.opacity = t < a.t ? 0 : .85;
+          tip._x = q.x; tip._y = q.y; tip._r = Math.atan2(q.y - q0.y, q.x - q0.x) * 180 / Math.PI; place(tip); tip.style.opacity = t < a.t + .15 ? 0 : 1;
+          f._x = q.x; f._y = q.y - U * 15; place(f); f.style.opacity = t < a.t ? 0 : 1;
+        } });
+      } else if (a.type === 'zone') {
+        const d = 'M' + a.pts.map((q) => P(q).map((n) => n.toFixed(1)).join(' ')).join('L');
+        const glow = el('path', { class: 'zoneglow ' + a.side, d }, $('zones')), z = el('path', { class: 'zone ' + a.side, d }, $('zones'));
+        live.push({ draw(t) { const o = clamp((t - a.t) / .8) * (a.out != null ? 1 - clamp((t - a.out) / .6) : 1); z.style.opacity = o; glow.style.opacity = o * .16; } });
+      } else if (a.type === 'sail') {
+        const d = 'M' + a.path.map((q) => P(q).map((n) => n.toFixed(1)).join(' ')).join('L');
+        const p = el('path', { d, fill: 'none' }, $('zones')), len = p.getTotalLength();
+        const f = fix($('marks'), a.path[0]); el('use', { href: '#i-tanker' }, f); f._k = .8;
+        const flip = a.path[a.path.length - 1][0] < a.path[0][0];
+        if (flip) f.firstChild.setAttribute('transform', 'scale(-1 1)');
+        live.push({ draw(t) { const k = clamp((t - a.t) / a.d), q = p.getPointAtLength(len * k); f._x = q.x; f._y = q.y; place(f); f.style.opacity = t < a.t ? 0 : a.stay ? 1 : Math.min(clamp((t - a.t) / .4), 1 - clamp((k - .9) / .1)); } });
+      }
+    }
+  }
+  // Marks left on the map by every moment already played.
+  function scarsUpTo(i) {
+    $('scars').replaceChildren();
+    for (const sc of LIST.slice(0, i)) for (const a of sc.acts) {
+      if (a.type === 'hit') scar(a.at, a.side, $('scars'), .62).style.opacity = .55;
+      if (a.type === 'arc' && a.hit) scar(a.to, a.side, $('scars'), .62).style.opacity = .55;
+    }
+  }
+
+  // Labels near the edge of the screen slide inwards (measured at the scene's final camera).
+  function keepLabelsOnScreen() {
+    const W = svg.clientWidth;
+    for (const tx of svg.querySelectorAll('#marks text.lab')) {
+      tx.removeAttribute('transform'); const r = tx.getBoundingClientRect();
+      const dx = Math.max(0, 8 - r.left) - Math.max(0, r.right - (W - 8));
+      if (dx) tx.setAttribute('transform', `translate(${dx.toFixed(1)} 0)`);
+    }
+  }
+  // ---------- playing ----------
+  const segs = $('segs'), axis = $('axis');
+  function lay() {
+    segs.replaceChildren(); for (const n of [...axis.querySelectorAll('i')]) n.remove();
+    LIST.forEach((sc, i) => { const seg = segs.appendChild(document.createElement('i')); seg.appendChild(document.createElement('b')); if (i && sc.ch !== LIST[i - 1].ch) seg.className = 'gap'; const tick = document.createElement('i'); tick.style.left = (sc.day / LAST_DAY * 100) + '%'; axis.insertBefore(tick, $('now')); });
+    $('chs').replaceChildren(...CHAPTERS.map(([name], c) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.onclick = () => { const was = playing; show(LIST.findIndex((sc) => sc.ch >= c)); if (!was) setPlaying(true); }; return b; }));
+  }
+  lay();
+  let idx = 0, t = 0, playing = false, last = 0, camFrom = null, camTo = null;
+  function show(i, instant) {
+    idx = Math.max(0, Math.min(LIST.length - 1, i)); t = 0;
+    const s = LIST[idx];
+    $('c-eye').textContent = `${s.date} · ${s.eye}`; $('c-title').textContent = s.title; $('c-text').textContent = s.text; $('c-src').textContent = 'Sources: ' + s.src + (PHONE() && STORY.phoneNote ? ' ' + STORY.phoneNote : '');
+    $('c-chips').replaceChildren(...(s.chips || []).map(([k, tag, text]) => { const d = document.createElement('div'); d.className = 'chip ' + k; const b = document.createElement('b'); b.textContent = tag; const sp = document.createElement('span'); sp.textContent = text; d.append(b, sp); return d; }));
+    $('c-nums').hidden = !s.nums; $('c-nums').replaceChildren(...(s.nums || []).map(([v, l]) => { const d = document.createElement('div'); const b = document.createElement('strong'); b.textContent = v; d.append(b, l); return d; }));
+    $('cap').classList.toggle('last', Boolean(s.last));
+    [...$('chs').children].forEach((b, c) => { b.setAttribute('aria-current', String(c === s.ch)); b.classList.toggle('done', c < s.ch); });
+    $('dayn').classList.toggle('txt', !!s.dayText); $('dayn').textContent = s.dayText || (s.day ? `Day ${s.day.toLocaleString('en')}` : STORY.dayZero); $('dayw').textContent = s.date;
+    $('count').textContent = `${idx + 1} of ${LIST.length}`; $('now').style.left = (s.day / LAST_DAY * 100) + '%';
+    [...segs.children].forEach((n, k) => { n.firstChild.style.width = k < idx ? '100%' : '0'; });
+    if (STORY.scars !== false) scarsUpTo(idx); build(s);
+    camFrom = instant || !view ? null : view; camTo = camFor(camOf(s));
+    setView(camTo); keepLabelsOnScreen();
+    if (camFrom) setView(camFrom);
+    if (reduce) t = s.dur;
+    frame(0, true);
+  }
+  function frame(dt, force) {
+    const s = LIST[idx];
+    if (playing || force) t = Math.min(s.dur, t + dt);
+    if (camFrom) { const k = ease(clamp(t / 1.3)); setView({ x: camFrom.x + (camTo.x - camFrom.x) * k, y: camFrom.y + (camTo.y - camFrom.y) * k, w: camFrom.w + (camTo.w - camFrom.w) * k, h: camFrom.h + (camTo.h - camFrom.h) * k }); if (k >= 1) camFrom = null; }
+    for (const a of live) a.draw(t);
+    segs.children[idx].firstChild.style.width = (t / s.dur * 100) + '%';
+    if (playing && t >= s.dur) {
+      if (idx < LIST.length - 1 && !EMBED) show(idx + 1);
+      else { setPlaying(false); if (!EMBED) window.itlTrack?.('timeline_finish', { story: SID }); }
+    }
+  }
+  function loop(now) { if (gen !== GEN) return; const dt = Math.min(.1, (now - last) / 1000); last = now; if (playing || camFrom) frame(playing ? dt : dt, !playing); requestAnimationFrame(loop); }
+  function setPlaying(p) {
+    playing = p; $('t-play').textContent = p ? 'Pause' : (t >= LIST[idx].dur && idx === LIST.length - 1 ? 'Replay' : 'Play');
+    $('ic-play').innerHTML = p ? '<path d="M2.5 1.5h3.2v11H2.5zM8.3 1.5h3.2v11H8.3z"/>' : '<path d="M3 1.5l9 5.5-9 5.5z"/>';
+  }
+  const go = (d) => { const was = playing; show(idx + d); if (!was && !reduce) { t = LIST[idx].dur; camFrom = null; setView(camTo); frame(0, true); } };
+  $('b-play').onclick = () => { if (!playing && idx === LIST.length - 1 && t >= LIST[idx].dur) show(0, true); if (!playing && t >= LIST[idx].dur && idx < LIST.length - 1) show(idx + 1); setPlaying(!playing); };
+  $('b-prev').onclick = document.querySelector('.tap.prev').onclick = () => go(-1);
+  $('b-next').onclick = document.querySelector('.tap.next').onclick = () => go(1);
+  window.onkeydown = ((e) => { if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === ' ' && e.target === document.body) { e.preventDefault(); $('b-play').click(); } });
+  window.onresize = () => { camFrom = null; camTo = camFor(camOf(LIST[idx])); setView(camTo); keepLabelsOnScreen(); };
+
+  // #s3 opens a moment (the story page's "See it on the map" links), #play plays from there.
+  const h = first ? location.hash.slice(1).split('-') : [];
+  const oAt = h.find((x) => /^o\d+$/.test(x)); // #o120 opens the moment with that order number
+  const start = oAt ? Math.max(0, LIST.findIndex((sc) => sc.o === Number(oAt.slice(1)))) : Number((h.find((x) => /^s\d+$/.test(x)) || 's0').slice(1));
+  show(start, true);
+  if (EMBED) {
+    // The story page sends { tl: 'show', i } as the reader reaches a moment.
+    t = LIST[idx].dur; frame(0, true);
+    addEventListener('message', (e) => {
+      if (e.origin !== location.origin || e.data?.tl !== 'show') return;
+      const i = Math.max(0, Math.min(LIST.length - 1, Number(e.data.i) || 0));
+      if (i === idx && playing) return;
+      show(i);
+      if (reduce) { t = LIST[idx].dur; frame(0, true); } else setPlaying(true);
+    });
+    parent.postMessage({ tl: 'ready' }, location.origin);
+  } else if (h.includes('play')) setPlaying(true);
+  else if (h.some((x) => /^t\d+$/.test(x))) { t = Number(h.find((x) => /^t\d+$/.test(x)).slice(1)); frame(0, true); } // #t3 stops three seconds into the moment (for stills)
+  else if (h.includes('end') || start > 0) { t = LIST[idx].dur; frame(0, true); } else if (!reduce) setPlaying(true);
+  requestAnimationFrame((n) => { last = n; requestAnimationFrame(loop); });
+}
+boot(document.body.dataset.story, true);
+window.itlTrack?.('timeline_play', { story: document.body.dataset.story, embed: EMBED });
+</script>
+</body>
+</html>

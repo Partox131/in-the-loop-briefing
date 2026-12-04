@@ -9,7 +9,8 @@
 // server's snapshot and rewrites them with the last 24 hours. No AI: the
 // summary is counts and the lead headlines of the biggest stories, as on the map.
 
-import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=2a01e079a2';
+import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=013bb6a97e';
+import { TIMELINES, timelinesOn } from '../src/timelines.js?v=013bb6a97e';
 
 export const SITE = 'https://inthelooplive.com/';
 
@@ -53,7 +54,7 @@ const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { 
 const stamp = (d) => `${d.toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', hour12: false })} UTC`;
 
 /** Every page URL, for the sitemap. */
-export const pageUrls = () => [...PAGES.map((p) => `${SITE}${p.slug}/`), `${SITE}about/`];
+export const pageUrls = () => [...PAGES.map((p) => `${SITE}${p.slug}/`), ...(timelinesOn() ? [`${SITE}timelines/`, ...TIMELINES.map((t) => `${SITE}timelines/${t.slug}/`)] : []), `${SITE}about/`];
 
 export function sitemap(now = new Date(), extra = []) {
   const lastmod = now.toISOString().slice(0, 10);
@@ -61,7 +62,7 @@ export function sitemap(now = new Date(), extra = []) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>\n`).join('')}</urlset>\n`;
 }
 
-function shell({ path, title, description, body, jsonLd, analytics = '', signup = true, image = 'og-image.png', type = 'website' }) {
+export function shell({ path, title, description, body, jsonLd, analytics = '', signup = true, image = 'og-image.png', type = 'website', css = '', wide = false, foot = '' }) {
   const url = `${SITE}${path}`;
   return `<!doctype html>
 <html lang="en">
@@ -146,24 +147,25 @@ ${analytics}<link rel="preconnect" href="https://fonts.googleapis.com">
   ul.topics { padding-left: 20px; }
   footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
   footer a { color: inherit; }
-</style>
+  .wrap.wide { max-width: 1240px; }
+${css}</style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap${wide ? ' wide' : ''}">
 <header class="top">
   <a class="brand" href="/" title="Go to the home page"><svg class="dial" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width="9"/><path d="M32 12A20 20 0 1 1 12 32" fill="none" stroke="var(--loop)" stroke-width="9" stroke-linecap="round"/><circle cx="32" cy="32" r="7" fill="currentColor"/></svg>in the loop</a>
-  <nav class="crumbs" aria-label="Sections">${PAGES.map((p) => `<a href="/${p.slug}/">${esc(shortLabel(p))}</a>`).join(' · ')}</nav>
+  <nav class="crumbs" aria-label="Sections">${PAGES.map((p) => `<a href="/${p.slug}/">${esc(shortLabel(p))}</a>`).join(' · ')}${timelinesOn() ? ` · <a href="/timelines/"${path.startsWith('timelines/') ? ' aria-current="page"' : ''}>Timelines</a>` : ''}</nav>
 </header>
 <main>
 ${body}
 ${signup ? '<itl-signup source="page"></itl-signup>' : ''}
 </main>
 <footer>
-  <p>${PAGES.map((p) => `<a href="/${p.slug}/">${esc(shortLabel(p))}</a>`).join(' · ')} · <a href="/">Live map</a> · <a href="/briefing.html">Briefing</a> · <a href="/about/">About and how it works</a> · <a href="/privacy/">Privacy</a></p>
+  <p>${PAGES.map((p) => `<a href="/${p.slug}/">${esc(shortLabel(p))}</a>`).join(' · ')} ${timelinesOn() ? '· <a href="/timelines/">Timelines</a> ' : ''}· <a href="/">Live map</a> · <a href="/briefing.html">Briefing</a> · <a href="/about/">About and how it works</a> · <a href="/privacy/">Privacy</a></p>
   <p>In the Loop gathers what credible outlets and reporters publish and shows where each story stands. Headlines belong to the outlets that wrote them; follow the links to read them.</p>
 </footer>
 </div>
-</body>
+${foot}</body>
 </html>
 `;
 }
@@ -220,6 +222,7 @@ function conflictHtml(c) {
   return `<section>
 <h2>${esc(c.title)}</h2>
 ${c.since ? `<p class="kicker">Since ${esc(day(c.since))}</p>` : ''}
+${timelinesOn() && TIMELINES.some((t) => t.conflict === c.id) ? `<p><a href="/timelines/${TIMELINES.find((t) => t.conflict === c.id).slug}/">Read it as a timeline${TIMELINES.find((t) => t.conflict === c.id).recap ? ' or play it on the map' : ''}</a></p>` : ''}
 ${(c.started || []).map((p) => `<p>${esc(p)}</p>`).join('\n')}
 ${goals}
 ${c.now ? `<h3>Where it stands</h3><p>${esc(c.now)}</p>` : ''}
