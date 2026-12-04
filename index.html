@@ -302,7 +302,27 @@
   .ground text { fill: #92400e; font-weight: 700; paint-order: stroke; stroke: var(--raise, #fff); stroke-width: calc(3px * var(--s, 1)); }
   .ground:hover circle, .ground:focus-visible circle { fill: color-mix(in srgb, #b45309 30%, transparent); }
   .ground:focus-visible { outline: none; }
-  .ground:focus-visible circle { stroke-width: calc(2.6px * var(--s, 1)); }
+  .ground:focus-visible circle, .ground.sel circle { stroke-width: calc(2.6px * var(--s, 1)); }
+  .ground { cursor: pointer; }
+  .ground.sel circle { fill: color-mix(in srgb, #b45309 30%, transparent); }
+  /* The card a ground-report ring opens (Amir, 4 Dec 2026), in the key's corner. */
+  .gcard { width: min(360px, calc(100% - 28px)); font-size: 14px; line-height: 1.45; }
+  .gcard .khead b { display: grid; gap: 2px; font: 650 18px/1.2 var(--display); }
+  .gcard .gkick { font: 700 11px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: #b45309; }
+  .gcard p { margin: 8px 0 0; color: var(--muted); }
+  .gcard p strong { color: var(--ink); }
+  .gcard .gcount { color: var(--ink); font-weight: 600; }
+  .gcard h3 { margin: 12px 0 4px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .gcard ul.glist { gap: 2px; font-size: 14px; }
+  .gcard .glist li { display: block; }
+  .gcard .glist li > :first-child { width: auto; display: grid; }
+  .gcard .glist span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .gcard .glist a { display: grid; gap: 2px; padding: 6px 8px; margin: 0 -8px; border-radius: 10px; color: var(--ink); text-decoration: none; }
+  .gcard .glist a:hover { background: var(--bg); }
+  .gcard .glist small { color: var(--muted); font-size: 12px; }
+  .gcard .gsite { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-weight: 600; color: var(--loop); }
+  .gcard a:focus-visible, .gcard .ib:focus-visible { outline: 3px solid var(--loop); outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) { .gcard .gkick { color: #fdba74; } }
   .bubble .advtag circle { fill: var(--disputed); stroke: var(--raise, #fff); stroke-width: calc(2px * var(--s, 1)); }
   .bubble .advtag text { fill: #fff; font-weight: 900; }
   .figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
@@ -759,7 +779,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=013bb6a97e').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=afc2e5cf86').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -1233,11 +1253,12 @@
     // The night side of the world map, where the sun has set (moves as you watch).
     const night = mapId === 'world' ? nightPath(m) : '';
     // Ground reports (Shin's FromIran) of the last 12 hours: one dashed ring per Iranian province, unverified.
+    // A tap opens a card that says what they are (groundCard), not Shin's site (Amir, 4 Dec 2026).
     const ground = mapId !== 'world' && !m.city ? (d.ground || []).slice(0, 12).map((g) => {
       const [x, y] = state.api.project(m, g.lon, g.lat);
       const r = (8 + Math.min(8, Math.sqrt(g.count) * 2.5)) * k;
-      const label = `${g.place}: ${plural(g.count, 'ground report')} in the last 12 hours, latest ${ago(g.latest.at)}: “${g.latest.title}”. ${g.by}, unverified. Opens the latest report.`;
-      return `<a class="ground" href="${safeUrl(g.latest.url)}" target="_blank" rel="noopener" aria-label="${esc(label)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/><text x="${x.toFixed(1)}" y="${(y + 4 * k).toFixed(1)}" text-anchor="middle" style="font-size:${12 * k}px">${g.count}</text><text class="gname" x="${(x + r + 4 * k).toFixed(1)}" y="${(y + 4 * k).toFixed(1)}" style="font-size:${12 * k}px">${esc(g.place.replace(/ Province$/, ''))}</text><title>${esc(label)}</title></a>`;
+      const label = `${g.place}: ${plural(g.count, 'ground report')} in the last 12 hours, latest ${ago(g.latest.at)}, unverified. Opens a card about them.`;
+      return `<g class="ground${state.groundOpen === g.place ? ' sel' : ''}" data-ground="${esc(g.place)}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="${esc(label)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/><text x="${x.toFixed(1)}" y="${(y + 4 * k).toFixed(1)}" text-anchor="middle" style="font-size:${12 * k}px">${g.count}</text><text class="gname" x="${(x + r + 4 * k).toFixed(1)}" y="${(y + 4 * k).toFixed(1)}" style="font-size:${12 * k}px">${esc(g.place.replace(/ Province$/, ''))}</text><title>${esc(label)}</title></g>`;
     }).join('') : '';
     const leaders = nodes.filter((n) => Math.hypot(n.x - n.x0, n.y - n.y0) > n.r * 0.6)
       .map((n) => `<line class="leader" x1="${n.x0.toFixed(1)}" y1="${n.y0.toFixed(1)}" x2="${n.x.toFixed(1)}" y2="${n.y.toFixed(1)}"/><circle class="anchor" cx="${n.x0.toFixed(1)}" cy="${n.y0.toFixed(1)}" r="3"/>`).join('');
@@ -1572,6 +1593,7 @@
     if (push) history.pushState({ view: to }, '', urlFor(to));
     const from = state.view;
     state.area = null;
+    state.groundOpen = null;
     state.sheet = 'peek';
     const outlines = state.api.ensureMap?.(mapOf(to)).catch(() => {}); // fetched during the flight
     await fly(from, to);
@@ -2173,8 +2195,25 @@
   }
   function mapKey() {
     if (state.tour || looping()) return '';
+    const g = state.groundOpen && (state.data?.ground || []).find((x) => x.place === state.groundOpen);
+    if (g) return groundCard(g);
     if (!state.keyOpen) return `<button class="kbtn" data-key aria-expanded="false"><span class="kdots" aria-hidden="true"><i class="c-corroborated"></i><i class="c-reported"></i><i class="c-disputed"></i></span>Key</button>`;
     return `<div class="kcard" role="dialog" aria-labelledby="kh"><div class="khead"><b id="kh">Map key</b><button class="ib" data-key aria-expanded="true" aria-label="Close map key">×</button></div><ul>${keyItems().map(([sw, t]) => `<li>${sw}<span>${esc(t)}</span></li>`).join('')}</ul></div>`;
+  }
+
+  // A ground-report ring opens this card in the key's corner (Amir, 4 Dec
+  // 2026: going straight to Shin's site was confusing): what the reports are,
+  // who sends them, why they're unverified, the newest three, and a link out.
+  function groundCard(g) {
+    const name = g.place.replace(/ Province$/, '');
+    const recent = (g.recent || [g.latest]).filter(Boolean);
+    const site = (() => { try { return new URL(recent[0]?.url).origin; } catch { return 'https://sh1n.org'; } })();
+    return `<div class="kcard gcard" role="dialog" aria-labelledby="gh"><div class="khead"><b id="gh"><span class="gkick">Ground reports · unverified</span>${esc(name)}</b><button class="ib" data-ground-close aria-label="Close">×</button></div>
+      <p class="gcount">${plural(g.count, 'report')} from here in the last 12 hours, the latest ${esc(ago(g.latest.at))}.</p>
+      <p>These come from <strong>FromIran</strong>, a network run by Shin (@hey_itsmyturn on X). Anonymous people inside Iran send in what they see and hear: missile launches, air defence fire, blasts, internet cuts.</p>
+      <p>No one can check them yet, so we mark them <strong>unverified</strong>. They show on the map, but never confirm a story or make a place look busier.</p>
+      ${recent.length ? `<h3>Latest</h3><ul class="glist">${recent.map((r) => `<li><a href="${safeUrl(r.url)}" target="_blank" rel="noopener"><span>${esc(r.title)}</span><small>${esc(ago(r.at))} ↗</small></a></li>`).join('')}</ul>` : ''}
+      <a class="gsite" href="${safeUrl(site)}" target="_blank" rel="noopener">All reports on Shin's site ↗</a></div>`;
   }
 
   // Scale bar and north arrow on region and topic maps (not the world map or
@@ -2825,6 +2864,24 @@
     }));
     app.querySelector('.kcard')?.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); state.keyOpen = false; render(); app.querySelector('.kbtn')?.focus({ preventScroll: true }); } });
     if (state.keyOpen) app.querySelector('.map')?.addEventListener('pointerdown', (e) => { if (!e.target.closest('.kcard')) { state.keyOpen = false; render(); } }, { once: true, capture: true });
+    // Ground-report rings open their card; ✕, Esc or a tap elsewhere on the map closes it.
+    const groundClose = () => { const was = state.groundOpen; state.groundOpen = null; render(); app.querySelector(`.ground[data-ground="${CSS.escape(was || '')}"]`)?.focus({ preventScroll: true }); };
+    app.querySelectorAll('.ground[data-ground]').forEach((el) => {
+      const open = (e) => {
+        e?.stopPropagation();
+        const place = el.dataset.ground;
+        state.groundOpen = state.groundOpen === place ? null : place;
+        state.keyOpen = false;
+        if (state.groundOpen) window.itlTrack?.('ground_card', { place });
+        render();
+        app.querySelector(state.groundOpen ? '.gcard [data-ground-close]' : `.ground[data-ground="${CSS.escape(place)}"]`)?.focus({ preventScroll: true });
+      };
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(e); } });
+    });
+    app.querySelector('[data-ground-close]')?.addEventListener('click', (e) => { e.stopPropagation(); groundClose(); });
+    app.querySelector('.gcard')?.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); groundClose(); } });
+    if (state.groundOpen) app.querySelector('.map')?.addEventListener('pointerdown', (e) => { if (!e.target.closest('.gcard, .ground')) { state.groundOpen = null; render(); } }, { once: true, capture: true });
     sizeScale(app);
     placeLabels(app);
     app.querySelectorAll('[data-alert]').forEach((b) => b.addEventListener('click', () => openAlert(b.dataset.alert)));
