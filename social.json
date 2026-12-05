@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T15:46:32.213Z",
+  "generatedAt": "2026-12-05T16:01:53.253Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 461,
+      "stories": 458,
       "posts": 792,
-      "confirmed": 37,
+      "confirmed": 36,
       "disputed": 0,
-      "newStories": 164,
+      "newStories": 163,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -23,8 +23,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "NBC News",
-            "Wall Street Journal",
             "Associated Press",
+            "Wall Street Journal",
             "New York Times",
             "France 24",
             "The War Zone"
@@ -92,6 +92,24 @@
           "lastSeen": "2026-12-05T12:08:01.000Z"
         },
         {
+          "headline": "Iran's Araghchi hints at possible shift in nuclear doctrine and warns of 'very dangerous' situation.",
+          "url": "https://www.thenationalnews.com/news/mena/2026/12/05/irans-araghchi-hints-at-possible-shift-in-nuclear-doctrine-and-warns-of-very-dangerous-situation/",
+          "page": "https://inthelooplive.com/story/yup9zkp5/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The National",
+            "Mehr News",
+            "Press TV",
+            "DD Geopolitics",
+            "Clash Report"
+          ],
+          "outletCount": 5,
+          "place": "War in Iran",
+          "firstSeen": "2026-12-05T14:01:40.000Z",
+          "lastSeen": "2026-12-05T15:32:39.000Z"
+        },
+        {
           "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
           "url": "https://bsky.app/profile/reuters.com/post/3n3val337kn27",
           "page": "https://inthelooplive.com/story/2v9h58zz/",
@@ -143,23 +161,6 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-05T12:22:20.000Z",
           "lastSeen": "2026-12-05T15:12:50.000Z"
-        },
-        {
-          "headline": "Iran's Araghchi hints at possible shift in nuclear doctrine and warns of 'very dangerous' situation.",
-          "url": "https://www.thenationalnews.com/news/mena/2026/12/05/irans-araghchi-hints-at-possible-shift-in-nuclear-doctrine-and-warns-of-very-dangerous-situation/",
-          "page": "https://inthelooplive.com/story/yup9zkp5/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The National",
-            "Mehr News",
-            "Press TV",
-            "Clash Report"
-          ],
-          "outletCount": 4,
-          "place": "War in Iran",
-          "firstSeen": "2026-12-05T14:01:40.000Z",
-          "lastSeen": "2026-12-05T15:15:25.000Z"
         }
       ],
       "breaking": [],
@@ -168,9 +169,10 @@
           "headline": "Hezbollah chief vows more protests against Lebanese government",
           "url": "https://bsky.app/profile/reuters.com/post/3n3wl2waboa2y",
           "page": "https://inthelooplive.com/story/ol35n059/",
-          "outlets": 3,
+          "outlets": 4,
           "names": [
             "Reuters",
+            "Al-Monitor",
             "The New Arab"
           ],
           "place": "Lebanon",
@@ -184,10 +186,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 315,
-      "posts": 450,
+      "posts": 448,
       "confirmed": 26,
       "disputed": 1,
-      "newStories": 101,
+      "newStories": 99,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -225,6 +227,23 @@
           "lastSeen": "2026-12-05T10:24:18.323Z"
         },
         {
+          "headline": "Mirage Patrol Boat Struck by DIU at FSB Base.",
+          "url": "https://militarnyi.com/en/news/mirage-patrol-boat-struck-by-diu-fsb-base/?utm_source=rss&utm_medium=rss&utm_campaign=mirage-patrol-boat-struck-by-diu-fsb-base",
+          "page": "https://inthelooplive.com/?alert=ylf00vxe&topic=ukraine-war",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Militarnyi",
+            "Ukrinform",
+            "Ukrainska Pravda",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T16:30:14.000Z",
+          "lastSeen": "2026-12-04T20:35:43.000Z"
+        },
+        {
           "headline": "A Russian drone struck people gathered near a Christmas tree on Artists Square in Zaporizhzhia on Dec.",
           "url": "https://bsky.app/profile/kyivindependent.com/post/3n3wcasmbjc2f",
           "page": "https://inthelooplive.com/story/mtpcsgtm/",
@@ -240,22 +259,6 @@
           "place": "Front line",
           "firstSeen": "2026-12-05T12:22:57.858Z",
           "lastSeen": "2026-12-05T13:30:37.000Z"
-        },
-        {
-          "headline": "Air Assault Forces Used Underwater Bridges for the First Time During Operation Whale.",
-          "url": "https://militarnyi.com/en/news/air-assault-forces-underwater-bridges-operation-whale/?utm_source=rss&utm_medium=rss&utm_campaign=air-assault-forces-underwater-bridges-operation-whale",
-          "page": "https://inthelooplive.com/story/bbwzcvlq/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Militarnyi",
-            "Ukrainska Pravda",
-            "Kyiv Independent"
-          ],
-          "outletCount": 3,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T15:57:49.000Z",
-          "lastSeen": "2026-12-05T14:17:20.000Z"
         },
         {
           "headline": "Why has MI6 chief issued warnings about Russian AI cyber-attacks?.",
@@ -274,14 +277,14 @@
           "lastSeen": "2026-12-05T12:46:38.000Z"
         },
         {
-          "headline": "Pete Hegseth is delaying the transfer of about 60 PAC-3 Patriot interceptor missiles to Ukraine, even though NATO allies have already paid for them, NBC News reported.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n3wl3zo6r22p",
+          "headline": "Paid for but held up: Pentagon chief behind delay in Patriot missile deliveries to Ukraine – NBC News",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n3wmja4yik2v",
           "page": "https://inthelooplive.com/story/s5wywxpi/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Kyiv Post",
             "Ukrainska Pravda",
+            "Kyiv Post",
             "NBC News"
           ],
           "outletCount": 3,
@@ -331,7 +334,7 @@
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
       "stories": 44,
-      "posts": 55,
+      "posts": 54,
       "confirmed": 3,
       "disputed": 0,
       "newStories": 7,
@@ -431,20 +434,6 @@
           "lastSeen": "2026-12-05T02:38:48.000Z"
         },
         {
-          "headline": "China signs $14M reconstruction deal with Sudan as army makes gains.",
-          "url": "https://www.al-monitor.com/originals/2026/12/china-signs-14m-reconstruction-deal-sudan-army-makes-gains",
-          "page": "https://inthelooplive.com/?alert=wiy67gpl&topic=us-china",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Al-Monitor"
-          ],
-          "outletCount": 1,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-04T15:58:11.000Z",
-          "lastSeen": "2026-12-04T18:48:52.004Z"
-        },
-        {
           "headline": "Chinese national charged with acting as unregistered foreign agent in US | The Jerusalem Post",
           "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n3wix5qosd2z",
           "page": "https://inthelooplive.com/?alert=vlpg21e8&topic=us-china",
@@ -457,6 +446,20 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-05T14:22:49.403Z",
           "lastSeen": "2026-12-05T14:22:49.403Z"
+        },
+        {
+          "headline": "The Nvidia Scandal Is Emboldening China Hawks—and Testing Trump’s Truce",
+          "url": "https://bsky.app/profile/wsj.com/post/3n3vfgtiuq52d",
+          "page": "https://inthelooplive.com/?alert=z86ufmgp&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Wall Street Journal"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-05T03:47:21.303Z",
+          "lastSeen": "2026-12-05T03:47:21.303Z"
         }
       ],
       "breaking": [],
@@ -467,11 +470,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 272,
-      "posts": 474,
-      "confirmed": 33,
+      "stories": 271,
+      "posts": 473,
+      "confirmed": 28,
       "disputed": 0,
-      "newStories": 43,
+      "newStories": 41,
       "busiestPlace": "White House",
       "top": [
         {
@@ -482,16 +485,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "CNN",
+            "Politico",
             "USA Today",
+            "Washington Examiner",
             "Law Dork",
-            "France 24",
-            "New York Times",
-            "Arab News"
+            "France 24"
           ],
-          "outletCount": 26,
+          "outletCount": 27,
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T19:20:44.317Z",
-          "lastSeen": "2026-12-05T14:32:08.000Z"
+          "lastSeen": "2026-12-05T15:59:16.246Z"
         },
         {
           "headline": "Trump announces Mike Waltz as next White House press secretary",
@@ -513,14 +516,33 @@
           "lastSeen": "2026-12-05T14:20:57.026Z"
         },
         {
-          "headline": "Trump renames California forest, mountain after John Wayne",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3waygpaa72l",
+          "headline": "Man in critical condition after shooting by ICE officer in San Antonio",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3v6igv7qe2p",
+          "page": "https://inthelooplive.com/story/ubj43hu5/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "Guardian",
+            "Press TV",
+            "France 24",
+            "The New Arab",
+            "South China Morning Post"
+          ],
+          "outletCount": 13,
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-04T22:35:53.000Z",
+          "lastSeen": "2026-12-05T15:32:51.000Z"
+        },
+        {
+          "headline": "Trump renames forest for John Wayne in response to airport name change",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3wnkb6yco2s",
           "page": "https://inthelooplive.com/story/cvzozpsh/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "USA Today",
             "Washington Post",
+            "USA Today",
             "Bloomberg",
             "CNN",
             "Al Jazeera",
@@ -540,10 +562,10 @@
           "outlets": [
             "Associated Press",
             "NBC News",
-            "Washington Post",
             "CNA",
             "CNN",
-            "Japan Today"
+            "Japan Today",
+            "USA Today"
           ],
           "outletCount": 11,
           "place": "Rulings on the administration",
@@ -568,25 +590,6 @@
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T18:32:06.000Z",
           "lastSeen": "2026-12-05T03:03:42.000Z"
-        },
-        {
-          "headline": "Man in critical condition after shooting by ICE officer in San Antonio",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3v6igv7qe2p",
-          "page": "https://inthelooplive.com/story/ubj43hu5/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Washington Post",
-            "Guardian",
-            "France 24",
-            "South China Morning Post",
-            "Al Jazeera",
-            "Japan Times"
-          ],
-          "outletCount": 10,
-          "place": "Immigration enforcement",
-          "firstSeen": "2026-12-04T22:35:53.000Z",
-          "lastSeen": "2026-12-05T11:52:31.000Z"
         },
         {
           "headline": "Aided by A.I., China Is Said to Have Hacked Several U.S.",
@@ -628,18 +631,32 @@
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "The Supreme Court and a federal district court both declined to pause the firing squad execution of Fort Hood shooter Nidal Hasan in the hours leading up to the scheduled event Sa…",
+          "url": "https://bsky.app/profile/cnn.com/post/3n3wf5xpxua2m",
+          "page": "https://inthelooplive.com/story/6fem8fd2/",
+          "outlets": 5,
+          "names": [
+            "CNN",
+            "Politico",
+            "USA Today"
+          ],
+          "place": "Supreme Court",
+          "firstSeen": "2026-12-04T19:20:44.317Z"
+        }
+      ]
     },
     {
       "id": "ca-politics",
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 125,
-      "posts": 144,
-      "confirmed": 14,
+      "stories": 128,
+      "posts": 146,
+      "confirmed": 13,
       "disputed": 0,
-      "newStories": 18,
+      "newStories": 20,
       "busiestPlace": "Elections and polls",
       "top": [
         {
