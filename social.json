@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T06:15:05.393Z",
+  "generatedAt": "2026-12-05T06:30:53.578Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,8 +8,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 505,
-      "posts": 839,
+      "stories": 502,
+      "posts": 837,
       "confirmed": 46,
       "disputed": 0,
       "newStories": 42,
@@ -167,32 +167,18 @@
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "Trump Says US Pilot OK After F-16 Crashes Near Strait of Hormuz",
-          "url": "https://bsky.app/profile/bloomberg.com/post/3n3vhtrrmh52c",
-          "page": "https://inthelooplive.com/story/x06xiti4/",
-          "outlets": 6,
-          "names": [
-            "Associated Press",
-            "NBC News",
-            "New York Times"
-          ],
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T22:59:08.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "eastern-europe",
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 364,
-      "posts": 541,
+      "stories": 365,
+      "posts": 542,
       "confirmed": 23,
       "disputed": 0,
-      "newStories": 27,
+      "newStories": 31,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -486,11 +472,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 346,
-      "posts": 576,
-      "confirmed": 39,
+      "stories": 347,
+      "posts": 580,
+      "confirmed": 40,
       "disputed": 0,
-      "newStories": 36,
+      "newStories": 32,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -521,12 +507,12 @@
           "outlets": [
             "CBS News",
             "Reuters",
-            "France 24",
             "NBC News",
+            "France 24",
             "CNN",
-            "Guardian"
+            "Politico"
           ],
-          "outletCount": 26,
+          "outletCount": 27,
           "place": "White House",
           "firstSeen": "2026-12-05T04:23:42.000Z",
           "lastSeen": "2026-12-05T06:10:45.000Z"
@@ -561,8 +547,8 @@
             "USA Today",
             "Washington Post",
             "NBC News",
-            "CNN",
-            "CNA"
+            "CNA",
+            "CNN"
           ],
           "outletCount": 11,
           "place": "Rulings on the administration",
@@ -600,31 +586,12 @@
             "Japan Today",
             "Washington Examiner",
             "PBS",
-            "CNN"
+            "The Hill"
           ],
           "outletCount": 9,
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T06:41:36.000Z",
           "lastSeen": "2026-12-04T20:58:04.000Z"
-        },
-        {
-          "headline": "Man shot by ICE agent in San Antonio identified",
-          "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
-          "page": "https://inthelooplive.com/story/ubj43hu5/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "NPR",
-            "Washington Post",
-            "Guardian",
-            "CNN",
-            "Al Jazeera",
-            "Arab News"
-          ],
-          "outletCount": 8,
-          "place": "Immigration enforcement",
-          "firstSeen": "2026-12-04T22:35:53.000Z",
-          "lastSeen": "2026-12-05T04:33:57.000Z"
         },
         {
           "headline": "Aided by A.I., China Is Said to Have Hacked Several U.S.",
@@ -644,6 +611,25 @@
           "place": "Justice Department and FBI",
           "firstSeen": "2026-12-04T20:38:37.000Z",
           "lastSeen": "2026-12-05T05:00:18.000Z"
+        },
+        {
+          "headline": "Man shot by ICE agent in San Antonio identified",
+          "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
+          "page": "https://inthelooplive.com/story/ubj43hu5/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "NPR",
+            "Washington Post",
+            "Guardian",
+            "Al Jazeera",
+            "CNN",
+            "Anadolu Agency"
+          ],
+          "outletCount": 7,
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-04T22:35:53.000Z",
+          "lastSeen": "2026-12-05T04:33:57.000Z"
         }
       ],
       "breaking": [],
@@ -652,7 +638,7 @@
           "headline": "Trump names Mike Waltz as White House press secretary",
           "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
           "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "outlets": 22,
+          "outlets": 23,
           "names": [
             "CBS News",
             "Reuters",
@@ -678,7 +664,7 @@
           "headline": "Man shot by ICE agent in San Antonio identified",
           "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
           "page": "https://inthelooplive.com/story/ubj43hu5/",
-          "outlets": 6,
+          "outlets": 4,
           "names": [
             "NPR",
             "Washington Post",
@@ -695,10 +681,10 @@
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
       "stories": 140,
-      "posts": 157,
-      "confirmed": 13,
+      "posts": 156,
+      "confirmed": 12,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 13,
       "busiestPlace": "Elections and polls",
       "top": [
         {
