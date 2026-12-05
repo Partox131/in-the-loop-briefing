@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T13:14:47.590Z",
+  "generatedAt": "2026-12-05T13:30:15.459Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 455,
-      "posts": 767,
-      "confirmed": 37,
+      "stories": 443,
+      "posts": 771,
+      "confirmed": 38,
       "disputed": 0,
-      "newStories": 115,
+      "newStories": 117,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -33,6 +33,25 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T22:59:08.000Z",
           "lastSeen": "2026-12-05T07:20:10.000Z"
+        },
+        {
+          "headline": "Israeli Apache Helicopter Damaged by Small-Arms Fire in Syria.",
+          "url": "https://militarnyi.com/en/news/israeli-apache-damage-small-arms-fire-syria/?utm_source=rss&utm_medium=rss&utm_campaign=israeli-apache-damage-small-arms-fire-syria",
+          "page": "https://inthelooplive.com/story/j4h9t583/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Militarnyi",
+            "Press TV",
+            "Middle East Eye",
+            "Al Jazeera",
+            "The National",
+            "Al-Monitor"
+          ],
+          "outletCount": 16,
+          "place": "Syria",
+          "firstSeen": "2026-12-04T13:32:22.000Z",
+          "lastSeen": "2026-12-05T08:46:25.000Z"
         },
         {
           "headline": "US F-16 jet ‘struck by a missile fired by another US jet,’ Iran’s top military command claims.",
@@ -90,25 +109,6 @@
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-04T23:04:50.000Z",
           "lastSeen": "2026-12-05T09:56:20.000Z"
-        },
-        {
-          "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
-          "url": "https://t.me/presstv/217426",
-          "page": "https://inthelooplive.com/story/d4jz2s8g/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Press TV",
-            "Al Jazeera",
-            "Daily Sabah",
-            "Quds News Network",
-            "The Cradle",
-            "Anadolu Agency"
-          ],
-          "outletCount": 7,
-          "place": "Syria",
-          "firstSeen": "2026-12-04T13:37:13.000Z",
-          "lastSeen": "2026-12-04T19:47:01.000Z"
         },
         {
           "headline": "IRGC Navy says trapped and captured US sea drone in Strait of Hormuz.",
@@ -186,23 +186,23 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 309,
-      "posts": 448,
-      "confirmed": 24,
+      "stories": 316,
+      "posts": 458,
+      "confirmed": 25,
       "disputed": 1,
-      "newStories": 83,
+      "newStories": 89,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
-          "headline": "A Russian drone struck people gathered near a Christmas tree on Artists Square in Zaporizhzhia on Dec.",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n3wcasmbjc2f",
+          "headline": "Russian drone strikes near Zaporizhzhia Christmas tree and injure children, Zelenskyy says – photo, video",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n3wevokv6227",
           "page": "https://inthelooplive.com/story/sb26qcts/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
-            "Kyiv Independent",
             "Ukrainska Pravda",
             "Ukrinform",
+            "Liveuamap",
             "OSINT Live"
           ],
           "outletCount": 4,
@@ -475,10 +475,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 300,
-      "posts": 520,
+      "posts": 519,
       "confirmed": 33,
       "disputed": 0,
-      "newStories": 33,
+      "newStories": 34,
       "busiestPlace": "White House",
       "top": [
         {
@@ -501,23 +501,23 @@
           "lastSeen": "2026-12-05T12:30:23.000Z"
         },
         {
-          "headline": "“The Supreme Court has delivered a devastating blow to the rule of law and the integrity of our justice system by allowing the federal government to bypass our legal process in it…",
-          "url": "https://bsky.app/profile/chrisgeidner.bsky.social/post/3n3uk4qohu22x",
+          "headline": "The Supreme Court and a federal district court both declined to pause the firing squad execution of Fort Hood shooter Nidal Hasan in the hours leading up to the scheduled event Sa…",
+          "url": "https://bsky.app/profile/cnn.com/post/3n3wf5xpxua2m",
           "page": "https://inthelooplive.com/story/vbdsybdo/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "CNN",
             "Law Dork",
             "France 24",
             "New York Times",
             "Reuters",
-            "Arab News",
-            "NBC News"
+            "Arab News"
           ],
           "outletCount": 25,
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T17:00:00.000Z",
-          "lastSeen": "2026-12-05T11:57:45.000Z"
+          "lastSeen": "2026-12-05T13:15:03.659Z"
         },
         {
           "headline": "Ex-Trump adviser John Bolton jailed for mishandling classified material.",
@@ -549,8 +549,8 @@
             "Washington Post",
             "NBC News",
             "USA Today",
-            "CNN",
-            "CNA"
+            "CNA",
+            "CNN"
           ],
           "outletCount": 11,
           "place": "Rulings on the administration",
@@ -615,53 +615,39 @@
           "lastSeen": "2026-12-05T05:00:18.000Z"
         },
         {
-          "headline": "Math teacher Jake Johnson (D) narrowly beat incumbent Rep.",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3vht6i2h42q",
-          "page": "https://inthelooplive.com/story/pw5179q5/",
+          "headline": "Trump Fumes Over Whether He Really Has to Sign Epstein Files Bill",
+          "url": "https://bsky.app/profile/newrepublic.com/post/3n3u64tjyl22s",
+          "page": "https://inthelooplive.com/story/mzz65hzz/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "The New Republic",
+            "Guardian",
+            "Washington Examiner",
             "Washington Post",
-            "NBC News",
-            "States Newsroom",
-            "CNA",
-            "PBS",
-            "Fox News"
+            "The Hill",
+            "The Cradle"
           ],
           "outletCount": 7,
-          "place": "Midterm results",
-          "firstSeen": "2026-12-04T13:25:50.000Z",
-          "lastSeen": "2026-12-05T04:30:03.236Z"
+          "place": "Congress",
+          "firstSeen": "2026-12-04T14:32:42.000Z",
+          "lastSeen": "2026-12-04T21:31:20.000Z"
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "Trump taps US Ambassador Michael Waltz to be next WH press secretary",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3wco3nlnk2l",
-          "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "outlets": 4,
-          "names": [
-            "USA Today",
-            "Reuters",
-            "NBC News"
-          ],
-          "place": "White House",
-          "firstSeen": "2026-12-05T04:23:42.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "ca-politics",
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 130,
-      "posts": 149,
-      "confirmed": 12,
+      "stories": 125,
+      "posts": 147,
+      "confirmed": 13,
       "disputed": 0,
       "newStories": 8,
-      "busiestPlace": "Elections and polls",
+      "busiestPlace": "Manitoba and Saskatchewan",
       "top": [
         {
           "headline": "Dozens taken hostage in Pakistan after gunmen attack Canadian gold mine.",
@@ -679,6 +665,22 @@
           "place": "Provinces",
           "firstSeen": "2026-12-05T01:07:57.000Z",
           "lastSeen": "2026-12-05T11:53:24.000Z"
+        },
+        {
+          "headline": "The Conservatives are wrong to oppose Carney’s Bill C-39.",
+          "url": "https://thehub.ca/2026/12/04/the-conservatives-are-wrong-to-oppose-carneys-bill-c-39/",
+          "page": "https://inthelooplive.com/?segment=ca&alert=e172nveh&topic=ca-bills",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Hub",
+            "Toronto Sun",
+            "Ottawa Citizen"
+          ],
+          "outletCount": 3,
+          "place": "Bills in Parliament",
+          "firstSeen": "2026-12-04T21:34:42.000Z",
+          "lastSeen": "2026-12-04T22:06:36.000Z"
         },
         {
           "headline": "Bank of Canada set for rate hike after November broke 'ugly streak' for jobs: BMO",
@@ -771,21 +773,6 @@
           "place": "Alberta",
           "firstSeen": "2026-12-04T17:31:24.000Z",
           "lastSeen": "2026-12-04T20:51:33.000Z"
-        },
-        {
-          "headline": "Defence firm wins $17M contract to build mine-detecting drone for Canadian military.",
-          "url": "https://www.ctvnews.ca/vancouver/article/ottawa-awards-17m-contract-to-deliver-sea-mine-drone-to-royal-canadian-navy/",
-          "page": "https://inthelooplive.com/story/55civlt9/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CTV News",
-            "Toronto Star"
-          ],
-          "outletCount": 2,
-          "place": "PM and cabinet",
-          "firstSeen": "2026-12-04T16:28:00.000Z",
-          "lastSeen": "2026-12-04T19:52:09.000Z"
         }
       ],
       "breaking": [],
