@@ -57,15 +57,19 @@ function serve(root, slug) {
 
 const seconds = (file) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString().trim());
 
+// Safe area (page px; the video is 2.5x): Reels, TikTok and Shorts cover the top ~12% with
+// their bar, the right edge with buttons, the bottom ~23% with the name and caption, and tall
+// phones crop ~9% off each side in the feed. Everything we show stays inside it.
+const SAFE = { top: 104, left: 44, right: 64, bottom: 176 };
 const CSS = `
   [hidden] { display: none !important; }
   .top, .daybox, .legend, .tap, .ctl, .strip, .cta, #c-eye, #c-title, #c-text, #c-nums, #c-chips, #c-src { display: none !important; }
-  .cap { left: 0 !important; right: 0 !important; width: auto !important; bottom: 150px !important; height: 118px; background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; padding: 0 !important; }
-  #k-top { position: absolute; left: 0; right: 0; top: 0; padding: 18px 20px 0; z-index: 5; }
+  .cap { left: ${SAFE.left}px !important; right: ${SAFE.right}px !important; width: auto !important; bottom: ${SAFE.bottom}px !important; height: 118px; background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; padding: 0 !important; }
+  #k-top { position: absolute; left: ${SAFE.left}px; right: ${SAFE.right}px; top: ${SAFE.top - 10}px; z-index: 5; }
   #k-bar { position: relative; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 18%, transparent); }
   #k-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--loop); }
-  #k-day { position: absolute; left: 20px; top: 36px; z-index: 5; }
-  #k-day .n { font: 800 50px/1 var(--wordmark); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+  #k-day { position: absolute; left: ${SAFE.left}px; right: ${SAFE.right}px; top: ${SAFE.top + 26}px; z-index: 5; }
+  #k-day .n { font: 800 46px/1 var(--wordmark); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
   #k-day em { font-style: normal; color: var(--loop); }
   #k-day .w { font: 700 15px/1.2 var(--body); color: var(--muted); margin-top: 4px; }
   #k-chip { margin-top: 9px; transform-origin: 0 50%; }
@@ -73,13 +77,13 @@ const CSS = `
   .chip.claimed { color: #F0C27A; border: 2px dashed #F0C27A; }
   .chip.reported { color: #F0C27A; background: color-mix(in srgb, #F0C27A 18%, transparent); border: 2px solid transparent; }
   .chip.confirmed { color: #7FD6C2; background: color-mix(in srgb, #7FD6C2 18%, transparent); border: 2px solid transparent; }
-  #k-brand { position: absolute; right: 18px; top: 40px; display: flex; align-items: center; gap: 7px; font: 800 17px/1 var(--wordmark); color: var(--ink); z-index: 5; }
+  #k-brand { position: absolute; left: ${SAFE.left}px; top: ${SAFE.top}px; display: flex; align-items: center; gap: 7px; font: 800 15px/1 var(--wordmark); color: var(--ink); z-index: 5; white-space: nowrap; }
   #k-brand b { width: 9px; height: 9px; border-radius: 50%; background: #E5484D; box-shadow: 0 0 0 4px color-mix(in srgb, #E5484D 30%, transparent); }
-  #k-sub { position: absolute; right: 18px; top: 64px; font: 700 12px var(--body); color: var(--loop); z-index: 5; text-transform: uppercase; letter-spacing: .08em; }
-  #k-cap { position: absolute; left: 36px; right: 36px; bottom: 0; top: 0; display: flex; align-items: center; justify-content: center; text-align: center; }
-  #k-cap p { margin: 0; font: 800 31px/1.18 var(--body); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; paint-order: stroke; -webkit-text-stroke: 7px var(--sea); }
+  #k-sub { position: absolute; right: ${SAFE.right}px; top: ${SAFE.top + 2}px; font: 700 11px/1 var(--body); color: var(--loop); z-index: 5; text-transform: uppercase; letter-spacing: .08em; }
+  #k-cap { position: absolute; left: 0; right: 0; bottom: 0; top: 0; display: flex; align-items: center; justify-content: center; text-align: center; }
+  #k-cap p { margin: 0; font: 800 29px/1.18 var(--body); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; paint-order: stroke; -webkit-text-stroke: 7px var(--sea); }
   #k-cap span.on { color: var(--loop); }
-  #k-panel { position: absolute; left: 16px; right: 16px; top: 176px; z-index: 5; display: flex; flex-direction: column; gap: 10px; }
+  #k-panel { position: absolute; left: ${SAFE.left}px; right: ${SAFE.right}px; top: ${SAFE.top + 148}px; z-index: 5; display: flex; flex-direction: column; gap: 10px; }
   .card, .reply, .quote { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 3px; max-width: 330px; }
   .card b, .reply b, .quote b { font: 800 12px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .card span, .reply span { font: 750 17px var(--body); color: var(--ink); }
@@ -105,18 +109,19 @@ const CSS = `
   .vs .s { flex: 1; text-align: center; font: 800 20px var(--wordmark); padding: 14px 8px; border-radius: 14px; background: var(--card); border: 2px solid; }
   .vs .s.a { border-color: var(--side-a); color: var(--side-a); } .vs .s.b { border-color: var(--side-b); color: var(--side-b); }
   .vs .x { font: 800 16px var(--body); color: var(--muted); }
-  #k-week { position: absolute; left: 16px; right: 16px; top: 162px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; z-index: 5; }
+  #k-week { position: absolute; left: ${SAFE.left}px; right: ${SAFE.right}px; top: ${SAFE.top + 140}px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; z-index: 5; }
   #k-week div { border-radius: 10px; padding: 7px 0; text-align: center; font: 750 12px var(--body); color: var(--muted); background: var(--card); border: 1px solid var(--line); }
   #k-week div.done { color: var(--ink); background: color-mix(in srgb, var(--loop) 25%, var(--card)); }
   #k-week div.now { color: var(--on-loop); background: var(--loop); border-color: var(--loop); }
-  #k-end { position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; justify-content: center; padding: 0 30px 120px; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(6px); }
-  #k-end .q { font: 800 46px/1.05 var(--wordmark); letter-spacing: -.03em; color: var(--ink); }
+  #k-end { position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; justify-content: center; padding: ${SAFE.top}px ${SAFE.right}px ${SAFE.bottom}px ${SAFE.left}px; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(6px); }
+  #k-end .q { font: 800 40px/1.05 var(--wordmark); letter-spacing: -.03em; color: var(--ink); }
   #k-end .q em { font-style: normal; color: var(--loop); } #k-end .arrow { color: var(--muted); }
   #k-end .f { margin-top: 24px; font: 650 19px/1.4 var(--body); color: var(--ink); }
   #k-end .u { margin-top: 18px; display: inline-flex; align-self: flex-start; background: var(--loop); color: var(--on-loop); border-radius: 999px; padding: 12px 18px; font: 750 17px var(--body); }
   #k-end .w { margin-top: 34px; display: flex; align-items: center; gap: 8px; font: 800 22px var(--wordmark); color: var(--ink); }
   #k-end .w b { width: 11px; height: 11px; border-radius: 50%; background: #E5484D; }
   .chip.disputed { color: #F29BC0; background: color-mix(in srgb, #F29BC0 18%, transparent); border: 2px solid transparent; }
+  .card, .reply, .quote, .tally, .first, .row { max-width: 100% !important; box-sizing: border-box; }
   #k-mock { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 700 11px var(--body); color: var(--muted); opacity: .7; z-index: 10; letter-spacing: .04em; }
 `;
 const HTML = `
@@ -236,4 +241,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { patchPlayer, planOf };
+module.exports = { patchPlayer, planOf, SAFE };
