@@ -5,8 +5,8 @@
 //
 // Open to everyone since 3 Dec 2026 (project review C5/D5, Amir: "do 1, 2 and
 // 3"); from 26 Nov it only showed after a visit with ?alerts=1 while Amir
-// tried it. It never shows in demo mode or clip recordings. The daily cap
-// (1, 3 or 5) and the hour between alerts are back on (server RULES.limits).
+// tried it. It never shows in demo mode or clip recordings. Since 5 Dec 2026
+// there is no daily cap: readers pick Breaking, Hot or both instead (Amir).
 //
 // Rules: permission is asked only when the reader presses "Turn on alerts".
 // On iPhone and iPad, web pages can only get alerts once added to the home
@@ -14,7 +14,7 @@
 (() => {
   if (window.customElements?.get('itl-alerts')) return;
   const API = 'https://api.inthelooplive.com/push';
-  const KEY = 'itl-alerts';          // saved choices: {on, topics, max, quiet}
+  const KEY = 'itl-alerts';          // saved choices: {on, topics, kinds, quiet}
   const q = new URLSearchParams(window.itlSearch ?? location.search);
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -36,7 +36,7 @@
     const seg = q.get('segment');
     const view = q.get('view');
     const topic = seg === 'us' ? 'us-politics' : seg === 'ca' ? 'ca-politics' : REGIONS.includes(view) ? view : 'geopolitics';
-    return { on: false, topics: [topic], max: 3, quiet: true };
+    return { on: false, topics: [topic], kinds: ['breaking', 'hot'], quiet: true };
   };
 
   const ua = navigator.userAgent || '';
@@ -62,7 +62,6 @@ itl-alerts[hidden]{display:none}
 .itl-al label.sub{padding-left:24px}
 .itl-al label small{display:block;color:var(--muted,#5b6080);font-size:13px}
 .itl-al input{accent-color:var(--loop,#3047d6);margin-top:3px}
-.itl-al select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line,#e2e5ef);background:var(--bg,#f5f6f8);color:inherit}
 .itl-al .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .itl-al button{min-height:40px;padding:0 16px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--loop,#3047d6);color:var(--on-loop,#fff)}
 .itl-al button.plain{background:none;color:inherit;border:1px solid var(--line,#e2e5ef)}
@@ -88,12 +87,14 @@ itl-alerts[hidden]{display:none}
     const topics = TOPICS.map(([id]) => id).filter((id) => form.elements[id]?.checked);
     // Geopolitics covers its regions.
     const clean = topics.includes('geopolitics') ? topics.filter((t) => !REGIONS.includes(t)) : topics;
-    return { topics: clean, max: Number(form.elements.max.value), quiet: form.elements.quiet.checked, tz: Intl.DateTimeFormat().resolvedOptions().timeZone };
+    const kinds = ['breaking', 'hot'].filter((k) => form.elements[k]?.checked);
+    return { topics: clean, kinds, quiet: form.elements.quiet.checked, tz: Intl.DateTimeFormat().resolvedOptions().timeZone };
   }
 
   async function turnOn(form) {
     const c = choicesFrom(form);
     if (!c.topics.length) { ui.msg = 'Pick at least one topic.'; ui.err = true; return draw(); }
+    if (!c.kinds.length) { ui.msg = 'Pick Breaking, Hot or both.'; ui.err = true; return draw(); }
     ui.busy = true; ui.msg = ''; draw();
     try {
       // Ask first, straight from the button press (Safari needs that).
@@ -108,8 +109,8 @@ itl-alerts[hidden]{display:none}
       }
       await post('subscribe', { subscription: sub.toJSON(), ...c });
       const was = saved()?.on;
-      store.set(KEY, JSON.stringify({ on: true, topics: c.topics, max: c.max, quiet: c.quiet }));
-      window.itlTrack?.(was ? 'alerts_update' : 'alerts_on', { topics: c.topics.join(','), max_per_day: c.max, quiet_hours: c.quiet });
+      store.set(KEY, JSON.stringify({ on: true, topics: c.topics, kinds: c.kinds, quiet: c.quiet }));
+      window.itlTrack?.(was ? 'alerts_update' : 'alerts_on', { topics: c.topics.join(','), kinds: c.kinds.join(','), quiet_hours: c.quiet });
       ui.msg = was ? 'Saved.' : 'Alerts are on. A first notification is on its way so you can see it works.'; ui.err = false;
     } catch (e) {
       window.itlTrack?.('alerts_error', { reason: ['denied', 'dismissed'].includes(e.message) ? e.message : 'failed' });
@@ -143,13 +144,18 @@ itl-alerts[hidden]{display:none}
     }
     if (!supported) return `<h3>News alerts</h3><p>This browser can't show alerts from websites. Chrome, Edge, Firefox and Safari can.</p><div class="row"><button class="plain" data-close>Close</button></div>`;
     const geo = s.topics.includes('geopolitics');
+    const kinds = Array.isArray(s.kinds) && s.kinds.length ? s.kinds : ['breaking', 'hot'];
+    const kind = (id, label, hint) => `<label><input type="checkbox" name="${id}"${kinds.includes(id) ? ' checked' : ''}><span>${label}<small>${hint}</small></span></label>`;
     const box = ([id, label, hint]) => `<label class="${REGIONS.includes(id) ? 'sub' : ''}"><input type="checkbox" name="${id}"${s.topics.includes(id) || (geo && REGIONS.includes(id)) ? ' checked' : ''}${geo && REGIONS.includes(id) ? ' disabled' : ''}><span>${esc(label)}${hint ? `<small>${esc(hint)}</small>` : ''}</span></label>`;
     return `<h3>News alerts</h3>
-<p><b>Breaking</b>: a new event, reported by at least 2 independent sources within 30 minutes. <b>Hot</b>: a story widely covered right now, by 4 or more independent sources. A side's own claims never trigger an alert.</p>
+<p>Pick what you want to hear about. A side's own claims never trigger an alert.</p>
 <form>
 <fieldset><legend>Alert me about</legend>${TOPICS.map(box).join('')}</fieldset>
+<fieldset><legend>Which news</legend>
+${kind('breaking', 'Breaking', 'A new event, reported by at least 2 independent sources within 30 minutes')}
+${kind('hot', 'Hot', 'A story widely covered right now, by 4 or more independent sources')}
+</fieldset>
 <fieldset><legend>When</legend>
-<label><span>At most <select name="max" aria-label="Alerts a day at most">${[1, 3, 5].map((n) => `<option value="${n}"${Number(s.max) === n ? ' selected' : ''}>${n}</option>`).join('')}</select> a day<small>At least an hour apart; if more break at once, they come together</small></span></label>
 <label><input type="checkbox" name="quiet"${s.quiet ? ' checked' : ''}><span>Quiet at night<small>Nothing between 11 PM and 7 AM; one morning alert for what happened overnight</small></span></label>
 </fieldset>
 <div class="row"><button type="submit"${ui.busy ? ' disabled' : ''}>${s.on ? 'Save' : 'Turn on alerts'}</button>${s.on ? `<button type="button" class="plain" data-off${ui.busy ? ' disabled' : ''}>Turn off alerts</button>` : ''}<button type="button" class="plain" data-close>Close</button></div>
