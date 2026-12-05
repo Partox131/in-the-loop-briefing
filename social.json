@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T15:31:03.153Z",
+  "generatedAt": "2026-12-05T15:46:32.213Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 452,
-      "posts": 794,
-      "confirmed": 35,
+      "stories": 461,
+      "posts": 792,
+      "confirmed": 37,
       "disputed": 0,
-      "newStories": 158,
+      "newStories": 164,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -26,10 +26,10 @@
             "Wall Street Journal",
             "Associated Press",
             "New York Times",
-            "Bloomberg",
-            "France 24"
+            "France 24",
+            "The War Zone"
           ],
-          "outletCount": 36,
+          "outletCount": 35,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T22:59:08.000Z",
           "lastSeen": "2026-12-05T14:34:00.000Z"
@@ -128,24 +128,6 @@
           "lastSeen": "2026-12-05T00:01:06.000Z"
         },
         {
-          "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
-          "url": "https://t.me/presstv/217426",
-          "page": "https://inthelooplive.com/story/d4jz2s8g/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Press TV",
-            "Al Jazeera",
-            "WarfareAnalysis",
-            "Clash Report",
-            "OSINT Live"
-          ],
-          "outletCount": 5,
-          "place": "Syria",
-          "firstSeen": "2026-12-04T15:38:59.000Z",
-          "lastSeen": "2026-12-04T19:47:01.000Z"
-        },
-        {
           "headline": "Hezbollah chief Sheikh Naim Qassem says Lebanon's political authority's referral of the Dahr al-Baydar truck case to the Judicial Council implements a US-Israeli order and bears r…",
           "url": "https://t.me/presstv/217536",
           "page": "https://inthelooplive.com/story/ril9dvej/",
@@ -161,6 +143,23 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-05T12:22:20.000Z",
           "lastSeen": "2026-12-05T15:12:50.000Z"
+        },
+        {
+          "headline": "Iran's Araghchi hints at possible shift in nuclear doctrine and warns of 'very dangerous' situation.",
+          "url": "https://www.thenationalnews.com/news/mena/2026/12/05/irans-araghchi-hints-at-possible-shift-in-nuclear-doctrine-and-warns-of-very-dangerous-situation/",
+          "page": "https://inthelooplive.com/story/yup9zkp5/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The National",
+            "Mehr News",
+            "Press TV",
+            "Clash Report"
+          ],
+          "outletCount": 4,
+          "place": "War in Iran",
+          "firstSeen": "2026-12-05T14:01:40.000Z",
+          "lastSeen": "2026-12-05T15:15:25.000Z"
         }
       ],
       "breaking": [],
@@ -184,11 +183,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 316,
-      "posts": 454,
-      "confirmed": 24,
+      "stories": 315,
+      "posts": 450,
+      "confirmed": 26,
       "disputed": 1,
-      "newStories": 102,
+      "newStories": 101,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -255,7 +254,7 @@
           ],
           "outletCount": 3,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T15:31:07.000Z",
+          "firstSeen": "2026-12-04T15:57:49.000Z",
           "lastSeen": "2026-12-05T14:17:20.000Z"
         },
         {
@@ -309,7 +308,7 @@
         {
           "headline": "UK and France accuse Russia of stooping to 'new low' over fake transcript.",
           "url": "https://www.france24.com/en/uk-and-france-accuse-russia-of-stooping-to-new-low-over-fake-transcript",
-          "page": "https://inthelooplive.com/story/zkxuedhk/",
+          "page": "https://inthelooplive.com/story/jcf4syuy/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -331,11 +330,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 45,
-      "posts": 56,
+      "stories": 44,
+      "posts": 55,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 8,
+      "newStories": 7,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -468,11 +467,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 275,
-      "posts": 480,
+      "stories": 272,
+      "posts": 474,
       "confirmed": 33,
       "disputed": 0,
-      "newStories": 41,
+      "newStories": 43,
       "busiestPlace": "White House",
       "top": [
         {
@@ -514,23 +513,23 @@
           "lastSeen": "2026-12-05T14:20:57.026Z"
         },
         {
-          "headline": "Ex-Trump adviser John Bolton jailed for mishandling classified material.",
-          "url": "https://gulfnews.com/world/americas/ex-trump-adviser-john-bolton-jailed-for-mishandling-classified-material-1.500771933",
-          "page": "https://inthelooplive.com/story/lfyhvjo9/",
+          "headline": "Trump renames California forest, mountain after John Wayne",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3waygpaa72l",
+          "page": "https://inthelooplive.com/story/cvzozpsh/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Gulf News",
-            "CGTN",
-            "Japan Today",
-            "Press TV",
-            "Guardian",
-            "South China Morning Post"
+            "USA Today",
+            "Washington Post",
+            "Bloomberg",
+            "CNN",
+            "Al Jazeera",
+            "Washington Examiner"
           ],
           "outletCount": 11,
-          "place": "Rulings on the administration",
-          "firstSeen": "2026-12-04T15:36:45.000Z",
-          "lastSeen": "2026-12-05T03:03:42.000Z"
+          "place": "Executive orders",
+          "firstSeen": "2026-12-04T19:15:17.000Z",
+          "lastSeen": "2026-12-05T15:45:06.284Z"
         },
         {
           "headline": "Federal judge allows Kennedy Center to close for 2-year renovation in win for Trump-controlled board",
@@ -544,7 +543,7 @@
             "Washington Post",
             "CNA",
             "CNN",
-            "USA Today"
+            "Japan Today"
           ],
           "outletCount": 11,
           "place": "Rulings on the administration",
@@ -552,23 +551,23 @@
           "lastSeen": "2026-12-04T23:34:34.000Z"
         },
         {
-          "headline": "Trump renames California forest, mountain after John Wayne",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3waygpaa72l",
-          "page": "https://inthelooplive.com/story/cvzozpsh/",
+          "headline": "Ex-Trump adviser John Bolton jailed for mishandling classified material.",
+          "url": "https://gulfnews.com/world/americas/ex-trump-adviser-john-bolton-jailed-for-mishandling-classified-material-1.500771933",
+          "page": "https://inthelooplive.com/story/lfyhvjo9/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "USA Today",
-            "Bloomberg",
-            "CNN",
-            "Al Jazeera",
-            "Washington Examiner",
-            "NBC News"
+            "Gulf News",
+            "CGTN",
+            "Japan Today",
+            "Press TV",
+            "Guardian",
+            "South China Morning Post"
           ],
           "outletCount": 10,
-          "place": "Executive orders",
-          "firstSeen": "2026-12-04T19:15:17.000Z",
-          "lastSeen": "2026-12-05T12:00:23.000Z"
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-04T18:32:06.000Z",
+          "lastSeen": "2026-12-05T03:03:42.000Z"
         },
         {
           "headline": "Man in critical condition after shooting by ICE officer in San Antonio",
@@ -636,8 +635,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 129,
-      "posts": 147,
+      "stories": 125,
+      "posts": 144,
       "confirmed": 14,
       "disputed": 0,
       "newStories": 18,
@@ -659,6 +658,22 @@
           "place": "Provinces",
           "firstSeen": "2026-12-05T01:07:57.000Z",
           "lastSeen": "2026-12-05T11:53:24.000Z"
+        },
+        {
+          "headline": "The Conservatives are wrong to oppose Carney’s Bill C-39.",
+          "url": "https://thehub.ca/2026/12/04/the-conservatives-are-wrong-to-oppose-carneys-bill-c-39/",
+          "page": "https://inthelooplive.com/?segment=ca&alert=e172nveh&topic=ca-bills",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Hub",
+            "Toronto Sun",
+            "Ottawa Citizen"
+          ],
+          "outletCount": 3,
+          "place": "Bills in Parliament",
+          "firstSeen": "2026-12-04T21:34:42.000Z",
+          "lastSeen": "2026-12-04T22:06:36.000Z"
         },
         {
           "headline": "Poilievre wrapping Washington trip after meeting with U.S.",
@@ -690,21 +705,6 @@
           "place": "PM and cabinet",
           "firstSeen": "2026-12-04T21:53:00.000Z",
           "lastSeen": "2026-12-05T11:00:02.000Z"
-        },
-        {
-          "headline": "The Conservatives are wrong to oppose Carney’s Bill C-39.",
-          "url": "https://thehub.ca/2026/12/04/the-conservatives-are-wrong-to-oppose-carneys-bill-c-39/",
-          "page": "https://inthelooplive.com/?segment=ca&alert=e172nveh&topic=ca-bills",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Hub",
-            "Toronto Sun"
-          ],
-          "outletCount": 2,
-          "place": "Bills in Parliament",
-          "firstSeen": "2026-12-04T21:41:38.000Z",
-          "lastSeen": "2026-12-04T22:06:36.000Z"
         },
         {
           "headline": "Conservatives strategists see tough but winnable race for Poilievre in Ontario vote.",
