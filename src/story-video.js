@@ -6,10 +6,10 @@
 //   first   Who said it first      a story many outlets carry: who had it first, and how fast it spread
 //   update  Update                 a story we made a video about changed: confirmed, disputed, or a new claim
 //
-// Studio (scripts/studio.js) reads stories.json every 10 minutes, picks at most one
+// Studio (server/studio.js) reads stories.json every 10 minutes, picks at most one
 // new video with `pickStoryVideos`, writes its script with `storyVideoSpec`, and asks
 // the public repo's Story video workflow (deploy/story-video.yml) to make it
-// (scripts/story-video.cjs). When the video is on the clips branch, Studio holds it
+// (tools/story-video.cjs). When the video is on the clips branch, Studio holds it
 // like an alert, then posts it on every connected channel.
 //
 // Rules (CLAUDE.md): no AI (fixed templates filled with the story's own data);
@@ -19,9 +19,9 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=e5663c2112';
-import { storyKey, storyMapUrl } from './story-links.js?v=e5663c2112';
-import { tagUrl } from './utm.js?v=e5663c2112';
+import { lengthFor, LIMITS } from './social-publish.js?v=338ddd74e7';
+import { storyKey, storyMapUrl } from './story-links.js?v=338ddd74e7';
+import { tagUrl } from './utm.js?v=338ddd74e7';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;

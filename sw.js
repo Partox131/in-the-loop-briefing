@@ -1,4 +1,4 @@
-// In the Loop service worker: shows push notifications (scripts/push.js on
+// In the Loop service worker: shows push notifications (server/push.js on
 // our server sends them) and opens the story when one is tapped. It does not
 // cache pages or handle any requests, so the site behaves exactly as before.
 self.addEventListener('install', () => self.skipWaiting());

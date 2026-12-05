@@ -8,18 +8,18 @@
 //
 // If the snapshot is missing or stale, it leaves the pages as built (the
 // backgrounder and topics, no live summary) and exits cleanly: it never calls
-// Bluesky directly. Pages and plan: scripts/region-pages.js, docs/research/seo.md.
+// Bluesky directly. Pages and plan: tools/region-pages.js, docs/research/seo.md.
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { makeHierarchy } from '../src/hierarchy.js?v=e5663c2112';
-import { makeLive } from '../src/live.js?v=e5663c2112';
-import { newsPosts } from '../src/news.js?v=e5663c2112';
-import { SnapshotClient } from '../src/snapshot.js?v=e5663c2112';
-import { makeVoice } from '../src/voices.js?v=e5663c2112';
+import { makeHierarchy } from '../src/hierarchy.js?v=338ddd74e7';
+import { makeLive } from '../src/live.js?v=338ddd74e7';
+import { newsPosts } from '../src/news.js?v=338ddd74e7';
+import { SnapshotClient } from '../src/snapshot.js?v=338ddd74e7';
+import { makeVoice } from '../src/voices.js?v=338ddd74e7';
 import { PAGES, renderPage, renderStoryPage, sitemap } from './region-pages.js';
-import { storyKey, storyOfItem } from '../src/story-links.js?v=e5663c2112';
+import { storyKey, storyOfItem } from '../src/story-links.js?v=338ddd74e7';
 
 const SNAPSHOT_URL = 'https://api.inthelooplive.com/snapshot.json';
 
@@ -79,7 +79,7 @@ export async function storyPages({ url, doc = null, hierarchy, now = new Date(),
   const out = {};
   for (const st of doc.storylines) {
     const key = storyKey(st.id);
-    // the region's own preview image when the build made one (scripts/make-og-regions.cjs)
+    // the region's own preview image when the build made one (build/make-og-regions.cjs)
     const image = dir && existsSync(join(dir, `og/${st.region}.png`)) ? `og/${st.region}.png` : 'og-image.png';
     out[`story/${key}/index.html`] = renderStoryPage({ st, key, h: hierarchy, now, analytics, image });
   }

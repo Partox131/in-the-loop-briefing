@@ -1,11 +1,11 @@
-// Auto-posting breaking and hot news to our social channels (Studio, scripts/studio.js).
+// Auto-posting breaking and hot news to our social channels (Studio, server/studio.js).
 //
 // Amir, 2 Dec 2026: "whatever we post on push notification can also be posted on
 // our channels, this way we cover hot and breaking news in real time (this
 // excludes channels that require video). Then, we just can tune the content we
 // post or push notif all in one place."
 //
-// The push service (scripts/push.js) records every breaking or hot storyline in
+// The push service (server/push.js) records every breaking or hot storyline in
 // push.db (`stories`). Studio reads that table every minute, picks what to post
 // under the settings below, holds each post for a few minutes so Amir can cancel
 // it, then publishes it to Bluesky, Threads and X, and its share card as an
@@ -15,9 +15,9 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=e5663c2112';
-import { tagUrl } from './utm.js?v=e5663c2112';
-import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=e5663c2112';
+import { lengthFor, LIMITS } from './social-publish.js?v=338ddd74e7';
+import { tagUrl } from './utm.js?v=338ddd74e7';
+import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=338ddd74e7';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -102,7 +102,7 @@ export function readSettingsFile(file, read) {
   return text === undefined ? { ...cleanSettings({}), autopost: false, unreadable: true } : settingsFromText(text);
 }
 
-/** Which kinds push (for scripts/push.js). */
+/** Which kinds push (for server/push.js). */
 export const pushKinds = (s) => new Set(['breaking', 'hot'].filter((k) => cleanSettings(s)[k].push));
 
 /** The map link for a post (its story, else its region), tagged so GA4 shows which channel brought the visit. */

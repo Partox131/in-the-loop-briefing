@@ -1,7 +1,7 @@
 // Map views for the live page: a simple equirectangular projection, so the
 // browser can place bubbles by longitude/latitude without a map library.
 // The country outlines (public/maps.json) are drawn with the same function
-// by scripts/make-maps.js, from Natural Earth data (public domain).
+// by build/make-maps.js, from Natural Earth data (public domain).
 
 /** Each view: a lon/lat box and the pixel width it is drawn at. */
 export const MAP_VIEWS = {

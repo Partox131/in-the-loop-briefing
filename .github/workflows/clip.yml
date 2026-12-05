@@ -4,7 +4,7 @@ name: Daily clip
 # YouTube Shorts and Instagram Reels, with a spoken voiceover of each story card
 # (Kokoro or Piper, free offline text-to-speech), cut tight with zoom-through
 # changes and a whoosh (tools/edit-clip.cjs, sounds from tools/make-sfx.py), and a music bed we make ourselves
-# (scripts/make-music.py: pulse, drift, tension or bright). The videos are attached to the run as a
+# (tools/make-music.py: pulse, drift, tension or bright). The videos are attached to the run as a
 # download ("clips") and the latest set is also kept on the `clips` branch;
 # nothing is posted anywhere. Built from deploy/clip.yml in
 # the private repo; edit it there, not here. Run it from the Actions tab

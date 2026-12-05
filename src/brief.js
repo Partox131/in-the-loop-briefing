@@ -12,20 +12,20 @@
 //                                                      ▼
 //                     breadth quota (fewer items per child higher up)
 
-import { ago, bold, cyan, dim, formatPost, green, magenta, yellow } from './format.js?v=e5663c2112';
-import { applyQuota, rankPosts } from './rank.js?v=e5663c2112';
-import { searchTopic } from './search.js?v=e5663c2112';
-import { KEEP_PER_VOICE } from './snapshot.js?v=e5663c2112';
-import { buildStorylines } from './storylines.js?v=e5663c2112';
-import { byDid, resolveVoices, TIER_NAME, voicesFor } from './voices.js?v=e5663c2112';
-import { conflictOfNode } from './credibility.js?v=e5663c2112';
+import { ago, bold, cyan, dim, formatPost, green, magenta, yellow } from './format.js?v=338ddd74e7';
+import { applyQuota, rankPosts } from './rank.js?v=338ddd74e7';
+import { searchTopic } from './search.js?v=338ddd74e7';
+import { KEEP_PER_VOICE } from './snapshot.js?v=338ddd74e7';
+import { buildStorylines } from './storylines.js?v=338ddd74e7';
+import { byDid, resolveVoices, TIER_NAME, voicesFor } from './voices.js?v=338ddd74e7';
+import { conflictOfNode } from './credibility.js?v=338ddd74e7';
 
 /**
  * @param {object} o
- * @param {import('./bsky.js?v=e5663c2112').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=e5663c2112').makeHierarchy>} o.hierarchy
+ * @param {import('./bsky.js?v=338ddd74e7').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=338ddd74e7').makeHierarchy>} o.hierarchy
  * @param {string} o.node
- * @param {import('./voices.js?v=e5663c2112').Voice[]} o.voices   the whole registry
+ * @param {import('./voices.js?v=338ddd74e7').Voice[]} o.voices   the whole registry
  * @param {Date} o.since
  * @param {Date} [o.now]
  * @param {boolean} [o.search]   also pull the open conversation via search (default true)
@@ -116,7 +116,7 @@ export async function buildBrief({ client, hierarchy: h, node, voices, since, no
 
   const ranked = rankPosts(onTopic, { voices: voiceIndex, now, halfLifeHours: breadth.halfLifeHours });
   const all = storylines ? buildStorylines(ranked) : [];
-  // quota: false keeps every storyline (the server's storyline tracker, scripts/stories.js)
+  // quota: false keeps every storyline (the server's storyline tracker, server/stories.js)
   const stories = quota ? applyQuota(all, { ...breadth, childOf: (s) => s.lead.node }) : all;
 
   return {

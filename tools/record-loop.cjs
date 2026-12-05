@@ -3,7 +3,7 @@
 // TikTok, Shorts and Reels (Amir, 26 Nov 2026: the daily clip is the phone
 // loop, recorded). Needs Playwright with Chromium, and ffmpeg.
 //
-//   node scripts/record-loop.cjs [url] [out.mp4]
+//   node tools/record-loop.cjs [url] [out.mp4]
 //
 // url defaults to https://inthelooplive.com/; add ?segment=us or
 // ?segment=ca for those segments, or demo=1 for sample data. The page is
@@ -11,7 +11,7 @@
 // ?clip=1, which plays the loop on its own and ends on a card with the
 // address. Frames come from Chrome's screencast and are timed as they arrive.
 // Next to the video it writes <out>.cues.json: when each story card appeared
-// (seconds from the first frame) and what it said, for scripts/voiceover.cjs.
+// (seconds from the first frame) and what it said, for tools/voiceover.cjs.
 const { chromium } = require('playwright');
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');

@@ -4,7 +4,7 @@
 Nothing is sampled or downloaded, so we own every track outright and no
 platform can flag it. Each bed is 75 s; the clip step trims and fades it.
 
-    python3 scripts/make-music.py <out-dir>      # writes <name>.wav for each track
+    python3 tools/make-music.py <out-dir>      # writes <name>.wav for each track
 """
 import os, sys
 import numpy as np

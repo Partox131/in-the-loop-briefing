@@ -1,6 +1,6 @@
 name: Resource stats
 
-# Once a day, counts which sources feed the site (scripts/resource-stats.js in
+# Once a day, counts which sources feed the site (tools/resource-stats.js in
 # the private in-the-loop repo, tools/resource-stats.js here) and pushes the
 # CSV files, numbers.csv (audience numbers, one row a day, kept) and social.json (the day's top stories, for the social post drafts;
 # the Pages workflow also refreshes social.json about every 15 minutes)

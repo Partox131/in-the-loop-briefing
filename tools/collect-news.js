@@ -4,7 +4,7 @@
 // news.json for the static site. Run every 15 minutes by the public site's
 // GitHub Actions workflow (deploy/pages.yml), free and with no AI.
 //
-//   node scripts/collect-news.js [--sources news.sources.json]
+//   node tools/collect-news.js [--sources news.sources.json]
 //     [--hierarchy topics.hierarchy.example.json] [--node politics]
 //     [--previous <url or file of the last news.json>] [--out news.json]
 //     [--hours 48] [--no-feeds] [--no-telegram]
@@ -16,8 +16,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makeHierarchy } from '../src/hierarchy.js?v=e5663c2112';
-import { makeOutlets, mergeArticles, parseFeed, parseTelegram, telegramOutlets } from '../src/news.js?v=e5663c2112';
+import { makeHierarchy } from '../src/hierarchy.js?v=338ddd74e7';
+import { makeOutlets, mergeArticles, parseFeed, parseTelegram, telegramOutlets } from '../src/news.js?v=338ddd74e7';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'InTheLoopNewsCollector/0.1 (+https://inthelooplive.com/)';

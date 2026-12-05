@@ -2,7 +2,7 @@
 //
 // Grouping a day of reports into stories took a phone about 3 seconds in one
 // block before the map could appear. The server already has the posts, so
-// scripts/views-run.js runs the very same code (makeLive in src/live.js) after
+// server/views-run.js runs the very same code (makeLive in src/live.js) after
 // each poll and writes views.json: every map view of every segment (the
 // world, each region, each broad topic) for each time window, plus the day's
 // tour. The page draws those at once and only adds the posts that reached it
