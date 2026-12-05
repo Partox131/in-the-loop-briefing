@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T15:15:31.532Z",
+  "generatedAt": "2026-12-05T15:31:03.153Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 457,
-      "posts": 792,
-      "confirmed": 34,
+      "stories": 452,
+      "posts": 794,
+      "confirmed": 35,
       "disputed": 0,
-      "newStories": 159,
+      "newStories": 158,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -146,38 +146,68 @@
           "lastSeen": "2026-12-04T19:47:01.000Z"
         },
         {
-          "headline": "💬 Hezbollah chief warns of danger of West-backed ‘Greater Israel’ project.",
-          "url": "https://t.me/Irna_en/42937",
+          "headline": "Hezbollah chief Sheikh Naim Qassem says Lebanon's political authority's referral of the Dahr al-Baydar truck case to the Judicial Council implements a US-Israeli order and bears r…",
+          "url": "https://t.me/presstv/217536",
           "page": "https://inthelooplive.com/story/ril9dvej/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
+            "Press TV",
             "IRNA",
             "Mehr News",
-            "Press TV",
             "Resistance Trench"
           ],
           "outletCount": 4,
           "place": "Lebanon",
           "firstSeen": "2026-12-05T12:22:20.000Z",
-          "lastSeen": "2026-12-05T14:49:43.000Z"
+          "lastSeen": "2026-12-05T15:12:50.000Z"
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "Hezbollah chief vows more protests against Lebanese government",
+          "url": "https://bsky.app/profile/reuters.com/post/3n3wl2waboa2y",
+          "page": "https://inthelooplive.com/story/ol35n059/",
+          "outlets": 3,
+          "names": [
+            "Reuters",
+            "The New Arab"
+          ],
+          "place": "Lebanon",
+          "firstSeen": "2026-12-05T13:37:05.000Z"
+        }
+      ]
     },
     {
       "id": "eastern-europe",
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 312,
-      "posts": 445,
-      "confirmed": 23,
+      "stories": 316,
+      "posts": 454,
+      "confirmed": 24,
       "disputed": 1,
       "newStories": 102,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
+        {
+          "headline": "Moscow will ‘never’ accept Ukrainian NATO membership, says Russia’s Lavrov",
+          "url": "https://bsky.app/profile/politico.eu/post/3n3wlia6ejn2e",
+          "page": "https://inthelooplive.com/story/5kjbljt7/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "POLITICO Europe",
+            "Doha News",
+            "TASS",
+            "Clash Report"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-05T12:45:35.000Z",
+          "lastSeen": "2026-12-05T15:08:10.192Z"
+        },
         {
           "headline": "Ukraine, the US, the EU, NATO, and five major European nations declared on Dec.",
           "url": "https://bsky.app/profile/kyivpost.com/post/3n3w3mmvel22p",
@@ -196,38 +226,21 @@
           "lastSeen": "2026-12-05T10:24:18.323Z"
         },
         {
-          "headline": "Estonian foreign minister says Russian strike on people near Zaporizhzhia Christmas tree is absolutely horrific.",
-          "url": "https://www.pravda.com.ua/eng/news/2026/12/05/8066210/",
-          "page": "https://inthelooplive.com/story/sb26qcts/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
+          "headline": "A Russian drone struck people gathered near a Christmas tree on Artists Square in Zaporizhzhia on Dec.",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n3wcasmbjc2f",
+          "page": "https://inthelooplive.com/story/mtpcsgtm/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
           "outlets": [
-            "Ukrainska Pravda",
+            "Kyiv Independent",
             "OSINT Live",
             "Clash Report",
             "Liveuamap"
           ],
           "outletCount": 4,
           "place": "Front line",
-          "firstSeen": "2026-12-05T12:29:20.000Z",
-          "lastSeen": "2026-12-05T14:13:00.000Z"
-        },
-        {
-          "headline": "Moscow will ‘never’ accept Ukrainian NATO membership, says Russia’s Lavrov",
-          "url": "https://bsky.app/profile/politico.eu/post/3n3wlia6ejn2e",
-          "page": "https://inthelooplive.com/story/5kjbljt7/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "POLITICO Europe",
-            "Doha News",
-            "TASS",
-            "Clash Report"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-05T12:45:35.000Z",
-          "lastSeen": "2026-12-05T15:08:10.192Z"
+          "firstSeen": "2026-12-05T12:22:57.858Z",
+          "lastSeen": "2026-12-05T13:30:37.000Z"
         },
         {
           "headline": "Air Assault Forces Used Underwater Bridges for the First Time During Operation Whale.",
@@ -262,6 +275,22 @@
           "lastSeen": "2026-12-05T12:46:38.000Z"
         },
         {
+          "headline": "Pete Hegseth is delaying the transfer of about 60 PAC-3 Patriot interceptor missiles to Ukraine, even though NATO allies have already paid for them, NBC News reported.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3wl3zo6r22p",
+          "page": "https://inthelooplive.com/story/s5wywxpi/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Ukrainska Pravda",
+            "NBC News"
+          ],
+          "outletCount": 3,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T20:40:11.000Z",
+          "lastSeen": "2026-12-05T15:26:37.891Z"
+        },
+        {
           "headline": "Massive Russian missile attack on central Ukraine damages infrastructure in Kaniv, traffic across dam halted",
           "url": "https://bsky.app/profile/pravda.ua/post/3n3w6j3p5xc27",
           "page": "https://inthelooplive.com/story/in9bggaa/",
@@ -292,22 +321,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T19:57:01.049Z",
           "lastSeen": "2026-12-05T10:14:11.000Z"
-        },
-        {
-          "headline": "Estonia vows to close Baltic Sea to Russian ships if Moscow attacks NATO or EU.",
-          "url": "https://www.ukrinform.net/rubric-polytics/4191624-estonia-vows-to-close-baltic-sea-to-russian-ships-if-moscow-attacks-nato-or-eu.html",
-          "page": "https://inthelooplive.com/story/ucrhjmul/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Ukrinform",
-            "Meduza",
-            "Militarnyi"
-          ],
-          "outletCount": 3,
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-04T16:32:35.000Z",
-          "lastSeen": "2026-12-04T21:26:00.000Z"
         }
       ],
       "breaking": [],
@@ -318,8 +331,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 46,
-      "posts": 57,
+      "stories": 45,
+      "posts": 56,
       "confirmed": 3,
       "disputed": 0,
       "newStories": 8,
@@ -455,9 +468,9 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 281,
-      "posts": 484,
-      "confirmed": 34,
+      "stories": 275,
+      "posts": 480,
+      "confirmed": 33,
       "disputed": 0,
       "newStories": 41,
       "busiestPlace": "White House",
@@ -527,11 +540,11 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Associated Press",
-            "Washington Post",
             "NBC News",
+            "Washington Post",
             "CNA",
-            "USA Today",
-            "CNN"
+            "CNN",
+            "USA Today"
           ],
           "outletCount": 11,
           "place": "Rulings on the administration",
@@ -616,32 +629,18 @@
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "Trump announces Mike Waltz as next White House press secretary",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3witrtv362b",
-          "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "outlets": 4,
-          "names": [
-            "Washington Post",
-            "USA Today",
-            "NBC News"
-          ],
-          "place": "White House",
-          "firstSeen": "2026-12-05T04:23:42.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "ca-politics",
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 127,
+      "stories": 129,
       "posts": 147,
-      "confirmed": 15,
+      "confirmed": 14,
       "disputed": 0,
-      "newStories": 17,
+      "newStories": 18,
       "busiestPlace": "Elections and polls",
       "top": [
         {
@@ -660,22 +659,6 @@
           "place": "Provinces",
           "firstSeen": "2026-12-05T01:07:57.000Z",
           "lastSeen": "2026-12-05T11:53:24.000Z"
-        },
-        {
-          "headline": "The Conservatives are wrong to oppose Carney’s Bill C-39.",
-          "url": "https://thehub.ca/2026/12/04/the-conservatives-are-wrong-to-oppose-carneys-bill-c-39/",
-          "page": "https://inthelooplive.com/?segment=ca&alert=e172nveh&topic=ca-bills",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Hub",
-            "Toronto Sun",
-            "Ottawa Citizen"
-          ],
-          "outletCount": 3,
-          "place": "Bills in Parliament",
-          "firstSeen": "2026-12-04T21:34:42.000Z",
-          "lastSeen": "2026-12-04T22:06:36.000Z"
         },
         {
           "headline": "Poilievre wrapping Washington trip after meeting with U.S.",
@@ -709,6 +692,21 @@
           "lastSeen": "2026-12-05T11:00:02.000Z"
         },
         {
+          "headline": "The Conservatives are wrong to oppose Carney’s Bill C-39.",
+          "url": "https://thehub.ca/2026/12/04/the-conservatives-are-wrong-to-oppose-carneys-bill-c-39/",
+          "page": "https://inthelooplive.com/?segment=ca&alert=e172nveh&topic=ca-bills",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Hub",
+            "Toronto Sun"
+          ],
+          "outletCount": 2,
+          "place": "Bills in Parliament",
+          "firstSeen": "2026-12-04T21:41:38.000Z",
+          "lastSeen": "2026-12-04T22:06:36.000Z"
+        },
+        {
           "headline": "Conservatives strategists see tough but winnable race for Poilievre in Ontario vote.",
           "url": "https://www.thestar.com/politics/federal/conservatives-strategists-see-tough-but-winnable-race-for-poilievre-in-ontario-vote/article_9462e7c1-d40c-5a65-9284-eb94e8b6aa04.html",
           "page": "https://inthelooplive.com/story/418a9o83/",
@@ -739,21 +737,6 @@
           "lastSeen": "2026-12-04T20:57:50.000Z"
         },
         {
-          "headline": "Alberta NDP files lawsuit asking court to reject controversial new electoral map.",
-          "url": "https://www.nationalobserver.com/2026/12/04/news/alberta-ndp-files-lawsuit-asking-courts-urgent-hearing-rejection-electoral-map",
-          "page": "https://inthelooplive.com/story/j6b5y9ww/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "National Observer",
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 2,
-          "place": "Alberta",
-          "firstSeen": "2026-12-04T17:31:24.000Z",
-          "lastSeen": "2026-12-04T20:51:33.000Z"
-        },
-        {
           "headline": "Defence firm wins $17M contract to build mine-detecting drone for Canadian military.",
           "url": "https://www.ctvnews.ca/vancouver/article/ottawa-awards-17m-contract-to-deliver-sea-mine-drone-to-royal-canadian-navy/",
           "page": "https://inthelooplive.com/story/55civlt9/",
@@ -767,6 +750,21 @@
           "place": "PM and cabinet",
           "firstSeen": "2026-12-04T16:28:00.000Z",
           "lastSeen": "2026-12-04T19:52:09.000Z"
+        },
+        {
+          "headline": "New Brunswick making progress in talks with Quebec firm to reopen pulp mill: minister",
+          "url": "https://www.winnipegfreepress.com/business/2026/12/04/new-brunswick-making-progress-in-talks-with-quebec-firm-to-reopen-pulp-mill-minister",
+          "page": "https://inthelooplive.com/story/my1ydp3n/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "Toronto Star"
+          ],
+          "outletCount": 2,
+          "place": "Quebec",
+          "firstSeen": "2026-12-04T17:28:00.000Z",
+          "lastSeen": "2026-12-04T17:28:21.000Z"
         }
       ],
       "breaking": [],
