@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T16:17:26.301Z",
+  "generatedAt": "2026-12-05T16:32:52.432Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,10 +9,10 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 459,
-      "posts": 800,
-      "confirmed": 38,
+      "posts": 799,
+      "confirmed": 39,
       "disputed": 0,
-      "newStories": 168,
+      "newStories": 176,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -64,13 +64,13 @@
             "The New Arab",
             "Middle East Eye",
             "Al Jazeera",
-            "The National",
-            "Al-Monitor"
+            "New York Times",
+            "The National"
           ],
-          "outletCount": 10,
+          "outletCount": 14,
           "place": "Syria",
           "firstSeen": "2026-12-04T16:36:36.000Z",
-          "lastSeen": "2026-12-04T19:47:01.000Z"
+          "lastSeen": "2026-12-05T16:03:36.000Z"
         },
         {
           "headline": "US destroys another Iranian sea drone attempting to lay mines.",
@@ -111,25 +111,6 @@
           "lastSeen": "2026-12-05T12:08:01.000Z"
         },
         {
-          "headline": "Iran's Araghchi says US war goals have failed, urges negotiated solution",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n3wof3kkwr2a",
-          "page": "https://inthelooplive.com/story/4byccxyq/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "The National",
-            "Mehr News",
-            "Press TV",
-            "Jerusalem Post",
-            "DD Geopolitics"
-          ],
-          "outletCount": 7,
-          "place": "War in Iran",
-          "firstSeen": "2026-12-05T13:41:01.000Z",
-          "lastSeen": "2026-12-05T16:00:06.041Z"
-        },
-        {
           "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
           "url": "https://bsky.app/profile/reuters.com/post/3n3val337kn27",
           "page": "https://inthelooplive.com/story/2v9h58zz/",
@@ -146,7 +127,26 @@
           "outletCount": 6,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-04T23:04:50.000Z",
-          "lastSeen": "2026-12-05T12:09:40.000Z"
+          "lastSeen": "2026-12-05T09:20:22.000Z"
+        },
+        {
+          "headline": "Iran can’t hit US soil, but it can bomb US bases: Araghchi at Doha Forum.",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/5/iran-cant-hit-us-soil-but-it-can-bomb-us-bases-araghchi-at-doha-forum?traffic_source=rss",
+          "page": "https://inthelooplive.com/story/yup9zkp5/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "The National",
+            "Mehr News",
+            "Press TV",
+            "DD Geopolitics",
+            "Clash Report"
+          ],
+          "outletCount": 6,
+          "place": "War in Iran",
+          "firstSeen": "2026-12-05T14:01:40.000Z",
+          "lastSeen": "2026-12-05T15:33:49.000Z"
         },
         {
           "headline": "⭕️ Qatar’s Emir Tamim bin Hamad Al-Thani and US President Donald Trump discussed diplomatic efforts to ease regional tensions, safeguard freedom of maritime navigation, and streng…",
@@ -190,13 +190,30 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 309,
-      "posts": 441,
-      "confirmed": 26,
+      "stories": 307,
+      "posts": 436,
+      "confirmed": 25,
       "disputed": 1,
-      "newStories": 97,
+      "newStories": 93,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
+        {
+          "headline": "It is the highest Russian death toll from the war in Ukraine reported by a western official, with Blaise Metreweli's adding that more than one million Russians are believed to hav…",
+          "url": "https://bsky.app/profile/cnn.com/post/3n3wl2cc7vg23",
+          "page": "https://inthelooplive.com/story/orrazy95/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNN",
+            "Guardian",
+            "DD Geopolitics",
+            "Clash Report"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-05T10:25:33.000Z",
+          "lastSeen": "2026-12-05T15:00:22.972Z"
+        },
         {
           "headline": "Moscow will ‘never’ accept Ukrainian NATO membership, says Russia’s Lavrov",
           "url": "https://bsky.app/profile/politico.eu/post/3n3wlia6ejn2e",
@@ -230,23 +247,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T22:58:00.000Z",
           "lastSeen": "2026-12-05T10:24:18.323Z"
-        },
-        {
-          "headline": "Mirage Patrol Boat Struck by DIU at FSB Base.",
-          "url": "https://militarnyi.com/en/news/mirage-patrol-boat-struck-by-diu-fsb-base/?utm_source=rss&utm_medium=rss&utm_campaign=mirage-patrol-boat-struck-by-diu-fsb-base",
-          "page": "https://inthelooplive.com/?alert=ylf00vxe&topic=ukraine-war",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Militarnyi",
-            "Ukrinform",
-            "Ukrainska Pravda",
-            "OSINT Live"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T16:30:14.000Z",
-          "lastSeen": "2026-12-04T20:35:43.000Z"
         },
         {
           "headline": "A Russian drone struck people gathered near a Christmas tree on Artists Square in Zaporizhzhia on Dec.",
@@ -283,22 +283,6 @@
           "lastSeen": "2026-12-05T15:58:12.000Z"
         },
         {
-          "headline": "Why has MI6 chief issued warnings about Russian AI cyber-attacks?.",
-          "url": "https://www.theguardian.com/technology/2026/dec/05/why-mi6-chief-issued-warnings-russian-ai-cyber-attacks",
-          "page": "https://inthelooplive.com/story/xph8midg/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Guardian",
-            "DD Geopolitics",
-            "Clash Report"
-          ],
-          "outletCount": 3,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-05T10:25:33.000Z",
-          "lastSeen": "2026-12-05T12:46:38.000Z"
-        },
-        {
           "headline": "Paid for but held up: Pentagon chief behind delay in Patriot missile deliveries to Ukraine – NBC News",
           "url": "https://bsky.app/profile/pravda.ua/post/3n3wmja4yik2v",
           "page": "https://inthelooplive.com/story/s5wywxpi/",
@@ -329,6 +313,22 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-05T09:20:00.000Z",
           "lastSeen": "2026-12-05T11:27:53.000Z"
+        },
+        {
+          "headline": "UK and France accuse Russia of stooping to 'new low' over fake transcript.",
+          "url": "https://www.france24.com/en/uk-and-france-accuse-russia-of-stooping-to-new-low-over-fake-transcript",
+          "page": "https://inthelooplive.com/story/jcf4syuy/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "France 24",
+            "Arab News",
+            "Meduza"
+          ],
+          "outletCount": 3,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T19:57:01.049Z",
+          "lastSeen": "2026-12-05T10:14:11.000Z"
         }
       ],
       "breaking": [],
@@ -353,8 +353,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 43,
-      "posts": 53,
+      "stories": 41,
+      "posts": 51,
       "confirmed": 3,
       "disputed": 0,
       "newStories": 7,
@@ -454,20 +454,6 @@
           "lastSeen": "2026-12-05T02:38:48.000Z"
         },
         {
-          "headline": "Chinese national charged with acting as unregistered foreign agent in US | The Jerusalem Post",
-          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n3wix5qosd2z",
-          "page": "https://inthelooplive.com/?alert=vlpg21e8&topic=us-china",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Jerusalem Post"
-          ],
-          "outletCount": 1,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-05T14:22:49.403Z",
-          "lastSeen": "2026-12-05T14:22:49.403Z"
-        },
-        {
           "headline": "The Nvidia Scandal Is Emboldening China Hawks—and Testing Trump’s Truce",
           "url": "https://bsky.app/profile/wsj.com/post/3n3vfgtiuq52d",
           "page": "https://inthelooplive.com/?alert=z86ufmgp&topic=us-china",
@@ -480,6 +466,20 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-05T03:47:21.303Z",
           "lastSeen": "2026-12-05T03:47:21.303Z"
+        },
+        {
+          "headline": "In the meantime, there are Chinese (also Taiwanese for that matter) mines creating tremendous environmental impacts and displacement in Indonesia that he’ll never acknowledge",
+          "url": "https://bsky.app/profile/brianhioe.bsky.social/post/3n3v2ilevpk2w",
+          "page": "https://inthelooplive.com/?alert=l21ux47n&topic=taiwan",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "New Bloom"
+          ],
+          "outletCount": 1,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-05T00:31:29.037Z",
+          "lastSeen": "2026-12-05T00:31:29.037Z"
         }
       ],
       "breaking": [],
@@ -490,11 +490,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 285,
-      "posts": 470,
+      "stories": 284,
+      "posts": 468,
       "confirmed": 30,
       "disputed": 0,
-      "newStories": 43,
+      "newStories": 45,
       "busiestPlace": "White House",
       "top": [
         {
@@ -671,9 +671,9 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 129,
-      "posts": 146,
-      "confirmed": 12,
+      "stories": 126,
+      "posts": 143,
+      "confirmed": 10,
       "disputed": 0,
       "newStories": 21,
       "busiestPlace": "Elections and polls",
@@ -758,21 +758,6 @@
           "lastSeen": "2026-12-04T20:57:50.000Z"
         },
         {
-          "headline": "Defence firm wins $17M contract to build mine-detecting drone for Canadian military.",
-          "url": "https://www.ctvnews.ca/vancouver/article/ottawa-awards-17m-contract-to-deliver-sea-mine-drone-to-royal-canadian-navy/",
-          "page": "https://inthelooplive.com/story/55civlt9/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CTV News",
-            "Toronto Star"
-          ],
-          "outletCount": 2,
-          "place": "PM and cabinet",
-          "firstSeen": "2026-12-04T16:28:00.000Z",
-          "lastSeen": "2026-12-04T19:52:09.000Z"
-        },
-        {
           "headline": "New Brunswick making progress in talks with Quebec firm to reopen pulp mill: minister",
           "url": "https://www.winnipegfreepress.com/business/2026/12/04/new-brunswick-making-progress-in-talks-with-quebec-firm-to-reopen-pulp-mill-minister",
           "page": "https://inthelooplive.com/story/my1ydp3n/",
@@ -801,6 +786,21 @@
           "place": "Alberta",
           "firstSeen": "2026-12-04T18:10:02.000Z",
           "lastSeen": "2026-12-04T22:26:48.470Z"
+        },
+        {
+          "headline": "Bank of Canada set for rate hike after November broke 'ugly streak' for jobs: BMO",
+          "url": "https://www.nationalobserver.com/2026/12/04/news/bank-canada-set-rate-hike-after-november-broke-ugly-streak-jobs-bmo",
+          "page": "https://inthelooplive.com/story/4gtfkcka/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "National Observer",
+            "iPolitics"
+          ],
+          "outletCount": 2,
+          "place": "Interest rates",
+          "firstSeen": "2026-12-04T16:46:55.000Z",
+          "lastSeen": "2026-12-04T19:49:55.000Z"
         }
       ],
       "breaking": [],
