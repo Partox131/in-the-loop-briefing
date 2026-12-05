@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T03:07:43.782Z",
+  "generatedAt": "2026-12-05T03:23:20.760Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 516,
-      "posts": 840,
+      "stories": 515,
+      "posts": 842,
       "confirmed": 47,
       "disputed": 0,
-      "newStories": 71,
+      "newStories": 68,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -29,9 +29,9 @@
             "New York Post",
             "Korea Times"
           ],
-          "outletCount": 31,
+          "outletCount": 33,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T23:01:10.005Z",
+          "firstSeen": "2026-12-04T22:59:08.000Z",
           "lastSeen": "2026-12-05T02:17:03.000Z"
         },
         {
@@ -179,7 +179,7 @@
             "NBC News"
           ],
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T23:01:10.005Z"
+          "firstSeen": "2026-12-04T22:59:08.000Z"
         }
       ]
     },
@@ -188,11 +188,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 366,
-      "posts": 544,
-      "confirmed": 26,
+      "stories": 367,
+      "posts": 543,
+      "confirmed": 24,
       "disputed": 0,
-      "newStories": 33,
+      "newStories": 28,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -349,7 +349,7 @@
       "posts": 67,
       "confirmed": 4,
       "disputed": 0,
-      "newStories": 12,
+      "newStories": 10,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -485,11 +485,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 354,
-      "posts": 548,
-      "confirmed": 38,
+      "stories": 357,
+      "posts": 549,
+      "confirmed": 36,
       "disputed": 0,
-      "newStories": 65,
+      "newStories": 62,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -512,6 +512,25 @@
           "lastSeen": "2026-12-05T01:49:53.000Z"
         },
         {
+          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
+          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Hill",
+            "CGTN",
+            "Japan Today",
+            "Press TV",
+            "Guardian",
+            "South China Morning Post"
+          ],
+          "outletCount": 11,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-04T13:32:06.000Z",
+          "lastSeen": "2026-12-05T01:26:52.000Z"
+        },
+        {
           "headline": "Federal judge allows Kennedy Center to close for 2-year renovation in win for Trump-controlled board",
           "url": "https://bsky.app/profile/apnews.com/post/3n3udglcx5x25",
           "page": null,
@@ -522,32 +541,13 @@
             "USA Today",
             "Washington Post",
             "NBC News",
-            "CNN",
-            "CNA"
+            "CNA",
+            "CNN"
           ],
           "outletCount": 11,
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T17:14:04.000Z",
           "lastSeen": "2026-12-04T23:34:34.000Z"
-        },
-        {
-          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
-          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Hill",
-            "Japan Today",
-            "Press TV",
-            "Guardian",
-            "South China Morning Post",
-            "Washington Examiner"
-          ],
-          "outletCount": 10,
-          "place": "Rulings on the administration",
-          "firstSeen": "2026-12-04T13:32:06.000Z",
-          "lastSeen": "2026-12-04T20:58:15.000Z"
         },
         {
           "headline": "Second federal judge blocks Trump's proposed arch, adding another barrier to the contentious project",
@@ -690,11 +690,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 142,
+      "stories": 140,
       "posts": 156,
-      "confirmed": 10,
+      "confirmed": 11,
       "disputed": 0,
-      "newStories": 35,
+      "newStories": 34,
       "busiestPlace": "Elections and polls",
       "top": [
         {
@@ -789,6 +789,21 @@
           "lastSeen": "2026-12-04T19:52:09.000Z"
         },
         {
+          "headline": "Climate plan based on 'hope and a prayer': former environment minister Guilbeault.",
+          "url": "https://www.thestar.com/news/canada/climate-plan-based-on-hope-and-a-prayer-former-environment-minister-guilbeault/article_b614bf17-26dd-5fc9-80f7-8bcb6d91b83f.html",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Toronto Star",
+            "Anadolu Agency"
+          ],
+          "outletCount": 2,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-04T10:45:59.000Z",
+          "lastSeen": "2026-12-04T21:53:50.000Z"
+        },
+        {
           "headline": "Statistics Canada is set to publish November jobs data",
           "url": "https://www.nationalobserver.com/2026/12/04/news/statistics-canada-set-publish-november-jobs-data",
           "page": null,
@@ -802,21 +817,6 @@
           "place": "Agencies and the Bank",
           "firstSeen": "2026-12-04T09:00:09.000Z",
           "lastSeen": "2026-12-04T11:49:26.000Z"
-        },
-        {
-          "headline": "In the news today: Bill C-39 passes, cyber update, November jobs data, HIV funding",
-          "url": "https://www.winnipegfreepress.com/canada/2026/12/04/in-the-news-today-bill-c-39-passes-cyber-update-november-jobs-data-hiv-funding",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Winnipeg Free Press",
-            "Toronto Star"
-          ],
-          "outletCount": 2,
-          "place": "Bills in Parliament",
-          "firstSeen": "2026-12-04T09:00:10.000Z",
-          "lastSeen": "2026-12-04T09:31:37.000Z"
         }
       ],
       "breaking": [],
