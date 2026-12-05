@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T12:12:38.239Z",
+  "generatedAt": "2026-12-05T12:28:04.774Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 455,
-      "posts": 782,
+      "stories": 457,
+      "posts": 773,
       "confirmed": 41,
       "disputed": 0,
-      "newStories": 90,
+      "newStories": 95,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -26,10 +26,10 @@
             "Associated Press",
             "Wall Street Journal",
             "New York Times",
-            "The War Zone",
-            "Euronews"
+            "Bloomberg",
+            "The War Zone"
           ],
-          "outletCount": 34,
+          "outletCount": 35,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T22:59:08.000Z",
           "lastSeen": "2026-12-05T07:20:10.000Z"
@@ -92,23 +92,23 @@
           "lastSeen": "2026-12-05T09:56:20.000Z"
         },
         {
-          "headline": "IRGC Navy announced that an American unmanned vessel was seized by the IRGC Navy forces during an intelligence and operational mission in the Strait of Hormuz on Friday night..",
-          "url": "https://t.me/Irna_en/42920",
+          "headline": "IRGC Navy says trapped and captured US sea drone in Strait of Hormuz.",
+          "url": "https://t.me/presstv/217513",
           "page": "https://inthelooplive.com/story/w1852tas/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
+            "Press TV",
             "IRNA",
             "The Cradle",
             "Anadolu Agency",
             "Mehr News",
-            "Press TV",
             "Geopolitics Prime"
           ],
           "outletCount": 6,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-05T07:42:55.000Z",
-          "lastSeen": "2026-12-05T09:51:40.000Z"
+          "lastSeen": "2026-12-05T12:08:01.000Z"
         },
         {
           "headline": "Protests, clashes in Lebanon as Hezbollah calls 'day of rage'.",
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 322,
-      "posts": 462,
+      "stories": 324,
+      "posts": 465,
       "confirmed": 26,
       "disputed": 1,
-      "newStories": 71,
+      "newStories": 77,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -327,30 +327,13 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 47,
-      "posts": 59,
+      "stories": 46,
+      "posts": 58,
       "confirmed": 4,
       "disputed": 0,
       "newStories": 1,
       "busiestPlace": "Beijing and US–China",
       "top": [
-        {
-          "headline": "Trump says Taiwanese chipmaker TSMC's US investment reaches $365B.",
-          "url": "https://www.aa.com.tr/en/americas/trump-says-taiwanese-chipmaker-tsmcs-us-investment-reaches-365b/4148506",
-          "page": "https://inthelooplive.com/story/irt63go1/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Anadolu Agency",
-            "The Hill",
-            "Washington Examiner",
-            "Korea Times"
-          ],
-          "outletCount": 4,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-04T16:47:02.000Z",
-          "lastSeen": "2026-12-04T22:43:00.000Z"
-        },
         {
           "headline": "Donald Trump said he maintains a \"great relationship\" with North Korean leader Kim Jong Un and expects to meet with him \"pretty soon,\" Fox News reported.",
           "url": "https://bsky.app/profile/kyivpost.com/post/3n3wbej54gs2p",
@@ -367,6 +350,23 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T16:47:02.000Z",
           "lastSeen": "2026-12-05T12:07:08.396Z"
+        },
+        {
+          "headline": "Trump says Taiwanese chipmaker TSMC's US investment reaches $365B.",
+          "url": "https://www.aa.com.tr/en/americas/trump-says-taiwanese-chipmaker-tsmcs-us-investment-reaches-365b/4148506",
+          "page": "https://inthelooplive.com/story/irt63go1/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Anadolu Agency",
+            "The Hill",
+            "Washington Examiner",
+            "Korea Times"
+          ],
+          "outletCount": 4,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-04T16:47:02.000Z",
+          "lastSeen": "2026-12-04T22:43:00.000Z"
         },
         {
           "headline": "Taiwan and Germany ties not up to China: diplomat",
@@ -465,11 +465,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 313,
-      "posts": 531,
+      "stories": 312,
+      "posts": 534,
       "confirmed": 34,
       "disputed": 0,
-      "newStories": 28,
+      "newStories": 31,
       "busiestPlace": "White House",
       "top": [
         {
@@ -499,16 +499,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Law Dork",
+            "France 24",
             "New York Times",
             "Reuters",
             "Arab News",
-            "NBC News",
-            "CNA"
+            "NBC News"
           ],
-          "outletCount": 26,
+          "outletCount": 27,
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T17:00:00.000Z",
-          "lastSeen": "2026-12-05T10:02:35.000Z"
+          "lastSeen": "2026-12-05T12:10:04.000Z"
         },
         {
           "headline": "Ex-Trump adviser John Bolton jailed for mishandling classified material.",
@@ -540,8 +540,8 @@
             "Washington Post",
             "USA Today",
             "NBC News",
-            "CNA",
-            "CNN"
+            "CNN",
+            "CNA"
           ],
           "outletCount": 11,
           "place": "Rulings on the administration",
@@ -576,15 +576,15 @@
           "outlets": [
             "Washington Post",
             "Guardian",
-            "NPR",
+            "France 24",
             "South China Morning Post",
             "Al Jazeera",
             "Japan Times"
           ],
-          "outletCount": 9,
+          "outletCount": 10,
           "place": "Immigration enforcement",
           "firstSeen": "2026-12-04T22:35:53.000Z",
-          "lastSeen": "2026-12-05T06:08:20.000Z"
+          "lastSeen": "2026-12-05T11:52:31.000Z"
         },
         {
           "headline": "Aided by A.I., China Is Said to Have Hacked Several U.S.",
@@ -626,32 +626,18 @@
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "Trump appoints Michael Waltz as White House press secretary",
-          "url": "https://bsky.app/profile/reuters.com/post/3n3vmuyffxe2t",
-          "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "outlets": 4,
-          "names": [
-            "Reuters",
-            "NBC News",
-            "Bloomberg"
-          ],
-          "place": "White House",
-          "firstSeen": "2026-12-05T04:23:42.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "ca-politics",
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 131,
-      "posts": 150,
+      "stories": 133,
+      "posts": 152,
       "confirmed": 12,
       "disputed": 0,
-      "newStories": 10,
+      "newStories": 12,
       "busiestPlace": "Elections and polls",
       "top": [
         {
