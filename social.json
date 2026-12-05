@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T13:30:15.459Z",
+  "generatedAt": "2026-12-05T13:45:48.791Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 443,
-      "posts": 771,
-      "confirmed": 38,
+      "stories": 459,
+      "posts": 764,
+      "confirmed": 35,
       "disputed": 0,
-      "newStories": 117,
+      "newStories": 135,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -33,25 +33,6 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T22:59:08.000Z",
           "lastSeen": "2026-12-05T07:20:10.000Z"
-        },
-        {
-          "headline": "Israeli Apache Helicopter Damaged by Small-Arms Fire in Syria.",
-          "url": "https://militarnyi.com/en/news/israeli-apache-damage-small-arms-fire-syria/?utm_source=rss&utm_medium=rss&utm_campaign=israeli-apache-damage-small-arms-fire-syria",
-          "page": "https://inthelooplive.com/story/j4h9t583/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Militarnyi",
-            "Press TV",
-            "Middle East Eye",
-            "Al Jazeera",
-            "The National",
-            "Al-Monitor"
-          ],
-          "outletCount": 16,
-          "place": "Syria",
-          "firstSeen": "2026-12-04T13:32:22.000Z",
-          "lastSeen": "2026-12-05T08:46:25.000Z"
         },
         {
           "headline": "US F-16 jet ‘struck by a missile fired by another US jet,’ Iran’s top military command claims.",
@@ -130,6 +111,43 @@
           "lastSeen": "2026-12-05T12:08:01.000Z"
         },
         {
+          "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
+          "url": "https://t.me/presstv/217426",
+          "page": "https://inthelooplive.com/story/d4jz2s8g/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Press TV",
+            "Al Jazeera",
+            "Daily Sabah",
+            "Quds News Network",
+            "The Cradle",
+            "Anadolu Agency"
+          ],
+          "outletCount": 6,
+          "place": "Syria",
+          "firstSeen": "2026-12-04T13:47:09.000Z",
+          "lastSeen": "2026-12-04T19:47:01.000Z"
+        },
+        {
+          "headline": "Israeli military says it 'eliminated' six armed men in southern Syria.",
+          "url": "https://www.thenationalnews.com/news/mena/2026/12/04/israeli-military-says-it-eliminated-six-armed-men-in-southern-syria/",
+          "page": "https://inthelooplive.com/story/8guu8lwy/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The National",
+            "Israel Defense Forces",
+            "Abu Ali Express",
+            "Liveuamap",
+            "WarFront Witness"
+          ],
+          "outletCount": 5,
+          "place": "Syria",
+          "firstSeen": "2026-12-04T13:51:39.000Z",
+          "lastSeen": "2026-12-04T17:27:22.000Z"
+        },
+        {
           "headline": "Qatari emir, US president discuss regional tensions, maritime navigation, Gaza in call.",
           "url": "https://www.aa.com.tr/en/middle-east/qatari-emir-us-president-discuss-regional-tensions-maritime-navigation-gaza-in-call/4148507",
           "page": "https://inthelooplive.com/story/x1dooqe6/",
@@ -146,39 +164,9 @@
           "place": "Gaza",
           "firstSeen": "2026-12-04T20:46:41.000Z",
           "lastSeen": "2026-12-05T00:01:06.000Z"
-        },
-        {
-          "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
-          "url": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269",
-          "page": "https://inthelooplive.com/story/ravw193n/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Arab News",
-            "The New Arab",
-            "South China Morning Post",
-            "Al-Monitor",
-            "Geopolitics Prime"
-          ],
-          "outletCount": 5,
-          "place": "West Bank",
-          "firstSeen": "2026-12-04T14:30:37.000Z",
-          "lastSeen": "2026-12-04T22:26:01.000Z"
         }
       ],
-      "breaking": [
-        {
-          "headline": "Yemen's Houthis attack Saudi Arabia's Red Sea port as coalition bombs Sanaa",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n3wed7udfu2z",
-          "page": "https://inthelooplive.com/story/blv1p8lb/",
-          "outlets": 2,
-          "names": [
-            "Middle East Eye"
-          ],
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-05T12:22:20.000Z"
-        }
-      ],
+      "breaking": [],
       "hot": []
     },
     {
@@ -186,29 +174,31 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 316,
-      "posts": 458,
+      "stories": 315,
+      "posts": 454,
       "confirmed": 25,
       "disputed": 1,
-      "newStories": 89,
+      "newStories": 91,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
-          "headline": "Russian drone strikes near Zaporizhzhia Christmas tree and injure children, Zelenskyy says – photo, video",
-          "url": "https://bsky.app/profile/pravda.ua/post/3n3wevokv6227",
+          "headline": "A Russian drone struck people gathered near a Christmas tree on Artists Square in Zaporizhzhia on Dec.",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n3wcasmbjc2f",
           "page": "https://inthelooplive.com/story/sb26qcts/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Kyiv Independent",
             "Ukrainska Pravda",
+            "Kyiv Post",
             "Ukrinform",
-            "Liveuamap",
-            "OSINT Live"
+            "Clash Report",
+            "Liveuamap"
           ],
-          "outletCount": 4,
+          "outletCount": 7,
           "place": "Front line",
           "firstSeen": "2026-12-05T12:03:00.000Z",
-          "lastSeen": "2026-12-05T13:10:25.744Z"
+          "lastSeen": "2026-12-05T13:27:13.000Z"
         },
         {
           "headline": "Ukraine, the US, the EU, NATO, and five major European nations declared on Dec.",
@@ -245,23 +235,6 @@
           "lastSeen": "2026-12-05T02:54:00.000Z"
         },
         {
-          "headline": "Estonia vows to close Baltic Sea to Russian ships if Moscow attacks NATO or EU.",
-          "url": "https://www.ukrinform.net/rubric-polytics/4191624-estonia-vows-to-close-baltic-sea-to-russian-ships-if-moscow-attacks-nato-or-eu.html",
-          "page": "https://inthelooplive.com/story/ucrhjmul/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Ukrinform",
-            "Meduza",
-            "Militarnyi",
-            "OSINT Live"
-          ],
-          "outletCount": 4,
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-04T13:37:38.000Z",
-          "lastSeen": "2026-12-04T21:26:00.000Z"
-        },
-        {
           "headline": "Four people were killed in a major Russian overnight and morning aerial assault hitting Kyiv and Kaniv, Zelensky said.",
           "url": "https://bsky.app/profile/kyivpost.com/post/3n3w3tal7bc2p",
           "page": "https://inthelooplive.com/story/oog8jn7d/",
@@ -279,31 +252,14 @@
           "lastSeen": "2026-12-05T12:37:51.000Z"
         },
         {
-          "headline": "Russia and Belarus accused NATO of threatening their security through border troop buildups, drills, and \"escalatory steps\" over Ukraine.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n3vuhluiqk2p",
-          "page": "https://inthelooplive.com/story/00hop06r/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "Ukrainska Pravda",
-            "TASS",
-            "OSINT Live"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T13:43:58.000Z",
-          "lastSeen": "2026-12-05T08:16:13.281Z"
-        },
-        {
-          "headline": "Ukraine war latest: Operation Whale 'eliminates' 16,000 Russian troops, Ukraine says",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n3ul4zxhwk2b",
+          "headline": "Ukrainian Air Assault Forces use underwater bridge tactic for first time during Operation Whale – video.",
+          "url": "https://www.pravda.com.ua/eng/news/2026/12/05/8066181/",
           "page": "https://inthelooplive.com/story/bbwzcvlq/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Kyiv Independent",
             "Ukrainska Pravda",
+            "Kyiv Independent",
             "Militarnyi"
           ],
           "outletCount": 3,
@@ -326,6 +282,38 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-05T09:20:00.000Z",
           "lastSeen": "2026-12-05T11:27:53.000Z"
+        },
+        {
+          "headline": "Estonia vows to close Baltic Sea to Russian ships if Moscow attacks NATO or EU.",
+          "url": "https://www.ukrinform.net/rubric-polytics/4191624-estonia-vows-to-close-baltic-sea-to-russian-ships-if-moscow-attacks-nato-or-eu.html",
+          "page": "https://inthelooplive.com/story/ucrhjmul/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrinform",
+            "Meduza",
+            "Militarnyi"
+          ],
+          "outletCount": 3,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-04T16:32:35.000Z",
+          "lastSeen": "2026-12-04T21:26:00.000Z"
+        },
+        {
+          "headline": "A Russian jet-powered drone hit a private home in Merefa, Kharkiv region on Friday, killing two people and leaving two others with acute stress reactions.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3vztecs322p",
+          "page": "https://inthelooplive.com/story/flfv6tp4/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Ukrinform",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 3,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-05T06:30:00.000Z",
+          "lastSeen": "2026-12-05T09:52:16.724Z"
         }
       ],
       "breaking": [],
@@ -336,11 +324,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 45,
-      "posts": 57,
-      "confirmed": 4,
+      "stories": 47,
+      "posts": 58,
+      "confirmed": 3,
       "disputed": 0,
-      "newStories": 2,
+      "newStories": 4,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -376,21 +364,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T16:47:02.000Z",
           "lastSeen": "2026-12-05T12:07:08.396Z"
-        },
-        {
-          "headline": "Taiwan and Germany ties not up to China: diplomat",
-          "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/05/2003868919",
-          "page": "https://inthelooplive.com/story/c9yzvex1/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Taipei Times",
-            "Arab News"
-          ],
-          "outletCount": 2,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-04T13:32:06.000Z",
-          "lastSeen": "2026-12-05T00:00:00.000Z"
         },
         {
           "headline": "New Skills Form Basis of PLA’s Revised Pre-service Training.",
@@ -464,6 +437,20 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T15:58:11.000Z",
           "lastSeen": "2026-12-04T18:48:52.004Z"
+        },
+        {
+          "headline": "In the meantime, there are Chinese (also Taiwanese for that matter) mines creating tremendous environmental impacts and displacement in Indonesia that he’ll never acknowledge",
+          "url": "https://bsky.app/profile/brianhioe.bsky.social/post/3n3v2ilevpk2w",
+          "page": "https://inthelooplive.com/?alert=l21ux47n&topic=taiwan",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "New Bloom"
+          ],
+          "outletCount": 1,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-05T00:31:29.037Z",
+          "lastSeen": "2026-12-05T00:31:29.037Z"
         }
       ],
       "breaking": [],
@@ -474,8 +461,8 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 300,
-      "posts": 519,
+      "stories": 296,
+      "posts": 515,
       "confirmed": 33,
       "disputed": 0,
       "newStories": 34,
@@ -489,8 +476,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "USA Today",
-            "Reuters",
             "NBC News",
+            "Reuters",
             "Bloomberg",
             "France 24",
             "Politico"
@@ -511,8 +498,8 @@
             "Law Dork",
             "France 24",
             "New York Times",
-            "Reuters",
-            "Arab News"
+            "Arab News",
+            "Reuters"
           ],
           "outletCount": 25,
           "place": "Supreme Court",
@@ -533,9 +520,9 @@
             "Guardian",
             "South China Morning Post"
           ],
-          "outletCount": 12,
+          "outletCount": 11,
           "place": "Rulings on the administration",
-          "firstSeen": "2026-12-04T13:32:06.000Z",
+          "firstSeen": "2026-12-04T15:36:45.000Z",
           "lastSeen": "2026-12-05T03:03:42.000Z"
         },
         {
