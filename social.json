@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T03:54:31.279Z",
+  "generatedAt": "2026-12-05T04:10:08.531Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 512,
-      "posts": 840,
+      "stories": 511,
+      "posts": 839,
       "confirmed": 46,
       "disputed": 0,
-      "newStories": 66,
+      "newStories": 62,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -187,8 +187,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 361,
-      "posts": 544,
+      "stories": 362,
+      "posts": 546,
       "confirmed": 25,
       "disputed": 0,
       "newStories": 25,
@@ -348,7 +348,7 @@
       "posts": 68,
       "confirmed": 4,
       "disputed": 0,
-      "newStories": 12,
+      "newStories": 13,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -484,11 +484,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 359,
-      "posts": 547,
-      "confirmed": 35,
+      "stories": 360,
+      "posts": 544,
+      "confirmed": 34,
       "disputed": 0,
-      "newStories": 58,
+      "newStories": 53,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -501,8 +501,8 @@
             "USA Today",
             "Reuters",
             "Associated Press",
-            "NBC News",
             "Arab News",
+            "NBC News",
             "Bloomberg"
           ],
           "outletCount": 25,
@@ -539,8 +539,8 @@
             "Associated Press",
             "USA Today",
             "Washington Post",
-            "NBC News",
             "CNN",
+            "NBC News",
             "CNA"
           ],
           "outletCount": 11,
@@ -560,7 +560,7 @@
             "Japan Today",
             "Washington Examiner",
             "PBS",
-            "The Hill"
+            "CNN"
           ],
           "outletCount": 9,
           "place": "Rulings on the administration",
@@ -677,11 +677,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 141,
-      "posts": 159,
+      "stories": 140,
+      "posts": 158,
       "confirmed": 13,
       "disputed": 0,
-      "newStories": 25,
+      "newStories": 23,
       "busiestPlace": "Elections and polls",
       "top": [
         {
