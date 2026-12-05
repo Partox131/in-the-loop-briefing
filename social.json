@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T04:43:31.797Z",
+  "generatedAt": "2026-12-05T04:59:10.983Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 511,
-      "posts": 838,
+      "stories": 514,
+      "posts": 840,
       "confirmed": 45,
       "disputed": 0,
-      "newStories": 61,
+      "newStories": 60,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -27,7 +27,7 @@
             "Associated Press",
             "NBC News",
             "New York Times",
-            "New York Post"
+            "Khaleej Times"
           ],
           "outletCount": 34,
           "place": "Strait of Hormuz",
@@ -130,6 +130,24 @@
           "lastSeen": "2026-12-04T17:41:28.000Z"
         },
         {
+          "headline": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n3v43qfkbs2h",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Arab News",
+            "Middle East Eye",
+            "TASS",
+            "Anadolu Agency"
+          ],
+          "outletCount": 5,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-04T05:35:29.000Z",
+          "lastSeen": "2026-12-05T04:39:59.000Z"
+        },
+        {
           "headline": "Israeli army kills at least four people near southern Syria buffer zone.",
           "url": "https://www.aljazeera.com/news/2026/12/4/israeli-army-kills-at-least-four-people-near-southern-syria-buffer-zone?traffic_source=rss",
           "page": "https://inthelooplive.com/story/d4jz2s8g/",
@@ -146,24 +164,6 @@
           "place": "Syria",
           "firstSeen": "2026-12-04T13:07:41.000Z",
           "lastSeen": "2026-12-04T17:37:57.000Z"
-        },
-        {
-          "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
-          "url": "https://bsky.app/profile/reuters.com/post/3n3val337kn27",
-          "page": "https://inthelooplive.com/story/nlapsl96/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Reuters",
-            "TASS",
-            "Middle East Eye",
-            "Arab News",
-            "WAM"
-          ],
-          "outletCount": 5,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-04T11:07:35.000Z",
-          "lastSeen": "2026-12-05T02:20:14.000Z"
         }
       ],
       "breaking": [],
@@ -187,8 +187,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 361,
-      "posts": 544,
+      "stories": 362,
+      "posts": 545,
       "confirmed": 24,
       "disputed": 0,
       "newStories": 23,
@@ -348,7 +348,7 @@
       "posts": 69,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 12,
+      "newStories": 13,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -486,10 +486,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 356,
-      "posts": 553,
-      "confirmed": 36,
+      "posts": 566,
+      "confirmed": 37,
       "disputed": 0,
-      "newStories": 39,
+      "newStories": 41,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -510,6 +510,25 @@
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T08:31:29.000Z",
           "lastSeen": "2026-12-05T01:49:53.000Z"
+        },
+        {
+          "headline": "Trump names Mike Waltz as White House press secretary",
+          "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CBS News",
+            "NBC News",
+            "CNN",
+            "Politico",
+            "New York Post",
+            "Jerusalem Post"
+          ],
+          "outletCount": 15,
+          "place": "White House",
+          "firstSeen": "2026-12-05T02:16:10.000Z",
+          "lastSeen": "2026-12-05T04:56:04.274Z"
         },
         {
           "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
@@ -539,8 +558,8 @@
           "outlets": [
             "Associated Press",
             "USA Today",
-            "CNN",
             "Washington Post",
+            "CNN",
             "NBC News",
             "CNA"
           ],
@@ -559,9 +578,9 @@
             "Associated Press",
             "NBC News",
             "Japan Today",
-            "CNN",
             "Washington Examiner",
-            "PBS"
+            "PBS",
+            "CNN"
           ],
           "outletCount": 9,
           "place": "Rulings on the administration",
@@ -569,23 +588,23 @@
           "lastSeen": "2026-12-04T20:58:04.000Z"
         },
         {
-          "headline": "Trump names Mike Waltz as White House press secretary",
-          "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
+          "headline": "Man shot by ICE agent in San Antonio identified",
+          "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "CBS News",
-            "Politico",
-            "New York Post",
-            "Khaleej Times",
-            "Washington Examiner",
-            "Rerum Novarum"
+            "NPR",
+            "Washington Post",
+            "Guardian",
+            "CNN",
+            "Al Jazeera",
+            "Arab News"
           ],
           "outletCount": 8,
-          "place": "White House",
-          "firstSeen": "2026-12-05T02:16:10.000Z",
-          "lastSeen": "2026-12-05T04:42:59.861Z"
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-04T22:35:53.000Z",
+          "lastSeen": "2026-12-05T04:33:57.000Z"
         },
         {
           "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
@@ -601,29 +620,10 @@
             "South China Morning Post",
             "The Hill"
           ],
-          "outletCount": 8,
-          "place": "Executive orders",
-          "firstSeen": "2026-12-04T22:40:33.000Z",
-          "lastSeen": "2026-12-05T04:08:50.000Z"
-        },
-        {
-          "headline": "Man shot by ICE agent in San Antonio identified",
-          "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "NPR",
-            "Washington Post",
-            "Guardian",
-            "CNN",
-            "Arab News",
-            "Anadolu Agency"
-          ],
           "outletCount": 7,
-          "place": "Immigration enforcement",
-          "firstSeen": "2026-12-04T22:35:53.000Z",
-          "lastSeen": "2026-12-05T02:54:32.529Z"
+          "place": "Executive orders",
+          "firstSeen": "2026-12-04T19:15:17.000Z",
+          "lastSeen": "2026-12-05T04:08:50.000Z"
         },
         {
           "headline": "Aided by A.I., China Is Said to Have Hacked Several U.S.",
@@ -648,6 +648,30 @@
       "breaking": [],
       "hot": [
         {
+          "headline": "Trump names Mike Waltz as White House press secretary",
+          "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
+          "outlets": 11,
+          "names": [
+            "CBS News",
+            "NBC News",
+            "CNN"
+          ],
+          "place": "White House",
+          "firstSeen": "2026-12-05T02:16:10.000Z"
+        },
+        {
+          "headline": "Man shot by ICE agent in San Antonio identified",
+          "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
+          "outlets": 7,
+          "names": [
+            "NPR",
+            "Washington Post",
+            "Guardian"
+          ],
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-04T22:35:53.000Z"
+        },
+        {
           "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
           "url": "https://bsky.app/profile/cnn.com/post/3n3vctymowz2j",
           "outlets": 7,
@@ -657,31 +681,7 @@
             "NBC News"
           ],
           "place": "Executive orders",
-          "firstSeen": "2026-12-04T22:40:33.000Z"
-        },
-        {
-          "headline": "Trump names Mike Waltz as White House press secretary",
-          "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
-          "outlets": 6,
-          "names": [
-            "CBS News",
-            "Politico",
-            "New York Post"
-          ],
-          "place": "White House",
-          "firstSeen": "2026-12-05T02:16:10.000Z"
-        },
-        {
-          "headline": "Man shot by ICE agent in San Antonio identified",
-          "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
-          "outlets": 6,
-          "names": [
-            "NPR",
-            "Washington Post",
-            "Guardian"
-          ],
-          "place": "Immigration enforcement",
-          "firstSeen": "2026-12-04T22:35:53.000Z"
+          "firstSeen": "2026-12-04T19:15:17.000Z"
         }
       ]
     },
@@ -690,11 +690,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 138,
-      "posts": 156,
+      "stories": 140,
+      "posts": 157,
       "confirmed": 13,
       "disputed": 0,
-      "newStories": 19,
+      "newStories": 18,
       "busiestPlace": "Elections and polls",
       "top": [
         {
