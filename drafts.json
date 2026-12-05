@@ -82,7 +82,7 @@
     {
       "id": "2026-12-05-timeline-1",
       "run": "timeline",
-      "when": "Video · TikTok, Reels, Shorts (Amir approved 5 Dec)",
+      "when": "Video · all channels (Amir approved 5 Dec)",
       "title": "The Iran war in 60 seconds",
       "why": "Made from the Iran war timeline. Amir asked to post it on every video channel.",
       "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/iran-war-60s-2026-12-05.mp4",
@@ -102,6 +102,18 @@
         {
           "platform": "YouTube description",
           "text": "280 days of the war with Iran in 60 seconds: strikes on Tehran, the Strait of Hormuz closed, a new Supreme Leader, a ceasefire that failed, a deal in Islamabad, and ships attacked again.\n\nFull timeline: https://inthelooplive.com/timelines/iran-war/?utm_source=youtube&utm_medium=social&utm_campaign=timeline"
+        },
+        {
+          "platform": "Bluesky",
+          "text": "The Iran war in 60 seconds: 280 days, from the strikes on Tehran to the Strait of Hormuz, and still no ceasefire.\n\nFull timeline: https://inthelooplive.com/timelines/iran-war/"
+        },
+        {
+          "platform": "Threads",
+          "text": "The Iran war in 60 seconds: 280 days, from the strikes on Tehran to the Strait of Hormuz, and still no ceasefire.\n\nFull timeline: https://inthelooplive.com/timelines/iran-war/"
+        },
+        {
+          "platform": "X",
+          "text": "The Iran war in 60 seconds: 280 days, from the strikes on Tehran to the Strait of Hormuz, and still no ceasefire.\n\nFull timeline: https://inthelooplive.com/timelines/iran-war/"
         }
       ]
     }
