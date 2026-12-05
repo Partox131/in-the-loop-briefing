@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T09:38:04.337Z",
+  "generatedAt": "2026-12-05T09:53:36.649Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,9 +8,9 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 502,
-      "posts": 834,
-      "confirmed": 42,
+      "stories": 497,
+      "posts": 827,
+      "confirmed": 44,
       "disputed": 0,
       "newStories": 54,
       "busiestPlace": "Lebanon",
@@ -24,8 +24,8 @@
           "outlets": [
             "Associated Press",
             "NBC News",
-            "New York Times",
             "Wall Street Journal",
+            "New York Times",
             "The War Zone",
             "Euronews"
           ],
@@ -33,25 +33,6 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T22:59:08.000Z",
           "lastSeen": "2026-12-05T07:20:10.000Z"
-        },
-        {
-          "headline": "Yet another tanker explodes in east Hormuz as smuggling oil.",
-          "url": "https://en.mehrnews.com/news/249893/Yet-another-tanker-explodes-in-east-Hormuz-as-smuggling-oil",
-          "page": "https://inthelooplive.com/story/bq73mgts/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Mehr News",
-            "Press TV",
-            "Middle East Eye",
-            "Anadolu Agency",
-            "Arab News",
-            "The National"
-          ],
-          "outletCount": 11,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T09:39:43.000Z",
-          "lastSeen": "2026-12-05T05:00:56.000Z"
         },
         {
           "headline": "US destroys another Iranian sea drone attempting to lay mines.",
@@ -111,23 +92,61 @@
           "lastSeen": "2026-12-04T22:26:01.000Z"
         },
         {
-          "headline": "Rezaei: Strait of Hormuz to remain closed until Iran's conditions are fully met.",
-          "url": "https://www.tehrantimes.com/news/532816/Rezaei-Strait-of-Hormuz-to-remain-closed-until-Iran-s-conditions",
-          "page": "https://inthelooplive.com/story/hyub08a6/",
+          "headline": "🔻 IRGC Navy seizes US unmanned vessel in Strait of Hormuz.",
+          "url": "https://t.me/Irna_en/42917",
+          "page": "https://inthelooplive.com/story/w1852tas/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
-            "Tehran Times",
-            "Press TV",
-            "TASS",
+            "IRNA",
+            "The Cradle",
+            "Anadolu Agency",
             "Mehr News",
-            "Geopolitics Prime",
-            "Alsaa Live News"
+            "Press TV",
+            "Geopolitics Prime"
           ],
           "outletCount": 6,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T09:51:04.000Z",
-          "lastSeen": "2026-12-04T17:41:28.000Z"
+          "firstSeen": "2026-12-05T07:42:55.000Z",
+          "lastSeen": "2026-12-05T09:24:01.000Z"
+        },
+        {
+          "headline": "▶️ Iran’s central military command says the US F-16 fighter jet that crashed in the Hormuz Strait was hit by a missile fired from another American aircraft.",
+          "url": "https://t.me/presstv/217497",
+          "page": "https://inthelooplive.com/story/ic7kzv1l/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Press TV",
+            "IRNA",
+            "TASS",
+            "Anadolu Agency",
+            "Resistance Trench",
+            "DD Geopolitics"
+          ],
+          "outletCount": 6,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-05T07:30:40.000Z",
+          "lastSeen": "2026-12-05T09:32:28.000Z"
+        },
+        {
+          "headline": "Trump backs Baghdad's push for state control.",
+          "url": "https://thehill.com/opinion/international/6258278-trump-supports-iraqi-centralization/",
+          "page": "https://inthelooplive.com/story/aztr649k/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Hill",
+            "Al-Monitor",
+            "Anadolu Agency",
+            "Al Jazeera",
+            "WarFront Witness",
+            "OSINT Live"
+          ],
+          "outletCount": 6,
+          "place": "Iraq",
+          "firstSeen": "2026-12-04T10:25:22.000Z",
+          "lastSeen": "2026-12-04T17:30:00.000Z"
         },
         {
           "headline": "Protests, clashes in Lebanon as Hezbollah calls 'day of rage'.",
@@ -147,27 +166,21 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-04T10:23:36.000Z",
           "lastSeen": "2026-12-04T17:30:00.000Z"
-        },
-        {
-          "headline": "🔻 IRGC Navy seizes US unmanned vessel in Strait of Hormuz.",
-          "url": "https://t.me/Irna_en/42917",
-          "page": "https://inthelooplive.com/story/w1852tas/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "IRNA",
-            "The Cradle",
-            "Anadolu Agency",
-            "Mehr News",
-            "Press TV"
-          ],
-          "outletCount": 5,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-05T07:42:55.000Z",
-          "lastSeen": "2026-12-05T08:56:11.000Z"
         }
       ],
-      "breaking": [],
+      "breaking": [
+        {
+          "headline": "Iran's military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet",
+          "url": "https://bsky.app/profile/reuters.com/post/3n3vxr4je3k2d",
+          "page": "https://inthelooplive.com/story/f8b8dfgr/",
+          "outlets": 2,
+          "names": [
+            "Reuters"
+          ],
+          "place": "War in Iran",
+          "firstSeen": "2026-12-05T09:15:13.000Z"
+        }
+      ],
       "hot": []
     },
     {
@@ -175,11 +188,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 350,
-      "posts": 507,
+      "stories": 346,
+      "posts": 503,
       "confirmed": 30,
       "disputed": 1,
-      "newStories": 47,
+      "newStories": 48,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -331,7 +344,7 @@
       "posts": 67,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 6,
+      "newStories": 5,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -467,12 +480,12 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 336,
-      "posts": 565,
+      "stories": 331,
+      "posts": 560,
       "confirmed": 38,
       "disputed": 0,
-      "newStories": 25,
-      "busiestPlace": "Congress",
+      "newStories": 24,
+      "busiestPlace": "White House",
       "top": [
         {
           "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
@@ -482,13 +495,13 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "USA Today",
+            "Law Dork",
             "Associated Press",
             "Reuters",
             "Arab News",
-            "CNA",
-            "NBC News"
+            "CNA"
           ],
-          "outletCount": 29,
+          "outletCount": 30,
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T11:01:29.000Z",
           "lastSeen": "2026-12-05T01:49:53.000Z"
@@ -507,10 +520,10 @@
             "France 24",
             "Politico"
           ],
-          "outletCount": 24,
+          "outletCount": 25,
           "place": "Midterm results",
           "firstSeen": "2026-12-05T04:23:42.000Z",
-          "lastSeen": "2026-12-05T09:30:18.000Z"
+          "lastSeen": "2026-12-05T09:35:16.000Z"
         },
         {
           "headline": "Ex-Trump adviser John Bolton jailed for mishandling classified material.",
