@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T23:53:15.954Z",
+  "generatedAt": "2026-12-05T00:08:50.029Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,31 +8,31 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 498,
-      "posts": 792,
-      "confirmed": 42,
+      "stories": 505,
+      "posts": 803,
+      "confirmed": 43,
       "disputed": 0,
-      "newStories": 88,
+      "newStories": 95,
       "busiestPlace": "Lebanon",
       "top": [
         {
-          "headline": "F-16 goes down over Strait of Hormuz, pilot rescued by U.S.",
-          "url": "https://bsky.app/profile/nbcnews.com/post/3n3uxabhwtc2h",
-          "page": null,
+          "headline": "F-16 goes down over Strait of Hormuz and drone boat helps rescue the pilot",
+          "url": "https://bsky.app/profile/apnews.com/post/3n3uyovztxv2g",
+          "page": "https://inthelooplive.com/story/gfpn3369/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Associated Press",
             "NBC News",
-            "CNN",
             "Wall Street Journal",
-            "Washington Post",
             "New York Post",
-            "Middle East Eye"
+            "Middle East Eye",
+            "Press TV"
           ],
-          "outletCount": 19,
+          "outletCount": 17,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T18:02:34.000Z",
-          "lastSeen": "2026-12-04T23:48:39.302Z"
+          "firstSeen": "2026-12-04T23:01:10.005Z",
+          "lastSeen": "2026-12-04T23:59:13.000Z"
         },
         {
           "headline": "Iran’s Revolutionary Guard says oil tanker explodes east of Strait of Hormuz.",
@@ -43,14 +43,14 @@
           "outlets": [
             "Anadolu Agency",
             "Press TV",
+            "Arab News",
             "TASS",
             "The National",
-            "Mehr News",
-            "The Cradle"
+            "Mehr News"
           ],
-          "outletCount": 13,
+          "outletCount": 14,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T00:00:00.000Z",
+          "firstSeen": "2026-12-04T00:17:00.000Z",
           "lastSeen": "2026-12-04T20:44:37.000Z"
         },
         {
@@ -129,6 +129,24 @@
           "lastSeen": "2026-12-04T17:37:57.000Z"
         },
         {
+          "headline": "Qatar's emir, Trump discuss regional diplomacy, maritime security and Gaza",
+          "url": "https://bsky.app/profile/reuters.com/post/3n3uysb7x352u",
+          "page": "https://inthelooplive.com/story/x1dooqe6/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "Anadolu Agency",
+            "Arab News",
+            "Middle East Eye",
+            "Al-Monitor"
+          ],
+          "outletCount": 5,
+          "place": "Gaza",
+          "firstSeen": "2026-12-04T20:46:41.000Z",
+          "lastSeen": "2026-12-05T00:01:06.000Z"
+        },
+        {
           "headline": "BREAKING | Lebanese Army Intelligence has begun making arrests targeting protesters in front of the Grand Serail in Beirut.",
           "url": "https://t.me/thecradlemedia/71949",
           "page": "https://inthelooplive.com/story/o7vezbet/",
@@ -144,44 +162,28 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-04T10:10:39.000Z",
           "lastSeen": "2026-12-04T18:08:35.000Z"
-        },
-        {
-          "headline": "US forces strike Iranian sea drone laying mines in Hormuz.",
-          "url": "https://www.arabnews.com/middle-east/us-forces-strike-iranian-sea-drone-laying-mines-in-hormuz-3015260",
-          "page": "https://inthelooplive.com/story/tvyo76m9/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Arab News",
-            "Middle East Eye",
-            "OSINT Live",
-            "The Defender Dome"
-          ],
-          "outletCount": 4,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T18:11:41.000Z",
-          "lastSeen": "2026-12-04T18:53:38.000Z"
         }
       ],
       "breaking": [],
       "hot": [
         {
-          "headline": "F-16 goes down over Strait of Hormuz, pilot rescued by U.S.",
-          "url": "https://bsky.app/profile/nbcnews.com/post/3n3uxabhwtc2h",
+          "headline": "F-16 goes down over Strait of Hormuz and drone boat helps rescue the pilot",
+          "url": "https://bsky.app/profile/apnews.com/post/3n3uyovztxv2g",
           "outlets": 8,
           "names": [
+            "Associated Press",
             "NBC News",
-            "CNN",
             "Wall Street Journal"
           ],
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T18:02:34.000Z"
+          "firstSeen": "2026-12-04T23:01:10.005Z"
         },
         {
-          "headline": "Qatari emir, US president discuss regional tensions, maritime navigation, Gaza in call.",
-          "url": "https://www.aa.com.tr/en/middle-east/qatari-emir-us-president-discuss-regional-tensions-maritime-navigation-gaza-in-call/4148507",
+          "headline": "Qatar's emir, Trump discuss regional diplomacy, maritime security and Gaza",
+          "url": "https://bsky.app/profile/reuters.com/post/3n3uysb7x352u",
           "outlets": 4,
           "names": [
+            "Reuters",
             "Middle East Eye",
             "Al-Monitor"
           ],
@@ -195,11 +197,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 374,
-      "posts": 556,
+      "stories": 377,
+      "posts": 557,
       "confirmed": 26,
       "disputed": 0,
-      "newStories": 74,
+      "newStories": 70,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -353,9 +355,9 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 47,
-      "posts": 61,
-      "confirmed": 5,
+      "stories": 46,
+      "posts": 62,
+      "confirmed": 7,
       "disputed": 0,
       "newStories": 9,
       "busiestPlace": "Beijing and US–China",
@@ -392,6 +394,37 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T08:00:12.000Z",
           "lastSeen": "2026-12-04T20:45:43.000Z"
+        },
+        {
+          "headline": "Taiwan and Germany ties not up to China: diplomat",
+          "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/05/2003868919",
+          "page": "https://inthelooplive.com/story/c9yzvex1/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Taipei Times",
+            "Clash Report",
+            "Nikkei"
+          ],
+          "outletCount": 3,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-04T10:00:03.867Z",
+          "lastSeen": "2026-12-05T00:00:00.000Z"
+        },
+        {
+          "headline": "‘GTA VI’ sparks outrage in China over Taiwanese flag",
+          "url": "https://bsky.app/profile/financialtimes.com/post/3n3tnzggkci2j",
+          "page": "https://inthelooplive.com/story/z6slyttc/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Financial Times",
+            "Taipei Times"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-04T11:15:35.856Z",
+          "lastSeen": "2026-12-05T00:00:00.000Z"
         },
         {
           "headline": "Beijing opposes politicizing trade, technology issues after Nvidia CEO says China poses threat to US national security.",
@@ -452,36 +485,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T01:05:03.000Z",
           "lastSeen": "2026-12-04T16:47:02.000Z"
-        },
-        {
-          "headline": "Southeast Asia Is Stuck in the G-2.",
-          "url": "https://www.foreignaffairs.com/southeast-asia/southeast-asia-stuck-g-2",
-          "page": "https://inthelooplive.com/story/cy6ywkxi/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Foreign Affairs",
-            "International Crisis Group"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-04T09:00:00.000Z",
-          "lastSeen": "2026-12-04T11:46:12.464Z"
-        },
-        {
-          "headline": "German Diplomat in Taipei Says Taiwan Ties Are Not up to China.",
-          "url": "https://t.me/ClashReport/108701",
-          "page": "https://inthelooplive.com/story/c9yzvex1/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Clash Report",
-            "Nikkei"
-          ],
-          "outletCount": 2,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-04T10:00:03.867Z",
-          "lastSeen": "2026-12-04T10:05:31.000Z"
         }
       ],
       "breaking": [],
@@ -492,11 +495,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 369,
-      "posts": 575,
+      "stories": 362,
+      "posts": 559,
       "confirmed": 41,
       "disputed": 0,
-      "newStories": 104,
+      "newStories": 98,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -507,16 +510,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "USA Today",
-            "Reuters",
             "Associated Press",
             "The Nation",
+            "Reuters",
             "Financial Times",
-            "Bloomberg"
+            "CNN"
           ],
           "outletCount": 28,
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T11:01:29.000Z",
-          "lastSeen": "2026-12-04T23:25:41.597Z"
+          "lastSeen": "2026-12-05T00:00:44.000Z"
         },
         {
           "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
@@ -545,8 +548,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "USA Today",
-            "Associated Press",
             "CNN",
+            "Associated Press",
             "Washington Post",
             "NBC News",
             "CNA"
@@ -643,8 +646,8 @@
             "Anadolu Agency",
             "Gulf News",
             "CNA",
-            "Associated Press",
-            "South China Morning Post"
+            "South China Morning Post",
+            "Associated Press"
           ],
           "outletCount": 6,
           "place": "Hearings and investigations",
@@ -660,8 +663,8 @@
           "outlets": 24,
           "names": [
             "USA Today",
-            "Reuters",
-            "Associated Press"
+            "Associated Press",
+            "The Nation"
           ],
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T11:01:29.000Z"
@@ -672,8 +675,8 @@
           "outlets": 5,
           "names": [
             "USA Today",
-            "Associated Press",
-            "CNN"
+            "CNN",
+            "Associated Press"
           ],
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T17:14:04.000Z"
@@ -685,11 +688,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 146,
-      "posts": 161,
+      "stories": 144,
+      "posts": 159,
       "confirmed": 9,
       "disputed": 0,
-      "newStories": 67,
+      "newStories": 60,
       "busiestPlace": "Elections and polls",
       "top": [
         {
