@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T08:04:39.220Z",
+  "generatedAt": "2026-12-05T08:20:17.383Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 509,
-      "posts": 841,
-      "confirmed": 44,
+      "stories": 507,
+      "posts": 838,
+      "confirmed": 42,
       "disputed": 0,
-      "newStories": 40,
+      "newStories": 39,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -37,15 +37,15 @@
         {
           "headline": "🔻 IRGC Navy says ‘violating’ tanker suffers explosion east of Strait of Hormuz.",
           "url": "https://t.me/Irna_en/42909",
-          "page": "https://inthelooplive.com/story/3r66rfi1/",
+          "page": "https://inthelooplive.com/story/bq73mgts/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
             "IRNA",
             "Mehr News",
+            "Press TV",
             "Middle East Eye",
             "Anadolu Agency",
-            "Press TV",
             "The National"
           ],
           "outletCount": 12,
@@ -176,32 +176,13 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 348,
+      "stories": 351,
       "posts": 521,
-      "confirmed": 28,
+      "confirmed": 31,
       "disputed": 0,
-      "newStories": 35,
+      "newStories": 39,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
-        {
-          "headline": "Lithuania suspends army mission to reinforce border with Russia — president.",
-          "url": "https://tass.com/world/2229865",
-          "page": "https://inthelooplive.com/story/ejqh57nn/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "TASS",
-            "Militarnyi",
-            "Meduza",
-            "Ukrainska Pravda",
-            "Kyiv Post",
-            "OSINT Live"
-          ],
-          "outletCount": 7,
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-04T08:09:28.000Z",
-          "lastSeen": "2026-12-04T17:10:25.000Z"
-        },
         {
           "headline": "Estonia vows to close Baltic Sea to Russian ships if Moscow attacks NATO or EU.",
           "url": "https://www.ukrinform.net/rubric-polytics/4191624-estonia-vows-to-close-baltic-sea-to-russian-ships-if-moscow-attacks-nato-or-eu.html",
@@ -259,6 +240,23 @@
           "lastSeen": "2026-12-05T01:22:47.000Z"
         },
         {
+          "headline": "Russia and Belarus accused NATO of threatening their security through border troop buildups, drills, and \"escalatory steps\" over Ukraine.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3vuhluiqk2p",
+          "page": "https://inthelooplive.com/?alert=0nfoq9b8&topic=ukraine-war",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Ukrainska Pravda",
+            "TASS",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T13:43:58.000Z",
+          "lastSeen": "2026-12-05T08:16:13.281Z"
+        },
+        {
           "headline": "Is Russia creeping back into international sports competitions?",
           "url": "https://bsky.app/profile/euronews.com/post/3n3urg27bas27",
           "page": "https://inthelooplive.com/story/d307myck/",
@@ -308,20 +306,20 @@
           "lastSeen": "2026-12-04T13:40:41.480Z"
         },
         {
-          "headline": "EU to hold call with Witkoff and Kushner on Ukraine peace talks",
-          "url": "https://bsky.app/profile/politico.eu/post/3n3txuab42p2h",
-          "page": "https://inthelooplive.com/story/lu5y755d/",
+          "headline": "Lithuania suspends army mission to reinforce border with Russia — president.",
+          "url": "https://tass.com/world/2229865",
+          "page": "https://inthelooplive.com/story/ejqh57nn/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "POLITICO Europe",
-            "Ukrinform",
-            "Meduza"
+            "TASS",
+            "Meduza",
+            "Kyiv Post"
           ],
           "outletCount": 3,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T08:17:28.000Z",
-          "lastSeen": "2026-12-04T14:11:38.644Z"
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-04T08:56:46.000Z",
+          "lastSeen": "2026-12-04T16:09:17.000Z"
         }
       ],
       "breaking": [],
@@ -472,11 +470,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 340,
-      "posts": 577,
-      "confirmed": 39,
+      "stories": 341,
+      "posts": 578,
+      "confirmed": 40,
       "disputed": 0,
-      "newStories": 25,
+      "newStories": 23,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -518,23 +516,23 @@
           "lastSeen": "2026-12-05T01:49:53.000Z"
         },
         {
-          "headline": "Former US security adviser Bolton sentenced to six months in prison.",
-          "url": "https://www.euronews.com/2026/12/05/former-us-security-adviser-bolton-sentenced-to-six-months-in-prison",
+          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
+          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
           "page": "https://inthelooplive.com/story/lfyhvjo9/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Euronews",
             "The Hill",
             "Gulf News",
             "CGTN",
             "Japan Today",
-            "Press TV"
+            "Press TV",
+            "Guardian"
           ],
-          "outletCount": 13,
-          "place": "Justice Department and FBI",
+          "outletCount": 12,
+          "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T13:32:06.000Z",
-          "lastSeen": "2026-12-05T07:30:28.000Z"
+          "lastSeen": "2026-12-05T03:03:42.000Z"
         },
         {
           "headline": "Federal judge allows Kennedy Center to close for 2-year renovation in win for Trump-controlled board",
@@ -646,19 +644,6 @@
           ],
           "place": "White House",
           "firstSeen": "2026-12-05T04:23:42.000Z"
-        },
-        {
-          "headline": "Man in critical condition after shooting by ICE officer in San Antonio",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3v6igv7qe2p",
-          "page": "https://inthelooplive.com/story/ubj43hu5/",
-          "outlets": 4,
-          "names": [
-            "Washington Post",
-            "NPR",
-            "Guardian"
-          ],
-          "place": "Immigration enforcement",
-          "firstSeen": "2026-12-04T22:35:53.000Z"
         }
       ]
     },
@@ -782,19 +767,19 @@
           "lastSeen": "2026-12-04T19:52:09.000Z"
         },
         {
-          "headline": "Man charged under new hate crime law in attack on Muslim woman in Edmonton",
-          "url": "https://www.winnipegfreepress.com/arts-and-life/life/faith/2026/12/04/man-charged-under-new-hate-crime-law-in-attack-on-muslim-woman-in-edmonton",
-          "page": "https://inthelooplive.com/story/765b8pji/",
+          "headline": "New Brunswick making progress in talks with Quebec firm to reopen pulp mill: minister",
+          "url": "https://www.winnipegfreepress.com/business/2026/12/04/new-brunswick-making-progress-in-talks-with-quebec-firm-to-reopen-pulp-mill-minister",
+          "page": "https://inthelooplive.com/story/my1ydp3n/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Winnipeg Free Press",
-            "Global News"
+            "Toronto Star"
           ],
           "outletCount": 2,
-          "place": "Alberta",
-          "firstSeen": "2026-12-04T18:10:02.000Z",
-          "lastSeen": "2026-12-04T22:26:48.470Z"
+          "place": "Quebec",
+          "firstSeen": "2026-12-04T17:28:00.000Z",
+          "lastSeen": "2026-12-04T17:28:21.000Z"
         }
       ],
       "breaking": [],
