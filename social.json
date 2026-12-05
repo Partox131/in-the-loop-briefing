@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T11:41:51.288Z",
+  "generatedAt": "2026-12-05T11:57:09.703Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 472,
-      "posts": 798,
-      "confirmed": 40,
+      "stories": 467,
+      "posts": 801,
+      "confirmed": 42,
       "disputed": 0,
-      "newStories": 84,
+      "newStories": 88,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -48,10 +48,10 @@
             "Anadolu Agency",
             "Fotros Resistance"
           ],
-          "outletCount": 13,
+          "outletCount": 14,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-05T07:01:59.000Z",
-          "lastSeen": "2026-12-05T10:46:01.000Z"
+          "lastSeen": "2026-12-05T11:27:35.000Z"
         },
         {
           "headline": "US destroys another Iranian sea drone attempting to lay mines.",
@@ -149,23 +149,23 @@
           "lastSeen": "2026-12-05T09:20:32.000Z"
         },
         {
-          "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
-          "url": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269",
-          "page": "https://inthelooplive.com/story/ravw193n/",
+          "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
+          "url": "https://t.me/presstv/217426",
+          "page": "https://inthelooplive.com/story/gr0m0y0i/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Arab News",
-            "The New Arab",
-            "South China Morning Post",
-            "Al-Monitor",
+            "Press TV",
+            "Al Jazeera",
+            "Daily Sabah",
+            "Quds News Network",
             "Anadolu Agency",
-            "Geopolitics Prime"
+            "Middle East Spectator"
           ],
           "outletCount": 6,
-          "place": "West Bank",
-          "firstSeen": "2026-12-04T12:09:19.000Z",
-          "lastSeen": "2026-12-04T22:26:01.000Z"
+          "place": "Syria",
+          "firstSeen": "2026-12-04T13:07:41.000Z",
+          "lastSeen": "2026-12-04T19:47:01.000Z"
         }
       ],
       "breaking": [],
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 333,
-      "posts": 473,
+      "stories": 327,
+      "posts": 467,
       "confirmed": 25,
       "disputed": 1,
-      "newStories": 75,
+      "newStories": 72,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -237,23 +237,6 @@
           "lastSeen": "2026-12-05T02:54:00.000Z"
         },
         {
-          "headline": "UK and France accuse Russia of stooping to 'new low' over fake transcript.",
-          "url": "https://www.france24.com/en/uk-and-france-accuse-russia-of-stooping-to-new-low-over-fake-transcript",
-          "page": "https://inthelooplive.com/story/zkxuedhk/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "France 24",
-            "Arab News",
-            "Meduza",
-            "Press TV"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T11:46:01.000Z",
-          "lastSeen": "2026-12-05T10:14:11.000Z"
-        },
-        {
           "headline": "Russia and Belarus accused NATO of threatening their security through border troop buildups, drills, and \"escalatory steps\" over Ukraine.",
           "url": "https://bsky.app/profile/kyivpost.com/post/3n3vuhluiqk2p",
           "page": "https://inthelooplive.com/story/00hop06r/",
@@ -303,11 +286,27 @@
           "lastSeen": "2026-12-04T15:49:34.303Z"
         },
         {
-          "headline": "Four people were killed in a major Russian overnight and morning aerial assault hitting Kyiv and Kaniv, Zelensky said.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n3w3tal7bc2p",
-          "page": "https://inthelooplive.com/story/oog8jn7d/",
-          "status": "disputed",
-          "statusWords": "disputed",
+          "headline": "Massive Russian missile attack on central Ukraine damages infrastructure in Kaniv, traffic across dam halted",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n3w6j3p5xc27",
+          "page": "https://inthelooplive.com/story/in9bggaa/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrainska Pravda",
+            "Kyiv Post",
+            "Militarnyi"
+          ],
+          "outletCount": 3,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-05T09:20:00.000Z",
+          "lastSeen": "2026-12-05T11:27:53.000Z"
+        },
+        {
+          "headline": "A Russian jet-powered drone hit a private home in Merefa, Kharkiv region on Friday, killing two people and leaving two others with acute stress reactions.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3vztecs322p",
+          "page": "https://inthelooplive.com/story/flfv6tp4/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
             "Kyiv Post",
             "Ukrinform",
@@ -315,8 +314,8 @@
           ],
           "outletCount": 3,
           "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-05T08:18:00.000Z",
-          "lastSeen": "2026-12-05T10:28:00.289Z"
+          "firstSeen": "2026-12-05T06:30:00.000Z",
+          "lastSeen": "2026-12-05T09:52:16.724Z"
         }
       ],
       "breaking": [],
@@ -327,8 +326,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 49,
-      "posts": 61,
+      "stories": 48,
+      "posts": 59,
       "confirmed": 4,
       "disputed": 0,
       "newStories": 1,
@@ -442,18 +441,18 @@
           "lastSeen": "2026-12-05T02:38:48.000Z"
         },
         {
-          "headline": "Swimming: Italy's Sara Curtis wins 50m backstroke gold at short-course worlds.",
-          "url": "https://www.ansa.it/english/news/sports/2026/12/04/swimming-italys-sara-curtis-wins-50m-backstroke-gold-at-short-course_161c1673-8d0a-4956-99c5-15e76481ee98.html",
-          "page": "https://inthelooplive.com/?alert=kwq0auvs&topic=us-china",
+          "headline": "China signs $14M reconstruction deal with Sudan as army makes gains.",
+          "url": "https://www.al-monitor.com/originals/2026/12/china-signs-14m-reconstruction-deal-sudan-army-makes-gains",
+          "page": "https://inthelooplive.com/?alert=wiy67gpl&topic=us-china",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "ANSA"
+            "Al-Monitor"
           ],
           "outletCount": 1,
           "place": "Beijing and US–China",
-          "firstSeen": "2026-12-04T11:56:05.000Z",
-          "lastSeen": "2026-12-04T11:57:50.000Z"
+          "firstSeen": "2026-12-04T15:58:11.000Z",
+          "lastSeen": "2026-12-04T18:48:52.004Z"
         }
       ],
       "breaking": [],
@@ -464,11 +463,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 320,
-      "posts": 541,
+      "stories": 319,
+      "posts": 537,
       "confirmed": 35,
       "disputed": 0,
-      "newStories": 30,
+      "newStories": 28,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -520,8 +519,8 @@
             "CGTN",
             "Japan Today",
             "Press TV",
-            "The Hill",
-            "Guardian"
+            "Guardian",
+            "South China Morning Post"
           ],
           "outletCount": 12,
           "place": "Rulings on the administration",
@@ -575,10 +574,10 @@
           "outlets": [
             "Washington Post",
             "Guardian",
-            "NPR",
             "South China Morning Post",
             "Al Jazeera",
-            "Japan Times"
+            "Japan Times",
+            "NPR"
           ],
           "outletCount": 9,
           "place": "Immigration enforcement",
@@ -613,8 +612,8 @@
           "outlets": [
             "Washington Post",
             "NBC News",
-            "USA Today",
             "States Newsroom",
+            "USA Today",
             "PBS",
             "Fox News"
           ],
@@ -646,13 +645,29 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 132,
+      "stories": 130,
       "posts": 150,
-      "confirmed": 11,
+      "confirmed": 12,
       "disputed": 0,
-      "newStories": 8,
+      "newStories": 9,
       "busiestPlace": "Elections and polls",
       "top": [
+        {
+          "headline": "Bank of Canada set for rate hike after November broke 'ugly streak' for jobs: BMO",
+          "url": "https://www.nationalobserver.com/2026/12/04/news/bank-canada-set-rate-hike-after-november-broke-ugly-streak-jobs-bmo",
+          "page": "https://inthelooplive.com/story/4gtfkcka/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "National Observer",
+            "Winnipeg Free Press",
+            "iPolitics"
+          ],
+          "outletCount": 3,
+          "place": "Interest rates",
+          "firstSeen": "2026-12-04T14:05:10.000Z",
+          "lastSeen": "2026-12-04T19:49:55.000Z"
+        },
         {
           "headline": "Attack on Canadian-operated mining project in Pakistan kills five.",
           "url": "https://www.euronews.com/2026/12/05/attack-on-canadian-operated-mining-project-in-pakistan-kills-five",
@@ -759,21 +774,6 @@
           "place": "Alberta",
           "firstSeen": "2026-12-04T17:31:24.000Z",
           "lastSeen": "2026-12-04T20:51:33.000Z"
-        },
-        {
-          "headline": "Defence firm wins $17M contract to build mine-detecting drone for Canadian military.",
-          "url": "https://www.ctvnews.ca/vancouver/article/ottawa-awards-17m-contract-to-deliver-sea-mine-drone-to-royal-canadian-navy/",
-          "page": "https://inthelooplive.com/story/55civlt9/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CTV News",
-            "Toronto Star"
-          ],
-          "outletCount": 2,
-          "place": "PM and cabinet",
-          "firstSeen": "2026-12-04T16:28:00.000Z",
-          "lastSeen": "2026-12-04T19:52:09.000Z"
         }
       ],
       "breaking": [],
