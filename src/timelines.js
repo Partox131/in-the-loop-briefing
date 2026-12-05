@@ -1,4 +1,4 @@
-// The Timelines section (docs/research/timelines.md, "How it fits together";
+// The Timelines section (docs/design/timelines.md, "How it fits together";
 // Amir, 4 Dec 2026): a section of its own, grouped by region, with one page
 // per story in chapters (How it started, Turning points, Where it stands) and,
 // for the stories that have one, the story played on the map.

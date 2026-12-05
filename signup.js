@@ -1,6 +1,6 @@
 // Email sign-up card: <itl-signup source="map"></itl-signup>
 //
-// Collects addresses for the future newsletter (docs/research/newsletter.md)
+// Collects addresses for the future newsletter (docs/design/newsletter.md)
 // and posts them to our server (server/signup.js). Nothing is emailed yet.
 // It's an element, not a pop-up: it sits in the page flow (the reading panel,
 // the phone sheet, the briefing, the text pages) and never covers the map.

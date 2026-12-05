@@ -11,7 +11,7 @@
 //
 // Used by the player (public/timeline-player.html) and by the chapter pages
 // (build/timeline-pages.js). Ported from the mock-up in
-// docs/research/timelines/mockup/recap/index.html.
+// docs/mockups/timelines/mockup/recap/index.html.
 
 const A = 'a', B = 'b';
 
