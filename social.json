@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T02:05:37.528Z",
+  "generatedAt": "2026-12-05T02:21:11.226Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 514,
-      "posts": 836,
-      "confirmed": 46,
+      "stories": 518,
+      "posts": 840,
+      "confirmed": 47,
       "disputed": 0,
-      "newStories": 86,
+      "newStories": 88,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -23,8 +23,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Wall Street Journal",
-            "NBC News",
             "Associated Press",
+            "NBC News",
             "New York Times",
             "New York Post",
             "The National"
@@ -80,16 +80,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Al Jazeera",
+            "Reuters",
             "TASS",
             "Anadolu Agency",
             "Middle East Eye",
-            "Arab News",
             "WAM"
           ],
           "outletCount": 7,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-04T03:41:46.000Z",
-          "lastSeen": "2026-12-05T01:00:05.453Z"
+          "lastSeen": "2026-12-05T02:20:14.000Z"
         },
         {
           "headline": "❗️ Iranian delegation arrives in Beirut amid political tensions over Dahr al-Baydar case.",
@@ -175,8 +175,8 @@
           "outlets": 16,
           "names": [
             "Wall Street Journal",
-            "NBC News",
-            "Associated Press"
+            "Associated Press",
+            "NBC News"
           ],
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T23:01:10.005Z"
@@ -189,10 +189,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 369,
-      "posts": 549,
+      "posts": 551,
       "confirmed": 26,
       "disputed": 0,
-      "newStories": 44,
+      "newStories": 45,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -234,20 +234,20 @@
           "lastSeen": "2026-12-04T21:26:00.000Z"
         },
         {
-          "headline": "NEW: Ukrainian officials announced on December 4 the results of Ukraine’s Operation Whale in which Ukrainian forces liberated 37 settlements and over 800 square kilometers of terr…",
-          "url": "https://bsky.app/profile/thestudyofwar.bsky.social/post/3n3v5edgkbf2f",
-          "page": null,
+          "headline": "Ukraine’s ‘Whale’ Operation: 37 Settlements Freed, 875 Square Kilometers Reclaimed in 10 Months",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3tmdprayc2v",
+          "page": "https://inthelooplive.com/story/qmm39ter/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Institute for the Study of War",
             "Kyiv Post",
+            "Institute for the Study of War",
             "Militarnyi",
             "Ukrinform",
             "OSINT Live"
           ],
           "outletCount": 5,
-          "place": "Ukraine–Russia war",
+          "place": "Front line",
           "firstSeen": "2026-12-04T09:00:46.000Z",
           "lastSeen": "2026-12-05T01:22:47.000Z"
         },
@@ -345,12 +345,29 @@
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
       "stories": 48,
-      "posts": 65,
+      "posts": 66,
       "confirmed": 6,
       "disputed": 0,
-      "newStories": 9,
+      "newStories": 8,
       "busiestPlace": "Beijing and US–China",
       "top": [
+        {
+          "headline": "US Congress releases transcript of Nvidia CEO’s testimony behind closed doors.",
+          "url": "https://www.arabnews.com/world/us-congress-releases-transcript-of-nvidia-ceos-testimony-behind-closed-doors-3015296",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "Washington Examiner",
+            "Wall Street Journal",
+            "Anadolu Agency"
+          ],
+          "outletCount": 4,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-04T12:57:45.000Z",
+          "lastSeen": "2026-12-05T02:03:49.000Z"
+        },
         {
           "headline": "Trump says Taiwanese chipmaker TSMC's US investment reaches $365B.",
           "url": "https://www.aa.com.tr/en/americas/trump-says-taiwanese-chipmaker-tsmcs-us-investment-reaches-365b/4148506",
@@ -367,22 +384,6 @@
           "place": "Taiwan",
           "firstSeen": "2026-12-04T16:47:02.000Z",
           "lastSeen": "2026-12-04T22:43:00.000Z"
-        },
-        {
-          "headline": "READ IN FULL: Jensen Huang’s full closed-door testimony transcript.",
-          "url": "https://www.washingtonexaminer.com/news/house/4824061/jensen-huang-closed-door-testimony-transcript/",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Washington Examiner",
-            "Wall Street Journal",
-            "Anadolu Agency"
-          ],
-          "outletCount": 3,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-04T12:57:45.000Z",
-          "lastSeen": "2026-12-05T01:02:17.000Z"
         },
         {
           "headline": "China’s revised military glossary gives troops language to prepare for new-era warfare.",
@@ -485,11 +486,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 358,
-      "posts": 550,
+      "stories": 359,
+      "posts": 549,
       "confirmed": 38,
       "disputed": 0,
-      "newStories": 74,
+      "newStories": 72,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -500,15 +501,15 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "USA Today",
-            "Reuters",
             "Associated Press",
+            "Reuters",
             "NBC News",
             "Arab News",
             "CNA"
           ],
-          "outletCount": 28,
+          "outletCount": 26,
           "place": "Supreme Court",
-          "firstSeen": "2026-12-04T11:01:29.000Z",
+          "firstSeen": "2026-12-04T08:31:29.000Z",
           "lastSeen": "2026-12-05T01:49:53.000Z"
         },
         {
@@ -519,8 +520,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "USA Today",
-            "CNN",
             "Associated Press",
+            "CNN",
             "Washington Post",
             "NBC News",
             "CNA"
@@ -557,9 +558,9 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Associated Press",
-            "CNN",
             "NBC News",
             "Japan Today",
+            "CNN",
             "Washington Examiner",
             "PBS"
           ],
@@ -650,14 +651,14 @@
         {
           "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
-          "outlets": 11,
+          "outlets": 9,
           "names": [
             "USA Today",
-            "Reuters",
-            "Associated Press"
+            "Associated Press",
+            "Reuters"
           ],
           "place": "Supreme Court",
-          "firstSeen": "2026-12-04T11:01:29.000Z"
+          "firstSeen": "2026-12-04T08:31:29.000Z"
         },
         {
           "headline": "Man in critical condition after shooting by ICE officer in San Antonio",
@@ -690,11 +691,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 147,
-      "posts": 160,
+      "stories": 148,
+      "posts": 161,
       "confirmed": 9,
       "disputed": 0,
-      "newStories": 49,
+      "newStories": 47,
       "busiestPlace": "Elections and polls",
       "top": [
         {
@@ -819,18 +820,7 @@
           "lastSeen": "2026-12-04T09:31:37.000Z"
         }
       ],
-      "breaking": [
-        {
-          "headline": "Militants take hostages in Pakistan mining camp attack.",
-          "url": "https://www.arabnews.com/world/militants-take-hostages-in-pakistan-mining-camp-attack-3015292",
-          "outlets": 2,
-          "names": [
-            "South China Morning Post"
-          ],
-          "place": "Provinces",
-          "firstSeen": "2026-12-05T01:07:57.000Z"
-        }
-      ],
+      "breaking": [],
       "hot": []
     }
   ],
