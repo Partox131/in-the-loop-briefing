@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T09:07:05.627Z",
+  "generatedAt": "2026-12-05T09:22:31.471Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,10 +9,10 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 505,
-      "posts": 825,
-      "confirmed": 43,
+      "posts": 829,
+      "confirmed": 44,
       "disputed": 0,
-      "newStories": 42,
+      "newStories": 49,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -35,23 +35,23 @@
           "lastSeen": "2026-12-05T07:20:10.000Z"
         },
         {
-          "headline": "IRGC Navy says three offending oil tankers have been exploded and caught fire after striking naval mines in the Strait of Hormuz.",
-          "url": "https://t.me/presstv/217395",
+          "headline": "Yet another tanker explodes in east Hormuz as smuggling oil.",
+          "url": "https://en.mehrnews.com/news/249893/Yet-another-tanker-explodes-in-east-Hormuz-as-smuggling-oil",
           "page": "https://inthelooplive.com/story/bq73mgts/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
-            "Press TV",
-            "Arab News",
             "Mehr News",
-            "The Cradle",
+            "Press TV",
+            "Middle East Eye",
             "Anadolu Agency",
-            "IRNA"
+            "Arab News",
+            "The National"
           ],
-          "outletCount": 10,
+          "outletCount": 11,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T09:22:05.000Z",
-          "lastSeen": "2026-12-04T14:54:01.000Z"
+          "firstSeen": "2026-12-04T09:39:43.000Z",
+          "lastSeen": "2026-12-05T05:00:56.000Z"
         },
         {
           "headline": "US destroys another Iranian sea drone attempting to lay mines.",
@@ -105,9 +105,9 @@
             "TASS",
             "Anadolu Agency"
           ],
-          "outletCount": 7,
+          "outletCount": 6,
           "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-04T11:07:35.000Z",
+          "firstSeen": "2026-12-04T23:04:50.000Z",
           "lastSeen": "2026-12-05T05:34:17.000Z"
         },
         {
@@ -149,22 +149,22 @@
           "lastSeen": "2026-12-04T17:30:00.000Z"
         },
         {
-          "headline": "Yet another tanker explodes in east Hormuz as smuggling oil.",
-          "url": "https://en.mehrnews.com/news/249893/Yet-another-tanker-explodes-in-east-Hormuz-as-smuggling-oil",
-          "page": "https://inthelooplive.com/story/bq73mgts/",
+          "headline": "🔻 IRGC Navy seizes US unmanned vessel in Strait of Hormuz.",
+          "url": "https://t.me/Irna_en/42917",
+          "page": "https://inthelooplive.com/story/w1852tas/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
-            "Mehr News",
-            "Press TV",
-            "Middle East Eye",
+            "IRNA",
+            "The Cradle",
             "Anadolu Agency",
-            "The National"
+            "Mehr News",
+            "Press TV"
           ],
           "outletCount": 5,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T11:04:09.000Z",
-          "lastSeen": "2026-12-05T05:00:56.000Z"
+          "firstSeen": "2026-12-05T07:42:55.000Z",
+          "lastSeen": "2026-12-05T08:56:11.000Z"
         }
       ],
       "breaking": [],
@@ -175,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 347,
-      "posts": 508,
-      "confirmed": 31,
+      "stories": 352,
+      "posts": 507,
+      "confirmed": 29,
       "disputed": 0,
-      "newStories": 43,
+      "newStories": 46,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -200,23 +200,6 @@
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-04T11:03:10.000Z",
           "lastSeen": "2026-12-04T21:26:00.000Z"
-        },
-        {
-          "headline": "Ukrainian drones hit a military plant in the Nizhny Novgorod region and a port in the Krasnodar region — Meduza",
-          "url": "https://bsky.app/profile/meduza.io/post/3n3tpkiqmvs2r",
-          "page": "https://inthelooplive.com/story/y2b1yib4/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Meduza",
-            "Ukrinform",
-            "Militarnyi",
-            "OSINT Live"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T09:15:54.000Z",
-          "lastSeen": "2026-12-04T18:42:07.000Z"
         },
         {
           "headline": "Lithuania suspends army mission to reinforce border with Russia — president.",
@@ -316,6 +299,22 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T22:58:00.000Z",
           "lastSeen": "2026-12-05T06:49:59.777Z"
+        },
+        {
+          "headline": "Russia expands military infrastructure near the borders with Finland and Norway, with signs of construction at five sites — Meduza",
+          "url": "https://bsky.app/profile/meduza.io/post/3n3ucxhedwp2z",
+          "page": "https://inthelooplive.com/story/rdgml59r/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Meduza",
+            "Militarnyi",
+            "OSINT Live"
+          ],
+          "outletCount": 3,
+          "place": "Nordics",
+          "firstSeen": "2026-12-04T10:32:43.000Z",
+          "lastSeen": "2026-12-04T17:30:17.779Z"
         }
       ],
       "breaking": [],
@@ -330,7 +329,7 @@
       "posts": 67,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 7,
+      "newStories": 6,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -466,11 +465,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 331,
-      "posts": 565,
-      "confirmed": 38,
+      "stories": 330,
+      "posts": 564,
+      "confirmed": 37,
       "disputed": 0,
-      "newStories": 21,
+      "newStories": 19,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -503,8 +502,8 @@
             "Associated Press",
             "Reuters",
             "Arab News",
-            "NBC News",
-            "CNA"
+            "CNA",
+            "NBC News"
           ],
           "outletCount": 29,
           "place": "Supreme Court",
@@ -652,7 +651,7 @@
       "posts": 153,
       "confirmed": 10,
       "disputed": 0,
-      "newStories": 8,
+      "newStories": 7,
       "busiestPlace": "Elections and polls",
       "top": [
         {
