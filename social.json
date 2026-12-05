@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T02:52:13.014Z",
+  "generatedAt": "2026-12-05T03:07:43.782Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 518,
+      "stories": 516,
       "posts": 840,
-      "confirmed": 46,
+      "confirmed": 47,
       "disputed": 0,
-      "newStories": 78,
+      "newStories": 71,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -111,6 +111,25 @@
           "lastSeen": "2026-12-04T15:50:40.000Z"
         },
         {
+          "headline": "Rezaei: Strait of Hormuz to remain closed until Iran's conditions are fully met.",
+          "url": "https://www.tehrantimes.com/news/532816/Rezaei-Strait-of-Hormuz-to-remain-closed-until-Iran-s-conditions",
+          "page": "https://inthelooplive.com/story/wpyzv56t/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Tehran Times",
+            "Press TV",
+            "TASS",
+            "Mehr News",
+            "Geopolitics Prime",
+            "Alsaa Live News"
+          ],
+          "outletCount": 7,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T07:56:52.000Z",
+          "lastSeen": "2026-12-04T17:41:28.000Z"
+        },
+        {
           "headline": "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM.",
           "url": "https://www.aa.com.tr/en/middle-east/us-forces-destroy-2nd-iranian-mine-laying-sea-drone-in-strait-of-hormuz-says-centcom/4148315",
           "page": "https://inthelooplive.com/story/z8d1ske2/",
@@ -146,24 +165,6 @@
           "place": "Syria",
           "firstSeen": "2026-12-04T13:07:41.000Z",
           "lastSeen": "2026-12-04T17:37:57.000Z"
-        },
-        {
-          "headline": "US destroys another Iranian sea drone attempting to lay mines.",
-          "url": "https://thehill.com/newsletters/defense-national-security/6260856-us-destroys-another-iranian-sea-drone-attempting-to-lay-mines/",
-          "page": "https://inthelooplive.com/story/tvyo76m9/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Hill",
-            "Arab News",
-            "Middle East Eye",
-            "OSINT Live",
-            "The Defender Dome"
-          ],
-          "outletCount": 5,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T18:11:41.000Z",
-          "lastSeen": "2026-12-05T00:53:32.000Z"
         }
       ],
       "breaking": [],
@@ -187,11 +188,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 368,
-      "posts": 548,
+      "stories": 366,
+      "posts": 544,
       "confirmed": 26,
       "disputed": 0,
-      "newStories": 36,
+      "newStories": 33,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -240,12 +241,13 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Institute for the Study of War",
+            "Kyiv Independent",
             "Kyiv Post",
             "Militarnyi",
             "Ukrinform",
             "OSINT Live"
           ],
-          "outletCount": 5,
+          "outletCount": 6,
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T09:00:46.000Z",
           "lastSeen": "2026-12-05T01:22:47.000Z"
@@ -343,11 +345,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 51,
+      "stories": 52,
       "posts": 67,
-      "confirmed": 5,
+      "confirmed": 4,
       "disputed": 0,
-      "newStories": 11,
+      "newStories": 12,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -398,21 +400,6 @@
           "place": "Taiwan",
           "firstSeen": "2026-12-04T10:00:03.867Z",
           "lastSeen": "2026-12-05T00:00:00.000Z"
-        },
-        {
-          "headline": "US Congress releases transcript of Nvidia CEO’s testimony behind closed doors.",
-          "url": "https://www.arabnews.com/world/us-congress-releases-transcript-of-nvidia-ceos-testimony-behind-closed-doors-3015296",
-          "page": "https://inthelooplive.com/story/ivwdief8/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Arab News",
-            "Wall Street Journal"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-05T01:00:00.000Z",
-          "lastSeen": "2026-12-05T02:03:49.000Z"
         },
         {
           "headline": "‘GTA VI’ sparks outrage in China over Taiwanese flag",
@@ -473,6 +460,21 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T20:58:34.000Z",
           "lastSeen": "2026-12-05T01:13:07.000Z"
+        },
+        {
+          "headline": "Taiwan Votes: Reading the 2026 Taiwan Local Elections",
+          "url": "https://bsky.app/profile/csis.org/post/3n3uhyigx6m25",
+          "page": "https://inthelooplive.com/story/ozf6l1xz/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CSIS",
+            "The Diplomat"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-04T17:25:01.404Z",
+          "lastSeen": "2026-12-04T19:00:21.615Z"
         }
       ],
       "breaking": [],
@@ -483,11 +485,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 353,
-      "posts": 545,
+      "stories": 354,
+      "posts": 548,
       "confirmed": 38,
       "disputed": 0,
-      "newStories": 67,
+      "newStories": 65,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -518,9 +520,9 @@
           "outlets": [
             "Associated Press",
             "USA Today",
-            "CNN",
             "Washington Post",
             "NBC News",
+            "CNN",
             "CNA"
           ],
           "outletCount": 11,
@@ -586,6 +588,25 @@
           "lastSeen": "2026-12-04T21:46:49.000Z"
         },
         {
+          "headline": "Man shot by ICE agent in San Antonio identified",
+          "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "NPR",
+            "Washington Post",
+            "Guardian",
+            "CNN",
+            "Arab News",
+            "Anadolu Agency"
+          ],
+          "outletCount": 7,
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-04T22:35:53.000Z",
+          "lastSeen": "2026-12-05T02:54:32.529Z"
+        },
+        {
           "headline": "Aided by A.I., China Is Said to Have Hacked Several U.S.",
           "url": "https://bsky.app/profile/nytimes.com/post/3n3v43ny43c2w",
           "page": null,
@@ -622,29 +643,22 @@
           "place": "Congress",
           "firstSeen": "2026-12-04T14:32:42.000Z",
           "lastSeen": "2026-12-04T21:31:20.000Z"
-        },
-        {
-          "headline": "Philippine VP Duterte blasts ‘persecution’ at impeachment trial.",
-          "url": "https://www.aljazeera.com/news/2026/12/4/philippine-vp-duterte-blasts-persecution-at-impeachment-trial?traffic_source=rss",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Anadolu Agency",
-            "Gulf News",
-            "CNA",
-            "South China Morning Post",
-            "Associated Press"
-          ],
-          "outletCount": 6,
-          "place": "Hearings and investigations",
-          "firstSeen": "2026-12-04T03:19:02.000Z",
-          "lastSeen": "2026-12-04T12:30:04.305Z"
         }
       ],
       "breaking": [],
       "hot": [
+        {
+          "headline": "Man shot by ICE agent in San Antonio identified",
+          "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
+          "outlets": 7,
+          "names": [
+            "NPR",
+            "Washington Post",
+            "Guardian"
+          ],
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-04T22:35:53.000Z"
+        },
         {
           "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
@@ -658,28 +672,16 @@
           "firstSeen": "2026-12-04T08:31:29.000Z"
         },
         {
-          "headline": "Man in critical condition after shooting by ICE officer in San Antonio",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3v6igv7qe2p",
-          "outlets": 6,
+          "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
+          "url": "https://bsky.app/profile/cnn.com/post/3n3vctymowz2j",
+          "outlets": 5,
           "names": [
-            "Washington Post",
-            "Guardian",
-            "CNN"
+            "CNN",
+            "NBC News",
+            "The Hill"
           ],
-          "place": "Immigration enforcement",
-          "firstSeen": "2026-12-04T22:35:53.000Z"
-        },
-        {
-          "headline": "Aided by A.I., China Is Said to Have Hacked Several U.S.",
-          "url": "https://bsky.app/profile/nytimes.com/post/3n3v43ny43c2w",
-          "outlets": 4,
-          "names": [
-            "New York Times",
-            "Korea Times",
-            "New York Post"
-          ],
-          "place": "Justice Department and FBI",
-          "firstSeen": "2026-12-04T20:38:37.000Z"
+          "place": "Executive orders",
+          "firstSeen": "2026-12-04T19:15:17.000Z"
         }
       ]
     },
@@ -688,11 +690,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 143,
-      "posts": 158,
+      "stories": 142,
+      "posts": 156,
       "confirmed": 10,
       "disputed": 0,
-      "newStories": 41,
+      "newStories": 35,
       "busiestPlace": "Elections and polls",
       "top": [
         {
@@ -710,21 +712,6 @@
           "place": "House of Commons",
           "firstSeen": "2026-12-04T16:03:09.000Z",
           "lastSeen": "2026-12-04T20:08:50.000Z"
-        },
-        {
-          "headline": "Returning players mean Senators coach Green will have to make tough decisions",
-          "url": "https://www.winnipegfreepress.com/sports/hockey/2026/12/04/returning-players-mean-senators-coach-green-will-have-to-make-tough-decisions",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Winnipeg Free Press",
-            "Ottawa Citizen"
-          ],
-          "outletCount": 2,
-          "place": "Senate",
-          "firstSeen": "2026-12-04T03:07:20.000Z",
-          "lastSeen": "2026-12-04T10:00:10.000Z"
         },
         {
           "headline": "Six by-elections will be held on Monday, December 7, in Quebec, Ontario, and Saskatchewan.",
@@ -815,6 +802,21 @@
           "place": "Agencies and the Bank",
           "firstSeen": "2026-12-04T09:00:09.000Z",
           "lastSeen": "2026-12-04T11:49:26.000Z"
+        },
+        {
+          "headline": "In the news today: Bill C-39 passes, cyber update, November jobs data, HIV funding",
+          "url": "https://www.winnipegfreepress.com/canada/2026/12/04/in-the-news-today-bill-c-39-passes-cyber-update-november-jobs-data-hiv-funding",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "Toronto Star"
+          ],
+          "outletCount": 2,
+          "place": "Bills in Parliament",
+          "firstSeen": "2026-12-04T09:00:10.000Z",
+          "lastSeen": "2026-12-04T09:31:37.000Z"
         }
       ],
       "breaking": [],
