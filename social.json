@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T04:10:08.531Z",
+  "generatedAt": "2026-12-05T04:25:34.486Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 511,
+      "stories": 510,
       "posts": 839,
       "confirmed": 46,
       "disputed": 0,
-      "newStories": 62,
+      "newStories": 61,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -187,11 +187,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 362,
-      "posts": 546,
+      "stories": 363,
+      "posts": 547,
       "confirmed": 25,
       "disputed": 0,
-      "newStories": 25,
+      "newStories": 26,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -484,11 +484,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 360,
+      "stories": 358,
       "posts": 544,
       "confirmed": 34,
       "disputed": 0,
-      "newStories": 53,
+      "newStories": 48,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -568,6 +568,25 @@
           "lastSeen": "2026-12-04T20:58:04.000Z"
         },
         {
+          "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
+          "url": "https://bsky.app/profile/cnn.com/post/3n3vctymowz2j",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNN",
+            "Washington Examiner",
+            "NBC News",
+            "Japan Today",
+            "South China Morning Post",
+            "The Hill"
+          ],
+          "outletCount": 8,
+          "place": "Executive orders",
+          "firstSeen": "2026-12-04T22:40:33.000Z",
+          "lastSeen": "2026-12-05T04:08:50.000Z"
+        },
+        {
           "headline": "Man shot by ICE agent in San Antonio identified",
           "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
           "page": null,
@@ -585,25 +604,6 @@
           "place": "Immigration enforcement",
           "firstSeen": "2026-12-04T22:35:53.000Z",
           "lastSeen": "2026-12-05T02:54:32.529Z"
-        },
-        {
-          "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
-          "url": "https://bsky.app/profile/cnn.com/post/3n3vctymowz2j",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CNN",
-            "NBC News",
-            "Japan Today",
-            "South China Morning Post",
-            "The Hill",
-            "Guardian"
-          ],
-          "outletCount": 7,
-          "place": "Executive orders",
-          "firstSeen": "2026-12-04T22:40:33.000Z",
-          "lastSeen": "2026-12-05T03:22:06.000Z"
         },
         {
           "headline": "Aided by A.I., China Is Said to Have Hacked Several U.S.",
@@ -649,11 +649,11 @@
         {
           "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
           "url": "https://bsky.app/profile/cnn.com/post/3n3vctymowz2j",
-          "outlets": 7,
+          "outlets": 8,
           "names": [
             "CNN",
-            "NBC News",
-            "Japan Today"
+            "Washington Examiner",
+            "NBC News"
           ],
           "place": "Executive orders",
           "firstSeen": "2026-12-04T22:40:33.000Z"
@@ -681,7 +681,7 @@
       "posts": 158,
       "confirmed": 13,
       "disputed": 0,
-      "newStories": 23,
+      "newStories": 21,
       "busiestPlace": "Elections and polls",
       "top": [
         {
