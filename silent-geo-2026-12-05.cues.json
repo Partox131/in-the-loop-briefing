@@ -1,0 +1,44 @@
+{
+  "duration": 60.26150298118591,
+  "cues": [
+    {
+      "t": 2.900524854660034,
+      "headline": "Air Force Pilot Rescued After F-16 Jet Crashes Into Strait of Hormuz",
+      "where": "Strait of Hormuz",
+      "status": "Confirmed",
+      "sources": 0
+    },
+    {
+      "t": 13.404524803161621,
+      "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
+      "where": "Yemen and Red Sea",
+      "status": "Confirmed",
+      "sources": 0
+    },
+    {
+      "t": 24.639524936676025,
+      "headline": "UK and France accuse Russia of stooping to 'new low' over fake transcript.",
+      "where": "Ukraine–Russia war",
+      "status": "Confirmed",
+      "sources": 0
+    },
+    {
+      "t": 34.9285249710083,
+      "headline": "Estonia vows to close Baltic Sea to Russian ships if Moscow attacks NATO or EU.",
+      "where": "Baltic states and Baltic Sea",
+      "status": "Confirmed",
+      "sources": 0
+    },
+    {
+      "t": 46.46552491188049,
+      "headline": "Protests, clashes in Lebanon as Hezbollah calls 'day of rage'.",
+      "where": "Lebanon",
+      "status": "Confirmed",
+      "sources": 0
+    },
+    {
+      "t": 58.080524921417236,
+      "end": true
+    }
+  ]
+}
