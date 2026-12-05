@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T00:24:22.141Z",
+  "generatedAt": "2026-12-05T00:32:36.528Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,31 +8,31 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 507,
-      "posts": 810,
-      "confirmed": 45,
+      "stories": 511,
+      "posts": 818,
+      "confirmed": 44,
       "disputed": 0,
-      "newStories": 92,
+      "newStories": 91,
       "busiestPlace": "Lebanon",
       "top": [
         {
-          "headline": "F-16 goes down over Strait of Hormuz and drone boat helps rescue the pilot",
-          "url": "https://bsky.app/profile/apnews.com/post/3n3uyovztxv2g",
-          "page": "https://inthelooplive.com/story/gfpn3369/",
+          "headline": "Air Force Pilot Rescued After F-16 Jet Crashes Into Strait of Hormuz",
+          "url": "https://bsky.app/profile/nytimes.com/post/3n3v23wko5i2z",
+          "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Associated Press",
+            "New York Times",
             "Wall Street Journal",
+            "Associated Press",
             "NBC News",
             "New York Post",
-            "Press TV",
-            "The Hill"
+            "The Washington Sun"
           ],
-          "outletCount": 20,
+          "outletCount": 24,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T23:01:10.005Z",
-          "lastSeen": "2026-12-04T23:59:38.000Z"
+          "lastSeen": "2026-12-05T00:24:24.499Z"
         },
         {
           "headline": "Iran’s Revolutionary Guard says oil tanker explodes east of Strait of Hormuz.",
@@ -167,13 +167,13 @@
       "breaking": [],
       "hot": [
         {
-          "headline": "F-16 goes down over Strait of Hormuz and drone boat helps rescue the pilot",
-          "url": "https://bsky.app/profile/apnews.com/post/3n3uyovztxv2g",
-          "outlets": 10,
+          "headline": "Air Force Pilot Rescued After F-16 Jet Crashes Into Strait of Hormuz",
+          "url": "https://bsky.app/profile/nytimes.com/post/3n3v23wko5i2z",
+          "outlets": 13,
           "names": [
-            "Associated Press",
+            "New York Times",
             "Wall Street Journal",
-            "NBC News"
+            "Associated Press"
           ],
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T23:01:10.005Z"
@@ -197,11 +197,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 377,
-      "posts": 558,
+      "stories": 375,
+      "posts": 556,
       "confirmed": 26,
       "disputed": 0,
-      "newStories": 67,
+      "newStories": 66,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -355,11 +355,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 47,
-      "posts": 63,
+      "stories": 48,
+      "posts": 64,
       "confirmed": 7,
       "disputed": 0,
-      "newStories": 10,
+      "newStories": 11,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -495,11 +495,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 361,
-      "posts": 558,
-      "confirmed": 41,
+      "stories": 362,
+      "posts": 556,
+      "confirmed": 42,
       "disputed": 0,
-      "newStories": 98,
+      "newStories": 100,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -511,8 +511,8 @@
           "outlets": [
             "USA Today",
             "Associated Press",
-            "The Nation",
             "Reuters",
+            "The Nation",
             "CNN",
             "Bloomberg"
           ],
@@ -522,22 +522,22 @@
           "lastSeen": "2026-12-05T00:18:10.000Z"
         },
         {
-          "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
-          "url": "https://bsky.app/profile/nbcnews.com/post/3n3ua5tsuw52r",
+          "headline": "Minnesota’s Jake Johnson becomes the 260th House Democrat after recount confirms his victory",
+          "url": "https://bsky.app/profile/politico.com/post/3n3sm3ehq6f2e",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "NBC News",
             "Politico",
             "States Newsroom",
             "USA Today",
             "NPR",
-            "CNA"
+            "NBC News",
+            "PBS"
           ],
-          "outletCount": 17,
-          "place": "Congress",
-          "firstSeen": "2026-12-04T00:26:14.000Z",
+          "outletCount": 13,
+          "place": "Midterm results",
+          "firstSeen": "2026-12-04T01:01:57.000Z",
           "lastSeen": "2026-12-04T21:46:49.000Z"
         },
         {
@@ -664,7 +664,7 @@
           "names": [
             "USA Today",
             "Associated Press",
-            "The Nation"
+            "Reuters"
           ],
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T11:01:29.000Z"
@@ -672,7 +672,7 @@
         {
           "headline": "Judge allows Kennedy Center to close for renovations",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3us2wae242p",
-          "outlets": 5,
+          "outlets": 4,
           "names": [
             "USA Today",
             "CNN",
@@ -680,6 +680,17 @@
           ],
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T17:14:04.000Z"
+        },
+        {
+          "headline": "Person shot by ICE officer in Texas amid scrutiny of immigration enforcement",
+          "url": "https://bsky.app/profile/theguardian.com/post/3n3uzrcc3kc2n",
+          "outlets": 3,
+          "names": [
+            "Guardian",
+            "The Hill"
+          ],
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-04T22:35:53.000Z"
         }
       ]
     },
@@ -688,11 +699,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 143,
-      "posts": 158,
+      "stories": 142,
+      "posts": 157,
       "confirmed": 9,
       "disputed": 0,
-      "newStories": 61,
+      "newStories": 59,
       "busiestPlace": "Elections and polls",
       "top": [
         {
