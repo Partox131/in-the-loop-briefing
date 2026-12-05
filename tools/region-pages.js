@@ -1,6 +1,6 @@
 // Text-first pages for search engines and readers who arrive from a search:
 // one per region and segment (/middle-east/, /us-politics/, …) and an About
-// page (/about/). Plan: docs/research/seo.md. The live map stays the product;
+// page (/about/). Plan: docs/design/seo.md. The live map stays the product;
 // these pages are the doors into it.
 //
 // build-site.js writes every page without live data (the backgrounder and the
@@ -9,9 +9,9 @@
 // server's snapshot and rewrites them with the last 24 hours. No AI: the
 // summary is counts and the lead headlines of the biggest stories, as on the map.
 
-import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=338ddd74e7';
-import { TIMELINES, timelinesOn } from '../src/timelines.js?v=338ddd74e7';
-import { SEGMENT_OF_REGION } from '../src/story-links.js?v=338ddd74e7';
+import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=da9330d8fb';
+import { TIMELINES, timelinesOn } from '../src/timelines.js?v=da9330d8fb';
+import { SEGMENT_OF_REGION } from '../src/story-links.js?v=da9330d8fb';
 
 export const SITE = 'https://inthelooplive.com/';
 

@@ -24,9 +24,9 @@
 <meta name="twitter:image" content="https://inthelooplive.com/og-image.png">
 <title>In the Loop: live map of world news, US and Canadian politics</title>
 <script>if (/[?&](node|since)=/.test(location.search)) location.replace('briefing.html' + location.search + location.hash);</script>
-<script src="/alerts.js?v=8cd33c8640" defer></script>
+<script src="/alerts.js?v=403593a34b" defer></script>
 <script src="analytics.js?v=0d45e148b4"></script>
-<script src="signup.js?v=6fc46cf9ae" defer></script>
+<script src="signup.js?v=1cae810f2d" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://inthelooplive.com/#website","name":"In the Loop","url":"https://inthelooplive.com/","publisher":{"@id":"https://inthelooplive.com/#org"}},{"@type":"Organization","@id":"https://inthelooplive.com/#org","name":"In the Loop","url":"https://inthelooplive.com/","logo":"https://inthelooplive.com/og-image.png"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -779,7 +779,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=338ddd74e7').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=da9330d8fb').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -1751,7 +1751,7 @@
   const EV_ICON = { fire: '🛰', quake: '〰', ship: '⚓', advice: '⚠', internet: '🌐', air: '✈', transit: '🚢', alert: '🚨' };
   const evidenceList = (s) => (s.evidence?.length ? `<div class="ev">${s.evidence.map((e) => `<a class="k-${esc(e.kind)}" href="${safeUrl(e.url)}" target="_blank" rel="noopener">${EV_ICON[e.kind] || '⚠'} ${esc(e.text)} <small>· ${esc(e.source)}</small></a>`).join('')}</div>` : '');
 
-  // The way into Timelines (docs/research/timelines.md, mock-up 7; Amir, 4 Dec 2026):
+  // The way into Timelines (docs/design/timelines.md, mock-up 7; Amir, 4 Dec 2026):
   // a row in the phone sheet and a panel at the top of the right column on desktop,
   // listing the region's stories. Nothing shows until timelines.json is there.
   const PLAY_SVG = '<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/></svg>';

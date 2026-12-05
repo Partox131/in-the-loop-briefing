@@ -19,9 +19,9 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=338ddd74e7';
-import { storyKey, storyMapUrl } from './story-links.js?v=338ddd74e7';
-import { tagUrl } from './utm.js?v=338ddd74e7';
+import { lengthFor, LIMITS } from './social-publish.js?v=da9330d8fb';
+import { storyKey, storyMapUrl } from './story-links.js?v=da9330d8fb';
+import { tagUrl } from './utm.js?v=da9330d8fb';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
