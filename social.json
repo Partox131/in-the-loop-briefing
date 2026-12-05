@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T14:01:25.277Z",
+  "generatedAt": "2026-12-05T14:16:57.579Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 461,
-      "posts": 780,
-      "confirmed": 33,
+      "stories": 468,
+      "posts": 785,
+      "confirmed": 34,
       "disputed": 0,
-      "newStories": 139,
+      "newStories": 153,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -23,8 +23,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "NBC News",
-            "Associated Press",
             "Wall Street Journal",
+            "Associated Press",
             "New York Times",
             "Bloomberg",
             "The War Zone"
@@ -108,7 +108,7 @@
           "outletCount": 6,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-04T23:04:50.000Z",
-          "lastSeen": "2026-12-05T09:20:22.000Z"
+          "lastSeen": "2026-12-05T12:09:40.000Z"
         },
         {
           "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
@@ -119,14 +119,33 @@
           "outlets": [
             "Press TV",
             "Al Jazeera",
+            "Al-Monitor",
             "Daily Sabah",
             "Quds News Network",
             "The Cradle"
           ],
-          "outletCount": 5,
+          "outletCount": 6,
           "place": "Syria",
           "firstSeen": "2026-12-04T14:22:08.000Z",
           "lastSeen": "2026-12-04T19:47:01.000Z"
+        },
+        {
+          "headline": "Israeli military says it 'eliminated' six armed men in southern Syria.",
+          "url": "https://www.thenationalnews.com/news/mena/2026/12/04/israeli-military-says-it-eliminated-six-armed-men-in-southern-syria/",
+          "page": "https://inthelooplive.com/story/8guu8lwy/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The National",
+            "Israel Defense Forces",
+            "Abu Ali Express",
+            "Geopolitics Prime",
+            "Liveuamap"
+          ],
+          "outletCount": 5,
+          "place": "Syria",
+          "firstSeen": "2026-12-04T14:19:46.000Z",
+          "lastSeen": "2026-12-04T17:56:02.000Z"
         },
         {
           "headline": "Qatari emir, US president discuss regional tensions, maritime navigation, Gaza in call.",
@@ -145,24 +164,6 @@
           "place": "Gaza",
           "firstSeen": "2026-12-04T20:46:41.000Z",
           "lastSeen": "2026-12-05T00:01:06.000Z"
-        },
-        {
-          "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
-          "url": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269",
-          "page": "https://inthelooplive.com/story/ravw193n/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Arab News",
-            "The New Arab",
-            "South China Morning Post",
-            "Al-Monitor",
-            "Geopolitics Prime"
-          ],
-          "outletCount": 5,
-          "place": "West Bank",
-          "firstSeen": "2026-12-04T14:30:37.000Z",
-          "lastSeen": "2026-12-04T22:26:01.000Z"
         }
       ],
       "breaking": [],
@@ -186,11 +187,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 311,
-      "posts": 451,
+      "stories": 308,
+      "posts": 443,
       "confirmed": 23,
       "disputed": 1,
-      "newStories": 88,
+      "newStories": 89,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -228,23 +229,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T22:58:00.000Z",
           "lastSeen": "2026-12-05T10:24:18.323Z"
-        },
-        {
-          "headline": "Russia expands military infrastructure near the borders with Finland and Norway, with signs of construction at five sites — Meduza",
-          "url": "https://bsky.app/profile/meduza.io/post/3n3ucxhedwp2z",
-          "page": "https://inthelooplive.com/story/rdgml59r/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Meduza",
-            "Japan Times",
-            "Defense News",
-            "Militarnyi"
-          ],
-          "outletCount": 4,
-          "place": "Nordics",
-          "firstSeen": "2026-12-04T14:08:27.000Z",
-          "lastSeen": "2026-12-05T02:54:00.000Z"
         },
         {
           "headline": "Four people were killed in a major Russian overnight and morning aerial assault hitting Kyiv and Kaniv, Zelensky said.",
@@ -326,6 +310,22 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T19:57:01.049Z",
           "lastSeen": "2026-12-05T10:14:11.000Z"
+        },
+        {
+          "headline": "Estonia vows to close Baltic Sea to Russian ships if Moscow attacks NATO or EU.",
+          "url": "https://www.ukrinform.net/rubric-polytics/4191624-estonia-vows-to-close-baltic-sea-to-russian-ships-if-moscow-attacks-nato-or-eu.html",
+          "page": "https://inthelooplive.com/story/ucrhjmul/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrinform",
+            "Meduza",
+            "Militarnyi"
+          ],
+          "outletCount": 3,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-04T16:32:35.000Z",
+          "lastSeen": "2026-12-04T21:26:00.000Z"
         }
       ],
       "breaking": [],
@@ -340,7 +340,7 @@
       "posts": 58,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 4,
+      "newStories": 5,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -473,11 +473,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 297,
-      "posts": 517,
-      "confirmed": 33,
+      "stories": 292,
+      "posts": 508,
+      "confirmed": 32,
       "disputed": 0,
-      "newStories": 36,
+      "newStories": 38,
       "busiestPlace": "White House",
       "top": [
         {
@@ -491,10 +491,10 @@
             "NBC News",
             "Reuters",
             "Bloomberg",
-            "France 24",
-            "Politico"
+            "Politico",
+            "France 24"
           ],
-          "outletCount": 32,
+          "outletCount": 31,
           "place": "White House",
           "firstSeen": "2026-12-05T04:23:42.000Z",
           "lastSeen": "2026-12-05T12:30:23.000Z"
@@ -641,8 +641,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 127,
-      "posts": 150,
+      "stories": 126,
+      "posts": 146,
       "confirmed": 14,
       "disputed": 0,
       "newStories": 11,
@@ -680,22 +680,6 @@
           "place": "Bills in Parliament",
           "firstSeen": "2026-12-04T21:34:42.000Z",
           "lastSeen": "2026-12-04T22:06:36.000Z"
-        },
-        {
-          "headline": "Bank of Canada set for rate hike after November broke 'ugly streak' for jobs: BMO",
-          "url": "https://www.nationalobserver.com/2026/12/04/news/bank-canada-set-rate-hike-after-november-broke-ugly-streak-jobs-bmo",
-          "page": "https://inthelooplive.com/story/4gtfkcka/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "National Observer",
-            "Winnipeg Free Press",
-            "iPolitics"
-          ],
-          "outletCount": 3,
-          "place": "Interest rates",
-          "firstSeen": "2026-12-04T14:05:10.000Z",
-          "lastSeen": "2026-12-04T19:49:55.000Z"
         },
         {
           "headline": "Poilievre wrapping Washington trip after meeting with U.S.",
@@ -772,6 +756,21 @@
           "place": "Alberta",
           "firstSeen": "2026-12-04T17:31:24.000Z",
           "lastSeen": "2026-12-04T20:51:33.000Z"
+        },
+        {
+          "headline": "Defence firm wins $17M contract to build mine-detecting drone for Canadian military.",
+          "url": "https://www.ctvnews.ca/vancouver/article/ottawa-awards-17m-contract-to-deliver-sea-mine-drone-to-royal-canadian-navy/",
+          "page": "https://inthelooplive.com/story/55civlt9/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CTV News",
+            "Toronto Star"
+          ],
+          "outletCount": 2,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-04T16:28:00.000Z",
+          "lastSeen": "2026-12-04T19:52:09.000Z"
         }
       ],
       "breaking": [],
