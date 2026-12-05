@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T07:17:54.159Z",
+  "generatedAt": "2026-12-05T07:33:23.680Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,10 +9,10 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 500,
-      "posts": 836,
+      "posts": 835,
       "confirmed": 43,
       "disputed": 0,
-      "newStories": 28,
+      "newStories": 30,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -92,25 +92,6 @@
           "lastSeen": "2026-12-04T22:26:01.000Z"
         },
         {
-          "headline": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n3v43qfkbs2h",
-          "page": "https://inthelooplive.com/?alert=nqn8om86&topic=red-sea",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Reuters",
-            "Middle East Eye",
-            "Arab News",
-            "TASS",
-            "Anadolu Agency"
-          ],
-          "outletCount": 7,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-04T11:07:35.000Z",
-          "lastSeen": "2026-12-05T05:34:17.000Z"
-        },
-        {
           "headline": "❗️ Iranian delegation arrives in Beirut amid political tensions over Dahr al-Baydar case.",
           "url": "https://t.me/thecradlemedia/71968",
           "page": "https://inthelooplive.com/?alert=53jxepus&topic=lebanon",
@@ -128,6 +109,25 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-04T08:56:51.000Z",
           "lastSeen": "2026-12-04T15:50:40.000Z"
+        },
+        {
+          "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
+          "url": "https://bsky.app/profile/reuters.com/post/3n3val337kn27",
+          "page": "https://inthelooplive.com/story/nlapsl96/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "Al Jazeera",
+            "Middle East Eye",
+            "Arab News",
+            "TASS",
+            "Anadolu Agency"
+          ],
+          "outletCount": 6,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-04T23:04:50.000Z",
+          "lastSeen": "2026-12-05T05:34:17.000Z"
         },
         {
           "headline": "Trump backs Baghdad's push for state control.",
@@ -175,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 356,
-      "posts": 534,
+      "stories": 355,
+      "posts": 532,
       "confirmed": 26,
       "disputed": 0,
-      "newStories": 30,
+      "newStories": 31,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -275,23 +275,6 @@
           "lastSeen": "2026-12-04T21:48:50.000Z"
         },
         {
-          "headline": "Drones attack port used to supply Crimea in Russia's Krasnodar Krai – photo, videos",
-          "url": "https://bsky.app/profile/pravda.ua/post/3n3tbkumjrk2a",
-          "page": "https://inthelooplive.com/story/wce4rrwl/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Ukrainska Pravda",
-            "Militarnyi",
-            "Ukrinform",
-            "OSINT Live"
-          ],
-          "outletCount": 4,
-          "place": "Black Sea and Crimea",
-          "firstSeen": "2026-12-04T07:32:42.550Z",
-          "lastSeen": "2026-12-04T21:43:43.000Z"
-        },
-        {
           "headline": "Ukraine war latest: Operation Whale 'eliminates' 16,000 Russian troops, Ukraine says",
           "url": "https://bsky.app/profile/kyivindependent.com/post/3n3ul4zxhwk2b",
           "page": "https://inthelooplive.com/story/bbwzcvlq/",
@@ -322,6 +305,22 @@
           "place": "Black Sea and Crimea",
           "firstSeen": "2026-12-04T08:05:14.000Z",
           "lastSeen": "2026-12-05T00:05:02.086Z"
+        },
+        {
+          "headline": "⚡️ Zelensky appoints new commander of Ukraine's Marine Corps..",
+          "url": "https://t.me/KyivIndependent_official/57391",
+          "page": "https://inthelooplive.com/story/0vxi9e1j/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Ukrinform",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 3,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T11:40:00.000Z",
+          "lastSeen": "2026-12-04T13:40:41.480Z"
         }
       ],
       "breaking": [],
@@ -474,12 +473,31 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 342,
-      "posts": 577,
+      "posts": 578,
       "confirmed": 41,
       "disputed": 0,
-      "newStories": 27,
+      "newStories": 26,
       "busiestPlace": "Congress",
       "top": [
+        {
+          "headline": "Trump names Mike Waltz as White House press secretary",
+          "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
+          "page": "https://inthelooplive.com/story/k8af4vuq/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CBS News",
+            "Reuters",
+            "NBC News",
+            "Al Jazeera",
+            "Politico",
+            "CNN"
+          ],
+          "outletCount": 29,
+          "place": "White House",
+          "firstSeen": "2026-12-05T04:23:42.000Z",
+          "lastSeen": "2026-12-05T07:30:06.729Z"
+        },
         {
           "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
@@ -498,25 +516,6 @@
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T11:01:29.000Z",
           "lastSeen": "2026-12-05T01:49:53.000Z"
-        },
-        {
-          "headline": "Trump names Mike Waltz as White House press secretary",
-          "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
-          "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CBS News",
-            "Reuters",
-            "NBC News",
-            "CNN",
-            "Politico",
-            "Guardian"
-          ],
-          "outletCount": 28,
-          "place": "White House",
-          "firstSeen": "2026-12-05T04:23:42.000Z",
-          "lastSeen": "2026-12-05T06:25:00.000Z"
         },
         {
           "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
@@ -624,8 +623,8 @@
             "NPR",
             "Guardian",
             "Al Jazeera",
-            "CNN",
-            "Anadolu Agency"
+            "Anadolu Agency",
+            "CNN"
           ],
           "outletCount": 7,
           "place": "Immigration enforcement",
@@ -639,7 +638,7 @@
           "headline": "Trump names Mike Waltz as White House press secretary",
           "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
           "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "outlets": 24,
+          "outlets": 25,
           "names": [
             "CBS News",
             "Reuters",
@@ -647,19 +646,6 @@
           ],
           "place": "White House",
           "firstSeen": "2026-12-05T04:23:42.000Z"
-        },
-        {
-          "headline": "Trump Renames Forest, Mountain for John Wayne After Airport Snub",
-          "url": "https://bsky.app/profile/bloomberg.com/post/3n3vl6uui2m26",
-          "page": "https://inthelooplive.com/story/cvzozpsh/",
-          "outlets": 9,
-          "names": [
-            "Bloomberg",
-            "CNN",
-            "Washington Examiner"
-          ],
-          "place": "Executive orders",
-          "firstSeen": "2026-12-04T22:40:33.000Z"
         }
       ]
     },
@@ -668,13 +654,29 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 138,
-      "posts": 154,
+      "stories": 141,
+      "posts": 158,
       "confirmed": 12,
       "disputed": 0,
-      "newStories": 7,
+      "newStories": 10,
       "busiestPlace": "Elections and polls",
       "top": [
+        {
+          "headline": "PM’s net-zero climate plan a triple-double.",
+          "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/05/pms-net-zero-climate-plan-a-triple-double",
+          "page": "https://inthelooplive.com/?segment=ca&alert=styqdmqz&topic=pm-cabinet",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "Toronto Star",
+            "Anadolu Agency"
+          ],
+          "outletCount": 3,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-04T10:45:59.000Z",
+          "lastSeen": "2026-12-05T07:02:10.000Z"
+        },
         {
           "headline": "Poilievre wrapping Washington trip after meeting with U.S.",
           "url": "https://www.ctvnews.ca/politics/article/poilievre-wrapping-washington-trip-after-meeting-with-us-lawmakers/",
@@ -737,21 +739,6 @@
           "lastSeen": "2026-12-04T20:57:50.000Z"
         },
         {
-          "headline": "Man charged under new hate crime law in attack on Muslim woman in Edmonton | Globalnews.ca",
-          "url": "https://bsky.app/profile/globalnews.ca/post/3n3utjne3jk2k",
-          "page": "https://inthelooplive.com/story/765b8pji/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Global News",
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 2,
-          "place": "Alberta",
-          "firstSeen": "2026-12-04T18:10:02.000Z",
-          "lastSeen": "2026-12-04T22:26:48.470Z"
-        },
-        {
           "headline": "Alberta NDP files lawsuit asking court to reject controversial new electoral map.",
           "url": "https://www.nationalobserver.com/2026/12/04/news/alberta-ndp-files-lawsuit-asking-courts-urgent-hearing-rejection-electoral-map",
           "page": "https://inthelooplive.com/story/j6b5y9ww/",
@@ -767,6 +754,21 @@
           "lastSeen": "2026-12-04T20:51:33.000Z"
         },
         {
+          "headline": "Man charged under new hate crime law in attack on Muslim woman in Edmonton | Globalnews.ca",
+          "url": "https://bsky.app/profile/globalnews.ca/post/3n3utjne3jk2k",
+          "page": "https://inthelooplive.com/story/765b8pji/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Global News",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "Alberta",
+          "firstSeen": "2026-12-04T18:10:02.000Z",
+          "lastSeen": "2026-12-04T22:26:48.470Z"
+        },
+        {
           "headline": "Defence firm wins $17M contract to build mine-detecting drone for Canadian military.",
           "url": "https://www.ctvnews.ca/vancouver/article/ottawa-awards-17m-contract-to-deliver-sea-mine-drone-to-royal-canadian-navy/",
           "page": "https://inthelooplive.com/story/55civlt9/",
@@ -780,21 +782,6 @@
           "place": "PM and cabinet",
           "firstSeen": "2026-12-04T16:28:00.000Z",
           "lastSeen": "2026-12-04T19:52:09.000Z"
-        },
-        {
-          "headline": "New Brunswick making progress in talks with Quebec firm to reopen pulp mill: minister",
-          "url": "https://www.winnipegfreepress.com/business/2026/12/04/new-brunswick-making-progress-in-talks-with-quebec-firm-to-reopen-pulp-mill-minister",
-          "page": "https://inthelooplive.com/story/my1ydp3n/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Winnipeg Free Press",
-            "Toronto Star"
-          ],
-          "outletCount": 2,
-          "place": "Quebec",
-          "firstSeen": "2026-12-04T17:28:00.000Z",
-          "lastSeen": "2026-12-04T17:28:21.000Z"
         }
       ],
       "breaking": [],
