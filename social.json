@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T03:23:20.760Z",
+  "generatedAt": "2026-12-05T03:39:00.156Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 515,
-      "posts": 842,
-      "confirmed": 47,
+      "stories": 511,
+      "posts": 841,
+      "confirmed": 46,
       "disputed": 0,
-      "newStories": 68,
+      "newStories": 67,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -54,6 +54,25 @@
           "lastSeen": "2026-12-05T00:32:25.000Z"
         },
         {
+          "headline": "US destroys another Iranian sea drone attempting to lay mines.",
+          "url": "https://thehill.com/newsletters/defense-national-security/6260856-us-destroys-another-iranian-sea-drone-attempting-to-lay-mines/",
+          "page": "https://inthelooplive.com/story/tvyo76m9/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Hill",
+            "Arab News",
+            "Anadolu Agency",
+            "Middle East Eye",
+            "gCaptain",
+            "Abu Ali Express"
+          ],
+          "outletCount": 10,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T18:04:54.000Z",
+          "lastSeen": "2026-12-05T00:53:32.000Z"
+        },
+        {
           "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
           "url": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269",
           "page": "https://inthelooplive.com/story/ravw193n/",
@@ -81,15 +100,15 @@
           "outlets": [
             "Reuters",
             "Al Jazeera",
+            "Middle East Eye",
             "TASS",
             "Anadolu Agency",
-            "Middle East Eye",
-            "WAM"
+            "Arab News"
           ],
-          "outletCount": 7,
+          "outletCount": 8,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-04T03:41:46.000Z",
-          "lastSeen": "2026-12-05T02:20:14.000Z"
+          "lastSeen": "2026-12-05T03:20:20.000Z"
         },
         {
           "headline": "❗️ Iranian delegation arrives in Beirut amid political tensions over Dahr al-Baydar case.",
@@ -128,25 +147,6 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T07:56:52.000Z",
           "lastSeen": "2026-12-04T17:41:28.000Z"
-        },
-        {
-          "headline": "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM.",
-          "url": "https://www.aa.com.tr/en/middle-east/us-forces-destroy-2nd-iranian-mine-laying-sea-drone-in-strait-of-hormuz-says-centcom/4148315",
-          "page": "https://inthelooplive.com/story/z8d1ske2/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Anadolu Agency",
-            "gCaptain",
-            "Gulf News",
-            "Abu Ali Express",
-            "Clash Report",
-            "WarFront Witness"
-          ],
-          "outletCount": 6,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T03:25:53.000Z",
-          "lastSeen": "2026-12-04T18:43:38.000Z"
         },
         {
           "headline": "Israeli army kills at least four people near southern Syria buffer zone.",
@@ -188,11 +188,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 367,
-      "posts": 543,
+      "stories": 364,
+      "posts": 542,
       "confirmed": 24,
       "disputed": 0,
-      "newStories": 28,
+      "newStories": 25,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -234,25 +234,6 @@
           "lastSeen": "2026-12-04T21:26:00.000Z"
         },
         {
-          "headline": "NEW: Ukrainian officials announced on December 4 the results of Ukraine’s Operation Whale in which Ukrainian forces liberated 37 settlements and over 800 square kilometers of terr…",
-          "url": "https://bsky.app/profile/thestudyofwar.bsky.social/post/3n3v5edgkbf2f",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Institute for the Study of War",
-            "Kyiv Independent",
-            "Kyiv Post",
-            "Militarnyi",
-            "Ukrinform",
-            "OSINT Live"
-          ],
-          "outletCount": 6,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T09:00:46.000Z",
-          "lastSeen": "2026-12-05T01:22:47.000Z"
-        },
-        {
           "headline": "Russia expands military infrastructure near the borders with Finland and Norway, with signs of construction at five sites — Meduza",
           "url": "https://bsky.app/profile/meduza.io/post/3n3ucxhedwp2z",
           "page": "https://inthelooplive.com/story/rdgml59r/",
@@ -260,14 +241,34 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Meduza",
+            "Japan Times",
+            "Defense News",
             "Militarnyi",
             "Daily Sabah",
             "OSINT Live"
           ],
-          "outletCount": 4,
+          "outletCount": 6,
           "place": "Nordics",
           "firstSeen": "2026-12-04T08:56:00.000Z",
-          "lastSeen": "2026-12-04T17:30:17.779Z"
+          "lastSeen": "2026-12-05T02:54:00.000Z"
+        },
+        {
+          "headline": "NEW: Ukrainian officials announced on December 4 the results of Ukraine’s Operation Whale in which Ukrainian forces liberated 37 settlements and over 800 square kilometers of terr…",
+          "url": "https://bsky.app/profile/thestudyofwar.bsky.social/post/3n3v5edgkbf2f",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Institute for the Study of War",
+            "Kyiv Post",
+            "Militarnyi",
+            "Ukrinform",
+            "OSINT Live"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T09:00:46.000Z",
+          "lastSeen": "2026-12-05T01:22:47.000Z"
         },
         {
           "headline": "Drones attack port used to supply Crimea in Russia's Krasnodar Krai – photo, videos",
@@ -304,23 +305,6 @@
           "lastSeen": "2026-12-04T21:48:50.000Z"
         },
         {
-          "headline": "US allows Patriot missile deliveries to Ukraine — NATO secretary general’s chief of staff.",
-          "url": "https://tass.com/world/2229507",
-          "page": "https://inthelooplive.com/story/kypumrg4/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "TASS",
-            "Ukrinform",
-            "Ukrainska Pravda",
-            "DD Geopolitics"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T03:37:00.000Z",
-          "lastSeen": "2026-12-04T09:41:49.000Z"
-        },
-        {
           "headline": "Blogging platform Medium suspends account that posted a ‘transcript’ of a fabricated conversation between Macron and Burnham discussing a blockade of Kaliningrad and Crimea — Medu…",
           "url": "https://bsky.app/profile/meduza.io/post/3n3uyzcggpy22",
           "page": "https://inthelooplive.com/story/jcf4syuy/",
@@ -335,6 +319,22 @@
           "place": "Black Sea and Crimea",
           "firstSeen": "2026-12-04T05:01:01.280Z",
           "lastSeen": "2026-12-05T00:05:02.086Z"
+        },
+        {
+          "headline": "Ukraine war latest: Operation Whale 'eliminates' 16,000 Russian troops, Ukraine says",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n3ul4zxhwk2b",
+          "page": "https://inthelooplive.com/story/bbwzcvlq/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "OSINT Live",
+            "Liveuamap"
+          ],
+          "outletCount": 3,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T09:09:48.000Z",
+          "lastSeen": "2026-12-04T19:57:50.000Z"
         }
       ],
       "breaking": [],
@@ -345,11 +345,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 52,
-      "posts": 67,
+      "stories": 54,
+      "posts": 69,
       "confirmed": 4,
       "disputed": 0,
-      "newStories": 10,
+      "newStories": 12,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -485,11 +485,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 357,
-      "posts": 549,
-      "confirmed": 36,
+      "stories": 359,
+      "posts": 548,
+      "confirmed": 35,
       "disputed": 0,
-      "newStories": 62,
+      "newStories": 61,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -504,7 +504,7 @@
             "Associated Press",
             "NBC News",
             "Arab News",
-            "CNA"
+            "Bloomberg"
           ],
           "outletCount": 26,
           "place": "Supreme Court",
@@ -541,8 +541,8 @@
             "USA Today",
             "Washington Post",
             "NBC News",
-            "CNA",
-            "CNN"
+            "CNN",
+            "CNA"
           ],
           "outletCount": 11,
           "place": "Rulings on the administration",
@@ -561,31 +561,31 @@
             "Japan Today",
             "Washington Examiner",
             "PBS",
-            "Military Times"
+            "The Hill"
           ],
-          "outletCount": 10,
+          "outletCount": 9,
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T06:41:36.000Z",
           "lastSeen": "2026-12-04T20:58:04.000Z"
         },
         {
-          "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
-          "url": "https://bsky.app/profile/nbcnews.com/post/3n3ua5tsuw52r",
+          "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
+          "url": "https://bsky.app/profile/cnn.com/post/3n3vctymowz2j",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "CNN",
+            "Japan Today",
+            "South China Morning Post",
             "NBC News",
-            "States Newsroom",
-            "USA Today",
-            "PBS",
-            "Fox News",
+            "The Hill",
             "Guardian"
           ],
           "outletCount": 8,
-          "place": "Congress",
-          "firstSeen": "2026-12-04T03:29:50.000Z",
-          "lastSeen": "2026-12-04T21:46:49.000Z"
+          "place": "Executive orders",
+          "firstSeen": "2026-12-04T19:15:17.000Z",
+          "lastSeen": "2026-12-05T03:18:28.000Z"
         },
         {
           "headline": "Man shot by ICE agent in San Antonio identified",
@@ -660,9 +660,21 @@
           "firstSeen": "2026-12-04T22:35:53.000Z"
         },
         {
+          "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
+          "url": "https://bsky.app/profile/cnn.com/post/3n3vctymowz2j",
+          "outlets": 7,
+          "names": [
+            "CNN",
+            "Japan Today",
+            "South China Morning Post"
+          ],
+          "place": "Executive orders",
+          "firstSeen": "2026-12-04T19:15:17.000Z"
+        },
+        {
           "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
-          "outlets": 7,
+          "outlets": 6,
           "names": [
             "USA Today",
             "Reuters",
@@ -670,18 +682,6 @@
           ],
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T08:31:29.000Z"
-        },
-        {
-          "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
-          "url": "https://bsky.app/profile/cnn.com/post/3n3vctymowz2j",
-          "outlets": 5,
-          "names": [
-            "CNN",
-            "NBC News",
-            "The Hill"
-          ],
-          "place": "Executive orders",
-          "firstSeen": "2026-12-04T19:15:17.000Z"
         }
       ]
     },
@@ -690,11 +690,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 140,
-      "posts": 156,
-      "confirmed": 11,
+      "stories": 141,
+      "posts": 159,
+      "confirmed": 13,
       "disputed": 0,
-      "newStories": 34,
+      "newStories": 29,
       "busiestPlace": "Elections and polls",
       "top": [
         {
@@ -759,6 +759,21 @@
           "lastSeen": "2026-12-05T01:18:06.000Z"
         },
         {
+          "headline": "Quebec auditor raises concerns over system of enrolment to family doctor groups",
+          "url": "https://www.winnipegfreepress.com/arts-and-life/life/health/2026/12/04/quebec-auditor-raises-concerns-over-system-of-enrolment-to-family-doctor-groups",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "Toronto Star"
+          ],
+          "outletCount": 2,
+          "place": "Quebec",
+          "firstSeen": "2026-12-04T20:57:00.000Z",
+          "lastSeen": "2026-12-04T20:57:50.000Z"
+        },
+        {
           "headline": "Alberta NDP files lawsuit asking court to reject controversial new electoral map.",
           "url": "https://www.nationalobserver.com/2026/12/04/news/alberta-ndp-files-lawsuit-asking-courts-urgent-hearing-rejection-electoral-map",
           "page": null,
@@ -785,38 +800,23 @@
           ],
           "outletCount": 2,
           "place": "PM and cabinet",
-          "firstSeen": "2026-12-04T16:28:47.000Z",
+          "firstSeen": "2026-12-04T16:28:00.000Z",
           "lastSeen": "2026-12-04T19:52:09.000Z"
         },
         {
-          "headline": "Climate plan based on 'hope and a prayer': former environment minister Guilbeault.",
-          "url": "https://www.thestar.com/news/canada/climate-plan-based-on-hope-and-a-prayer-former-environment-minister-guilbeault/article_b614bf17-26dd-5fc9-80f7-8bcb6d91b83f.html",
+          "headline": "New Brunswick making progress in talks with Quebec firm to reopen pulp mill: minister",
+          "url": "https://www.winnipegfreepress.com/business/2026/12/04/new-brunswick-making-progress-in-talks-with-quebec-firm-to-reopen-pulp-mill-minister",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Toronto Star",
-            "Anadolu Agency"
+            "Winnipeg Free Press",
+            "Toronto Star"
           ],
           "outletCount": 2,
-          "place": "PM and cabinet",
-          "firstSeen": "2026-12-04T10:45:59.000Z",
-          "lastSeen": "2026-12-04T21:53:50.000Z"
-        },
-        {
-          "headline": "Statistics Canada is set to publish November jobs data",
-          "url": "https://www.nationalobserver.com/2026/12/04/news/statistics-canada-set-publish-november-jobs-data",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "National Observer",
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 2,
-          "place": "Agencies and the Bank",
-          "firstSeen": "2026-12-04T09:00:09.000Z",
-          "lastSeen": "2026-12-04T11:49:26.000Z"
+          "place": "Quebec",
+          "firstSeen": "2026-12-04T17:28:00.000Z",
+          "lastSeen": "2026-12-04T17:28:21.000Z"
         }
       ],
       "breaking": [],
