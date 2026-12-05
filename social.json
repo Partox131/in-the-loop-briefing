@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T11:57:09.703Z",
+  "generatedAt": "2026-12-05T12:12:38.239Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 467,
-      "posts": 801,
-      "confirmed": 42,
+      "stories": 455,
+      "posts": 782,
+      "confirmed": 41,
       "disputed": 0,
-      "newStories": 88,
+      "newStories": 90,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -151,7 +151,7 @@
         {
           "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
           "url": "https://t.me/presstv/217426",
-          "page": "https://inthelooplive.com/story/gr0m0y0i/",
+          "page": "https://inthelooplive.com/story/d4jz2s8g/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 327,
-      "posts": 467,
-      "confirmed": 25,
+      "stories": 322,
+      "posts": 462,
+      "confirmed": 26,
       "disputed": 1,
-      "newStories": 72,
+      "newStories": 71,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -254,6 +254,23 @@
           "lastSeen": "2026-12-05T08:16:13.281Z"
         },
         {
+          "headline": "Lithuania suspends army mission to reinforce border with Russia — president.",
+          "url": "https://tass.com/world/2229865",
+          "page": "https://inthelooplive.com/story/ejqh57nn/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "TASS",
+            "Euromaidan Press",
+            "Ukrainska Pravda",
+            "Kyiv Post"
+          ],
+          "outletCount": 4,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-04T12:33:40.082Z",
+          "lastSeen": "2026-12-04T16:09:17.000Z"
+        },
+        {
           "headline": "Ukraine war latest: Operation Whale 'eliminates' 16,000 Russian troops, Ukraine says",
           "url": "https://bsky.app/profile/kyivindependent.com/post/3n3ul4zxhwk2b",
           "page": "https://inthelooplive.com/story/bbwzcvlq/",
@@ -300,22 +317,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-05T09:20:00.000Z",
           "lastSeen": "2026-12-05T11:27:53.000Z"
-        },
-        {
-          "headline": "A Russian jet-powered drone hit a private home in Merefa, Kharkiv region on Friday, killing two people and leaving two others with acute stress reactions.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n3vztecs322p",
-          "page": "https://inthelooplive.com/story/flfv6tp4/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "Ukrinform",
-            "Ukrainska Pravda"
-          ],
-          "outletCount": 3,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-05T06:30:00.000Z",
-          "lastSeen": "2026-12-05T09:52:16.724Z"
         }
       ],
       "breaking": [],
@@ -326,7 +327,7 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 48,
+      "stories": 47,
       "posts": 59,
       "confirmed": 4,
       "disputed": 0,
@@ -351,20 +352,21 @@
           "lastSeen": "2026-12-04T22:43:00.000Z"
         },
         {
-          "headline": "Trump again floats Kim meeting.",
-          "url": "https://www.koreaherald.com/article/10960051",
-          "page": "https://inthelooplive.com/story/p3ocp9cz/",
+          "headline": "Donald Trump said he maintains a \"great relationship\" with North Korean leader Kim Jong Un and expects to meet with him \"pretty soon,\" Fox News reported.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3wbej54gs2p",
+          "page": "https://inthelooplive.com/?alert=l0480ay6&topic=us-china",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Kyiv Post",
             "The Korea Herald",
             "Korea Times",
             "The Diplomat"
           ],
-          "outletCount": 3,
+          "outletCount": 4,
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T16:47:02.000Z",
-          "lastSeen": "2026-12-05T04:26:34.000Z"
+          "lastSeen": "2026-12-05T12:07:08.396Z"
         },
         {
           "headline": "Taiwan and Germany ties not up to China: diplomat",
@@ -463,12 +465,12 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 319,
-      "posts": 537,
-      "confirmed": 35,
+      "stories": 313,
+      "posts": 531,
+      "confirmed": 34,
       "disputed": 0,
       "newStories": 28,
-      "busiestPlace": "Congress",
+      "busiestPlace": "White House",
       "top": [
         {
           "headline": "Trump appoints Michael Waltz as White House press secretary",
@@ -547,23 +549,23 @@
           "lastSeen": "2026-12-04T23:34:34.000Z"
         },
         {
-          "headline": "Trump Renames Forest, Mountain for John Wayne After Airport Snub",
-          "url": "https://bsky.app/profile/bloomberg.com/post/3n3vl6uui2m26",
-          "page": "https://inthelooplive.com/?segment=us&alert=14u8fs59&topic=executive-orders",
+          "headline": "Trump renames California forest, mountain after John Wayne",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3waygpaa72l",
+          "page": "https://inthelooplive.com/story/cvzozpsh/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "USA Today",
             "Bloomberg",
             "CNN",
             "Al Jazeera",
             "Washington Examiner",
-            "NBC News",
-            "Japan Today"
+            "NBC News"
           ],
           "outletCount": 10,
           "place": "Executive orders",
-          "firstSeen": "2026-12-04T22:40:33.000Z",
-          "lastSeen": "2026-12-05T05:30:16.000Z"
+          "firstSeen": "2026-12-04T19:15:17.000Z",
+          "lastSeen": "2026-12-05T12:00:23.000Z"
         },
         {
           "headline": "Man in critical condition after shooting by ICE officer in San Antonio",
@@ -574,10 +576,10 @@
           "outlets": [
             "Washington Post",
             "Guardian",
+            "NPR",
             "South China Morning Post",
             "Al Jazeera",
-            "Japan Times",
-            "NPR"
+            "Japan Times"
           ],
           "outletCount": 9,
           "place": "Immigration enforcement",
@@ -613,13 +615,13 @@
             "Washington Post",
             "NBC News",
             "States Newsroom",
-            "USA Today",
+            "CNA",
             "PBS",
             "Fox News"
           ],
           "outletCount": 7,
           "place": "Midterm results",
-          "firstSeen": "2026-12-04T12:00:26.000Z",
+          "firstSeen": "2026-12-04T13:25:50.000Z",
           "lastSeen": "2026-12-05T04:30:03.236Z"
         }
       ],
@@ -629,7 +631,7 @@
           "headline": "Trump appoints Michael Waltz as White House press secretary",
           "url": "https://bsky.app/profile/reuters.com/post/3n3vmuyffxe2t",
           "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "outlets": 6,
+          "outlets": 4,
           "names": [
             "Reuters",
             "NBC News",
@@ -645,13 +647,30 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 130,
+      "stories": 131,
       "posts": 150,
       "confirmed": 12,
       "disputed": 0,
-      "newStories": 9,
+      "newStories": 10,
       "busiestPlace": "Elections and polls",
       "top": [
+        {
+          "headline": "Dozens taken hostage in Pakistan after gunmen attack Canadian gold mine.",
+          "url": "https://www.france24.com/en/dozens-taken-hostage-in-pakistan-after-gunmen-attack-canadian-gold-mine",
+          "page": "https://inthelooplive.com/story/x813c3d6/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "France 24",
+            "Euronews",
+            "Arab News",
+            "South China Morning Post"
+          ],
+          "outletCount": 4,
+          "place": "Provinces",
+          "firstSeen": "2026-12-05T01:07:57.000Z",
+          "lastSeen": "2026-12-05T11:53:24.000Z"
+        },
         {
           "headline": "Bank of Canada set for rate hike after November broke 'ugly streak' for jobs: BMO",
           "url": "https://www.nationalobserver.com/2026/12/04/news/bank-canada-set-rate-hike-after-november-broke-ugly-streak-jobs-bmo",
@@ -667,22 +686,6 @@
           "place": "Interest rates",
           "firstSeen": "2026-12-04T14:05:10.000Z",
           "lastSeen": "2026-12-04T19:49:55.000Z"
-        },
-        {
-          "headline": "Attack on Canadian-operated mining project in Pakistan kills five.",
-          "url": "https://www.euronews.com/2026/12/05/attack-on-canadian-operated-mining-project-in-pakistan-kills-five",
-          "page": "https://inthelooplive.com/story/x813c3d6/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Euronews",
-            "Arab News",
-            "South China Morning Post"
-          ],
-          "outletCount": 3,
-          "place": "Provinces",
-          "firstSeen": "2026-12-05T01:07:57.000Z",
-          "lastSeen": "2026-12-05T08:35:30.000Z"
         },
         {
           "headline": "Poilievre wrapping Washington trip after meeting with U.S.",
@@ -714,21 +717,6 @@
           "place": "PM and cabinet",
           "firstSeen": "2026-12-04T21:53:00.000Z",
           "lastSeen": "2026-12-05T11:00:02.000Z"
-        },
-        {
-          "headline": "Six by-elections will be held on Monday, December 7, in Quebec, Ontario, and Saskatchewan.",
-          "url": "https://bsky.app/profile/cpac.ca/post/3n3ulw6d7sk24",
-          "page": "https://inthelooplive.com/story/vbnsub0w/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "CPAC",
-            "338Canada"
-          ],
-          "outletCount": 2,
-          "place": "Elections and polls",
-          "firstSeen": "2026-12-04T11:58:53.684Z",
-          "lastSeen": "2026-12-04T20:14:36.459Z"
         },
         {
           "headline": "Conservatives strategists see tough but winnable race for Poilievre in Ontario vote.",
@@ -774,6 +762,21 @@
           "place": "Alberta",
           "firstSeen": "2026-12-04T17:31:24.000Z",
           "lastSeen": "2026-12-04T20:51:33.000Z"
+        },
+        {
+          "headline": "Defence firm wins $17M contract to build mine-detecting drone for Canadian military.",
+          "url": "https://www.ctvnews.ca/vancouver/article/ottawa-awards-17m-contract-to-deliver-sea-mine-drone-to-royal-canadian-navy/",
+          "page": "https://inthelooplive.com/story/55civlt9/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CTV News",
+            "Toronto Star"
+          ],
+          "outletCount": 2,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-04T16:28:00.000Z",
+          "lastSeen": "2026-12-04T19:52:09.000Z"
         }
       ],
       "breaking": [],
