@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T11:10:48.322Z",
+  "generatedAt": "2026-12-05T11:26:19.747Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,22 +8,22 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 478,
-      "posts": 812,
-      "confirmed": 40,
+      "stories": 473,
+      "posts": 803,
+      "confirmed": 41,
       "disputed": 0,
-      "newStories": 74,
+      "newStories": 78,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
-          "headline": "F-16 goes down over Strait of Hormuz and drone boat helps rescue the pilot",
-          "url": "https://bsky.app/profile/apnews.com/post/3n3uyovztxv2g",
-          "page": "https://inthelooplive.com/story/x06xiti4/",
+          "headline": "F-16 goes down over Strait of Hormuz, pilot rescued by U.S.",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n3uxabhwtc2h",
+          "page": "https://inthelooplive.com/?alert=bcs65czf&topic=hormuz",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Associated Press",
             "NBC News",
+            "Associated Press",
             "Wall Street Journal",
             "New York Times",
             "The War Zone",
@@ -130,23 +130,23 @@
           "lastSeen": "2026-12-05T09:51:40.000Z"
         },
         {
-          "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
-          "url": "https://t.me/presstv/217426",
-          "page": "https://inthelooplive.com/story/gr0m0y0i/",
+          "headline": "Protests, clashes in Lebanon as Hezbollah calls 'day of rage'.",
+          "url": "https://www.dw.com/en/protests-clashes-in-lebanon-as-hezbollah-calls-day-of-rage/a-80144708?maca=en-rss-en-world-4025-rdf",
+          "page": "https://inthelooplive.com/story/ewumfiwt/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Press TV",
-            "Al Jazeera",
-            "Daily Sabah",
-            "Quds News Network",
-            "Anadolu Agency",
-            "Middle East Spectator"
+            "DW",
+            "Arab News",
+            "Al-Monitor",
+            "Middle East Eye",
+            "Reuters",
+            "Geopolitics Prime"
           ],
           "outletCount": 6,
-          "place": "Syria",
-          "firstSeen": "2026-12-04T13:07:41.000Z",
-          "lastSeen": "2026-12-04T19:47:01.000Z"
+          "place": "Lebanon",
+          "firstSeen": "2026-12-04T12:31:52.000Z",
+          "lastSeen": "2026-12-04T17:30:00.000Z"
         },
         {
           "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 334,
-      "posts": 480,
-      "confirmed": 26,
+      "stories": 335,
+      "posts": 479,
+      "confirmed": 25,
       "disputed": 1,
-      "newStories": 65,
+      "newStories": 72,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -333,8 +333,8 @@
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
       "stories": 50,
-      "posts": 64,
-      "confirmed": 5,
+      "posts": 63,
+      "confirmed": 4,
       "disputed": 0,
       "newStories": 2,
       "busiestPlace": "Beijing and US–China",
@@ -371,21 +371,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T16:47:02.000Z",
           "lastSeen": "2026-12-05T04:26:34.000Z"
-        },
-        {
-          "headline": "‘GTA VI’ sparks outrage in China over Taiwanese flag",
-          "url": "https://bsky.app/profile/financialtimes.com/post/3n3tnzggkci2j",
-          "page": "https://inthelooplive.com/story/z6slyttc/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Financial Times",
-            "Taipei Times"
-          ],
-          "outletCount": 2,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-04T11:15:35.856Z",
-          "lastSeen": "2026-12-05T00:00:00.000Z"
         },
         {
           "headline": "Taiwan and Germany ties not up to China: diplomat",
@@ -461,6 +446,20 @@
           "place": "Taiwan",
           "firstSeen": "2026-12-04T17:25:01.404Z",
           "lastSeen": "2026-12-04T19:00:21.615Z"
+        },
+        {
+          "headline": "Nvidia chief admits chip smuggling to China, details affair with woman accused of spy links.",
+          "url": "https://www.arabnews.com/world/nvidia-chief-admits-chip-smuggling-to-china-details-affair-with-woman-accused-of-spy-links-3015296",
+          "page": "https://inthelooplive.com/?alert=a8xumm7s&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Arab News"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-05T02:03:49.000Z",
+          "lastSeen": "2026-12-05T02:38:48.000Z"
         }
       ],
       "breaking": [],
@@ -471,29 +470,29 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 319,
-      "posts": 536,
+      "stories": 324,
+      "posts": 541,
       "confirmed": 34,
       "disputed": 0,
-      "newStories": 27,
+      "newStories": 33,
       "busiestPlace": "White House",
       "top": [
         {
-          "headline": "Trump Names UN Envoy Waltz as White House Press Secretary",
-          "url": "https://bsky.app/profile/bloomberg.com/post/3n3vym2xhbq26",
-          "page": "https://inthelooplive.com/?segment=us&alert=7v5401u6&topic=midterms",
+          "headline": "Trump appoints Michael Waltz as White House press secretary",
+          "url": "https://bsky.app/profile/reuters.com/post/3n3vmuyffxe2t",
+          "page": "https://inthelooplive.com/story/k8af4vuq/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Bloomberg",
             "Reuters",
+            "Bloomberg",
             "NBC News",
             "France 24",
             "Al Jazeera",
             "Politico"
           ],
           "outletCount": 31,
-          "place": "Midterm results",
+          "place": "White House",
           "firstSeen": "2026-12-05T04:23:42.000Z",
           "lastSeen": "2026-12-05T10:12:41.320Z"
         },
@@ -526,8 +525,8 @@
             "Gulf News",
             "CGTN",
             "Japan Today",
-            "The Hill",
             "Press TV",
+            "The Hill",
             "Guardian"
           ],
           "outletCount": 12,
@@ -543,8 +542,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Associated Press",
-            "USA Today",
             "Washington Post",
+            "USA Today",
             "NBC News",
             "CNN",
             "CNA"
@@ -634,13 +633,13 @@
       "breaking": [],
       "hot": [
         {
-          "headline": "Trump Names UN Envoy Waltz as White House Press Secretary",
-          "url": "https://bsky.app/profile/bloomberg.com/post/3n3vym2xhbq26",
+          "headline": "Trump appoints Michael Waltz as White House press secretary",
+          "url": "https://bsky.app/profile/reuters.com/post/3n3vmuyffxe2t",
           "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "outlets": 8,
+          "outlets": 7,
           "names": [
-            "Bloomberg",
             "Reuters",
+            "Bloomberg",
             "NBC News"
           ],
           "place": "White House",
@@ -653,11 +652,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 131,
-      "posts": 147,
-      "confirmed": 10,
+      "stories": 133,
+      "posts": 151,
+      "confirmed": 11,
       "disputed": 0,
-      "newStories": 7,
+      "newStories": 9,
       "busiestPlace": "Elections and polls",
       "top": [
         {
@@ -693,6 +692,21 @@
           "lastSeen": "2026-12-04T20:08:50.000Z"
         },
         {
+          "headline": "Ottawa tossed out targets measuring climate success — here's what it's doing instead.",
+          "url": "https://www.thestar.com/news/canada/ottawa-tossed-out-targets-measuring-climate-success-here-s-what-it-s-doing-instead/article_9cadb947-b146-5692-a936-60b416787717.html",
+          "page": "https://inthelooplive.com/?segment=ca&alert=02s6fgoh&topic=pm-cabinet",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Toronto Star",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-04T21:53:00.000Z",
+          "lastSeen": "2026-12-05T11:00:02.000Z"
+        },
+        {
           "headline": "Six by-elections will be held on Monday, December 7, in Quebec, Ontario, and Saskatchewan.",
           "url": "https://bsky.app/profile/cpac.ca/post/3n3ulw6d7sk24",
           "page": "https://inthelooplive.com/story/vbnsub0w/",
@@ -708,19 +722,19 @@
           "lastSeen": "2026-12-04T20:14:36.459Z"
         },
         {
-          "headline": "PM’s net-zero climate plan a triple-double.",
-          "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/05/pms-net-zero-climate-plan-a-triple-double",
-          "page": "https://inthelooplive.com/?segment=ca&alert=styqdmqz&topic=pm-cabinet",
+          "headline": "Conservatives strategists see tough but winnable race for Poilievre in Ontario vote.",
+          "url": "https://www.thestar.com/politics/federal/conservatives-strategists-see-tough-but-winnable-race-for-poilievre-in-ontario-vote/article_9462e7c1-d40c-5a65-9284-eb94e8b6aa04.html",
+          "page": "https://inthelooplive.com/story/418a9o83/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Winnipeg Free Press",
-            "Toronto Star"
+            "Toronto Star",
+            "Winnipeg Free Press"
           ],
           "outletCount": 2,
-          "place": "PM and cabinet",
-          "firstSeen": "2026-12-04T21:53:00.000Z",
-          "lastSeen": "2026-12-05T07:02:10.000Z"
+          "place": "Elections and polls",
+          "firstSeen": "2026-12-05T11:00:06.000Z",
+          "lastSeen": "2026-12-05T11:00:06.000Z"
         },
         {
           "headline": "Quebec auditor raises concerns over system of enrolment to family doctor groups",
@@ -766,21 +780,6 @@
           "place": "PM and cabinet",
           "firstSeen": "2026-12-04T16:28:00.000Z",
           "lastSeen": "2026-12-04T19:52:09.000Z"
-        },
-        {
-          "headline": "New Brunswick making progress in talks with Quebec firm to reopen pulp mill: minister",
-          "url": "https://www.winnipegfreepress.com/business/2026/12/04/new-brunswick-making-progress-in-talks-with-quebec-firm-to-reopen-pulp-mill-minister",
-          "page": "https://inthelooplive.com/story/my1ydp3n/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Winnipeg Free Press",
-            "Toronto Star"
-          ],
-          "outletCount": 2,
-          "place": "Quebec",
-          "firstSeen": "2026-12-04T17:28:00.000Z",
-          "lastSeen": "2026-12-04T17:28:21.000Z"
         }
       ],
       "breaking": [],
