@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T14:16:57.579Z",
+  "generatedAt": "2026-12-05T14:28:50.622Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 468,
-      "posts": 785,
-      "confirmed": 34,
+      "stories": 473,
+      "posts": 791,
+      "confirmed": 35,
       "disputed": 0,
-      "newStories": 153,
+      "newStories": 161,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -100,52 +100,14 @@
           "outlets": [
             "Reuters",
             "Arab News",
+            "Anadolu Agency",
             "Middle East Eye",
-            "Al Jazeera",
-            "TASS",
-            "Anadolu Agency"
+            "TASS"
           ],
-          "outletCount": 6,
+          "outletCount": 5,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-04T23:04:50.000Z",
           "lastSeen": "2026-12-05T12:09:40.000Z"
-        },
-        {
-          "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
-          "url": "https://t.me/presstv/217426",
-          "page": "https://inthelooplive.com/story/d4jz2s8g/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Press TV",
-            "Al Jazeera",
-            "Al-Monitor",
-            "Daily Sabah",
-            "Quds News Network",
-            "The Cradle"
-          ],
-          "outletCount": 6,
-          "place": "Syria",
-          "firstSeen": "2026-12-04T14:22:08.000Z",
-          "lastSeen": "2026-12-04T19:47:01.000Z"
-        },
-        {
-          "headline": "Israeli military says it 'eliminated' six armed men in southern Syria.",
-          "url": "https://www.thenationalnews.com/news/mena/2026/12/04/israeli-military-says-it-eliminated-six-armed-men-in-southern-syria/",
-          "page": "https://inthelooplive.com/story/8guu8lwy/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The National",
-            "Israel Defense Forces",
-            "Abu Ali Express",
-            "Geopolitics Prime",
-            "Liveuamap"
-          ],
-          "outletCount": 5,
-          "place": "Syria",
-          "firstSeen": "2026-12-04T14:19:46.000Z",
-          "lastSeen": "2026-12-04T17:56:02.000Z"
         },
         {
           "headline": "Qatari emir, US president discuss regional tensions, maritime navigation, Gaza in call.",
@@ -164,6 +126,41 @@
           "place": "Gaza",
           "firstSeen": "2026-12-04T20:46:41.000Z",
           "lastSeen": "2026-12-05T00:01:06.000Z"
+        },
+        {
+          "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
+          "url": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269",
+          "page": "https://inthelooplive.com/story/ravw193n/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "The New Arab",
+            "South China Morning Post",
+            "Al-Monitor",
+            "Geopolitics Prime"
+          ],
+          "outletCount": 5,
+          "place": "West Bank",
+          "firstSeen": "2026-12-04T14:30:37.000Z",
+          "lastSeen": "2026-12-04T22:26:01.000Z"
+        },
+        {
+          "headline": "▶️ Iran's security chief, Major General Mohsen Rezaei, says Tehran has become more than ever an anchor of diplomacy despite a military and economic war, referring to the hosting o…",
+          "url": "https://t.me/presstv/217494",
+          "page": "https://inthelooplive.com/story/z9eyx9gf/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Press TV",
+            "IRNA",
+            "Mehr News",
+            "Geopolitics Prime"
+          ],
+          "outletCount": 4,
+          "place": "War in Iran",
+          "firstSeen": "2026-12-05T05:03:41.000Z",
+          "lastSeen": "2026-12-05T09:01:50.000Z"
         }
       ],
       "breaking": [],
@@ -187,11 +184,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 308,
-      "posts": 443,
-      "confirmed": 23,
+      "stories": 304,
+      "posts": 439,
+      "confirmed": 24,
       "disputed": 1,
-      "newStories": 89,
+      "newStories": 88,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -246,22 +243,6 @@
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-05T08:18:00.000Z",
           "lastSeen": "2026-12-05T12:37:51.000Z"
-        },
-        {
-          "headline": "Ukrainian Air Assault Forces use underwater bridge tactic for first time during Operation Whale – video.",
-          "url": "https://www.pravda.com.ua/eng/news/2026/12/05/8066181/",
-          "page": "https://inthelooplive.com/story/bbwzcvlq/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Ukrainska Pravda",
-            "Kyiv Independent",
-            "Militarnyi"
-          ],
-          "outletCount": 3,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T14:28:24.000Z",
-          "lastSeen": "2026-12-05T10:17:00.000Z"
         },
         {
           "headline": "Why has MI6 chief issued warnings about Russian AI cyber-attacks?.",
@@ -326,6 +307,22 @@
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-04T16:32:35.000Z",
           "lastSeen": "2026-12-04T21:26:00.000Z"
+        },
+        {
+          "headline": "A Russian jet-powered drone hit a private home in Merefa, Kharkiv region on Friday, killing two people and leaving two others with acute stress reactions.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3vztecs322p",
+          "page": "https://inthelooplive.com/story/flfv6tp4/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Ukrinform",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 3,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-05T06:30:00.000Z",
+          "lastSeen": "2026-12-05T09:52:16.724Z"
         }
       ],
       "breaking": [],
@@ -336,11 +333,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 47,
-      "posts": 58,
+      "stories": 46,
+      "posts": 57,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 5,
+      "newStories": 6,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -473,32 +470,13 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 292,
+      "stories": 297,
       "posts": 508,
-      "confirmed": 32,
+      "confirmed": 35,
       "disputed": 0,
-      "newStories": 38,
+      "newStories": 39,
       "busiestPlace": "White House",
       "top": [
-        {
-          "headline": "Trump taps US Ambassador Michael Waltz to be next WH press secretary",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3wco3nlnk2l",
-          "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "USA Today",
-            "NBC News",
-            "Reuters",
-            "Bloomberg",
-            "Politico",
-            "France 24"
-          ],
-          "outletCount": 31,
-          "place": "White House",
-          "firstSeen": "2026-12-05T04:23:42.000Z",
-          "lastSeen": "2026-12-05T12:30:23.000Z"
-        },
         {
           "headline": "The Supreme Court and a federal district court both declined to pause the firing squad execution of Fort Hood shooter Nidal Hasan in the hours leading up to the scheduled event Sa…",
           "url": "https://bsky.app/profile/cnn.com/post/3n3wf5xpxua2m",
@@ -517,6 +495,25 @@
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T17:00:00.000Z",
           "lastSeen": "2026-12-05T13:15:03.659Z"
+        },
+        {
+          "headline": "Trump announces Mike Waltz as next White House press secretary",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3witrtv362b",
+          "page": "https://inthelooplive.com/story/k8af4vuq/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "USA Today",
+            "NBC News",
+            "Reuters",
+            "Bloomberg",
+            "Politico"
+          ],
+          "outletCount": 22,
+          "place": "White House",
+          "firstSeen": "2026-12-05T04:23:42.000Z",
+          "lastSeen": "2026-12-05T14:20:57.026Z"
         },
         {
           "headline": "Ex-Trump adviser John Bolton jailed for mishandling classified material.",
@@ -634,18 +631,32 @@
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "Trump announces Mike Waltz as next White House press secretary",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3witrtv362b",
+          "page": "https://inthelooplive.com/story/k8af4vuq/",
+          "outlets": 4,
+          "names": [
+            "Washington Post",
+            "USA Today",
+            "NBC News"
+          ],
+          "place": "White House",
+          "firstSeen": "2026-12-05T04:23:42.000Z"
+        }
+      ]
     },
     {
       "id": "ca-politics",
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 126,
-      "posts": 146,
+      "stories": 125,
+      "posts": 145,
       "confirmed": 14,
       "disputed": 0,
-      "newStories": 11,
+      "newStories": 12,
       "busiestPlace": "Elections and polls",
       "top": [
         {
