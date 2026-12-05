@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T09:53:36.649Z",
+  "generatedAt": "2026-12-05T10:09:06.403Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 497,
-      "posts": 827,
-      "confirmed": 44,
+      "stories": 487,
+      "posts": 824,
+      "confirmed": 41,
       "disputed": 0,
-      "newStories": 54,
+      "newStories": 55,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -73,6 +73,25 @@
           "lastSeen": "2026-12-05T09:20:22.000Z"
         },
         {
+          "headline": "▶️ Iran’s central military command says the US F-16 fighter jet that crashed in the Hormuz Strait was hit by a missile fired from another American aircraft.",
+          "url": "https://t.me/presstv/217497",
+          "page": "https://inthelooplive.com/story/ic7kzv1l/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Press TV",
+            "IRNA",
+            "TASS",
+            "Anadolu Agency",
+            "Resistance Trench",
+            "Clash Report"
+          ],
+          "outletCount": 7,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-05T07:30:40.000Z",
+          "lastSeen": "2026-12-05T09:45:22.000Z"
+        },
+        {
           "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
           "url": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269",
           "page": "https://inthelooplive.com/story/ravw193n/",
@@ -92,8 +111,8 @@
           "lastSeen": "2026-12-04T22:26:01.000Z"
         },
         {
-          "headline": "🔻 IRGC Navy seizes US unmanned vessel in Strait of Hormuz.",
-          "url": "https://t.me/Irna_en/42917",
+          "headline": "IRGC Navy announced that an American unmanned vessel was seized by the IRGC Navy forces during an intelligence and operational mission in the Strait of Hormuz on Friday night..",
+          "url": "https://t.me/Irna_en/42920",
           "page": "https://inthelooplive.com/story/w1852tas/",
           "status": "claimed",
           "statusWords": "one side's claim",
@@ -108,26 +127,7 @@
           "outletCount": 6,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-05T07:42:55.000Z",
-          "lastSeen": "2026-12-05T09:24:01.000Z"
-        },
-        {
-          "headline": "▶️ Iran’s central military command says the US F-16 fighter jet that crashed in the Hormuz Strait was hit by a missile fired from another American aircraft.",
-          "url": "https://t.me/presstv/217497",
-          "page": "https://inthelooplive.com/story/ic7kzv1l/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Press TV",
-            "IRNA",
-            "TASS",
-            "Anadolu Agency",
-            "Resistance Trench",
-            "DD Geopolitics"
-          ],
-          "outletCount": 6,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-05T07:30:40.000Z",
-          "lastSeen": "2026-12-05T09:32:28.000Z"
+          "lastSeen": "2026-12-05T09:51:40.000Z"
         },
         {
           "headline": "Trump backs Baghdad's push for state control.",
@@ -189,10 +189,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 346,
-      "posts": 503,
-      "confirmed": 30,
+      "posts": 498,
+      "confirmed": 28,
       "disputed": 1,
-      "newStories": 48,
+      "newStories": 49,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -223,9 +223,9 @@
           "outlets": [
             "TASS",
             "Militarnyi",
-            "Kyiv Post",
             "Ukrainska Pravda",
             "Meduza",
+            "Kyiv Post",
             "OSINT Live"
           ],
           "outletCount": 6,
@@ -266,22 +266,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T11:34:30.000Z",
           "lastSeen": "2026-12-04T21:48:50.000Z"
-        },
-        {
-          "headline": "Ukraine war latest: Operation Whale 'eliminates' 16,000 Russian troops, Ukraine says",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n3ul4zxhwk2b",
-          "page": "https://inthelooplive.com/story/bbwzcvlq/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Independent",
-            "Kyiv Post",
-            "Ukrinform"
-          ],
-          "outletCount": 3,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T10:05:00.000Z",
-          "lastSeen": "2026-12-04T19:57:50.000Z"
         },
         {
           "headline": "⚡️ Zelensky appoints new commander of Ukraine's Marine Corps..",
@@ -330,6 +314,22 @@
           "place": "Nordics",
           "firstSeen": "2026-12-04T10:32:43.000Z",
           "lastSeen": "2026-12-04T17:30:17.779Z"
+        },
+        {
+          "headline": "A Russian jet-powered drone hit a private home in Merefa, Kharkiv region on Friday, killing two people and leaving two others with acute stress reactions.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3vztecs322p",
+          "page": "https://inthelooplive.com/story/flfv6tp4/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Ukrinform",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 3,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-05T06:30:00.000Z",
+          "lastSeen": "2026-12-05T09:52:16.724Z"
         }
       ],
       "breaking": [],
@@ -340,11 +340,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 52,
-      "posts": 67,
+      "stories": 51,
+      "posts": 65,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 5,
+      "newStories": 4,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -381,22 +381,6 @@
           "lastSeen": "2026-12-05T04:26:34.000Z"
         },
         {
-          "headline": "Taiwan and Germany ties not up to China: diplomat",
-          "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/05/2003868919",
-          "page": "https://inthelooplive.com/story/c9yzvex1/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Taipei Times",
-            "Clash Report",
-            "Nikkei"
-          ],
-          "outletCount": 3,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-04T10:00:03.867Z",
-          "lastSeen": "2026-12-05T00:00:00.000Z"
-        },
-        {
           "headline": "‘GTA VI’ sparks outrage in China over Taiwanese flag",
           "url": "https://bsky.app/profile/financialtimes.com/post/3n3tnzggkci2j",
           "page": "https://inthelooplive.com/story/z6slyttc/",
@@ -409,6 +393,21 @@
           "outletCount": 2,
           "place": "Taiwan",
           "firstSeen": "2026-12-04T11:15:35.856Z",
+          "lastSeen": "2026-12-05T00:00:00.000Z"
+        },
+        {
+          "headline": "Taiwan and Germany ties not up to China: diplomat",
+          "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/05/2003868919",
+          "page": "https://inthelooplive.com/story/c9yzvex1/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Taipei Times",
+            "Arab News"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-04T13:32:06.000Z",
           "lastSeen": "2026-12-05T00:00:00.000Z"
         },
         {
@@ -480,12 +479,12 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 331,
-      "posts": 560,
-      "confirmed": 38,
+      "stories": 329,
+      "posts": 555,
+      "confirmed": 37,
       "disputed": 0,
-      "newStories": 24,
-      "busiestPlace": "White House",
+      "newStories": 25,
+      "busiestPlace": "Congress",
       "top": [
         {
           "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
@@ -495,13 +494,13 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "USA Today",
-            "Law Dork",
             "Associated Press",
             "Reuters",
             "Arab News",
-            "CNA"
+            "CNA",
+            "NBC News"
           ],
-          "outletCount": 30,
+          "outletCount": 29,
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T11:01:29.000Z",
           "lastSeen": "2026-12-05T01:49:53.000Z"
@@ -630,9 +629,9 @@
             "NBC News",
             "Japan Today",
             "Washington Examiner",
+            "CNN",
             "PBS",
-            "Military Times",
-            "CNN"
+            "Military Times"
           ],
           "outletCount": 8,
           "place": "Rulings on the administration",
@@ -662,8 +661,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 135,
-      "posts": 152,
+      "stories": 132,
+      "posts": 149,
       "confirmed": 10,
       "disputed": 0,
       "newStories": 7,
