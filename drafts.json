@@ -116,6 +116,44 @@
           "text": "The Iran war in 60 seconds: 280 days, from the strikes on Tehran to the Strait of Hormuz, and still no ceasefire.\n\nFull timeline: https://inthelooplive.com/timelines/iran-war/"
         }
       ]
+    },
+    {
+      "id": "2026-12-05-timeline-2",
+      "run": "timeline",
+      "when": "Video · all channels (Amir approved 5 Dec)",
+      "title": "F-16 near Hormuz: two sides",
+      "why": "Story-chain video. Amir asked to post it on all socials.",
+      "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/f16-two-sides-2026-12-05.mp4",
+      "platforms": [
+        {
+          "platform": "TikTok",
+          "text": "Two sides: the F-16 that went down near the Strait of Hormuz.\nConfirmed: the jet crashed and the pilot was rescued.\nIran claims another US jet's missile hit it. Not confirmed.\nLive map: link in bio"
+        },
+        {
+          "platform": "Instagram",
+          "text": "Two sides: the F-16 that went down near the Strait of Hormuz.\nConfirmed: the jet crashed and the pilot was rescued.\nIran claims another US jet's missile hit it. Not confirmed.\nLive map: link in bio"
+        },
+        {
+          "platform": "YouTube title",
+          "text": "F-16 down near Hormuz: what's confirmed, and what Iran claims"
+        },
+        {
+          "platform": "YouTube description",
+          "text": "A US F-16 went down near the Strait of Hormuz on 4 Dec. 35 outlets reported the crash and the pilot's rescue. Iran's top military command claims a missile from another US jet hit it; no independent source has confirmed that.\n\nFollow it live: https://inthelooplive.com/?view=middle-east&utm_source=youtube&utm_medium=social&utm_campaign=video"
+        },
+        {
+          "platform": "Bluesky",
+          "text": "Two sides: a US F-16 went down near the Strait of Hormuz.\n\nConfirmed by 35 outlets: the jet crashed and the pilot was rescued.\nIran claims: a missile from another US jet hit it. Not confirmed.\n\nhttps://inthelooplive.com/?view=middle-east"
+        },
+        {
+          "platform": "Threads",
+          "text": "Two sides: a US F-16 went down near the Strait of Hormuz.\n\nConfirmed by 35 outlets: the jet crashed and the pilot was rescued.\nIran claims: a missile from another US jet hit it. Not confirmed.\n\nhttps://inthelooplive.com/?view=middle-east"
+        },
+        {
+          "platform": "X",
+          "text": "Two sides: a US F-16 went down near the Strait of Hormuz.\n\nConfirmed by 35 outlets: the jet crashed and the pilot was rescued.\nIran claims: a missile from another US jet hit it. Not confirmed.\n\nhttps://inthelooplive.com/?view=middle-east"
+        }
+      ]
     }
   ]
 }
