@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T07:33:23.680Z",
+  "generatedAt": "2026-12-05T07:49:01.182Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 500,
-      "posts": 835,
-      "confirmed": 43,
+      "stories": 505,
+      "posts": 836,
+      "confirmed": 42,
       "disputed": 0,
-      "newStories": 30,
+      "newStories": 34,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -27,12 +27,12 @@
             "NBC News",
             "New York Times",
             "Wall Street Journal",
-            "Euronews"
+            "The War Zone"
           ],
           "outletCount": 35,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T22:59:08.000Z",
-          "lastSeen": "2026-12-05T06:35:29.000Z"
+          "lastSeen": "2026-12-05T07:20:10.000Z"
         },
         {
           "headline": "🔻 IRGC Navy says ‘violating’ tanker suffers explosion east of Strait of Hormuz.",
@@ -168,7 +168,21 @@
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "Trump Says US Pilot OK After F-16 Crashes Near Strait of Hormuz",
+          "url": "https://bsky.app/profile/bloomberg.com/post/3n3vhtrrmh52c",
+          "page": "https://inthelooplive.com/story/x06xiti4/",
+          "outlets": 4,
+          "names": [
+            "Associated Press",
+            "NBC News",
+            "New York Times"
+          ],
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T22:59:08.000Z"
+        }
+      ]
     },
     {
       "id": "eastern-europe",
@@ -176,10 +190,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 355,
-      "posts": 532,
-      "confirmed": 26,
+      "posts": 528,
+      "confirmed": 27,
       "disputed": 0,
-      "newStories": 31,
+      "newStories": 33,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -291,22 +305,6 @@
           "lastSeen": "2026-12-04T19:57:50.000Z"
         },
         {
-          "headline": "Blogging platform Medium suspends account that posted a ‘transcript’ of a fabricated conversation between Macron and Burnham discussing a blockade of Kaliningrad and Crimea — Medu…",
-          "url": "https://bsky.app/profile/meduza.io/post/3n3uyzcggpy22",
-          "page": "https://inthelooplive.com/story/jcf4syuy/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Meduza",
-            "Arab News",
-            "Press TV"
-          ],
-          "outletCount": 3,
-          "place": "Black Sea and Crimea",
-          "firstSeen": "2026-12-04T08:05:14.000Z",
-          "lastSeen": "2026-12-05T00:05:02.086Z"
-        },
-        {
           "headline": "⚡️ Zelensky appoints new commander of Ukraine's Marine Corps..",
           "url": "https://t.me/KyivIndependent_official/57391",
           "page": "https://inthelooplive.com/story/0vxi9e1j/",
@@ -321,6 +319,22 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T11:40:00.000Z",
           "lastSeen": "2026-12-04T13:40:41.480Z"
+        },
+        {
+          "headline": "EU to hold call with Witkoff and Kushner on Ukraine peace talks",
+          "url": "https://bsky.app/profile/politico.eu/post/3n3txuab42p2h",
+          "page": "https://inthelooplive.com/story/lu5y755d/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "POLITICO Europe",
+            "Ukrinform",
+            "Meduza"
+          ],
+          "outletCount": 3,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T08:17:28.000Z",
+          "lastSeen": "2026-12-04T14:11:38.644Z"
         }
       ],
       "breaking": [],
@@ -473,10 +487,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 342,
-      "posts": 578,
-      "confirmed": 41,
+      "posts": 580,
+      "confirmed": 40,
       "disputed": 0,
-      "newStories": 26,
+      "newStories": 25,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -488,10 +502,10 @@
           "outlets": [
             "CBS News",
             "Reuters",
-            "NBC News",
             "Al Jazeera",
-            "Politico",
-            "CNN"
+            "NBC News",
+            "France 24",
+            "Politico"
           ],
           "outletCount": 29,
           "place": "White House",
@@ -518,23 +532,23 @@
           "lastSeen": "2026-12-05T01:49:53.000Z"
         },
         {
-          "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
-          "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
+          "headline": "Former US security adviser Bolton sentenced to six months in prison.",
+          "url": "https://www.euronews.com/2026/12/05/former-us-security-adviser-bolton-sentenced-to-six-months-in-prison",
           "page": "https://inthelooplive.com/story/lfyhvjo9/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Euronews",
             "The Hill",
             "Gulf News",
             "CGTN",
             "Japan Today",
-            "Press TV",
-            "Guardian"
+            "Press TV"
           ],
-          "outletCount": 12,
-          "place": "Rulings on the administration",
+          "outletCount": 13,
+          "place": "Justice Department and FBI",
           "firstSeen": "2026-12-04T13:32:06.000Z",
-          "lastSeen": "2026-12-05T03:03:42.000Z"
+          "lastSeen": "2026-12-05T07:30:28.000Z"
         },
         {
           "headline": "Federal judge allows Kennedy Center to close for 2-year renovation in win for Trump-controlled board",
@@ -575,6 +589,25 @@
           "lastSeen": "2026-12-05T05:30:16.000Z"
         },
         {
+          "headline": "Man in critical condition after shooting by ICE officer in San Antonio",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3v6igv7qe2p",
+          "page": "https://inthelooplive.com/story/ubj43hu5/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "NPR",
+            "Guardian",
+            "South China Morning Post",
+            "Al Jazeera",
+            "Japan Times"
+          ],
+          "outletCount": 9,
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-04T22:35:53.000Z",
+          "lastSeen": "2026-12-05T06:08:20.000Z"
+        },
+        {
           "headline": "Aided by A.I., China Is Said to Have Hacked Several U.S.",
           "url": "https://bsky.app/profile/nytimes.com/post/3n3v43ny43c2w",
           "page": "https://inthelooplive.com/story/4nkuponr/",
@@ -611,25 +644,6 @@
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T11:00:14.423Z",
           "lastSeen": "2026-12-04T20:58:04.000Z"
-        },
-        {
-          "headline": "Man in critical condition after shooting by ICE officer in San Antonio",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3v6igv7qe2p",
-          "page": "https://inthelooplive.com/story/ubj43hu5/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Washington Post",
-            "NPR",
-            "Guardian",
-            "Al Jazeera",
-            "Anadolu Agency",
-            "CNN"
-          ],
-          "outletCount": 7,
-          "place": "Immigration enforcement",
-          "firstSeen": "2026-12-04T22:35:53.000Z",
-          "lastSeen": "2026-12-05T04:33:57.000Z"
         }
       ],
       "breaking": [],
@@ -646,6 +660,19 @@
           ],
           "place": "White House",
           "firstSeen": "2026-12-05T04:23:42.000Z"
+        },
+        {
+          "headline": "Man in critical condition after shooting by ICE officer in San Antonio",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3v6igv7qe2p",
+          "page": "https://inthelooplive.com/story/ubj43hu5/",
+          "outlets": 4,
+          "names": [
+            "Washington Post",
+            "NPR",
+            "Guardian"
+          ],
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-04T22:35:53.000Z"
         }
       ]
     },
