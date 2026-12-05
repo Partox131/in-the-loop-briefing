@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T08:35:47.899Z",
+  "generatedAt": "2026-12-05T08:51:25.649Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -10,9 +10,9 @@
       "label": "Middle East",
       "stories": 504,
       "posts": 831,
-      "confirmed": 42,
+      "confirmed": 43,
       "disputed": 0,
-      "newStories": 39,
+      "newStories": 41,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -86,9 +86,9 @@
             "Anadolu Agency",
             "Euronews"
           ],
-          "outletCount": 9,
+          "outletCount": 8,
           "place": "West Bank",
-          "firstSeen": "2026-12-04T08:46:03.709Z",
+          "firstSeen": "2026-12-04T09:37:26.000Z",
           "lastSeen": "2026-12-04T22:26:01.000Z"
         },
         {
@@ -130,25 +130,6 @@
           "lastSeen": "2026-12-04T15:50:40.000Z"
         },
         {
-          "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
-          "url": "https://t.me/presstv/217426",
-          "page": "https://inthelooplive.com/story/d4jz2s8g/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Press TV",
-            "Al Jazeera",
-            "Daily Sabah",
-            "Quds News Network",
-            "Anadolu Agency",
-            "Middle East Spectator"
-          ],
-          "outletCount": 6,
-          "place": "Syria",
-          "firstSeen": "2026-12-04T13:07:41.000Z",
-          "lastSeen": "2026-12-04T19:47:01.000Z"
-        },
-        {
           "headline": "Rezaei: Strait of Hormuz to remain closed until Iran's conditions are fully met.",
           "url": "https://www.tehrantimes.com/news/532816/Rezaei-Strait-of-Hormuz-to-remain-closed-until-Iran-s-conditions",
           "page": "https://inthelooplive.com/story/wpyzv56t/",
@@ -166,6 +147,24 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T08:54:01.000Z",
           "lastSeen": "2026-12-04T17:41:28.000Z"
+        },
+        {
+          "headline": "Israeli army kills at least four people near southern Syria buffer zone.",
+          "url": "https://www.aljazeera.com/news/2026/12/4/israeli-army-kills-at-least-four-people-near-southern-syria-buffer-zone?traffic_source=rss",
+          "page": "https://inthelooplive.com/story/d4jz2s8g/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Daily Sabah",
+            "Quds News Network",
+            "Anadolu Agency",
+            "Middle East Spectator"
+          ],
+          "outletCount": 5,
+          "place": "Syria",
+          "firstSeen": "2026-12-04T13:07:41.000Z",
+          "lastSeen": "2026-12-04T17:37:57.000Z"
         }
       ],
       "breaking": [],
@@ -176,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 347,
-      "posts": 520,
+      "stories": 346,
+      "posts": 518,
       "confirmed": 32,
       "disputed": 0,
-      "newStories": 40,
+      "newStories": 42,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -238,6 +237,23 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T09:00:46.000Z",
           "lastSeen": "2026-12-05T01:22:47.000Z"
+        },
+        {
+          "headline": "Ukrainian drones hit a military plant in the Nizhny Novgorod region and a port in the Krasnodar region — Meduza",
+          "url": "https://bsky.app/profile/meduza.io/post/3n3tpkiqmvs2r",
+          "page": "https://inthelooplive.com/story/y2b1yib4/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Meduza",
+            "Ukrinform",
+            "Militarnyi",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T09:15:54.000Z",
+          "lastSeen": "2026-12-04T18:42:07.000Z"
         },
         {
           "headline": "Russia and Belarus accused NATO of threatening their security through border troop buildups, drills, and \"escalatory steps\" over Ukraine.",
@@ -304,22 +320,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T11:40:00.000Z",
           "lastSeen": "2026-12-04T13:40:41.480Z"
-        },
-        {
-          "headline": "Lithuania suspends army mission to reinforce border with Russia — president.",
-          "url": "https://tass.com/world/2229865",
-          "page": "https://inthelooplive.com/story/ejqh57nn/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "TASS",
-            "Meduza",
-            "Kyiv Post"
-          ],
-          "outletCount": 3,
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-04T08:56:46.000Z",
-          "lastSeen": "2026-12-04T16:09:17.000Z"
         }
       ],
       "breaking": [],
@@ -334,7 +334,7 @@
       "posts": 68,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 8,
+      "newStories": 7,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -470,11 +470,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 340,
-      "posts": 575,
-      "confirmed": 40,
+      "stories": 339,
+      "posts": 573,
+      "confirmed": 39,
       "disputed": 0,
-      "newStories": 23,
+      "newStories": 22,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -652,8 +652,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 140,
-      "posts": 157,
+      "stories": 139,
+      "posts": 156,
       "confirmed": 12,
       "disputed": 0,
       "newStories": 9,
