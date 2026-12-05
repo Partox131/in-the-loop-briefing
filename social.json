@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T02:36:39.382Z",
+  "generatedAt": "2026-12-05T02:52:13.014Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 514,
-      "posts": 837,
+      "stories": 518,
+      "posts": 840,
       "confirmed": 46,
       "disputed": 0,
-      "newStories": 79,
+      "newStories": 78,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -111,25 +111,6 @@
           "lastSeen": "2026-12-04T15:50:40.000Z"
         },
         {
-          "headline": "Rezaei: Strait of Hormuz to remain closed until Iran's conditions are fully met.",
-          "url": "https://www.tehrantimes.com/news/532816/Rezaei-Strait-of-Hormuz-to-remain-closed-until-Iran-s-conditions",
-          "page": "https://inthelooplive.com/story/hyub08a6/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Tehran Times",
-            "Press TV",
-            "TASS",
-            "Mehr News",
-            "Geopolitics Prime",
-            "Alsaa Live News"
-          ],
-          "outletCount": 7,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T07:56:52.000Z",
-          "lastSeen": "2026-12-04T17:41:28.000Z"
-        },
-        {
           "headline": "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM.",
           "url": "https://www.aa.com.tr/en/middle-east/us-forces-destroy-2nd-iranian-mine-laying-sea-drone-in-strait-of-hormuz-says-centcom/4148315",
           "page": "https://inthelooplive.com/story/z8d1ske2/",
@@ -165,6 +146,24 @@
           "place": "Syria",
           "firstSeen": "2026-12-04T13:07:41.000Z",
           "lastSeen": "2026-12-04T17:37:57.000Z"
+        },
+        {
+          "headline": "US destroys another Iranian sea drone attempting to lay mines.",
+          "url": "https://thehill.com/newsletters/defense-national-security/6260856-us-destroys-another-iranian-sea-drone-attempting-to-lay-mines/",
+          "page": "https://inthelooplive.com/story/tvyo76m9/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Hill",
+            "Arab News",
+            "Middle East Eye",
+            "OSINT Live",
+            "The Defender Dome"
+          ],
+          "outletCount": 5,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T18:11:41.000Z",
+          "lastSeen": "2026-12-05T00:53:32.000Z"
         }
       ],
       "breaking": [],
@@ -192,7 +191,7 @@
       "posts": 548,
       "confirmed": 26,
       "disputed": 0,
-      "newStories": 42,
+      "newStories": 36,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -344,30 +343,13 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 48,
-      "posts": 66,
-      "confirmed": 6,
+      "stories": 51,
+      "posts": 67,
+      "confirmed": 5,
       "disputed": 0,
-      "newStories": 8,
+      "newStories": 11,
       "busiestPlace": "Beijing and US–China",
       "top": [
-        {
-          "headline": "US Congress releases transcript of Nvidia CEO’s testimony behind closed doors.",
-          "url": "https://www.arabnews.com/world/us-congress-releases-transcript-of-nvidia-ceos-testimony-behind-closed-doors-3015296",
-          "page": "https://inthelooplive.com/story/ivwdief8/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Arab News",
-            "Washington Examiner",
-            "Wall Street Journal",
-            "Anadolu Agency"
-          ],
-          "outletCount": 4,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-04T12:57:45.000Z",
-          "lastSeen": "2026-12-05T02:03:49.000Z"
-        },
         {
           "headline": "Trump says Taiwanese chipmaker TSMC's US investment reaches $365B.",
           "url": "https://www.aa.com.tr/en/americas/trump-says-taiwanese-chipmaker-tsmcs-us-investment-reaches-365b/4148506",
@@ -418,6 +400,21 @@
           "lastSeen": "2026-12-05T00:00:00.000Z"
         },
         {
+          "headline": "US Congress releases transcript of Nvidia CEO’s testimony behind closed doors.",
+          "url": "https://www.arabnews.com/world/us-congress-releases-transcript-of-nvidia-ceos-testimony-behind-closed-doors-3015296",
+          "page": "https://inthelooplive.com/story/ivwdief8/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "Wall Street Journal"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-05T01:00:00.000Z",
+          "lastSeen": "2026-12-05T02:03:49.000Z"
+        },
+        {
           "headline": "‘GTA VI’ sparks outrage in China over Taiwanese flag",
           "url": "https://bsky.app/profile/financialtimes.com/post/3n3tnzggkci2j",
           "page": "https://inthelooplive.com/story/z6slyttc/",
@@ -448,21 +445,6 @@
           "lastSeen": "2026-12-04T11:34:32.000Z"
         },
         {
-          "headline": "China fired satellite weapon at missile in unprecedented space test, sources say.",
-          "url": "https://www.koreatimes.co.kr/world/20261205/china-fired-satellite-weapon-at-missile-in-unprecedented-space-test-sources-say?utm_source=rss",
-          "page": "https://inthelooplive.com/story/lk1yk5pe/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Korea Times",
-            "Fox News"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-04T02:41:25.000Z",
-          "lastSeen": "2026-12-04T17:02:03.000Z"
-        },
-        {
           "headline": "Southeast Asia Is Stuck in the G-2.",
           "url": "https://www.foreignaffairs.com/southeast-asia/southeast-asia-stuck-g-2",
           "page": "https://inthelooplive.com/story/cy6ywkxi/",
@@ -476,6 +458,21 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T09:00:00.000Z",
           "lastSeen": "2026-12-04T11:46:12.464Z"
+        },
+        {
+          "headline": "China-linked hackers likely breached several U.S.",
+          "url": "https://t.me/ClashReport/108801",
+          "page": "https://inthelooplive.com/story/4nkuponr/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Clash Report",
+            "WarFront Witness"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-04T20:58:34.000Z",
+          "lastSeen": "2026-12-05T01:13:07.000Z"
         }
       ],
       "breaking": [],
@@ -486,11 +483,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 357,
-      "posts": 549,
+      "stories": 353,
+      "posts": 545,
       "confirmed": 38,
       "disputed": 0,
-      "newStories": 69,
+      "newStories": 67,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -560,9 +557,9 @@
             "Associated Press",
             "NBC News",
             "Japan Today",
-            "CNN",
             "Washington Examiner",
-            "PBS"
+            "PBS",
+            "Military Times"
           ],
           "outletCount": 10,
           "place": "Rulings on the administration",
@@ -691,11 +688,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 148,
-      "posts": 161,
-      "confirmed": 9,
+      "stories": 143,
+      "posts": 158,
+      "confirmed": 10,
       "disputed": 0,
-      "newStories": 45,
+      "newStories": 41,
       "busiestPlace": "Elections and polls",
       "top": [
         {
@@ -713,6 +710,21 @@
           "place": "House of Commons",
           "firstSeen": "2026-12-04T16:03:09.000Z",
           "lastSeen": "2026-12-04T20:08:50.000Z"
+        },
+        {
+          "headline": "Returning players mean Senators coach Green will have to make tough decisions",
+          "url": "https://www.winnipegfreepress.com/sports/hockey/2026/12/04/returning-players-mean-senators-coach-green-will-have-to-make-tough-decisions",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "Ottawa Citizen"
+          ],
+          "outletCount": 2,
+          "place": "Senate",
+          "firstSeen": "2026-12-04T03:07:20.000Z",
+          "lastSeen": "2026-12-04T10:00:10.000Z"
         },
         {
           "headline": "Six by-elections will be held on Monday, December 7, in Quebec, Ontario, and Saskatchewan.",
@@ -803,21 +815,6 @@
           "place": "Agencies and the Bank",
           "firstSeen": "2026-12-04T09:00:09.000Z",
           "lastSeen": "2026-12-04T11:49:26.000Z"
-        },
-        {
-          "headline": "In the news today: Bill C-39 passes, cyber update, November jobs data, HIV funding",
-          "url": "https://www.winnipegfreepress.com/canada/2026/12/04/in-the-news-today-bill-c-39-passes-cyber-update-november-jobs-data-hiv-funding",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Winnipeg Free Press",
-            "Toronto Star"
-          ],
-          "outletCount": 2,
-          "place": "Bills in Parliament",
-          "firstSeen": "2026-12-04T09:00:10.000Z",
-          "lastSeen": "2026-12-04T09:31:37.000Z"
         }
       ],
       "breaking": [],
