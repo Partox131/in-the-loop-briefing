@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T04:59:10.983Z",
+  "generatedAt": "2026-12-05T05:12:32.856Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,26 +8,26 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 514,
+      "stories": 512,
       "posts": 840,
       "confirmed": 45,
       "disputed": 0,
-      "newStories": 60,
+      "newStories": 57,
       "busiestPlace": "Lebanon",
       "top": [
         {
           "headline": "Trump Says US Pilot OK After F-16 Crashes Near Strait of Hormuz",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n3vhtrrmh52c",
-          "page": "https://inthelooplive.com/story/mamcv9th/",
+          "page": "https://inthelooplive.com/story/x06xiti4/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Bloomberg",
-            "Wall Street Journal",
             "Associated Press",
             "NBC News",
             "New York Times",
-            "Khaleej Times"
+            "Wall Street Journal",
+            "New York Post"
           ],
           "outletCount": 34,
           "place": "Strait of Hormuz",
@@ -94,7 +94,7 @@
         {
           "headline": "❗️ Iranian delegation arrives in Beirut amid political tensions over Dahr al-Baydar case.",
           "url": "https://t.me/thecradlemedia/71968",
-          "page": null,
+          "page": "https://inthelooplive.com/?alert=53jxepus&topic=lebanon",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -132,20 +132,21 @@
         {
           "headline": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
           "url": "https://bsky.app/profile/aljazeera.com/post/3n3v43qfkbs2h",
-          "page": null,
+          "page": "https://inthelooplive.com/?alert=nqn8om86&topic=red-sea",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Al Jazeera",
+            "Reuters",
             "Arab News",
             "Middle East Eye",
             "TASS",
             "Anadolu Agency"
           ],
-          "outletCount": 5,
+          "outletCount": 6,
           "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-04T05:35:29.000Z",
-          "lastSeen": "2026-12-05T04:39:59.000Z"
+          "firstSeen": "2026-12-04T23:04:50.000Z",
+          "lastSeen": "2026-12-05T04:54:26.000Z"
         },
         {
           "headline": "Israeli army kills at least four people near southern Syria buffer zone.",
@@ -171,11 +172,12 @@
         {
           "headline": "Trump Says US Pilot OK After F-16 Crashes Near Strait of Hormuz",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n3vhtrrmh52c",
-          "outlets": 17,
+          "page": "https://inthelooplive.com/story/x06xiti4/",
+          "outlets": 16,
           "names": [
-            "Wall Street Journal",
             "Associated Press",
-            "NBC News"
+            "NBC News",
+            "New York Times"
           ],
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T22:59:08.000Z"
@@ -188,10 +190,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 362,
-      "posts": 545,
+      "posts": 543,
       "confirmed": 24,
       "disputed": 0,
-      "newStories": 23,
+      "newStories": 24,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -254,7 +256,7 @@
         {
           "headline": "NEW: Ukrainian officials announced on December 4 the results of Ukraine’s Operation Whale in which Ukrainian forces liberated 37 settlements and over 800 square kilometers of terr…",
           "url": "https://bsky.app/profile/thestudyofwar.bsky.social/post/3n3v5edgkbf2f",
-          "page": null,
+          "page": "https://inthelooplive.com/?alert=bcaw5m8f&topic=ukraine-war",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -268,23 +270,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T09:00:46.000Z",
           "lastSeen": "2026-12-05T01:22:47.000Z"
-        },
-        {
-          "headline": "Drones attack port used to supply Crimea in Russia's Krasnodar Krai – photo, videos",
-          "url": "https://bsky.app/profile/pravda.ua/post/3n3tbkumjrk2a",
-          "page": "https://inthelooplive.com/story/wce4rrwl/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Ukrainska Pravda",
-            "Militarnyi",
-            "Ukrinform",
-            "OSINT Live"
-          ],
-          "outletCount": 4,
-          "place": "Black Sea and Crimea",
-          "firstSeen": "2026-12-04T05:10:00.000Z",
-          "lastSeen": "2026-12-04T21:43:43.000Z"
         },
         {
           "headline": "Is Russia creeping back into international sports competitions?",
@@ -304,20 +289,21 @@
           "lastSeen": "2026-12-04T21:48:50.000Z"
         },
         {
-          "headline": "Blogging platform Medium suspends account that posted a ‘transcript’ of a fabricated conversation between Macron and Burnham discussing a blockade of Kaliningrad and Crimea — Medu…",
-          "url": "https://bsky.app/profile/meduza.io/post/3n3uyzcggpy22",
-          "page": "https://inthelooplive.com/story/jcf4syuy/",
+          "headline": "Drones attack port used to supply Crimea in Russia's Krasnodar Krai – photo, videos",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n3tbkumjrk2a",
+          "page": "https://inthelooplive.com/story/wce4rrwl/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Meduza",
-            "Arab News",
-            "Press TV"
+            "Ukrainska Pravda",
+            "Militarnyi",
+            "Ukrinform",
+            "OSINT Live"
           ],
-          "outletCount": 3,
+          "outletCount": 4,
           "place": "Black Sea and Crimea",
-          "firstSeen": "2026-12-04T05:01:01.280Z",
-          "lastSeen": "2026-12-05T00:05:02.086Z"
+          "firstSeen": "2026-12-04T07:32:42.550Z",
+          "lastSeen": "2026-12-04T21:43:43.000Z"
         },
         {
           "headline": "Ukraine war latest: Operation Whale 'eliminates' 16,000 Russian troops, Ukraine says",
@@ -334,6 +320,22 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T09:09:48.000Z",
           "lastSeen": "2026-12-04T19:57:50.000Z"
+        },
+        {
+          "headline": "Blogging platform Medium suspends account that posted a ‘transcript’ of a fabricated conversation between Macron and Burnham discussing a blockade of Kaliningrad and Crimea — Medu…",
+          "url": "https://bsky.app/profile/meduza.io/post/3n3uyzcggpy22",
+          "page": "https://inthelooplive.com/story/jcf4syuy/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Meduza",
+            "Arab News",
+            "Press TV"
+          ],
+          "outletCount": 3,
+          "place": "Black Sea and Crimea",
+          "firstSeen": "2026-12-04T08:05:14.000Z",
+          "lastSeen": "2026-12-05T00:05:02.086Z"
         }
       ],
       "breaking": [],
@@ -485,17 +487,17 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 356,
-      "posts": 566,
-      "confirmed": 37,
+      "stories": 350,
+      "posts": 568,
+      "confirmed": 38,
       "disputed": 0,
-      "newStories": 41,
+      "newStories": 39,
       "busiestPlace": "Congress",
       "top": [
         {
           "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=us&alert=9ldo9o6b&topic=supreme-court",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -503,37 +505,37 @@
             "Reuters",
             "Associated Press",
             "Arab News",
-            "NBC News",
-            "CNA"
+            "CNA",
+            "NBC News"
           ],
-          "outletCount": 25,
+          "outletCount": 29,
           "place": "Supreme Court",
-          "firstSeen": "2026-12-04T08:31:29.000Z",
+          "firstSeen": "2026-12-04T11:01:29.000Z",
           "lastSeen": "2026-12-05T01:49:53.000Z"
         },
         {
           "headline": "Trump names Mike Waltz as White House press secretary",
           "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=us&alert=4cjjtzd7&topic=white-house",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "CBS News",
             "NBC News",
             "CNN",
+            "Guardian",
             "Politico",
-            "New York Post",
-            "Jerusalem Post"
+            "Wall Street Journal"
           ],
-          "outletCount": 15,
+          "outletCount": 16,
           "place": "White House",
-          "firstSeen": "2026-12-05T02:16:10.000Z",
-          "lastSeen": "2026-12-05T04:56:04.274Z"
+          "firstSeen": "2026-12-05T04:23:42.000Z",
+          "lastSeen": "2026-12-05T05:01:47.508Z"
         },
         {
           "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
           "url": "https://bsky.app/profile/thehill.com/post/3n3uhdva6s32d",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=us&alert=dhoz6xpo&topic=lower-courts",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -552,7 +554,7 @@
         {
           "headline": "Federal judge allows Kennedy Center to close for 2-year renovation in win for Trump-controlled board",
           "url": "https://bsky.app/profile/apnews.com/post/3n3udglcx5x25",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=us&alert=jq0uxpjj&topic=lower-courts",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -571,7 +573,7 @@
         {
           "headline": "Second federal judge blocks Trump's proposed arch, adding another barrier to the contentious project",
           "url": "https://bsky.app/profile/apnews.com/post/3n3t6piy74d2h",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=us&alert=oxnn7gyx&topic=lower-courts",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -590,7 +592,7 @@
         {
           "headline": "Man shot by ICE agent in San Antonio identified",
           "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=us&alert=i1ql86ni&topic=immigration",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -609,7 +611,7 @@
         {
           "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
           "url": "https://bsky.app/profile/cnn.com/post/3n3vctymowz2j",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=us&alert=jgktskxa&topic=executive-orders",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -628,7 +630,7 @@
         {
           "headline": "Aided by A.I., China Is Said to Have Hacked Several U.S.",
           "url": "https://bsky.app/profile/nytimes.com/post/3n3v43ny43c2w",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=us&alert=1u1a0crm&topic=doj-fbi",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -650,18 +652,20 @@
         {
           "headline": "Trump names Mike Waltz as White House press secretary",
           "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
-          "outlets": 11,
+          "page": "https://inthelooplive.com/?segment=us&alert=4cjjtzd7&topic=white-house",
+          "outlets": 14,
           "names": [
             "CBS News",
             "NBC News",
             "CNN"
           ],
           "place": "White House",
-          "firstSeen": "2026-12-05T02:16:10.000Z"
+          "firstSeen": "2026-12-05T04:23:42.000Z"
         },
         {
           "headline": "Man shot by ICE agent in San Antonio identified",
           "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
+          "page": "https://inthelooplive.com/?segment=us&alert=i1ql86ni&topic=immigration",
           "outlets": 7,
           "names": [
             "NPR",
@@ -674,6 +678,7 @@
         {
           "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
           "url": "https://bsky.app/profile/cnn.com/post/3n3vctymowz2j",
+          "page": "https://inthelooplive.com/?segment=us&alert=jgktskxa&topic=executive-orders",
           "outlets": 7,
           "names": [
             "CNN",
@@ -694,13 +699,13 @@
       "posts": 157,
       "confirmed": 13,
       "disputed": 0,
-      "newStories": 18,
+      "newStories": 15,
       "busiestPlace": "Elections and polls",
       "top": [
         {
           "headline": "Poilievre wrapping Washington trip after meeting with U.S.",
           "url": "https://www.ctvnews.ca/politics/article/poilievre-wrapping-washington-trip-after-meeting-with-us-lawmakers/",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=ca&alert=6rekzd4x&topic=commons",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -716,7 +721,7 @@
         {
           "headline": "Six by-elections will be held on Monday, December 7, in Quebec, Ontario, and Saskatchewan.",
           "url": "https://bsky.app/profile/cpac.ca/post/3n3ulw6d7sk24",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=ca&alert=21tybagp&topic=ca-elections",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
@@ -731,7 +736,7 @@
         {
           "headline": "Man charged under new hate crime law in attack on Muslim woman in Edmonton | Globalnews.ca",
           "url": "https://bsky.app/profile/globalnews.ca/post/3n3utjne3jk2k",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=ca&alert=cm8qr0ol&topic=alberta",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -746,7 +751,7 @@
         {
           "headline": "Militants take hostages in Pakistan mining camp attack.",
           "url": "https://www.arabnews.com/world/militants-take-hostages-in-pakistan-mining-camp-attack-3015292",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=ca&alert=xxbs8iv6&topic=provinces",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -761,7 +766,7 @@
         {
           "headline": "Quebec auditor raises concerns over system of enrolment to family doctor groups",
           "url": "https://www.winnipegfreepress.com/arts-and-life/life/health/2026/12/04/quebec-auditor-raises-concerns-over-system-of-enrolment-to-family-doctor-groups",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=ca&alert=8rc2peb3&topic=quebec",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -776,7 +781,7 @@
         {
           "headline": "Alberta NDP files lawsuit asking court to reject controversial new electoral map.",
           "url": "https://www.nationalobserver.com/2026/12/04/news/alberta-ndp-files-lawsuit-asking-courts-urgent-hearing-rejection-electoral-map",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=ca&alert=6b8auibk&topic=alberta",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -791,7 +796,7 @@
         {
           "headline": "Defence firm wins $17M contract to build mine-detecting drone for Canadian military.",
           "url": "https://www.ctvnews.ca/vancouver/article/ottawa-awards-17m-contract-to-deliver-sea-mine-drone-to-royal-canadian-navy/",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=ca&alert=k18r7lfl&topic=pm-cabinet",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -806,7 +811,7 @@
         {
           "headline": "New Brunswick making progress in talks with Quebec firm to reopen pulp mill: minister",
           "url": "https://www.winnipegfreepress.com/business/2026/12/04/new-brunswick-making-progress-in-talks-with-quebec-firm-to-reopen-pulp-mill-minister",
-          "page": null,
+          "page": "https://inthelooplive.com/?segment=ca&alert=jpcscpui&topic=quebec",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
