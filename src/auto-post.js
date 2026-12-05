@@ -15,8 +15,8 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=afc2e5cf86';
-import { tagUrl } from './utm.js?v=afc2e5cf86';
+import { lengthFor, LIMITS } from './social-publish.js?v=f4c9007835';
+import { tagUrl } from './utm.js?v=f4c9007835';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -103,8 +103,9 @@ export const pushKinds = (s) => new Set(['breaking', 'hot'].filter((k) => cleanS
 
 /** The map link for a post (its story, else its region), tagged so GA4 shows which channel brought the visit. */
 export function alertLink(item, channel) {
-  // the story's own panel on the map when the server keeps it (project review D4), else its region
-  return tagUrl(item.storyUrl || item.mapUrl || item.url || 'https://inthelooplive.com/', channel, { campaign: 'alert' });
+  // the story's own panel on the map when the server keeps it (project review D4),
+  // else the alert's deep link to the same story (5 Dec 2026), else its region
+  return tagUrl(item.storyUrl || item.alertUrl || item.mapUrl || item.url || 'https://inthelooplive.com/', channel, { campaign: 'alert' });
 }
 
 /** "Reported by Reuters, AP and 2 more outlets" (never "confirmed": alerts are reports). */

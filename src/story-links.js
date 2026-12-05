@@ -30,6 +30,30 @@ export function storyKey(id) {
 export const storyPath = (id) => `story/${storyKey(id)}/`;
 export const storyUrl = (id, site = SITE) => `${site}/${storyPath(id)}`;
 
+/** The site segment a stored storyline's region sits in: 'us', 'ca' or null (Geopolitics). */
+export const SEGMENT_OF_REGION = { 'us-politics': 'us', 'ca-politics': 'ca' };
+const segQuery = (seg) => (seg === 'us' || seg === 'ca' ? `segment=${seg}&` : '');
+
+/** A stored storyline on the live map, its panel open: /?story=<key> (with its segment). */
+export const storyMapUrl = (st, site = SITE) => `${site}/?${segQuery(SEGMENT_OF_REGION[st.region])}story=${storyKey(st.id)}`;
+
+/**
+ * The deep link of a Breaking or Hot alert (push, social post) the server
+ * doesn't keep yet: the map opens that exact story while it is Breaking or
+ * Hot, then the stored storyline holding its post, else the place it is about.
+ * `id` is the alert's lead post uri (src/live.js alertNews), `segment` 'geo', 'us' or 'ca'.
+ */
+export function alertUrl({ id, topicId, segment }, site = SITE) {
+  const topic = topicId ? `&topic=${encodeURIComponent(topicId)}` : '';
+  return `${site}/?${segQuery(segment)}alert=${storyKey(id)}${topic}`;
+}
+
+/** The stored storyline holding a post whose key is `key` (an alert link), or null. */
+export function storyByItemKey(doc, key) {
+  if (!doc?.storylines || !key) return null;
+  return doc.storylines.find((s) => storyKey(s.id) === key || (s.items || []).some((u) => storyKey(u) === key)) || null;
+}
+
 /** The stored storyline (stories.json) with this key, or null. */
 export function storyByKey(doc, key) {
   if (!doc?.storylines || !key) return null;

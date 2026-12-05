@@ -9,8 +9,9 @@
 // server's snapshot and rewrites them with the last 24 hours. No AI: the
 // summary is counts and the lead headlines of the biggest stories, as on the map.
 
-import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=afc2e5cf86';
-import { TIMELINES, timelinesOn } from '../src/timelines.js?v=afc2e5cf86';
+import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=f4c9007835';
+import { TIMELINES, timelinesOn } from '../src/timelines.js?v=f4c9007835';
+import { SEGMENT_OF_REGION } from '../src/story-links.js?v=f4c9007835';
 
 export const SITE = 'https://inthelooplive.com/';
 
@@ -430,7 +431,7 @@ export function renderStoryPage({ st, key, h, now = new Date(), analytics = '', 
   <li>First reported <time datetime="${esc(st.firstSeen)}">${esc(stamp(new Date(st.firstSeen)))}</time></li>
   <li>Latest <time datetime="${esc(st.lastSeen)}">${esc(stamp(new Date(st.lastSeen)))}</time></li>
 </ul>
-<a class="cta" href="/index.html?story=${esc(key)}">Open it on the live map</a>
+<a class="cta" href="/index.html?${SEGMENT_OF_REGION[st.region] ? `segment=${SEGMENT_OF_REGION[st.region]}&amp;` : ''}story=${esc(key)}">Open it on the live map</a>
 ${disputed}
 ${n ? `<h2>Who reported it</h2><p>${st.sources.map(esc).join(', ')}</p>` : ''}
 ${sides}
