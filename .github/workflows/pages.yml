@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
 
 # Publishes this folder, plus a fresh news.json. The files are built from the
-# private in-the-loop repo (prototypes/bluesky-tracker: npm run build:site),
+# private in-the-loop repo (app: npm run build:site),
 # including this workflow (deploy/pages.yml there). Edit it there, not here.
 #
 # Every 15 minutes the collector reads outlets' RSS feeds and public Telegram channels
