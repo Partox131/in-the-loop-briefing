@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T06:46:21.418Z",
+  "generatedAt": "2026-12-05T07:01:53.658Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,10 +9,10 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 503,
-      "posts": 836,
+      "posts": 839,
       "confirmed": 44,
       "disputed": 0,
-      "newStories": 39,
+      "newStories": 33,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -27,12 +27,12 @@
             "NBC News",
             "New York Times",
             "Wall Street Journal",
-            "Khaleej Times"
+            "Euronews"
           ],
-          "outletCount": 34,
+          "outletCount": 35,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T22:59:08.000Z",
-          "lastSeen": "2026-12-05T04:30:23.000Z"
+          "lastSeen": "2026-12-05T06:35:29.000Z"
         },
         {
           "headline": "🔻 IRGC Navy says ‘violating’ tanker suffers explosion east of Strait of Hormuz.",
@@ -174,11 +174,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 363,
-      "posts": 539,
-      "confirmed": 23,
+      "stories": 355,
+      "posts": 533,
+      "confirmed": 25,
       "disputed": 0,
-      "newStories": 32,
+      "newStories": 27,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -274,14 +274,14 @@
           "lastSeen": "2026-12-04T21:48:50.000Z"
         },
         {
-          "headline": "Drones attack port used to supply Crimea in Russia's Krasnodar Krai – photo, videos",
-          "url": "https://bsky.app/profile/pravda.ua/post/3n3tbkumjrk2a",
+          "headline": "Drones Attack Temryuk Port, From Which Russia Ships Cargo to Occupied Crimea.",
+          "url": "https://militarnyi.com/en/news/drones-attack-temryuk-port-from-which-russia-ships-cargo-to-occupied-crimea/?utm_source=rss&utm_medium=rss&utm_campaign=drones-attack-temryuk-port-from-which-russia-ships-cargo-to-occupied-crimea",
           "page": "https://inthelooplive.com/story/wce4rrwl/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Ukrainska Pravda",
             "Militarnyi",
+            "Ukrainska Pravda",
             "Ukrinform",
             "OSINT Live"
           ],
@@ -335,7 +335,7 @@
       "posts": 71,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 13,
+      "newStories": 11,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -473,10 +473,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 344,
-      "posts": 578,
+      "posts": 580,
       "confirmed": 41,
       "disputed": 0,
-      "newStories": 31,
+      "newStories": 29,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -490,8 +490,8 @@
             "Associated Press",
             "Reuters",
             "Arab News",
-            "CNA",
-            "NBC News"
+            "NBC News",
+            "CNA"
           ],
           "outletCount": 29,
           "place": "Supreme Court",
@@ -512,10 +512,10 @@
             "CNN",
             "Politico"
           ],
-          "outletCount": 27,
+          "outletCount": 28,
           "place": "White House",
           "firstSeen": "2026-12-05T04:23:42.000Z",
-          "lastSeen": "2026-12-05T06:10:45.000Z"
+          "lastSeen": "2026-12-05T06:25:00.000Z"
         },
         {
           "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
@@ -548,7 +548,7 @@
             "Washington Post",
             "NBC News",
             "CNA",
-            "CNN"
+            "Japan Today"
           ],
           "outletCount": 11,
           "place": "Rulings on the administration",
@@ -613,14 +613,14 @@
           "lastSeen": "2026-12-05T05:00:18.000Z"
         },
         {
-          "headline": "Man shot by ICE agent in San Antonio identified",
-          "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
+          "headline": "Man in critical condition after shooting by ICE officer in San Antonio",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3v6igv7qe2p",
           "page": "https://inthelooplive.com/story/ubj43hu5/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "NPR",
             "Washington Post",
+            "NPR",
             "Guardian",
             "Al Jazeera",
             "CNN",
@@ -638,7 +638,7 @@
           "headline": "Trump names Mike Waltz as White House press secretary",
           "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
           "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "outlets": 23,
+          "outlets": 24,
           "names": [
             "CBS News",
             "Reuters",
@@ -667,11 +667,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 140,
-      "posts": 156,
+      "stories": 136,
+      "posts": 152,
       "confirmed": 12,
       "disputed": 0,
-      "newStories": 9,
+      "newStories": 7,
       "busiestPlace": "Elections and polls",
       "top": [
         {
@@ -721,21 +721,6 @@
           "lastSeen": "2026-12-05T01:18:06.000Z"
         },
         {
-          "headline": "Man charged under new hate crime law in attack on Muslim woman in Edmonton | Globalnews.ca",
-          "url": "https://bsky.app/profile/globalnews.ca/post/3n3utjne3jk2k",
-          "page": "https://inthelooplive.com/story/765b8pji/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Global News",
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 2,
-          "place": "Alberta",
-          "firstSeen": "2026-12-04T18:10:02.000Z",
-          "lastSeen": "2026-12-04T22:26:48.470Z"
-        },
-        {
           "headline": "Quebec auditor raises concerns over system of enrolment to family doctor groups",
           "url": "https://www.winnipegfreepress.com/arts-and-life/life/health/2026/12/04/quebec-auditor-raises-concerns-over-system-of-enrolment-to-family-doctor-groups",
           "page": "https://inthelooplive.com/story/8l5q1ibn/",
@@ -749,6 +734,21 @@
           "place": "Quebec",
           "firstSeen": "2026-12-04T20:57:00.000Z",
           "lastSeen": "2026-12-04T20:57:50.000Z"
+        },
+        {
+          "headline": "Man charged under new hate crime law in attack on Muslim woman in Edmonton | Globalnews.ca",
+          "url": "https://bsky.app/profile/globalnews.ca/post/3n3utjne3jk2k",
+          "page": "https://inthelooplive.com/story/765b8pji/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Global News",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "Alberta",
+          "firstSeen": "2026-12-04T18:10:02.000Z",
+          "lastSeen": "2026-12-04T22:26:48.470Z"
         },
         {
           "headline": "Alberta NDP files lawsuit asking court to reject controversial new electoral map.",
