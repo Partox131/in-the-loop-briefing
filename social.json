@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T09:22:31.471Z",
+  "generatedAt": "2026-12-05T09:38:04.337Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 505,
-      "posts": 829,
-      "confirmed": 44,
+      "stories": 502,
+      "posts": 834,
+      "confirmed": 42,
       "disputed": 0,
-      "newStories": 49,
+      "newStories": 54,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -73,6 +73,25 @@
           "lastSeen": "2026-12-05T00:53:32.000Z"
         },
         {
+          "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
+          "url": "https://bsky.app/profile/reuters.com/post/3n3val337kn27",
+          "page": "https://inthelooplive.com/story/nlapsl96/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "Al Jazeera",
+            "Arab News",
+            "Middle East Eye",
+            "TASS",
+            "Anadolu Agency"
+          ],
+          "outletCount": 7,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-04T11:07:35.000Z",
+          "lastSeen": "2026-12-05T09:20:22.000Z"
+        },
+        {
           "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
           "url": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269",
           "page": "https://inthelooplive.com/story/ravw193n/",
@@ -86,29 +105,10 @@
             "Anadolu Agency",
             "Euronews"
           ],
-          "outletCount": 8,
+          "outletCount": 7,
           "place": "West Bank",
-          "firstSeen": "2026-12-04T09:37:26.000Z",
+          "firstSeen": "2026-12-04T10:31:15.000Z",
           "lastSeen": "2026-12-04T22:26:01.000Z"
-        },
-        {
-          "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
-          "url": "https://bsky.app/profile/reuters.com/post/3n3val337kn27",
-          "page": "https://inthelooplive.com/story/nlapsl96/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Reuters",
-            "Al Jazeera",
-            "Middle East Eye",
-            "Arab News",
-            "TASS",
-            "Anadolu Agency"
-          ],
-          "outletCount": 6,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-04T23:04:50.000Z",
-          "lastSeen": "2026-12-05T05:34:17.000Z"
         },
         {
           "headline": "Rezaei: Strait of Hormuz to remain closed until Iran's conditions are fully met.",
@@ -175,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 352,
+      "stories": 350,
       "posts": 507,
-      "confirmed": 29,
-      "disputed": 0,
-      "newStories": 46,
+      "confirmed": 30,
+      "disputed": 1,
+      "newStories": 47,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -211,11 +211,13 @@
             "TASS",
             "Militarnyi",
             "Kyiv Post",
+            "Ukrainska Pravda",
+            "Meduza",
             "OSINT Live"
           ],
-          "outletCount": 4,
+          "outletCount": 6,
           "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-04T09:24:48.000Z",
+          "firstSeen": "2026-12-04T11:38:00.000Z",
           "lastSeen": "2026-12-04T17:10:25.000Z"
         },
         {
@@ -465,32 +467,13 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 330,
-      "posts": 564,
-      "confirmed": 37,
+      "stories": 336,
+      "posts": 565,
+      "confirmed": 38,
       "disputed": 0,
-      "newStories": 19,
+      "newStories": 25,
       "busiestPlace": "Congress",
       "top": [
-        {
-          "headline": "Trump names Mike Waltz as White House press secretary",
-          "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
-          "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CBS News",
-            "Reuters",
-            "NBC News",
-            "Al Jazeera",
-            "France 24",
-            "Politico"
-          ],
-          "outletCount": 30,
-          "place": "White House",
-          "firstSeen": "2026-12-05T04:23:42.000Z",
-          "lastSeen": "2026-12-05T07:32:00.000Z"
-        },
         {
           "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
@@ -511,6 +494,25 @@
           "lastSeen": "2026-12-05T01:49:53.000Z"
         },
         {
+          "headline": "Trump Names UN Envoy Waltz as White House Press Secretary",
+          "url": "https://bsky.app/profile/bloomberg.com/post/3n3vym2xhbq26",
+          "page": "https://inthelooplive.com/?segment=us&alert=7v5401u6&topic=midterms",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Bloomberg",
+            "Reuters",
+            "NBC News",
+            "Al Jazeera",
+            "France 24",
+            "Politico"
+          ],
+          "outletCount": 24,
+          "place": "Midterm results",
+          "firstSeen": "2026-12-05T04:23:42.000Z",
+          "lastSeen": "2026-12-05T09:30:18.000Z"
+        },
+        {
           "headline": "Ex-Trump adviser John Bolton jailed for mishandling classified material.",
           "url": "https://gulfnews.com/world/americas/ex-trump-adviser-john-bolton-jailed-for-mishandling-classified-material-1.500771933",
           "page": "https://inthelooplive.com/story/lfyhvjo9/",
@@ -518,8 +520,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Gulf News",
-            "The Hill",
             "CGTN",
+            "The Hill",
             "Japan Today",
             "Press TV",
             "Guardian"
@@ -628,12 +630,12 @@
       "breaking": [],
       "hot": [
         {
-          "headline": "Trump names Mike Waltz as White House press secretary",
-          "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
+          "headline": "Trump Names UN Envoy Waltz as White House Press Secretary",
+          "url": "https://bsky.app/profile/bloomberg.com/post/3n3vym2xhbq26",
           "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "outlets": 26,
+          "outlets": 22,
           "names": [
-            "CBS News",
+            "Bloomberg",
             "Reuters",
             "NBC News"
           ],
@@ -647,8 +649,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 137,
-      "posts": 153,
+      "stories": 135,
+      "posts": 152,
       "confirmed": 10,
       "disputed": 0,
       "newStories": 7,
