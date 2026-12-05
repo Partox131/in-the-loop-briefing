@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T01:34:40.415Z",
+  "generatedAt": "2026-12-05T01:50:15.723Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 516,
-      "posts": 837,
-      "confirmed": 45,
+      "stories": 514,
+      "posts": 836,
+      "confirmed": 46,
       "disputed": 0,
-      "newStories": 91,
+      "newStories": 88,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -200,11 +200,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 376,
-      "posts": 553,
+      "stories": 372,
+      "posts": 550,
       "confirmed": 25,
       "disputed": 0,
-      "newStories": 50,
+      "newStories": 47,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -332,20 +332,20 @@
           "lastSeen": "2026-12-04T09:41:49.000Z"
         },
         {
-          "headline": "Ukraine war latest: Operation Whale 'eliminates' 16,000 Russian troops, Ukraine says",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n3ul4zxhwk2b",
-          "page": "https://inthelooplive.com/story/bbwzcvlq/",
+          "headline": "Blogging platform Medium suspends account that posted a ‘transcript’ of a fabricated conversation between Macron and Burnham discussing a blockade of Kaliningrad and Crimea — Medu…",
+          "url": "https://bsky.app/profile/meduza.io/post/3n3uyzcggpy22",
+          "page": "https://inthelooplive.com/story/jcf4syuy/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Kyiv Independent",
-            "OSINT Live",
-            "Liveuamap"
+            "Meduza",
+            "Arab News",
+            "Press TV"
           ],
           "outletCount": 3,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T09:09:48.000Z",
-          "lastSeen": "2026-12-04T19:57:50.000Z"
+          "place": "Black Sea and Crimea",
+          "firstSeen": "2026-12-04T05:01:01.280Z",
+          "lastSeen": "2026-12-05T00:05:02.086Z"
         }
       ],
       "breaking": [],
@@ -497,16 +497,16 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 358,
-      "posts": 551,
-      "confirmed": 37,
+      "stories": 356,
+      "posts": 550,
+      "confirmed": 36,
       "disputed": 0,
-      "newStories": 80,
+      "newStories": 77,
       "busiestPlace": "Congress",
       "top": [
         {
-          "headline": "Supreme Court clears way for Fort Hood killer's firing squad execution",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3uyrlxn4g2l",
+          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
@@ -660,9 +660,9 @@
       "breaking": [],
       "hot": [
         {
-          "headline": "Supreme Court clears way for Fort Hood killer's firing squad execution",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3uyrlxn4g2l",
-          "outlets": 21,
+          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
+          "outlets": 14,
           "names": [
             "USA Today",
             "Reuters",
@@ -672,13 +672,13 @@
           "firstSeen": "2026-12-04T11:01:29.000Z"
         },
         {
-          "headline": "Person shot by ICE officer in Texas amid scrutiny of immigration enforcement",
-          "url": "https://bsky.app/profile/theguardian.com/post/3n3uzrcc3kc2n",
-          "outlets": 4,
+          "headline": "Man in critical condition after shooting by ICE officer in San Antonio",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3v6igv7qe2p",
+          "outlets": 5,
           "names": [
+            "Washington Post",
             "Guardian",
-            "CNN",
-            "The Hill"
+            "CNN"
           ],
           "place": "Immigration enforcement",
           "firstSeen": "2026-12-04T22:35:53.000Z"
@@ -702,11 +702,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 148,
-      "posts": 162,
+      "stories": 147,
+      "posts": 161,
       "confirmed": 9,
       "disputed": 0,
-      "newStories": 57,
+      "newStories": 53,
       "busiestPlace": "Elections and polls",
       "top": [
         {
