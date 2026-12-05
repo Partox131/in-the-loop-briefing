@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T03:39:00.156Z",
+  "generatedAt": "2026-12-05T03:54:31.279Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 511,
-      "posts": 841,
+      "stories": 512,
+      "posts": 840,
       "confirmed": 46,
       "disputed": 0,
-      "newStories": 67,
+      "newStories": 66,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -27,12 +27,12 @@
             "NBC News",
             "New York Times",
             "New York Post",
-            "Korea Times"
+            "Khaleej Times"
           ],
           "outletCount": 33,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T22:59:08.000Z",
-          "lastSeen": "2026-12-05T02:17:03.000Z"
+          "lastSeen": "2026-12-05T03:22:55.000Z"
         },
         {
           "headline": "Tanker carrying out ship-to-ship transfer of crude explodes in Hormuz, IRGC says",
@@ -92,25 +92,6 @@
           "lastSeen": "2026-12-04T22:26:01.000Z"
         },
         {
-          "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
-          "url": "https://bsky.app/profile/reuters.com/post/3n3val337kn27",
-          "page": "https://inthelooplive.com/story/nlapsl96/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Reuters",
-            "Al Jazeera",
-            "Middle East Eye",
-            "TASS",
-            "Anadolu Agency",
-            "Arab News"
-          ],
-          "outletCount": 8,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-04T03:41:46.000Z",
-          "lastSeen": "2026-12-05T03:20:20.000Z"
-        },
-        {
           "headline": "❗️ Iranian delegation arrives in Beirut amid political tensions over Dahr al-Baydar case.",
           "url": "https://t.me/thecradlemedia/71968",
           "page": null,
@@ -165,6 +146,24 @@
           "place": "Syria",
           "firstSeen": "2026-12-04T13:07:41.000Z",
           "lastSeen": "2026-12-04T17:37:57.000Z"
+        },
+        {
+          "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
+          "url": "https://bsky.app/profile/reuters.com/post/3n3val337kn27",
+          "page": "https://inthelooplive.com/story/nlapsl96/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Reuters",
+            "TASS",
+            "Middle East Eye",
+            "Arab News",
+            "WAM"
+          ],
+          "outletCount": 5,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-04T11:07:35.000Z",
+          "lastSeen": "2026-12-05T02:20:14.000Z"
         }
       ],
       "breaking": [],
@@ -188,9 +187,9 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 364,
-      "posts": 542,
-      "confirmed": 24,
+      "stories": 361,
+      "posts": 544,
+      "confirmed": 25,
       "disputed": 0,
       "newStories": 25,
       "busiestPlace": "Ukraine–Russia war",
@@ -345,8 +344,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 54,
-      "posts": 69,
+      "stories": 53,
+      "posts": 68,
       "confirmed": 4,
       "disputed": 0,
       "newStories": 12,
@@ -486,10 +485,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 359,
-      "posts": 548,
+      "posts": 547,
       "confirmed": 35,
       "disputed": 0,
-      "newStories": 61,
+      "newStories": 58,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -506,7 +505,7 @@
             "Arab News",
             "Bloomberg"
           ],
-          "outletCount": 26,
+          "outletCount": 25,
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T08:31:29.000Z",
           "lastSeen": "2026-12-05T01:49:53.000Z"
@@ -519,16 +518,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "The Hill",
+            "Gulf News",
             "CGTN",
             "Japan Today",
             "Press TV",
-            "Guardian",
-            "South China Morning Post"
+            "Guardian"
           ],
-          "outletCount": 11,
+          "outletCount": 12,
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T13:32:06.000Z",
-          "lastSeen": "2026-12-05T01:26:52.000Z"
+          "lastSeen": "2026-12-05T03:03:42.000Z"
         },
         {
           "headline": "Federal judge allows Kennedy Center to close for 2-year renovation in win for Trump-controlled board",
@@ -569,25 +568,6 @@
           "lastSeen": "2026-12-04T20:58:04.000Z"
         },
         {
-          "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
-          "url": "https://bsky.app/profile/cnn.com/post/3n3vctymowz2j",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CNN",
-            "Japan Today",
-            "South China Morning Post",
-            "NBC News",
-            "The Hill",
-            "Guardian"
-          ],
-          "outletCount": 8,
-          "place": "Executive orders",
-          "firstSeen": "2026-12-04T19:15:17.000Z",
-          "lastSeen": "2026-12-05T03:18:28.000Z"
-        },
-        {
           "headline": "Man shot by ICE agent in San Antonio identified",
           "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
           "page": null,
@@ -605,6 +585,25 @@
           "place": "Immigration enforcement",
           "firstSeen": "2026-12-04T22:35:53.000Z",
           "lastSeen": "2026-12-05T02:54:32.529Z"
+        },
+        {
+          "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
+          "url": "https://bsky.app/profile/cnn.com/post/3n3vctymowz2j",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNN",
+            "NBC News",
+            "Japan Today",
+            "South China Morning Post",
+            "The Hill",
+            "Guardian"
+          ],
+          "outletCount": 7,
+          "place": "Executive orders",
+          "firstSeen": "2026-12-04T22:40:33.000Z",
+          "lastSeen": "2026-12-05T03:22:06.000Z"
         },
         {
           "headline": "Aided by A.I., China Is Said to Have Hacked Several U.S.",
@@ -648,6 +647,18 @@
       "breaking": [],
       "hot": [
         {
+          "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
+          "url": "https://bsky.app/profile/cnn.com/post/3n3vctymowz2j",
+          "outlets": 7,
+          "names": [
+            "CNN",
+            "NBC News",
+            "Japan Today"
+          ],
+          "place": "Executive orders",
+          "firstSeen": "2026-12-04T22:40:33.000Z"
+        },
+        {
           "headline": "Man shot by ICE agent in San Antonio identified",
           "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
           "outlets": 7,
@@ -658,30 +669,6 @@
           ],
           "place": "Immigration enforcement",
           "firstSeen": "2026-12-04T22:35:53.000Z"
-        },
-        {
-          "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
-          "url": "https://bsky.app/profile/cnn.com/post/3n3vctymowz2j",
-          "outlets": 7,
-          "names": [
-            "CNN",
-            "Japan Today",
-            "South China Morning Post"
-          ],
-          "place": "Executive orders",
-          "firstSeen": "2026-12-04T19:15:17.000Z"
-        },
-        {
-          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
-          "outlets": 6,
-          "names": [
-            "USA Today",
-            "Reuters",
-            "Associated Press"
-          ],
-          "place": "Supreme Court",
-          "firstSeen": "2026-12-04T08:31:29.000Z"
         }
       ]
     },
@@ -694,7 +681,7 @@
       "posts": 159,
       "confirmed": 13,
       "disputed": 0,
-      "newStories": 29,
+      "newStories": 25,
       "busiestPlace": "Elections and polls",
       "top": [
         {
