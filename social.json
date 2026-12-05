@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T14:59:55.940Z",
+  "generatedAt": "2026-12-05T15:15:31.532Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 467,
-      "posts": 795,
-      "confirmed": 32,
+      "stories": 457,
+      "posts": 792,
+      "confirmed": 34,
       "disputed": 0,
-      "newStories": 160,
+      "newStories": 159,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -92,25 +92,6 @@
           "lastSeen": "2026-12-05T12:08:01.000Z"
         },
         {
-          "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
-          "url": "https://t.me/presstv/217426",
-          "page": "https://inthelooplive.com/story/d4jz2s8g/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Press TV",
-            "Al Jazeera",
-            "Daily Sabah",
-            "Clash Report",
-            "OSINT Live",
-            "WarFront Witness"
-          ],
-          "outletCount": 6,
-          "place": "Syria",
-          "firstSeen": "2026-12-04T15:01:27.000Z",
-          "lastSeen": "2026-12-04T19:47:01.000Z"
-        },
-        {
           "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
           "url": "https://bsky.app/profile/reuters.com/post/3n3val337kn27",
           "page": "https://inthelooplive.com/story/2v9h58zz/",
@@ -126,7 +107,7 @@
           "outletCount": 5,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-04T23:04:50.000Z",
-          "lastSeen": "2026-12-05T12:09:40.000Z"
+          "lastSeen": "2026-12-05T09:20:22.000Z"
         },
         {
           "headline": "Qatari emir, US president discuss regional tensions, maritime navigation, Gaza in call.",
@@ -147,21 +128,39 @@
           "lastSeen": "2026-12-05T00:01:06.000Z"
         },
         {
-          "headline": "Qatar cites billions in losses over Hormuz crisis at Doha Forum",
-          "url": "https://bsky.app/profile/euronews.com/post/3n3wejl3mhv2z",
-          "page": "https://inthelooplive.com/story/5ryo9tcb/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
+          "url": "https://t.me/presstv/217426",
+          "page": "https://inthelooplive.com/story/d4jz2s8g/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "Euronews",
+            "Press TV",
             "Al Jazeera",
-            "Anadolu Agency",
-            "Geopolitics Prime"
+            "WarfareAnalysis",
+            "Clash Report",
+            "OSINT Live"
+          ],
+          "outletCount": 5,
+          "place": "Syria",
+          "firstSeen": "2026-12-04T15:38:59.000Z",
+          "lastSeen": "2026-12-04T19:47:01.000Z"
+        },
+        {
+          "headline": "💬 Hezbollah chief warns of danger of West-backed ‘Greater Israel’ project.",
+          "url": "https://t.me/Irna_en/42937",
+          "page": "https://inthelooplive.com/story/ril9dvej/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "IRNA",
+            "Mehr News",
+            "Press TV",
+            "Resistance Trench"
           ],
           "outletCount": 4,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T16:22:14.000Z",
-          "lastSeen": "2026-12-05T13:03:33.000Z"
+          "place": "Lebanon",
+          "firstSeen": "2026-12-05T12:22:20.000Z",
+          "lastSeen": "2026-12-05T14:49:43.000Z"
         }
       ],
       "breaking": [],
@@ -172,11 +171,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 311,
-      "posts": 441,
-      "confirmed": 22,
+      "stories": 312,
+      "posts": 445,
+      "confirmed": 23,
       "disputed": 1,
-      "newStories": 98,
+      "newStories": 102,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -197,38 +196,38 @@
           "lastSeen": "2026-12-05T10:24:18.323Z"
         },
         {
-          "headline": "A Russian drone struck people gathered near a Christmas tree on Artists Square in Zaporizhzhia on Dec.",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n3wcasmbjc2f",
+          "headline": "Estonian foreign minister says Russian strike on people near Zaporizhzhia Christmas tree is absolutely horrific.",
+          "url": "https://www.pravda.com.ua/eng/news/2026/12/05/8066210/",
           "page": "https://inthelooplive.com/story/sb26qcts/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "Kyiv Independent",
+            "Ukrainska Pravda",
             "OSINT Live",
             "Clash Report",
             "Liveuamap"
           ],
           "outletCount": 4,
           "place": "Front line",
-          "firstSeen": "2026-12-05T12:22:57.858Z",
-          "lastSeen": "2026-12-05T13:30:37.000Z"
+          "firstSeen": "2026-12-05T12:29:20.000Z",
+          "lastSeen": "2026-12-05T14:13:00.000Z"
         },
         {
-          "headline": "Four people were killed in a major Russian overnight and morning aerial assault hitting Kyiv and Kaniv, Zelensky said.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n3w3tal7bc2p",
-          "page": "https://inthelooplive.com/story/oog8jn7d/",
-          "status": "disputed",
-          "statusWords": "disputed",
+          "headline": "Moscow will ‘never’ accept Ukrainian NATO membership, says Russia’s Lavrov",
+          "url": "https://bsky.app/profile/politico.eu/post/3n3wlia6ejn2e",
+          "page": "https://inthelooplive.com/story/5kjbljt7/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Kyiv Post",
-            "The Moscow Times",
-            "Ukrinform",
-            "Ukrainska Pravda"
+            "POLITICO Europe",
+            "Doha News",
+            "TASS",
+            "Clash Report"
           ],
           "outletCount": 4,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-05T08:18:00.000Z",
-          "lastSeen": "2026-12-05T12:37:51.000Z"
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-05T12:45:35.000Z",
+          "lastSeen": "2026-12-05T15:08:10.192Z"
         },
         {
           "headline": "Air Assault Forces Used Underwater Bridges for the First Time During Operation Whale.",
@@ -323,7 +322,7 @@
       "posts": 57,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 7,
+      "newStories": 8,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -456,11 +455,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 289,
-      "posts": 494,
-      "confirmed": 36,
+      "stories": 281,
+      "posts": 484,
+      "confirmed": 34,
       "disputed": 0,
-      "newStories": 40,
+      "newStories": 41,
       "busiestPlace": "White House",
       "top": [
         {
@@ -531,8 +530,8 @@
             "Washington Post",
             "NBC News",
             "CNA",
-            "CNN",
-            "USA Today"
+            "USA Today",
+            "CNN"
           ],
           "outletCount": 11,
           "place": "Rulings on the administration",
@@ -640,9 +639,9 @@
       "label": "Canadian politics",
       "stories": 127,
       "posts": 147,
-      "confirmed": 14,
+      "confirmed": 15,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 17,
       "busiestPlace": "Elections and polls",
       "top": [
         {
