@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T04:28:10.428Z",
+  "generatedAt": "2026-12-05T04:43:31.797Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,31 +8,31 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 512,
-      "posts": 842,
-      "confirmed": 46,
+      "stories": 511,
+      "posts": 838,
+      "confirmed": 45,
       "disputed": 0,
-      "newStories": 64,
+      "newStories": 61,
       "busiestPlace": "Lebanon",
       "top": [
         {
-          "headline": "A U.S. F-16 fighter jet went down near the Strait of Hormuz and the pilot was rescued by an American drone boat.",
-          "url": "https://bsky.app/profile/wsj.com/post/3n3uvh3o6zc27",
-          "page": null,
+          "headline": "Trump Says US Pilot OK After F-16 Crashes Near Strait of Hormuz",
+          "url": "https://bsky.app/profile/bloomberg.com/post/3n3vhtrrmh52c",
+          "page": "https://inthelooplive.com/story/mamcv9th/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Bloomberg",
             "Wall Street Journal",
             "Associated Press",
             "NBC News",
             "New York Times",
-            "New York Post",
-            "Khaleej Times"
+            "New York Post"
           ],
-          "outletCount": 33,
+          "outletCount": 34,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T22:59:08.000Z",
-          "lastSeen": "2026-12-05T03:22:55.000Z"
+          "lastSeen": "2026-12-05T04:30:23.000Z"
         },
         {
           "headline": "Tanker carrying out ship-to-ship transfer of crude explodes in Hormuz, IRGC says",
@@ -86,9 +86,9 @@
             "Anadolu Agency",
             "Euronews"
           ],
-          "outletCount": 10,
+          "outletCount": 9,
           "place": "West Bank",
-          "firstSeen": "2026-12-04T04:36:06.000Z",
+          "firstSeen": "2026-12-04T08:46:03.709Z",
           "lastSeen": "2026-12-04T22:26:01.000Z"
         },
         {
@@ -169,8 +169,8 @@
       "breaking": [],
       "hot": [
         {
-          "headline": "A U.S. F-16 fighter jet went down near the Strait of Hormuz and the pilot was rescued by an American drone boat.",
-          "url": "https://bsky.app/profile/wsj.com/post/3n3uvh3o6zc27",
+          "headline": "Trump Says US Pilot OK After F-16 Crashes Near Strait of Hormuz",
+          "url": "https://bsky.app/profile/bloomberg.com/post/3n3vhtrrmh52c",
           "outlets": 17,
           "names": [
             "Wall Street Journal",
@@ -187,11 +187,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 363,
-      "posts": 547,
-      "confirmed": 25,
+      "stories": 361,
+      "posts": 544,
+      "confirmed": 24,
       "disputed": 0,
-      "newStories": 25,
+      "newStories": 23,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -344,11 +344,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 53,
-      "posts": 68,
-      "confirmed": 4,
+      "stories": 52,
+      "posts": 69,
+      "confirmed": 5,
       "disputed": 0,
-      "newStories": 13,
+      "newStories": 12,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -367,6 +367,22 @@
           "place": "Taiwan",
           "firstSeen": "2026-12-04T16:47:02.000Z",
           "lastSeen": "2026-12-04T22:43:00.000Z"
+        },
+        {
+          "headline": "Trump again floats Kim meeting.",
+          "url": "https://www.koreaherald.com/article/10960051",
+          "page": "https://inthelooplive.com/story/p3ocp9cz/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Korea Herald",
+            "Korea Times",
+            "The Diplomat"
+          ],
+          "outletCount": 3,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-04T16:47:02.000Z",
+          "lastSeen": "2026-12-05T04:26:34.000Z"
         },
         {
           "headline": "China’s revised military glossary gives troops language to prepare for new-era warfare.",
@@ -459,21 +475,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T20:58:34.000Z",
           "lastSeen": "2026-12-05T01:13:07.000Z"
-        },
-        {
-          "headline": "Taiwan Votes: Reading the 2026 Taiwan Local Elections",
-          "url": "https://bsky.app/profile/csis.org/post/3n3uhyigx6m25",
-          "page": "https://inthelooplive.com/story/ozf6l1xz/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CSIS",
-            "The Diplomat"
-          ],
-          "outletCount": 2,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-04T17:25:01.404Z",
-          "lastSeen": "2026-12-04T19:00:21.615Z"
         }
       ],
       "breaking": [],
@@ -484,11 +485,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 359,
-      "posts": 547,
-      "confirmed": 35,
+      "stories": 356,
+      "posts": 553,
+      "confirmed": 36,
       "disputed": 0,
-      "newStories": 49,
+      "newStories": 39,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -503,7 +504,7 @@
             "Associated Press",
             "Arab News",
             "NBC News",
-            "Bloomberg"
+            "CNA"
           ],
           "outletCount": 25,
           "place": "Supreme Court",
@@ -538,8 +539,8 @@
           "outlets": [
             "Associated Press",
             "USA Today",
-            "Washington Post",
             "CNN",
+            "Washington Post",
             "NBC News",
             "CNA"
           ],
@@ -558,14 +559,33 @@
             "Associated Press",
             "NBC News",
             "Japan Today",
+            "CNN",
             "Washington Examiner",
-            "PBS",
-            "CNN"
+            "PBS"
           ],
           "outletCount": 9,
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T06:41:36.000Z",
           "lastSeen": "2026-12-04T20:58:04.000Z"
+        },
+        {
+          "headline": "Trump names Mike Waltz as White House press secretary",
+          "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CBS News",
+            "Politico",
+            "New York Post",
+            "Khaleej Times",
+            "Washington Examiner",
+            "Rerum Novarum"
+          ],
+          "outletCount": 8,
+          "place": "White House",
+          "firstSeen": "2026-12-05T02:16:10.000Z",
+          "lastSeen": "2026-12-05T04:42:59.861Z"
         },
         {
           "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
@@ -623,25 +643,6 @@
           "place": "Justice Department and FBI",
           "firstSeen": "2026-12-04T20:38:37.000Z",
           "lastSeen": "2026-12-05T01:02:03.000Z"
-        },
-        {
-          "headline": "Trump Fumes Over Whether He Really Has to Sign Epstein Files Bill",
-          "url": "https://bsky.app/profile/newrepublic.com/post/3n3u64tjyl22s",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The New Republic",
-            "Guardian",
-            "Washington Examiner",
-            "Washington Post",
-            "The Hill",
-            "The Cradle"
-          ],
-          "outletCount": 7,
-          "place": "Congress",
-          "firstSeen": "2026-12-04T14:32:42.000Z",
-          "lastSeen": "2026-12-04T21:31:20.000Z"
         }
       ],
       "breaking": [],
@@ -649,7 +650,7 @@
         {
           "headline": "President Donald Trump has signed an executive order renaming a national forest in California after actor John Wayne.",
           "url": "https://bsky.app/profile/cnn.com/post/3n3vctymowz2j",
-          "outlets": 8,
+          "outlets": 7,
           "names": [
             "CNN",
             "Washington Examiner",
@@ -659,9 +660,21 @@
           "firstSeen": "2026-12-04T22:40:33.000Z"
         },
         {
+          "headline": "Trump names Mike Waltz as White House press secretary",
+          "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
+          "outlets": 6,
+          "names": [
+            "CBS News",
+            "Politico",
+            "New York Post"
+          ],
+          "place": "White House",
+          "firstSeen": "2026-12-05T02:16:10.000Z"
+        },
+        {
           "headline": "Man shot by ICE agent in San Antonio identified",
           "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
-          "outlets": 7,
+          "outlets": 6,
           "names": [
             "NPR",
             "Washington Post",
@@ -677,11 +690,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 140,
-      "posts": 158,
+      "stories": 138,
+      "posts": 156,
       "confirmed": 13,
       "disputed": 0,
-      "newStories": 21,
+      "newStories": 19,
       "busiestPlace": "Elections and polls",
       "top": [
         {
