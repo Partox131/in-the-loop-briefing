@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T14:44:17.331Z",
+  "generatedAt": "2026-12-05T14:59:55.940Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 466,
-      "posts": 789,
-      "confirmed": 34,
+      "stories": 467,
+      "posts": 795,
+      "confirmed": 32,
       "disputed": 0,
-      "newStories": 157,
+      "newStories": 160,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -27,23 +27,23 @@
             "Associated Press",
             "New York Times",
             "Bloomberg",
-            "The War Zone"
+            "France 24"
           ],
-          "outletCount": 35,
+          "outletCount": 36,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T22:59:08.000Z",
-          "lastSeen": "2026-12-05T07:20:10.000Z"
+          "lastSeen": "2026-12-05T14:34:00.000Z"
         },
         {
-          "headline": "US F-16 jet ‘struck by a missile fired by another US jet,’ Iran’s top military command claims.",
-          "url": "https://www.middleeastmonitor.com/20261205-us-f-16-jet-struck-by-a-missile-fired-by-another-us-jet-irans-top-military-command-claims/",
+          "headline": "Iran says ‘desperate, exhausted’ US military shot down own F-16 warplane.",
+          "url": "https://t.me/presstv/217531",
           "page": "https://inthelooplive.com/story/ic7kzv1l/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
+            "Press TV",
             "Middle East Monitor",
             "The Cradle",
-            "Press TV",
             "IRNA",
             "Mehr News",
             "Anadolu Agency"
@@ -51,7 +51,7 @@
           "outletCount": 14,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-05T07:01:59.000Z",
-          "lastSeen": "2026-12-05T12:16:03.000Z"
+          "lastSeen": "2026-12-05T14:32:01.000Z"
         },
         {
           "headline": "US destroys another Iranian sea drone attempting to lay mines.",
@@ -147,70 +147,38 @@
           "lastSeen": "2026-12-05T00:01:06.000Z"
         },
         {
-          "headline": "▶️ Iran's security chief, Major General Mohsen Rezaei, says Tehran has become more than ever an anchor of diplomacy despite a military and economic war, referring to the hosting o…",
-          "url": "https://t.me/presstv/217494",
-          "page": "https://inthelooplive.com/story/z9eyx9gf/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
+          "headline": "Qatar cites billions in losses over Hormuz crisis at Doha Forum",
+          "url": "https://bsky.app/profile/euronews.com/post/3n3wejl3mhv2z",
+          "page": "https://inthelooplive.com/story/5ryo9tcb/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Press TV",
-            "IRNA",
-            "Mehr News",
+            "Euronews",
+            "Al Jazeera",
+            "Anadolu Agency",
             "Geopolitics Prime"
           ],
           "outletCount": 4,
-          "place": "War in Iran",
-          "firstSeen": "2026-12-05T05:03:41.000Z",
-          "lastSeen": "2026-12-05T09:01:50.000Z"
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T16:22:14.000Z",
+          "lastSeen": "2026-12-05T13:03:33.000Z"
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "Yemen's Houthis attack Saudi Arabia's Red Sea port as coalition bombs Sanaa",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n3wed7udfu2z",
-          "page": "https://inthelooplive.com/story/blv1p8lb/",
-          "outlets": 3,
-          "names": [
-            "Middle East Eye",
-            "The New Arab"
-          ],
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-05T08:46:32.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "eastern-europe",
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 299,
-      "posts": 436,
-      "confirmed": 25,
+      "stories": 311,
+      "posts": 441,
+      "confirmed": 22,
       "disputed": 1,
-      "newStories": 89,
+      "newStories": 98,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
-        {
-          "headline": "A Russian drone struck people gathered near a Christmas tree on Artists Square in Zaporizhzhia on Dec.",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n3wcasmbjc2f",
-          "page": "https://inthelooplive.com/story/sb26qcts/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Independent",
-            "Ukrainska Pravda",
-            "Kyiv Post",
-            "Ukrinform",
-            "OSINT Live",
-            "Clash Report"
-          ],
-          "outletCount": 7,
-          "place": "Front line",
-          "firstSeen": "2026-12-05T12:03:00.000Z",
-          "lastSeen": "2026-12-05T13:30:37.000Z"
-        },
         {
           "headline": "Ukraine, the US, the EU, NATO, and five major European nations declared on Dec.",
           "url": "https://bsky.app/profile/kyivpost.com/post/3n3w3mmvel22p",
@@ -219,14 +187,31 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Kyiv Post",
-            "Ukrainska Pravda",
             "Ukrinform",
+            "Ukrainska Pravda",
             "OSINT Live"
           ],
           "outletCount": 4,
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T22:58:00.000Z",
           "lastSeen": "2026-12-05T10:24:18.323Z"
+        },
+        {
+          "headline": "A Russian drone struck people gathered near a Christmas tree on Artists Square in Zaporizhzhia on Dec.",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n3wcasmbjc2f",
+          "page": "https://inthelooplive.com/story/sb26qcts/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Kyiv Independent",
+            "OSINT Live",
+            "Clash Report",
+            "Liveuamap"
+          ],
+          "outletCount": 4,
+          "place": "Front line",
+          "firstSeen": "2026-12-05T12:22:57.858Z",
+          "lastSeen": "2026-12-05T13:30:37.000Z"
         },
         {
           "headline": "Four people were killed in a major Russian overnight and morning aerial assault hitting Kyiv and Kaniv, Zelensky said.",
@@ -334,11 +319,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 45,
-      "posts": 56,
+      "stories": 46,
+      "posts": 57,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 6,
+      "newStories": 7,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -471,9 +456,9 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 295,
-      "posts": 503,
-      "confirmed": 35,
+      "stories": 289,
+      "posts": 494,
+      "confirmed": 36,
       "disputed": 0,
       "newStories": 40,
       "busiestPlace": "White House",
@@ -486,16 +471,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "CNN",
+            "USA Today",
             "Law Dork",
             "France 24",
             "New York Times",
-            "Arab News",
-            "Reuters"
+            "Arab News"
           ],
-          "outletCount": 25,
+          "outletCount": 26,
           "place": "Supreme Court",
-          "firstSeen": "2026-12-04T17:00:00.000Z",
-          "lastSeen": "2026-12-05T13:15:03.659Z"
+          "firstSeen": "2026-12-04T19:20:44.317Z",
+          "lastSeen": "2026-12-05T14:32:08.000Z"
         },
         {
           "headline": "Trump announces Mike Waltz as next White House press secretary",
@@ -546,8 +531,8 @@
             "Washington Post",
             "NBC News",
             "CNA",
-            "USA Today",
-            "CNN"
+            "CNN",
+            "USA Today"
           ],
           "outletCount": 11,
           "place": "Rulings on the administration",
