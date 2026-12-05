@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T14:28:50.622Z",
+  "generatedAt": "2026-12-05T14:44:17.331Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 473,
-      "posts": 791,
-      "confirmed": 35,
+      "stories": 466,
+      "posts": 789,
+      "confirmed": 34,
       "disputed": 0,
-      "newStories": 161,
+      "newStories": 157,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -92,9 +92,28 @@
           "lastSeen": "2026-12-05T12:08:01.000Z"
         },
         {
+          "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
+          "url": "https://t.me/presstv/217426",
+          "page": "https://inthelooplive.com/story/d4jz2s8g/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Press TV",
+            "Al Jazeera",
+            "Daily Sabah",
+            "Clash Report",
+            "OSINT Live",
+            "WarFront Witness"
+          ],
+          "outletCount": 6,
+          "place": "Syria",
+          "firstSeen": "2026-12-04T15:01:27.000Z",
+          "lastSeen": "2026-12-04T19:47:01.000Z"
+        },
+        {
           "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
           "url": "https://bsky.app/profile/reuters.com/post/3n3val337kn27",
-          "page": "https://inthelooplive.com/story/nlapsl96/",
+          "page": "https://inthelooplive.com/story/2v9h58zz/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -126,24 +145,6 @@
           "place": "Gaza",
           "firstSeen": "2026-12-04T20:46:41.000Z",
           "lastSeen": "2026-12-05T00:01:06.000Z"
-        },
-        {
-          "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
-          "url": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269",
-          "page": "https://inthelooplive.com/story/ravw193n/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Arab News",
-            "The New Arab",
-            "South China Morning Post",
-            "Al-Monitor",
-            "Geopolitics Prime"
-          ],
-          "outletCount": 5,
-          "place": "West Bank",
-          "firstSeen": "2026-12-04T14:30:37.000Z",
-          "lastSeen": "2026-12-04T22:26:01.000Z"
         },
         {
           "headline": "▶️ Iran's security chief, Major General Mohsen Rezaei, says Tehran has become more than ever an anchor of diplomacy despite a military and economic war, referring to the hosting o…",
@@ -184,11 +185,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 304,
-      "posts": 439,
-      "confirmed": 24,
+      "stories": 299,
+      "posts": 436,
+      "confirmed": 25,
       "disputed": 1,
-      "newStories": 88,
+      "newStories": 89,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -243,6 +244,22 @@
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-05T08:18:00.000Z",
           "lastSeen": "2026-12-05T12:37:51.000Z"
+        },
+        {
+          "headline": "Air Assault Forces Used Underwater Bridges for the First Time During Operation Whale.",
+          "url": "https://militarnyi.com/en/news/air-assault-forces-underwater-bridges-operation-whale/?utm_source=rss&utm_medium=rss&utm_campaign=air-assault-forces-underwater-bridges-operation-whale",
+          "page": "https://inthelooplive.com/story/bbwzcvlq/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Militarnyi",
+            "Ukrainska Pravda",
+            "Kyiv Independent"
+          ],
+          "outletCount": 3,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T15:31:07.000Z",
+          "lastSeen": "2026-12-05T14:17:20.000Z"
         },
         {
           "headline": "Why has MI6 chief issued warnings about Russian AI cyber-attacks?.",
@@ -307,22 +324,6 @@
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-04T16:32:35.000Z",
           "lastSeen": "2026-12-04T21:26:00.000Z"
-        },
-        {
-          "headline": "A Russian jet-powered drone hit a private home in Merefa, Kharkiv region on Friday, killing two people and leaving two others with acute stress reactions.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n3vztecs322p",
-          "page": "https://inthelooplive.com/story/flfv6tp4/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "Ukrinform",
-            "Ukrainska Pravda"
-          ],
-          "outletCount": 3,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-05T06:30:00.000Z",
-          "lastSeen": "2026-12-05T09:52:16.724Z"
         }
       ],
       "breaking": [],
@@ -333,8 +334,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 46,
-      "posts": 57,
+      "stories": 45,
+      "posts": 56,
       "confirmed": 3,
       "disputed": 0,
       "newStories": 6,
@@ -448,18 +449,18 @@
           "lastSeen": "2026-12-04T18:48:52.004Z"
         },
         {
-          "headline": "In the meantime, there are Chinese (also Taiwanese for that matter) mines creating tremendous environmental impacts and displacement in Indonesia that he’ll never acknowledge",
-          "url": "https://bsky.app/profile/brianhioe.bsky.social/post/3n3v2ilevpk2w",
-          "page": "https://inthelooplive.com/?alert=l21ux47n&topic=taiwan",
+          "headline": "Chinese national charged with acting as unregistered foreign agent in US | The Jerusalem Post",
+          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n3wix5qosd2z",
+          "page": "https://inthelooplive.com/?alert=vlpg21e8&topic=us-china",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "New Bloom"
+            "Jerusalem Post"
           ],
           "outletCount": 1,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-05T00:31:29.037Z",
-          "lastSeen": "2026-12-05T00:31:29.037Z"
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-05T14:22:49.403Z",
+          "lastSeen": "2026-12-05T14:22:49.403Z"
         }
       ],
       "breaking": [],
@@ -470,11 +471,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 297,
-      "posts": 508,
+      "stories": 295,
+      "posts": 503,
       "confirmed": 35,
       "disputed": 0,
-      "newStories": 39,
+      "newStories": 40,
       "busiestPlace": "White House",
       "top": [
         {
@@ -544,8 +545,8 @@
             "Associated Press",
             "Washington Post",
             "NBC News",
-            "USA Today",
             "CNA",
+            "USA Today",
             "CNN"
           ],
           "outletCount": 11,
@@ -611,23 +612,23 @@
           "lastSeen": "2026-12-05T05:00:18.000Z"
         },
         {
-          "headline": "Trump Fumes Over Whether He Really Has to Sign Epstein Files Bill",
-          "url": "https://bsky.app/profile/newrepublic.com/post/3n3u64tjyl22s",
-          "page": "https://inthelooplive.com/story/mzz65hzz/",
+          "headline": "5 new details from Huang's closed-door House hearing.",
+          "url": "https://thehill.com/homenews/house/6261194-nvidia-ceo-jensen-huang-testimony/",
+          "page": "https://inthelooplive.com/?segment=us&alert=4fsj39ex&topic=oversight",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "The New Republic",
-            "Guardian",
-            "Washington Examiner",
-            "Washington Post",
             "The Hill",
-            "The Cradle"
+            "Sky News",
+            "Gulf News",
+            "Guardian",
+            "Clash Report",
+            "New York Post"
           ],
-          "outletCount": 7,
-          "place": "Congress",
-          "firstSeen": "2026-12-04T14:32:42.000Z",
-          "lastSeen": "2026-12-04T21:31:20.000Z"
+          "outletCount": 6,
+          "place": "Hearings and investigations",
+          "firstSeen": "2026-12-05T00:28:12.000Z",
+          "lastSeen": "2026-12-05T14:27:55.000Z"
         }
       ],
       "breaking": [],
@@ -652,11 +653,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 125,
-      "posts": 145,
+      "stories": 127,
+      "posts": 147,
       "confirmed": 14,
       "disputed": 0,
-      "newStories": 12,
+      "newStories": 14,
       "busiestPlace": "Elections and polls",
       "top": [
         {
