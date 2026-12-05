@@ -19,9 +19,9 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=c13a3e84cf';
-import { storyKey, storyMapUrl } from './story-links.js?v=c13a3e84cf';
-import { tagUrl } from './utm.js?v=c13a3e84cf';
+import { lengthFor, LIMITS } from './social-publish.js?v=e5663c2112';
+import { storyKey, storyMapUrl } from './story-links.js?v=e5663c2112';
+import { tagUrl } from './utm.js?v=e5663c2112';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -37,6 +37,7 @@ export const STORY_DEFAULTS = {
   maxPerDay: 3,        // videos in 24 hours
   gapMinutes: 120,     // at least this long between two
   minOutlets: 12,      // Who said it first: a story this many outlets carry
+  claimOutlets: 4,     // Claim → Confirmed: a story this many outlets carry
 };
 
 const int = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Math.round(Number(v)))) : d);
@@ -45,7 +46,7 @@ export function cleanStorySettings(o = {}) {
   const d = STORY_DEFAULTS;
   return {
     on: bool(o.on, d.on), claim: bool(o.claim, d.claim), first: bool(o.first, d.first), update: bool(o.update, d.update),
-    maxPerDay: int(o.maxPerDay, 0, 10, d.maxPerDay), gapMinutes: int(o.gapMinutes, 0, 720, d.gapMinutes), minOutlets: int(o.minOutlets, 3, 100, d.minOutlets),
+    maxPerDay: int(o.maxPerDay, 0, 10, d.maxPerDay), gapMinutes: int(o.gapMinutes, 0, 720, d.gapMinutes), minOutlets: int(o.minOutlets, 3, 100, d.minOutlets), claimOutlets: int(o.claimOutlets, 2, 100, d.claimOutlets),
   };
 }
 
@@ -102,9 +103,15 @@ export function span(ms) {
 }
 
 const ev = (s, kind) => (s.events || []).filter((e) => e.kind === kind);
-/** The first claim that isn't from Telegram, and the first independent report after it. */
+/**
+ * Words of a statement rather than a claim about something that happened ("Hezbollah chief
+ * announces campaign", "vows", "calls for"): nothing to confirm, so no Claim → Confirmed
+ * (first real video, 5 Dec 2026).
+ */
+export const STATEMENT = /\b(?:announc\w*|vows?|vowed|pledg\w*|calls? (?:for|on)|urg\w*|warns?|warned|threat\w*|condemn\w*|reject\w*|denies|denied|demands?|appeals?|promis\w*|speech|address(?:es)?|interview|statement)\b/i;
+/** The first claim that isn't from Telegram or a statement, and the first independent report after it. */
 function claimPair(s) {
-  const claim = ev(s, 'claim').find((e) => !fromTelegram(e) && e.text);
+  const claim = ev(s, 'claim').find((e) => !fromTelegram(e) && e.text && !STATEMENT.test(e.text));
   if (!claim) return null;
   const witness = ev(s, 'witness').find((e) => !fromTelegram(e) && e.text && Date.parse(e.at) > Date.parse(claim.at));
   return witness ? { claim, witness } : null;
@@ -134,8 +141,8 @@ export function pickStoryVideo(storylines, past, settings, now) {
     if (!st?.id || !st.headline) continue;
     if (fromTelegram({ url: st.url })) continue; // its headline is a Telegram post's words
     const firstEv = ev(st, 'first')[0];
-    // Claim → Confirmed: confirmed in the last 6 hours, at least 30 minutes after the claim.
-    if (s.claim && !done.has(`claim|${st.id}`) && st.status === 'corroborated') {
+    // Claim → Confirmed: confirmed in the last 6 hours, at least 30 minutes after a claim of something that happened, 4+ outlets.
+    if (s.claim && !done.has(`claim|${st.id}`) && st.status === 'corroborated' && outlets(st) >= s.claimOutlets) {
       const pair = claimPair(st);
       const confirmedAt = ev(st, 'status').filter((e) => e.to === 'corroborated').map((e) => Date.parse(e.at)).pop();
       if (pair && confirmedAt && now - confirmedAt <= 6 * HOUR && Date.parse(pair.witness.at) - Date.parse(pair.claim.at) >= 30 * MIN) out.push({ format: 'claim', story: st, at: confirmedAt });

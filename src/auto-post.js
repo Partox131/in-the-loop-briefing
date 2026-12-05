@@ -15,9 +15,9 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=c13a3e84cf';
-import { tagUrl } from './utm.js?v=c13a3e84cf';
-import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=c13a3e84cf';
+import { lengthFor, LIMITS } from './social-publish.js?v=e5663c2112';
+import { tagUrl } from './utm.js?v=e5663c2112';
+import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=e5663c2112';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
