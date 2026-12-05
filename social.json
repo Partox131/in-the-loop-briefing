@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T10:39:59.114Z",
+  "generatedAt": "2026-12-05T10:55:20.212Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 493,
-      "posts": 824,
-      "confirmed": 39,
+      "stories": 484,
+      "posts": 820,
+      "confirmed": 41,
       "disputed": 0,
-      "newStories": 67,
+      "newStories": 69,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -33,6 +33,25 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T22:59:08.000Z",
           "lastSeen": "2026-12-05T07:20:10.000Z"
+        },
+        {
+          "headline": "❗️ US F-16 shot down by another American fighter in Strait of Hormuz friendly-fire incident, Iran says.",
+          "url": "https://t.me/thecradlemedia/71986",
+          "page": "https://inthelooplive.com/story/ic7kzv1l/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "The Cradle",
+            "Press TV",
+            "IRNA",
+            "TASS",
+            "Mehr News",
+            "Anadolu Agency"
+          ],
+          "outletCount": 12,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-05T07:01:59.000Z",
+          "lastSeen": "2026-12-05T10:28:13.000Z"
         },
         {
           "headline": "US destroys another Iranian sea drone attempting to lay mines.",
@@ -73,42 +92,23 @@
           "lastSeen": "2026-12-05T09:56:20.000Z"
         },
         {
-          "headline": "❗️ US F-16 shot down by another American fighter in Strait of Hormuz friendly-fire incident, Iran says.",
-          "url": "https://t.me/thecradlemedia/71986",
-          "page": "https://inthelooplive.com/story/ic7kzv1l/",
+          "headline": "IRGC vows ‘complete halt to regional oil exports’ as another tanker suffers blast during illegal Hormuz passage.",
+          "url": "https://t.me/presstv/217496",
+          "page": "https://inthelooplive.com/story/k1zsv93p/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
-            "The Cradle",
             "Press TV",
             "IRNA",
-            "Anadolu Agency",
-            "Resistance Trench",
-            "Alsaa Live News"
-          ],
-          "outletCount": 9,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-05T07:30:40.000Z",
-          "lastSeen": "2026-12-05T10:00:06.000Z"
-        },
-        {
-          "headline": "Yet another tanker explodes in east Hormuz as smuggling oil.",
-          "url": "https://en.mehrnews.com/news/249893/Yet-another-tanker-explodes-in-east-Hormuz-as-smuggling-oil",
-          "page": "https://inthelooplive.com/story/bq73mgts/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
             "Mehr News",
             "Middle East Eye",
-            "Anadolu Agency",
-            "Press TV",
-            "The National",
-            "The Cradle"
+            "TASS",
+            "Anadolu Agency"
           ],
           "outletCount": 7,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T10:49:36.000Z",
-          "lastSeen": "2026-12-05T05:00:56.000Z"
+          "firstSeen": "2026-12-04T20:00:32.000Z",
+          "lastSeen": "2026-12-05T09:20:32.000Z"
         },
         {
           "headline": "IRGC Navy announced that an American unmanned vessel was seized by the IRGC Navy forces during an intelligence and operational mission in the Strait of Hormuz on Friday night..",
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 334,
+      "stories": 335,
       "posts": 487,
       "confirmed": 26,
       "disputed": 1,
-      "newStories": 54,
+      "newStories": 59,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -220,24 +220,6 @@
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-04T11:38:00.000Z",
           "lastSeen": "2026-12-04T17:10:25.000Z"
-        },
-        {
-          "headline": "NEW: Ukrainian officials announced on December 4 the results of Ukraine’s Operation Whale in which Ukrainian forces liberated 37 settlements and over 800 square kilometers of terr…",
-          "url": "https://bsky.app/profile/thestudyofwar.bsky.social/post/3n3v5edgkbf2f",
-          "page": "https://inthelooplive.com/?alert=bcaw5m8f&topic=ukraine-war",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Institute for the Study of War",
-            "Kyiv Independent",
-            "Kyiv Post",
-            "Militarnyi",
-            "OSINT Live"
-          ],
-          "outletCount": 5,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T10:45:33.740Z",
-          "lastSeen": "2026-12-05T01:22:47.000Z"
         },
         {
           "headline": "UK and France accuse Russia of stooping to 'new low' over fake transcript.",
@@ -292,6 +274,23 @@
           "lastSeen": "2026-12-05T02:54:00.000Z"
         },
         {
+          "headline": "Is Russia creeping back into international sports competitions?",
+          "url": "https://bsky.app/profile/euronews.com/post/3n3urg27bas27",
+          "page": "https://inthelooplive.com/story/d307myck/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Euronews",
+            "Ukrinform",
+            "The Moscow Times",
+            "TASS"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T11:34:30.000Z",
+          "lastSeen": "2026-12-04T21:48:50.000Z"
+        },
+        {
           "headline": "Russia and Belarus accused NATO of threatening their security through border troop buildups, drills, and \"escalatory steps\" over Ukraine.",
           "url": "https://bsky.app/profile/kyivpost.com/post/3n3vuhluiqk2p",
           "page": "https://inthelooplive.com/story/00hop06r/",
@@ -309,21 +308,20 @@
           "lastSeen": "2026-12-05T08:16:13.281Z"
         },
         {
-          "headline": "Is Russia creeping back into international sports competitions?",
-          "url": "https://bsky.app/profile/euronews.com/post/3n3urg27bas27",
-          "page": "https://inthelooplive.com/story/d307myck/",
+          "headline": "Ukraine war latest: Operation Whale 'eliminates' 16,000 Russian troops, Ukraine says",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n3ul4zxhwk2b",
+          "page": "https://inthelooplive.com/story/bbwzcvlq/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Euronews",
-            "Ukrinform",
-            "The Moscow Times",
-            "TASS"
+            "Kyiv Independent",
+            "Militarnyi",
+            "OSINT Live"
           ],
-          "outletCount": 4,
+          "outletCount": 3,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T11:34:30.000Z",
-          "lastSeen": "2026-12-04T21:48:50.000Z"
+          "firstSeen": "2026-12-04T11:33:20.000Z",
+          "lastSeen": "2026-12-04T19:57:50.000Z"
         }
       ],
       "breaking": [],
@@ -474,8 +472,8 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 331,
-      "posts": 559,
-      "confirmed": 36,
+      "posts": 557,
+      "confirmed": 35,
       "disputed": 0,
       "newStories": 25,
       "busiestPlace": "Congress",
@@ -583,8 +581,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Washington Post",
-            "NPR",
             "Guardian",
+            "NPR",
             "South China Morning Post",
             "Al Jazeera",
             "Japan Times"
@@ -639,7 +637,7 @@
           "headline": "Trump Names UN Envoy Waltz as White House Press Secretary",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n3vym2xhbq26",
           "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "outlets": 18,
+          "outlets": 13,
           "names": [
             "Bloomberg",
             "Reuters",
@@ -656,10 +654,10 @@
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
       "stories": 133,
-      "posts": 150,
+      "posts": 149,
       "confirmed": 10,
       "disputed": 0,
-      "newStories": 8,
+      "newStories": 7,
       "busiestPlace": "Elections and polls",
       "top": [
         {
@@ -677,22 +675,6 @@
           "place": "Provinces",
           "firstSeen": "2026-12-05T01:07:57.000Z",
           "lastSeen": "2026-12-05T08:35:30.000Z"
-        },
-        {
-          "headline": "PM’s net-zero climate plan a triple-double.",
-          "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/05/pms-net-zero-climate-plan-a-triple-double",
-          "page": "https://inthelooplive.com/?segment=ca&alert=styqdmqz&topic=pm-cabinet",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Winnipeg Free Press",
-            "Toronto Star",
-            "Anadolu Agency"
-          ],
-          "outletCount": 3,
-          "place": "PM and cabinet",
-          "firstSeen": "2026-12-04T10:45:59.000Z",
-          "lastSeen": "2026-12-05T07:02:10.000Z"
         },
         {
           "headline": "Poilievre wrapping Washington trip after meeting with U.S.",
@@ -724,6 +706,21 @@
           "place": "Elections and polls",
           "firstSeen": "2026-12-04T11:58:53.684Z",
           "lastSeen": "2026-12-04T20:14:36.459Z"
+        },
+        {
+          "headline": "PM’s net-zero climate plan a triple-double.",
+          "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/05/pms-net-zero-climate-plan-a-triple-double",
+          "page": "https://inthelooplive.com/?segment=ca&alert=styqdmqz&topic=pm-cabinet",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "Toronto Star"
+          ],
+          "outletCount": 2,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-04T21:53:00.000Z",
+          "lastSeen": "2026-12-05T07:02:10.000Z"
         },
         {
           "headline": "Quebec auditor raises concerns over system of enrolment to family doctor groups",
