@@ -1,0 +1,239 @@
+// Makes one story video (src/story-video.js) as a 1080x1920 MP4: the played
+// timeline map (timelines/<slug>/play/) with our own panels, word-by-word
+// captions, a voice (Kokoro, scripts/tts-kokoro.py), our whoosh and hit, and an
+// optional music bed. Runs in the public repo's Story video workflow
+// (deploy/story-video.yml), from tools/, on the checked-out site.
+//
+//   TTS=kokoro VOICE=af_heart node tools/story-video.cjs spec.json <site dir> out.mp4 <sfx dir> [music.wav]
+//
+// Frames are drawn one at a time (deterministic, ~2 minutes for 30 seconds).
+// The player gets a small recording hook (patchPlayer). Every word on screen is
+// the spec's, which src/story-video.js builds from fixed templates (no AI).
+
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+
+/** The played map with a hook for frame-by-frame recording (throws if the player changed shape). */
+function patchPlayer(h) {
+  const rep = (a, b) => { if (!h.includes(a)) throw new Error(`timeline player changed: missing ${JSON.stringify(a.trim())}`); h = h.replace(a, b); };
+  rep('  show(start, true);\n', '  show(start, true);\n  window.__rec = { LIST, show, frame, setT: (v) => { t = v; }, get idx() { return idx; } };\n');
+  rep('  requestAnimationFrame((n) => { last = n; requestAnimationFrame(loop); });', '  window.__ready = true;');
+  return h;
+}
+
+/** Seconds per segment: the voice plus a little air; the end card stays 2.3 s after its line. */
+function planOf(spec, lens) {
+  let at = 0;
+  const segs = spec.segs.map((s, i) => {
+    const len = s.end ? lens[i] + 2.3 : Math.max(lens[i] + 0.4, s.min || 2.6);
+    const o = { ...s, i, start: at, len, vo: at + (i === 0 ? 0.1 : 0.25), voLen: lens[i], show: s.show || s.say };
+    at += len; return o;
+  });
+  let run = null;
+  for (const s of segs) {
+    if (s.scene && s.scene !== 'same') run = { scene: s.scene, start: s.start, len: 0, id: s.i };
+    if (run) { s.run = run; run.len += s.len; }
+  }
+  return { nomap: !!spec.nomap || !segs.some((s) => s.run), segs: segs.map(({ run: r, ...s }) => ({ ...s, run: r && { scene: r.scene, start: r.start, len: r.len, id: r.id } })), total: at, week: null, series: spec.series };
+}
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+/** Serves the site folder, with the hooked player at timelines/<slug>/rec/. */
+function serve(root, slug) {
+  const rec = patchPlayer(fs.readFileSync(path.join(root, 'timelines', slug, 'play', 'index.html'), 'utf8'));
+  const server = http.createServer((req, res) => {
+    let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (p === `/timelines/${slug}/rec/`) { res.writeHead(200, { 'content-type': 'text/html' }); return res.end(rec); }
+    if (p.endsWith('/')) p += 'index.html';
+    const file = path.join(root, path.normalize(p).replace(/^(\.\.[/\\])+/, ''));
+    if (!file.startsWith(path.resolve(root)) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
+    fs.createReadStream(file).pipe(res);
+  });
+  return new Promise((ok) => server.listen(0, '127.0.0.1', () => ok(server)));
+}
+
+const seconds = (file) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString().trim());
+
+const CSS = `
+  [hidden] { display: none !important; }
+  .top, .daybox, .legend, .tap, .ctl, .strip, .cta, #c-eye, #c-title, #c-text, #c-nums, #c-chips, #c-src { display: none !important; }
+  .cap { left: 0 !important; right: 0 !important; width: auto !important; bottom: 150px !important; height: 118px; background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; padding: 0 !important; }
+  #k-top { position: absolute; left: 0; right: 0; top: 0; padding: 18px 20px 0; z-index: 5; }
+  #k-bar { position: relative; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 18%, transparent); }
+  #k-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--loop); }
+  #k-day { position: absolute; left: 20px; top: 36px; z-index: 5; }
+  #k-day .n { font: 800 50px/1 var(--wordmark); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+  #k-day em { font-style: normal; color: var(--loop); }
+  #k-day .w { font: 700 15px/1.2 var(--body); color: var(--muted); margin-top: 4px; }
+  #k-chip { margin-top: 9px; transform-origin: 0 50%; }
+  .chip { display: inline-block; font: 800 13px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; padding: 7px 10px; border-radius: 6px; }
+  .chip.claimed { color: #F0C27A; border: 2px dashed #F0C27A; }
+  .chip.reported { color: #F0C27A; background: color-mix(in srgb, #F0C27A 18%, transparent); border: 2px solid transparent; }
+  .chip.confirmed { color: #7FD6C2; background: color-mix(in srgb, #7FD6C2 18%, transparent); border: 2px solid transparent; }
+  #k-brand { position: absolute; right: 18px; top: 40px; display: flex; align-items: center; gap: 7px; font: 800 17px/1 var(--wordmark); color: var(--ink); z-index: 5; }
+  #k-brand b { width: 9px; height: 9px; border-radius: 50%; background: #E5484D; box-shadow: 0 0 0 4px color-mix(in srgb, #E5484D 30%, transparent); }
+  #k-sub { position: absolute; right: 18px; top: 64px; font: 700 12px var(--body); color: var(--loop); z-index: 5; text-transform: uppercase; letter-spacing: .08em; }
+  #k-cap { position: absolute; left: 36px; right: 36px; bottom: 0; top: 0; display: flex; align-items: center; justify-content: center; text-align: center; }
+  #k-cap p { margin: 0; font: 800 31px/1.18 var(--body); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; paint-order: stroke; -webkit-text-stroke: 7px var(--sea); }
+  #k-cap span.on { color: var(--loop); }
+  #k-panel { position: absolute; left: 16px; right: 16px; top: 176px; z-index: 5; display: flex; flex-direction: column; gap: 10px; }
+  .card, .reply, .quote { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 3px; max-width: 330px; }
+  .card b, .reply b, .quote b { font: 800 12px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .card span, .reply span { font: 750 17px var(--body); color: var(--ink); }
+  .card i, .reply i, .quote i { font: 600 15px/1.35 var(--body); color: var(--ink); font-style: normal; }
+  .card.ok { border-color: #7FD6C2; } .card.ok b { color: #7FD6C2; }
+  .reply { border-left: 4px solid var(--muted); } .reply span { font-size: 13px; color: var(--muted); }
+  .quote { max-width: 300px; } .quote.a { align-self: flex-end; border-color: var(--side-a); } .quote.a b { color: var(--side-a); } .quote.b { border-color: var(--side-b); } .quote i { font-size: 16px; }
+  .tally { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; background: var(--card); border-radius: 14px; padding: 12px 14px; border: 1px solid var(--line); max-width: 340px; }
+  .tally .sq { width: 18px; height: 18px; border-radius: 3px; } .sq.d { border: 2px dashed #F0C27A; } .sq.o { border: 2px solid var(--muted); opacity: .5; } .sq.f { background: #7FD6C2; }
+  .tally em { flex-basis: 100%; font: 600 14px/1.3 var(--body); color: var(--ink); font-style: normal; margin-top: 4px; }
+  .first { display: flex; gap: 12px; align-items: center; background: var(--card); border: 2px solid var(--loop); border-radius: 16px; padding: 12px 14px; max-width: 360px; }
+  .first .n { font: 800 34px var(--wordmark); color: var(--loop); } .first b { display: block; font: 800 19px var(--body); color: var(--ink); } .first i { font: 600 14px/1.3 var(--body); font-style: normal; color: var(--ink); }
+  .list { display: flex; flex-direction: column; gap: 6px; }
+  .row { display: flex; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font: 750 16px var(--body); color: var(--ink); max-width: 280px; }
+  .row span { font: 800 14px var(--body); color: var(--muted); min-width: 22px; }
+  .big { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; align-self: flex-start; }
+  .big strong { font: 800 54px/1 var(--wordmark); color: var(--loop); } .big span { display: block; font: 650 15px var(--body); color: var(--muted); margin-top: 4px; }
+  .chain { display: flex; flex-direction: column; gap: 0; align-items: flex-start; }
+  .node { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font: 750 16px var(--body); color: var(--muted); position: relative; margin-bottom: 16px; }
+  .node + .node::before { content: '↓'; position: absolute; left: 14px; top: -19px; font: 800 14px var(--body); color: var(--muted); }
+  .node.on { color: var(--ink); border-color: var(--loop); background: color-mix(in srgb, var(--loop) 22%, var(--card)); }
+  .vs { display: flex; align-items: center; gap: 10px; }
+  .vs .s { flex: 1; text-align: center; font: 800 20px var(--wordmark); padding: 14px 8px; border-radius: 14px; background: var(--card); border: 2px solid; }
+  .vs .s.a { border-color: var(--side-a); color: var(--side-a); } .vs .s.b { border-color: var(--side-b); color: var(--side-b); }
+  .vs .x { font: 800 16px var(--body); color: var(--muted); }
+  #k-week { position: absolute; left: 16px; right: 16px; top: 162px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; z-index: 5; }
+  #k-week div { border-radius: 10px; padding: 7px 0; text-align: center; font: 750 12px var(--body); color: var(--muted); background: var(--card); border: 1px solid var(--line); }
+  #k-week div.done { color: var(--ink); background: color-mix(in srgb, var(--loop) 25%, var(--card)); }
+  #k-week div.now { color: var(--on-loop); background: var(--loop); border-color: var(--loop); }
+  #k-end { position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; justify-content: center; padding: 0 30px 120px; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(6px); }
+  #k-end .q { font: 800 46px/1.05 var(--wordmark); letter-spacing: -.03em; color: var(--ink); }
+  #k-end .q em { font-style: normal; color: var(--loop); } #k-end .arrow { color: var(--muted); }
+  #k-end .f { margin-top: 24px; font: 650 19px/1.4 var(--body); color: var(--ink); }
+  #k-end .u { margin-top: 18px; display: inline-flex; align-self: flex-start; background: var(--loop); color: var(--on-loop); border-radius: 999px; padding: 12px 18px; font: 750 17px var(--body); }
+  #k-end .w { margin-top: 34px; display: flex; align-items: center; gap: 8px; font: 800 22px var(--wordmark); color: var(--ink); }
+  #k-end .w b { width: 11px; height: 11px; border-radius: 50%; background: #E5484D; }
+  .chip.disputed { color: #F29BC0; background: color-mix(in srgb, #F29BC0 18%, transparent); border: 2px solid transparent; }
+  #k-mock { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 700 11px var(--body); color: var(--muted); opacity: .7; z-index: 10; letter-spacing: .04em; }
+`;
+const HTML = `
+  <div id="k-top"><div id="k-bar"><div id="k-fill"></div></div></div>
+  <div id="k-day"><div class="n" id="k-n"></div><div class="w" id="k-w"></div><div id="k-chip"></div></div>
+  <div id="k-brand"><b></b>In the Loop</div><div id="k-sub"></div>
+  <div id="k-week" hidden></div>
+  <div id="k-panel"></div>
+  <div id="k-end" hidden><div class="q" id="k-q"></div><div class="f" id="k-f"></div><div class="u" id="k-u"></div><div class="w"><b></b>In the Loop</div></div>`;
+
+function setup(css, html, plan) {
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  document.getElementById('stage').insertAdjacentHTML('beforeend', html);
+  const capBox = document.createElement('div'); capBox.id = 'k-cap'; capBox.innerHTML = '<p></p>'; document.getElementById('cap').appendChild(capBox);
+  const $ = (id) => document.getElementById(id);
+  $('k-sub').textContent = plan.series;
+  if (plan.nomap) { $('map').style.opacity = 0; $('stage').style.background = 'radial-gradient(120% 80% at 50% 30%, color-mix(in srgb, var(--loop) 22%, var(--sea)), var(--sea))'; }
+  if (plan.week) { $('k-week').hidden = false; $('k-week').innerHTML = plan.week.map((d) => `<div>${d}</div>`).join(''); }
+  const R = window.__rec, LIST = R.LIST, SLOT = structuredClone ? null : null;
+  const ease = (t) => (t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2), clamp = (x) => Math.max(0, Math.min(1, x));
+  const endOf = (sc) => Math.min(sc.dur, Math.max(2, ...sc.acts.map((a) => (a.t || 0) + (a.d || 0) + 0.9)));
+  for (const s of plan.segs) {
+    const words = s.show.split(' '); const chunks = []; let cur = [];
+    for (const w of words) { cur.push(w); if (cur.length >= 5 || /[.,?!:]$/.test(w) && cur.length >= 2) { chunks.push(cur); cur = []; } }
+    if (cur.length) { if (cur.length === 1 && chunks.length) chunks.at(-1).push(...cur); else chunks.push(cur); }
+    let n = 0; const tot = words.reduce((a, w) => a + w.length + 1, 0);
+    s.words = []; chunks.forEach((c, ci) => c.forEach((w) => { s.words.push({ w, ci, at: n / tot }); n += w.length + 1; }));
+  }
+  let curSeg = -1, curRun = -1, lastIdx = null;
+  window.__renderAt = (vt) => {
+    let k = plan.segs.findIndex((s) => vt >= s.start && vt < s.start + s.len); if (k < 0) k = plan.segs.length - 1;
+    const s = plan.segs[k], local = vt - s.start;
+    if (s.i !== curSeg) {
+      curSeg = s.i;
+      $('k-panel').innerHTML = s.panel || ''; $('k-n').innerHTML = s.big || $('k-n').innerHTML; $('k-w').textContent = s.small || '';
+      $('k-chip').innerHTML = s.chip || '';
+      if (s.end) { $('k-end').hidden = false; $('k-q').innerHTML = s.end.q; $('k-f').textContent = s.end.f; $('k-u').textContent = s.end.u; } else $('k-end').hidden = true;
+      if (plan.week) [...$('k-week').children].forEach((c, j) => { c.className = j < s.wk ? 'done' : j === s.wk ? 'now' : ''; });
+    }
+    // scene
+    const run = s.run;
+    if (run) {
+      const sc0 = run.scene; let idx;
+      if (sc0.o != null) idx = LIST.findIndex((x) => x.o === sc0.o);
+      else { idx = 0; }
+      if (run.id !== curRun) {
+        if (sc0.o == null) { if (!window.__base) window.__base = {}; const base = sc0.base != null ? (window.__base[sc0.base] ||= LIST.find((x) => x.o === sc0.base).acts) : []; Object.assign(LIST[0], { cam: sc0.cam, camPhone: sc0.cam, acts: [...base, ...(sc0.acts || [])], dur: sc0.dur || 8, nums: null, chips: null }); }
+        R.show(idx, curRun === -1); curRun = run.id; lastIdx = idx;
+      }
+      const sc = LIST[idx], rl = vt - run.start;
+      let t = sc0.o == null ? (sc0.base != null ? Math.min(sc0.dur || 8, rl * ((sc0.dur || 8) / Math.max(1.5, run.len - 0.3))) : rl) : sc0.mode === 'end' ? sc.dur : sc0.mode === 'start' ? 0.8 + rl * 0.3 : rl * (endOf(sc) / Math.max(1.5, run.len - 0.3));
+      R.setT(Math.min(sc.dur, t)); R.frame(0, true);
+    }
+    // counts and pops
+    for (const e of document.querySelectorAll('[data-count]')) {
+      const [a, b] = e.dataset.count.split(',').map(Number), dur = Number(e.dataset.dur || 2), dec = Number(e.dataset.dec || 0);
+      const v = a + (b - a) * ease(clamp(local / dur)); e.textContent = (e.dataset.pre || '') + (dec || (b % 1 && local >= dur) ? v.toFixed(dec || 2) : Math.round(v));
+    }
+    for (const e of document.querySelectorAll('.pop')) { const p = clamp((local - Number(e.dataset.d || 0)) / 0.3); e.style.opacity = p; e.style.transform = `translateY(${(1 - ease(p)) * 14}px)`; }
+    const flip = s.chipFlip ? ease(clamp(local / 0.45)) : 1; $('k-chip').style.transform = `scale(${0.6 + 0.4 * flip + (s.chipFlip ? Math.sin(Math.PI * clamp(local / 0.45)) * 0.25 : 0)})`; $('k-chip').style.opacity = s.chipFlip ? flip : 1;
+    $('k-fill').style.width = (vt / plan.total * 100) + '%';
+    const p = capBox.firstChild, vl = vt - s.vo;
+    if (s.end || vl < -0.05) p.innerHTML = '';
+    else { const f = clamp(vl / s.voLen); let on = 0; s.words.forEach((w, j) => { if (f >= w.at) on = j; }); const ci = s.words[on].ci; p.innerHTML = s.words.filter((w) => w.ci === ci).map((w) => `<span class="${w === s.words[on] ? 'on' : ''}">${w.w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join(' '); }
+  };
+}
+
+
+async function main() {
+  const [specFile, site, out, sfx, music] = process.argv.slice(2);
+  const spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
+  const work = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'story-video-'));
+  // the voice: one file per segment
+  const vo = path.join(work, 'vo');
+  fs.mkdirSync(vo, { recursive: true });
+  const tts = process.env.TTS_SCRIPT || path.join(__dirname, 'tts-kokoro.py');
+  execFileSync(process.env.PYTHON || 'python3', [tts, process.env.VOICE || 'af_heart', vo, process.env.SPEED || '1.08'], { input: JSON.stringify(spec.segs.map((s) => s.say)), stdio: ['pipe', 'ignore', 'inherit'] });
+  const lens = spec.segs.map((_, i) => seconds(path.join(vo, `l${i}.wav`)));
+  const plan = planOf(spec, lens);
+  if (plan.total > 60) throw new Error(`too long: ${plan.total.toFixed(1)} s`);
+  const server = await serve(path.resolve(site), spec.slug);
+  const { chromium } = require('playwright');
+  const b = await chromium.launch();
+  const frames = path.join(work, 'frames');
+  fs.mkdirSync(frames);
+  let n = 0;
+  try {
+    const ctx = await b.newContext({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5, isMobile: true, hasTouch: true, colorScheme: 'dark' });
+    const p = await ctx.newPage();
+    p.on('pageerror', (e) => console.error('page error:', e.message));
+    await p.goto(`http://127.0.0.1:${server.address().port}/timelines/${spec.slug}/rec/#end`);
+    await p.waitForFunction(() => window.__ready && window.__rec, null, { timeout: 30_000 });
+    await p.evaluate(() => document.fonts.ready);
+    await p.evaluate(`(${setup.toString()})(${JSON.stringify(CSS)}, ${JSON.stringify(HTML)}, ${JSON.stringify(plan)})`);
+    await p.waitForTimeout(400);
+    const FPS = 30;
+    for (let i = 0; i < Math.ceil(plan.total * FPS); i++) {
+      await p.evaluate((v) => window.__renderAt(v), i / FPS);
+      await p.screenshot({ path: path.join(frames, `f${String(n++).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 92 });
+    }
+  } finally { await b.close(); server.close(); }
+  // sound: the voice, a hit on the first frame, a whoosh into each segment, the music bed
+  const ins = ['-framerate', '30', '-i', path.join(frames, 'f%05d.jpg')], fx = [], labels = [];
+  let k = 1;
+  const add = (file, at, vol, lab) => { ins.push('-i', file); fx.push(`[${k}:a]aresample=48000,aformat=channel_layouts=mono,volume=${vol}dB,adelay=${Math.max(0, Math.round(at * 1000))}:all=1[${lab}]`); labels.push(`[${lab}]`); k++; };
+  plan.segs.forEach((s, i) => add(path.join(vo, `l${i}.wav`), s.vo, 1, `v${i}`));
+  if (sfx && fs.existsSync(path.join(sfx, 'hit.wav'))) add(path.join(sfx, 'hit.wav'), 0, -5, 'h');
+  if (sfx && fs.existsSync(path.join(sfx, 'whoosh.wav'))) plan.segs.slice(1).forEach((s, i) => add(path.join(sfx, 'whoosh.wav'), s.start - 0.3, -7, `w${i}`));
+  if (music && fs.existsSync(music)) {
+    ins.push('-i', music);
+    fx.push(`[${k}:a]aresample=48000,aformat=channel_layouts=mono,atrim=0:${plan.total.toFixed(2)},volume=-17dB,afade=t=in:d=0.3,afade=t=out:st=${(plan.total - 1.8).toFixed(2)}:d=1.8[m]`); labels.push('[m]');
+  }
+  fx.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0:duration=longest,atrim=0:${plan.total.toFixed(2)},alimiter=limit=0.89,loudnorm=I=-14:TP=-1.5:LRA=11[a]`);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...ins, '-filter_complex', fx.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], { stdio: 'inherit' });
+  fs.rmSync(work, { recursive: true, force: true });
+  console.log(`wrote ${out}: ${plan.total.toFixed(1)} s, ${n} frames`);
+}
+
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
+module.exports = { patchPlayer, planOf };

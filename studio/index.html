@@ -354,6 +354,10 @@
           <textarea data-k="key" placeholder='Service account key: the whole .json file, starting with {"type": "service_account"' autocomplete="off" spellcheck="false" style="min-height:72px"></textarea>
           <input type="text" data-k="propertyId" placeholder="GA4 property ID, e.g. 412345678" autocomplete="off" inputmode="numeric">
           <div class="row"><button data-connect>Connect</button>${a.ga?.connected ? '<button class="quiet" data-remove>Disconnect</button>' : ''}</div></div>
+        <div class="acct" data-acct="github"><div class="row"><strong>GitHub</strong> <span class="muted">(makes the story videos)</span>${st(a.github || { connected: false })}</div>
+          <p>Story videos are made by a workflow in the public repo, and Studio needs a token to start it. GitHub → Settings → Developer settings → Fine-grained tokens → Generate: repository access "Only select repositories" → in-the-loop-briefing; permissions → Contents: Read and write. Pick the longest expiry you're comfortable with.</p>
+          <input type="password" data-k="token" placeholder="GitHub fine-grained token (github_pat_…)" autocomplete="off">
+          <div class="row"><button data-connect>Connect</button>${a.github?.connected ? '<button class="quiet" data-remove>Disconnect</button>' : ''}</div></div>
         <p class="err" id="acctmsg"></p>
       </section>`;
     app.innerHTML = `
@@ -376,7 +380,8 @@
   // ---- Breaking news: what pushes and what posts on its own (Amir, 2 Dec 2026) ----
   const ALERT_CH = ['bluesky', 'threads', 'x', 'igstory'];
   const VIDEO_CH = ['instagram', 'tiktok', 'youtube'];
-  const STATUS = { held: ['held', 'Waiting'], sending: ['sending', 'Posting…'], sent: ['sent', 'Posted'], cancelled: ['off', 'Cancelled'], dropped: ['off', 'Dropped'], capped: ['off', 'Over the daily limit'], failed: ['failed', 'Failed'] };
+  const STORY_NAMES = { claim: 'Claim to confirmed', first: 'Who said it first', update: 'Update' };
+  const STATUS = { making: ['held', 'Making the video'], held: ['held', 'Waiting'], sending: ['sending', 'Posting…'], sent: ['sent', 'Posted'], cancelled: ['off', 'Cancelled'], dropped: ['off', 'Dropped'], capped: ['off', 'Over the daily limit'], failed: ['failed', 'Failed'] };
   const ago = (t) => { const m = Math.round((Date.now() - Date.parse(t)) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.floor(m / 60)} h ${m % 60} min ago`; };
   function alertsHtml() {
     if (!S.alerts) return '';
@@ -386,11 +391,13 @@
       const left = Math.max(0, Math.ceil((Date.parse(a.dueAt) - Date.now()) / 60000));
       const chans = Object.entries(a.sends).map(([c, x]) => `${NAMES[c]} ${chip(x, true)}`).join(' ');
       return `<div class="al" data-alert="${esc(a.id)}">
-        <div class="row"><span class="chip ${cls}">${word}${a.status === 'held' ? ` · posts in ${left} min` : ''}</span><span class="when">${a.kind === 'video' ? 'Morning video · Instagram, TikTok and YouTube' : `${a.kind === 'hot' ? 'Hot' : 'Breaking'} · ${esc(a.item.areaLabel || '')}`} · ${ago(a.createdAt)}</span></div>
+        <div class="row"><span class="chip ${cls}">${word}${a.status === 'held' ? ` · posts in ${left} min` : ''}</span><span class="when">${a.kind === 'video' ? 'Morning video · Instagram, TikTok and YouTube' : a.kind === 'story' ? `Story video · ${esc(a.item.areaLabel || '')}` : `${a.kind === 'hot' ? 'Hot' : 'Breaking'} · ${esc(a.item.areaLabel || '')}`} · ${ago(a.createdAt)}</span></div>
         <div class="hl">${esc(a.item.headline)}</div>
+        ${a.kind === 'story' && a.status === 'held' && a.item.video ? `<div class="video"><a class="dl" href="${esc(a.item.video)}" target="_blank" rel="noopener">Watch the video</a></div>` : ''}
         ${a.preview && (a.status === 'held' || a.status === 'capped') ? `<pre>${esc(a.preview.bluesky.text)}</pre>` : ''}
         ${chans ? `<div class="row">${chans}</div>` : ''}
         ${a.note && !['held', 'capped'].includes(a.status) ? `<div class="muted">${esc(a.note)}</div>` : ''}
+        ${a.status === 'making' ? '<div class="actions"><button class="quiet" data-al="cancel">Cancel</button></div>' : ''}
         ${a.status === 'held' ? '<div class="actions"><button class="quiet" data-al="cancel">Cancel</button><button data-al="now">Post now</button></div>' : ''}
         ${a.status === 'capped' ? '<div class="actions"><button class="quiet" data-al="now">Post it anyway</button></div>' : ''}
       </div>`;
@@ -398,7 +405,7 @@
     const where = ALERT_CH.filter((c) => st.channels[c] && S.ready[c]).map((c) => NAMES[c]);
     return `<section class="card alerts" aria-labelledby="alh">
       <h2 id="alh">Breaking news autopost <span class="chip ${st.autopost ? 'sent' : 'off'}">${st.autopost ? 'On' : 'Paused'}</span></h2>
-      <p class="muted" style="margin:0">Every Breaking and Hot story that pushes also posts to ${where.length ? where.join(', ') : 'no connected channel yet'}, and the morning video to ${VIDEO_CH.filter((c) => st.video?.[c]).map((c) => NAMES[c]).join(', ').replace(/, ([^,]*)$/, ' and $1') || 'nowhere'}, after a ${st.holdMinutes}-minute hold. Cancel it here before then.</p>
+      <p class="muted" style="margin:0">Every Breaking and Hot story that pushes also posts to ${where.length ? where.join(', ') : 'no connected channel yet'}, and the morning video to ${VIDEO_CH.filter((c) => st.video?.[c]).map((c) => NAMES[c]).join(', ').replace(/, ([^,]*)$/, ' and $1') || 'nowhere'}, after a ${st.holdMinutes}-minute hold. ${st.story?.on ? `Story videos (${['claim', 'first', 'update'].filter((f) => st.story[f]).map((f) => STORY_NAMES[f]).join(', ')}) are made from the news, up to ${st.story.maxPerDay} a day, and post the same way${S.accounts?.github?.connected ? '' : ' once GitHub is connected in Settings'}. ` : ''}Cancel it here before then.</p>
       ${st.unreadable ? '<p class="err" style="margin:0">The settings file on the server could not be read, so autopost is off. Check them in Settings and save them to turn it back on.</p>' : ''}
       <div class="actions"><button class="${st.autopost ? 'quiet' : ''}" data-al="pause">${st.autopost ? 'Pause autopost' : 'Turn autopost on'}</button></div>
       ${rows || '<p class="muted" style="margin:0">Nothing in the last 24 hours.</p>'}
@@ -420,6 +427,9 @@
           <fieldset><legend>Post on socials</legend><div class="opts">${ck('breaking.post', st.breaking.post, 'Breaking')}${ck('hot.post', st.hot.post, 'Hot')}</div></fieldset>
           <fieldset><legend>Post alerts to</legend><div class="opts">${ALERT_CH.map((c) => ck(`channels.${c}`, st.channels[c], NAMES[c] + (S.ready[c] ? '' : ' (not connected)'))).join('')}</div></fieldset>
           <fieldset><legend>Morning video, on its own</legend><div class="opts">${VIDEO_CH.map((c) => ck(`video.${c}`, st.video?.[c], NAMES[c] + (S.ready[c] ? '' : ' (not connected)'))).join('')}</div></fieldset>
+          <fieldset><legend>Story videos, on their own</legend><div class="opts">${ck('story.on', st.story?.on, 'Make and post story videos')}${Object.entries(STORY_NAMES).map(([f, n]) => ck(`story.${f}`, st.story?.[f], n)).join('')}</div>
+            <div class="grid2">${num('story.maxPerDay', st.story?.maxPerDay, 'story videos a day at most')}${num('story.gapMinutes', st.story?.gapMinutes, 'min between story videos')}${num('story.minOutlets', st.story?.minOutlets, 'outlets before a "Who said it first"')}</div>
+            <p class="muted" style="margin:0">They go to the channels ticked above for alerts and for the morning video.${S.accounts?.github?.connected ? '' : ' Needs GitHub connected under Channels.'}</p></fieldset>
           <fieldset><legend>Limits</legend><div class="grid2">
             ${num('holdMinutes', st.holdMinutes, 'min hold before posting')}
             ${num('gapMinutes', st.gapMinutes, 'min between posts (Breaking never waits)')}

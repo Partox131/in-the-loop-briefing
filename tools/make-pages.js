@@ -13,13 +13,13 @@
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { makeHierarchy } from '../src/hierarchy.js?v=f4c9007835';
-import { makeLive } from '../src/live.js?v=f4c9007835';
-import { newsPosts } from '../src/news.js?v=f4c9007835';
-import { SnapshotClient } from '../src/snapshot.js?v=f4c9007835';
-import { makeVoice } from '../src/voices.js?v=f4c9007835';
+import { makeHierarchy } from '../src/hierarchy.js?v=c13a3e84cf';
+import { makeLive } from '../src/live.js?v=c13a3e84cf';
+import { newsPosts } from '../src/news.js?v=c13a3e84cf';
+import { SnapshotClient } from '../src/snapshot.js?v=c13a3e84cf';
+import { makeVoice } from '../src/voices.js?v=c13a3e84cf';
 import { PAGES, renderPage, renderStoryPage, sitemap } from './region-pages.js';
-import { storyKey, storyOfItem } from '../src/story-links.js?v=f4c9007835';
+import { storyKey, storyOfItem } from '../src/story-links.js?v=c13a3e84cf';
 
 const SNAPSHOT_URL = 'https://api.inthelooplive.com/snapshot.json';
 
