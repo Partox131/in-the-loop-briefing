@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T11:26:19.747Z",
+  "generatedAt": "2026-12-05T11:41:51.288Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 473,
-      "posts": 803,
-      "confirmed": 41,
+      "stories": 472,
+      "posts": 798,
+      "confirmed": 40,
       "disputed": 0,
-      "newStories": 78,
+      "newStories": 84,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -92,25 +92,6 @@
           "lastSeen": "2026-12-05T09:56:20.000Z"
         },
         {
-          "headline": "IRGC vows ‘complete halt to regional oil exports’ as another tanker suffers blast during illegal Hormuz passage.",
-          "url": "https://t.me/presstv/217496",
-          "page": "https://inthelooplive.com/story/k1zsv93p/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Press TV",
-            "IRNA",
-            "Mehr News",
-            "Middle East Eye",
-            "TASS",
-            "Anadolu Agency"
-          ],
-          "outletCount": 7,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T20:00:32.000Z",
-          "lastSeen": "2026-12-05T09:20:32.000Z"
-        },
-        {
           "headline": "IRGC Navy announced that an American unmanned vessel was seized by the IRGC Navy forces during an intelligence and operational mission in the Strait of Hormuz on Friday night..",
           "url": "https://t.me/Irna_en/42920",
           "page": "https://inthelooplive.com/story/w1852tas/",
@@ -149,6 +130,25 @@
           "lastSeen": "2026-12-04T17:30:00.000Z"
         },
         {
+          "headline": "IRGC vows ‘complete halt to regional oil exports’ as another tanker suffers blast during illegal Hormuz passage.",
+          "url": "https://t.me/presstv/217496",
+          "page": "https://inthelooplive.com/story/k1zsv93p/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Press TV",
+            "Mehr News",
+            "Middle East Eye",
+            "TASS",
+            "Anadolu Agency",
+            "DD Geopolitics"
+          ],
+          "outletCount": 6,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T20:00:32.000Z",
+          "lastSeen": "2026-12-05T09:20:32.000Z"
+        },
+        {
           "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
           "url": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269",
           "page": "https://inthelooplive.com/story/ravw193n/",
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 335,
-      "posts": 479,
+      "stories": 333,
+      "posts": 473,
       "confirmed": 25,
       "disputed": 1,
-      "newStories": 72,
+      "newStories": 75,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -201,43 +201,6 @@
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-04T12:30:49.000Z",
           "lastSeen": "2026-12-04T21:26:00.000Z"
-        },
-        {
-          "headline": "Lithuania suspends army mission to reinforce border with Russia — president.",
-          "url": "https://tass.com/world/2229865",
-          "page": "https://inthelooplive.com/story/ejqh57nn/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "TASS",
-            "Militarnyi",
-            "Ukrainska Pravda",
-            "Meduza",
-            "Kyiv Post",
-            "OSINT Live"
-          ],
-          "outletCount": 6,
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-04T11:38:00.000Z",
-          "lastSeen": "2026-12-04T17:10:25.000Z"
-        },
-        {
-          "headline": "UK and France accuse Russia of stooping to 'new low' over fake transcript.",
-          "url": "https://www.france24.com/en/uk-and-france-accuse-russia-of-stooping-to-new-low-over-fake-transcript",
-          "page": "https://inthelooplive.com/story/zkxuedhk/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "France 24",
-            "Arab News",
-            "Ukrinform",
-            "Meduza",
-            "Press TV"
-          ],
-          "outletCount": 5,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T11:46:01.000Z",
-          "lastSeen": "2026-12-05T10:14:11.000Z"
         },
         {
           "headline": "Ukraine, the US, the EU, NATO, and five major European nations declared on Dec.",
@@ -274,21 +237,21 @@
           "lastSeen": "2026-12-05T02:54:00.000Z"
         },
         {
-          "headline": "Is Russia creeping back into international sports competitions?",
-          "url": "https://bsky.app/profile/euronews.com/post/3n3urg27bas27",
-          "page": "https://inthelooplive.com/story/d307myck/",
+          "headline": "UK and France accuse Russia of stooping to 'new low' over fake transcript.",
+          "url": "https://www.france24.com/en/uk-and-france-accuse-russia-of-stooping-to-new-low-over-fake-transcript",
+          "page": "https://inthelooplive.com/story/zkxuedhk/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Euronews",
-            "Ukrinform",
-            "The Moscow Times",
-            "TASS"
+            "France 24",
+            "Arab News",
+            "Meduza",
+            "Press TV"
           ],
           "outletCount": 4,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T11:34:30.000Z",
-          "lastSeen": "2026-12-04T21:48:50.000Z"
+          "firstSeen": "2026-12-04T11:46:01.000Z",
+          "lastSeen": "2026-12-05T10:14:11.000Z"
         },
         {
           "headline": "Russia and Belarus accused NATO of threatening their security through border troop buildups, drills, and \"escalatory steps\" over Ukraine.",
@@ -315,13 +278,45 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Kyiv Independent",
-            "Militarnyi",
-            "OSINT Live"
+            "Ukrainska Pravda",
+            "Militarnyi"
           ],
           "outletCount": 3,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T11:33:20.000Z",
-          "lastSeen": "2026-12-04T19:57:50.000Z"
+          "firstSeen": "2026-12-04T14:28:24.000Z",
+          "lastSeen": "2026-12-05T10:17:00.000Z"
+        },
+        {
+          "headline": "⚡️ Zelensky appoints new commander of Ukraine's Marine Corps..",
+          "url": "https://t.me/KyivIndependent_official/57391",
+          "page": "https://inthelooplive.com/story/0vxi9e1j/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Ukrinform",
+            "Kyiv Post"
+          ],
+          "outletCount": 3,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T13:13:47.000Z",
+          "lastSeen": "2026-12-04T15:49:34.303Z"
+        },
+        {
+          "headline": "Four people were killed in a major Russian overnight and morning aerial assault hitting Kyiv and Kaniv, Zelensky said.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3w3tal7bc2p",
+          "page": "https://inthelooplive.com/story/oog8jn7d/",
+          "status": "disputed",
+          "statusWords": "disputed",
+          "outlets": [
+            "Kyiv Post",
+            "Ukrinform",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 3,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-05T08:18:00.000Z",
+          "lastSeen": "2026-12-05T10:28:00.289Z"
         }
       ],
       "breaking": [],
@@ -332,11 +327,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 50,
-      "posts": 63,
+      "stories": 49,
+      "posts": 61,
       "confirmed": 4,
       "disputed": 0,
-      "newStories": 2,
+      "newStories": 1,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -386,21 +381,6 @@
           "place": "Taiwan",
           "firstSeen": "2026-12-04T13:32:06.000Z",
           "lastSeen": "2026-12-05T00:00:00.000Z"
-        },
-        {
-          "headline": "The PLA super-sizes its weapons displays it at China’s biennial air show.",
-          "url": "https://www.defensenews.com/global/asia-pacific/2026/12/04/the-pla-super-sizes-its-weapons-displays-it-at-chinas-biennial-air-show/",
-          "page": "https://inthelooplive.com/story/8b187zzd/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Defense News",
-            "Military Times"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-04T11:34:32.000Z",
-          "lastSeen": "2026-12-04T11:34:32.000Z"
         },
         {
           "headline": "New Skills Form Basis of PLA’s Revised Pre-service Training.",
@@ -460,6 +440,20 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-05T02:03:49.000Z",
           "lastSeen": "2026-12-05T02:38:48.000Z"
+        },
+        {
+          "headline": "Swimming: Italy's Sara Curtis wins 50m backstroke gold at short-course worlds.",
+          "url": "https://www.ansa.it/english/news/sports/2026/12/04/swimming-italys-sara-curtis-wins-50m-backstroke-gold-at-short-course_161c1673-8d0a-4956-99c5-15e76481ee98.html",
+          "page": "https://inthelooplive.com/?alert=kwq0auvs&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "ANSA"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-04T11:56:05.000Z",
+          "lastSeen": "2026-12-04T11:57:50.000Z"
         }
       ],
       "breaking": [],
@@ -470,12 +464,12 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 324,
+      "stories": 320,
       "posts": 541,
-      "confirmed": 34,
+      "confirmed": 35,
       "disputed": 0,
-      "newStories": 33,
-      "busiestPlace": "White House",
+      "newStories": 30,
+      "busiestPlace": "Congress",
       "top": [
         {
           "headline": "Trump appoints Michael Waltz as White House press secretary",
@@ -485,8 +479,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Reuters",
-            "Bloomberg",
             "NBC News",
+            "Bloomberg",
             "France 24",
             "Al Jazeera",
             "Politico"
@@ -505,10 +499,10 @@
           "outlets": [
             "Law Dork",
             "New York Times",
-            "Associated Press",
             "Reuters",
             "Arab News",
-            "USA Today"
+            "NBC News",
+            "CNA"
           ],
           "outletCount": 26,
           "place": "Supreme Court",
@@ -545,8 +539,8 @@
             "Washington Post",
             "USA Today",
             "NBC News",
-            "CNN",
-            "CNA"
+            "CNA",
+            "CNN"
           ],
           "outletCount": 11,
           "place": "Rulings on the administration",
@@ -636,11 +630,11 @@
           "headline": "Trump appoints Michael Waltz as White House press secretary",
           "url": "https://bsky.app/profile/reuters.com/post/3n3vmuyffxe2t",
           "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "outlets": 7,
+          "outlets": 6,
           "names": [
             "Reuters",
-            "Bloomberg",
-            "NBC News"
+            "NBC News",
+            "Bloomberg"
           ],
           "place": "White House",
           "firstSeen": "2026-12-05T04:23:42.000Z"
@@ -652,11 +646,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 133,
-      "posts": 151,
+      "stories": 132,
+      "posts": 150,
       "confirmed": 11,
       "disputed": 0,
-      "newStories": 9,
+      "newStories": 8,
       "busiestPlace": "Elections and polls",
       "top": [
         {
