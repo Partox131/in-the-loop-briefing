@@ -779,7 +779,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=afc2e5cf86').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=f4c9007835').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -834,6 +834,8 @@
     handoff: null,   // the camera's last frame after a flight, cross-faded into the new map
     tour: null,      // the guided tour while it runs: { list, i, timer }
     story: params.get('story') || null, // a story's own link (?story=<key>, project review D4)
+    // An alert's deep link (?alert=<key>&topic=<id>, 5 Dec 2026): push alerts and social posts.
+    alertLink: params.get('alert') ? { key: params.get('alert'), topic: params.get('topic') } : null,
     focus: null,     // the stored storyline that link opened: { key, st, area }
     stories: null,   // stories.json: storylines kept over days (timelines, track records)
     seen: new Map(), // story key -> when this browser last opened it (before this visit)
@@ -1960,6 +1962,9 @@
       const items = new Set(f.st?.items || f.uris || []);
       const hit = a.storylines.find((x) => x.uri && items.has(x.uri));
       if (hit) return hit;
+      // A story link names one storyline: when it isn't among the place's latest,
+      // the panel shows that storyline from the server, not another story (5 Dec 2026).
+      if (f.st) return null;
     }
     return a.storylines[0];
   }
@@ -2981,7 +2986,13 @@
   function openStoryLink(key) {
     const st = state.api.links?.storyByKey(state.stories, key);
     state.story = null;
-    if (!st) return;
+    if (st) openStored(st, key);
+  }
+  // Open a stored storyline's panel, on its own segment's map.
+  function openStored(st, key) {
+    // Kept under another segment (US or Canadian politics, or Geopolitics): go there first.
+    const seg = state.api.links?.SEGMENT_OF_REGION?.[st.region] || null;
+    if (seg !== SEG_KEY) return state.switching ? undefined : switchSeg(seg, { push: false }).then(() => { if (SEG_KEY === seg) openStored(st, key); });
     const live = state.api.live;
     const id = [st.topicId, st.region].find((x) => x && live.trail(x).length);
     if (!id) return;
@@ -3019,6 +3030,31 @@
     if (!home) return go(b.topicId);
     state.focusId = b.topicId; // the camera heads for its place
     showFocus(b.topicId, home, { area: b.topicId, uris: b.uris || [], alert: b.story || null });
+  }
+
+  // An alert's deep link (push alerts, social posts; Amir, 5 Dec 2026: a
+  // tapped alert must land on the news it named). The key is the alert's lead
+  // post (src/story-links.js alertUrl). While the story is Breaking or Hot it
+  // opens like the pill's Open button; later, the stored storyline holding
+  // that post; failing both, the place the story is about.
+  function openAlertLink({ key, topic }) {
+    state.alertLink = null;
+    const L = state.api.links;
+    if (!L) return;
+    const d = state.data;
+    const b = [...(d?.breaking || []), ...(d?.hot || [])].find((x) => L.storyKey(x.id) === key || (x.uris || []).some((u) => L.storyKey(u) === key));
+    if (b) return openAlert(b.id);
+    return needStories().then(() => {
+      const st = L.storyByItemKey?.(state.stories, key);
+      if (st) return openStored(st, L.storyKey(st.id));
+      const path = topic ? state.api.live.trail(topic) : [];
+      if (!path.length) return;
+      window.itlTrack?.('alert_link_place', { story: topic });
+      const home = path.length >= 2 ? path.at(-2).id : null;
+      if (!home) return go(topic);
+      state.focusId = topic;
+      showFocus(topic, home, { area: topic });
+    });
   }
 
   // From the world map into a country's politics: the camera flies to the
@@ -3239,6 +3275,8 @@
       setTimeout(() => fetch('/timelines.json').then((r) => (r.ok ? r.json() : null)).then((doc) => { if (doc?.stories?.length) { state.tl = doc; refresh(); } }).catch(() => {}), 1200);
       // A story's own link: stories.json first (it names the place to open).
       if (state.story) needStories().then(() => openStoryLink(state.story));
+      // An alert's deep link: the exact story it named.
+      if (state.alertLink) openAlertLink(state.alertLink);
       // Free event data (travel advice, quakes, fires, UCDP): drawn when it arrives.
       const loadEv = () => state.api.loadEvents?.().then((doc) => { if (doc) refresh(); }).catch(() => {});
       loadEv();

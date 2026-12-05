@@ -12,13 +12,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BskyClient } from '../src/bsky.js?v=afc2e5cf86';
-import { buildBrief } from '../src/brief.js?v=afc2e5cf86';
-import { makeHierarchy } from '../src/hierarchy.js?v=afc2e5cf86';
-import { newsPosts } from '../src/news.js?v=afc2e5cf86';
-import { makeVoice } from '../src/voices.js?v=afc2e5cf86';
-import { alertNews, regionSummary, regionsOf } from '../src/live.js?v=afc2e5cf86';
-import { storyOfItem, storyUrl } from '../src/story-links.js?v=afc2e5cf86';
+import { BskyClient } from '../src/bsky.js?v=f4c9007835';
+import { buildBrief } from '../src/brief.js?v=f4c9007835';
+import { makeHierarchy } from '../src/hierarchy.js?v=f4c9007835';
+import { newsPosts } from '../src/news.js?v=f4c9007835';
+import { makeVoice } from '../src/voices.js?v=f4c9007835';
+import { alertNews, regionSummary, regionsOf } from '../src/live.js?v=f4c9007835';
+import { alertUrl, storyOfItem, storyUrl } from '../src/story-links.js?v=f4c9007835';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const HOUR = 3_600_000;
@@ -37,8 +37,13 @@ const STATUS_WORD = { corroborated: 'confirmed by several outlets', official: 'c
 
 /** Shape one area's summary for the drafts: plain fields, outlet names, no post bodies. */
 export function socialArea(area, sum, alerts, stories = null) {
-  const pageOf = (uri) => { const st = storyOfItem(stories, uri); return st ? storyUrl(st.id, SITE.replace(/\/$/, '')) : null; };
-  const pick = (b) => ({ headline: b.headline, url: b.url || null, outlets: b.outlets, names: b.names, place: b.topicLabel, firstSeen: b.firstSeen });
+  const site = SITE.replace(/\/$/, '');
+  const segment = area.id === 'us-politics' ? 'us' : area.id === 'ca-politics' ? 'ca' : 'geo';
+  const stored = (uris) => { for (const u of uris) { const st = storyOfItem(stories, u); if (st) return storyUrl(st.id, site); } return null; };
+  // Its page on our site when the server keeps it (project review D4), else a
+  // deep link that opens the same story on the map (5 Dec 2026), never just a region.
+  const pageOf = (uris, id, topicId) => stored(uris.filter(Boolean)) || (id ? alertUrl({ id, topicId, segment }, site) : null);
+  const pick = (b) => ({ headline: b.headline, url: b.url || null, page: pageOf(b.uris || [b.id], b.id, b.topicId), outlets: b.outlets, names: b.names, place: b.topicLabel, firstSeen: b.firstSeen });
   const names = (s) => (s.sources || []).map((x) => (typeof x === 'string' ? x : x.name || x.affiliation || x.handle)).filter(Boolean);
   return {
     ...area,
@@ -52,7 +57,7 @@ export function socialArea(area, sum, alerts, stories = null) {
       headline: s.headline,
       url: s.url || null,
       // its page on our site when the server keeps it (project review D4): link this in posts
-      page: pageOf(s.uri),
+      page: pageOf([s.uri], s.uri, s.topicId),
       status: s.status,
       statusWords: STATUS_WORD[s.status] || s.status,
       outlets: names(s).slice(0, 6),

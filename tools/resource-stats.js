@@ -19,12 +19,12 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BskyClient } from '../src/bsky.js?v=afc2e5cf86';
-import { buildBrief } from '../src/brief.js?v=afc2e5cf86';
-import { makeHierarchy } from '../src/hierarchy.js?v=afc2e5cf86';
-import { newsPosts } from '../src/news.js?v=afc2e5cf86';
-import { TIER_NAME, makeVoice } from '../src/voices.js?v=afc2e5cf86';
-import { stateCountry } from '../src/flags.js?v=afc2e5cf86';
+import { BskyClient } from '../src/bsky.js?v=f4c9007835';
+import { buildBrief } from '../src/brief.js?v=f4c9007835';
+import { makeHierarchy } from '../src/hierarchy.js?v=f4c9007835';
+import { newsPosts } from '../src/news.js?v=f4c9007835';
+import { TIER_NAME, makeVoice } from '../src/voices.js?v=f4c9007835';
+import { stateCountry } from '../src/flags.js?v=f4c9007835';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const HOUR = 3_600_000;
