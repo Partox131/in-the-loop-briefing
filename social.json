@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T07:01:53.658Z",
+  "generatedAt": "2026-12-05T07:17:54.159Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 503,
-      "posts": 839,
-      "confirmed": 44,
+      "stories": 500,
+      "posts": 836,
+      "confirmed": 43,
       "disputed": 0,
-      "newStories": 33,
+      "newStories": 28,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -130,6 +130,25 @@
           "lastSeen": "2026-12-04T15:50:40.000Z"
         },
         {
+          "headline": "Trump backs Baghdad's push for state control.",
+          "url": "https://thehill.com/opinion/international/6258278-trump-supports-iraqi-centralization/",
+          "page": "https://inthelooplive.com/story/mw4rrn71/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Hill",
+            "Anadolu Agency",
+            "Al Jazeera",
+            "WarFront Witness",
+            "Shin (FromIran)",
+            "OSINT Live"
+          ],
+          "outletCount": 6,
+          "place": "Iraq",
+          "firstSeen": "2026-12-04T08:24:00.000Z",
+          "lastSeen": "2026-12-04T17:30:00.000Z"
+        },
+        {
           "headline": "Israeli army kills at least four people near southern Syria buffer zone.",
           "url": "https://www.aljazeera.com/news/2026/12/4/israeli-army-kills-at-least-four-people-near-southern-syria-buffer-zone?traffic_source=rss",
           "page": "https://inthelooplive.com/story/d4jz2s8g/",
@@ -146,24 +165,6 @@
           "place": "Syria",
           "firstSeen": "2026-12-04T13:07:41.000Z",
           "lastSeen": "2026-12-04T17:37:57.000Z"
-        },
-        {
-          "headline": "Qatari emir, US president discuss regional tensions, maritime navigation, Gaza in call.",
-          "url": "https://www.aa.com.tr/en/middle-east/qatari-emir-us-president-discuss-regional-tensions-maritime-navigation-gaza-in-call/4148507",
-          "page": "https://inthelooplive.com/story/x1dooqe6/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Anadolu Agency",
-            "Arab News",
-            "Middle East Eye",
-            "Al-Monitor",
-            "Reuters"
-          ],
-          "outletCount": 5,
-          "place": "Gaza",
-          "firstSeen": "2026-12-04T20:46:41.000Z",
-          "lastSeen": "2026-12-05T00:01:06.000Z"
         }
       ],
       "breaking": [],
@@ -174,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 355,
-      "posts": 533,
-      "confirmed": 25,
+      "stories": 356,
+      "posts": 534,
+      "confirmed": 26,
       "disputed": 0,
-      "newStories": 27,
+      "newStories": 30,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -212,11 +213,11 @@
             "Militarnyi",
             "ERR News",
             "Anadolu Agency",
-            "Ukrainska Pravda"
+            "OSINT Live"
           ],
-          "outletCount": 7,
+          "outletCount": 6,
           "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-04T07:17:00.000Z",
+          "firstSeen": "2026-12-04T11:03:10.000Z",
           "lastSeen": "2026-12-04T21:26:00.000Z"
         },
         {
@@ -274,14 +275,14 @@
           "lastSeen": "2026-12-04T21:48:50.000Z"
         },
         {
-          "headline": "Drones Attack Temryuk Port, From Which Russia Ships Cargo to Occupied Crimea.",
-          "url": "https://militarnyi.com/en/news/drones-attack-temryuk-port-from-which-russia-ships-cargo-to-occupied-crimea/?utm_source=rss&utm_medium=rss&utm_campaign=drones-attack-temryuk-port-from-which-russia-ships-cargo-to-occupied-crimea",
+          "headline": "Drones attack port used to supply Crimea in Russia's Krasnodar Krai – photo, videos",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n3tbkumjrk2a",
           "page": "https://inthelooplive.com/story/wce4rrwl/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Militarnyi",
             "Ukrainska Pravda",
+            "Militarnyi",
             "Ukrinform",
             "OSINT Live"
           ],
@@ -335,7 +336,7 @@
       "posts": 71,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 11,
+      "newStories": 10,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -472,11 +473,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 344,
-      "posts": 580,
+      "stories": 342,
+      "posts": 577,
       "confirmed": 41,
       "disputed": 0,
-      "newStories": 29,
+      "newStories": 27,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -508,9 +509,9 @@
             "CBS News",
             "Reuters",
             "NBC News",
-            "France 24",
             "CNN",
-            "Politico"
+            "Politico",
+            "Guardian"
           ],
           "outletCount": 28,
           "place": "White House",
@@ -575,25 +576,6 @@
           "lastSeen": "2026-12-05T05:30:16.000Z"
         },
         {
-          "headline": "Second federal judge blocks Trump’s proposed arch, adding another barrier to the contentious project",
-          "url": "https://bsky.app/profile/nbcnews.com/post/3n3txrpinct25",
-          "page": "https://inthelooplive.com/story/oxnn7gyx/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "NBC News",
-            "Japan Today",
-            "Washington Examiner",
-            "PBS",
-            "Military Times",
-            "The Hill"
-          ],
-          "outletCount": 9,
-          "place": "Rulings on the administration",
-          "firstSeen": "2026-12-04T07:08:58.000Z",
-          "lastSeen": "2026-12-04T20:58:04.000Z"
-        },
-        {
           "headline": "Aided by A.I., China Is Said to Have Hacked Several U.S.",
           "url": "https://bsky.app/profile/nytimes.com/post/3n3v43ny43c2w",
           "page": "https://inthelooplive.com/story/4nkuponr/",
@@ -611,6 +593,25 @@
           "place": "Justice Department and FBI",
           "firstSeen": "2026-12-04T20:38:37.000Z",
           "lastSeen": "2026-12-05T05:00:18.000Z"
+        },
+        {
+          "headline": "Second federal judge blocks Trump’s proposed arch, adding another barrier to the contentious project",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n3txrpinct25",
+          "page": "https://inthelooplive.com/story/oxnn7gyx/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "NBC News",
+            "Japan Today",
+            "Washington Examiner",
+            "PBS",
+            "Military Times",
+            "The Hill"
+          ],
+          "outletCount": 8,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-04T11:00:14.423Z",
+          "lastSeen": "2026-12-04T20:58:04.000Z"
         },
         {
           "headline": "Man in critical condition after shooting by ICE officer in San Antonio",
@@ -667,8 +668,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 136,
-      "posts": 152,
+      "stories": 138,
+      "posts": 154,
       "confirmed": 12,
       "disputed": 0,
       "newStories": 7,
@@ -753,7 +754,7 @@
         {
           "headline": "Alberta NDP files lawsuit asking court to reject controversial new electoral map.",
           "url": "https://www.nationalobserver.com/2026/12/04/news/alberta-ndp-files-lawsuit-asking-courts-urgent-hearing-rejection-electoral-map",
-          "page": "https://inthelooplive.com/?segment=ca&alert=6b8auibk&topic=alberta",
+          "page": "https://inthelooplive.com/story/j6b5y9ww/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
