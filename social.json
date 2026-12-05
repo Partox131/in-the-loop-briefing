@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T01:03:40.080Z",
+  "generatedAt": "2026-12-05T01:19:08.964Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 512,
-      "posts": 827,
+      "stories": 511,
+      "posts": 829,
       "confirmed": 46,
       "disputed": 0,
-      "newStories": 95,
+      "newStories": 91,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -29,7 +29,7 @@
             "New York Post",
             "Al-Monitor"
           ],
-          "outletCount": 28,
+          "outletCount": 29,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T23:01:10.005Z",
           "lastSeen": "2026-12-05T00:46:26.000Z"
@@ -92,6 +92,25 @@
           "lastSeen": "2026-12-04T15:50:40.000Z"
         },
         {
+          "headline": "Rezaei: Strait of Hormuz to remain closed until Iran's conditions are fully met.",
+          "url": "https://www.tehrantimes.com/news/532816/Rezaei-Strait-of-Hormuz-to-remain-closed-until-Iran-s-conditions",
+          "page": "https://inthelooplive.com/story/hyub08a6/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Tehran Times",
+            "Press TV",
+            "TASS",
+            "Mehr News",
+            "Geopolitics Prime",
+            "Alsaa Live News"
+          ],
+          "outletCount": 7,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T07:56:52.000Z",
+          "lastSeen": "2026-12-04T17:41:28.000Z"
+        },
+        {
           "headline": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
           "url": "https://bsky.app/profile/aljazeera.com/post/3n3v43qfkbs2h",
           "page": null,
@@ -146,24 +165,6 @@
           "place": "Syria",
           "firstSeen": "2026-12-04T13:07:41.000Z",
           "lastSeen": "2026-12-04T17:37:57.000Z"
-        },
-        {
-          "headline": "Qatar's emir, Trump discuss regional diplomacy, maritime security and Gaza",
-          "url": "https://bsky.app/profile/reuters.com/post/3n3uysb7x352u",
-          "page": "https://inthelooplive.com/story/x1dooqe6/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Reuters",
-            "Anadolu Agency",
-            "Arab News",
-            "Middle East Eye",
-            "Al-Monitor"
-          ],
-          "outletCount": 5,
-          "place": "Gaza",
-          "firstSeen": "2026-12-04T20:46:41.000Z",
-          "lastSeen": "2026-12-05T00:01:06.000Z"
         }
       ],
       "breaking": [],
@@ -199,11 +200,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 371,
-      "posts": 553,
+      "stories": 376,
+      "posts": 554,
       "confirmed": 25,
       "disputed": 0,
-      "newStories": 56,
+      "newStories": 54,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -261,24 +262,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T09:00:46.000Z",
           "lastSeen": "2026-12-04T19:57:50.000Z"
-        },
-        {
-          "headline": "Ukrainian drones hit a military plant in the Nizhny Novgorod region and a port in the Krasnodar region — Meduza",
-          "url": "https://bsky.app/profile/meduza.io/post/3n3tpkiqmvs2r",
-          "page": "https://inthelooplive.com/story/y2b1yib4/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Meduza",
-            "Ukrinform",
-            "Militarnyi",
-            "OSINT Live",
-            "WarFront Witness"
-          ],
-          "outletCount": 5,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T01:13:49.000Z",
-          "lastSeen": "2026-12-04T13:37:20.000Z"
         },
         {
           "headline": "Russia expands military infrastructure near the borders with Finland and Norway, with signs of construction at five sites — Meduza",
@@ -347,6 +330,22 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T03:37:00.000Z",
           "lastSeen": "2026-12-04T09:41:49.000Z"
+        },
+        {
+          "headline": "France and Britain say Russia’s fake transcript of a call between Macron and Burnham marks ‘a new low for the Kremlin’ — Meduza",
+          "url": "https://bsky.app/profile/meduza.io/post/3n3ul5svisa2p",
+          "page": "https://inthelooplive.com/story/jcf4syuy/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Meduza",
+            "Arab News",
+            "Press TV"
+          ],
+          "outletCount": 3,
+          "place": "Black Sea and Crimea",
+          "firstSeen": "2026-12-04T01:35:06.000Z",
+          "lastSeen": "2026-12-04T23:11:12.000Z"
         }
       ],
       "breaking": [],
@@ -357,11 +356,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 48,
-      "posts": 64,
-      "confirmed": 7,
+      "stories": 50,
+      "posts": 66,
+      "confirmed": 6,
       "disputed": 0,
-      "newStories": 10,
+      "newStories": 11,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -380,6 +379,22 @@
           "place": "Taiwan",
           "firstSeen": "2026-12-04T16:47:02.000Z",
           "lastSeen": "2026-12-04T22:43:00.000Z"
+        },
+        {
+          "headline": "READ IN FULL: Jensen Huang’s full closed-door testimony transcript.",
+          "url": "https://www.washingtonexaminer.com/news/house/4824061/jensen-huang-closed-door-testimony-transcript/",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Examiner",
+            "Wall Street Journal",
+            "Anadolu Agency"
+          ],
+          "outletCount": 3,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-04T12:57:45.000Z",
+          "lastSeen": "2026-12-05T01:02:17.000Z"
         },
         {
           "headline": "China’s revised military glossary gives troops language to prepare for new-era warfare.",
@@ -459,34 +474,19 @@
           "lastSeen": "2026-12-04T17:02:03.000Z"
         },
         {
-          "headline": "Beijing opposes politicizing trade, technology issues after Nvidia CEO says China poses threat to US national security.",
-          "url": "https://www.aa.com.tr/en/asia-pacific/beijing-opposes-politicizing-trade-technology-issues-after-nvidia-ceo-says-china-poses-threat-to-us-national-security/4147931",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "headline": "Southeast Asia Is Stuck in the G-2.",
+          "url": "https://www.foreignaffairs.com/southeast-asia/southeast-asia-stuck-g-2",
+          "page": "https://inthelooplive.com/story/cy6ywkxi/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "Anadolu Agency",
-            "Semafor"
+            "Foreign Affairs",
+            "International Crisis Group"
           ],
           "outletCount": 2,
           "place": "Beijing and US–China",
-          "firstSeen": "2026-12-04T12:57:45.000Z",
-          "lastSeen": "2026-12-04T16:08:11.076Z"
-        },
-        {
-          "headline": "Trump again hints at possibility of meeting N.",
-          "url": "https://www.koreatimes.co.kr/world/20261205/trump-again-hints-at-possibility-of-meeting-n-korean-leader?utm_source=rss",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Korea Times",
-            "The Korea Herald"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-04T01:05:03.000Z",
-          "lastSeen": "2026-12-04T16:47:02.000Z"
+          "firstSeen": "2026-12-04T09:00:00.000Z",
+          "lastSeen": "2026-12-04T11:46:12.464Z"
         }
       ],
       "breaking": [],
@@ -497,16 +497,16 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 360,
-      "posts": 555,
-      "confirmed": 39,
+      "stories": 359,
+      "posts": 551,
+      "confirmed": 38,
       "disputed": 0,
-      "newStories": 90,
+      "newStories": 83,
       "busiestPlace": "Congress",
       "top": [
         {
-          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
+          "headline": "Supreme Court clears way for Fort Hood killer's firing squad execution",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3uyrlxn4g2l",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
@@ -516,7 +516,7 @@
             "Associated Press",
             "Financial Times",
             "NBC News",
-            "CNN"
+            "Bloomberg"
           ],
           "outletCount": 29,
           "place": "Supreme Court",
@@ -531,15 +531,15 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "NBC News",
-            "Politico",
             "States Newsroom",
             "USA Today",
             "NPR",
-            "PBS"
+            "PBS",
+            "Fox News"
           ],
-          "outletCount": 13,
+          "outletCount": 12,
           "place": "Congress",
-          "firstSeen": "2026-12-04T01:06:55.000Z",
+          "firstSeen": "2026-12-04T02:01:27.000Z",
           "lastSeen": "2026-12-04T21:46:49.000Z"
         },
         {
@@ -551,8 +551,8 @@
           "outlets": [
             "USA Today",
             "CNN",
-            "Associated Press",
             "Washington Post",
+            "Associated Press",
             "NBC News",
             "CNA"
           ],
@@ -600,23 +600,23 @@
           "lastSeen": "2026-12-04T20:58:04.000Z"
         },
         {
-          "headline": "Princeton student ordered released from ICE custody",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3smhjyu2e2z",
+          "headline": "Aided by A.I., China Is Said to Have Hacked Several U.S.",
+          "url": "https://bsky.app/profile/nytimes.com/post/3n3v43ny43c2w",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Washington Post",
-            "South China Morning Post",
-            "Washington Examiner",
-            "Guardian",
-            "The Hill",
-            "Anadolu Agency"
+            "New York Times",
+            "Korea Times",
+            "Anadolu Agency",
+            "New York Post",
+            "DD Geopolitics",
+            "OSINT Live"
           ],
           "outletCount": 7,
-          "place": "Rulings on the administration",
-          "firstSeen": "2026-12-04T01:15:02.161Z",
-          "lastSeen": "2026-12-04T22:14:40.000Z"
+          "place": "Justice Department and FBI",
+          "firstSeen": "2026-12-04T20:38:37.000Z",
+          "lastSeen": "2026-12-05T01:02:03.000Z"
         },
         {
           "headline": "Trump Fumes Over Whether He Really Has to Sign Epstein Files Bill",
@@ -660,8 +660,8 @@
       "breaking": [],
       "hot": [
         {
-          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
+          "headline": "Supreme Court clears way for Fort Hood killer's firing squad execution",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3uyrlxn4g2l",
           "outlets": 25,
           "names": [
             "USA Today",
@@ -684,16 +684,16 @@
           "firstSeen": "2026-12-04T22:35:53.000Z"
         },
         {
-          "headline": "Judge allows Kennedy Center to close for renovations",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3us2wae242p",
+          "headline": "Aided by A.I., China Is Said to Have Hacked Several U.S.",
+          "url": "https://bsky.app/profile/nytimes.com/post/3n3v43ny43c2w",
           "outlets": 4,
           "names": [
-            "USA Today",
-            "CNN",
-            "Associated Press"
+            "New York Times",
+            "Korea Times",
+            "New York Post"
           ],
-          "place": "Rulings on the administration",
-          "firstSeen": "2026-12-04T17:14:04.000Z"
+          "place": "Justice Department and FBI",
+          "firstSeen": "2026-12-04T20:38:37.000Z"
         }
       ]
     },
@@ -702,9 +702,9 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 145,
-      "posts": 159,
-      "confirmed": 9,
+      "stories": 147,
+      "posts": 160,
+      "confirmed": 8,
       "disputed": 0,
       "newStories": 57,
       "busiestPlace": "Elections and polls",
@@ -816,19 +816,18 @@
           "lastSeen": "2026-12-04T09:31:37.000Z"
         },
         {
-          "headline": "Carney unveils new climate plan, says Canada to miss emissions targets.",
-          "url": "https://www.japantimes.co.jp/environment/2026/12/04/climate-change/carney-canada-emissions-target/",
+          "headline": "Facebook whistleblower tells Canada’s Parliament Meta could have prevented PEI teen’s suicide",
+          "url": "https://bsky.app/profile/nationalobserver.com/post/3n3uitrapkk2d",
           "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "Japan Times",
-            "CTV News"
+            "National Observer"
           ],
-          "outletCount": 2,
-          "place": "PM and cabinet",
-          "firstSeen": "2026-12-04T01:09:53.000Z",
-          "lastSeen": "2026-12-04T01:31:00.000Z"
+          "outletCount": 1,
+          "place": "Bills in Parliament",
+          "firstSeen": "2026-12-04T19:14:18.000Z",
+          "lastSeen": "2026-12-04T19:15:36.937Z"
         }
       ],
       "breaking": [],
