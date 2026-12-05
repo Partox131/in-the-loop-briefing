@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T06:30:53.578Z",
+  "generatedAt": "2026-12-05T06:46:21.418Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 502,
-      "posts": 837,
-      "confirmed": 46,
+      "stories": 503,
+      "posts": 836,
+      "confirmed": 44,
       "disputed": 0,
-      "newStories": 42,
+      "newStories": 39,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -174,11 +174,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 365,
-      "posts": 542,
+      "stories": 363,
+      "posts": 539,
       "confirmed": 23,
       "disputed": 0,
-      "newStories": 31,
+      "newStories": 32,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -335,7 +335,7 @@
       "posts": 71,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 13,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -472,11 +472,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 347,
-      "posts": 580,
-      "confirmed": 40,
+      "stories": 344,
+      "posts": 578,
+      "confirmed": 41,
       "disputed": 0,
-      "newStories": 32,
+      "newStories": 31,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -575,22 +575,22 @@
           "lastSeen": "2026-12-05T05:30:16.000Z"
         },
         {
-          "headline": "Second federal judge blocks Trump's proposed arch, adding another barrier to the contentious project",
-          "url": "https://bsky.app/profile/apnews.com/post/3n3t6piy74d2h",
+          "headline": "Second federal judge blocks Trump’s proposed arch, adding another barrier to the contentious project",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n3txrpinct25",
           "page": "https://inthelooplive.com/story/oxnn7gyx/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Associated Press",
             "NBC News",
             "Japan Today",
             "Washington Examiner",
             "PBS",
+            "Military Times",
             "The Hill"
           ],
           "outletCount": 9,
           "place": "Rulings on the administration",
-          "firstSeen": "2026-12-04T06:41:36.000Z",
+          "firstSeen": "2026-12-04T07:08:58.000Z",
           "lastSeen": "2026-12-04T20:58:04.000Z"
         },
         {
@@ -659,19 +659,6 @@
           ],
           "place": "Executive orders",
           "firstSeen": "2026-12-04T22:40:33.000Z"
-        },
-        {
-          "headline": "Man shot by ICE agent in San Antonio identified",
-          "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
-          "page": "https://inthelooplive.com/story/ubj43hu5/",
-          "outlets": 4,
-          "names": [
-            "NPR",
-            "Washington Post",
-            "Guardian"
-          ],
-          "place": "Immigration enforcement",
-          "firstSeen": "2026-12-04T22:35:53.000Z"
         }
       ]
     },
@@ -684,7 +671,7 @@
       "posts": 156,
       "confirmed": 12,
       "disputed": 0,
-      "newStories": 13,
+      "newStories": 9,
       "busiestPlace": "Elections and polls",
       "top": [
         {
