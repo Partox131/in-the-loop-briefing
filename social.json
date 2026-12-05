@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T12:43:34.414Z",
+  "generatedAt": "2026-12-05T12:59:18.421Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 457,
-      "posts": 767,
-      "confirmed": 41,
+      "stories": 463,
+      "posts": 766,
+      "confirmed": 38,
       "disputed": 0,
-      "newStories": 102,
+      "newStories": 111,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -48,7 +48,7 @@
             "Mehr News",
             "Anadolu Agency"
           ],
-          "outletCount": 15,
+          "outletCount": 14,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-05T07:01:59.000Z",
           "lastSeen": "2026-12-05T12:16:03.000Z"
@@ -130,24 +130,6 @@
           "lastSeen": "2026-12-04T19:47:01.000Z"
         },
         {
-          "headline": "Heavy rains flood 12 displacement camps housing over 4,000 Palestinians in Gaza.",
-          "url": "https://www.middleeastmonitor.com/20261205-heavy-rains-flood-12-displacement-camps-housing-over-4000-palestinians-in-gaza/",
-          "page": "https://inthelooplive.com/story/xade9tc7/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Middle East Monitor",
-            "Daily Sabah",
-            "Anadolu Agency",
-            "Arab News",
-            "Abu Ali Express"
-          ],
-          "outletCount": 5,
-          "place": "Gaza",
-          "firstSeen": "2026-12-04T20:25:59.000Z",
-          "lastSeen": "2026-12-05T12:19:05.000Z"
-        },
-        {
           "headline": "Qatari emir, US president discuss regional tensions, maritime navigation, Gaza in call.",
           "url": "https://www.aa.com.tr/en/middle-east/qatari-emir-us-president-discuss-regional-tensions-maritime-navigation-gaza-in-call/4148507",
           "page": "https://inthelooplive.com/story/x1dooqe6/",
@@ -164,6 +146,24 @@
           "place": "Gaza",
           "firstSeen": "2026-12-04T20:46:41.000Z",
           "lastSeen": "2026-12-05T00:01:06.000Z"
+        },
+        {
+          "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
+          "url": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269",
+          "page": "https://inthelooplive.com/story/ravw193n/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "The New Arab",
+            "South China Morning Post",
+            "Al-Monitor",
+            "Geopolitics Prime"
+          ],
+          "outletCount": 5,
+          "place": "West Bank",
+          "firstSeen": "2026-12-04T14:30:37.000Z",
+          "lastSeen": "2026-12-04T22:26:01.000Z"
         }
       ],
       "breaking": [],
@@ -174,11 +174,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 318,
-      "posts": 459,
-      "confirmed": 25,
+      "stories": 319,
+      "posts": 457,
+      "confirmed": 24,
       "disputed": 1,
-      "newStories": 79,
+      "newStories": 82,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -231,6 +231,23 @@
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-04T13:37:38.000Z",
           "lastSeen": "2026-12-04T21:26:00.000Z"
+        },
+        {
+          "headline": "Four people were killed in a major Russian overnight and morning aerial assault hitting Kyiv and Kaniv, Zelensky said.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3w3tal7bc2p",
+          "page": "https://inthelooplive.com/story/oog8jn7d/",
+          "status": "disputed",
+          "statusWords": "disputed",
+          "outlets": [
+            "Kyiv Post",
+            "The Moscow Times",
+            "Ukrinform",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 4,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-05T08:18:00.000Z",
+          "lastSeen": "2026-12-05T12:37:51.000Z"
         },
         {
           "headline": "Russia and Belarus accused NATO of threatening their security through border troop buildups, drills, and \"escalatory steps\" over Ukraine.",
@@ -296,22 +313,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-05T09:20:00.000Z",
           "lastSeen": "2026-12-05T11:27:53.000Z"
-        },
-        {
-          "headline": "A Russian jet-powered drone hit a private home in Merefa, Kharkiv region on Friday, killing two people and leaving two others with acute stress reactions.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n3vztecs322p",
-          "page": "https://inthelooplive.com/story/flfv6tp4/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "Ukrinform",
-            "Ukrainska Pravda"
-          ],
-          "outletCount": 3,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-05T06:30:00.000Z",
-          "lastSeen": "2026-12-05T09:52:16.724Z"
         }
       ],
       "breaking": [],
@@ -326,7 +327,7 @@
       "posts": 58,
       "confirmed": 4,
       "disputed": 0,
-      "newStories": 1,
+      "newStories": 2,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -460,11 +461,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 307,
+      "stories": 308,
       "posts": 526,
       "confirmed": 33,
       "disputed": 0,
-      "newStories": 32,
+      "newStories": 33,
       "busiestPlace": "White House",
       "top": [
         {
@@ -500,10 +501,10 @@
             "Arab News",
             "NBC News"
           ],
-          "outletCount": 27,
+          "outletCount": 25,
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T17:00:00.000Z",
-          "lastSeen": "2026-12-05T12:10:04.000Z"
+          "lastSeen": "2026-12-05T11:57:45.000Z"
         },
         {
           "headline": "Ex-Trump adviser John Bolton jailed for mishandling classified material.",
@@ -535,8 +536,8 @@
             "Washington Post",
             "NBC News",
             "USA Today",
-            "CNN",
-            "CNA"
+            "CNA",
+            "CNN"
           ],
           "outletCount": 11,
           "place": "Rulings on the administration",
@@ -642,8 +643,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 132,
-      "posts": 151,
+      "stories": 131,
+      "posts": 150,
       "confirmed": 12,
       "disputed": 0,
       "newStories": 12,
