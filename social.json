@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T00:08:50.029Z",
+  "generatedAt": "2026-12-05T00:24:22.141Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 505,
-      "posts": 803,
-      "confirmed": 43,
+      "stories": 507,
+      "posts": 810,
+      "confirmed": 45,
       "disputed": 0,
-      "newStories": 95,
+      "newStories": 92,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -23,16 +23,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Associated Press",
-            "NBC News",
             "Wall Street Journal",
+            "NBC News",
             "New York Post",
-            "Middle East Eye",
-            "Press TV"
+            "Press TV",
+            "The Hill"
           ],
-          "outletCount": 17,
+          "outletCount": 20,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T23:01:10.005Z",
-          "lastSeen": "2026-12-04T23:59:13.000Z"
+          "lastSeen": "2026-12-04T23:59:38.000Z"
         },
         {
           "headline": "Iran’s Revolutionary Guard says oil tanker explodes east of Strait of Hormuz.",
@@ -43,14 +43,14 @@
           "outlets": [
             "Anadolu Agency",
             "Press TV",
-            "Arab News",
             "TASS",
             "The National",
-            "Mehr News"
+            "Mehr News",
+            "The Cradle"
           ],
-          "outletCount": 14,
+          "outletCount": 12,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T00:17:00.000Z",
+          "firstSeen": "2026-12-04T01:00:05.771Z",
           "lastSeen": "2026-12-04T20:44:37.000Z"
         },
         {
@@ -169,11 +169,11 @@
         {
           "headline": "F-16 goes down over Strait of Hormuz and drone boat helps rescue the pilot",
           "url": "https://bsky.app/profile/apnews.com/post/3n3uyovztxv2g",
-          "outlets": 8,
+          "outlets": 10,
           "names": [
             "Associated Press",
-            "NBC News",
-            "Wall Street Journal"
+            "Wall Street Journal",
+            "NBC News"
           ],
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T23:01:10.005Z"
@@ -198,10 +198,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 377,
-      "posts": 557,
+      "posts": 558,
       "confirmed": 26,
       "disputed": 0,
-      "newStories": 70,
+      "newStories": 67,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -355,11 +355,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 46,
-      "posts": 62,
+      "stories": 47,
+      "posts": 63,
       "confirmed": 7,
       "disputed": 0,
-      "newStories": 9,
+      "newStories": 10,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -427,21 +427,6 @@
           "lastSeen": "2026-12-05T00:00:00.000Z"
         },
         {
-          "headline": "Beijing opposes politicizing trade, technology issues after Nvidia CEO says China poses threat to US national security.",
-          "url": "https://www.aa.com.tr/en/asia-pacific/beijing-opposes-politicizing-trade-technology-issues-after-nvidia-ceo-says-china-poses-threat-to-us-national-security/4147931",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Anadolu Agency",
-            "Semafor"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-04T12:57:45.000Z",
-          "lastSeen": "2026-12-04T16:08:11.076Z"
-        },
-        {
           "headline": "The PLA super-sizes its weapons displays it at China’s biennial air show.",
           "url": "https://www.defensenews.com/global/asia-pacific/2026/12/04/the-pla-super-sizes-its-weapons-displays-it-at-chinas-biennial-air-show/",
           "page": "https://inthelooplive.com/story/8b187zzd/",
@@ -455,6 +440,21 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T11:34:32.000Z",
           "lastSeen": "2026-12-04T11:34:32.000Z"
+        },
+        {
+          "headline": "Beijing opposes politicizing trade, technology issues after Nvidia CEO says China poses threat to US national security.",
+          "url": "https://www.aa.com.tr/en/asia-pacific/beijing-opposes-politicizing-trade-technology-issues-after-nvidia-ceo-says-china-poses-threat-to-us-national-security/4147931",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Anadolu Agency",
+            "Semafor"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-04T12:57:45.000Z",
+          "lastSeen": "2026-12-04T16:08:11.076Z"
         },
         {
           "headline": "China fired satellite weapon at missile in unprecedented space test, sources say.",
@@ -495,16 +495,16 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 362,
-      "posts": 559,
+      "stories": 361,
+      "posts": 558,
       "confirmed": 41,
       "disputed": 0,
       "newStories": 98,
       "busiestPlace": "Congress",
       "top": [
         {
-          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
+          "headline": "Supreme Court clears way for Fort Hood killer's firing squad execution",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3uyrlxn4g2l",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
@@ -513,13 +513,13 @@
             "Associated Press",
             "The Nation",
             "Reuters",
-            "Financial Times",
-            "CNN"
+            "CNN",
+            "Bloomberg"
           ],
-          "outletCount": 28,
+          "outletCount": 27,
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T11:01:29.000Z",
-          "lastSeen": "2026-12-05T00:00:44.000Z"
+          "lastSeen": "2026-12-05T00:18:10.000Z"
         },
         {
           "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
@@ -529,8 +529,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "NBC News",
-            "States Newsroom",
             "Politico",
+            "States Newsroom",
             "USA Today",
             "NPR",
             "CNA"
@@ -587,8 +587,8 @@
           "outlets": [
             "Associated Press",
             "CNN",
-            "Japan Today",
             "NBC News",
+            "Japan Today",
             "Washington Examiner",
             "PBS"
           ],
@@ -658,9 +658,9 @@
       "breaking": [],
       "hot": [
         {
-          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
-          "outlets": 24,
+          "headline": "Supreme Court clears way for Fort Hood killer's firing squad execution",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3uyrlxn4g2l",
+          "outlets": 23,
           "names": [
             "USA Today",
             "Associated Press",
@@ -688,11 +688,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 144,
-      "posts": 159,
+      "stories": 143,
+      "posts": 158,
       "confirmed": 9,
       "disputed": 0,
-      "newStories": 60,
+      "newStories": 61,
       "busiestPlace": "Elections and polls",
       "top": [
         {
