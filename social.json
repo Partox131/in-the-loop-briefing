@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T10:24:34.821Z",
+  "generatedAt": "2026-12-05T10:39:59.114Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 487,
-      "posts": 827,
-      "confirmed": 41,
+      "stories": 493,
+      "posts": 824,
+      "confirmed": 39,
       "disputed": 0,
-      "newStories": 58,
+      "newStories": 67,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -92,23 +92,23 @@
           "lastSeen": "2026-12-05T10:00:06.000Z"
         },
         {
-          "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
-          "url": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269",
-          "page": "https://inthelooplive.com/story/ravw193n/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "headline": "Yet another tanker explodes in east Hormuz as smuggling oil.",
+          "url": "https://en.mehrnews.com/news/249893/Yet-another-tanker-explodes-in-east-Hormuz-as-smuggling-oil",
+          "page": "https://inthelooplive.com/story/bq73mgts/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
           "outlets": [
-            "Arab News",
-            "The New Arab",
-            "South China Morning Post",
-            "Al-Monitor",
+            "Mehr News",
+            "Middle East Eye",
             "Anadolu Agency",
-            "Euronews"
+            "Press TV",
+            "The National",
+            "The Cradle"
           ],
           "outletCount": 7,
-          "place": "West Bank",
-          "firstSeen": "2026-12-04T10:31:15.000Z",
-          "lastSeen": "2026-12-04T22:26:01.000Z"
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T10:49:36.000Z",
+          "lastSeen": "2026-12-05T05:00:56.000Z"
         },
         {
           "headline": "IRGC Navy announced that an American unmanned vessel was seized by the IRGC Navy forces during an intelligence and operational mission in the Strait of Hormuz on Friday night..",
@@ -130,41 +130,42 @@
           "lastSeen": "2026-12-05T09:51:40.000Z"
         },
         {
-          "headline": "Trump backs Baghdad's push for state control.",
-          "url": "https://thehill.com/opinion/international/6258278-trump-supports-iraqi-centralization/",
-          "page": "https://inthelooplive.com/story/aztr649k/",
+          "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
+          "url": "https://t.me/presstv/217426",
+          "page": "https://inthelooplive.com/story/gr0m0y0i/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "The Hill",
-            "Al-Monitor",
-            "Anadolu Agency",
-            "Al Jazeera",
-            "WarFront Witness",
-            "OSINT Live"
-          ],
-          "outletCount": 6,
-          "place": "Iraq",
-          "firstSeen": "2026-12-04T10:25:22.000Z",
-          "lastSeen": "2026-12-04T17:30:00.000Z"
-        },
-        {
-          "headline": "Israeli army kills at least four people near southern Syria buffer zone.",
-          "url": "https://www.aljazeera.com/news/2026/12/4/israeli-army-kills-at-least-four-people-near-southern-syria-buffer-zone?traffic_source=rss",
-          "page": "https://inthelooplive.com/story/d4jz2s8g/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
+            "Press TV",
             "Al Jazeera",
             "Daily Sabah",
             "Quds News Network",
             "Anadolu Agency",
             "Middle East Spectator"
           ],
-          "outletCount": 5,
+          "outletCount": 6,
           "place": "Syria",
           "firstSeen": "2026-12-04T13:07:41.000Z",
-          "lastSeen": "2026-12-04T17:37:57.000Z"
+          "lastSeen": "2026-12-04T19:47:01.000Z"
+        },
+        {
+          "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
+          "url": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269",
+          "page": "https://inthelooplive.com/story/ravw193n/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "The New Arab",
+            "South China Morning Post",
+            "Al-Monitor",
+            "Anadolu Agency",
+            "Geopolitics Prime"
+          ],
+          "outletCount": 6,
+          "place": "West Bank",
+          "firstSeen": "2026-12-04T12:09:19.000Z",
+          "lastSeen": "2026-12-04T22:26:01.000Z"
         }
       ],
       "breaking": [],
@@ -175,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 345,
-      "posts": 495,
-      "confirmed": 27,
+      "stories": 334,
+      "posts": 487,
+      "confirmed": 26,
       "disputed": 1,
-      "newStories": 52,
+      "newStories": 54,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -221,21 +222,74 @@
           "lastSeen": "2026-12-04T17:10:25.000Z"
         },
         {
-          "headline": "US, Ukraine, EU and NATO declare readiness for peace talks with Russia",
-          "url": "https://bsky.app/profile/pravda.ua/post/3n3vpnfznrc27",
+          "headline": "NEW: Ukrainian officials announced on December 4 the results of Ukraine’s Operation Whale in which Ukrainian forces liberated 37 settlements and over 800 square kilometers of terr…",
+          "url": "https://bsky.app/profile/thestudyofwar.bsky.social/post/3n3v5edgkbf2f",
+          "page": "https://inthelooplive.com/?alert=bcaw5m8f&topic=ukraine-war",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Institute for the Study of War",
+            "Kyiv Independent",
+            "Kyiv Post",
+            "Militarnyi",
+            "OSINT Live"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T10:45:33.740Z",
+          "lastSeen": "2026-12-05T01:22:47.000Z"
+        },
+        {
+          "headline": "UK and France accuse Russia of stooping to 'new low' over fake transcript.",
+          "url": "https://www.france24.com/en/uk-and-france-accuse-russia-of-stooping-to-new-low-over-fake-transcript",
+          "page": "https://inthelooplive.com/story/zkxuedhk/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "France 24",
+            "Arab News",
+            "Meduza",
+            "Press TV",
+            "Kyiv Post"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T11:46:01.000Z",
+          "lastSeen": "2026-12-05T10:14:11.000Z"
+        },
+        {
+          "headline": "Ukraine, the US, the EU, NATO, and five major European nations declared on Dec.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3w3mmvel22p",
           "page": "https://inthelooplive.com/story/5mpfo4vq/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Kyiv Post",
             "Ukrainska Pravda",
             "Ukrinform",
-            "OSINT Live",
-            "Kyiv Post"
+            "OSINT Live"
           ],
           "outletCount": 4,
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T22:58:00.000Z",
           "lastSeen": "2026-12-05T10:24:18.323Z"
+        },
+        {
+          "headline": "Russia expands military infrastructure near the borders with Finland and Norway, with signs of construction at five sites — Meduza",
+          "url": "https://bsky.app/profile/meduza.io/post/3n3ucxhedwp2z",
+          "page": "https://inthelooplive.com/story/rdgml59r/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Meduza",
+            "Japan Times",
+            "Defense News",
+            "Militarnyi"
+          ],
+          "outletCount": 4,
+          "place": "Nordics",
+          "firstSeen": "2026-12-04T14:08:27.000Z",
+          "lastSeen": "2026-12-05T02:54:00.000Z"
         },
         {
           "headline": "Russia and Belarus accused NATO of threatening their security through border troop buildups, drills, and \"escalatory steps\" over Ukraine.",
@@ -270,54 +324,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T11:34:30.000Z",
           "lastSeen": "2026-12-04T21:48:50.000Z"
-        },
-        {
-          "headline": "⚡️ Zelensky appoints new commander of Ukraine's Marine Corps..",
-          "url": "https://t.me/KyivIndependent_official/57391",
-          "page": "https://inthelooplive.com/story/0vxi9e1j/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Independent",
-            "Ukrinform",
-            "Ukrainska Pravda"
-          ],
-          "outletCount": 3,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T11:40:00.000Z",
-          "lastSeen": "2026-12-04T13:40:41.480Z"
-        },
-        {
-          "headline": "Russia expands military infrastructure near the borders with Finland and Norway, with signs of construction at five sites — Meduza",
-          "url": "https://bsky.app/profile/meduza.io/post/3n3ucxhedwp2z",
-          "page": "https://inthelooplive.com/story/rdgml59r/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Meduza",
-            "Militarnyi",
-            "OSINT Live"
-          ],
-          "outletCount": 3,
-          "place": "Nordics",
-          "firstSeen": "2026-12-04T10:32:43.000Z",
-          "lastSeen": "2026-12-04T17:30:17.779Z"
-        },
-        {
-          "headline": "A Russian jet-powered drone hit a private home in Merefa, Kharkiv region on Friday, killing two people and leaving two others with acute stress reactions.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n3vztecs322p",
-          "page": "https://inthelooplive.com/story/flfv6tp4/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "Ukrinform",
-            "Ukrainska Pravda"
-          ],
-          "outletCount": 3,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-05T06:30:00.000Z",
-          "lastSeen": "2026-12-05T09:52:16.724Z"
         }
       ],
       "breaking": [],
@@ -332,7 +338,7 @@
       "posts": 64,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 4,
+      "newStories": 3,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -467,11 +473,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 338,
-      "posts": 563,
+      "stories": 331,
+      "posts": 559,
       "confirmed": 36,
       "disputed": 0,
-      "newStories": 27,
+      "newStories": 25,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -484,8 +490,8 @@
             "Bloomberg",
             "Reuters",
             "NBC News",
-            "Al Jazeera",
             "France 24",
+            "Al Jazeera",
             "Politico"
           ],
           "outletCount": 31,
@@ -494,22 +500,22 @@
           "lastSeen": "2026-12-05T10:12:41.320Z"
         },
         {
-          "headline": "Army Set to Execute Nidal Hasan, Fort Hood Shooter, by Firing Squad.",
-          "url": "https://www.nytimes.com/2026/12/05/us/politics/execution-nidal-hasan-firing-squad-fort-hood.html",
+          "headline": "“The Supreme Court has delivered a devastating blow to the rule of law and the integrity of our justice system by allowing the federal government to bypass our legal process in it…",
+          "url": "https://bsky.app/profile/chrisgeidner.bsky.social/post/3n3uk4qohu22x",
           "page": "https://inthelooplive.com/story/vbdsybdo/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Law Dork",
             "New York Times",
             "Associated Press",
             "Reuters",
             "USA Today",
-            "Arab News",
-            "NBC News"
+            "Arab News"
           ],
-          "outletCount": 25,
+          "outletCount": 28,
           "place": "Supreme Court",
-          "firstSeen": "2026-12-04T17:00:00.000Z",
+          "firstSeen": "2026-12-04T11:01:29.000Z",
           "lastSeen": "2026-12-05T10:02:35.000Z"
         },
         {
@@ -633,7 +639,7 @@
           "headline": "Trump Names UN Envoy Waltz as White House Press Secretary",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n3vym2xhbq26",
           "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "outlets": 25,
+          "outlets": 18,
           "names": [
             "Bloomberg",
             "Reuters",
