@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T05:59:32.529Z",
+  "generatedAt": "2026-12-05T06:15:05.393Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 510,
-      "posts": 841,
+      "stories": 505,
+      "posts": 839,
       "confirmed": 46,
       "disputed": 0,
-      "newStories": 44,
+      "newStories": 42,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -27,7 +27,7 @@
             "NBC News",
             "New York Times",
             "Wall Street Journal",
-            "New York Post"
+            "Khaleej Times"
           ],
           "outletCount": 34,
           "place": "Strait of Hormuz",
@@ -35,8 +35,8 @@
           "lastSeen": "2026-12-05T04:30:23.000Z"
         },
         {
-          "headline": "IRGC Navy says ‘violating’ tanker suffers explosion east of Strait of Hormuz.",
-          "url": "https://en.irna.ir/news/86340779/IRGC-Navy-says-violating-tanker-suffers-explosion-east-of-Strait",
+          "headline": "🔻 IRGC Navy says ‘violating’ tanker suffers explosion east of Strait of Hormuz.",
+          "url": "https://t.me/Irna_en/42909",
           "page": "https://inthelooplive.com/story/3r66rfi1/",
           "status": "claimed",
           "statusWords": "one side's claim",
@@ -51,7 +51,7 @@
           "outletCount": 12,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T08:58:51.000Z",
-          "lastSeen": "2026-12-05T05:42:21.000Z"
+          "lastSeen": "2026-12-05T05:43:55.000Z"
         },
         {
           "headline": "US destroys another Iranian sea drone attempting to lay mines.",
@@ -92,6 +92,25 @@
           "lastSeen": "2026-12-04T22:26:01.000Z"
         },
         {
+          "headline": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n3v43qfkbs2h",
+          "page": "https://inthelooplive.com/?alert=nqn8om86&topic=red-sea",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Reuters",
+            "Middle East Eye",
+            "Arab News",
+            "TASS",
+            "Anadolu Agency"
+          ],
+          "outletCount": 7,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-04T11:07:35.000Z",
+          "lastSeen": "2026-12-05T05:34:17.000Z"
+        },
+        {
           "headline": "❗️ Iranian delegation arrives in Beirut amid political tensions over Dahr al-Baydar case.",
           "url": "https://t.me/thecradlemedia/71968",
           "page": "https://inthelooplive.com/?alert=53jxepus&topic=lebanon",
@@ -109,25 +128,6 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-04T08:56:51.000Z",
           "lastSeen": "2026-12-04T15:50:40.000Z"
-        },
-        {
-          "headline": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n3v43qfkbs2h",
-          "page": "https://inthelooplive.com/?alert=nqn8om86&topic=red-sea",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Reuters",
-            "Middle East Eye",
-            "Arab News",
-            "TASS",
-            "Anadolu Agency"
-          ],
-          "outletCount": 6,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-04T23:04:50.000Z",
-          "lastSeen": "2026-12-05T05:34:17.000Z"
         },
         {
           "headline": "Israeli army kills at least four people near southern Syria buffer zone.",
@@ -172,7 +172,7 @@
           "headline": "Trump Says US Pilot OK After F-16 Crashes Near Strait of Hormuz",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n3vhtrrmh52c",
           "page": "https://inthelooplive.com/story/x06xiti4/",
-          "outlets": 8,
+          "outlets": 6,
           "names": [
             "Associated Press",
             "NBC News",
@@ -188,11 +188,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 363,
-      "posts": 540,
+      "stories": 364,
+      "posts": 541,
       "confirmed": 23,
       "disputed": 0,
-      "newStories": 23,
+      "newStories": 27,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -215,14 +215,14 @@
           "lastSeen": "2026-12-04T17:10:25.000Z"
         },
         {
-          "headline": "Estonia warns NATO would block Russia’s access to the Baltic Sea if Moscow attacks an EU or NATO member — Meduza",
-          "url": "https://bsky.app/profile/meduza.io/post/3n3uoj3yfw42s",
+          "headline": "Estonia vows to close Baltic Sea to Russian ships if Moscow attacks NATO or EU.",
+          "url": "https://www.ukrinform.net/rubric-polytics/4191624-estonia-vows-to-close-baltic-sea-to-russian-ships-if-moscow-attacks-nato-or-eu.html",
           "page": "https://inthelooplive.com/story/ucrhjmul/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Meduza",
             "Ukrinform",
+            "Meduza",
             "Militarnyi",
             "ERR News",
             "Anadolu Agency",
@@ -486,8 +486,8 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 348,
-      "posts": 575,
+      "stories": 346,
+      "posts": 576,
       "confirmed": 39,
       "disputed": 0,
       "newStories": 36,
@@ -501,11 +501,11 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "USA Today",
-            "Reuters",
             "Associated Press",
+            "Reuters",
             "Arab News",
-            "NBC News",
-            "CNA"
+            "CNA",
+            "NBC News"
           ],
           "outletCount": 29,
           "place": "Supreme Court",
@@ -520,16 +520,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "CBS News",
+            "Reuters",
+            "France 24",
             "NBC News",
             "CNN",
-            "Guardian",
-            "Politico",
-            "New York Post"
+            "Guardian"
           ],
-          "outletCount": 24,
+          "outletCount": 26,
           "place": "White House",
           "firstSeen": "2026-12-05T04:23:42.000Z",
-          "lastSeen": "2026-12-05T05:29:53.725Z"
+          "lastSeen": "2026-12-05T06:10:45.000Z"
         },
         {
           "headline": "John Bolton sentenced to 6 months in prison in classified documents case",
@@ -560,8 +560,8 @@
             "Associated Press",
             "USA Today",
             "Washington Post",
-            "CNN",
             "NBC News",
+            "CNN",
             "CNA"
           ],
           "outletCount": 11,
@@ -598,9 +598,9 @@
             "Associated Press",
             "NBC News",
             "Japan Today",
-            "CNN",
             "Washington Examiner",
-            "PBS"
+            "PBS",
+            "CNN"
           ],
           "outletCount": 9,
           "place": "Rulings on the administration",
@@ -652,11 +652,11 @@
           "headline": "Trump names Mike Waltz as White House press secretary",
           "url": "https://bsky.app/profile/cbsnews.com/post/3n3vhv2e2b72i",
           "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "outlets": 20,
+          "outlets": 22,
           "names": [
             "CBS News",
-            "NBC News",
-            "CNN"
+            "Reuters",
+            "NBC News"
           ],
           "place": "White House",
           "firstSeen": "2026-12-05T04:23:42.000Z"
@@ -678,7 +678,7 @@
           "headline": "Man shot by ICE agent in San Antonio identified",
           "url": "https://bsky.app/profile/npr.org/post/3n3vciffrhv26",
           "page": "https://inthelooplive.com/story/ubj43hu5/",
-          "outlets": 7,
+          "outlets": 6,
           "names": [
             "NPR",
             "Washington Post",
@@ -698,7 +698,7 @@
       "posts": 157,
       "confirmed": 13,
       "disputed": 0,
-      "newStories": 13,
+      "newStories": 14,
       "busiestPlace": "Elections and polls",
       "top": [
         {
