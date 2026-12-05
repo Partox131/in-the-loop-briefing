@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T16:01:53.253Z",
+  "generatedAt": "2026-12-05T16:17:26.301Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 458,
-      "posts": 792,
-      "confirmed": 36,
+      "stories": 459,
+      "posts": 800,
+      "confirmed": 38,
       "disputed": 0,
-      "newStories": 163,
+      "newStories": 168,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -54,6 +54,25 @@
           "lastSeen": "2026-12-05T14:32:01.000Z"
         },
         {
+          "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
+          "url": "https://t.me/presstv/217426",
+          "page": "https://inthelooplive.com/story/d4jz2s8g/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Press TV",
+            "The New Arab",
+            "Middle East Eye",
+            "Al Jazeera",
+            "The National",
+            "Al-Monitor"
+          ],
+          "outletCount": 10,
+          "place": "Syria",
+          "firstSeen": "2026-12-04T16:36:36.000Z",
+          "lastSeen": "2026-12-04T19:47:01.000Z"
+        },
+        {
           "headline": "US destroys another Iranian sea drone attempting to lay mines.",
           "url": "https://thehill.com/newsletters/defense-national-security/6260856-us-destroys-another-iranian-sea-drone-attempting-to-lay-mines/",
           "page": "https://inthelooplive.com/story/tvyo76m9/",
@@ -92,22 +111,23 @@
           "lastSeen": "2026-12-05T12:08:01.000Z"
         },
         {
-          "headline": "Iran's Araghchi hints at possible shift in nuclear doctrine and warns of 'very dangerous' situation.",
-          "url": "https://www.thenationalnews.com/news/mena/2026/12/05/irans-araghchi-hints-at-possible-shift-in-nuclear-doctrine-and-warns-of-very-dangerous-situation/",
-          "page": "https://inthelooplive.com/story/yup9zkp5/",
+          "headline": "Iran's Araghchi says US war goals have failed, urges negotiated solution",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n3wof3kkwr2a",
+          "page": "https://inthelooplive.com/story/4byccxyq/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Al Jazeera",
             "The National",
             "Mehr News",
             "Press TV",
-            "DD Geopolitics",
-            "Clash Report"
+            "Jerusalem Post",
+            "DD Geopolitics"
           ],
-          "outletCount": 5,
+          "outletCount": 7,
           "place": "War in Iran",
-          "firstSeen": "2026-12-05T14:01:40.000Z",
-          "lastSeen": "2026-12-05T15:32:39.000Z"
+          "firstSeen": "2026-12-05T13:41:01.000Z",
+          "lastSeen": "2026-12-05T16:00:06.041Z"
         },
         {
           "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
@@ -120,47 +140,32 @@
             "Arab News",
             "Anadolu Agency",
             "Middle East Eye",
-            "TASS"
+            "TASS",
+            "Al Jazeera"
           ],
-          "outletCount": 5,
+          "outletCount": 6,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-04T23:04:50.000Z",
-          "lastSeen": "2026-12-05T09:20:22.000Z"
+          "lastSeen": "2026-12-05T12:09:40.000Z"
         },
         {
-          "headline": "Qatari emir, US president discuss regional tensions, maritime navigation, Gaza in call.",
-          "url": "https://www.aa.com.tr/en/middle-east/qatari-emir-us-president-discuss-regional-tensions-maritime-navigation-gaza-in-call/4148507",
+          "headline": "⭕️ Qatar’s Emir Tamim bin Hamad Al-Thani and US President Donald Trump discussed diplomatic efforts to ease regional tensions, safeguard freedom of maritime navigation, and streng…",
+          "url": "https://t.me/thecradlemedia/72017",
           "page": "https://inthelooplive.com/story/x1dooqe6/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "The Cradle",
             "Anadolu Agency",
             "Arab News",
             "Middle East Eye",
             "Al-Monitor",
             "Reuters"
           ],
-          "outletCount": 5,
+          "outletCount": 6,
           "place": "Gaza",
           "firstSeen": "2026-12-04T20:46:41.000Z",
-          "lastSeen": "2026-12-05T00:01:06.000Z"
-        },
-        {
-          "headline": "Hezbollah chief Sheikh Naim Qassem says Lebanon's political authority's referral of the Dahr al-Baydar truck case to the Judicial Council implements a US-Israeli order and bears r…",
-          "url": "https://t.me/presstv/217536",
-          "page": "https://inthelooplive.com/story/ril9dvej/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Press TV",
-            "IRNA",
-            "Mehr News",
-            "Resistance Trench"
-          ],
-          "outletCount": 4,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-05T12:22:20.000Z",
-          "lastSeen": "2026-12-05T15:12:50.000Z"
+          "lastSeen": "2026-12-05T15:59:26.000Z"
         }
       ],
       "breaking": [],
@@ -185,11 +190,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 315,
-      "posts": 448,
+      "stories": 309,
+      "posts": 441,
       "confirmed": 26,
       "disputed": 1,
-      "newStories": 99,
+      "newStories": 97,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -261,6 +266,23 @@
           "lastSeen": "2026-12-05T13:30:37.000Z"
         },
         {
+          "headline": "Russian guided aerial bombs struck the settlement of Balabyne in Ukraine's Zaporizhzhia region on Dec.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3wfcx3ec22p",
+          "page": "https://inthelooplive.com/story/te5xc2ea/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Militarnyi",
+            "Ukrainska Pravda",
+            "Liveuamap"
+          ],
+          "outletCount": 4,
+          "place": "Front line",
+          "firstSeen": "2026-12-05T09:51:39.000Z",
+          "lastSeen": "2026-12-05T15:58:12.000Z"
+        },
+        {
           "headline": "Why has MI6 chief issued warnings about Russian AI cyber-attacks?.",
           "url": "https://www.theguardian.com/technology/2026/dec/05/why-mi6-chief-issued-warnings-russian-ai-cyber-attacks",
           "page": "https://inthelooplive.com/story/xph8midg/",
@@ -307,34 +329,32 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-05T09:20:00.000Z",
           "lastSeen": "2026-12-05T11:27:53.000Z"
-        },
-        {
-          "headline": "UK and France accuse Russia of stooping to 'new low' over fake transcript.",
-          "url": "https://www.france24.com/en/uk-and-france-accuse-russia-of-stooping-to-new-low-over-fake-transcript",
-          "page": "https://inthelooplive.com/story/jcf4syuy/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "France 24",
-            "Arab News",
-            "Meduza"
-          ],
-          "outletCount": 3,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T19:57:01.049Z",
-          "lastSeen": "2026-12-05T10:14:11.000Z"
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "Russian guided aerial bombs struck the settlement of Balabyne in Ukraine's Zaporizhzhia region on Dec.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3wfcx3ec22p",
+          "page": "https://inthelooplive.com/story/te5xc2ea/",
+          "outlets": 3,
+          "names": [
+            "Kyiv Post",
+            "Militarnyi",
+            "Ukrainska Pravda"
+          ],
+          "place": "Front line",
+          "firstSeen": "2026-12-05T09:51:39.000Z"
+        }
+      ]
     },
     {
       "id": "east-asia",
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 44,
-      "posts": 54,
+      "stories": 43,
+      "posts": 53,
       "confirmed": 3,
       "disputed": 0,
       "newStories": 7,
@@ -470,11 +490,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 271,
-      "posts": 473,
-      "confirmed": 28,
+      "stories": 285,
+      "posts": 470,
+      "confirmed": 30,
       "disputed": 0,
-      "newStories": 41,
+      "newStories": 43,
       "busiestPlace": "White House",
       "top": [
         {
@@ -495,25 +515,6 @@
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T19:20:44.317Z",
           "lastSeen": "2026-12-05T15:59:16.246Z"
-        },
-        {
-          "headline": "Trump announces Mike Waltz as next White House press secretary",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3witrtv362b",
-          "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Washington Post",
-            "USA Today",
-            "NBC News",
-            "Reuters",
-            "Bloomberg",
-            "Politico"
-          ],
-          "outletCount": 22,
-          "place": "White House",
-          "firstSeen": "2026-12-05T04:23:42.000Z",
-          "lastSeen": "2026-12-05T14:20:57.026Z"
         },
         {
           "headline": "Man in critical condition after shooting by ICE officer in San Antonio",
@@ -565,7 +566,7 @@
             "CNA",
             "CNN",
             "Japan Today",
-            "USA Today"
+            "Washington Examiner"
           ],
           "outletCount": 11,
           "place": "Rulings on the administration",
@@ -628,6 +629,24 @@
           "place": "Hearings and investigations",
           "firstSeen": "2026-12-05T00:28:12.000Z",
           "lastSeen": "2026-12-05T14:27:55.000Z"
+        },
+        {
+          "headline": "Waltz to become White House press secretary",
+          "url": "https://bsky.app/profile/politico.com/post/3n3viiq2sza2z",
+          "page": "https://inthelooplive.com/story/k8af4vuq/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Politico",
+            "BBC",
+            "The National",
+            "Wall Street Journal",
+            "TASS"
+          ],
+          "outletCount": 5,
+          "place": "White House",
+          "firstSeen": "2026-12-05T04:38:12.000Z",
+          "lastSeen": "2026-12-05T05:25:10.000Z"
         }
       ],
       "breaking": [],
@@ -636,7 +655,7 @@
           "headline": "The Supreme Court and a federal district court both declined to pause the firing squad execution of Fort Hood shooter Nidal Hasan in the hours leading up to the scheduled event Sa…",
           "url": "https://bsky.app/profile/cnn.com/post/3n3wf5xpxua2m",
           "page": "https://inthelooplive.com/story/6fem8fd2/",
-          "outlets": 5,
+          "outlets": 4,
           "names": [
             "CNN",
             "Politico",
@@ -652,11 +671,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 128,
+      "stories": 129,
       "posts": 146,
-      "confirmed": 13,
+      "confirmed": 12,
       "disputed": 0,
-      "newStories": 20,
+      "newStories": 21,
       "busiestPlace": "Elections and polls",
       "top": [
         {
@@ -693,20 +712,20 @@
           "lastSeen": "2026-12-04T22:06:36.000Z"
         },
         {
-          "headline": "Poilievre wrapping Washington trip after meeting with U.S.",
-          "url": "https://www.ctvnews.ca/politics/article/poilievre-wrapping-washington-trip-after-meeting-with-us-lawmakers/",
-          "page": "https://inthelooplive.com/story/nw5vjfyt/",
+          "headline": "Ontario vote tough but winnable for Poilievre, strategists say.",
+          "url": "https://globalnews.ca/news/12180526/poilievre-brantford-byelection/",
+          "page": "https://inthelooplive.com/story/418a9o83/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "CTV News",
+            "Global News",
             "Toronto Star",
             "Winnipeg Free Press"
           ],
           "outletCount": 3,
-          "place": "House of Commons",
-          "firstSeen": "2026-12-04T16:03:09.000Z",
-          "lastSeen": "2026-12-04T20:08:50.000Z"
+          "place": "Elections and polls",
+          "firstSeen": "2026-12-05T11:00:06.000Z",
+          "lastSeen": "2026-12-05T15:59:25.000Z"
         },
         {
           "headline": "Ottawa tossed out targets measuring climate success — here's what it's doing instead.",
@@ -722,21 +741,6 @@
           "place": "PM and cabinet",
           "firstSeen": "2026-12-04T21:53:00.000Z",
           "lastSeen": "2026-12-05T11:00:02.000Z"
-        },
-        {
-          "headline": "Conservatives strategists see tough but winnable race for Poilievre in Ontario vote.",
-          "url": "https://www.thestar.com/politics/federal/conservatives-strategists-see-tough-but-winnable-race-for-poilievre-in-ontario-vote/article_9462e7c1-d40c-5a65-9284-eb94e8b6aa04.html",
-          "page": "https://inthelooplive.com/story/418a9o83/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Toronto Star",
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 2,
-          "place": "Elections and polls",
-          "firstSeen": "2026-12-05T11:00:06.000Z",
-          "lastSeen": "2026-12-05T11:00:06.000Z"
         },
         {
           "headline": "Quebec auditor raises concerns over system of enrolment to family doctor groups",
@@ -782,6 +786,21 @@
           "place": "Quebec",
           "firstSeen": "2026-12-04T17:28:00.000Z",
           "lastSeen": "2026-12-04T17:28:21.000Z"
+        },
+        {
+          "headline": "Man charged under new hate crime law in attack on Muslim woman in Edmonton",
+          "url": "https://www.winnipegfreepress.com/arts-and-life/life/faith/2026/12/04/man-charged-under-new-hate-crime-law-in-attack-on-muslim-woman-in-edmonton",
+          "page": "https://inthelooplive.com/story/765b8pji/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "Global News"
+          ],
+          "outletCount": 2,
+          "place": "Alberta",
+          "firstSeen": "2026-12-04T18:10:02.000Z",
+          "lastSeen": "2026-12-04T22:26:48.470Z"
         }
       ],
       "breaking": [],
