@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T01:19:08.964Z",
+  "generatedAt": "2026-12-05T01:34:40.415Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,9 +8,9 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 511,
-      "posts": 829,
-      "confirmed": 46,
+      "stories": 516,
+      "posts": 837,
+      "confirmed": 45,
       "disputed": 0,
       "newStories": 91,
       "busiestPlace": "Lebanon",
@@ -32,7 +32,7 @@
           "outletCount": 29,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T23:01:10.005Z",
-          "lastSeen": "2026-12-05T00:46:26.000Z"
+          "lastSeen": "2026-12-05T01:15:53.000Z"
         },
         {
           "headline": "Tanker carrying out ship-to-ship transfer of crude explodes in Hormuz, IRGC says",
@@ -73,6 +73,25 @@
           "lastSeen": "2026-12-04T22:26:01.000Z"
         },
         {
+          "headline": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n3v43qfkbs2h",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "TASS",
+            "Anadolu Agency",
+            "Middle East Eye",
+            "Arab News",
+            "WAM"
+          ],
+          "outletCount": 7,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-04T03:41:46.000Z",
+          "lastSeen": "2026-12-05T01:00:05.453Z"
+        },
+        {
           "headline": "❗️ Iranian delegation arrives in Beirut amid political tensions over Dahr al-Baydar case.",
           "url": "https://t.me/thecradlemedia/71968",
           "page": null,
@@ -109,25 +128,6 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T07:56:52.000Z",
           "lastSeen": "2026-12-04T17:41:28.000Z"
-        },
-        {
-          "headline": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n3v43qfkbs2h",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "TASS",
-            "Anadolu Agency",
-            "Middle East Eye",
-            "WAM",
-            "Khaleej Times"
-          ],
-          "outletCount": 6,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-04T01:27:14.000Z",
-          "lastSeen": "2026-12-05T01:00:05.453Z"
         },
         {
           "headline": "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM.",
@@ -201,10 +201,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 376,
-      "posts": 554,
+      "posts": 553,
       "confirmed": 25,
       "disputed": 0,
-      "newStories": 54,
+      "newStories": 50,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -246,13 +246,13 @@
           "lastSeen": "2026-12-04T21:26:00.000Z"
         },
         {
-          "headline": "Ukraine war latest: Operation Whale 'eliminates' 16,000 Russian troops, Ukraine says",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n3ul4zxhwk2b",
-          "page": "https://inthelooplive.com/story/bbwzcvlq/",
+          "headline": "NEW: Ukrainian officials announced on December 4 the results of Ukraine’s Operation Whale in which Ukrainian forces liberated 37 settlements and over 800 square kilometers of terr…",
+          "url": "https://bsky.app/profile/thestudyofwar.bsky.social/post/3n3v5edgkbf2f",
+          "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Kyiv Independent",
+            "Institute for the Study of War",
             "Kyiv Post",
             "Militarnyi",
             "Ukrinform",
@@ -261,7 +261,7 @@
           "outletCount": 5,
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T09:00:46.000Z",
-          "lastSeen": "2026-12-04T19:57:50.000Z"
+          "lastSeen": "2026-12-05T01:22:47.000Z"
         },
         {
           "headline": "Russia expands military infrastructure near the borders with Finland and Norway, with signs of construction at five sites — Meduza",
@@ -281,14 +281,14 @@
           "lastSeen": "2026-12-04T17:30:17.779Z"
         },
         {
-          "headline": "Drones Attack Temryuk Port, From Which Russia Ships Cargo to Occupied Crimea.",
-          "url": "https://militarnyi.com/en/news/drones-attack-temryuk-port-from-which-russia-ships-cargo-to-occupied-crimea/?utm_source=rss&utm_medium=rss&utm_campaign=drones-attack-temryuk-port-from-which-russia-ships-cargo-to-occupied-crimea",
+          "headline": "Drones attack port used to supply Crimea in Russia's Krasnodar Krai – photo, videos",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n3tbkumjrk2a",
           "page": "https://inthelooplive.com/story/wce4rrwl/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Militarnyi",
             "Ukrainska Pravda",
+            "Militarnyi",
             "Ukrinform",
             "OSINT Live"
           ],
@@ -332,20 +332,20 @@
           "lastSeen": "2026-12-04T09:41:49.000Z"
         },
         {
-          "headline": "France and Britain say Russia’s fake transcript of a call between Macron and Burnham marks ‘a new low for the Kremlin’ — Meduza",
-          "url": "https://bsky.app/profile/meduza.io/post/3n3ul5svisa2p",
-          "page": "https://inthelooplive.com/story/jcf4syuy/",
+          "headline": "Ukraine war latest: Operation Whale 'eliminates' 16,000 Russian troops, Ukraine says",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n3ul4zxhwk2b",
+          "page": "https://inthelooplive.com/story/bbwzcvlq/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Meduza",
-            "Arab News",
-            "Press TV"
+            "Kyiv Independent",
+            "OSINT Live",
+            "Liveuamap"
           ],
           "outletCount": 3,
-          "place": "Black Sea and Crimea",
-          "firstSeen": "2026-12-04T01:35:06.000Z",
-          "lastSeen": "2026-12-04T23:11:12.000Z"
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T09:09:48.000Z",
+          "lastSeen": "2026-12-04T19:57:50.000Z"
         }
       ],
       "breaking": [],
@@ -357,10 +357,10 @@
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
       "stories": 50,
-      "posts": 66,
+      "posts": 67,
       "confirmed": 6,
       "disputed": 0,
-      "newStories": 11,
+      "newStories": 9,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -404,8 +404,8 @@
           "statusWords": "reported, not yet confirmed",
           "outlets": [
             "South China Morning Post",
-            "Institute for the Study of War",
-            "Jamestown Foundation"
+            "Jamestown Foundation",
+            "Institute for the Study of War"
           ],
           "outletCount": 3,
           "place": "Beijing and US–China",
@@ -497,11 +497,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 359,
+      "stories": 358,
       "posts": 551,
-      "confirmed": 38,
+      "confirmed": 37,
       "disputed": 0,
-      "newStories": 83,
+      "newStories": 80,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -514,8 +514,8 @@
             "USA Today",
             "Reuters",
             "Associated Press",
-            "Financial Times",
             "NBC News",
+            "Financial Times",
             "Bloomberg"
           ],
           "outletCount": 29,
@@ -551,8 +551,8 @@
           "outlets": [
             "USA Today",
             "CNN",
-            "Washington Post",
             "Associated Press",
+            "Washington Post",
             "NBC News",
             "CNA"
           ],
@@ -594,7 +594,7 @@
             "Washington Examiner",
             "PBS"
           ],
-          "outletCount": 9,
+          "outletCount": 10,
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T06:41:36.000Z",
           "lastSeen": "2026-12-04T20:58:04.000Z"
@@ -662,7 +662,7 @@
         {
           "headline": "Supreme Court clears way for Fort Hood killer's firing squad execution",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3uyrlxn4g2l",
-          "outlets": 25,
+          "outlets": 21,
           "names": [
             "USA Today",
             "Reuters",
@@ -702,9 +702,9 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 147,
-      "posts": 160,
-      "confirmed": 8,
+      "stories": 148,
+      "posts": 162,
+      "confirmed": 9,
       "disputed": 0,
       "newStories": 57,
       "busiestPlace": "Elections and polls",
@@ -754,6 +754,21 @@
           "place": "Alberta",
           "firstSeen": "2026-12-04T18:10:02.000Z",
           "lastSeen": "2026-12-04T22:26:48.470Z"
+        },
+        {
+          "headline": "Militants take hostages in Pakistan mining camp attack.",
+          "url": "https://www.arabnews.com/world/militants-take-hostages-in-pakistan-mining-camp-attack-3015292",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "South China Morning Post"
+          ],
+          "outletCount": 2,
+          "place": "Provinces",
+          "firstSeen": "2026-12-05T01:07:57.000Z",
+          "lastSeen": "2026-12-05T01:18:06.000Z"
         },
         {
           "headline": "Alberta NDP files lawsuit asking court to reject controversial new electoral map.",
@@ -814,23 +829,20 @@
           "place": "Bills in Parliament",
           "firstSeen": "2026-12-04T09:00:10.000Z",
           "lastSeen": "2026-12-04T09:31:37.000Z"
-        },
-        {
-          "headline": "Facebook whistleblower tells Canada’s Parliament Meta could have prevented PEI teen’s suicide",
-          "url": "https://bsky.app/profile/nationalobserver.com/post/3n3uitrapkk2d",
-          "page": null,
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "National Observer"
-          ],
-          "outletCount": 1,
-          "place": "Bills in Parliament",
-          "firstSeen": "2026-12-04T19:14:18.000Z",
-          "lastSeen": "2026-12-04T19:15:36.937Z"
         }
       ],
-      "breaking": [],
+      "breaking": [
+        {
+          "headline": "Militants take hostages in Pakistan mining camp attack.",
+          "url": "https://www.arabnews.com/world/militants-take-hostages-in-pakistan-mining-camp-attack-3015292",
+          "outlets": 2,
+          "names": [
+            "South China Morning Post"
+          ],
+          "place": "Provinces",
+          "firstSeen": "2026-12-05T01:07:57.000Z"
+        }
+      ],
       "hot": []
     }
   ],
