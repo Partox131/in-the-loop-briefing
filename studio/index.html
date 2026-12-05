@@ -284,8 +284,8 @@
   function chip(send, ready) {
     if (send?.status === 'sent') return `<span class="chip sent">Posted${send.url ? ` · <a href="${esc(send.url)}" target="_blank" rel="noopener">view</a>` : ''}</span>`;
     if (send?.status === 'sending') return '<span class="chip sending">Posting…</span>';
-    if (send?.status === 'failed') return '<span class="chip failed">Failed</span>';
-    if (send?.status === 'skipped') return '<span class="chip off">Skipped</span>';
+    if (send?.status === 'failed') return `<span class="chip failed"${send.error ? ` title="${esc(send.error)}"` : ''}>Failed</span>`;
+    if (send?.status === 'skipped') return /^Daily limit/.test(send.error || '') ? `<span class="chip off" title="${esc(send.error)}">Daily limit</span>` : '<span class="chip off">Skipped</span>';
     if (!ready) return '<span class="chip off">Not connected</span>';
     return '';
   }
