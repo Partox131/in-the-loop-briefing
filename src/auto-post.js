@@ -15,8 +15,9 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=f4c9007835';
-import { tagUrl } from './utm.js?v=f4c9007835';
+import { lengthFor, LIMITS } from './social-publish.js?v=c13a3e84cf';
+import { tagUrl } from './utm.js?v=c13a3e84cf';
+import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=c13a3e84cf';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -45,6 +46,8 @@ export const DEFAULT_SETTINGS = {
   // youtube can be the morning one for now"; Instagram added 3 Dec 2026 once its
   // connection worked: "make sure instagram posts also upload automatically").
   video: { instagram: true, tiktok: true, youtube: true },
+  // Story videos made from the news and posted on their own (src/story-video.js; Amir, 5 Dec 2026).
+  story: STORY_DEFAULTS,
   v: 2,                    // settings version: files without it predate Instagram Stories being on
 };
 
@@ -69,6 +72,7 @@ export function cleanSettings(o = {}) {
     // A file saved before version 2 (4 Dec 2026) had Instagram Story off only for the test, so it turns on.
     channels: Object.fromEntries(ALERT_CHANNELS.map((ch) => [ch, ch === 'igstory' && !(o.v >= 2) ? true : bool(c[ch], d.channels[ch])])),
     video: Object.fromEntries(VIDEO_CHANNELS.map((ch) => [ch, bool(v[ch], d.video[ch])])),
+    story: cleanStorySettings(o.story),
     v: 2,
   };
 }

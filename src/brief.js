@@ -12,20 +12,20 @@
 //                                                      ▼
 //                     breadth quota (fewer items per child higher up)
 
-import { ago, bold, cyan, dim, formatPost, green, magenta, yellow } from './format.js?v=f4c9007835';
-import { applyQuota, rankPosts } from './rank.js?v=f4c9007835';
-import { searchTopic } from './search.js?v=f4c9007835';
-import { KEEP_PER_VOICE } from './snapshot.js?v=f4c9007835';
-import { buildStorylines } from './storylines.js?v=f4c9007835';
-import { byDid, resolveVoices, TIER_NAME, voicesFor } from './voices.js?v=f4c9007835';
-import { conflictOfNode } from './credibility.js?v=f4c9007835';
+import { ago, bold, cyan, dim, formatPost, green, magenta, yellow } from './format.js?v=c13a3e84cf';
+import { applyQuota, rankPosts } from './rank.js?v=c13a3e84cf';
+import { searchTopic } from './search.js?v=c13a3e84cf';
+import { KEEP_PER_VOICE } from './snapshot.js?v=c13a3e84cf';
+import { buildStorylines } from './storylines.js?v=c13a3e84cf';
+import { byDid, resolveVoices, TIER_NAME, voicesFor } from './voices.js?v=c13a3e84cf';
+import { conflictOfNode } from './credibility.js?v=c13a3e84cf';
 
 /**
  * @param {object} o
- * @param {import('./bsky.js?v=f4c9007835').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=f4c9007835').makeHierarchy>} o.hierarchy
+ * @param {import('./bsky.js?v=c13a3e84cf').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=c13a3e84cf').makeHierarchy>} o.hierarchy
  * @param {string} o.node
- * @param {import('./voices.js?v=f4c9007835').Voice[]} o.voices   the whole registry
+ * @param {import('./voices.js?v=c13a3e84cf').Voice[]} o.voices   the whole registry
  * @param {Date} o.since
  * @param {Date} [o.now]
  * @param {boolean} [o.search]   also pull the open conversation via search (default true)

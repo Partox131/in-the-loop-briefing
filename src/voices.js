@@ -5,8 +5,8 @@
 // A voice file lists accounts by handle (easier to curate); at runtime we
 // resolve handles to DIDs, which is what we key on (handles can change).
 
-import { stateCountry } from './flags.js?v=f4c9007835';
-import { credibilityTag, independenceOf, partiesOf } from './credibility.js?v=f4c9007835';
+import { stateCountry } from './flags.js?v=c13a3e84cf';
+import { credibilityTag, independenceOf, partiesOf } from './credibility.js?v=c13a3e84cf';
 
 /** Base weight per tier. Officials and OSINT are useful but never promoted alone. */
 export const TIER_WEIGHT = { 1: 1.0, 2: 0.9, 3: 0.7, 4: 0.6, 5: 0.5 };

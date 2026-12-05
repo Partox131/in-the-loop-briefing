@@ -15,7 +15,7 @@
 // Every function takes `deps` ({ fetch, sleep }) so tests can stand in for the
 // networks. No dependencies.
 
-import { tagLinks } from './utm.js?v=f4c9007835';
+import { tagLinks } from './utm.js?v=c13a3e84cf';
 
 export const LIMITS = { bluesky: 300, threads: 500, x: 280, instagram: 2200, igstory: 0, tiktok: 2200, youtubeTitle: 100, youtube: 5000 };
 export const CHANNELS = ['bluesky', 'threads', 'x', 'instagram', 'igstory', 'tiktok', 'youtube'];
@@ -24,6 +24,7 @@ export const LABEL = { bluesky: 'Bluesky', threads: 'Threads', x: 'X', instagram
 
 const BSKY = 'https://bsky.social/xrpc';
 const THREADS = 'https://graph.threads.net/v1.0';
+const BSKY_VIDEO = 'https://video.bsky.app/xrpc';
 const IG = 'https://graph.instagram.com/v23.0';
 const BUFFER = 'https://api.buffer.com';
 
@@ -189,13 +190,47 @@ async function blueskyImage(deps, session, image) {
   return { $type: 'app.bsky.embed.images', images: [{ alt: String(image.alt || '').slice(0, 1000), image: up.blob, aspectRatio: { width: 1080, height: 1920 } }] };
 }
 
-/** `image` ({ bytes, alt }): post the share card instead of the link card (the link stays clickable in the text). */
-export async function postBluesky(deps, creds, { text }, { now = () => new Date(), image = null } = {}) {
+/**
+ * A video as a Bluesky video embed, through Bluesky's video service (so it plays as soon as the post is up):
+ * a service token from our PDS, upload the mp4, wait for the job to give back the blob.
+ * `video`: { bytes, name, width, height, alt }. "already_exists" still carries the blob of the earlier upload.
+ */
+export async function blueskyVideo(deps, session, video, { waitMs = 2_000, tries = 150 } = {}) {
+  const pds = (session.didDoc?.service || []).find((x) => String(x.id).endsWith('#atproto_pds'))?.serviceEndpoint || 'https://bsky.social';
+  const aud = `did:web:${new URL(pds).host}`;
+  const exp = Math.floor(+(deps.now?.() ?? Date.now()) / 1000) + 30 * 60;
+  const auth = await call(deps, `${BSKY}/com.atproto.server.getServiceAuth?${form({ aud, lxm: 'com.atproto.repo.uploadBlob', exp })}`, { headers: { Authorization: `Bearer ${session.accessJwt}` } }, 'Bluesky video token');
+  const res = await deps.fetch(`${BSKY_VIDEO}/app.bsky.video.uploadVideo?${form({ did: session.did, name: video.name || 'video.mp4' })}`, {
+    method: 'POST', headers: { Authorization: `Bearer ${auth.token}`, 'Content-Type': 'video/mp4', 'Content-Length': String(video.bytes.length) }, body: video.bytes,
+  });
+  let job = null;
+  try { job = JSON.parse(await res.text()); } catch { job = null; }
+  job = job?.jobStatus || job;
+  if (!res.ok && !job?.blob && !job?.jobId) throw new Error(`Bluesky video upload: ${res.status} ${job?.message || job?.error || res.statusText}`);
+  let blob = job?.blob || null;
+  for (let i = 0; !blob; i++) {
+    if (i >= tries) throw new Error('Bluesky video: still processing, gave up');
+    await deps.sleep(waitMs);
+    const r = await deps.fetch(`${BSKY_VIDEO}/app.bsky.video.getJobStatus?${form({ jobId: job.jobId })}`, { headers: { Authorization: `Bearer ${auth.token}` } });
+    let b = null;
+    try { b = JSON.parse(await r.text()); } catch { b = null; }
+    const st = b?.jobStatus || b || {};
+    if (st.blob) { blob = st.blob; break; }
+    if (st.state === 'JOB_STATE_FAILED' || (!r.ok && r.status !== 429 && r.status < 500)) throw new Error(`Bluesky video: ${st.error || st.message || b?.message || r.status}`);
+  }
+  return { $type: 'app.bsky.embed.video', video: blob, alt: String(video.alt || '').slice(0, 1000), aspectRatio: { width: video.width || 1080, height: video.height || 1920 } };
+}
+
+/**
+ * `image` ({ bytes, alt }): post the share card instead of the link card (the link stays clickable in the text).
+ * `video` ({ bytes, name, width, height, alt }): post the video instead (see blueskyVideo).
+ */
+export async function postBluesky(deps, creds, { text }, { now = () => new Date(), image = null, video = null } = {}) {
   const s = await blueskySession(deps, creds);
   const record = { $type: 'app.bsky.feed.post', text, createdAt: now().toISOString(), langs: ['en'] };
   const facets = linkFacets(text);
   if (facets.length) record.facets = facets;
-  const embed = image?.bytes ? await blueskyImage(deps, s, image) : await blueskyCard(deps, s, text);
+  const embed = video?.bytes ? await blueskyVideo(deps, s, video) : image?.bytes ? await blueskyImage(deps, s, image) : await blueskyCard(deps, s, text);
   if (embed) record.embed = embed;
   const r = await call(deps, `${BSKY}/com.atproto.repo.createRecord`, {
     method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.accessJwt}` },
@@ -232,10 +267,20 @@ export async function postThreads(deps, creds, item, o = {}) {
 /** Curly quotes and apostrophes as plain ones. */
 export const plainQuotes = (s) => String(s).replace(/[\u2018\u2019\u201B\u2032]/g, "'").replace(/[\u201C\u201D\u201F\u2033]/g, '"');
 
-async function postThreadsOnce(deps, { token }, { text }, { waitMs = 5_000, tries = 6, imageUrl = null } = {}) {
+async function postThreadsOnce(deps, { token }, { text }, { waitMs = 5_000, tries = 6, imageUrl = null, videoUrl = null, videoWaitMs = 15_000, videoTries = 40 } = {}) {
   // With the share card: an image post (Threads fetches it from our server; alt text up to 1,000 characters).
-  const media = imageUrl ? { media_type: 'IMAGE', image_url: imageUrl } : { media_type: 'TEXT' };
+  // With a video: a video post (Threads fetches it from our server too, then needs time to process it).
+  const media = videoUrl ? { media_type: 'VIDEO', video_url: videoUrl } : imageUrl ? { media_type: 'IMAGE', image_url: imageUrl } : { media_type: 'TEXT' };
   const c = await call(deps, `${THREADS}/me/threads`, { method: 'POST', body: form({ ...media, text, access_token: token }) }, 'Threads draft');
+  if (videoUrl) {
+    for (let i = 1; ; i++) {
+      await deps.sleep(videoWaitMs);
+      const st = await call(deps, `${THREADS}/${c.id}?${form({ fields: 'status,error_message', access_token: token })}`, {}, 'Threads video');
+      if (st.status === 'FINISHED') break;
+      if (st.status === 'ERROR' || st.status === 'EXPIRED') throw new Error(`Threads video: ${st.error_message || st.status}`);
+      if (i >= videoTries) throw new Error('Threads video: still processing, gave up');
+    }
+  }
   let p;
   for (let i = 1; ; i++) {
     await deps.sleep(i === 1 ? 2_000 : waitMs);
@@ -367,8 +412,9 @@ export const shortsTitle = (t = '') => (/#shorts/i.test(t) ? t : [...`${t} #Shor
 
 export function bufferInput(channel, channelId, item, { videoUrl, imageUrl } = {}) {
   const input = { channelId, text: item.text, schedulingType: 'automatic', mode: 'shareNow', assets: [], source: 'in-the-loop-studio' };
-  // The share card on X (Buffer fetches it from our server).
-  if (channel === 'x' && imageUrl) input.assets = [{ image: { url: imageUrl } }];
+  // The video, or else the share card, on X (Buffer fetches either from our server).
+  if (channel === 'x' && videoUrl) input.assets = [{ video: { url: videoUrl } }];
+  else if (channel === 'x' && imageUrl) input.assets = [{ image: { url: imageUrl } }];
   if (channel === 'x' && item.reply) input.metadata = { twitter: { thread: [{ text: item.text }, { text: item.reply }] } };
   if (channel === 'tiktok') { input.assets = [{ video: { url: videoUrl } }]; input.metadata = { tiktok: { isAiGenerated: false } }; }
   if (channel === 'youtube') {
