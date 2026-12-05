@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T07:49:01.182Z",
+  "generatedAt": "2026-12-05T08:04:39.220Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,28 +8,28 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 505,
-      "posts": 836,
-      "confirmed": 42,
+      "stories": 509,
+      "posts": 841,
+      "confirmed": 44,
       "disputed": 0,
-      "newStories": 34,
+      "newStories": 40,
       "busiestPlace": "Lebanon",
       "top": [
         {
-          "headline": "Trump Says US Pilot OK After F-16 Crashes Near Strait of Hormuz",
-          "url": "https://bsky.app/profile/bloomberg.com/post/3n3vhtrrmh52c",
+          "headline": "F-16 goes down over Strait of Hormuz and drone boat helps rescue the pilot",
+          "url": "https://bsky.app/profile/apnews.com/post/3n3uyovztxv2g",
           "page": "https://inthelooplive.com/story/x06xiti4/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Bloomberg",
             "Associated Press",
             "NBC News",
             "New York Times",
             "Wall Street Journal",
-            "The War Zone"
+            "The War Zone",
+            "Euronews"
           ],
-          "outletCount": 35,
+          "outletCount": 34,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T22:59:08.000Z",
           "lastSeen": "2026-12-05T07:20:10.000Z"
@@ -92,6 +92,25 @@
           "lastSeen": "2026-12-04T22:26:01.000Z"
         },
         {
+          "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
+          "url": "https://bsky.app/profile/reuters.com/post/3n3val337kn27",
+          "page": "https://inthelooplive.com/story/nlapsl96/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "Al Jazeera",
+            "Middle East Eye",
+            "Arab News",
+            "TASS",
+            "Anadolu Agency"
+          ],
+          "outletCount": 7,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-04T11:07:35.000Z",
+          "lastSeen": "2026-12-05T05:34:17.000Z"
+        },
+        {
           "headline": "❗️ Iranian delegation arrives in Beirut amid political tensions over Dahr al-Baydar case.",
           "url": "https://t.me/thecradlemedia/71968",
           "page": "https://inthelooplive.com/?alert=53jxepus&topic=lebanon",
@@ -111,23 +130,23 @@
           "lastSeen": "2026-12-04T15:50:40.000Z"
         },
         {
-          "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
-          "url": "https://bsky.app/profile/reuters.com/post/3n3val337kn27",
-          "page": "https://inthelooplive.com/story/nlapsl96/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "headline": "Rezaei: Strait of Hormuz to remain closed until Iran's conditions are fully met.",
+          "url": "https://www.tehrantimes.com/news/532816/Rezaei-Strait-of-Hormuz-to-remain-closed-until-Iran-s-conditions",
+          "page": "https://inthelooplive.com/story/wpyzv56t/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
           "outlets": [
-            "Reuters",
-            "Al Jazeera",
-            "Middle East Eye",
-            "Arab News",
+            "Tehran Times",
+            "Press TV",
             "TASS",
-            "Anadolu Agency"
+            "Mehr News",
+            "Geopolitics Prime",
+            "Alsaa Live News"
           ],
-          "outletCount": 6,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-04T23:04:50.000Z",
-          "lastSeen": "2026-12-05T05:34:17.000Z"
+          "outletCount": 7,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T08:30:15.000Z",
+          "lastSeen": "2026-12-04T17:41:28.000Z"
         },
         {
           "headline": "Trump backs Baghdad's push for state control.",
@@ -147,53 +166,21 @@
           "place": "Iraq",
           "firstSeen": "2026-12-04T08:24:00.000Z",
           "lastSeen": "2026-12-04T17:30:00.000Z"
-        },
-        {
-          "headline": "Israeli army kills at least four people near southern Syria buffer zone.",
-          "url": "https://www.aljazeera.com/news/2026/12/4/israeli-army-kills-at-least-four-people-near-southern-syria-buffer-zone?traffic_source=rss",
-          "page": "https://inthelooplive.com/story/d4jz2s8g/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Daily Sabah",
-            "Quds News Network",
-            "Anadolu Agency",
-            "Middle East Spectator"
-          ],
-          "outletCount": 5,
-          "place": "Syria",
-          "firstSeen": "2026-12-04T13:07:41.000Z",
-          "lastSeen": "2026-12-04T17:37:57.000Z"
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "Trump Says US Pilot OK After F-16 Crashes Near Strait of Hormuz",
-          "url": "https://bsky.app/profile/bloomberg.com/post/3n3vhtrrmh52c",
-          "page": "https://inthelooplive.com/story/x06xiti4/",
-          "outlets": 4,
-          "names": [
-            "Associated Press",
-            "NBC News",
-            "New York Times"
-          ],
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T22:59:08.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "eastern-europe",
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 355,
-      "posts": 528,
-      "confirmed": 27,
+      "stories": 348,
+      "posts": 521,
+      "confirmed": 28,
       "disputed": 0,
-      "newStories": 33,
+      "newStories": 35,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -345,11 +332,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 54,
-      "posts": 71,
+      "stories": 53,
+      "posts": 69,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 10,
+      "newStories": 8,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -384,22 +371,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T16:47:02.000Z",
           "lastSeen": "2026-12-05T04:26:34.000Z"
-        },
-        {
-          "headline": "China’s revised military glossary gives troops language to prepare for new-era warfare.",
-          "url": "https://www.scmp.com/news/china/military/article/3376834/chinas-revised-military-glossary-gives-troops-language-prepare-new-era-warfare",
-          "page": "https://inthelooplive.com/story/eynb3fpt/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "South China Morning Post",
-            "Jamestown Foundation",
-            "Institute for the Study of War"
-          ],
-          "outletCount": 3,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-04T08:00:12.000Z",
-          "lastSeen": "2026-12-04T20:45:43.000Z"
         },
         {
           "headline": "Taiwan and Germany ties not up to China: diplomat",
@@ -448,6 +419,21 @@
           "lastSeen": "2026-12-04T11:34:32.000Z"
         },
         {
+          "headline": "New Skills Form Basis of PLA’s Revised Pre-service Training.",
+          "url": "https://jamestown.org/new-skills-form-basis-of-plas-revised-pre-service-training/",
+          "page": "https://inthelooplive.com/story/eynb3fpt/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Jamestown Foundation",
+            "Institute for the Study of War"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-04T18:29:57.000Z",
+          "lastSeen": "2026-12-04T20:45:43.000Z"
+        },
+        {
           "headline": "Southeast Asia Is Stuck in the G-2.",
           "url": "https://www.foreignaffairs.com/southeast-asia/southeast-asia-stuck-g-2",
           "page": "https://inthelooplive.com/story/cy6ywkxi/",
@@ -486,9 +472,9 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 342,
-      "posts": 580,
-      "confirmed": 40,
+      "stories": 340,
+      "posts": 577,
+      "confirmed": 39,
       "disputed": 0,
       "newStories": 25,
       "busiestPlace": "Congress",
@@ -502,8 +488,8 @@
           "outlets": [
             "CBS News",
             "Reuters",
-            "Al Jazeera",
             "NBC News",
+            "Al Jazeera",
             "France 24",
             "Politico"
           ],
@@ -562,7 +548,7 @@
             "Washington Post",
             "NBC News",
             "CNA",
-            "Japan Today"
+            "CNN"
           ],
           "outletCount": 11,
           "place": "Rulings on the administration",
@@ -681,11 +667,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 141,
-      "posts": 158,
+      "stories": 140,
+      "posts": 157,
       "confirmed": 12,
       "disputed": 0,
-      "newStories": 10,
+      "newStories": 9,
       "busiestPlace": "Elections and polls",
       "top": [
         {
@@ -781,21 +767,6 @@
           "lastSeen": "2026-12-04T20:51:33.000Z"
         },
         {
-          "headline": "Man charged under new hate crime law in attack on Muslim woman in Edmonton | Globalnews.ca",
-          "url": "https://bsky.app/profile/globalnews.ca/post/3n3utjne3jk2k",
-          "page": "https://inthelooplive.com/story/765b8pji/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Global News",
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 2,
-          "place": "Alberta",
-          "firstSeen": "2026-12-04T18:10:02.000Z",
-          "lastSeen": "2026-12-04T22:26:48.470Z"
-        },
-        {
           "headline": "Defence firm wins $17M contract to build mine-detecting drone for Canadian military.",
           "url": "https://www.ctvnews.ca/vancouver/article/ottawa-awards-17m-contract-to-deliver-sea-mine-drone-to-royal-canadian-navy/",
           "page": "https://inthelooplive.com/story/55civlt9/",
@@ -809,6 +780,21 @@
           "place": "PM and cabinet",
           "firstSeen": "2026-12-04T16:28:00.000Z",
           "lastSeen": "2026-12-04T19:52:09.000Z"
+        },
+        {
+          "headline": "Man charged under new hate crime law in attack on Muslim woman in Edmonton",
+          "url": "https://www.winnipegfreepress.com/arts-and-life/life/faith/2026/12/04/man-charged-under-new-hate-crime-law-in-attack-on-muslim-woman-in-edmonton",
+          "page": "https://inthelooplive.com/story/765b8pji/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "Global News"
+          ],
+          "outletCount": 2,
+          "place": "Alberta",
+          "firstSeen": "2026-12-04T18:10:02.000Z",
+          "lastSeen": "2026-12-04T22:26:48.470Z"
         }
       ],
       "breaking": [],
