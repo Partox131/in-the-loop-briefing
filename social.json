@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T05:43:59.857Z",
+  "generatedAt": "2026-12-05T05:59:32.529Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 509,
-      "posts": 840,
+      "stories": 510,
+      "posts": 841,
       "confirmed": 46,
       "disputed": 0,
-      "newStories": 46,
+      "newStories": 44,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -35,23 +35,23 @@
           "lastSeen": "2026-12-05T04:30:23.000Z"
         },
         {
-          "headline": "Yet another tanker explodes in east Hormuz as smuggling oil.",
-          "url": "https://en.mehrnews.com/news/249893/Yet-another-tanker-explodes-in-east-Hormuz-as-smuggling-oil",
-          "page": "https://inthelooplive.com/story/bq73mgts/",
+          "headline": "IRGC Navy says ‘violating’ tanker suffers explosion east of Strait of Hormuz.",
+          "url": "https://en.irna.ir/news/86340779/IRGC-Navy-says-violating-tanker-suffers-explosion-east-of-Strait",
+          "page": "https://inthelooplive.com/story/3r66rfi1/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
+            "IRNA",
             "Mehr News",
             "Middle East Eye",
             "Anadolu Agency",
             "Press TV",
-            "The National",
-            "The Cradle"
+            "The National"
           ],
           "outletCount": 12,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T08:58:51.000Z",
-          "lastSeen": "2026-12-05T05:00:56.000Z"
+          "lastSeen": "2026-12-05T05:42:21.000Z"
         },
         {
           "headline": "US destroys another Iranian sea drone attempting to lay mines.",
@@ -92,25 +92,6 @@
           "lastSeen": "2026-12-04T22:26:01.000Z"
         },
         {
-          "headline": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n3v43qfkbs2h",
-          "page": "https://inthelooplive.com/?alert=nqn8om86&topic=red-sea",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Reuters",
-            "Arab News",
-            "Middle East Eye",
-            "TASS",
-            "Anadolu Agency"
-          ],
-          "outletCount": 7,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-04T11:07:35.000Z",
-          "lastSeen": "2026-12-05T04:54:26.000Z"
-        },
-        {
           "headline": "❗️ Iranian delegation arrives in Beirut amid political tensions over Dahr al-Baydar case.",
           "url": "https://t.me/thecradlemedia/71968",
           "page": "https://inthelooplive.com/?alert=53jxepus&topic=lebanon",
@@ -128,6 +109,25 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-04T08:56:51.000Z",
           "lastSeen": "2026-12-04T15:50:40.000Z"
+        },
+        {
+          "headline": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n3v43qfkbs2h",
+          "page": "https://inthelooplive.com/?alert=nqn8om86&topic=red-sea",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Reuters",
+            "Middle East Eye",
+            "Arab News",
+            "TASS",
+            "Anadolu Agency"
+          ],
+          "outletCount": 6,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-04T23:04:50.000Z",
+          "lastSeen": "2026-12-05T05:34:17.000Z"
         },
         {
           "headline": "Israeli army kills at least four people near southern Syria buffer zone.",
@@ -172,7 +172,7 @@
           "headline": "Trump Says US Pilot OK After F-16 Crashes Near Strait of Hormuz",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n3vhtrrmh52c",
           "page": "https://inthelooplive.com/story/x06xiti4/",
-          "outlets": 12,
+          "outlets": 8,
           "names": [
             "Associated Press",
             "NBC News",
@@ -188,11 +188,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 361,
+      "stories": 363,
       "posts": 540,
       "confirmed": 23,
       "disputed": 0,
-      "newStories": 22,
+      "newStories": 23,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -211,7 +211,7 @@
           ],
           "outletCount": 7,
           "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-04T05:52:27.000Z",
+          "firstSeen": "2026-12-04T08:09:28.000Z",
           "lastSeen": "2026-12-04T17:10:25.000Z"
         },
         {
@@ -345,11 +345,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 53,
-      "posts": 70,
+      "stories": 54,
+      "posts": 71,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 13,
+      "newStories": 14,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -486,11 +486,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 345,
-      "posts": 571,
+      "stories": 348,
+      "posts": 575,
       "confirmed": 39,
       "disputed": 0,
-      "newStories": 33,
+      "newStories": 36,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -578,12 +578,12 @@
           "outlets": [
             "Bloomberg",
             "CNN",
+            "Al Jazeera",
             "Washington Examiner",
             "NBC News",
-            "Japan Today",
-            "South China Morning Post"
+            "Japan Today"
           ],
-          "outletCount": 9,
+          "outletCount": 10,
           "place": "Executive orders",
           "firstSeen": "2026-12-04T22:40:33.000Z",
           "lastSeen": "2026-12-05T05:30:16.000Z"
@@ -665,7 +665,7 @@
           "headline": "Trump Renames Forest, Mountain for John Wayne After Airport Snub",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n3vl6uui2m26",
           "page": "https://inthelooplive.com/story/cvzozpsh/",
-          "outlets": 8,
+          "outlets": 9,
           "names": [
             "Bloomberg",
             "CNN",
@@ -698,7 +698,7 @@
       "posts": 157,
       "confirmed": 13,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 13,
       "busiestPlace": "Elections and polls",
       "top": [
         {
