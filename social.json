@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T02:21:11.226Z",
+  "generatedAt": "2026-12-05T02:36:39.382Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 518,
-      "posts": 840,
-      "confirmed": 47,
+      "stories": 514,
+      "posts": 837,
+      "confirmed": 46,
       "disputed": 0,
-      "newStories": 88,
+      "newStories": 79,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -27,12 +27,12 @@
             "NBC News",
             "New York Times",
             "New York Post",
-            "The National"
+            "Korea Times"
           ],
-          "outletCount": 30,
+          "outletCount": 31,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T23:01:10.005Z",
-          "lastSeen": "2026-12-05T01:42:07.000Z"
+          "lastSeen": "2026-12-05T02:17:03.000Z"
         },
         {
           "headline": "Tanker carrying out ship-to-ship transfer of crude explodes in Hormuz, IRGC says",
@@ -73,14 +73,14 @@
           "lastSeen": "2026-12-04T22:26:01.000Z"
         },
         {
-          "headline": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n3v43qfkbs2h",
-          "page": null,
+          "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
+          "url": "https://bsky.app/profile/reuters.com/post/3n3val337kn27",
+          "page": "https://inthelooplive.com/story/nlapsl96/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Al Jazeera",
             "Reuters",
+            "Al Jazeera",
             "TASS",
             "Anadolu Agency",
             "Middle East Eye",
@@ -172,7 +172,7 @@
         {
           "headline": "A U.S. F-16 fighter jet went down near the Strait of Hormuz and the pilot was rescued by an American drone boat.",
           "url": "https://bsky.app/profile/wsj.com/post/3n3uvh3o6zc27",
-          "outlets": 16,
+          "outlets": 17,
           "names": [
             "Wall Street Journal",
             "Associated Press",
@@ -188,11 +188,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 369,
-      "posts": 551,
+      "stories": 368,
+      "posts": 548,
       "confirmed": 26,
       "disputed": 0,
-      "newStories": 45,
+      "newStories": 42,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -234,20 +234,20 @@
           "lastSeen": "2026-12-04T21:26:00.000Z"
         },
         {
-          "headline": "Ukraine’s ‘Whale’ Operation: 37 Settlements Freed, 875 Square Kilometers Reclaimed in 10 Months",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n3tmdprayc2v",
-          "page": "https://inthelooplive.com/story/qmm39ter/",
+          "headline": "NEW: Ukrainian officials announced on December 4 the results of Ukraine’s Operation Whale in which Ukrainian forces liberated 37 settlements and over 800 square kilometers of terr…",
+          "url": "https://bsky.app/profile/thestudyofwar.bsky.social/post/3n3v5edgkbf2f",
+          "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Kyiv Post",
             "Institute for the Study of War",
+            "Kyiv Post",
             "Militarnyi",
             "Ukrinform",
             "OSINT Live"
           ],
           "outletCount": 5,
-          "place": "Front line",
+          "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T09:00:46.000Z",
           "lastSeen": "2026-12-05T01:22:47.000Z"
         },
@@ -354,7 +354,7 @@
         {
           "headline": "US Congress releases transcript of Nvidia CEO’s testimony behind closed doors.",
           "url": "https://www.arabnews.com/world/us-congress-releases-transcript-of-nvidia-ceos-testimony-behind-closed-doors-3015296",
-          "page": null,
+          "page": "https://inthelooplive.com/story/ivwdief8/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -486,11 +486,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 359,
+      "stories": 357,
       "posts": 549,
       "confirmed": 38,
       "disputed": 0,
-      "newStories": 72,
+      "newStories": 69,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -501,8 +501,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "USA Today",
-            "Associated Press",
             "Reuters",
+            "Associated Press",
             "NBC News",
             "Arab News",
             "CNA"
@@ -513,14 +513,14 @@
           "lastSeen": "2026-12-05T01:49:53.000Z"
         },
         {
-          "headline": "Judge allows Kennedy Center to close for renovations",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3us2wae242p",
+          "headline": "Federal judge allows Kennedy Center to close for 2-year renovation in win for Trump-controlled board",
+          "url": "https://bsky.app/profile/apnews.com/post/3n3udglcx5x25",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "USA Today",
             "Associated Press",
+            "USA Today",
             "CNN",
             "Washington Post",
             "NBC News",
@@ -578,12 +578,12 @@
           "outlets": [
             "NBC News",
             "States Newsroom",
+            "USA Today",
             "PBS",
             "Fox News",
-            "Guardian",
-            "Washington Examiner"
+            "Guardian"
           ],
-          "outletCount": 7,
+          "outletCount": 8,
           "place": "Congress",
           "firstSeen": "2026-12-04T03:29:50.000Z",
           "lastSeen": "2026-12-04T21:46:49.000Z"
@@ -651,11 +651,11 @@
         {
           "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
-          "outlets": 9,
+          "outlets": 7,
           "names": [
             "USA Today",
-            "Associated Press",
-            "Reuters"
+            "Reuters",
+            "Associated Press"
           ],
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T08:31:29.000Z"
@@ -695,7 +695,7 @@
       "posts": 161,
       "confirmed": 9,
       "disputed": 0,
-      "newStories": 47,
+      "newStories": 45,
       "busiestPlace": "Elections and polls",
       "top": [
         {
