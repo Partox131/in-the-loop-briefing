@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T10:55:20.212Z",
+  "generatedAt": "2026-12-05T11:10:48.322Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,12 +8,12 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 484,
-      "posts": 820,
-      "confirmed": 41,
+      "stories": 478,
+      "posts": 812,
+      "confirmed": 40,
       "disputed": 0,
-      "newStories": 69,
-      "busiestPlace": "Lebanon",
+      "newStories": 74,
+      "busiestPlace": "Strait of Hormuz",
       "top": [
         {
           "headline": "F-16 goes down over Strait of Hormuz and drone boat helps rescue the pilot",
@@ -44,14 +44,14 @@
             "The Cradle",
             "Press TV",
             "IRNA",
-            "TASS",
             "Mehr News",
-            "Anadolu Agency"
+            "Anadolu Agency",
+            "Fotros Resistance"
           ],
-          "outletCount": 12,
+          "outletCount": 13,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-05T07:01:59.000Z",
-          "lastSeen": "2026-12-05T10:28:13.000Z"
+          "lastSeen": "2026-12-05T10:46:01.000Z"
         },
         {
           "headline": "US destroys another Iranian sea drone attempting to lay mines.",
@@ -86,9 +86,9 @@
             "Anadolu Agency",
             "Middle East Eye"
           ],
-          "outletCount": 9,
+          "outletCount": 7,
           "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-04T11:07:35.000Z",
+          "firstSeen": "2026-12-04T23:04:50.000Z",
           "lastSeen": "2026-12-05T09:56:20.000Z"
         },
         {
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 335,
-      "posts": 487,
+      "stories": 334,
+      "posts": 480,
       "confirmed": 26,
       "disputed": 1,
-      "newStories": 59,
+      "newStories": 65,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -199,7 +199,7 @@
           ],
           "outletCount": 6,
           "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-04T11:03:10.000Z",
+          "firstSeen": "2026-12-04T12:30:49.000Z",
           "lastSeen": "2026-12-04T21:26:00.000Z"
         },
         {
@@ -230,9 +230,9 @@
           "outlets": [
             "France 24",
             "Arab News",
+            "Ukrinform",
             "Meduza",
-            "Press TV",
-            "Kyiv Post"
+            "Press TV"
           ],
           "outletCount": 5,
           "place": "Ukraine–Russia war",
@@ -336,7 +336,7 @@
       "posts": 64,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 3,
+      "newStories": 2,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -471,12 +471,12 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 331,
-      "posts": 557,
-      "confirmed": 35,
+      "stories": 319,
+      "posts": 536,
+      "confirmed": 34,
       "disputed": 0,
-      "newStories": 25,
-      "busiestPlace": "Congress",
+      "newStories": 27,
+      "busiestPlace": "White House",
       "top": [
         {
           "headline": "Trump Names UN Envoy Waltz as White House Press Secretary",
@@ -508,12 +508,12 @@
             "New York Times",
             "Associated Press",
             "Reuters",
-            "USA Today",
-            "Arab News"
+            "Arab News",
+            "USA Today"
           ],
-          "outletCount": 28,
+          "outletCount": 26,
           "place": "Supreme Court",
-          "firstSeen": "2026-12-04T11:01:29.000Z",
+          "firstSeen": "2026-12-04T17:00:00.000Z",
           "lastSeen": "2026-12-05T10:02:35.000Z"
         },
         {
@@ -525,8 +525,8 @@
           "outlets": [
             "Gulf News",
             "CGTN",
-            "The Hill",
             "Japan Today",
+            "The Hill",
             "Press TV",
             "Guardian"
           ],
@@ -612,23 +612,23 @@
           "lastSeen": "2026-12-05T05:00:18.000Z"
         },
         {
-          "headline": "Second federal judge blocks Trump’s proposed arch, adding another barrier to the contentious project",
-          "url": "https://bsky.app/profile/nbcnews.com/post/3n3txrpinct25",
-          "page": "https://inthelooplive.com/story/oxnn7gyx/",
+          "headline": "Math teacher Jake Johnson (D) narrowly beat incumbent Rep.",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3vht6i2h42q",
+          "page": "https://inthelooplive.com/story/pw5179q5/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Washington Post",
             "NBC News",
-            "Japan Today",
-            "CNN",
-            "Washington Examiner",
+            "USA Today",
+            "States Newsroom",
             "PBS",
-            "Military Times"
+            "Fox News"
           ],
-          "outletCount": 8,
-          "place": "Rulings on the administration",
-          "firstSeen": "2026-12-04T11:00:14.423Z",
-          "lastSeen": "2026-12-04T20:58:04.000Z"
+          "outletCount": 7,
+          "place": "Midterm results",
+          "firstSeen": "2026-12-04T12:00:26.000Z",
+          "lastSeen": "2026-12-05T04:30:03.236Z"
         }
       ],
       "breaking": [],
@@ -637,7 +637,7 @@
           "headline": "Trump Names UN Envoy Waltz as White House Press Secretary",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n3vym2xhbq26",
           "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "outlets": 13,
+          "outlets": 8,
           "names": [
             "Bloomberg",
             "Reuters",
@@ -653,8 +653,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 133,
-      "posts": 149,
+      "stories": 131,
+      "posts": 147,
       "confirmed": 10,
       "disputed": 0,
       "newStories": 7,
