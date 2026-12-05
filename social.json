@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T04:25:34.486Z",
+  "generatedAt": "2026-12-05T04:28:10.428Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 510,
-      "posts": 839,
+      "stories": 512,
+      "posts": 842,
       "confirmed": 46,
       "disputed": 0,
-      "newStories": 61,
+      "newStories": 64,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -191,7 +191,7 @@
       "posts": 547,
       "confirmed": 25,
       "disputed": 0,
-      "newStories": 26,
+      "newStories": 25,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -484,11 +484,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 358,
-      "posts": 544,
-      "confirmed": 34,
+      "stories": 359,
+      "posts": 547,
+      "confirmed": 35,
       "disputed": 0,
-      "newStories": 48,
+      "newStories": 49,
       "busiestPlace": "Congress",
       "top": [
         {
