@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T01:50:15.723Z",
+  "generatedAt": "2026-12-05T02:05:37.528Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -12,7 +12,7 @@
       "posts": 836,
       "confirmed": 46,
       "disputed": 0,
-      "newStories": 88,
+      "newStories": 86,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -27,12 +27,12 @@
             "Associated Press",
             "New York Times",
             "New York Post",
-            "Al-Monitor"
+            "The National"
           ],
-          "outletCount": 29,
+          "outletCount": 30,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T23:01:10.005Z",
-          "lastSeen": "2026-12-05T01:15:53.000Z"
+          "lastSeen": "2026-12-05T01:42:07.000Z"
         },
         {
           "headline": "Tanker carrying out ship-to-ship transfer of crude explodes in Hormuz, IRGC says",
@@ -172,7 +172,7 @@
         {
           "headline": "A U.S. F-16 fighter jet went down near the Strait of Hormuz and the pilot was rescued by an American drone boat.",
           "url": "https://bsky.app/profile/wsj.com/post/3n3uvh3o6zc27",
-          "outlets": 15,
+          "outlets": 16,
           "names": [
             "Wall Street Journal",
             "NBC News",
@@ -180,18 +180,6 @@
           ],
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T23:01:10.005Z"
-        },
-        {
-          "headline": "Qatar's emir, Trump discuss regional diplomacy, maritime security and Gaza",
-          "url": "https://bsky.app/profile/reuters.com/post/3n3uysb7x352u",
-          "outlets": 4,
-          "names": [
-            "Reuters",
-            "Middle East Eye",
-            "Al-Monitor"
-          ],
-          "place": "Gaza",
-          "firstSeen": "2026-12-04T20:46:41.000Z"
         }
       ]
     },
@@ -200,11 +188,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 372,
-      "posts": 550,
-      "confirmed": 25,
+      "stories": 369,
+      "posts": 549,
+      "confirmed": 26,
       "disputed": 0,
-      "newStories": 47,
+      "newStories": 44,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -356,8 +344,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 50,
-      "posts": 67,
+      "stories": 48,
+      "posts": 65,
       "confirmed": 6,
       "disputed": 0,
       "newStories": 9,
@@ -497,11 +485,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 356,
+      "stories": 358,
       "posts": 550,
-      "confirmed": 36,
+      "confirmed": 38,
       "disputed": 0,
-      "newStories": 77,
+      "newStories": 74,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -515,32 +503,13 @@
             "Reuters",
             "Associated Press",
             "NBC News",
-            "Financial Times",
-            "Bloomberg"
+            "Arab News",
+            "CNA"
           ],
-          "outletCount": 29,
+          "outletCount": 28,
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T11:01:29.000Z",
-          "lastSeen": "2026-12-05T00:18:10.000Z"
-        },
-        {
-          "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
-          "url": "https://bsky.app/profile/nbcnews.com/post/3n3ua5tsuw52r",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "NBC News",
-            "States Newsroom",
-            "USA Today",
-            "NPR",
-            "PBS",
-            "Fox News"
-          ],
-          "outletCount": 12,
-          "place": "Congress",
-          "firstSeen": "2026-12-04T02:01:27.000Z",
-          "lastSeen": "2026-12-04T21:46:49.000Z"
+          "lastSeen": "2026-12-05T01:49:53.000Z"
         },
         {
           "headline": "Judge allows Kennedy Center to close for renovations",
@@ -598,6 +567,25 @@
           "place": "Rulings on the administration",
           "firstSeen": "2026-12-04T06:41:36.000Z",
           "lastSeen": "2026-12-04T20:58:04.000Z"
+        },
+        {
+          "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n3ua5tsuw52r",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "NBC News",
+            "States Newsroom",
+            "PBS",
+            "Fox News",
+            "Guardian",
+            "Washington Examiner"
+          ],
+          "outletCount": 7,
+          "place": "Congress",
+          "firstSeen": "2026-12-04T03:29:50.000Z",
+          "lastSeen": "2026-12-04T21:46:49.000Z"
         },
         {
           "headline": "Aided by A.I., China Is Said to Have Hacked Several U.S.",
@@ -662,7 +650,7 @@
         {
           "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
           "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
-          "outlets": 14,
+          "outlets": 11,
           "names": [
             "USA Today",
             "Reuters",
@@ -674,7 +662,7 @@
         {
           "headline": "Man in critical condition after shooting by ICE officer in San Antonio",
           "url": "https://bsky.app/profile/washingtonpost.com/post/3n3v6igv7qe2p",
-          "outlets": 5,
+          "outlets": 6,
           "names": [
             "Washington Post",
             "Guardian",
@@ -703,10 +691,10 @@
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
       "stories": 147,
-      "posts": 161,
+      "posts": 160,
       "confirmed": 9,
       "disputed": 0,
-      "newStories": 53,
+      "newStories": 49,
       "busiestPlace": "Elections and polls",
       "top": [
         {
