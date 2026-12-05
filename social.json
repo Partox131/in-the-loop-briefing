@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T12:28:04.774Z",
+  "generatedAt": "2026-12-05T12:43:34.414Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,10 +9,10 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 457,
-      "posts": 773,
+      "posts": 767,
       "confirmed": 41,
       "disputed": 0,
-      "newStories": 95,
+      "newStories": 102,
       "busiestPlace": "Strait of Hormuz",
       "top": [
         {
@@ -35,23 +35,23 @@
           "lastSeen": "2026-12-05T07:20:10.000Z"
         },
         {
-          "headline": "❗️ US F-16 shot down by another American fighter in Strait of Hormuz friendly-fire incident, Iran says.",
-          "url": "https://t.me/thecradlemedia/71986",
+          "headline": "US F-16 jet ‘struck by a missile fired by another US jet,’ Iran’s top military command claims.",
+          "url": "https://www.middleeastmonitor.com/20261205-us-f-16-jet-struck-by-a-missile-fired-by-another-us-jet-irans-top-military-command-claims/",
           "page": "https://inthelooplive.com/story/ic7kzv1l/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
+            "Middle East Monitor",
             "The Cradle",
             "Press TV",
             "IRNA",
             "Mehr News",
-            "Anadolu Agency",
-            "Fotros Resistance"
+            "Anadolu Agency"
           ],
-          "outletCount": 14,
+          "outletCount": 15,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-05T07:01:59.000Z",
-          "lastSeen": "2026-12-05T11:27:35.000Z"
+          "lastSeen": "2026-12-05T12:16:03.000Z"
         },
         {
           "headline": "US destroys another Iranian sea drone attempting to lay mines.",
@@ -80,10 +80,10 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Reuters",
-            "Al Jazeera",
             "TASS",
             "Arab News",
             "Anadolu Agency",
+            "Al Jazeera",
             "Middle East Eye"
           ],
           "outletCount": 7,
@@ -111,44 +111,6 @@
           "lastSeen": "2026-12-05T12:08:01.000Z"
         },
         {
-          "headline": "Protests, clashes in Lebanon as Hezbollah calls 'day of rage'.",
-          "url": "https://www.dw.com/en/protests-clashes-in-lebanon-as-hezbollah-calls-day-of-rage/a-80144708?maca=en-rss-en-world-4025-rdf",
-          "page": "https://inthelooplive.com/story/ewumfiwt/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "DW",
-            "Arab News",
-            "Al-Monitor",
-            "Middle East Eye",
-            "Reuters",
-            "Geopolitics Prime"
-          ],
-          "outletCount": 6,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-04T12:31:52.000Z",
-          "lastSeen": "2026-12-04T17:30:00.000Z"
-        },
-        {
-          "headline": "IRGC vows ‘complete halt to regional oil exports’ as another tanker suffers blast during illegal Hormuz passage.",
-          "url": "https://t.me/presstv/217496",
-          "page": "https://inthelooplive.com/story/k1zsv93p/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Press TV",
-            "Mehr News",
-            "Middle East Eye",
-            "TASS",
-            "Anadolu Agency",
-            "DD Geopolitics"
-          ],
-          "outletCount": 6,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T20:00:32.000Z",
-          "lastSeen": "2026-12-05T09:20:32.000Z"
-        },
-        {
           "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
           "url": "https://t.me/presstv/217426",
           "page": "https://inthelooplive.com/story/d4jz2s8g/",
@@ -166,6 +128,42 @@
           "place": "Syria",
           "firstSeen": "2026-12-04T13:07:41.000Z",
           "lastSeen": "2026-12-04T19:47:01.000Z"
+        },
+        {
+          "headline": "Heavy rains flood 12 displacement camps housing over 4,000 Palestinians in Gaza.",
+          "url": "https://www.middleeastmonitor.com/20261205-heavy-rains-flood-12-displacement-camps-housing-over-4000-palestinians-in-gaza/",
+          "page": "https://inthelooplive.com/story/xade9tc7/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Middle East Monitor",
+            "Daily Sabah",
+            "Anadolu Agency",
+            "Arab News",
+            "Abu Ali Express"
+          ],
+          "outletCount": 5,
+          "place": "Gaza",
+          "firstSeen": "2026-12-04T20:25:59.000Z",
+          "lastSeen": "2026-12-05T12:19:05.000Z"
+        },
+        {
+          "headline": "Qatari emir, US president discuss regional tensions, maritime navigation, Gaza in call.",
+          "url": "https://www.aa.com.tr/en/middle-east/qatari-emir-us-president-discuss-regional-tensions-maritime-navigation-gaza-in-call/4148507",
+          "page": "https://inthelooplive.com/story/x1dooqe6/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Anadolu Agency",
+            "Arab News",
+            "Middle East Eye",
+            "Al-Monitor",
+            "Reuters"
+          ],
+          "outletCount": 5,
+          "place": "Gaza",
+          "firstSeen": "2026-12-04T20:46:41.000Z",
+          "lastSeen": "2026-12-05T00:01:06.000Z"
         }
       ],
       "breaking": [],
@@ -176,32 +174,13 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 324,
-      "posts": 465,
-      "confirmed": 26,
+      "stories": 318,
+      "posts": 459,
+      "confirmed": 25,
       "disputed": 1,
-      "newStories": 77,
+      "newStories": 79,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
-        {
-          "headline": "Estonia vows to close Baltic Sea to Russian ships if Moscow attacks NATO or EU.",
-          "url": "https://www.ukrinform.net/rubric-polytics/4191624-estonia-vows-to-close-baltic-sea-to-russian-ships-if-moscow-attacks-nato-or-eu.html",
-          "page": "https://inthelooplive.com/story/ucrhjmul/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Ukrinform",
-            "Meduza",
-            "Militarnyi",
-            "ERR News",
-            "Anadolu Agency",
-            "OSINT Live"
-          ],
-          "outletCount": 6,
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-04T12:30:49.000Z",
-          "lastSeen": "2026-12-04T21:26:00.000Z"
-        },
         {
           "headline": "Ukraine, the US, the EU, NATO, and five major European nations declared on Dec.",
           "url": "https://bsky.app/profile/kyivpost.com/post/3n3w3mmvel22p",
@@ -237,6 +216,23 @@
           "lastSeen": "2026-12-05T02:54:00.000Z"
         },
         {
+          "headline": "Estonia vows to close Baltic Sea to Russian ships if Moscow attacks NATO or EU.",
+          "url": "https://www.ukrinform.net/rubric-polytics/4191624-estonia-vows-to-close-baltic-sea-to-russian-ships-if-moscow-attacks-nato-or-eu.html",
+          "page": "https://inthelooplive.com/story/ucrhjmul/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrinform",
+            "Meduza",
+            "Militarnyi",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-04T13:37:38.000Z",
+          "lastSeen": "2026-12-04T21:26:00.000Z"
+        },
+        {
           "headline": "Russia and Belarus accused NATO of threatening their security through border troop buildups, drills, and \"escalatory steps\" over Ukraine.",
           "url": "https://bsky.app/profile/kyivpost.com/post/3n3vuhluiqk2p",
           "page": "https://inthelooplive.com/story/00hop06r/",
@@ -252,23 +248,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-04T13:43:58.000Z",
           "lastSeen": "2026-12-05T08:16:13.281Z"
-        },
-        {
-          "headline": "Lithuania suspends army mission to reinforce border with Russia — president.",
-          "url": "https://tass.com/world/2229865",
-          "page": "https://inthelooplive.com/story/ejqh57nn/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "TASS",
-            "Euromaidan Press",
-            "Ukrainska Pravda",
-            "Kyiv Post"
-          ],
-          "outletCount": 4,
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-04T12:33:40.082Z",
-          "lastSeen": "2026-12-04T16:09:17.000Z"
         },
         {
           "headline": "Ukraine war latest: Operation Whale 'eliminates' 16,000 Russian troops, Ukraine says",
@@ -317,6 +296,22 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-05T09:20:00.000Z",
           "lastSeen": "2026-12-05T11:27:53.000Z"
+        },
+        {
+          "headline": "A Russian jet-powered drone hit a private home in Merefa, Kharkiv region on Friday, killing two people and leaving two others with acute stress reactions.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3vztecs322p",
+          "page": "https://inthelooplive.com/story/flfv6tp4/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Ukrinform",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 3,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-05T06:30:00.000Z",
+          "lastSeen": "2026-12-05T09:52:16.724Z"
         }
       ],
       "breaking": [],
@@ -465,31 +460,31 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 312,
-      "posts": 534,
-      "confirmed": 34,
+      "stories": 307,
+      "posts": 526,
+      "confirmed": 33,
       "disputed": 0,
-      "newStories": 31,
+      "newStories": 32,
       "busiestPlace": "White House",
       "top": [
         {
-          "headline": "Trump appoints Michael Waltz as White House press secretary",
-          "url": "https://bsky.app/profile/reuters.com/post/3n3vmuyffxe2t",
+          "headline": "Trump taps US Ambassador Michael Waltz to be next WH press secretary",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3wco3nlnk2l",
           "page": "https://inthelooplive.com/story/k8af4vuq/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "USA Today",
             "Reuters",
             "NBC News",
             "Bloomberg",
             "France 24",
-            "Al Jazeera",
             "Politico"
           ],
-          "outletCount": 31,
+          "outletCount": 32,
           "place": "White House",
           "firstSeen": "2026-12-05T04:23:42.000Z",
-          "lastSeen": "2026-12-05T10:12:41.320Z"
+          "lastSeen": "2026-12-05T12:30:23.000Z"
         },
         {
           "headline": "“The Supreme Court has delivered a devastating blow to the rule of law and the integrity of our justice system by allowing the federal government to bypass our legal process in it…",
@@ -538,8 +533,8 @@
           "outlets": [
             "Associated Press",
             "Washington Post",
-            "USA Today",
             "NBC News",
+            "USA Today",
             "CNN",
             "CNA"
           ],
@@ -626,15 +621,29 @@
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "Trump taps US Ambassador Michael Waltz to be next WH press secretary",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3wco3nlnk2l",
+          "page": "https://inthelooplive.com/story/k8af4vuq/",
+          "outlets": 4,
+          "names": [
+            "USA Today",
+            "Reuters",
+            "NBC News"
+          ],
+          "place": "White House",
+          "firstSeen": "2026-12-05T04:23:42.000Z"
+        }
+      ]
     },
     {
       "id": "ca-politics",
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 133,
-      "posts": 152,
+      "stories": 132,
+      "posts": 151,
       "confirmed": 12,
       "disputed": 0,
       "newStories": 12,
