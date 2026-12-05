@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T10:09:06.403Z",
+  "generatedAt": "2026-12-05T10:24:34.821Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,10 +9,10 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 487,
-      "posts": 824,
+      "posts": 827,
       "confirmed": 41,
       "disputed": 0,
-      "newStories": 55,
+      "newStories": 58,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -62,34 +62,34 @@
           "outlets": [
             "Reuters",
             "Al Jazeera",
-            "Arab News",
-            "Middle East Eye",
             "TASS",
-            "Anadolu Agency"
+            "Arab News",
+            "Anadolu Agency",
+            "Middle East Eye"
           ],
-          "outletCount": 7,
+          "outletCount": 9,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-04T11:07:35.000Z",
-          "lastSeen": "2026-12-05T09:20:22.000Z"
+          "lastSeen": "2026-12-05T09:56:20.000Z"
         },
         {
-          "headline": "▶️ Iran’s central military command says the US F-16 fighter jet that crashed in the Hormuz Strait was hit by a missile fired from another American aircraft.",
-          "url": "https://t.me/presstv/217497",
+          "headline": "❗️ US F-16 shot down by another American fighter in Strait of Hormuz friendly-fire incident, Iran says.",
+          "url": "https://t.me/thecradlemedia/71986",
           "page": "https://inthelooplive.com/story/ic7kzv1l/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
+            "The Cradle",
             "Press TV",
             "IRNA",
-            "TASS",
             "Anadolu Agency",
             "Resistance Trench",
-            "Clash Report"
+            "Alsaa Live News"
           ],
-          "outletCount": 7,
+          "outletCount": 9,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-05T07:30:40.000Z",
-          "lastSeen": "2026-12-05T09:45:22.000Z"
+          "lastSeen": "2026-12-05T10:00:06.000Z"
         },
         {
           "headline": "West Bank Christian town celebrates Christmas despite settler attacks.",
@@ -149,38 +149,25 @@
           "lastSeen": "2026-12-04T17:30:00.000Z"
         },
         {
-          "headline": "Protests, clashes in Lebanon as Hezbollah calls 'day of rage'.",
-          "url": "https://www.dw.com/en/protests-clashes-in-lebanon-as-hezbollah-calls-day-of-rage/a-80144708?maca=en-rss-en-world-4025-rdf",
-          "page": "https://inthelooplive.com/story/ewumfiwt/",
+          "headline": "Israeli army kills at least four people near southern Syria buffer zone.",
+          "url": "https://www.aljazeera.com/news/2026/12/4/israeli-army-kills-at-least-four-people-near-southern-syria-buffer-zone?traffic_source=rss",
+          "page": "https://inthelooplive.com/story/d4jz2s8g/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "DW",
-            "Arab News",
-            "Middle East Eye",
-            "The Cradle",
-            "Geopolitics Prime",
-            "Al-Monitor"
+            "Al Jazeera",
+            "Daily Sabah",
+            "Quds News Network",
+            "Anadolu Agency",
+            "Middle East Spectator"
           ],
-          "outletCount": 6,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-04T10:23:36.000Z",
-          "lastSeen": "2026-12-04T17:30:00.000Z"
+          "outletCount": 5,
+          "place": "Syria",
+          "firstSeen": "2026-12-04T13:07:41.000Z",
+          "lastSeen": "2026-12-04T17:37:57.000Z"
         }
       ],
-      "breaking": [
-        {
-          "headline": "Iran's military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet",
-          "url": "https://bsky.app/profile/reuters.com/post/3n3vxr4je3k2d",
-          "page": "https://inthelooplive.com/story/f8b8dfgr/",
-          "outlets": 2,
-          "names": [
-            "Reuters"
-          ],
-          "place": "War in Iran",
-          "firstSeen": "2026-12-05T09:15:13.000Z"
-        }
-      ],
+      "breaking": [],
       "hot": []
     },
     {
@@ -188,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 346,
-      "posts": 498,
-      "confirmed": 28,
+      "stories": 345,
+      "posts": 495,
+      "confirmed": 27,
       "disputed": 1,
-      "newStories": 49,
+      "newStories": 52,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -232,6 +219,23 @@
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-04T11:38:00.000Z",
           "lastSeen": "2026-12-04T17:10:25.000Z"
+        },
+        {
+          "headline": "US, Ukraine, EU and NATO declare readiness for peace talks with Russia",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n3vpnfznrc27",
+          "page": "https://inthelooplive.com/story/5mpfo4vq/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrainska Pravda",
+            "Ukrinform",
+            "OSINT Live",
+            "Kyiv Post"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-04T22:58:00.000Z",
+          "lastSeen": "2026-12-05T10:24:18.323Z"
         },
         {
           "headline": "Russia and Belarus accused NATO of threatening their security through border troop buildups, drills, and \"escalatory steps\" over Ukraine.",
@@ -284,22 +288,6 @@
           "lastSeen": "2026-12-04T13:40:41.480Z"
         },
         {
-          "headline": "US, Ukraine, EU and NATO declare readiness for peace talks with Russia",
-          "url": "https://bsky.app/profile/pravda.ua/post/3n3vpnfznrc27",
-          "page": "https://inthelooplive.com/story/5mpfo4vq/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Ukrainska Pravda",
-            "Ukrinform",
-            "OSINT Live"
-          ],
-          "outletCount": 3,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-04T22:58:00.000Z",
-          "lastSeen": "2026-12-05T06:49:59.777Z"
-        },
-        {
           "headline": "Russia expands military infrastructure near the borders with Finland and Norway, with signs of construction at five sites — Meduza",
           "url": "https://bsky.app/profile/meduza.io/post/3n3ucxhedwp2z",
           "page": "https://inthelooplive.com/story/rdgml59r/",
@@ -340,8 +328,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 51,
-      "posts": 65,
+      "stories": 50,
+      "posts": 64,
       "confirmed": 5,
       "disputed": 0,
       "newStories": 4,
@@ -479,32 +467,13 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 329,
-      "posts": 555,
-      "confirmed": 37,
+      "stories": 338,
+      "posts": 563,
+      "confirmed": 36,
       "disputed": 0,
-      "newStories": 25,
+      "newStories": 27,
       "busiestPlace": "Congress",
       "top": [
-        {
-          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
-          "page": "https://inthelooplive.com/story/vbdsybdo/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "USA Today",
-            "Associated Press",
-            "Reuters",
-            "Arab News",
-            "CNA",
-            "NBC News"
-          ],
-          "outletCount": 29,
-          "place": "Supreme Court",
-          "firstSeen": "2026-12-04T11:01:29.000Z",
-          "lastSeen": "2026-12-05T01:49:53.000Z"
-        },
         {
           "headline": "Trump Names UN Envoy Waltz as White House Press Secretary",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n3vym2xhbq26",
@@ -519,10 +488,29 @@
             "France 24",
             "Politico"
           ],
-          "outletCount": 25,
+          "outletCount": 31,
           "place": "Midterm results",
           "firstSeen": "2026-12-05T04:23:42.000Z",
-          "lastSeen": "2026-12-05T09:35:16.000Z"
+          "lastSeen": "2026-12-05T10:12:41.320Z"
+        },
+        {
+          "headline": "Army Set to Execute Nidal Hasan, Fort Hood Shooter, by Firing Squad.",
+          "url": "https://www.nytimes.com/2026/12/05/us/politics/execution-nidal-hasan-firing-squad-fort-hood.html",
+          "page": "https://inthelooplive.com/story/vbdsybdo/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "New York Times",
+            "Associated Press",
+            "Reuters",
+            "USA Today",
+            "Arab News",
+            "NBC News"
+          ],
+          "outletCount": 25,
+          "place": "Supreme Court",
+          "firstSeen": "2026-12-04T17:00:00.000Z",
+          "lastSeen": "2026-12-05T10:02:35.000Z"
         },
         {
           "headline": "Ex-Trump adviser John Bolton jailed for mishandling classified material.",
@@ -628,8 +616,8 @@
           "outlets": [
             "NBC News",
             "Japan Today",
-            "Washington Examiner",
             "CNN",
+            "Washington Examiner",
             "PBS",
             "Military Times"
           ],
@@ -645,7 +633,7 @@
           "headline": "Trump Names UN Envoy Waltz as White House Press Secretary",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n3vym2xhbq26",
           "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "outlets": 22,
+          "outlets": 25,
           "names": [
             "Bloomberg",
             "Reuters",
@@ -661,11 +649,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 132,
-      "posts": 149,
+      "stories": 133,
+      "posts": 150,
       "confirmed": 10,
       "disputed": 0,
-      "newStories": 7,
+      "newStories": 8,
       "busiestPlace": "Elections and polls",
       "top": [
         {
