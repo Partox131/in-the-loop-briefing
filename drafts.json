@@ -1,1 +1,109 @@
-{"date": "2026-12-05", "generatedAt": "2026-12-05T11:50:35Z", "sourceGeneratedAt": "2026-12-05T11:41:51.288Z", "notes": ["Site data is fresh (from 6:41 AM Toronto). The 5:30 AM daily clip did not record on its own again; I started it by hand and it finished fine (about 6 minutes).", "The brief says \"pilot rescued by US\" from the NBC headline; the video's script calls it an Air Force pilot. Neither says what brought the jet down.", "Skipped on purpose: Iran's claims that the F-16 was shot down by another US fighter (13 outlets, mostly Iranian state media) and that the IRGC seized a US unmanned vessel in Hormuz; both are one side's claims, so kept out. The Supreme Court story (26 outlets) because its headline on the site is a quote, not the news. The Kyiv and Kaniv strikes (Russian attack, 4 killed per Zelensky) because outlets disagree on the numbers.", "No Breaking or Hot stories this morning. Canada was thin (best stories 3 outlets: the mining attack in Pakistan and Poilievre's Washington trip); East Asia's best was Trump on TSMC's US investment (4 outlets). The Houthi missile toward Riyadh (Reuters, Al Jazeera, 7 outlets) is in the video and is a good 1 PM option."], "posts": [{"id": "2026-12-05-morning-1", "run": "morning", "when": "Morning brief · post around 8 AM", "title": "What moved in the last 24 hours", "why": "The best-sourced story in three areas: Middle East (F-16 down over Hormuz: 34 outlets incl. AP, NBC News, Wall Street Journal, New York Times, first seen 5:59 PM Toronto yesterday), US politics (Waltz as press secretary: 31 outlets incl. Reuters, Bloomberg, Politico, first seen 11:23 PM) and Eastern Europe (Estonia on the Baltic Sea: 6 outlets incl. ERR News, Meduza, Ukrinform).", "platforms": [{"platform": "Bluesky", "text": "Last 24 hours:\n\n- F-16 goes down over Strait of Hormuz, pilot rescued by US\n- Trump appoints Michael Waltz White House press secretary\n- Estonia vows to close Baltic Sea to Russian ships if Moscow attacks NATO or EU\n\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"}, {"platform": "Threads", "text": "What moved in the last 24 hours:\n\n- An F-16 went down over the Strait of Hormuz, and the pilot was rescued by the US. Confirmed by 34 outlets including AP.\n- Trump appoints Michael Waltz as White House press secretary. Confirmed by 31 outlets including Reuters.\n- Estonia vows to close the Baltic Sea to Russian ships if Moscow attacks NATO or the EU (6 outlets).\n\nSee each story on the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"}, {"platform": "X", "text": "What moved in the last 24 hours:\n\n- F-16 goes down over Strait of Hormuz, pilot rescued by US\n- Trump appoints Michael Waltz as White House press secretary\n- Estonia vows to close the Baltic Sea to Russian ships if Moscow attacks NATO or the EU\n\nLive map in the reply 👇", "reply": "Where each story is happening, and what's confirmed: https://inthelooplive.com/?utm_source=x&utm_medium=social&utm_campaign=brief"}]}, {"id": "2026-12-05-morning-2", "run": "morning", "when": "Daily video · TikTok, Reels, Shorts", "title": "Today's loop: the last 24 hours in 40 seconds", "why": "Today's loop covers the F-16 crash in the Strait of Hormuz, Saudi Arabia downing a Houthi missile, the UK and France on Russia's fake transcript, Estonia on the Baltic Sea, and Hezbollah's 'day of rage' in Lebanon.", "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2026-12-05.mp4", "platforms": [{"platform": "TikTok", "text": "Today's loop, in 40 seconds.\nF-16 crashes into the Strait of Hormuz; Air Force pilot rescued\nSaudi Arabia says it destroyed a Houthi ballistic missile fired towards the Riyadh region\nUK and France accuse Russia of stooping to a 'new low' over a fake transcript\nLive map: link in bio"}, {"platform": "Instagram", "text": "Today's loop, in 40 seconds.\nF-16 crashes into the Strait of Hormuz; Air Force pilot rescued\nSaudi Arabia says it destroyed a Houthi ballistic missile fired towards the Riyadh region\nUK and France accuse Russia of stooping to a 'new low' over a fake transcript\nLive map: link in bio"}, {"platform": "YouTube title", "text": "Today's loop: F-16 crashes into the Strait of Hormuz, and 4 more"}, {"platform": "YouTube description", "text": "The last 24 hours around the world:\n\nF-16 crashes into the Strait of Hormuz; Air Force pilot rescued\nSaudi Arabia says it destroyed a Houthi ballistic missile fired towards the Riyadh region\nUK and France accuse Russia of stooping to a 'new low' over a fake transcript\nEstonia vows to close the Baltic Sea to Russian ships if Moscow attacks NATO or the EU\nProtests and clashes in Lebanon as Hezbollah calls a 'day of rage'\n\nFollow what's moving, live: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"}]}, {"id": "2026-12-05-morning-3", "run": "morning", "when": "Story post · late morning", "title": "John Bolton jailed over classified material", "why": "US politics' strongest story outside the brief: 12 outlets incl. The Guardian, The Hill, Gulf News, Japan Today (CGTN and Press TV also carry it); first seen 8:32 AM Toronto yesterday.", "platforms": [{"platform": "Bluesky", "text": "Former Trump adviser John Bolton has been jailed for mishandling classified material. Confirmed by 12 outlets including The Guardian and The Hill.\n\nUS politics map: https://inthelooplive.com/?segment=us&utm_source=bluesky&utm_medium=social&utm_campaign=brief"}, {"platform": "Threads", "text": "Former Trump adviser John Bolton has been jailed for mishandling classified material. Confirmed by 12 outlets including The Guardian, The Hill and Japan Today.\n\nFollow US politics on the live map: https://inthelooplive.com/?segment=us&utm_source=threads&utm_medium=social&utm_campaign=brief"}, {"platform": "X", "text": "Former Trump adviser John Bolton has been jailed for mishandling classified material. Confirmed by 12 outlets including The Guardian and The Hill.\n\nLive map in the reply 👇", "reply": "Follow US politics on the live map: https://inthelooplive.com/?segment=us&utm_source=x&utm_medium=social&utm_campaign=brief"}]}]}
+{
+  "date": "2026-12-05",
+  "generatedAt": "2026-12-05T11:50:35Z",
+  "sourceGeneratedAt": "2026-12-05T11:41:51.288Z",
+  "notes": [
+    "Site data is fresh (from 6:41 AM Toronto). The 5:30 AM daily clip did not record on its own again; I started it by hand and it finished fine (about 6 minutes).",
+    "The brief says \"pilot rescued by US\" from the NBC headline; the video's script calls it an Air Force pilot. Neither says what brought the jet down.",
+    "Skipped on purpose: Iran's claims that the F-16 was shot down by another US fighter (13 outlets, mostly Iranian state media) and that the IRGC seized a US unmanned vessel in Hormuz; both are one side's claims, so kept out. The Supreme Court story (26 outlets) because its headline on the site is a quote, not the news. The Kyiv and Kaniv strikes (Russian attack, 4 killed per Zelensky) because outlets disagree on the numbers.",
+    "No Breaking or Hot stories this morning. Canada was thin (best stories 3 outlets: the mining attack in Pakistan and Poilievre's Washington trip); East Asia's best was Trump on TSMC's US investment (4 outlets). The Houthi missile toward Riyadh (Reuters, Al Jazeera, 7 outlets) is in the video and is a good 1 PM option."
+  ],
+  "posts": [
+    {
+      "id": "2026-12-05-morning-1",
+      "run": "morning",
+      "when": "Morning brief · post around 8 AM",
+      "title": "What moved in the last 24 hours",
+      "why": "The best-sourced story in three areas: Middle East (F-16 down over Hormuz: 34 outlets incl. AP, NBC News, Wall Street Journal, New York Times, first seen 5:59 PM Toronto yesterday), US politics (Waltz as press secretary: 31 outlets incl. Reuters, Bloomberg, Politico, first seen 11:23 PM) and Eastern Europe (Estonia on the Baltic Sea: 6 outlets incl. ERR News, Meduza, Ukrinform).",
+      "platforms": [
+        {
+          "platform": "Bluesky",
+          "text": "Last 24 hours:\n\n- F-16 goes down over Strait of Hormuz, pilot rescued by US\n- Trump appoints Michael Waltz White House press secretary\n- Estonia vows to close Baltic Sea to Russian ships if Moscow attacks NATO or EU\n\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"
+        },
+        {
+          "platform": "Threads",
+          "text": "What moved in the last 24 hours:\n\n- An F-16 went down over the Strait of Hormuz, and the pilot was rescued by the US. Confirmed by 34 outlets including AP.\n- Trump appoints Michael Waltz as White House press secretary. Confirmed by 31 outlets including Reuters.\n- Estonia vows to close the Baltic Sea to Russian ships if Moscow attacks NATO or the EU (6 outlets).\n\nSee each story on the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"
+        },
+        {
+          "platform": "X",
+          "text": "What moved in the last 24 hours:\n\n- F-16 goes down over Strait of Hormuz, pilot rescued by US\n- Trump appoints Michael Waltz as White House press secretary\n- Estonia vows to close the Baltic Sea to Russian ships if Moscow attacks NATO or the EU\n\nLive map in the reply 👇",
+          "reply": "Where each story is happening, and what's confirmed: https://inthelooplive.com/?utm_source=x&utm_medium=social&utm_campaign=brief"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-morning-2",
+      "run": "morning",
+      "when": "Daily video · TikTok, Reels, Shorts",
+      "title": "Today's loop: the last 24 hours in 40 seconds",
+      "why": "Today's loop covers the F-16 crash in the Strait of Hormuz, Saudi Arabia downing a Houthi missile, the UK and France on Russia's fake transcript, Estonia on the Baltic Sea, and Hezbollah's 'day of rage' in Lebanon.",
+      "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2026-12-05.mp4",
+      "platforms": [
+        {
+          "platform": "TikTok",
+          "text": "Today's loop, in 40 seconds.\nF-16 crashes into the Strait of Hormuz; Air Force pilot rescued\nSaudi Arabia says it destroyed a Houthi ballistic missile fired towards the Riyadh region\nUK and France accuse Russia of stooping to a 'new low' over a fake transcript\nLive map: link in bio"
+        },
+        {
+          "platform": "Instagram",
+          "text": "Today's loop, in 40 seconds.\nF-16 crashes into the Strait of Hormuz; Air Force pilot rescued\nSaudi Arabia says it destroyed a Houthi ballistic missile fired towards the Riyadh region\nUK and France accuse Russia of stooping to a 'new low' over a fake transcript\nLive map: link in bio"
+        },
+        {
+          "platform": "YouTube title",
+          "text": "Today's loop: F-16 crashes into the Strait of Hormuz, and 4 more"
+        },
+        {
+          "platform": "YouTube description",
+          "text": "The last 24 hours around the world:\n\nF-16 crashes into the Strait of Hormuz; Air Force pilot rescued\nSaudi Arabia says it destroyed a Houthi ballistic missile fired towards the Riyadh region\nUK and France accuse Russia of stooping to a 'new low' over a fake transcript\nEstonia vows to close the Baltic Sea to Russian ships if Moscow attacks NATO or the EU\nProtests and clashes in Lebanon as Hezbollah calls a 'day of rage'\n\nFollow what's moving, live: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-morning-3",
+      "run": "morning",
+      "when": "Story post · late morning",
+      "title": "John Bolton jailed over classified material",
+      "why": "US politics' strongest story outside the brief: 12 outlets incl. The Guardian, The Hill, Gulf News, Japan Today (CGTN and Press TV also carry it); first seen 8:32 AM Toronto yesterday.",
+      "platforms": [
+        {
+          "platform": "Bluesky",
+          "text": "Former Trump adviser John Bolton has been jailed for mishandling classified material. Confirmed by 12 outlets including The Guardian and The Hill.\n\nUS politics map: https://inthelooplive.com/?segment=us&utm_source=bluesky&utm_medium=social&utm_campaign=brief"
+        },
+        {
+          "platform": "Threads",
+          "text": "Former Trump adviser John Bolton has been jailed for mishandling classified material. Confirmed by 12 outlets including The Guardian, The Hill and Japan Today.\n\nFollow US politics on the live map: https://inthelooplive.com/?segment=us&utm_source=threads&utm_medium=social&utm_campaign=brief"
+        },
+        {
+          "platform": "X",
+          "text": "Former Trump adviser John Bolton has been jailed for mishandling classified material. Confirmed by 12 outlets including The Guardian and The Hill.\n\nLive map in the reply 👇",
+          "reply": "Follow US politics on the live map: https://inthelooplive.com/?segment=us&utm_source=x&utm_medium=social&utm_campaign=brief"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-timeline-1",
+      "run": "timeline",
+      "when": "Video · TikTok, Reels, Shorts (Amir approved 5 Dec)",
+      "title": "The Iran war in 60 seconds",
+      "why": "Made from the Iran war timeline. Amir asked to post it on every video channel.",
+      "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/iran-war-60s-2026-12-05.mp4",
+      "platforms": [
+        {
+          "platform": "TikTok",
+          "text": "The Iran war in 60 seconds.\nDay 280, and still no ceasefire. From the strikes on Tehran to Hormuz, here's how we got here.\nFull timeline: link in bio"
+        },
+        {
+          "platform": "Instagram",
+          "text": "The Iran war in 60 seconds.\nDay 280, and still no ceasefire. From the strikes on Tehran to Hormuz, here's how we got here.\nFull timeline: link in bio"
+        },
+        {
+          "platform": "YouTube title",
+          "text": "The Iran war in 60 seconds: Day 280 and no ceasefire"
+        },
+        {
+          "platform": "YouTube description",
+          "text": "280 days of the war with Iran in 60 seconds: strikes on Tehran, the Strait of Hormuz closed, a new Supreme Leader, a ceasefire that failed, a deal in Islamabad, and ships attacked again.\n\nFull timeline: https://inthelooplive.com/timelines/iran-war/?utm_source=youtube&utm_medium=social&utm_campaign=timeline"
+        }
+      ]
+    }
+  ]
+}
