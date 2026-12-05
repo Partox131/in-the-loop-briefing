@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T00:48:10.135Z",
+  "generatedAt": "2026-12-05T01:03:40.080Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,31 +8,31 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 507,
-      "posts": 817,
+      "stories": 512,
+      "posts": 827,
       "confirmed": 46,
       "disputed": 0,
-      "newStories": 91,
+      "newStories": 95,
       "busiestPlace": "Lebanon",
       "top": [
         {
-          "headline": "Air Force Pilot Rescued After F-16 Jet Crashes Into Strait of Hormuz",
-          "url": "https://bsky.app/profile/nytimes.com/post/3n3v23wko5i2z",
-          "page": "https://inthelooplive.com/story/gfpn3369/",
+          "headline": "A U.S. F-16 fighter jet went down near the Strait of Hormuz and the pilot was rescued by an American drone boat.",
+          "url": "https://bsky.app/profile/wsj.com/post/3n3uvh3o6zc27",
+          "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "New York Times",
             "Wall Street Journal",
             "NBC News",
             "Associated Press",
+            "New York Times",
             "New York Post",
-            "The Washington Sun"
+            "Al-Monitor"
           ],
-          "outletCount": 25,
+          "outletCount": 28,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T23:01:10.005Z",
-          "lastSeen": "2026-12-05T00:24:24.499Z"
+          "lastSeen": "2026-12-05T00:46:26.000Z"
         },
         {
           "headline": "Tanker carrying out ship-to-ship transfer of crude explodes in Hormuz, IRGC says",
@@ -42,15 +42,15 @@
           "statusWords": "one side's claim",
           "outlets": [
             "Middle East Eye",
-            "TASS",
             "Anadolu Agency",
             "Press TV",
             "The National",
-            "Mehr News"
+            "Mehr News",
+            "The Cradle"
           ],
-          "outletCount": 14,
+          "outletCount": 12,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T01:00:05.771Z",
+          "firstSeen": "2026-12-04T08:58:51.000Z",
           "lastSeen": "2026-12-05T00:32:25.000Z"
         },
         {
@@ -92,6 +92,25 @@
           "lastSeen": "2026-12-04T15:50:40.000Z"
         },
         {
+          "headline": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n3v43qfkbs2h",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "TASS",
+            "Anadolu Agency",
+            "Middle East Eye",
+            "WAM",
+            "Khaleej Times"
+          ],
+          "outletCount": 6,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-04T01:27:14.000Z",
+          "lastSeen": "2026-12-05T01:00:05.453Z"
+        },
+        {
           "headline": "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM.",
           "url": "https://www.aa.com.tr/en/middle-east/us-forces-destroy-2nd-iranian-mine-laying-sea-drone-in-strait-of-hormuz-says-centcom/4148315",
           "page": "https://inthelooplive.com/story/z8d1ske2/",
@@ -109,24 +128,6 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T03:25:53.000Z",
           "lastSeen": "2026-12-04T18:43:38.000Z"
-        },
-        {
-          "headline": "Arab coalition takes down Houthi ballistic missile flying toward Riyadh.",
-          "url": "https://tass.com/world/2230011",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "TASS",
-            "Al Jazeera",
-            "Anadolu Agency",
-            "Middle East Eye",
-            "Khaleej Times"
-          ],
-          "outletCount": 5,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-04T01:27:14.000Z",
-          "lastSeen": "2026-12-05T00:24:52.000Z"
         },
         {
           "headline": "Israeli army kills at least four people near southern Syria buffer zone.",
@@ -168,13 +169,13 @@
       "breaking": [],
       "hot": [
         {
-          "headline": "Air Force Pilot Rescued After F-16 Jet Crashes Into Strait of Hormuz",
-          "url": "https://bsky.app/profile/nytimes.com/post/3n3v23wko5i2z",
-          "outlets": 13,
+          "headline": "A U.S. F-16 fighter jet went down near the Strait of Hormuz and the pilot was rescued by an American drone boat.",
+          "url": "https://bsky.app/profile/wsj.com/post/3n3uvh3o6zc27",
+          "outlets": 15,
           "names": [
-            "New York Times",
             "Wall Street Journal",
-            "NBC News"
+            "NBC News",
+            "Associated Press"
           ],
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-04T23:01:10.005Z"
@@ -198,11 +199,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 373,
-      "posts": 556,
-      "confirmed": 27,
+      "stories": 371,
+      "posts": 553,
+      "confirmed": 25,
       "disputed": 0,
-      "newStories": 60,
+      "newStories": 56,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -304,8 +305,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Militarnyi",
-            "Ukrinform",
             "Ukrainska Pravda",
+            "Ukrinform",
             "OSINT Live"
           ],
           "outletCount": 4,
@@ -360,7 +361,7 @@
       "posts": 64,
       "confirmed": 7,
       "disputed": 0,
-      "newStories": 11,
+      "newStories": 10,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -443,21 +444,6 @@
           "lastSeen": "2026-12-04T11:34:32.000Z"
         },
         {
-          "headline": "Beijing opposes politicizing trade, technology issues after Nvidia CEO says China poses threat to US national security.",
-          "url": "https://www.aa.com.tr/en/asia-pacific/beijing-opposes-politicizing-trade-technology-issues-after-nvidia-ceo-says-china-poses-threat-to-us-national-security/4147931",
-          "page": null,
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Anadolu Agency",
-            "Semafor"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-04T12:57:45.000Z",
-          "lastSeen": "2026-12-04T16:08:11.076Z"
-        },
-        {
           "headline": "China fired satellite weapon at missile in unprecedented space test, sources say.",
           "url": "https://www.koreatimes.co.kr/world/20261205/china-fired-satellite-weapon-at-missile-in-unprecedented-space-test-sources-say?utm_source=rss",
           "page": "https://inthelooplive.com/story/lk1yk5pe/",
@@ -471,6 +457,21 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-04T02:41:25.000Z",
           "lastSeen": "2026-12-04T17:02:03.000Z"
+        },
+        {
+          "headline": "Beijing opposes politicizing trade, technology issues after Nvidia CEO says China poses threat to US national security.",
+          "url": "https://www.aa.com.tr/en/asia-pacific/beijing-opposes-politicizing-trade-technology-issues-after-nvidia-ceo-says-china-poses-threat-to-us-national-security/4147931",
+          "page": null,
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Anadolu Agency",
+            "Semafor"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-04T12:57:45.000Z",
+          "lastSeen": "2026-12-04T16:08:11.076Z"
         },
         {
           "headline": "Trump again hints at possibility of meeting N.",
@@ -496,25 +497,25 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 359,
-      "posts": 556,
-      "confirmed": 42,
+      "stories": 360,
+      "posts": 555,
+      "confirmed": 39,
       "disputed": 0,
-      "newStories": 92,
+      "newStories": 90,
       "busiestPlace": "Congress",
       "top": [
         {
-          "headline": "Supreme Court clears way for Fort Hood killer's firing squad execution",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3uyrlxn4g2l",
+          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "USA Today",
-            "Associated Press",
             "Reuters",
-            "The Nation",
+            "Associated Press",
             "Financial Times",
+            "NBC News",
             "CNN"
           ],
           "outletCount": 29,
@@ -523,22 +524,22 @@
           "lastSeen": "2026-12-05T00:18:10.000Z"
         },
         {
-          "headline": "Minnesota’s Jake Johnson becomes the 260th House Democrat after recount confirms his victory",
-          "url": "https://bsky.app/profile/politico.com/post/3n3sm3ehq6f2e",
+          "headline": "Democrat wins after House recount in Minnesota, pushing the party’s majority to 260 seats",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n3ua5tsuw52r",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "NBC News",
             "Politico",
             "States Newsroom",
             "USA Today",
             "NPR",
-            "NBC News",
             "PBS"
           ],
           "outletCount": 13,
-          "place": "Midterm results",
-          "firstSeen": "2026-12-04T01:01:57.000Z",
+          "place": "Congress",
+          "firstSeen": "2026-12-04T01:06:55.000Z",
           "lastSeen": "2026-12-04T21:46:49.000Z"
         },
         {
@@ -580,16 +581,16 @@
           "lastSeen": "2026-12-04T20:58:15.000Z"
         },
         {
-          "headline": "A federal judge has further blocked construction of President Donald Trump's proposed triumphal arch following a similar order last month amid legal challenges against the content…",
-          "url": "https://bsky.app/profile/cnn.com/post/3n3tn5xr7xs2t",
+          "headline": "Second federal judge blocks Trump's proposed arch, adding another barrier to the contentious project",
+          "url": "https://bsky.app/profile/apnews.com/post/3n3t6piy74d2h",
           "page": null,
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "CNN",
             "Associated Press",
-            "Japan Today",
+            "CNN",
             "NBC News",
+            "Japan Today",
             "Washington Examiner",
             "PBS"
           ],
@@ -614,7 +615,7 @@
           ],
           "outletCount": 7,
           "place": "Rulings on the administration",
-          "firstSeen": "2026-12-04T00:57:00.000Z",
+          "firstSeen": "2026-12-04T01:15:02.161Z",
           "lastSeen": "2026-12-04T22:14:40.000Z"
         },
         {
@@ -659,16 +660,28 @@
       "breaking": [],
       "hot": [
         {
-          "headline": "Supreme Court clears way for Fort Hood killer's firing squad execution",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n3uyrlxn4g2l",
+          "headline": "Firing squad set to execute Fort Hood shooter as Supreme Court weighs appeal",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3ujobwocd27",
           "outlets": 25,
           "names": [
             "USA Today",
-            "Associated Press",
-            "Reuters"
+            "Reuters",
+            "Associated Press"
           ],
           "place": "Supreme Court",
           "firstSeen": "2026-12-04T11:01:29.000Z"
+        },
+        {
+          "headline": "Person shot by ICE officer in Texas amid scrutiny of immigration enforcement",
+          "url": "https://bsky.app/profile/theguardian.com/post/3n3uzrcc3kc2n",
+          "outlets": 4,
+          "names": [
+            "Guardian",
+            "CNN",
+            "The Hill"
+          ],
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-04T22:35:53.000Z"
         },
         {
           "headline": "Judge allows Kennedy Center to close for renovations",
@@ -689,11 +702,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 143,
-      "posts": 157,
+      "stories": 145,
+      "posts": 159,
       "confirmed": 9,
       "disputed": 0,
-      "newStories": 58,
+      "newStories": 57,
       "busiestPlace": "Elections and polls",
       "top": [
         {
