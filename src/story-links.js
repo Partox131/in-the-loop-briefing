@@ -1,6 +1,6 @@
 // A stable address for every storyline (project review D4, 3 Dec 2026).
 //
-// The server keeps storylines over days in stories.json (scripts/stories.js),
+// The server keeps storylines over days in stories.json (server/stories.js),
 // each with an id that never changes (the uri of its earliest post). Its page
 // lives at /story/<key>/, where the key is a short hash of that id, so links
 // stay short and the same for as long as the storyline is kept. The live map

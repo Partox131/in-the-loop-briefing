@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Cuts a recording from scripts/record-loop.cjs into a tight, voiced clip
+// Cuts a recording from tools/record-loop.cjs into a tight, voiced clip
 // (Amir, 2 Dec 2026: the first seconds decide whether people keep watching,
 // so the news has to start at once and the moves between stories must be
 // smooth, with a whoosh).
 //
-//   TTS=kokoro VOICE=af_heart node scripts/edit-clip.cjs silent.mp4 out.mp4 [segmentWord] [sfxDir]
+//   TTS=kokoro VOICE=af_heart node tools/edit-clip.cjs silent.mp4 out.mp4 [segmentWord] [sfxDir]
 //
 // What it does with <silent>.cues.json:
 //   - drops the lead-in (page loading, the world map), so the very first
@@ -15,9 +15,9 @@
 //     old headline sits over a blank map;
 //   - joins stories with a fast zoom-through (ffmpeg xfade "zoomin") and a
 //     whoosh, and fades to the end card for the closing line.
-// Sound effects come from scripts/make-sfx.py (made from scratch, we own
+// Sound effects come from tools/make-sfx.py (made from scratch, we own
 // them); without sfxDir the clip has no effects. Voice lines are the cards'
-// own words (scripts/voiceover.cjs lineFor), so no AI writes anything.
+// own words (tools/voiceover.cjs lineFor), so no AI writes anything.
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');

@@ -1,12 +1,12 @@
 // The day's audience numbers as one CSV row (project review D3, 3 Dec 2026):
 // email sign-ups and alert subscribers (our server's snapshot.json status
-// block, scripts/audience.js) and Bluesky followers (public profile, no login).
+// block, server/audience.js) and Bluesky followers (public profile, no login).
 // Run once a day by the public repo's Resource stats workflow, which keeps the
 // history in numbers.csv on its "stats" branch; Claude's weekly routine copies
 // a row a week into docs/workstreams/numbers.md. GA4 visitors and the other
 // networks' followers need logins, so they are added by hand there.
 //
-//   node scripts/numbers.js --previous numbers.csv --out numbers.csv
+//   node tools/numbers.js --previous numbers.csv --out numbers.csv
 //        [--snapshot <url>] [--handle inthelooplive.com]
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';

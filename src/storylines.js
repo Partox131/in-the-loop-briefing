@@ -8,9 +8,9 @@
 // each other. Embeddings and LLM claim extraction would plug in at
 // `mergeSimilar`/`claimsOf` later.
 
-import { mergeSimilar } from './similar.js?v=e5663c2112';
-import { roleOf } from './credibility.js?v=e5663c2112';
-import { markCopies } from './copies.js?v=e5663c2112';
+import { mergeSimilar } from './similar.js?v=338ddd74e7';
+import { roleOf } from './credibility.js?v=338ddd74e7';
+import { markCopies } from './copies.js?v=338ddd74e7';
 
 const TRACKING_PARAMS = /^(utm_|fbclid|gclid|ref|smid|cmpid|at_|taid|ito|mc_)/i;
 
@@ -213,7 +213,7 @@ export function timelineOf(posts, conflict) {
     const r = roleOf(p, conflict);
     const at = Date.parse(p.createdAt);
     if (r.claim) {
-      // per source, so each one's track record counts (scripts/stories.js records)
+      // per source, so each one's track record counts (server/stories.js records)
       const who = `${r.claim}|${item(p).by}`;
       const last = lastClaim.get(who);
       if (last === undefined || at - last >= CLAIM_UPDATE_MS) {

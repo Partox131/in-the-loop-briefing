@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Sound effects for the daily clip, made from scratch (numpy only).
 
-Like the music beds (scripts/make-music.py), nothing is sampled or
+Like the music beds (tools/make-music.py), nothing is sampled or
 downloaded, so we own them outright and no platform can flag them.
 
-    python3 scripts/make-sfx.py <out-dir>
+    python3 tools/make-sfx.py <out-dir>
 
 writes, at 48 kHz mono:
   whoosh.wav  a short air swish that rises into the cut and falls away

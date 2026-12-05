@@ -10,7 +10,7 @@
 // the other side is ink ('b'). Israel, Gaza and Lebanon tints no country.
 //
 // Used by the player (public/timeline-player.html) and by the chapter pages
-// (scripts/timeline-pages.js). Ported from the mock-up in
+// (build/timeline-pages.js). Ported from the mock-up in
 // docs/research/timelines/mockup/recap/index.html.
 
 const A = 'a', B = 'b';

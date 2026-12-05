@@ -24,9 +24,9 @@
 <meta name="twitter:image" content="https://inthelooplive.com/og-image.png">
 <title>In the Loop: live map of world news, US and Canadian politics</title>
 <script>if (/[?&](node|since)=/.test(location.search)) location.replace('briefing.html' + location.search + location.hash);</script>
-<script src="/alerts.js?v=8915370368" defer></script>
+<script src="/alerts.js?v=8cd33c8640" defer></script>
 <script src="analytics.js?v=0d45e148b4"></script>
-<script src="signup.js?v=75d20b6c98" defer></script>
+<script src="signup.js?v=6fc46cf9ae" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://inthelooplive.com/#website","name":"In the Loop","url":"https://inthelooplive.com/","publisher":{"@id":"https://inthelooplive.com/#org"}},{"@type":"Organization","@id":"https://inthelooplive.com/#org","name":"In the Loop","url":"https://inthelooplive.com/","logo":"https://inthelooplive.com/og-image.png"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -654,7 +654,7 @@
   .loopread { color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; align-self: stretch; text-align: center; padding: 10px 0 0; }
   .loopcount { align-self: stretch; text-align: center; font-size: 12px; opacity: .7; }
   html.clip .itl-consent { display: none; }
-  /* The recorded clip is cut to each story's spoken line (scripts/edit-clip.cjs), so a timed fill would stop part-way: show the bars as steps. */
+  /* The recorded clip is cut to each story's spoken line (tools/edit-clip.cjs), so a timed fill would stop part-way: show the bars as steps. */
   html.clip .loopbars i.on b { animation: none; }
   .pshell .clipend { position: absolute; inset: 0; z-index: 10; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 0 24px; animation: fadein .6s ease-out both; }
   .pshell .clipend .brand { font-size: 38px; gap: 12px; }
@@ -779,7 +779,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=e5663c2112').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=338ddd74e7').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -1126,7 +1126,7 @@
   // keeps its height as the camera moves in).
   // Topics the map zooms far into (Amir, 4 Dec 2026): the narrowest crop as a
   // share of the region map (0.42 for the rest). Close up, the region's
-  // `detail` (scripts/make-detail.js) swaps in sharper outlines and town names.
+  // `detail` (build/make-detail.js) swaps in sharper outlines and town names.
   const CLOSE = { 'israel-gaza': 0.13 };
   const closeUp = (view, m) => Boolean(CLOSE[topicOf(view)?.id] && m.detail);
   function cropOf(view) {
@@ -1666,7 +1666,7 @@
     return `<path class="night" d="${d}" aria-hidden="true"/>`;
   }
 
-  // Free event data (events.json, scripts/events.js on our server).
+  // Free event data (events.json, server/events.js on our server).
   const US_LV = { 1: 'Level 1: Normal precautions', 2: 'Level 2: Increased caution', 3: 'Level 3: Reconsider travel', 4: 'Level 4: Do not travel' };
   const UK_LV = { 0: 'No warning', 1: 'All but essential travel to parts', 2: 'All travel to parts', 3: 'All but essential travel', 4: 'All travel' };
   const EV_HOURS = 48;
@@ -2673,7 +2673,7 @@
   // read the story. Recorded at 1080 × 1920 it is also the daily social clip.
   const LOOP_N = 5;
   // ?clip=1 plays the loop on its own for recording the daily 9:16 clip
-  // (scripts/record-loop.cjs): no close button, the address instead of
+  // (tools/record-loop.cjs): no close button, the address instead of
   // "swipe up", and an end card.
   const CLIP = new URLSearchParams(location.search).has('clip');
   if (CLIP) document.documentElement.classList.add('clip');

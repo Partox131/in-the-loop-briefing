@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs the text-to-speech engine for one voice and writes <dir>/voice.env
-# (TTS, VOICE, PIPER) for scripts/voiceover.cjs. Used by the clip workflows.
+# (TTS, VOICE, PIPER) for tools/voiceover.cjs. Used by the clip workflows.
 #   bash setup-voice.sh kokoro:af_heart "$RUNNER_TEMP"
 #   bash setup-voice.sh piper:ryan "$RUNNER_TEMP"
 set -euo pipefail

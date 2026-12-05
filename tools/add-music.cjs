@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Lays a background music bed under a voiced clip (from scripts/voiceover.cjs).
+// Lays a background music bed under a voiced clip (from tools/voiceover.cjs).
 // The music sits well below the voice and ducks further while someone speaks,
 // comes up on the end card, and fades out with the video. The beds are made by
-// scripts/make-music.py, so we own them outright.
+// tools/make-music.py, so we own them outright.
 //
-//   node scripts/add-music.cjs voiced.mp4 music.wav out.mp4
+//   node tools/add-music.cjs voiced.mp4 music.wav out.mp4
 const { execFileSync } = require('node:child_process');
 
 // The voice is already at about -16 LUFS; the bed is set to BED_LUFS with a

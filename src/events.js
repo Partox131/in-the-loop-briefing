@@ -41,7 +41,7 @@
 //                   air raid alert. Read every 3 minutes by the worker.
 //
 // Parsing and matching only, so the same code runs on the server
-// (scripts/events.js writes events.json) and in the pages, with no network.
+// (server/events.js writes events.json) and in the pages, with no network.
 
 const KM = 6371;
 const HOUR = 3_600_000;

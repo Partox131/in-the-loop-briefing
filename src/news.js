@@ -3,7 +3,7 @@
 // feeds tell us what was actually published. (GDELT was a source until
 // 23 Nov 2026 and was removed on 2 Dec 2026: rate limits, missing outlets.)
 //
-// Browsers can't read most feeds (no CORS), so a scheduled job (scripts/collect-news.js, run by the
+// Browsers can't read most feeds (no CORS), so a scheduled job (tools/collect-news.js, run by the
 // public site's GitHub Actions workflow) collects them into news.json. The
 // page then turns each article into a "post" from its outlet, so the
 // existing pipeline (classify, rank, storylines, map) handles it, and a
@@ -11,8 +11,8 @@
 //
 // Browser-safe: no Node imports. No AI: parsing and matching are rules.
 
-import { canonicalUrl } from './storylines.js?v=e5663c2112';
-import { makeVoice } from './voices.js?v=e5663c2112';
+import { canonicalUrl } from './storylines.js?v=338ddd74e7';
+import { makeVoice } from './voices.js?v=338ddd74e7';
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
 

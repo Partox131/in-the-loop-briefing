@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Adds a spoken voiceover to a clip from scripts/record-loop.cjs, reading
+// Adds a spoken voiceover to a clip from tools/record-loop.cjs, reading
 // its <clip>.cues.json: each story card is read out as it appears ("Strait of
 // Hormuz. Tanker seized ..."), then a closing line on the end card. Confirmed
 // stories get no status line (Amir, 27 Nov 2026); a story that is not
@@ -7,11 +7,11 @@
 // offline (https://github.com/rhasspy/piper), and ffmpeg. No AI writes the
 // words: they are the card's own text.
 //
-//   TTS=piper PIPER=/path/to/piper VOICE=/path/to/voice.onnx node scripts/voiceover.cjs clip.mp4 out.mp4 [segmentWord]
-//   TTS=kokoro VOICE=af_heart node scripts/voiceover.cjs clip.mp4 out.mp4 [segmentWord]
+//   TTS=piper PIPER=/path/to/piper VOICE=/path/to/voice.onnx node tools/voiceover.cjs clip.mp4 out.mp4 [segmentWord]
+//   TTS=kokoro VOICE=af_heart node tools/voiceover.cjs clip.mp4 out.mp4 [segmentWord]
 //   ... voiceover.cjs --sample "Some text." out.wav     (one line, for voice samples)
 //
-// Kokoro (scripts/tts-kokoro.py) sounds far more natural than Piper; both are
+// Kokoro (tools/tts-kokoro.py) sounds far more natural than Piper; both are
 // free and run offline. A story line that runs longer than its card is sped
 // up a little (at most 1.15×), then cut at the next card, so voices never
 // overlap. The closing line is never sped up or cut: if it needs more time

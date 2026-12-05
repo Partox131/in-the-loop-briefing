@@ -1,5 +1,5 @@
 // snapshot.json: everything the pages need, fetched once on our server for
-// every visitor (scripts/worker.js), instead of each browser calling
+// every visitor (server/worker.js), instead of each browser calling
 // Bluesky once per voice (about 70 requests) and loading news.json.
 //
 // The snapshot holds the raw inputs, not finished views: the voices' posts

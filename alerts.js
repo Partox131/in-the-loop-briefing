@@ -1,6 +1,6 @@
 // Breaking and hot news alerts: <itl-alerts></itl-alerts>, a bell button that opens a
 // small panel where a reader picks what they want alerts for and turns push
-// notifications on or off. Our server sends them (scripts/push.js); the plan
+// notifications on or off. Our server sends them (server/push.js); the plan
 // is docs/research/push-notifications.md.
 //
 // Open to everyone since 3 Dec 2026 (project review C5/D5, Amir: "do 1, 2 and

@@ -10,23 +10,23 @@
 // as the fallback (src/snapshot.js). Add ?direct=1 to the URL to skip the
 // server, or ?snapshot=<url> to try another one.
 
-import { BskyClient } from './bsky.js?v=e5663c2112';
-import { buildBrief } from './brief.js?v=e5663c2112';
-import { evidenceFor, gazetteerFrom } from './events.js?v=e5663c2112';
-import { project } from './geo.js?v=e5663c2112';
-import { makeHierarchy } from './hierarchy.js?v=e5663c2112';
-import { subscribePosts } from './jetstream.js?v=e5663c2112';
-import { makeLive } from './live.js?v=e5663c2112';
-import { newsPosts } from './news.js?v=e5663c2112';
-import * as shareCard from './share-card.js?v=e5663c2112';
-import * as storyLinks from './story-links.js?v=e5663c2112';
-import { SnapshotClient } from './snapshot.js?v=e5663c2112';
-import { makeVoice } from './voices.js?v=e5663c2112';
-import { briefView } from './view.js?v=e5663c2112';
+import { BskyClient } from './bsky.js?v=338ddd74e7';
+import { buildBrief } from './brief.js?v=338ddd74e7';
+import { evidenceFor, gazetteerFrom } from './events.js?v=338ddd74e7';
+import { project } from './geo.js?v=338ddd74e7';
+import { makeHierarchy } from './hierarchy.js?v=338ddd74e7';
+import { subscribePosts } from './jetstream.js?v=338ddd74e7';
+import { makeLive } from './live.js?v=338ddd74e7';
+import { newsPosts } from './news.js?v=338ddd74e7';
+import * as shareCard from './share-card.js?v=338ddd74e7';
+import * as storyLinks from './story-links.js?v=338ddd74e7';
+import { SnapshotClient } from './snapshot.js?v=338ddd74e7';
+import { makeVoice } from './voices.js?v=338ddd74e7';
+import { briefView } from './view.js?v=338ddd74e7';
 
 // Sample data (?demo=1) is only fetched when asked for, not by every visitor
 // (project review B9).
-const demoData = () => import('./demo.js?v=e5663c2112');
+const demoData = () => import('./demo.js?v=338ddd74e7');
 
 const SINCE_HOURS = { '6h': 6, '12h': 12, '24h': 24, '48h': 48, '7d': 168 };
 const CACHE_MS = 120_000;
@@ -49,7 +49,7 @@ export const STORIES_URL = SNAPSHOT_URL.replace(/snapshot\.json$/, 'stories.json
 let storiesCache = null;
 /**
  * The server's stories.json (storylines kept over days with their timeline,
- * and each source's track record, scripts/stories.js), or null. Fetched at
+ * and each source's track record, server/stories.js), or null. Fetched at
  * most every 2 minutes; the page works the same without it.
  */
 export async function loadStories({ search = globalThis.location?.search || '', fetchImpl = globalThis.fetch } = {}) {
@@ -115,7 +115,7 @@ export const EVENTS_URL = SNAPSHOT_URL.replace(/snapshot\.json$/, 'events.json')
 let eventsCache = null;
 /**
  * The server's events.json (free event data: travel advice, fires, quakes,
- * UCDP deaths, scripts/events.js), or null. ?events=<url> tries another one.
+ * UCDP deaths, server/events.js), or null. ?events=<url> tries another one.
  * Fetched at most every 2 minutes; the pages work the same without it.
  */
 export async function loadEvents({ search = globalThis.location?.search || '', fetchImpl = globalThis.fetch } = {}) {
@@ -158,7 +158,7 @@ async function getJson(path) {
 
 /**
  * news.json, written every 15 minutes by the site's scheduled collector
- * (scripts/collect-news.js). Missing or broken: carry on with Bluesky only.
+ * (tools/collect-news.js). Missing or broken: carry on with Bluesky only.
  */
 export async function loadNews(base = '.', client = null) {
   try {
@@ -245,7 +245,7 @@ function liveBase(base, demo, search) {
 
 /**
  * Region outlines load on demand (29 Nov 2026, site audit: the phone map
- * waited for all of maps.json, 1 MB). The build (scripts/build-site.js) keeps
+ * waited for all of maps.json, 1 MB). The build (build/build-site.js) keeps
  * the world map and what it draws in maps.json and moves each region's
  * country outlines to maps/<id>.json, marking the view `lazy`. ensureMap(id)
  * fetches them once and fills the view in; for a view that isn't lazy it

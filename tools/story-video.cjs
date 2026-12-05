@@ -1,6 +1,6 @@
 // Makes one story video (src/story-video.js) as a 1080x1920 MP4: the played
 // timeline map (timelines/<slug>/play/) with our own panels, word-by-word
-// captions, a voice (Kokoro, scripts/tts-kokoro.py), our whoosh and hit, and an
+// captions, a voice (Kokoro, tools/tts-kokoro.py), our whoosh and hit, and an
 // optional music bed. Runs in the public repo's Story video workflow
 // (deploy/story-video.yml), from tools/, on the checked-out site.
 //
