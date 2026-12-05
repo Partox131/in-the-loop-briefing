@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T08:20:17.383Z",
+  "generatedAt": "2026-12-05T08:35:47.899Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,8 +8,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 507,
-      "posts": 838,
+      "stories": 504,
+      "posts": 831,
       "confirmed": 42,
       "disputed": 0,
       "newStories": 39,
@@ -130,6 +130,25 @@
           "lastSeen": "2026-12-04T15:50:40.000Z"
         },
         {
+          "headline": "Israeli forces carried out an attack near southern Syria buffer zone, killing several citizens.",
+          "url": "https://t.me/presstv/217426",
+          "page": "https://inthelooplive.com/story/d4jz2s8g/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Press TV",
+            "Al Jazeera",
+            "Daily Sabah",
+            "Quds News Network",
+            "Anadolu Agency",
+            "Middle East Spectator"
+          ],
+          "outletCount": 6,
+          "place": "Syria",
+          "firstSeen": "2026-12-04T13:07:41.000Z",
+          "lastSeen": "2026-12-04T19:47:01.000Z"
+        },
+        {
           "headline": "Rezaei: Strait of Hormuz to remain closed until Iran's conditions are fully met.",
           "url": "https://www.tehrantimes.com/news/532816/Rezaei-Strait-of-Hormuz-to-remain-closed-until-Iran-s-conditions",
           "page": "https://inthelooplive.com/story/wpyzv56t/",
@@ -143,29 +162,10 @@
             "Geopolitics Prime",
             "Alsaa Live News"
           ],
-          "outletCount": 7,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-04T08:30:15.000Z",
-          "lastSeen": "2026-12-04T17:41:28.000Z"
-        },
-        {
-          "headline": "Trump backs Baghdad's push for state control.",
-          "url": "https://thehill.com/opinion/international/6258278-trump-supports-iraqi-centralization/",
-          "page": "https://inthelooplive.com/story/mw4rrn71/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The Hill",
-            "Anadolu Agency",
-            "Al Jazeera",
-            "WarFront Witness",
-            "Shin (FromIran)",
-            "OSINT Live"
-          ],
           "outletCount": 6,
-          "place": "Iraq",
-          "firstSeen": "2026-12-04T08:24:00.000Z",
-          "lastSeen": "2026-12-04T17:30:00.000Z"
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-04T08:54:01.000Z",
+          "lastSeen": "2026-12-04T17:41:28.000Z"
         }
       ],
       "breaking": [],
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 351,
-      "posts": 521,
-      "confirmed": 31,
+      "stories": 347,
+      "posts": 520,
+      "confirmed": 32,
       "disputed": 0,
-      "newStories": 39,
+      "newStories": 40,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -242,7 +242,7 @@
         {
           "headline": "Russia and Belarus accused NATO of threatening their security through border troop buildups, drills, and \"escalatory steps\" over Ukraine.",
           "url": "https://bsky.app/profile/kyivpost.com/post/3n3vuhluiqk2p",
-          "page": "https://inthelooplive.com/?alert=0nfoq9b8&topic=ukraine-war",
+          "page": "https://inthelooplive.com/story/00hop06r/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -330,8 +330,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 53,
-      "posts": 69,
+      "stories": 52,
+      "posts": 68,
       "confirmed": 5,
       "disputed": 0,
       "newStories": 8,
@@ -470,8 +470,8 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 341,
-      "posts": 578,
+      "stories": 340,
+      "posts": 575,
       "confirmed": 40,
       "disputed": 0,
       "newStories": 23,
