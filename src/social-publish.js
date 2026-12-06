@@ -15,7 +15,7 @@
 // Every function takes `deps` ({ fetch, sleep }) so tests can stand in for the
 // networks. No dependencies.
 
-import { tagLinks } from './utm.js?v=49e66a6a35';
+import { tagLinks } from './utm.js?v=73cd1f9ea1';
 
 export const LIMITS = { bluesky: 300, threads: 500, x: 280, instagram: 2200, igstory: 0, tiktok: 2200, youtubeTitle: 100, youtube: 5000 };
 export const CHANNELS = ['bluesky', 'threads', 'x', 'instagram', 'igstory', 'tiktok', 'youtube'];
@@ -416,7 +416,8 @@ export function bufferInput(channel, channelId, item, { videoUrl, imageUrl } = {
   if (channel === 'x' && videoUrl) input.assets = [{ video: { url: videoUrl } }];
   else if (channel === 'x' && imageUrl) input.assets = [{ image: { url: imageUrl } }];
   if (channel === 'x' && item.reply) input.metadata = { twitter: { thread: [{ text: item.text }, { text: item.reply }] } };
-  if (channel === 'tiktok') { input.assets = [{ video: { url: videoUrl } }]; input.metadata = { tiktok: { isAiGenerated: false } }; }
+  // Our videos use a computer voice, so TikTok gets its AI label (video research fix 9, 6 Dec 2026).
+  if (channel === 'tiktok') { input.assets = [{ video: { url: videoUrl } }]; input.metadata = { tiktok: { isAiGenerated: true } }; }
   if (channel === 'youtube') {
     input.assets = [{ video: { url: videoUrl } }];
     // 25 = News & Politics. Public Short, not for kids.

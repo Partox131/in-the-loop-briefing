@@ -23,7 +23,7 @@ on:
         default: 'geo'
       stop:
         description: 'Milliseconds per story card'
-        default: '9000'
+        default: '11000'
       music:
         description: 'Background music: pulse, drift, tension, bright or none'
         default: 'tension'
@@ -80,7 +80,7 @@ jobs:
               *)  q="?";           word="around the world" ;;
             esac
             n=$(echo "$STORIES" | tr -cd '0-9' | head -c 1); n=${n:-3}
-            url="https://inthelooplive.com/${q}&stop=${{ inputs.stop || '9000' }}&noloop&n=$n"
+            url="https://inthelooplive.com/${q}&stop=${{ inputs.stop || '11000' }}&noloop&n=$n"
             # The morning drafts task's picks and plain-words headlines (Today's loop, world only).
             rw=$(printf '%s' "$REWRITE" | tr -cd 'A-Za-z0-9_-')
             if [ "$seg" = geo ] && [ -n "$rw" ]; then url="$url&rw=$rw"; fi

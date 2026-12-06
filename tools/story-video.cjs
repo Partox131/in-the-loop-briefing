@@ -122,12 +122,16 @@ const CSS = `
   #k-end .w b { width: 11px; height: 11px; border-radius: 50%; background: #E5484D; }
   .chip.disputed { color: #F29BC0; background: color-mix(in srgb, #F29BC0 18%, transparent); border: 2px solid transparent; }
   .card, .reply, .quote, .tally, .first, .row { max-width: 100% !important; box-sizing: border-box; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; max-width: 100%; }
+  .tag { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; font: 750 14px var(--body); color: var(--ink); }
+  #k-ai { position: absolute; right: ${SAFE.right}px; top: ${SAFE.top + 18}px; z-index: 5; font: 700 10px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  #k-glow { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(60% 34% at 50% 50%, color-mix(in srgb, var(--loop) 16%, transparent), transparent 70%); }
   #k-mock { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 700 11px var(--body); color: var(--muted); opacity: .7; z-index: 10; letter-spacing: .04em; }
 `;
 const HTML = `
   <div id="k-top"><div id="k-bar"><div id="k-fill"></div></div></div>
   <div id="k-day"><div class="n" id="k-n"></div><div class="w" id="k-w"></div><div id="k-chip"></div></div>
-  <div id="k-brand"><b></b>In the Loop</div><div id="k-sub"></div>
+  <div id="k-brand"><b></b>In the Loop</div><div id="k-sub"></div><div id="k-ai">AI voice · real reports</div>
   <div id="k-week" hidden></div>
   <div id="k-panel"></div>
   <div id="k-end" hidden><div class="q" id="k-q"></div><div class="f" id="k-f"></div><div class="u" id="k-u"></div><div class="w"><b></b>In the Loop</div></div>`;
@@ -138,7 +142,7 @@ function setup(css, html, plan) {
   const capBox = document.createElement('div'); capBox.id = 'k-cap'; capBox.innerHTML = '<p></p>'; document.getElementById('cap').appendChild(capBox);
   const $ = (id) => document.getElementById(id);
   $('k-sub').textContent = plan.series;
-  if (plan.nomap) { $('map').style.opacity = 0; $('stage').style.background = 'radial-gradient(120% 80% at 50% 30%, color-mix(in srgb, var(--loop) 22%, var(--sea)), var(--sea))'; }
+  if (plan.nomap) { $('map').style.opacity = 0; $('stage').style.background = 'radial-gradient(120% 80% at 50% 30%, color-mix(in srgb, var(--loop) 22%, var(--sea)), var(--sea))'; $('stage').insertAdjacentHTML('afterbegin', '<div id="k-glow"></div>'); }
   if (plan.week) { $('k-week').hidden = false; $('k-week').innerHTML = plan.week.map((d) => `<div>${d}</div>`).join(''); }
   const R = window.__rec, LIST = R.LIST, SLOT = structuredClone ? null : null;
   const ease = (t) => (t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2), clamp = (x) => Math.max(0, Math.min(1, x));
@@ -175,6 +179,9 @@ function setup(css, html, plan) {
       let t = sc0.o == null ? (sc0.base != null ? Math.min(sc0.dur || 8, rl * ((sc0.dur || 8) / Math.max(1.5, run.len - 0.3))) : rl) : sc0.mode === 'end' ? sc.dur : sc0.mode === 'start' ? 0.8 + rl * 0.3 : rl * (endOf(sc) / Math.max(1.5, run.len - 0.3));
       R.setT(Math.min(sc.dur, t)); R.frame(0, true);
     }
+    // Keep it moving (fix 6): a slow push-in on the map over the whole video, so no frame is still.
+    $('map').style.transformOrigin = '50% 46%';
+    $('map').style.transform = `scale(${(1 + 0.12 * (vt / plan.total)).toFixed(4)})`;
     // counts and pops
     for (const e of document.querySelectorAll('[data-count]')) {
       const [a, b] = e.dataset.count.split(',').map(Number), dur = Number(e.dataset.dur || 2), dec = Number(e.dataset.dec || 0);
@@ -183,6 +190,7 @@ function setup(css, html, plan) {
     for (const e of document.querySelectorAll('.pop')) { const p = clamp((local - Number(e.dataset.d || 0)) / 0.3); e.style.opacity = p; e.style.transform = `translateY(${(1 - ease(p)) * 14}px)`; }
     const flip = s.chipFlip ? ease(clamp(local / 0.45)) : 1; $('k-chip').style.transform = `scale(${0.6 + 0.4 * flip + (s.chipFlip ? Math.sin(Math.PI * clamp(local / 0.45)) * 0.25 : 0)})`; $('k-chip').style.opacity = s.chipFlip ? flip : 1;
     $('k-fill').style.width = (vt / plan.total * 100) + '%';
+    if (plan.nomap) { const g = $('k-glow'); g.style.opacity = (0.6 + 0.4 * Math.sin(vt * 2.2)).toFixed(3); g.style.transform = `scale(${(1 + 0.08 * Math.sin(vt * 1.1)).toFixed(4)})`; }
     const p = capBox.firstChild, vl = vt - s.vo;
     if (s.end || vl < -0.05) p.innerHTML = '';
     else { const f = clamp(vl / s.voLen); let on = 0; s.words.forEach((w, j) => { if (f >= w.at) on = j; }); const ci = s.words[on].ci; p.innerHTML = s.words.filter((w) => w.ci === ci).map((w) => `<span class="${w === s.words[on] ? 'on' : ''}">${w.w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join(' '); }
