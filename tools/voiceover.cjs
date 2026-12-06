@@ -38,10 +38,11 @@ function cleanHeadline(h) {
 
 /** What to say for one card: plain words a speech engine reads well. */
 function lineFor(c, segWord = 'around the world') {
-  if (c.end) return `That's today's loop. Follow what's moving ${segWord}, live, at in the loop live dot com.`;
+  // End on a question and a follow ask, not a web address (video research, 6 Dec 2026).
+  if (c.end) return "Which one are you watching? Follow In the Loop for what gets confirmed.";
   const head = cleanHeadline(c.headline).replace(/([^.!?])$/, '$1.');
   const status = STATUS_LINE[c.status]?.(c.sources) || '';
-  const where = c.where && !head.toLowerCase().startsWith(c.where.toLowerCase()) ? `${c.where}. ` : '';
+  const where = c.where && !head.toLowerCase().includes(c.where.toLowerCase()) ? `${c.where}. ` : ''; // not twice: "Strait of Hormuz. Iran seizes a tanker in the Strait of Hormuz"
   return `${where}${head} ${status}`.trim();
 }
 
@@ -90,7 +91,7 @@ function main() {
   const { cues, duration } = JSON.parse(fs.readFileSync(clip.replace(/\.mp4$/, '') + '.cues.json', 'utf8'));
   if (!cues.length) throw new Error('No cues: the loop did not show any story.');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'itl-vo-'));
-  const lines = cues.map((c) => lineFor(c, segWord));
+  const lines = linesFor(cues, segWord);
   const raws = synth(lines, dir);
   const { parts, hold } = plan(cues, raws.map(seconds), duration);
   const fits = parts.map((p, i) => {
@@ -115,7 +116,16 @@ function main() {
   console.log(`Wrote ${out}`);
 }
 
-module.exports = { lineFor, cleanHeadline, plan, synth };
+/** All the lines of a clip: story 1 also says how many more are coming, so people stay for them. */
+function linesFor(cues, segWord) {
+  const lines = cues.map((c) => lineFor(c, segWord));
+  const more = cues.filter((c) => !c.end).length - 1;
+  const word = ['', 'one', 'two', 'three', 'four'][more];
+  if (word && !cues[0].end) lines[0] = `${lines[0]} Plus ${word} more ${more === 1 ? 'story' : 'stories'}.`;
+  return lines;
+}
+
+module.exports = { lineFor, linesFor, cleanHeadline, plan, synth };
 if (require.main === module) {
   try { main(); } catch (e) { console.error(e.message); process.exit(1); }
 }

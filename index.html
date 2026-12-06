@@ -785,7 +785,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=d90a60f4c6').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=49e66a6a35').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2552,7 +2552,7 @@
           <p class="pabout">${parts.about}</p>
         </div>
       </section>
-      ${state.clipEnd ? `<div class="clipend"><span class="brand">${parts.brand.match(/<svg[\s\S]*?<\/svg>/)?.[0] || ''}in the loop</span><strong>What's moving ${esc(segWord())}, live</strong><span>inthelooplive.com</span></div>` : ''}
+      ${state.clipEnd ? `<div class="clipend"><span class="brand">${parts.brand.match(/<svg[\s\S]*?<\/svg>/)?.[0] || ''}in the loop</span><strong>Which one are you watching? Follow for what gets confirmed.</strong><span>inthelooplive.com</span></div>` : ''}
     </div>`;
   }
   // After each phone render: sheet sizes and dragging, map dragging and pinching.
@@ -2695,6 +2695,37 @@
   // "swipe up", and an end card.
   const CLIP = new URLSearchParams(location.search).has('clip');
   if (CLIP) document.documentElement.classList.add('clip');
+  // The morning video (video research, 6 Dec 2026): &n=3 stories, and &rw= (base64url JSON
+  // {stories: [{h, show}]}) from the morning drafts task: which stories, in which order, each
+  // headline (h, the start of the site's own) in plain words (show). Telegram-led stories never
+  // get one (the task never rewrites their words). A story no longer in today's loop is skipped.
+  const CLIP_N = CLIP ? Math.min(5, Math.max(1, Number(new URLSearchParams(location.search).get('n')) || LOOP_N)) : LOOP_N;
+  const CLIP_RW = (() => {
+    if (!CLIP) return null;
+    try {
+      const raw = new URLSearchParams(location.search).get('rw');
+      const o = raw && JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))));
+      return Array.isArray(o?.stories) ? o.stories.filter((x) => x && typeof x.h === 'string' && x.h.trim()) : null;
+    } catch { return null; }
+  })();
+  const normHead = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  /** The clip's stories: the rewrite's picks in its order when at least 2 are still in today's loop, else the loop's first n. */
+  function clipList(all) {
+    if (CLIP_RW?.length) {
+      const used = new Set();
+      const picked = CLIP_RW.map((r) => {
+        const x = all.find((y) => !used.has(y) && normHead(y.headline).startsWith(normHead(r.h).slice(0, 60)));
+        if (!x) return null;
+        used.add(x);
+        return r.show && String(r.show).trim() ? { ...x, plain: String(r.show).replace(/\s+/g, ' ').trim().slice(0, 160) } : x;
+      }).filter(Boolean);
+      // topped up from the rest of the loop if a pick has dropped out since
+      if (picked.length >= 2) return [...picked, ...all.filter((y) => !used.has(y))].slice(0, CLIP_N);
+    }
+    return all.slice(0, CLIP_N);
+  }
+  // For tools/record-loop.cjs: the stories the morning drafts task can pick from (and rewrite).
+  if (CLIP) window.itlClipCandidates = () => (state.api?.live.tour({ now: new Date(), n: 8 }) || []).map((x) => ({ headline: x.headline, place: x.place?.label || '', status: x.status, outlets: x.sources.length, firstSeen: x.firstSeen, telegram: /(^|\/\/|\.)t\.me\//i.test(String(x.url || '')) }));
   const segWord = () => (NAT ? `in ${SEG.label}` : 'around the world');
   const dayText = () => new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   const storyHref = (id) => `briefing.html?node=${encodeURIComponent(id)}&since=24h${state.demo ? '&demo=1' : ''}`;
@@ -2712,7 +2743,7 @@
         <div class="loophead"><span><strong>${esc(where)}</strong>${region && region !== where ? `<small>${esc(region)}</small>` : ''}</span>${CLIP ? '' : '<button class="loopx" aria-label="Close Today\'s loop">✕</button>'}</div>
         <div class="loopcap">
           <span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span>
-          <h2${CLIP ? ` data-full="${esc(String(x.headline || '').replace(/\s+/g, ' ').trim())}"` : ''}>${esc(shortHead(x.headline))}</h2>
+          <h2${CLIP ? ` data-full="${esc(String(x.plain || x.headline || '').replace(/\s+/g, ' ').trim())}"` : ''}>${esc(x.plain || shortHead(x.headline))}</h2>
           <p>${esc(factsLine(x) || plural(outlets, 'source'))} · latest ${esc(ago(x.lastSeen))}</p>
           ${CLIP ? '<span class="loopread">inthelooplive.com</span>' : `<a class="loopread" href="${storyHref(x.topicId)}">Swipe up or tap to read the story ↑</a>`}
           <span class="loopcount">${t.i + 1} of ${t.list.length} · Today's loop</span>
@@ -3197,7 +3228,7 @@
   // A recorded clip can hold each story longer (?clip=1&stop=9000) so a voiceover fits.
   const STOP_MS = (CLIP && Math.min(15000, Math.max(3000, Number(new URLSearchParams(location.search).get('stop')) || 0))) || 6500;
   function startTour() {
-    const list = state.api.live.tour({ now: new Date(), n: PHONE() ? LOOP_N : 3 });
+    const list = CLIP ? clipList(state.api.live.tour({ now: new Date(), n: 8 })) : state.api.live.tour({ now: new Date(), n: PHONE() ? LOOP_N : 3 });
     if (!list.length) { render(); return; }
     endTour(false, true);
     state.cam = null; // the loop drives the camera

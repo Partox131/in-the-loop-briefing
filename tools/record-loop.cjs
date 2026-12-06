@@ -11,7 +11,8 @@
 // ?clip=1, which plays the loop on its own and ends on a card with the
 // address. Frames come from Chrome's screencast and are timed as they arrive.
 // Next to the video it writes <out>.cues.json: when each story card appeared
-// (seconds from the first frame) and what it said, for tools/voiceover.cjs.
+// (seconds from the first frame) and what it said, for tools/voiceover.cjs,
+// and <out>.stories.json: the stories the loop could show today (up to 8).
 const { chromium } = require('playwright');
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
@@ -40,6 +41,9 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'itl-loop-'));
   await page.goto(url.href, { waitUntil: 'load' });
   // Wait for the map, then record until the end card has shown for a while.
   await page.waitForSelector('.pshell .map svg', { timeout: 60_000 });
+  // The stories today's loop could show, for the morning drafts task to pick and rewrite (&rw=).
+  const candidates = await page.evaluate(() => window.itlClipCandidates?.() || []).catch(() => []);
+  fs.writeFileSync(out.replace(/\.mp4$/, '') + '.stories.json', JSON.stringify(candidates, null, 2) + '\n');
   // Note each story card as it appears, for the voiceover.
   const cues = [];
   const poll = setInterval(async () => {
