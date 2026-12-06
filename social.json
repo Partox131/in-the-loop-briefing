@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T15:29:49.005Z",
+  "generatedAt": "2026-12-06T15:45:35.142Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,17 +8,17 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 468,
-      "posts": 748,
-      "confirmed": 38,
+      "stories": 472,
+      "posts": 750,
+      "confirmed": 35,
       "disputed": 1,
-      "newStories": 111,
+      "newStories": 123,
       "busiestPlace": "Lebanon",
       "top": [
         {
           "headline": "Israeli strike kills Hamas' military chief in Gaza",
           "url": "https://bsky.app/profile/apnews.com/post/3n3yusku76c2q",
-          "page": "https://inthelooplive.com/story/jf3u9a4j/",
+          "page": "https://inthelooplive.com/story/wc6vt8g7/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -42,16 +42,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Al Jazeera",
+            "Anadolu Agency",
             "The Hill",
             "Gulf News",
             "New York Times",
-            "Wall Street Journal",
-            "France 24"
+            "Wall Street Journal"
           ],
-          "outletCount": 10,
+          "outletCount": 13,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-05T16:18:44.000Z",
-          "lastSeen": "2026-12-06T14:30:05.726Z"
+          "lastSeen": "2026-12-06T15:15:38.000Z"
         },
         {
           "headline": "Five oil tankers catch fire in Strait of Hormuz, IRGC navy says",
@@ -151,7 +151,7 @@
         {
           "headline": "Lebanese president warns against undermining state authority amid pro-Hezbollah protests",
           "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n3yxfow5zk24",
-          "page": "https://inthelooplive.com/story/8psupytj/",
+          "page": "https://inthelooplive.com/story/shyjhblj/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -172,7 +172,7 @@
         {
           "headline": "Israeli strike kills Hamas' military chief in Gaza",
           "url": "https://bsky.app/profile/apnews.com/post/3n3yusku76c2q",
-          "page": "https://inthelooplive.com/story/jf3u9a4j/",
+          "page": "https://inthelooplive.com/story/wc6vt8g7/",
           "outlets": 4,
           "names": [
             "Associated Press",
@@ -189,11 +189,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 245,
-      "posts": 353,
-      "confirmed": 26,
+      "stories": 254,
+      "posts": 358,
+      "confirmed": 25,
       "disputed": 0,
-      "newStories": 83,
+      "newStories": 91,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -229,9 +229,9 @@
             "Washington Post",
             "Ukrainska Pravda"
           ],
-          "outletCount": 7,
+          "outletCount": 6,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-05T15:35:21.000Z",
+          "firstSeen": "2026-12-05T17:31:00.000Z",
           "lastSeen": "2026-12-06T09:09:11.797Z"
         },
         {
@@ -286,22 +286,6 @@
           "lastSeen": "2026-12-06T09:14:47.000Z"
         },
         {
-          "headline": "CCTV shows Russian drone strike on people next to Christmas tree in Ukraine – video.",
-          "url": "https://www.theguardian.com/world/video/2026/dec/05/cctv-shows-russian-drone-strike-on-people-next-to-christmas-tree-in-ukraine-video",
-          "page": "https://inthelooplive.com/story/sb26qcts/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Guardian",
-            "Euromaidan Press",
-            "OSINT Live"
-          ],
-          "outletCount": 3,
-          "place": "Front line",
-          "firstSeen": "2026-12-05T15:38:18.000Z",
-          "lastSeen": "2026-12-05T17:14:31.000Z"
-        },
-        {
           "headline": "Ukrainian special forces hit 1,164 Russian soldiers in one day, a new record for the unit The Alpha special operations center of the Security Service of Ukraine verified every hit…",
           "url": "https://bsky.app/profile/euromaidanpress.bsky.social/post/3n3xcxm4ggm2a",
           "page": "https://inthelooplive.com/?alert=7w07uoz4&topic=ukraine-war",
@@ -332,6 +316,22 @@
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-06T03:38:00.000Z",
           "lastSeen": "2026-12-06T13:22:27.946Z"
+        },
+        {
+          "headline": "🇺🇸 ⚡️ 🇷🇺 ⚡️ 🇺🇦 CIA Director John Ratcliffe: I was sent to Moscow because Putin was getting rosier assessments of what was happening in Ukraine than what our intelligence ref…",
+          "url": "https://t.me/RezistanceTrench1/73056",
+          "page": "https://inthelooplive.com/story/du6ziekk/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Resistance Trench",
+            "WarFront Witness",
+            "Clash Report"
+          ],
+          "outletCount": 3,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-06T05:59:42.000Z",
+          "lastSeen": "2026-12-06T12:55:05.000Z"
         }
       ],
       "breaking": [],
@@ -475,11 +475,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 166,
-      "posts": 241,
+      "stories": 173,
+      "posts": 236,
       "confirmed": 18,
       "disputed": 0,
-      "newStories": 68,
+      "newStories": 71,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -490,35 +490,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Japan Times",
-            "Politico",
-            "Middle East Eye",
             "The Hill",
-            "Washington Examiner",
-            "SCOTUSblog"
+            "SCOTUSblog",
+            "WarFront Witness",
+            "OSINT Live",
+            "The Defender Dome"
           ],
-          "outletCount": 7,
+          "outletCount": 6,
           "place": "Supreme Court",
-          "firstSeen": "2026-12-05T15:31:52.000Z",
+          "firstSeen": "2026-12-05T16:20:01.000Z",
           "lastSeen": "2026-12-05T22:58:00.000Z"
-        },
-        {
-          "headline": "President Trump announced Mike Waltz, the U.S.",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3xyc2iadi2i",
-          "page": "https://inthelooplive.com/story/k8af4vuq/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Washington Post",
-            "The Korea Herald",
-            "The Hill",
-            "Quds News Network",
-            "New York Times",
-            "OSINT Live"
-          ],
-          "outletCount": 7,
-          "place": "White House",
-          "firstSeen": "2026-12-05T15:33:21.000Z",
-          "lastSeen": "2026-12-06T04:30:01.711Z"
         },
         {
           "headline": "Jensen Huang's affair ignited DC firestorm.",
@@ -528,11 +509,11 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Fox News",
-            "New York Times",
-            "The Economist",
             "Washington Post",
+            "New York Times",
             "Wall Street Journal",
-            "CBS News"
+            "CBS News",
+            "The Economist"
           ],
           "outletCount": 6,
           "place": "Congress",
@@ -576,24 +557,6 @@
           "lastSeen": "2026-12-06T13:58:21.318Z"
         },
         {
-          "headline": "US Senate Democratic leader Chuck Schumer to retire in 2028.",
-          "url": "https://www.aa.com.tr/en/americas/us-senate-democratic-leader-chuck-schumer-to-retire-in-2028/4149639",
-          "page": "https://inthelooplive.com/story/7uo98i3q/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Anadolu Agency",
-            "Japan Times",
-            "Fox News",
-            "New York Times",
-            "Clash Report"
-          ],
-          "outletCount": 5,
-          "place": "The 2028 race",
-          "firstSeen": "2026-12-06T10:00:34.000Z",
-          "lastSeen": "2026-12-06T14:47:07.000Z"
-        },
-        {
           "headline": "Luigi Mangione Asks for 25-Year Sentence, Says He Is ‘Not a Hero’ for CEO Killing",
           "url": "https://bsky.app/profile/nytimes.com/post/3n3x5t4z6ts27",
           "page": "https://inthelooplive.com/story/h8o9x8ej/",
@@ -627,32 +590,51 @@
           "place": "White House",
           "firstSeen": "2026-12-05T15:52:04.000Z",
           "lastSeen": "2026-12-06T07:37:06.445Z"
+        },
+        {
+          "headline": "El-Sayed agrees to book deal on public service career and vision for the country.",
+          "url": "https://thehill.com/homenews/senate/6261923-abdul-elsayed-crown-publishing-book/",
+          "page": "https://inthelooplive.com/story/9ghqbyq5/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Hill",
+            "The New Arab",
+            "New York Post",
+            "Arab News"
+          ],
+          "outletCount": 4,
+          "place": "Congress",
+          "firstSeen": "2026-12-05T23:42:02.000Z",
+          "lastSeen": "2026-12-06T13:46:45.000Z"
+        },
+        {
+          "headline": "Protesters Call for Change After Latest ICE Shooting in Texas",
+          "url": "https://bsky.app/profile/nytimes.com/post/3n3xi3lzuvg2i",
+          "page": "https://inthelooplive.com/?segment=us&alert=twnegeru&topic=immigration",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "New York Times",
+            "Press TV",
+            "Associated Press"
+          ],
+          "outletCount": 3,
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-05T21:18:52.323Z",
+          "lastSeen": "2026-12-06T15:06:27.000Z"
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "US Senate Democratic leader Chuck Schumer to retire in 2028.",
-          "url": "https://www.aa.com.tr/en/americas/us-senate-democratic-leader-chuck-schumer-to-retire-in-2028/4149639",
-          "page": "https://inthelooplive.com/story/7uo98i3q/",
-          "outlets": 4,
-          "names": [
-            "Japan Times",
-            "Fox News",
-            "New York Times"
-          ],
-          "place": "The 2028 race",
-          "firstSeen": "2026-12-06T10:00:34.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "ca-politics",
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 47,
-      "posts": 54,
+      "stories": 46,
+      "posts": 53,
       "confirmed": 4,
       "disputed": 0,
       "newStories": 18,
@@ -761,18 +743,18 @@
           "lastSeen": "2026-12-06T14:01:23.970Z"
         },
         {
-          "headline": "Majority Liberals push Bill C-39 through last vote in the House, as Green MP May decries lack of 'moral courage' - The Hill Times",
-          "url": "https://bsky.app/profile/hilltimes.com/post/3n3wykoxmpv2t",
-          "page": "https://inthelooplive.com/?segment=ca&alert=d4pgetuw&topic=commons",
+          "headline": "New Abacus poll: The top issues facing Canada today: Cost of living: 63% Healthcare: 36% Economy: 36% Housing affordability: 30% Donald Trump: 30% Immigration: 28% Affordability c…",
+          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n3z3is3ej32b",
+          "page": "https://inthelooplive.com/?segment=ca&alert=y8ey8tvq&topic=ca-elections",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "The Hill Times"
+            "Abacus Data"
           ],
           "outletCount": 1,
-          "place": "House of Commons",
-          "firstSeen": "2026-12-05T19:02:10.951Z",
-          "lastSeen": "2026-12-05T19:02:10.951Z"
+          "place": "Elections and polls",
+          "firstSeen": "2026-12-06T15:00:08.748Z",
+          "lastSeen": "2026-12-06T15:00:08.748Z"
         }
       ],
       "breaking": [],
