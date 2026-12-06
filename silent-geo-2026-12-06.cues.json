@@ -1,0 +1,44 @@
+{
+  "duration": 64.99453091621399,
+  "cues": [
+    {
+      "t": 3.725414991378784,
+      "headline": "Israel says it killed Hamas commander Nafez Sabih in Gaza attack",
+      "where": "Gaza",
+      "status": "Confirmed",
+      "sources": 0
+    },
+    {
+      "t": 15.11541485786438,
+      "headline": "Vladimir Putin is unlikely to consider a diplomatic end to the war in Ukraine until at least next spring, CIA Director John Ratcliffe said.",
+      "where": "Ukraine–Russia war",
+      "status": "Confirmed",
+      "sources": 0
+    },
+    {
+      "t": 26.422415018081665,
+      "headline": "US military investigating if friendly fire downed F-16 near Iran.",
+      "where": "Strait of Hormuz",
+      "status": "Confirmed",
+      "sources": 0
+    },
+    {
+      "t": 35.428415060043335,
+      "headline": "Araghchi: Lasting end to war requires diplomacy, regional cooperation.",
+      "where": "War in Iran",
+      "status": "Confirmed",
+      "sources": 0
+    },
+    {
+      "t": 46.95041489601135,
+      "headline": "Hezbollah vows to protest Lebanon govt 'indefinitely' as violence flares",
+      "where": "Lebanon",
+      "status": "Confirmed",
+      "sources": 0
+    },
+    {
+      "t": 58.56841492652893,
+      "end": true
+    }
+  ]
+}
