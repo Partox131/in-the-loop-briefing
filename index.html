@@ -662,6 +662,13 @@
   html.clip .loopcap { left: 44px; right: 64px; bottom: 136px; }
   html.clip .loopshade { background: linear-gradient(180deg, rgba(14, 16, 38, .6) 0, rgba(14, 16, 38, 0) 22%, rgba(14, 16, 38, 0) 28%, rgba(14, 16, 38, .2) 38%, rgba(14, 16, 38, .48) 47%, rgba(14, 16, 38, .64) 56%, rgba(14, 16, 38, .7) 100%); }
   html.clip .pshell .clipend { padding: 104px 64px 136px 44px; }
+  /* Keep it moving (video research fix 6, 6 Dec 2026): the story's bubble breathes and its outlets pop in one by one. */
+  html.clip .looping .bubble .disc { transform-box: fill-box; transform-origin: center; animation: clipbeat 1.4s ease-in-out infinite; }
+  @keyframes clipbeat { 50% { transform: scale(1.12); } }
+  .clipai { align-self: flex-start; font: 600 11px/1.2 var(--body); font-style: normal; letter-spacing: .04em; opacity: .75; white-space: nowrap; }
+  .cliptags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cliptags i { font: 600 13px/1 var(--body); font-style: normal; color: #fff; background: rgba(255, 255, 255, .16); border-radius: 999px; padding: 6px 10px; animation: clippop .35s ease-out var(--d) both; }
+  @keyframes clippop { from { opacity: 0; transform: translateY(10px) scale(.9); } }
   .pshell .clipend { position: absolute; inset: 0; z-index: 10; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 0 24px; animation: fadein .6s ease-out both; }
   .pshell .clipend .brand { font-size: 38px; gap: 12px; }
   .pshell .clipend .brand svg { width: 44px; height: 44px; }
@@ -785,7 +792,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=49e66a6a35').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=73cd1f9ea1').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2453,7 +2460,9 @@
       const pl = state.api.live.placeOf(state.focusId), m = state.api.maps[mapOf(view)];
       if (pl && m) {
         const [x, y] = state.api.project(m, pl.lon, pl.lat);
-        const b = portrait(view === 'world' ? { x: 0, y: 0, w: m.width, h: m.height } : cropOf(view), aspect);
+        const b0 = portrait(view === 'world' ? { x: 0, y: 0, w: m.width, h: m.height } : cropOf(view), aspect);
+        // The daily clip goes in closer so the place fills the frame (video research fix 6, 6 Dec 2026).
+        const b = CLIP ? { ...b0, w: b0.w * 0.6, h: b0.h * 0.6 } : b0;
         return { ...b, x: x - b.w / 2, y: y - b.h * 0.36 };
       }
     }
@@ -2740,13 +2749,14 @@
         <div class="loopshade"></div>
         <div class="loopnav" aria-hidden="true"></div>
         <div class="loopbars" style="--dur:${STOP_MS}ms;--el:${t.at ? t.at - Date.now() : 0}ms">${t.list.map((_, i) => `<i class="${i < t.i ? 'f' : i === t.i ? 'on' : ''}"><b></b></i>`).join('')}</div>
-        <div class="loophead"><span><strong>${esc(where)}</strong>${region && region !== where ? `<small>${esc(region)}</small>` : ''}</span>${CLIP ? '' : '<button class="loopx" aria-label="Close Today\'s loop">✕</button>'}</div>
+        <div class="loophead"><span><strong>${esc(where)}</strong>${region && region !== where ? `<small>${esc(region)}</small>` : ''}</span>${CLIP ? '<em class="clipai">AI voice, real reports</em>' : '<button class="loopx" aria-label="Close Today\'s loop">✕</button>'}</div>
         <div class="loopcap">
           <span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span>
           <h2${CLIP ? ` data-full="${esc(String(x.plain || x.headline || '').replace(/\s+/g, ' ').trim())}"` : ''}>${esc(x.plain || shortHead(x.headline))}</h2>
           <p>${esc(factsLine(x) || plural(outlets, 'source'))} · latest ${esc(ago(x.lastSeen))}</p>
-          ${CLIP ? '<span class="loopread">inthelooplive.com</span>' : `<a class="loopread" href="${storyHref(x.topicId)}">Swipe up or tap to read the story ↑</a>`}
-          <span class="loopcount">${t.i + 1} of ${t.list.length} · Today's loop</span>
+          ${CLIP && x.sources.length > 1 ? `<span class="cliptags">${x.sources.slice(0, 5).map((n, i) => `<i style="--d:${(0.6 + i * 0.35).toFixed(2)}s">${esc(n)}</i>`).join('')}</span>` : ''}
+          ${CLIP ? '' : `<a class="loopread" href="${storyHref(x.topicId)}">Swipe up or tap to read the story ↑</a>
+          <span class="loopcount">${t.i + 1} of ${t.list.length} · Today's loop</span>`}
         </div>
       </div>
     </div>`;

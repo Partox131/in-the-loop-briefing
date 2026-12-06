@@ -19,11 +19,11 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=49e66a6a35';
-import { storyKey, storyMapUrl } from './story-links.js?v=49e66a6a35';
-import { tagUrl } from './utm.js?v=49e66a6a35';
-import { wordsOf } from './similar.js?v=49e66a6a35';
-import { rank } from './post-score.js?v=49e66a6a35';
+import { lengthFor, LIMITS } from './social-publish.js?v=73cd1f9ea1';
+import { storyKey, storyMapUrl } from './story-links.js?v=73cd1f9ea1';
+import { tagUrl } from './utm.js?v=73cd1f9ea1';
+import { wordsOf } from './similar.js?v=73cd1f9ea1';
+import { rank } from './post-score.js?v=73cd1f9ea1';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -285,13 +285,20 @@ const TITLE_LEAD = { claim: 'Confirmed:', first: 'Who had it first?', update: 'U
 const ASK = { claim: 'Would you have believed the first claim?', first: 'Who do you read first?', update: 'What do you think happens next?' };
 
 /** Which played map to draw on, and where: the topic's place on the Middle East or Ukraine map; no map elsewhere. */
+/** Outlet names that pop in one by one under a count (fix 6: something new on screen every second). */
+function tagsOf(st) {
+  const names = [...new Set(st.sources || [])].filter(Boolean).slice(0, 6);
+  return names.length ? `<div class="tags">${names.map((b, i) => `<span class="tag pop" data-d="${(0.5 + i * 0.3).toFixed(1)}">${esc(b)}</span>`).join('')}</div>` : '';
+}
+
 export function sceneOf(st, topic) {
   const slug = st.region === 'eastern-europe' ? 'russia-ukraine-war' : 'iran-war';
   const p = topic?.place;
   if (!['middle-east', 'eastern-europe'].includes(st.region) || !Number.isFinite(p?.lon) || !Number.isFinite(p?.lat)) return { slug, nomap: true, scene: null };
   return {
     slug, nomap: false,
-    scene: { cam: [p.lon - 6, p.lat - 4.5, p.lon + 6, p.lat + 4.5], acts: [{ type: 'pulse', at: [p.lon, p.lat], side: 'n', t: 0.3, label: topic.label || '', lp: 'b' }] },
+    // Close in, with the place low enough that the cards above it never cover it (video research fix 6, 6 Dec 2026).
+    scene: { cam: [p.lon - 3.6, p.lat - 1.5, p.lon + 3.6, p.lat + 3.9], acts: [{ type: 'pulse', at: [p.lon, p.lat], side: 'n', t: 0.3, label: topic.label || '', lp: 'b' }] },
   };
 }
 
@@ -325,7 +332,7 @@ export function storyVideoSpec(pick, { topic = null, now = Date.now() } = {}) {
         panel: `<div class="card ok pop" data-d=".5"><b>Independent confirmation</b><span>${esc(witness.by)}</span><i>“${esc(sayable(witness.text))}”</i></div>` },
     ];
     if (n >= 3) segs.push({ say: `Now ${n} outlets carry the story.`, big: `<em data-count="2,${n}" data-dur="2">2</em> outlets`, small: 'carry it now', chip: chip('confirmed', 'Confirmed'), scene: 'same',
-      panel: `<div class="big pop" data-d=".2"><strong data-count="2,${n}" data-dur="2">2</strong><span>outlets carrying it</span></div>` });
+      panel: `<div class="big pop" data-d=".2"><strong data-count="2,${n}" data-dur="2">2</strong><span>outlets carrying it</span></div>${tagsOf(st)}` });
     segs.push({ say: 'Would you have believed the first claim? Follow In the Loop to see what gets confirmed.',
       end: end('Claimed <span class="arrow">→</span> <em>Confirmed.</em>', 'We show you which is which, live, for every story.') });
   } else if (pick.format === 'first') {
@@ -367,7 +374,7 @@ export function storyVideoSpec(pick, { topic = null, now = Date.now() } = {}) {
         panel: `<div class="card pop" data-d=".4"><b>${esc(cap(who))} claims</b><span>${esc(e.by)}</span><i>“${esc(sayable(e.text))}”</i></div>` });
     }
     if (n >= 3) segs.push({ say: `${n} outlets carry it now.`, big: `<em data-count="1,${n}" data-dur="2">1</em> outlets`, small: 'carry it now', scene: 'same',
-      panel: `<div class="big pop" data-d=".2"><strong data-count="1,${n}" data-dur="2">1</strong><span>outlets carrying it</span></div>` });
+      panel: `<div class="big pop" data-d=".2"><strong data-count="1,${n}" data-dur="2">1</strong><span>outlets carrying it</span></div>${tagsOf(st)}` });
     segs.push({ say: 'What do you think happens next? Follow so you don\'t miss what changes.', end: end(change.kind === 'confirmed' ? 'Now it’s <em>confirmed.</em>' : change.kind === 'disputed' ? 'Now it’s <em>disputed.</em>' : 'A <em>new</em> claim.', 'Every story on our map is tracked until it’s confirmed, disputed or denied.') });
   }
   const link = storyMapUrl(st);
