@@ -1,0 +1,797 @@
+{
+  "generatedAt": "2026-12-06T15:18:57.078Z",
+  "site": "https://inthelooplive.com/",
+  "hours": 24,
+  "areas": [
+    {
+      "id": "middle-east",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=middle-east",
+      "label": "Middle East",
+      "stories": 472,
+      "posts": 753,
+      "confirmed": 37,
+      "disputed": 1,
+      "newStories": 114,
+      "busiestPlace": "Lebanon",
+      "top": [
+        {
+          "headline": "Israeli strike kills Hamas' military chief in Gaza",
+          "url": "https://bsky.app/profile/apnews.com/post/3n3yusku76c2q",
+          "page": "https://inthelooplive.com/story/jf3u9a4j/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Associated Press",
+            "Al Jazeera",
+            "NPR",
+            "South China Morning Post",
+            "Quds News Network",
+            "Al-Monitor"
+          ],
+          "outletCount": 14,
+          "place": "Gaza",
+          "firstSeen": "2026-12-06T06:15:29.000Z",
+          "lastSeen": "2026-12-06T14:55:35.000Z"
+        },
+        {
+          "headline": "Lebanese president warns against undermining state authority amid pro-Hezbollah protests",
+          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n3yxfow5zk24",
+          "page": "https://inthelooplive.com/story/8psupytj/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Middle East Monitor",
+            "The New Arab",
+            "Naharnet",
+            "Daily Sabah",
+            "Al Jazeera",
+            "Al-Monitor"
+          ],
+          "outletCount": 12,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-06T08:03:08.000Z",
+          "lastSeen": "2026-12-06T13:46:49.815Z"
+        },
+        {
+          "headline": "What brought down the US F-16 over Hormuz: Iran or friendly fire?",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n3yzt2vtci24",
+          "page": "https://inthelooplive.com/story/1u721gtr/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "The Hill",
+            "Gulf News",
+            "New York Times",
+            "Wall Street Journal",
+            "France 24"
+          ],
+          "outletCount": 10,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-05T16:18:44.000Z",
+          "lastSeen": "2026-12-06T14:30:05.726Z"
+        },
+        {
+          "headline": "Five oil tankers catch fire in Strait of Hormuz, IRGC navy says",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n3xj7erjfm2p",
+          "page": "https://inthelooplive.com/story/bq73mgts/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Al Jazeera",
+            "The National",
+            "Press TV",
+            "Middle East Eye",
+            "Anadolu Agency",
+            "Resistance Trench"
+          ],
+          "outletCount": 9,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-05T19:04:53.000Z",
+          "lastSeen": "2026-12-06T05:15:58.000Z"
+        },
+        {
+          "headline": "Saudi-led coalition says 6 Houthi drones intercepted over Riyadh, southern region.",
+          "url": "https://www.middleeastmonitor.com/20261206-saudi-led-coalition-says-6-houthi-drones-intercepted-over-riyadh-southern-region/",
+          "page": "https://inthelooplive.com/story/2v9h58zz/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Middle East Monitor",
+            "Anadolu Agency",
+            "Middle East Eye",
+            "Arab News",
+            "Khaleej Times",
+            "Jerusalem Post"
+          ],
+          "outletCount": 7,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-05T20:11:10.000Z",
+          "lastSeen": "2026-12-06T14:57:35.776Z"
+        },
+        {
+          "headline": "Israeli forces injured nine Palestinians and arrested two brothers late Saturday in the occupied West Bank, according to Palestinian sources.",
+          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n3yzdrn2j222",
+          "page": "https://inthelooplive.com/story/fqxq0lbq/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Middle East Monitor",
+            "Quds News Network",
+            "The Cradle",
+            "Al Jazeera",
+            "Anadolu Agency",
+            "Press TV"
+          ],
+          "outletCount": 6,
+          "place": "West Bank",
+          "firstSeen": "2026-12-05T20:39:01.000Z",
+          "lastSeen": "2026-12-06T14:21:33.036Z"
+        },
+        {
+          "headline": "Hezbollah vows to protest Lebanon govt 'indefinitely' as violence flares.",
+          "url": "https://www.france24.com/en/hezbollah-vows-to-protest-lebanon-govt-indefinitely-as-violence-flares",
+          "page": "https://inthelooplive.com/story/ol35n059/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "France 24",
+            "The Korea Herald",
+            "CNA",
+            "Al-Monitor",
+            "Middle East Eye",
+            "New York Post"
+          ],
+          "outletCount": 6,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-05T15:46:26.000Z",
+          "lastSeen": "2026-12-06T09:55:01.000Z"
+        },
+        {
+          "headline": "Araghchi tells Doha Forum: ‘No nobody can tell us not to defend ourselves’.",
+          "url": "https://t.me/presstv/217547",
+          "page": "https://inthelooplive.com/story/yup9zkp5/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Press TV",
+            "IRNA",
+            "Al Jazeera",
+            "WarFront Witness",
+            "DD Geopolitics"
+          ],
+          "outletCount": 5,
+          "place": "War in Iran",
+          "firstSeen": "2026-12-05T15:32:39.000Z",
+          "lastSeen": "2026-12-05T17:49:27.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": [
+        {
+          "headline": "Lebanese president warns against undermining state authority amid pro-Hezbollah protests",
+          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n3yxfow5zk24",
+          "page": "https://inthelooplive.com/story/8psupytj/",
+          "outlets": 7,
+          "names": [
+            "Middle East Monitor",
+            "The New Arab",
+            "Naharnet"
+          ],
+          "place": "Lebanon",
+          "firstSeen": "2026-12-06T08:03:08.000Z"
+        },
+        {
+          "headline": "Israeli strike kills Hamas' military chief in Gaza",
+          "url": "https://bsky.app/profile/apnews.com/post/3n3yusku76c2q",
+          "page": "https://inthelooplive.com/story/jf3u9a4j/",
+          "outlets": 4,
+          "names": [
+            "Associated Press",
+            "NPR",
+            "Al-Monitor"
+          ],
+          "place": "Gaza",
+          "firstSeen": "2026-12-06T06:15:29.000Z"
+        }
+      ]
+    },
+    {
+      "id": "eastern-europe",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=eastern-europe",
+      "label": "Eastern Europe",
+      "stories": 248,
+      "posts": 356,
+      "confirmed": 25,
+      "disputed": 0,
+      "newStories": 82,
+      "busiestPlace": "Ukraine–Russia war",
+      "top": [
+        {
+          "headline": "Putin unlikely to consider Ukraine peace deal until at least end of winter, says CIA chief",
+          "url": "https://bsky.app/profile/theguardian.com/post/3n3yhakk4mg2j",
+          "page": "https://inthelooplive.com/story/gmw0tv1z/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Guardian",
+            "Kyiv Post",
+            "Press TV",
+            "Daily Sabah",
+            "Ukrinform",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 7,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-06T02:27:00.000Z",
+          "lastSeen": "2026-12-06T11:15:10.000Z"
+        },
+        {
+          "headline": "Over 600,000 Russian troops killed in Ukraine.",
+          "url": "https://www.koreaherald.com/article/10960374",
+          "page": "https://inthelooplive.com/story/xph8midg/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Korea Herald",
+            "Guardian",
+            "Kyiv Post",
+            "Japan Today",
+            "Washington Post",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 7,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-05T15:35:21.000Z",
+          "lastSeen": "2026-12-06T09:09:11.797Z"
+        },
+        {
+          "headline": "Zelenskyy confirms US has not invited him to G20 summit",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n3ynjuluy22n",
+          "page": "https://inthelooplive.com/story/yqd15epf/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrainska Pravda",
+            "Anadolu Agency",
+            "OSINT Live",
+            "Clash Report",
+            "DD Geopolitics"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-05T19:50:00.000Z",
+          "lastSeen": "2026-12-06T14:17:36.000Z"
+        },
+        {
+          "headline": "Marking Armed Forces Day, Zelensky praised Ukrainian troops for liberating 875 sq km across three regions and promoted Commander-in-Chief Mykhailo Drapatyi to lieutenant general.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3ylhnsih22p",
+          "page": "https://inthelooplive.com/story/4469nbo9/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Ukrinform",
+            "Ukrainska Pravda",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-06T07:21:00.000Z",
+          "lastSeen": "2026-12-06T13:45:00.000Z"
+        },
+        {
+          "headline": "'Vile, brutal' — Russian drone targets people gathered around Christmas tree in Zaporizhzhia",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n3wm7nofx22q",
+          "page": "https://inthelooplive.com/story/sb26qcts/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Guardian",
+            "Euromaidan Press",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Front line",
+          "firstSeen": "2026-12-05T15:21:16.549Z",
+          "lastSeen": "2026-12-05T17:14:31.000Z"
+        },
+        {
+          "headline": "WarTranslated CIA Director Ratcliffe thinks Russia is unlikely to end the war against Ukraine this winter.",
+          "url": "https://t.me/OSINTLive/599840",
+          "page": "https://inthelooplive.com/story/3s3sbrgl/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "OSINT Live",
+            "DD Geopolitics",
+            "Clash Report"
+          ],
+          "outletCount": 3,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-06T06:02:59.000Z",
+          "lastSeen": "2026-12-06T09:14:47.000Z"
+        },
+        {
+          "headline": "Ukrainian special forces hit 1,164 Russian soldiers in one day, a new record for the unit The Alpha special operations center of the Security Service of Ukraine verified every hit…",
+          "url": "https://bsky.app/profile/euromaidanpress.bsky.social/post/3n3xcxm4ggm2a",
+          "page": "https://inthelooplive.com/?alert=7w07uoz4&topic=ukraine-war",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Euromaidan Press",
+            "Militarnyi",
+            "Ukrinform"
+          ],
+          "outletCount": 3,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-05T17:45:00.000Z",
+          "lastSeen": "2026-12-06T07:40:02.000Z"
+        },
+        {
+          "headline": "Pete Hegseth cited Ukraine twice while urging Congress to pass Donald Trump's $1.5 trillion defense budget, warning delays jeopardize Kyiv's leverage in peace talks and air defens…",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n3yw24rikk2p",
+          "page": "https://inthelooplive.com/story/rzu2222k/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Ukrainska Pravda",
+            "OSINT Live"
+          ],
+          "outletCount": 3,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-06T03:38:00.000Z",
+          "lastSeen": "2026-12-06T13:22:27.946Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "east-asia",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=east-asia",
+      "label": "East Asia",
+      "stories": 16,
+      "posts": 21,
+      "confirmed": 2,
+      "disputed": 0,
+      "newStories": 4,
+      "busiestPlace": "Beijing and US–China",
+      "top": [
+        {
+          "headline": "China fires water cannon at Philippine vessel in South China Sea.",
+          "url": "https://www.arabnews.com/world/china-fires-water-cannon-at-philippine-vessel-in-south-china-sea-3015405",
+          "page": "https://inthelooplive.com/story/nef3xtbb/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "gCaptain",
+            "Reuters"
+          ],
+          "outletCount": 3,
+          "place": "South China Sea",
+          "firstSeen": "2026-12-05T17:34:10.000Z",
+          "lastSeen": "2026-12-06T04:12:46.000Z"
+        },
+        {
+          "headline": "Türkiye’s Emre Sakci wins historic gold at World Short Course Swimming Championships.",
+          "url": "https://www.aa.com.tr/en/sports/turkiye-s-emre-sakci-wins-historic-gold-at-world-short-course-swimming-championships/4149499",
+          "page": "https://inthelooplive.com/story/xz3wtgqv/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Anadolu Agency",
+            "ERR News"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-06T10:50:00.000Z",
+          "lastSeen": "2026-12-06T11:47:16.000Z"
+        },
+        {
+          "headline": "China has little to lose and much to gain if it connects Kim and Trump.",
+          "url": "https://www.scmp.com/opinion/china-opinion/article/3376775/china-has-little-lose-and-much-gain-if-it-connects-kim-and-trump",
+          "page": "https://inthelooplive.com/?alert=aesic3by&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "South China Morning Post",
+            "The Korea Herald"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-06T06:27:32.000Z",
+          "lastSeen": "2026-12-06T12:30:08.000Z"
+        },
+        {
+          "headline": "C.I.A. Chief Broadly Confirms Alice Huang’s Ties to Chinese Intelligence.",
+          "url": "https://www.nytimes.com/2026/12/05/us/politics/ratcliffe-cia-alice-huang-chinese-intelligence.html",
+          "page": "https://inthelooplive.com/story/1qnhslfy/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "New York Times",
+            "Clash Report"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-06T02:41:51.000Z",
+          "lastSeen": "2026-12-06T05:56:17.000Z"
+        },
+        {
+          "headline": "China’s upgraded DF-17 missiles could reduce US bases in Japan ‘to ashes’, report says.",
+          "url": "https://www.scmp.com/news/china/military/article/3377027/chinas-upgraded-df-17-missiles-could-reduce-us-bases-japan-ashes-report-says",
+          "page": "https://inthelooplive.com/?alert=oje1fmjl&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "South China Morning Post"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-06T14:00:10.000Z",
+          "lastSeen": "2026-12-06T14:00:10.000Z"
+        },
+        {
+          "headline": "The week in pictures: Sanchez defeated, Jensen Huang in Congress, Léon Marchand on another level.",
+          "url": "https://www.france24.com/en/europe/20261206-the-week-in-pictures-sanchez-defeated-jensen-huang-in-congress-leon-marchand-on-another-level",
+          "page": "https://inthelooplive.com/?alert=o4a4nihl&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "France 24"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-06T10:00:18.000Z",
+          "lastSeen": "2026-12-06T10:00:18.000Z"
+        },
+        {
+          "headline": "KGI dismisses AI bubble fears, sees 24-fold surge in computing demand by 2030.",
+          "url": "https://www.scmp.com/tech/tech-trends/article/3376911/kgi-dismisses-ai-bubble-fears-sees-24-fold-surge-computing-demand-2030",
+          "page": "https://inthelooplive.com/?alert=ng4idzrb&topic=taiwan",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "South China Morning Post"
+          ],
+          "outletCount": 1,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-06T09:00:10.000Z",
+          "lastSeen": "2026-12-06T09:00:10.000Z"
+        },
+        {
+          "headline": "Kim Jong-un and Xi Jinping bring bling to Beijing fling.",
+          "url": "https://www.koreatimes.co.kr/opinion/editorial/20261206/ed-kim-jong-un-and-xi-jinping-bring-bling-to-beijing-fling?utm_source=rss",
+          "page": "https://inthelooplive.com/?alert=1znwqpjk&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Korea Times"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-06T07:02:03.000Z",
+          "lastSeen": "2026-12-06T07:02:03.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "us-politics",
+      "segment": "US politics",
+      "link": "https://inthelooplive.com/?segment=us",
+      "label": "US politics",
+      "stories": 167,
+      "posts": 242,
+      "confirmed": 18,
+      "disputed": 0,
+      "newStories": 69,
+      "busiestPlace": "Congress",
+      "top": [
+        {
+          "headline": "U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad.",
+          "url": "https://www.japantimes.co.jp/news/2026/12/06/world/crime-legal/us-executes-fort-hood-shooter-firing-squad/",
+          "page": "https://inthelooplive.com/story/6fem8fd2/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Japan Times",
+            "Politico",
+            "Middle East Eye",
+            "The Hill",
+            "Washington Examiner",
+            "SCOTUSblog"
+          ],
+          "outletCount": 7,
+          "place": "Supreme Court",
+          "firstSeen": "2026-12-05T15:31:52.000Z",
+          "lastSeen": "2026-12-05T22:58:00.000Z"
+        },
+        {
+          "headline": "President Trump announced Mike Waltz, the U.S.",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3xyc2iadi2i",
+          "page": "https://inthelooplive.com/story/k8af4vuq/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "The Korea Herald",
+            "The Hill",
+            "Quds News Network",
+            "New York Times",
+            "OSINT Live"
+          ],
+          "outletCount": 7,
+          "place": "White House",
+          "firstSeen": "2026-12-05T15:33:21.000Z",
+          "lastSeen": "2026-12-06T04:30:01.711Z"
+        },
+        {
+          "headline": "Jensen Huang's affair ignited DC firestorm.",
+          "url": "https://www.foxnews.com/politics/jensen-huangs-affair-ignited-dc-firestorm-who-chinese-exec-heart-nvidias-spy-scandal",
+          "page": "https://inthelooplive.com/?segment=us&alert=ogvplunf&topic=congress",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Fox News",
+            "New York Times",
+            "The Economist",
+            "Washington Post",
+            "Wall Street Journal",
+            "CBS News"
+          ],
+          "outletCount": 6,
+          "place": "Congress",
+          "firstSeen": "2026-12-05T17:00:20.566Z",
+          "lastSeen": "2026-12-06T11:00:23.000Z"
+        },
+        {
+          "headline": "Chuck Schumer will not seek reelection in 2028 after bid to oust him as Senate Democratic leader",
+          "url": "https://bsky.app/profile/apnews.com/post/3n3yoc6n4b62k",
+          "page": "https://inthelooplive.com/story/7uo98i3q/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Associated Press",
+            "Guardian",
+            "NPR",
+            "Korea Times",
+            "Washington Post"
+          ],
+          "outletCount": 5,
+          "place": "The 2028 race",
+          "firstSeen": "2026-12-06T10:59:46.000Z",
+          "lastSeen": "2026-12-06T12:25:35.000Z"
+        },
+        {
+          "headline": "US Defense Secretary Pete Hegseth urged Congress on Saturday to approve President Donald Trump’s proposed $1.5 trillion defense budget for fiscal 2027.",
+          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n3yy2cf6vk22",
+          "page": "https://inthelooplive.com/?segment=us&alert=ailvyd5s&topic=congress",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Middle East Monitor",
+            "South China Morning Post",
+            "Al-Monitor",
+            "Arab News",
+            "Jerusalem Post"
+          ],
+          "outletCount": 5,
+          "place": "Congress",
+          "firstSeen": "2026-12-06T00:27:56.000Z",
+          "lastSeen": "2026-12-06T13:58:21.318Z"
+        },
+        {
+          "headline": "US Senate Democratic leader Chuck Schumer to retire in 2028.",
+          "url": "https://www.aa.com.tr/en/americas/us-senate-democratic-leader-chuck-schumer-to-retire-in-2028/4149639",
+          "page": "https://inthelooplive.com/story/7uo98i3q/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Anadolu Agency",
+            "Japan Times",
+            "Fox News",
+            "New York Times",
+            "Clash Report"
+          ],
+          "outletCount": 5,
+          "place": "The 2028 race",
+          "firstSeen": "2026-12-06T10:00:34.000Z",
+          "lastSeen": "2026-12-06T14:47:07.000Z"
+        },
+        {
+          "headline": "Luigi Mangione Asks for 25-Year Sentence, Says He Is ‘Not a Hero’ for CEO Killing",
+          "url": "https://bsky.app/profile/nytimes.com/post/3n3x5t4z6ts27",
+          "page": "https://inthelooplive.com/story/h8o9x8ej/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "New York Times",
+            "Guardian",
+            "The Hill",
+            "Bloomberg",
+            "USA Today"
+          ],
+          "outletCount": 5,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-05T15:53:45.000Z",
+          "lastSeen": "2026-12-06T00:00:34.000Z"
+        },
+        {
+          "headline": "Mike Waltz vows to be a ‘fighter’ for Trump as next White House press secretary.",
+          "url": "https://nypost.com/2026/12/06/us-news/mike-waltz-vows-to-be-a-fighter-for-trump-as-next-white-house-press-secretary/",
+          "page": "https://inthelooplive.com/?segment=us&alert=3z4kstv6&topic=white-house",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "New York Post",
+            "NPR",
+            "Wall Street Journal",
+            "Washington Examiner"
+          ],
+          "outletCount": 4,
+          "place": "White House",
+          "firstSeen": "2026-12-05T15:52:04.000Z",
+          "lastSeen": "2026-12-06T07:37:06.445Z"
+        }
+      ],
+      "breaking": [],
+      "hot": [
+        {
+          "headline": "US Senate Democratic leader Chuck Schumer to retire in 2028.",
+          "url": "https://www.aa.com.tr/en/americas/us-senate-democratic-leader-chuck-schumer-to-retire-in-2028/4149639",
+          "page": "https://inthelooplive.com/story/7uo98i3q/",
+          "outlets": 4,
+          "names": [
+            "Japan Times",
+            "Fox News",
+            "New York Times"
+          ],
+          "place": "The 2028 race",
+          "firstSeen": "2026-12-06T10:00:34.000Z"
+        }
+      ]
+    },
+    {
+      "id": "ca-politics",
+      "segment": "Canadian politics",
+      "link": "https://inthelooplive.com/?segment=ca",
+      "label": "Canadian politics",
+      "stories": 47,
+      "posts": 54,
+      "confirmed": 4,
+      "disputed": 0,
+      "newStories": 18,
+      "busiestPlace": "PM and cabinet",
+      "top": [
+        {
+          "headline": "Canadian PM Carney to be awarded Charlemagne Prize.",
+          "url": "https://www.ctvnews.ca/politics/article/canadian-pm-carney-to-be-awarded-charlemagne-prize/",
+          "page": "https://inthelooplive.com/story/vfc4fq61/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CTV News",
+            "Global News",
+            "Arab News"
+          ],
+          "outletCount": 3,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-05T18:04:41.000Z",
+          "lastSeen": "2026-12-05T21:55:13.000Z"
+        },
+        {
+          "headline": "Montreal protesters urge Quebec government to reopen immigration program.",
+          "url": "https://www.thestar.com/news/canada/quebec/montreal-protesters-urge-quebec-government-to-reopen-immigration-program/article_6155a746-425a-5835-9974-c671bd8f7659.html",
+          "page": "https://inthelooplive.com/story/5p3jf5ld/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Toronto Star",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "Quebec",
+          "firstSeen": "2026-12-05T21:24:50.000Z",
+          "lastSeen": "2026-12-05T21:24:50.000Z"
+        },
+        {
+          "headline": "Quebec governement launches emergency task force to prevent femicides",
+          "url": "https://www.winnipegfreepress.com/canada/2026/12/05/quebec-governement-launches-emergency-task-force-to-prevent-femicides",
+          "page": "https://inthelooplive.com/story/o82qu4m8/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "Toronto Star"
+          ],
+          "outletCount": 2,
+          "place": "Quebec",
+          "firstSeen": "2026-12-05T17:29:00.000Z",
+          "lastSeen": "2026-12-05T17:29:03.000Z"
+        },
+        {
+          "headline": "Hodgson has a hand, and fist, in Senators 4-0 win over Lightning",
+          "url": "https://www.winnipegfreepress.com/sports/hockey/2026/12/05/hodgson-has-a-hand-and-fist-in-senators-4-0-win-over-lightning",
+          "page": "https://inthelooplive.com/?segment=ca&alert=eicg9tuv&topic=ca-senate",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 1,
+          "place": "Senate",
+          "firstSeen": "2026-12-06T02:52:05.000Z",
+          "lastSeen": "2026-12-06T04:17:03.000Z"
+        },
+        {
+          "headline": "Teen charged with dangerous driving after woman killed in crash: Edmonton police",
+          "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/05/teen-charged-with-dangerous-driving-after-woman-killed-in-crash-edmonton-police",
+          "page": "https://inthelooplive.com/?segment=ca&alert=rlkne2eo&topic=alberta",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 1,
+          "place": "Alberta",
+          "firstSeen": "2026-12-05T21:43:27.000Z",
+          "lastSeen": "2026-12-05T21:43:27.000Z"
+        },
+        {
+          "headline": "Canada’s Conservative leader says his future is not on the line.",
+          "url": "https://bsky.app/profile/politico.com/post/3n3yyadmfku2p",
+          "page": "https://inthelooplive.com/?segment=ca&alert=c6tf3x91&topic=commons",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Politico"
+          ],
+          "outletCount": 1,
+          "place": "House of Commons",
+          "firstSeen": "2026-12-06T14:01:23.970Z",
+          "lastSeen": "2026-12-06T14:01:23.970Z"
+        },
+        {
+          "headline": "New Abacus poll: The Liberals lead the Conservatives by nine points nationally and by 42 points among those most concerned about Trump.",
+          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n3yzszgqtq2t",
+          "page": "https://inthelooplive.com/?segment=ca&alert=qz1kztv1&topic=ca-elections",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Abacus Data"
+          ],
+          "outletCount": 1,
+          "place": "Elections and polls",
+          "firstSeen": "2026-12-06T14:30:04.502Z",
+          "lastSeen": "2026-12-06T14:30:04.502Z"
+        },
+        {
+          "headline": "New Abacus poll: The top issues facing Canada today: Cost of living: 63% Healthcare: 36% Economy: 36% Housing affordability: 30% Donald Trump: 30% Immigration: 28% Affordability c…",
+          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n3z3is3ej32b",
+          "page": "https://inthelooplive.com/?segment=ca&alert=y8ey8tvq&topic=ca-elections",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Abacus Data"
+          ],
+          "outletCount": 1,
+          "place": "Elections and polls",
+          "firstSeen": "2026-12-06T15:00:08.748Z",
+          "lastSeen": "2026-12-06T15:00:08.748Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    }
+  ],
+  "errors": 0
+}
