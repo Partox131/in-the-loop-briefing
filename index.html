@@ -1745,7 +1745,8 @@
       credits.push('Airspace: EASA conflict zone bulletins, warnings to European airlines');
     }
     if (regionId === 'eastern-europe' && ev.uaAlerts?.at) {
-      const on = (ev.uaAlerts.episodes || []).filter((e) => !e.end);
+      // Occupied areas (Luhansk, Crimea) have had one alert open since 2022: not a raid, so left out.
+      const on = (ev.uaAlerts.episodes || []).filter((e) => !e.end && Date.now() - Date.parse(e.start) < 7 * 86_400_000);
       rows.push(['Air raid alerts in Ukraine', `${on.length ? `${on.length} of 27 oblasts: ${on.slice(0, 6).map((e) => esc(e.name.replace(/ Oblast$/, ''))).join(', ')}${on.length > 6 ? '…' : ''}` : 'None'} <span class="muted">· ${esc(ago(ev.uaAlerts.at))}</span>`]);
       credits.push('Alerts: alerts.in.ua, from official Ukrainian sources');
     }
