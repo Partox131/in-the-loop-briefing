@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T16:33:21.106Z",
+  "generatedAt": "2026-12-06T16:48:40.992Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,8 +8,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 455,
-      "posts": 735,
+      "stories": 454,
+      "posts": 733,
       "confirmed": 35,
       "disputed": 1,
       "newStories": 119,
@@ -29,10 +29,29 @@
             "South China Morning Post",
             "Quds News Network"
           ],
-          "outletCount": 15,
+          "outletCount": 13,
           "place": "Gaza",
           "firstSeen": "2026-12-06T06:15:29.000Z",
           "lastSeen": "2026-12-06T15:32:05.000Z"
+        },
+        {
+          "headline": "Lebanese president warns against undermining state authority amid pro-Hezbollah protests",
+          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n3yxfow5zk24",
+          "page": "https://inthelooplive.com/story/shyjhblj/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Middle East Monitor",
+            "Al-Monitor",
+            "The New Arab",
+            "Naharnet",
+            "Daily Sabah",
+            "Al Jazeera"
+          ],
+          "outletCount": 12,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-06T08:03:08.000Z",
+          "lastSeen": "2026-12-06T15:30:24.000Z"
         },
         {
           "headline": "Five oil tankers catch fire in Strait of Hormuz, IRGC navy says",
@@ -92,25 +111,6 @@
           "lastSeen": "2026-12-06T09:55:01.000Z"
         },
         {
-          "headline": "Lebanon's Aoun urges de-escalation after days of protests.",
-          "url": "https://www.newarab.com/news/lebanons-aoun-urges-de-escalation-after-days-protests",
-          "page": "https://inthelooplive.com/story/8psupytj/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The New Arab",
-            "Daily Sabah",
-            "Al Jazeera",
-            "Al-Monitor",
-            "The National",
-            "Reuters"
-          ],
-          "outletCount": 7,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-06T08:12:44.216Z",
-          "lastSeen": "2026-12-06T11:57:09.000Z"
-        },
-        {
           "headline": "Israeli forces injured nine Palestinians and arrested two brothers late Saturday in the occupied West Bank, according to Palestinian sources.",
           "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n3yzdrn2j222",
           "page": "https://inthelooplive.com/story/fqxq0lbq/",
@@ -130,25 +130,6 @@
           "lastSeen": "2026-12-06T14:21:33.036Z"
         },
         {
-          "headline": "Lebanese president warns against undermining state authority amid pro-Hezbollah protests",
-          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n3yxfow5zk24",
-          "page": "https://inthelooplive.com/story/shyjhblj/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Middle East Monitor",
-            "Al-Monitor",
-            "Naharnet",
-            "Anadolu Agency",
-            "Arab News",
-            "WarFront Witness"
-          ],
-          "outletCount": 6,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-05T16:38:55.000Z",
-          "lastSeen": "2026-12-06T15:30:24.000Z"
-        },
-        {
           "headline": "At the 24th Doha Forum, Iran's Deputy FM Khatibzadeh said the US-Israeli war had changed Tehran's strategic calculus, stressing that Iran's retaliatory strikes targeted only US mi…",
           "url": "https://t.me/presstv/217682",
           "page": "https://inthelooplive.com/story/hs3vkziy/",
@@ -165,6 +146,24 @@
           "place": "War in Iran",
           "firstSeen": "2026-12-05T17:55:21.000Z",
           "lastSeen": "2026-12-06T11:01:27.000Z"
+        },
+        {
+          "headline": "Pope renews appeal to end Ukraine war, urges humanitarian response in Gaza",
+          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n3z6pyvbu224",
+          "page": "https://inthelooplive.com/story/g1aiow8q/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Middle East Monitor",
+            "Quds News Network",
+            "Anadolu Agency",
+            "The New Arab",
+            "Al-Monitor"
+          ],
+          "outletCount": 5,
+          "place": "Gaza",
+          "firstSeen": "2026-12-06T12:46:26.000Z",
+          "lastSeen": "2026-12-06T15:57:52.009Z"
         }
       ],
       "breaking": [],
@@ -189,11 +188,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 273,
-      "posts": 381,
-      "confirmed": 25,
+      "stories": 277,
+      "posts": 387,
+      "confirmed": 26,
       "disputed": 0,
-      "newStories": 100,
+      "newStories": 98,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -235,24 +234,6 @@
           "lastSeen": "2026-12-06T15:50:41.000Z"
         },
         {
-          "headline": "Zelenskyy confirms US has not invited him to G20 summit",
-          "url": "https://bsky.app/profile/pravda.ua/post/3n3ynjuluy22n",
-          "page": "https://inthelooplive.com/story/yqd15epf/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Ukrainska Pravda",
-            "Anadolu Agency",
-            "OSINT Live",
-            "Clash Report",
-            "DD Geopolitics"
-          ],
-          "outletCount": 5,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-05T19:50:00.000Z",
-          "lastSeen": "2026-12-06T14:17:36.000Z"
-        },
-        {
           "headline": "Marking Armed Forces Day, Zelensky praised Ukrainian troops for liberating 875 sq km across three regions and promoted Commander-in-Chief Mykhailo Drapatyi to lieutenant general.",
           "url": "https://bsky.app/profile/kyivpost.com/post/3n3ylhnsih22p",
           "page": "https://inthelooplive.com/story/4469nbo9/",
@@ -268,6 +249,23 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-06T07:21:00.000Z",
           "lastSeen": "2026-12-06T13:45:00.000Z"
+        },
+        {
+          "headline": "Zelenskyy confirms US has not invited him to G20 summit",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n3ynjuluy22n",
+          "page": "https://inthelooplive.com/story/yqd15epf/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrainska Pravda",
+            "Ukrinform",
+            "Anadolu Agency",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-05T19:50:00.000Z",
+          "lastSeen": "2026-12-06T16:31:00.000Z"
         },
         {
           "headline": "WarTranslated CIA Director Ratcliffe thinks Russia is unlikely to end the war against Ukraine this winter.",
@@ -476,11 +474,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 179,
-      "posts": 242,
+      "stories": 183,
+      "posts": 246,
       "confirmed": 19,
       "disputed": 0,
-      "newStories": 78,
+      "newStories": 80,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -492,8 +490,8 @@
           "outlets": [
             "Washington Post",
             "Fox News",
-            "New York Times",
             "The Economist",
+            "New York Times",
             "Wall Street Journal",
             "CBS News"
           ],
@@ -558,6 +556,23 @@
           "lastSeen": "2026-12-06T13:58:21.318Z"
         },
         {
+          "headline": "Blanche says Nvidia, Huang, broke no laws in appearances on morning news shows | The Jerusalem Post",
+          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n3zaj4ay4b2r",
+          "page": "https://inthelooplive.com/?segment=us&alert=mmvph3pv&topic=doj-fbi",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Jerusalem Post",
+            "CBS News",
+            "NBC News",
+            "Arab News"
+          ],
+          "outletCount": 4,
+          "place": "Justice Department and FBI",
+          "firstSeen": "2026-12-06T14:53:21.000Z",
+          "lastSeen": "2026-12-06T16:29:47.300Z"
+        },
+        {
           "headline": "El-Sayed agrees to book deal on public service career and vision for the country.",
           "url": "https://thehill.com/homenews/senate/6261923-abdul-elsayed-crown-publishing-book/",
           "page": "https://inthelooplive.com/story/9ghqbyq5/",
@@ -575,40 +590,6 @@
           "lastSeen": "2026-12-06T13:46:45.000Z"
         },
         {
-          "headline": "Transcript: Attorney General Todd Blanche on \"Face the Nation with Margaret Brennan,\" Dec.",
-          "url": "https://www.cbsnews.com/news/todd-blanche-attorney-general-face-the-nation-transcript-12-06-2026/",
-          "page": "https://inthelooplive.com/story/qcfsedwc/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CBS News",
-            "NBC News",
-            "Arab News",
-            "Jerusalem Post"
-          ],
-          "outletCount": 4,
-          "place": "Justice Department and FBI",
-          "firstSeen": "2026-12-06T14:53:21.000Z",
-          "lastSeen": "2026-12-06T16:29:47.300Z"
-        },
-        {
-          "headline": "Luigi Mangione Asks for 25-Year Sentence, Says He Is ‘Not a Hero’ for CEO Killing",
-          "url": "https://bsky.app/profile/nytimes.com/post/3n3x5t4z6ts27",
-          "page": "https://inthelooplive.com/story/h8o9x8ej/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "New York Times",
-            "Guardian",
-            "Bloomberg",
-            "USA Today"
-          ],
-          "outletCount": 4,
-          "place": "Rulings on the administration",
-          "firstSeen": "2026-12-05T16:39:24.000Z",
-          "lastSeen": "2026-12-06T00:00:34.000Z"
-        },
-        {
           "headline": "Man shot by ICE officer in critical condition as protests spread across Texas.",
           "url": "https://t.me/presstv/217713",
           "page": "https://inthelooplive.com/story/ubj43hu5/",
@@ -623,19 +604,35 @@
           "place": "Immigration enforcement",
           "firstSeen": "2026-12-05T21:18:52.323Z",
           "lastSeen": "2026-12-06T15:06:27.000Z"
+        },
+        {
+          "headline": "US Democrats see leverage to restrict Iran war.",
+          "url": "https://www.koreaherald.com/article/10960377",
+          "page": "https://inthelooplive.com/story/rj82g3nu/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Korea Herald",
+            "Japan Today",
+            "Associated Press"
+          ],
+          "outletCount": 3,
+          "place": "Government funding",
+          "firstSeen": "2026-12-05T20:00:18.000Z",
+          "lastSeen": "2026-12-06T04:12:15.000Z"
         }
       ],
       "breaking": [],
       "hot": [
         {
-          "headline": "Transcript: Attorney General Todd Blanche on \"Face the Nation with Margaret Brennan,\" Dec.",
-          "url": "https://www.cbsnews.com/news/todd-blanche-attorney-general-face-the-nation-transcript-12-06-2026/",
+          "headline": "Blanche says Nvidia, Huang, broke no laws in appearances on morning news shows | The Jerusalem Post",
+          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n3zaj4ay4b2r",
           "page": "https://inthelooplive.com/story/qcfsedwc/",
           "outlets": 4,
           "names": [
+            "Jerusalem Post",
             "CBS News",
-            "NBC News",
-            "Jerusalem Post"
+            "NBC News"
           ],
           "place": "Justice Department and FBI",
           "firstSeen": "2026-12-06T14:53:21.000Z"
@@ -647,11 +644,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 44,
-      "posts": 51,
+      "stories": 46,
+      "posts": 53,
       "confirmed": 4,
       "disputed": 0,
-      "newStories": 21,
+      "newStories": 23,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
