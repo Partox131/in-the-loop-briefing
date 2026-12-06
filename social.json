@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T16:17:49.479Z",
+  "generatedAt": "2026-12-06T16:33:21.106Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,9 +8,9 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 454,
-      "posts": 741,
-      "confirmed": 33,
+      "stories": 455,
+      "posts": 735,
+      "confirmed": 35,
       "disputed": 1,
       "newStories": 119,
       "busiestPlace": "Lebanon",
@@ -33,25 +33,6 @@
           "place": "Gaza",
           "firstSeen": "2026-12-06T06:15:29.000Z",
           "lastSeen": "2026-12-06T15:32:05.000Z"
-        },
-        {
-          "headline": "What brought down the US F-16 over Hormuz: Iran or friendly fire?",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n3yzt2vtci24",
-          "page": "https://inthelooplive.com/story/1u721gtr/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Anadolu Agency",
-            "The Hill",
-            "Gulf News",
-            "New York Times",
-            "Wall Street Journal"
-          ],
-          "outletCount": 13,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-05T16:18:44.000Z",
-          "lastSeen": "2026-12-06T15:15:38.000Z"
         },
         {
           "headline": "Five oil tankers catch fire in Strait of Hormuz, IRGC navy says",
@@ -166,6 +147,24 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-05T16:38:55.000Z",
           "lastSeen": "2026-12-06T15:30:24.000Z"
+        },
+        {
+          "headline": "At the 24th Doha Forum, Iran's Deputy FM Khatibzadeh said the US-Israeli war had changed Tehran's strategic calculus, stressing that Iran's retaliatory strikes targeted only US mi…",
+          "url": "https://t.me/presstv/217682",
+          "page": "https://inthelooplive.com/story/hs3vkziy/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Press TV",
+            "Anadolu Agency",
+            "France 24",
+            "Al Jazeera",
+            "Euronews"
+          ],
+          "outletCount": 5,
+          "place": "War in Iran",
+          "firstSeen": "2026-12-05T17:55:21.000Z",
+          "lastSeen": "2026-12-06T11:01:27.000Z"
         }
       ],
       "breaking": [],
@@ -190,11 +189,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 267,
-      "posts": 373,
+      "stories": 273,
+      "posts": 381,
       "confirmed": 25,
       "disputed": 0,
-      "newStories": 96,
+      "newStories": 100,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -343,13 +342,29 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 16,
-      "posts": 21,
+      "stories": 14,
+      "posts": 20,
       "confirmed": 2,
       "disputed": 0,
       "newStories": 3,
       "busiestPlace": "Beijing and US–China",
       "top": [
+        {
+          "headline": "China has little to lose and much to gain if it connects Kim and Trump.",
+          "url": "https://www.scmp.com/opinion/china-opinion/article/3376775/china-has-little-lose-and-much-gain-if-it-connects-kim-and-trump",
+          "page": "https://inthelooplive.com/?alert=aesic3by&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "South China Morning Post",
+            "Korea Times",
+            "The Korea Herald"
+          ],
+          "outletCount": 3,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-06T06:27:32.000Z",
+          "lastSeen": "2026-12-06T12:30:08.000Z"
+        },
         {
           "headline": "China fires water cannon at Philippine vessel in South China Sea.",
           "url": "https://www.arabnews.com/world/china-fires-water-cannon-at-philippine-vessel-in-south-china-sea-3015405",
@@ -380,21 +395,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-06T10:50:00.000Z",
           "lastSeen": "2026-12-06T11:47:16.000Z"
-        },
-        {
-          "headline": "China has little to lose and much to gain if it connects Kim and Trump.",
-          "url": "https://www.scmp.com/opinion/china-opinion/article/3376775/china-has-little-lose-and-much-gain-if-it-connects-kim-and-trump",
-          "page": "https://inthelooplive.com/?alert=aesic3by&topic=us-china",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "South China Morning Post",
-            "The Korea Herald"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-06T06:27:32.000Z",
-          "lastSeen": "2026-12-06T12:30:08.000Z"
         },
         {
           "headline": "C.I.A. Chief Broadly Confirms Alice Huang’s Ties to Chinese Intelligence.",
@@ -454,18 +454,18 @@
           "lastSeen": "2026-12-06T09:00:10.000Z"
         },
         {
-          "headline": "Kim Jong-un and Xi Jinping bring bling to Beijing fling.",
-          "url": "https://www.koreatimes.co.kr/opinion/editorial/20261206/ed-kim-jong-un-and-xi-jinping-bring-bling-to-beijing-fling?utm_source=rss",
-          "page": "https://inthelooplive.com/?alert=1znwqpjk&topic=us-china",
+          "headline": "China's test lifts veil on space warfare: US.",
+          "url": "https://www.koreaherald.com/article/10960375",
+          "page": "https://inthelooplive.com/?alert=hva4rkd9&topic=us-china",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "Korea Times"
+            "The Korea Herald"
           ],
           "outletCount": 1,
           "place": "Beijing and US–China",
-          "firstSeen": "2026-12-06T07:02:03.000Z",
-          "lastSeen": "2026-12-06T07:02:03.000Z"
+          "firstSeen": "2026-12-06T04:11:13.000Z",
+          "lastSeen": "2026-12-06T04:11:13.000Z"
         }
       ],
       "breaking": [],
@@ -476,13 +476,32 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 181,
-      "posts": 241,
+      "stories": 179,
+      "posts": 242,
       "confirmed": 19,
       "disputed": 0,
       "newStories": 78,
       "busiestPlace": "Congress",
       "top": [
+        {
+          "headline": "SNL lampoons Jensen Huang’s testimony with help from some old friends",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3zajlevq32e",
+          "page": "https://inthelooplive.com/?segment=us&alert=k7mtkcqu&topic=oversight",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "Fox News",
+            "New York Times",
+            "The Economist",
+            "Wall Street Journal",
+            "CBS News"
+          ],
+          "outletCount": 6,
+          "place": "Hearings and investigations",
+          "firstSeen": "2026-12-05T17:00:20.566Z",
+          "lastSeen": "2026-12-06T16:30:03.981Z"
+        },
         {
           "headline": "U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad.",
           "url": "https://www.japantimes.co.jp/news/2026/12/06/world/crime-legal/us-executes-fort-hood-shooter-firing-squad/",
@@ -499,27 +518,8 @@
           ],
           "outletCount": 6,
           "place": "Supreme Court",
-          "firstSeen": "2026-12-05T16:20:01.000Z",
+          "firstSeen": "2026-12-05T18:07:35.000Z",
           "lastSeen": "2026-12-05T22:58:00.000Z"
-        },
-        {
-          "headline": "Jensen Huang's affair ignited DC firestorm.",
-          "url": "https://www.foxnews.com/politics/jensen-huangs-affair-ignited-dc-firestorm-who-chinese-exec-heart-nvidias-spy-scandal",
-          "page": "https://inthelooplive.com/?segment=us&alert=ogvplunf&topic=congress",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Fox News",
-            "Washington Post",
-            "New York Times",
-            "The Economist",
-            "Wall Street Journal",
-            "CBS News"
-          ],
-          "outletCount": 6,
-          "place": "Congress",
-          "firstSeen": "2026-12-05T17:00:20.566Z",
-          "lastSeen": "2026-12-06T11:00:23.000Z"
         },
         {
           "headline": "Chuck Schumer will not seek reelection in 2028 after bid to oust him as Senate Democratic leader",
@@ -575,6 +575,23 @@
           "lastSeen": "2026-12-06T13:46:45.000Z"
         },
         {
+          "headline": "Transcript: Attorney General Todd Blanche on \"Face the Nation with Margaret Brennan,\" Dec.",
+          "url": "https://www.cbsnews.com/news/todd-blanche-attorney-general-face-the-nation-transcript-12-06-2026/",
+          "page": "https://inthelooplive.com/story/qcfsedwc/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CBS News",
+            "NBC News",
+            "Arab News",
+            "Jerusalem Post"
+          ],
+          "outletCount": 4,
+          "place": "Justice Department and FBI",
+          "firstSeen": "2026-12-06T14:53:21.000Z",
+          "lastSeen": "2026-12-06T16:29:47.300Z"
+        },
+        {
           "headline": "Luigi Mangione Asks for 25-Year Sentence, Says He Is ‘Not a Hero’ for CEO Killing",
           "url": "https://bsky.app/profile/nytimes.com/post/3n3x5t4z6ts27",
           "page": "https://inthelooplive.com/story/h8o9x8ej/",
@@ -606,37 +623,35 @@
           "place": "Immigration enforcement",
           "firstSeen": "2026-12-05T21:18:52.323Z",
           "lastSeen": "2026-12-06T15:06:27.000Z"
-        },
-        {
-          "headline": "Chuck Schumer to retire in 2028 after nearly 50 years in Congress.",
-          "url": "https://www.foxnews.com/politics/chuck-schumer-retire-2028-nearly-50-years-congress",
-          "page": "https://inthelooplive.com/story/7uo98i3q/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Fox News",
-            "New York Times",
-            "Clash Report"
-          ],
-          "outletCount": 3,
-          "place": "The 2028 race",
-          "firstSeen": "2026-12-06T10:00:34.000Z",
-          "lastSeen": "2026-12-06T11:18:08.000Z"
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "Transcript: Attorney General Todd Blanche on \"Face the Nation with Margaret Brennan,\" Dec.",
+          "url": "https://www.cbsnews.com/news/todd-blanche-attorney-general-face-the-nation-transcript-12-06-2026/",
+          "page": "https://inthelooplive.com/story/qcfsedwc/",
+          "outlets": 4,
+          "names": [
+            "CBS News",
+            "NBC News",
+            "Jerusalem Post"
+          ],
+          "place": "Justice Department and FBI",
+          "firstSeen": "2026-12-06T14:53:21.000Z"
+        }
+      ]
     },
     {
       "id": "ca-politics",
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 43,
-      "posts": 50,
+      "stories": 44,
+      "posts": 51,
       "confirmed": 4,
       "disputed": 0,
-      "newStories": 20,
+      "newStories": 21,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
