@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T15:45:35.142Z",
+  "generatedAt": "2026-12-06T16:01:13.248Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,31 +8,31 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 472,
-      "posts": 750,
-      "confirmed": 35,
+      "stories": 456,
+      "posts": 742,
+      "confirmed": 34,
       "disputed": 1,
-      "newStories": 123,
+      "newStories": 120,
       "busiestPlace": "Lebanon",
       "top": [
         {
           "headline": "Israeli strike kills Hamas' military chief in Gaza",
           "url": "https://bsky.app/profile/apnews.com/post/3n3yusku76c2q",
-          "page": "https://inthelooplive.com/story/wc6vt8g7/",
+          "page": "https://inthelooplive.com/story/jf3u9a4j/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Associated Press",
             "Al Jazeera",
+            "Washington Examiner",
             "NPR",
             "South China Morning Post",
-            "Quds News Network",
-            "Al-Monitor"
+            "Quds News Network"
           ],
-          "outletCount": 14,
+          "outletCount": 15,
           "place": "Gaza",
           "firstSeen": "2026-12-06T06:15:29.000Z",
-          "lastSeen": "2026-12-06T14:55:35.000Z"
+          "lastSeen": "2026-12-06T15:32:05.000Z"
         },
         {
           "headline": "What brought down the US F-16 over Hormuz: Iran or friendly fire?",
@@ -61,16 +61,16 @@
           "statusWords": "one side's claim",
           "outlets": [
             "Al Jazeera",
-            "The National",
             "Press TV",
             "Middle East Eye",
             "Anadolu Agency",
-            "Resistance Trench"
+            "Resistance Trench",
+            "WarFront Witness"
           ],
           "outletCount": 9,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-05T19:04:53.000Z",
-          "lastSeen": "2026-12-06T05:15:58.000Z"
+          "firstSeen": "2026-12-05T18:40:55.000Z",
+          "lastSeen": "2026-12-06T14:44:25.000Z"
         },
         {
           "headline": "Saudi-led coalition says 6 Houthi drones intercepted over Riyadh, southern region.",
@@ -90,6 +90,25 @@
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-05T20:11:10.000Z",
           "lastSeen": "2026-12-06T14:57:35.776Z"
+        },
+        {
+          "headline": "Hezbollah vows to protest Lebanon govt 'indefinitely' as violence flares.",
+          "url": "https://www.france24.com/en/hezbollah-vows-to-protest-lebanon-govt-indefinitely-as-violence-flares",
+          "page": "https://inthelooplive.com/story/ol35n059/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "France 24",
+            "The Korea Herald",
+            "CNA",
+            "Al-Monitor",
+            "Middle East Eye",
+            "Al Jazeera"
+          ],
+          "outletCount": 7,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-05T17:15:37.000Z",
+          "lastSeen": "2026-12-06T09:55:01.000Z"
         },
         {
           "headline": "Lebanon's Aoun urges de-escalation after days of protests.",
@@ -130,25 +149,6 @@
           "lastSeen": "2026-12-06T14:21:33.036Z"
         },
         {
-          "headline": "Hezbollah vows to protest Lebanon govt 'indefinitely' as violence flares.",
-          "url": "https://www.france24.com/en/hezbollah-vows-to-protest-lebanon-govt-indefinitely-as-violence-flares",
-          "page": "https://inthelooplive.com/story/ol35n059/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "France 24",
-            "The Korea Herald",
-            "CNA",
-            "Al-Monitor",
-            "Middle East Eye",
-            "New York Post"
-          ],
-          "outletCount": 6,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-05T15:46:26.000Z",
-          "lastSeen": "2026-12-06T09:55:01.000Z"
-        },
-        {
           "headline": "Lebanese president warns against undermining state authority amid pro-Hezbollah protests",
           "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n3yxfow5zk24",
           "page": "https://inthelooplive.com/story/shyjhblj/",
@@ -156,31 +156,32 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Middle East Monitor",
+            "Al-Monitor",
             "Naharnet",
             "Anadolu Agency",
             "Arab News",
             "WarFront Witness"
           ],
-          "outletCount": 5,
+          "outletCount": 6,
           "place": "Lebanon",
           "firstSeen": "2026-12-05T16:38:55.000Z",
-          "lastSeen": "2026-12-06T15:28:24.092Z"
+          "lastSeen": "2026-12-06T15:30:24.000Z"
         }
       ],
       "breaking": [],
       "hot": [
         {
-          "headline": "Israeli strike kills Hamas' military chief in Gaza",
-          "url": "https://bsky.app/profile/apnews.com/post/3n3yusku76c2q",
-          "page": "https://inthelooplive.com/story/wc6vt8g7/",
+          "headline": "Pope Leo XIV expressed solidarity with the displaced Palestinians in Gaza facing further flooding and extreme hardship, calling for an urgent humanitarian response.",
+          "url": "https://t.me/QudsNen/247595",
+          "page": "https://inthelooplive.com/story/g1aiow8q/",
           "outlets": 4,
           "names": [
-            "Associated Press",
-            "NPR",
-            "Al-Monitor"
+            "The New Arab",
+            "Al-Monitor",
+            "Middle East Monitor"
           ],
           "place": "Gaza",
-          "firstSeen": "2026-12-06T06:15:29.000Z"
+          "firstSeen": "2026-12-06T12:46:26.000Z"
         }
       ]
     },
@@ -189,11 +190,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 254,
-      "posts": 358,
-      "confirmed": 25,
+      "stories": 257,
+      "posts": 360,
+      "confirmed": 24,
       "disputed": 0,
-      "newStories": 91,
+      "newStories": 94,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -286,6 +287,22 @@
           "lastSeen": "2026-12-06T09:14:47.000Z"
         },
         {
+          "headline": "France said it would grant Russians half as many holiday visas in 2027 as in 2025.",
+          "url": "https://bsky.app/profile/euromaidanpress.bsky.social/post/3n3yl6gsmvw2b",
+          "page": "https://inthelooplive.com/?alert=rt3ahfcj&topic=baltic",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Euromaidan Press",
+            "France 24",
+            "ERR News"
+          ],
+          "outletCount": 3,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-06T08:35:00.000Z",
+          "lastSeen": "2026-12-06T10:37:46.000Z"
+        },
+        {
           "headline": "Ukrainian special forces hit 1,164 Russian soldiers in one day, a new record for the unit The Alpha special operations center of the Security Service of Ukraine verified every hit…",
           "url": "https://bsky.app/profile/euromaidanpress.bsky.social/post/3n3xcxm4ggm2a",
           "page": "https://inthelooplive.com/?alert=7w07uoz4&topic=ukraine-war",
@@ -316,22 +333,6 @@
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-06T03:38:00.000Z",
           "lastSeen": "2026-12-06T13:22:27.946Z"
-        },
-        {
-          "headline": "🇺🇸 ⚡️ 🇷🇺 ⚡️ 🇺🇦 CIA Director John Ratcliffe: I was sent to Moscow because Putin was getting rosier assessments of what was happening in Ukraine than what our intelligence ref…",
-          "url": "https://t.me/RezistanceTrench1/73056",
-          "page": "https://inthelooplive.com/story/du6ziekk/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Resistance Trench",
-            "WarFront Witness",
-            "Clash Report"
-          ],
-          "outletCount": 3,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-06T05:59:42.000Z",
-          "lastSeen": "2026-12-06T12:55:05.000Z"
         }
       ],
       "breaking": [],
@@ -346,7 +347,7 @@
       "posts": 21,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 4,
+      "newStories": 3,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -475,11 +476,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 173,
-      "posts": 236,
-      "confirmed": 18,
+      "stories": 181,
+      "posts": 238,
+      "confirmed": 17,
       "disputed": 0,
-      "newStories": 71,
+      "newStories": 77,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -512,8 +513,8 @@
             "Washington Post",
             "New York Times",
             "Wall Street Journal",
-            "CBS News",
-            "The Economist"
+            "The Economist",
+            "CBS News"
           ],
           "outletCount": 6,
           "place": "Congress",
@@ -557,41 +558,6 @@
           "lastSeen": "2026-12-06T13:58:21.318Z"
         },
         {
-          "headline": "Luigi Mangione Asks for 25-Year Sentence, Says He Is ‘Not a Hero’ for CEO Killing",
-          "url": "https://bsky.app/profile/nytimes.com/post/3n3x5t4z6ts27",
-          "page": "https://inthelooplive.com/story/h8o9x8ej/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "New York Times",
-            "Guardian",
-            "The Hill",
-            "Bloomberg",
-            "USA Today"
-          ],
-          "outletCount": 5,
-          "place": "Rulings on the administration",
-          "firstSeen": "2026-12-05T15:53:45.000Z",
-          "lastSeen": "2026-12-06T00:00:34.000Z"
-        },
-        {
-          "headline": "Mike Waltz vows to be a ‘fighter’ for Trump as next White House press secretary.",
-          "url": "https://nypost.com/2026/12/06/us-news/mike-waltz-vows-to-be-a-fighter-for-trump-as-next-white-house-press-secretary/",
-          "page": "https://inthelooplive.com/?segment=us&alert=3z4kstv6&topic=white-house",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "New York Post",
-            "NPR",
-            "Wall Street Journal",
-            "Washington Examiner"
-          ],
-          "outletCount": 4,
-          "place": "White House",
-          "firstSeen": "2026-12-05T15:52:04.000Z",
-          "lastSeen": "2026-12-06T07:37:06.445Z"
-        },
-        {
           "headline": "El-Sayed agrees to book deal on public service career and vision for the country.",
           "url": "https://thehill.com/homenews/senate/6261923-abdul-elsayed-crown-publishing-book/",
           "page": "https://inthelooplive.com/story/9ghqbyq5/",
@@ -609,6 +575,23 @@
           "lastSeen": "2026-12-06T13:46:45.000Z"
         },
         {
+          "headline": "Luigi Mangione Asks for 25-Year Sentence, Says He Is ‘Not a Hero’ for CEO Killing",
+          "url": "https://bsky.app/profile/nytimes.com/post/3n3x5t4z6ts27",
+          "page": "https://inthelooplive.com/story/h8o9x8ej/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "New York Times",
+            "USA Today",
+            "Guardian",
+            "Bloomberg"
+          ],
+          "outletCount": 4,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-05T16:39:24.000Z",
+          "lastSeen": "2026-12-06T00:00:34.000Z"
+        },
+        {
           "headline": "Protesters Call for Change After Latest ICE Shooting in Texas",
           "url": "https://bsky.app/profile/nytimes.com/post/3n3xi3lzuvg2i",
           "page": "https://inthelooplive.com/?segment=us&alert=twnegeru&topic=immigration",
@@ -623,6 +606,22 @@
           "place": "Immigration enforcement",
           "firstSeen": "2026-12-05T21:18:52.323Z",
           "lastSeen": "2026-12-06T15:06:27.000Z"
+        },
+        {
+          "headline": "Chuck Schumer to retire in 2028 after nearly 50 years in Congress.",
+          "url": "https://www.foxnews.com/politics/chuck-schumer-retire-2028-nearly-50-years-congress",
+          "page": "https://inthelooplive.com/story/7uo98i3q/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Fox News",
+            "New York Times",
+            "Clash Report"
+          ],
+          "outletCount": 3,
+          "place": "The 2028 race",
+          "firstSeen": "2026-12-06T10:00:34.000Z",
+          "lastSeen": "2026-12-06T11:18:08.000Z"
         }
       ],
       "breaking": [],
@@ -633,8 +632,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 46,
-      "posts": 53,
+      "stories": 42,
+      "posts": 49,
       "confirmed": 4,
       "disputed": 0,
       "newStories": 18,
@@ -715,6 +714,20 @@
           "lastSeen": "2026-12-05T21:43:27.000Z"
         },
         {
+          "headline": "New Abacus poll: The top issues facing Canada today: Cost of living: 63% Healthcare: 36% Economy: 36% Housing affordability: 30% Donald Trump: 30% Immigration: 28% Affordability c…",
+          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n3z3is3ej32b",
+          "page": "https://inthelooplive.com/?segment=ca&alert=y8ey8tvq&topic=ca-elections",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Abacus Data"
+          ],
+          "outletCount": 1,
+          "place": "Elections and polls",
+          "firstSeen": "2026-12-06T15:00:08.748Z",
+          "lastSeen": "2026-12-06T15:00:08.748Z"
+        },
+        {
           "headline": "New Abacus poll: The Liberals lead the Conservatives by nine points nationally and by 42 points among those most concerned about Trump.",
           "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n3yzszgqtq2t",
           "page": "https://inthelooplive.com/?segment=ca&alert=qz1kztv1&topic=ca-elections",
@@ -741,20 +754,6 @@
           "place": "House of Commons",
           "firstSeen": "2026-12-06T14:01:23.970Z",
           "lastSeen": "2026-12-06T14:01:23.970Z"
-        },
-        {
-          "headline": "New Abacus poll: The top issues facing Canada today: Cost of living: 63% Healthcare: 36% Economy: 36% Housing affordability: 30% Donald Trump: 30% Immigration: 28% Affordability c…",
-          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n3z3is3ej32b",
-          "page": "https://inthelooplive.com/?segment=ca&alert=y8ey8tvq&topic=ca-elections",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Abacus Data"
-          ],
-          "outletCount": 1,
-          "place": "Elections and polls",
-          "firstSeen": "2026-12-06T15:00:08.748Z",
-          "lastSeen": "2026-12-06T15:00:08.748Z"
         }
       ],
       "breaking": [],
