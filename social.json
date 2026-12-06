@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T16:01:51.491Z",
+  "generatedAt": "2026-12-06T16:17:49.479Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 455,
+      "stories": 454,
       "posts": 741,
-      "confirmed": 34,
+      "confirmed": 33,
       "disputed": 1,
-      "newStories": 120,
+      "newStories": 119,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -63,11 +63,11 @@
             "Al Jazeera",
             "Press TV",
             "Middle East Eye",
+            "Mehr News",
             "Anadolu Agency",
-            "Resistance Trench",
-            "WarFront Witness"
+            "Resistance Trench"
           ],
-          "outletCount": 9,
+          "outletCount": 10,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-05T18:40:55.000Z",
           "lastSeen": "2026-12-06T14:44:25.000Z"
@@ -171,14 +171,14 @@
       "breaking": [],
       "hot": [
         {
-          "headline": "Pope Leo XIV expressed solidarity with the displaced Palestinians in Gaza facing further flooding and extreme hardship, calling for an urgent humanitarian response.",
-          "url": "https://t.me/QudsNen/247595",
+          "headline": "Pope renews appeal to end Ukraine war, urges humanitarian response in Gaza",
+          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n3z6pyvbu224",
           "page": "https://inthelooplive.com/story/g1aiow8q/",
           "outlets": 4,
           "names": [
+            "Middle East Monitor",
             "The New Arab",
-            "Al-Monitor",
-            "Middle East Monitor"
+            "Al-Monitor"
           ],
           "place": "Gaza",
           "firstSeen": "2026-12-06T12:46:26.000Z"
@@ -190,11 +190,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 257,
-      "posts": 360,
-      "confirmed": 24,
+      "stories": 267,
+      "posts": 373,
+      "confirmed": 25,
       "disputed": 0,
-      "newStories": 94,
+      "newStories": 96,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -217,23 +217,23 @@
           "lastSeen": "2026-12-06T11:15:10.000Z"
         },
         {
-          "headline": "Over 600,000 Russian troops killed in Ukraine.",
-          "url": "https://www.koreaherald.com/article/10960374",
-          "page": "https://inthelooplive.com/story/xph8midg/",
+          "headline": "MI6 Chief: UK Has No Intention of Inflicting a “Strategic Defeat” on Russia.",
+          "url": "https://militarnyi.com/en/news/mi6-chief-uk-has-no-intention-of-inflicting-a-strategic-defeat-on-russia/?utm_source=rss&utm_medium=rss&utm_campaign=mi6-chief-uk-has-no-intention-of-inflicting-a-strategic-defeat-on-russia",
+          "page": "https://inthelooplive.com/story/npvjnbgd/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Militarnyi",
             "The Korea Herald",
             "Guardian",
             "Kyiv Post",
             "Japan Today",
-            "Washington Post",
-            "Ukrainska Pravda"
+            "Washington Post"
           ],
-          "outletCount": 6,
+          "outletCount": 7,
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-05T17:31:00.000Z",
-          "lastSeen": "2026-12-06T09:09:11.797Z"
+          "lastSeen": "2026-12-06T15:50:41.000Z"
         },
         {
           "headline": "Zelenskyy confirms US has not invited him to G20 summit",
@@ -287,6 +287,22 @@
           "lastSeen": "2026-12-06T09:14:47.000Z"
         },
         {
+          "headline": "Poland intercepts Russian Il-20 reconnaissance plane over Baltic Sea",
+          "url": "https://bsky.app/profile/euronews.com/post/3n3z4m4w65v2s",
+          "page": "https://inthelooplive.com/story/tsny4zx6/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Euronews",
+            "Ukrainska Pravda",
+            "OSINT Live"
+          ],
+          "outletCount": 3,
+          "place": "Poland",
+          "firstSeen": "2026-12-06T15:09:00.000Z",
+          "lastSeen": "2026-12-06T15:48:45.000Z"
+        },
+        {
           "headline": "France said it would grant Russians half as many holiday visas in 2027 as in 2025.",
           "url": "https://bsky.app/profile/euromaidanpress.bsky.social/post/3n3yl6gsmvw2b",
           "page": "https://inthelooplive.com/?alert=rt3ahfcj&topic=baltic",
@@ -317,22 +333,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-05T17:45:00.000Z",
           "lastSeen": "2026-12-06T07:40:02.000Z"
-        },
-        {
-          "headline": "Pete Hegseth cited Ukraine twice while urging Congress to pass Donald Trump's $1.5 trillion defense budget, warning delays jeopardize Kyiv's leverage in peace talks and air defens…",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n3yw24rikk2p",
-          "page": "https://inthelooplive.com/story/rzu2222k/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "Ukrainska Pravda",
-            "OSINT Live"
-          ],
-          "outletCount": 3,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-06T03:38:00.000Z",
-          "lastSeen": "2026-12-06T13:22:27.946Z"
         }
       ],
       "breaking": [],
@@ -477,10 +477,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 181,
-      "posts": 238,
-      "confirmed": 17,
+      "posts": 241,
+      "confirmed": 19,
       "disputed": 0,
-      "newStories": 77,
+      "newStories": 78,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -512,8 +512,8 @@
             "Fox News",
             "Washington Post",
             "New York Times",
-            "Wall Street Journal",
             "The Economist",
+            "Wall Street Journal",
             "CBS News"
           ],
           "outletCount": 6,
@@ -582,9 +582,9 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "New York Times",
-            "USA Today",
             "Guardian",
-            "Bloomberg"
+            "Bloomberg",
+            "USA Today"
           ],
           "outletCount": 4,
           "place": "Rulings on the administration",
@@ -592,14 +592,14 @@
           "lastSeen": "2026-12-06T00:00:34.000Z"
         },
         {
-          "headline": "Protesters Call for Change After Latest ICE Shooting in Texas",
-          "url": "https://bsky.app/profile/nytimes.com/post/3n3xi3lzuvg2i",
-          "page": "https://inthelooplive.com/?segment=us&alert=twnegeru&topic=immigration",
+          "headline": "Man shot by ICE officer in critical condition as protests spread across Texas.",
+          "url": "https://t.me/presstv/217713",
+          "page": "https://inthelooplive.com/story/ubj43hu5/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "New York Times",
             "Press TV",
+            "New York Times",
             "Associated Press"
           ],
           "outletCount": 3,
@@ -632,11 +632,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 42,
-      "posts": 49,
+      "stories": 43,
+      "posts": 50,
       "confirmed": 4,
       "disputed": 0,
-      "newStories": 18,
+      "newStories": 20,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
