@@ -223,6 +223,15 @@ const MORE = [
       { type: 'arc', from: [51.5, 25.3], to: [51.39, 35.3], side: 'n', icon: 'jet', t: 1.6, d: 2.4, bend: .12 },
       { type: 'mark', icon: 'talks', at: [51.39, 35.69], t: 4, label: 'Tehran', sub: 'Qatari mediators visit', lp: 'r' },
     ] },
+  { o: 195, day: 280, date: '4 Dec 2026', eye: 'Day 280', title: 'A US F-16 goes down at Hormuz',
+    text: 'A US Air Force F-16 goes down near the Strait of Hormuz and its pilot ejects near the coast of Oman. A drone boat picks the pilot up within the hour. The US is looking into whether its own side shot the jet down.',
+    chips: [['claim', 'Iran says', 'The jet was hit by mistake by another US F-16.'], ['claim', 'US says', '"The exact cause of the incident is under investigation."']],
+    src: 'CBS News; AP via PBS; Al Jazeera; Military Times.',
+    cam: [53.5, 23, 60.5, 28], dur: 8, acts: [
+      ...blockade(0, undefined, true), ...parked(0),
+      { type: 'mark', icon: 'jet', at: [56.75, 25.85], t: 1.2, side: A, label: 'F-16 goes down', sub: 'pilot ejects', tag: 'position approximate', lp: 'r', big: true },
+      { type: 'note', at: [57.6, 24.4], t: 2.6, label: 'Oman', lp: 'b' },
+    ] },
 ];
 const ALL = [...SCENES, ...MORE].sort((a, b) => a.o - b.o);
 const CHAPTERS = [['The start', 60], ['Five weeks', 110], ['Ceasefire', 140], ['The deal', 160], ['Since July', 999]];
@@ -414,7 +423,16 @@ function ukraine() {
         ...held('now'),
         { type: 'arc', from: [37.2, 46.9], to: [35.52, 47.72], side: R, icon: 'missile', t: 1.4, d: 1.6, bend: .2, hit: { label: 'Komyshuvakha', sub: 'a school is hit', tag: 'position approximate', big: true, lp: 't' } },
       ] },
-    { o: 200, ch: 4, key: true, last: true, day: dn('2026-12-04'), date: '4 Dec 2026', eye: 'Day ' + dn('2026-12-04').toLocaleString('en'), title: 'There is no ceasefire',
+    { o: 190, ch: 4, day: dn('2026-12-06'), date: '6 Dec 2026', eye: 'Day ' + dn('2026-12-06').toLocaleString('en'), title: 'Ukraine says it has won back 875 sq km',
+      text: "On Ukraine's Armed Forces Day, President Zelensky says his troops have taken back 875 square kilometres and 37 villages this year, in the Donetsk, Dnipropetrovsk and Zaporizhzhia regions.",
+      chips: [['claim', 'Ukraine says', '875 sq km and 37 settlements retaken in 2026.'], ['note', 'Note', 'ISW, which tracks the front, counted Russia\'s net gain in November at about 20 sq km.']],
+      src: 'UNN; Kyiv Post; ISW, 1 Dec 2026.', cam: EAST, dur: 8, acts: [
+        ...held('now'),
+        { type: 'push', from: [35.6, 47.75], to: [36.2, 47.55], side: U, icon: 'troops', t: 1.4, d: 1.8, bend: .05 },
+        { type: 'push', from: [36.5, 48.1], to: [36.95, 47.85], side: U, icon: 'troops', t: 1.8, d: 1.8, bend: -.05 },
+        { type: 'note', at: [36.3, 47.95], t: 3, label: '875 sq km retaken', sub: 'Ukraine says', tag: 'arrows illustrative', lp: 'b', big: true },
+      ] },
+    { o: 200, ch: 4, key: true, last: true, day: dn('2026-12-06'), date: '6 Dec 2026', eye: 'Day ' + dn('2026-12-06').toLocaleString('en'), title: 'There is no ceasefire',
       text: 'Russia holds about a fifth of Ukraine and in all of 2025 gained less than 1% more. More civilians have been killed in 2026 than in all of 2025, and since October Russia has stepped up strikes on the power grid.',
       nums: [['About 20%', 'of Ukraine held by Russia'], ['~18,000', 'civilians killed since 2022 (UN minimum)'], ['~1.5 million', 'Russian soldiers killed or wounded (UK estimate)'], ['96,821', 'Ukrainian soldiers confirmed killed by name']],
       chips: [['note', 'Note', 'Counts of land held range from 19% (DeepState) to 20% (Al Jazeera).']],
@@ -427,7 +445,7 @@ function ukraine() {
       ] },
   ];
   return {
-    ALL, LAST_DAY: dn('2026-12-04'), CHAPTERS: [['Before'], ['Invasion'], ['Fight back'], ['The grind'], ['Talks']],
+    ALL, LAST_DAY: dn('2026-12-06'), CHAPTERS: [['Before'], ['Invasion'], ['Fight back'], ['The grind'], ['Talks']],
     scars: false, phoneNote: 'Shaded land is drawn roughly; routes are illustrative.', focus: ['Ukraine', 'Crimea'], carve: [{ from: 'Russia', point: [34.1, 44.95], name: 'Crimea' }],
     labels: [['UKRAINE', [31.5, 49.1], 1], ['RUSSIA', [40.5, 53.3]], ['BELARUS', [28, 53.2]], ['POLAND', [20.5, 51.8]], ['ROMANIA', [25, 45.9]], ['MOLDOVA', [28.6, 47.2]], ['TURKEY', [33, 43.4]], ['BLACK SEA', [33.5, 44.0]], ['HUNGARY', [19.8, 47.1]]],
     legend: ['Ukraine', 'Russia', 'Shaded: land Russia holds, drawn roughly. Routes are illustrative.'], crumb: "Timelines · Russia's war on Ukraine", dayZero: 'Before', cta: '/?view=eastern-europe',
@@ -580,11 +598,26 @@ function levant() {
         held(YELLOW), town(NUSEIRAT, 'Nuseirat', { lp: 'l' }), town([34.405, 31.435], 'Bureij', { lp: 'b' }),
         { type: 'push', from: [34.47, 31.455], to: [34.405, 31.452], side: I, icon: 'tank', t: 1.6, d: 2.2, bend: .05 },
       ] },
-    { o: 200, ch: 4, key: true, last: true, day: dn('2026-12-04'), date: '4 Dec 2026', eye: dayOf('2026-12-04'), title: 'Two ceasefires, both fragile',
-      text: "In Gaza people are still killed most weeks and aid is limited. In Lebanon Israeli air strikes continue and Israeli troops still hold parts of the south. The UN peacekeeping force's mandate there ends on 31 December.",
+    { o: 185, ch: 4, day: dn('2026-12-01'), date: '1 to 6 Dec 2026', eye: dayOf('2026-12-01') + ' onward', title: 'Hezbollah supporters take to the streets',
+      text: "After the government sends 13 people accused of smuggling explosives for Hezbollah to Lebanon's highest security court, the group's supporters block roads across Beirut for days. More than 80 soldiers and police are hurt. President Aoun calls for calm.",
+      chips: [['claim', 'Hezbollah says', 'Naim Qassem calls the protests "the beginning of popular anger".']],
+      src: 'Al Jazeera; The National.', cam: [35.2, 33.6, 35.85, 34.1], dur: 8, acts: [
+        held(ZONE_JUL),
+        town(BEIRUT, 'Beirut', { sub: 'roads blocked for days', lp: 'r', big: true }),
+        { type: 'note', at: [35.49, 33.84], t: 1.6, label: 'Old airport road', sub: 'clashes with the army', tag: 'position approximate', lp: 'l' },
+      ] },
+    { o: 190, ch: 4, key: true, day: dn('2026-12-06'), date: '6 Dec 2026', eye: dayOf('2026-12-06'), title: "The head of Hamas's armed wing is killed",
+      text: "An overnight Israeli strike on a home in Gaza City kills Nafez Sabih, whom Israel calls the head of Hamas's military wing. A Gaza hospital says at least four people died. Israel says he was rebuilding Hamas's forces in breach of the ceasefire.",
+      chips: [['claim', 'Israel says', 'He is "the fifth head of Hamas\'s military wing to be killed" since October 2023.'], ['note', 'Hamas', 'No statement yet; sources close to Hamas told AFP he was killed.']],
+      src: 'Al Jazeera; Euronews (with AFP).', cam: GAZA, dur: 8, acts: [
+        held(YELLOW),
+        { type: 'arc', from: [34.62, 31.62], to: GAZA_CITY, side: I, icon: 'jet', t: 1.2, d: 1.6, bend: -.2, hit: { label: 'Gaza City', sub: 'strike on a home', lp: 'l', big: true } },
+      ] },
+    { o: 200, ch: 4, key: true, last: true, day: dn('2026-12-06'), date: '6 Dec 2026', eye: dayOf('2026-12-06'), title: 'Two ceasefires, both fragile',
+      text: "In Gaza people are still killed most weeks and aid is limited. In Lebanon Israeli air strikes continue, Israeli troops still hold parts of the south, and Hezbollah's supporters are protesting against the government. The UN peacekeeping force's mandate there ends on 31 December.",
       nums: [['74,695', 'Palestinians killed in Gaza (Gaza Health Ministry)'], ['1,806', 'Israelis killed (Israeli figures)'], ['4,390', 'killed in Lebanon, civilians and fighters not separated (Lebanese Health Ministry)'], ['1 million+', 'people displaced in Lebanon']],
-      chips: [['note', 'Note', 'How much of Gaza Israel holds: sources say from about 60% to about two-thirds.']],
-      src: NOTES + ', each figure with its own source and date there; NBC News.', cam: ALL_CAM, camPhone: [34.0, 31.0, 36.2, 34.1], dur: 10, acts: [
+      chips: [['note', 'Note', 'How much of Gaza Israel holds: sources say from about 60% to about two-thirds; Israel\'s defence minister said "nearly 70%" on 6 Dec.']],
+      src: NOTES + ', each figure with its own source and date there; NBC News; Euronews.', cam: ALL_CAM, camPhone: [34.0, 31.0, 36.2, 34.1], dur: 10, acts: [
         held(YELLOW), held(ZONE_JUL),
         { type: 'note', at: [34.3, 31.42], t: 1.2, label: 'Gaza', sub: 'ceasefire since Oct 2025', lp: 'l', big: true },
         { type: 'note', at: [35.4, 33.2], t: 2, label: 'Southern Lebanon', sub: 'truce since Apr 2026', lp: 'l', big: true },
@@ -592,7 +625,7 @@ function levant() {
       ] },
   ];
   return {
-    ALL, LAST_DAY: dn('2026-12-04'), CHAPTERS: [['7 October'], ['Gaza'], ['Lebanon'], ['Ceasefires'], ['2026']],
+    ALL, LAST_DAY: dn('2026-12-06'), CHAPTERS: [['7 October'], ['Gaza'], ['Lebanon'], ['Ceasefires'], ['2026']],
     scars: false, soft: .2, phoneNote: 'Shaded land is drawn roughly; routes are illustrative.', focus: [], tint: ['Palestine', 'Lebanon'], clip: ['Palestine', 'Lebanon'],
     labels: [['ISRAEL', [34.95, 30.95]], ['LEBANON', [35.9, 34.0]], ['SYRIA', [36.45, 33.3]], ['JORDAN', [36.2, 31.3]], ['EGYPT', [33.95, 30.75]], ['WEST BANK', [35.27, 32.1]], ['GAZA', [34.2, 31.56]], ['MEDITERRANEAN SEA', [34.3, 32.9]]],
     legend: ['Hamas and Hezbollah', 'Israel', 'Shaded: land Israel holds, drawn roughly. Routes are illustrative.'], crumb: 'Timelines · Israel, Gaza and Lebanon', dayZero: 'Before', cta: '/?view=middle-east',
