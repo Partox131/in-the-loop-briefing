@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T16:01:13.248Z",
+  "generatedAt": "2026-12-06T16:01:51.491Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,8 +8,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 456,
-      "posts": 742,
+      "stories": 455,
+      "posts": 741,
       "confirmed": 34,
       "disputed": 1,
       "newStories": 120,
