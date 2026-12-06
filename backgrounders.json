@@ -43,7 +43,8 @@
             { "date": "2026-04-08", "text": "A two-week ceasefire starts. Talks in Islamabad fail days later and the US blockades Iranian ports." },
             { "date": "2026-06-17", "text": "The Islamabad Memorandum lifts both sides' blockades." },
             { "date": "2026-07-07", "text": "After attacks on ships in Hormuz, Trump says the truce is over. The US blockade returns on 14 July." },
-            { "date": "2026-11-17", "text": "US jets strike an Iranian missile site on Qeshm Island; Iranian drones keep hitting Bahrain and Kuwait." }
+            { "date": "2026-11-17", "text": "US jets strike an Iranian missile site on Qeshm Island; Iranian drones keep hitting Bahrain and Kuwait." },
+            { "date": "2026-12-04", "text": "A US F-16 goes down near the Strait of Hormuz; the pilot is rescued by a drone boat. The US is investigating possible friendly fire; Iran says another US F-16 hit it by mistake." }
           ],
           "now": "There is no ceasefire. Fighting is at a lower level than in the spring, but ships in and around Hormuz are still being hit (about 31 attacks in October, the most of the war, per UKMTO) and only a trickle of tankers gets through, which keeps oil prices high. Qatari mediators visited Tehran on 20 November.",
           "places": ["iran-war", "hormuz", "iraq", "red-sea"]
@@ -79,9 +80,11 @@
             { "date": "2026-03-16", "text": "Israeli ground operations in southern Lebanon begin." },
             { "date": "2026-04-16", "text": "A 10-day Israel–Lebanon ceasefire starts and is later extended." },
             { "date": "2026-07-20", "text": "Israel hands parts of its buffer zone to the Lebanese army." },
-            { "date": "2026-11-18", "text": "Israel's first ground operation beyond the Yellow Line since the Gaza ceasefire; Hamas calls it a flagrant violation." }
+            { "date": "2026-11-18", "text": "Israel's first ground operation beyond the Yellow Line since the Gaza ceasefire; Hamas calls it a flagrant violation." },
+            { "date": "2026-12-01", "text": "Hezbollah supporters start days of road blockades in Beirut after the government sends an explosives-smuggling case to its top security court; more than 80 soldiers and police are hurt." },
+            { "date": "2026-12-06", "text": "Israel says it killed Nafez Sabih, head of Hamas's military wing, in a strike on Gaza City." }
           ],
-          "now": "In Gaza the ceasefire is fragile. People are still killed most weeks, aid is limited (about 1,000 trucks a week in mid-November), and Israel's 18 November raid beyond the Yellow Line raised fears the deal could collapse. In Lebanon a temporary ceasefire holds on paper, but Israeli air strikes continue and Israeli troops still hold parts of the south. The UN peacekeeping force's mandate there ends on 31 December 2026.",
+          "now": "In Gaza the ceasefire is fragile. People are still killed most weeks, aid is limited (about 1,000 trucks a week in mid-November), Israel's 18 November raid beyond the Yellow Line raised fears the deal could collapse, and on 6 December Israel said it had killed the head of Hamas's military wing. In Lebanon a temporary ceasefire holds on paper, but Israeli air strikes continue and Israeli troops still hold parts of the south; since 1 December Hezbollah supporters have blocked roads in Beirut in protest at the government. The UN peacekeeping force's mandate there ends on 31 December 2026.",
           "places": ["gaza", "west-bank", "lebanon", "syria"]
         }
       ]
@@ -126,7 +129,8 @@
             { "date": "2022-03-29", "text": "Peace talks in Istanbul; they break down within weeks." },
             { "date": "2022-09-30", "text": "Russia claims to annex Donetsk, Luhansk, Zaporizhzhia and Kherson." },
             { "date": "2025", "text": "Renewed US-led negotiations; no deal." },
-            { "date": "2026-11-02", "text": "A strike on a school in Komyshuvakha kills 72, per Ukrainian authorities, one of the deadliest attacks on civilians of the war." }
+            { "date": "2026-11-02", "text": "A strike on a school in Komyshuvakha kills 72, per Ukrainian authorities, one of the deadliest attacks on civilians of the war." },
+            { "date": "2026-12-06", "text": "Zelensky says Ukraine has taken back 875 sq km and 37 settlements in 2026; ISW counted Russia's net gain in November at about 20 sq km." }
           ],
           "now": "There is no ceasefire. The UN says civilian deaths in 2026 already exceed all of 2025, and Russia stepped up strikes on Ukraine's power grid in October as winter approaches.",
           "places": ["ukraine-front", "ukraine-cities", "black-sea", "russia-strikes"]

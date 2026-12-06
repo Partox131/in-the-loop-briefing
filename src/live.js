@@ -6,13 +6,13 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=6de05109b6';
-import { KEEP_PER_VOICE } from './snapshot.js?v=6de05109b6';
-import { rankPosts } from './rank.js?v=6de05109b6';
-import { buildStorylines } from './storylines.js?v=6de05109b6';
-import { byDid, voicesFor } from './voices.js?v=6de05109b6';
-import { servedSegment, viewOf, windowKey } from './views.js?v=6de05109b6';
-import { conflictOfNode, roleOf } from './credibility.js?v=6de05109b6';
+import { buildBrief } from './brief.js?v=d90a60f4c6';
+import { KEEP_PER_VOICE } from './snapshot.js?v=d90a60f4c6';
+import { rankPosts } from './rank.js?v=d90a60f4c6';
+import { buildStorylines } from './storylines.js?v=d90a60f4c6';
+import { byDid, voicesFor } from './voices.js?v=d90a60f4c6';
+import { servedSegment, viewOf, windowKey } from './views.js?v=d90a60f4c6';
+import { conflictOfNode, roleOf } from './credibility.js?v=d90a60f4c6';
 
 const HOUR = 3_600_000;
 
@@ -182,7 +182,7 @@ function storyCard(s) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=6de05109b6').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=d90a60f4c6').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -851,9 +851,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=6de05109b6').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=6de05109b6').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=6de05109b6').Voice[]} o.voices
+ * @param {import('./bsky.js?v=d90a60f4c6').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=d90a60f4c6').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=d90a60f4c6').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null }) {

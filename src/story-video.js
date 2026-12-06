@@ -19,9 +19,11 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=6de05109b6';
-import { storyKey, storyMapUrl } from './story-links.js?v=6de05109b6';
-import { tagUrl } from './utm.js?v=6de05109b6';
+import { lengthFor, LIMITS } from './social-publish.js?v=d90a60f4c6';
+import { storyKey, storyMapUrl } from './story-links.js?v=d90a60f4c6';
+import { tagUrl } from './utm.js?v=d90a60f4c6';
+import { wordsOf } from './similar.js?v=d90a60f4c6';
+import { rank } from './post-score.js?v=d90a60f4c6';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -117,6 +119,43 @@ function claimPair(s) {
   return witness ? { claim, witness } : null;
 }
 const outlets = (s) => (s.sources || []).length;
+
+// ---------- not the same story twice ----------
+
+/**
+ * How long a video keeps its story off the story videos (6 Dec 2026: the F-16 near Hormuz
+ * went out as an approved video on 5 Dec, then as a Claim → Confirmed video 14 hours later
+ * from another storyline about the same crash).
+ */
+export const COVER_HOURS = 48;
+/** Words too common in our news to tell two stories apart. */
+const COMMON = new Set(wordsOf(
+  'Iran Israel Gaza Lebanon Russia Ukraine China Taiwan America United States Hamas Hezbollah Houthis ' +
+  'war attack attacks strike strikes military army forces official officials government claim claims confirmed ' +
+  'side sides minister president Trump Putin Netanyahu Zelensky talks deal killed security region regional crisis'));
+/** A text's distinctive words (names, places, things), for matching it against earlier videos. */
+export function distinctWords(text) {
+  return new Set(wordsOf(text).filter((w) => !COMMON.has(w)));
+}
+/** The words that say what a storyline's video would be about: its headline and the moments it would read out. */
+function storyWords(st) {
+  const moments = (st.events || []).filter((e) => ['first', 'claim', 'witness'].includes(e.kind) && e.text && !fromTelegram(e)).map((e) => e.text);
+  return distinctWords([st.headline, ...moments].join('. '));
+}
+/**
+ * Is this storyline about something an earlier video already covered? `covered` holds the
+ * texts of videos posted in the last COVER_HOURS (title, caption): three distinctive words
+ * in common ("F-16", "Hormuz", "pilot") means the same story.
+ */
+export function alreadyCovered(st, covered = [], min = 3) {
+  if (!covered.length) return false;
+  const mine = storyWords(st);
+  return covered.some((text) => {
+    let n = 0;
+    for (const w of distinctWords(text)) if (mine.has(w) && ++n >= min) return true;
+    return false;
+  });
+}
 const geo = (s) => !['us-politics', 'ca-politics'].includes(s.region);
 
 // ---------- which videos to make ----------
@@ -127,28 +166,38 @@ const geo = (s) => !['us-politics', 'ca-politics'].includes(s.region);
  * @param {object[]} past        story videos already made or tried: {storyId, format, status, createdAt (ms)}
  * @param {object}   settings    cleanStorySettings() output
  * @param {number}   now         ms
- * @returns {{format, story, since?}|null}
+ * @param {string[]} covered     texts (title, caption) of every video posted in the last COVER_HOURS: Claim → Confirmed
+ *                               and Who said it first skip a story one of them already told (`alreadyCovered`)
+ * @param {object}   balance     the post score (src/post-score.js; Amir, 6 Dec 2026), from Studio:
+ *                               { on, threshold, strength, hot: Map(storyKey → {kind, outlets, lastAt}) of stories
+ *                               Breaking or Hot in the last 12 hours, fair, posted }. With it on, only those stories
+ *                               get a video, and the best post score of at least the threshold wins; without it
+ *                               (or off), the first format in PRIORITY order wins, as before.
+ * @returns {{format, story, since?, score?}|null}
  */
-export function pickStoryVideo(storylines, past, settings, now) {
+export function pickStoryVideo(storylines, past, settings, now, covered = [], balance = null) {
   const s = cleanStorySettings(settings);
   if (!s.on) return null;
   const counted = past.filter((p) => !['failed', 'cancelled', 'dropped'].includes(p.status) && now - p.createdAt < 24 * HOUR);
   if (counted.length >= s.maxPerDay) return null;
   if (counted.length && now - Math.max(...counted.map((p) => p.createdAt)) < s.gapMinutes * MIN) return null;
   const done = new Set(past.map((p) => `${p.format}|${p.storyId}`));
+  // one Claim → Confirmed or Who said it first per story: never both formats on the same story
+  const told = new Set(past.filter((p) => p.format !== 'update' && !['failed', 'cancelled', 'dropped'].includes(p.status) && now - p.createdAt < COVER_HOURS * HOUR).map((p) => p.storyId));
   const out = [];
   for (const st of storylines || []) {
     if (!st?.id || !st.headline) continue;
     if (fromTelegram({ url: st.url })) continue; // its headline is a Telegram post's words
     const firstEv = ev(st, 'first')[0];
+    const fresh = !told.has(st.id) && !alreadyCovered(st, covered);
     // Claim → Confirmed: confirmed in the last 6 hours, at least 30 minutes after a claim of something that happened, 4+ outlets.
-    if (s.claim && !done.has(`claim|${st.id}`) && st.status === 'corroborated' && outlets(st) >= s.claimOutlets) {
+    if (s.claim && fresh && !done.has(`claim|${st.id}`) && st.status === 'corroborated' && outlets(st) >= s.claimOutlets) {
       const pair = claimPair(st);
       const confirmedAt = ev(st, 'status').filter((e) => e.to === 'corroborated').map((e) => Date.parse(e.at)).pop();
       if (pair && confirmedAt && now - confirmedAt <= 6 * HOUR && Date.parse(pair.witness.at) - Date.parse(pair.claim.at) >= 30 * MIN) out.push({ format: 'claim', story: st, at: confirmedAt });
     }
     // Who said it first: many outlets within 12 hours of the first report, which was not a side's claim.
-    if (s.first && !done.has(`first|${st.id}`) && st.status === 'corroborated' && outlets(st) >= s.minOutlets && firstEv
+    if (s.first && fresh && !done.has(`first|${st.id}`) && st.status === 'corroborated' && outlets(st) >= s.minOutlets && firstEv
       && !fromTelegram(firstEv) && firstEv.text && now - Date.parse(firstEv.at) <= 12 * HOUR
       && !ev(st, 'claim').some((c) => c.at === firstEv.at && c.by === firstEv.by)) out.push({ format: 'first', story: st, at: Date.parse(st.lastSeen || firstEv.at) });
     // Update: a story we made a video about 6 to 48 hours ago that has changed since.
@@ -158,6 +207,15 @@ export function pickStoryVideo(storylines, past, settings, now) {
       const change = changeSince(st, since);
       if (change) out.push({ format: 'update', story: st, at: Date.parse(change.at), since });
     }
+  }
+  if (balance?.on) {
+    const cands = out.flatMap((p) => {
+      const h = balance.hot?.get(storyKey(p.story.id));
+      return h ? [{ p, kind: h.kind, outlets: h.outlets, status: p.story.status, at: h.lastAt, area: p.story.region, format: p.format }] : [];
+    });
+    const videos = past.filter((p) => !['failed', 'cancelled', 'dropped'].includes(p.status)).map((p) => ({ format: p.format, at: p.createdAt }));
+    const { best } = rank(cands, { fair: balance.fair || {}, posted: balance.posted || [], videos, strength: balance.strength }, now, balance.threshold);
+    return best ? { ...best.c.p, score: best.s } : null;
   }
   out.sort((a, b) => PRIORITY[a.format] - PRIORITY[b.format] || b.at - a.at);
   return out[0] || null;
@@ -270,7 +328,7 @@ export function storyVideoSpec(pick, { topic = null, now = Date.now() } = {}) {
   const link = storyMapUrl(st);
   const id = `${pick.format}-${storyKey(st.id)}-${new Date(now).toISOString().slice(0, 10).replace(/-/g, '')}`;
   const series = FORMATS[pick.format];
-  return { id, format: pick.format, series, storyId: st.id, headline: head, slug, nomap, segs, link, captions: captionsOf({ series, hook, head, link }) };
+  return { id, format: pick.format, series, storyId: st.id, region: st.region || null, headline: head, slug, nomap, segs, link, captions: captionsOf({ series, hook, head, link }) };
 }
 
 /** Cut `s` at a word so it fits in `room` units of `channel`'s count. */

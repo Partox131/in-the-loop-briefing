@@ -15,9 +15,10 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=6de05109b6';
-import { tagUrl } from './utm.js?v=6de05109b6';
-import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=6de05109b6';
+import { lengthFor, LIMITS } from './social-publish.js?v=d90a60f4c6';
+import { tagUrl } from './utm.js?v=d90a60f4c6';
+import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=d90a60f4c6';
+import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=d90a60f4c6';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -48,6 +49,9 @@ export const DEFAULT_SETTINGS = {
   video: { instagram: true, tiktok: true, youtube: true },
   // Story videos made from the news and posted on their own (src/story-video.js; Amir, 5 Dec 2026).
   story: STORY_DEFAULTS,
+  // Which Hot card or story video goes next: a score for how big the story is, balanced across regions and
+  // video types (src/post-score.js; Amir, 6 Dec 2026). Breaking never waits for it.
+  balance: BALANCE_DEFAULTS,
   v: 2,                    // settings version: files without it predate Instagram Stories being on
 };
 
@@ -73,6 +77,7 @@ export function cleanSettings(o = {}) {
     channels: Object.fromEntries(ALERT_CHANNELS.map((ch) => [ch, ch === 'igstory' && !(o.v >= 2) ? true : bool(c[ch], d.channels[ch])])),
     video: Object.fromEntries(VIDEO_CHANNELS.map((ch) => [ch, bool(v[ch], d.video[ch])])),
     story: cleanStorySettings(o.story),
+    balance: cleanBalance(o.balance),
     v: 2,
   };
 }
@@ -155,13 +160,18 @@ export function composeAlert(item, channel) {
  * @param {object[]} queued   alerts already queued in the last 24 hours: {key, kind, status, createdAt (ms)}
  * @param {object}   settings cleanSettings() output
  * @param {number}   now      ms
- * Breaking is never capped and never counts toward a cap (Amir, 3 Dec 2026):
- * the daily limits are for Hot only.
- * @returns {{post: object[], capped: object[]}} stories to post, and hot ones held back by a daily cap
+ * @param {object}   ctx      for the balance (src/post-score.js): { posted: [{area, at}] our automatic posts
+ *                            (cards and videos) of the last 24 hours, videos: [{format, at}], status(story) → its
+ *                            storyline's status }
+ * Breaking is never capped, never counts toward a cap and never waits (Amir, 3 Dec 2026):
+ * the daily limits are for Hot only. With the balance on, one Hot story at a time goes out:
+ * the best post score of at least the threshold; the rest wait for the next slot.
+ * @returns {{post: object[], capped: object[], scored: {key, score, ...}[]}} stories to post, hot ones held
+ *   back by a daily cap, and every Hot story scored this round (for Studio)
  */
-export function pickAlerts(stories, queued, settings, now) {
+export function pickAlerts(stories, queued, settings, now, ctx = {}) {
   const s = cleanSettings(settings);
-  const out = { post: [], capped: [] };
+  const out = { post: [], capped: [], scored: [] };
   if (!s.autopost) return out;
   const seen = new Set(queued.map((q) => q.key));
   const counted = queued.filter((q) => ['held', 'sending', 'sent'].includes(q.status) && now - q.createdAt < 24 * HOUR);
@@ -170,9 +180,22 @@ export function pickAlerts(stories, queued, settings, now) {
   const fresh = stories
     .filter((x) => !seen.has(x.key) && isCurrent(x, now) && now - x.firstAt <= s.maxAgeMinutes * MIN && s[kindOf(x)]?.post)
     .sort((a, b) => Number(kindOf(a) === 'hot') - Number(kindOf(b) === 'hot') || a.firstAt - b.firstAt);
+  const capHot = Math.min(s.maxPerDay, s.hot.maxPerDay);
+  if (s.balance.on) {
+    for (const x of fresh.filter((y) => kindOf(y) === 'breaking')) { out.post.push(x); last = now; }
+    const hots = fresh.filter((y) => kindOf(y) === 'hot');
+    if (!hots.length) return out;
+    if (hot >= capHot) { out.capped.push(...hots); return out; }
+    const posted = [...(ctx.posted || []), ...out.post.map((x) => ({ area: x.item?.area, at: now }))];
+    const { best, scored } = rank(hots.map((x) => ({ x, kind: 'hot', outlets: x.item?.outlets, status: ctx.status?.(x) ?? 'corroborated', at: x.firstAt, area: x.item?.area })),
+      { fair: fairShares(stories.map((y) => ({ area: y.item?.area, firstAt: y.firstAt })), now), posted, strength: s.balance.strength }, now, s.balance.threshold);
+    out.scored = scored.map(({ c, s: sc }) => ({ key: c.x.key, area: c.area, ...sc }));
+    if (best && now - last >= s.gapMinutes * MIN) out.post.push(best.c.x); // else: wait for the gap, or for a better story
+    return out;
+  }
   for (const x of fresh) {
     const isHot = kindOf(x) === 'hot';
-    if (isHot && hot >= Math.min(s.maxPerDay, s.hot.maxPerDay)) { out.capped.push(x); continue; }
+    if (isHot && hot >= capHot) { out.capped.push(x); continue; }
     if (isHot && now - last < s.gapMinutes * MIN) continue; // try again next round
     out.post.push(x);
     if (isHot) hot++; last = now;
