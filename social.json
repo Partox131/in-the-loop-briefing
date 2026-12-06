@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T16:48:40.992Z",
+  "generatedAt": "2026-12-06T17:04:05.970Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 454,
-      "posts": 733,
+      "stories": 460,
+      "posts": 744,
       "confirmed": 35,
       "disputed": 1,
-      "newStories": 119,
+      "newStories": 122,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -29,14 +29,14 @@
             "South China Morning Post",
             "Quds News Network"
           ],
-          "outletCount": 13,
+          "outletCount": 16,
           "place": "Gaza",
           "firstSeen": "2026-12-06T06:15:29.000Z",
           "lastSeen": "2026-12-06T15:32:05.000Z"
         },
         {
-          "headline": "Lebanese president warns against undermining state authority amid pro-Hezbollah protests",
-          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n3yxfow5zk24",
+          "headline": "Lebanese President Joseph Aoun warned on Sunday against undermining state authority amid protests by Hezbollah supporters in the country.",
+          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n3z53curf222",
           "page": "https://inthelooplive.com/story/shyjhblj/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
@@ -188,9 +188,9 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 277,
-      "posts": 387,
-      "confirmed": 26,
+      "stories": 279,
+      "posts": 388,
+      "confirmed": 25,
       "disputed": 0,
       "newStories": 98,
       "busiestPlace": "Ukraine–Russia war",
@@ -344,7 +344,7 @@
       "posts": 20,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 3,
+      "newStories": 2,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -474,32 +474,13 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 183,
-      "posts": 246,
-      "confirmed": 19,
+      "stories": 182,
+      "posts": 249,
+      "confirmed": 23,
       "disputed": 0,
-      "newStories": 80,
+      "newStories": 74,
       "busiestPlace": "Congress",
       "top": [
-        {
-          "headline": "SNL lampoons Jensen Huang’s testimony with help from some old friends",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3zajlevq32e",
-          "page": "https://inthelooplive.com/?segment=us&alert=k7mtkcqu&topic=oversight",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Washington Post",
-            "Fox News",
-            "The Economist",
-            "New York Times",
-            "Wall Street Journal",
-            "CBS News"
-          ],
-          "outletCount": 6,
-          "place": "Hearings and investigations",
-          "firstSeen": "2026-12-05T17:00:20.566Z",
-          "lastSeen": "2026-12-06T16:30:03.981Z"
-        },
         {
           "headline": "U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad.",
           "url": "https://www.japantimes.co.jp/news/2026/12/06/world/crime-legal/us-executes-fort-hood-shooter-firing-squad/",
@@ -518,6 +499,25 @@
           "place": "Supreme Court",
           "firstSeen": "2026-12-05T18:07:35.000Z",
           "lastSeen": "2026-12-05T22:58:00.000Z"
+        },
+        {
+          "headline": "SNL lampoons Jensen Huang’s testimony with help from some old friends",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n3zajlevq32e",
+          "page": "https://inthelooplive.com/?segment=us&alert=k7mtkcqu&topic=oversight",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "Fox News",
+            "The Economist",
+            "New York Times",
+            "Wall Street Journal",
+            "CBS News"
+          ],
+          "outletCount": 6,
+          "place": "Hearings and investigations",
+          "firstSeen": "2026-12-05T23:00:37.000Z",
+          "lastSeen": "2026-12-06T16:30:03.981Z"
         },
         {
           "headline": "Chuck Schumer will not seek reelection in 2028 after bid to oust him as Senate Democratic leader",
@@ -597,8 +597,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Press TV",
-            "New York Times",
-            "Associated Press"
+            "Associated Press",
+            "New York Times"
           ],
           "outletCount": 3,
           "place": "Immigration enforcement",
@@ -606,20 +606,20 @@
           "lastSeen": "2026-12-06T15:06:27.000Z"
         },
         {
-          "headline": "US Democrats see leverage to restrict Iran war.",
-          "url": "https://www.koreaherald.com/article/10960377",
-          "page": "https://inthelooplive.com/story/rj82g3nu/",
+          "headline": "Senate progressives eye AOC as Schumer successor: ‘She has the right values’.",
+          "url": "https://www.washingtonexaminer.com/news/senate/4824456/senate-progressives-aoc-schumer-successor/",
+          "page": "https://inthelooplive.com/story/10slmhuw/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "The Korea Herald",
-            "Japan Today",
-            "Associated Press"
+            "Washington Examiner",
+            "Politico",
+            "New York Post"
           ],
           "outletCount": 3,
-          "place": "Government funding",
-          "firstSeen": "2026-12-05T20:00:18.000Z",
-          "lastSeen": "2026-12-06T04:12:15.000Z"
+          "place": "Congress",
+          "firstSeen": "2026-12-06T12:43:25.000Z",
+          "lastSeen": "2026-12-06T16:43:17.000Z"
         }
       ],
       "breaking": [],
@@ -636,6 +636,19 @@
           ],
           "place": "Justice Department and FBI",
           "firstSeen": "2026-12-06T14:53:21.000Z"
+        },
+        {
+          "headline": "Senate progressives eye AOC as Schumer successor: ‘She has the right values’.",
+          "url": "https://www.washingtonexaminer.com/news/senate/4824456/senate-progressives-aoc-schumer-successor/",
+          "page": "https://inthelooplive.com/story/10slmhuw/",
+          "outlets": 3,
+          "names": [
+            "Washington Examiner",
+            "Politico",
+            "New York Post"
+          ],
+          "place": "Congress",
+          "firstSeen": "2026-12-06T12:43:25.000Z"
         }
       ]
     },
@@ -646,10 +659,10 @@
       "label": "Canadian politics",
       "stories": 46,
       "posts": 53,
-      "confirmed": 4,
+      "confirmed": 5,
       "disputed": 0,
       "newStories": 23,
-      "busiestPlace": "PM and cabinet",
+      "busiestPlace": "Elections and polls",
       "top": [
         {
           "headline": "Canadian PM Carney to be awarded Charlemagne Prize.",
@@ -740,20 +753,6 @@
           "lastSeen": "2026-12-06T15:00:08.748Z"
         },
         {
-          "headline": "New Abacus poll: The Liberals lead the Conservatives by nine points nationally and by 42 points among those most concerned about Trump.",
-          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n3yzszgqtq2t",
-          "page": "https://inthelooplive.com/?segment=ca&alert=qz1kztv1&topic=ca-elections",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Abacus Data"
-          ],
-          "outletCount": 1,
-          "place": "Elections and polls",
-          "firstSeen": "2026-12-06T14:30:04.502Z",
-          "lastSeen": "2026-12-06T14:30:04.502Z"
-        },
-        {
           "headline": "Canada’s Conservative leader says his future is not on the line.",
           "url": "https://bsky.app/profile/politico.com/post/3n3yyadmfku2p",
           "page": "https://inthelooplive.com/?segment=ca&alert=c6tf3x91&topic=commons",
@@ -766,6 +765,20 @@
           "place": "House of Commons",
           "firstSeen": "2026-12-06T14:01:23.970Z",
           "lastSeen": "2026-12-06T14:01:23.970Z"
+        },
+        {
+          "headline": "New Abacus poll: The Liberals lead the Conservatives by nine points nationally and by 42 points among those most concerned about Trump.",
+          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n3yzszgqtq2t",
+          "page": "https://inthelooplive.com/?segment=ca&alert=qz1kztv1&topic=ca-elections",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Abacus Data"
+          ],
+          "outletCount": 1,
+          "place": "Elections and polls",
+          "firstSeen": "2026-12-06T14:30:04.502Z",
+          "lastSeen": "2026-12-06T14:30:04.502Z"
         }
       ],
       "breaking": [],
