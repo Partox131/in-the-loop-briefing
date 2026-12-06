@@ -122,16 +122,32 @@ export function agoText(at, now) {
 const plural = (n, w) => `${n} ${n === 1 ? w : `${w}s`}`;
 
 /**
+ * The title of a card with no headline we may show (a Telegram-only story): the
+ * place and who reported it, never "What's happening in Lebanon" (Amir, 6 Dec 2026).
+ */
+export function placeHeadline(label, lead) {
+  const names = (lead?.sources || []).filter(Boolean);
+  if (!names.length) return `New reports from ${label}`;
+  const who = names.length === 1 ? names[0] : names.length === 2 ? `${names[0]} and ${names[1]}` : `${names[0]}, ${names[1]} and ${plural(names.length - 2, 'other')}`;
+  return `${label}: new reports from ${who}`;
+}
+
+/**
  * Everything the card shows, from one story as the live page has it.
  *   story: { label, place: {lon, lat}?, area: 'Middle East'? }
  *   lead:  the story's main storyline (headline, status, statusText, tally, sources, firstSeen, firstBy, telegram)
  *   alert: { kind: 'breaking' | 'hot', headline? } or null
  * Telegram text never goes on the card (Telegram's terms; Amir, 2 Dec 2026):
- * a Telegram-led story is titled by its place.
+ * a Telegram-led story takes another outlet's headline (lead.plainHeadline),
+ * else its place and who reported it.
  */
 export function cardModel({ story, lead, alert = null, now = new Date(), statusText = (s) => s, url = 'inthelooplive.com', bio = false }) {
-  const fromTelegram = Boolean(lead?.telegram);
-  const headline = clean(String((!fromTelegram && (alert?.headline || lead?.headline)) || `What's happening in ${story.label}`).replace(/https?:\/\/\S+/g, ''));
+  const alertTelegram = Boolean(alert?.telegram || alert?.story?.telegram);
+  const title = (alert?.headline && !alertTelegram && alert.headline)
+    || (!lead?.telegram && lead?.headline)
+    || lead?.plainHeadline || alert?.story?.plainHeadline
+    || placeHeadline(story.label, lead);
+  const headline = clean(String(title).replace(/https?:\/\/\S+/g, ''));
   const chips = [];
   if (alert?.kind === 'breaking') chips.push({ text: 'Breaking', tone: 'breaking', dot: true });
   else if (alert?.kind === 'hot') chips.push({ text: 'Hot', tone: 'hot', dot: true });
