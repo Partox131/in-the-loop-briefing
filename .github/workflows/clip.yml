@@ -6,7 +6,8 @@ name: Daily clip
 # changes and a whoosh (tools/edit-clip.cjs, sounds from tools/make-sfx.py), and a music bed we make ourselves
 # (tools/make-music.py: pulse, drift, tension or bright). The videos are attached to the run as a
 # download ("clips") and the latest set is also kept on the `clips` branch;
-# nothing is posted anywhere. Built from deploy/clip.yml in
+# nothing is posted anywhere. Three stories by default; the morning drafts
+# task can pick which and reword their headlines in plain words (`rewrite`). Built from deploy/clip.yml in
 # the private repo; edit it there, not here. Run it from the Actions tab
 # ("Run workflow") or with: gh workflow run clip.yml
 
@@ -29,6 +30,12 @@ on:
       voice:
         description: 'Voice: kokoro:<name> (af_heart, af_bella, am_michael, am_fenrir, bf_emma, bm_george) or piper:<name> (ryan, lessac)'
         default: 'kokoro:af_heart'
+      stories:
+        description: 'Stories in the video (1 to 5)'
+        default: '3'
+      rewrite:
+        description: 'From the morning drafts task: base64url JSON {"stories":[{"h","show"}]}: which stories, in order, with plain-words headlines (geo only)'
+        default: ''
 
 permissions:
   contents: write
@@ -57,6 +64,8 @@ jobs:
       - name: Record and add the voiceover
         env:
           MUSIC: ${{ inputs.music || 'tension' }}
+          STORIES: ${{ inputs.stories || '3' }}
+          REWRITE: ${{ inputs.rewrite || '' }}
         run: |
           set -a; . "$RUNNER_TEMP/voice.env"; set +a
           mkdir -p clips
@@ -70,12 +79,17 @@ jobs:
               ca) q="?segment=ca"; word="in Canadian politics" ;;
               *)  q="?";           word="around the world" ;;
             esac
-            url="https://inthelooplive.com/${q}&stop=${{ inputs.stop || '9000' }}&noloop"
+            n=$(echo "$STORIES" | tr -cd '0-9' | head -c 1); n=${n:-3}
+            url="https://inthelooplive.com/${q}&stop=${{ inputs.stop || '9000' }}&noloop&n=$n"
+            # The morning drafts task's picks and plain-words headlines (Today's loop, world only).
+            rw=$(printf '%s' "$REWRITE" | tr -cd 'A-Za-z0-9_-')
+            if [ "$seg" = geo ] && [ -n "$rw" ]; then url="$url&rw=$rw"; fi
             node tools/record-loop.cjs "$url" "clips/silent-$seg-$day.mp4" || continue
             # Cut to the news: story 1 from the first frame, each story as long as
             # its line, zoom-through changes with a whoosh (tools/edit-clip.cjs).
             node tools/edit-clip.cjs "clips/silent-$seg-$day.mp4" "clips/voice-$seg-$day.mp4" "$word" "$RUNNER_TEMP/sfx" || continue
             mv "clips/voice-$seg-$day.script.txt" "clips/loop-$seg-$day.script.txt"
+            mv "clips/silent-$seg-$day.stories.json" "clips/loop-$seg-$day.stories.json" 2>/dev/null || true
             if [ "$music" != none ]; then
               node tools/add-music.cjs "clips/voice-$seg-$day.mp4" "$RUNNER_TEMP/music/$music.wav" "clips/loop-$seg-$day.mp4" && rm "clips/voice-$seg-$day.mp4"
             else

@@ -19,11 +19,11 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=d90a60f4c6';
-import { storyKey, storyMapUrl } from './story-links.js?v=d90a60f4c6';
-import { tagUrl } from './utm.js?v=d90a60f4c6';
-import { wordsOf } from './similar.js?v=d90a60f4c6';
-import { rank } from './post-score.js?v=d90a60f4c6';
+import { lengthFor, LIMITS } from './social-publish.js?v=49e66a6a35';
+import { storyKey, storyMapUrl } from './story-links.js?v=49e66a6a35';
+import { tagUrl } from './utm.js?v=49e66a6a35';
+import { wordsOf } from './similar.js?v=49e66a6a35';
+import { rank } from './post-score.js?v=49e66a6a35';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -84,6 +84,46 @@ export function sayable(text, n = 130) {
   return t.replace(/[.]+$/, '');
 }
 const spoken = (s) => s.replace(/…$/, '');
+/** Ends a headline as a sentence, unless it already ends on … ? or !. */
+const dot = (s) => (/[.…?!]$/.test(s) ? s : `${s}.`);
+
+/**
+ * People our headlines name without saying who they are (video research, 6 Dec 2026: a
+ * scroller doesn't know "Araghchi"). The first mention gets its role: "Iran's foreign
+ * minister Abbas Araghchi". Keep to names that come up often; a name not here stays as it is.
+ */
+export const WHO = {
+  Araghchi: "Iran's foreign minister", Pezeshkian: "Iran's president", Khamenei: "Iran's supreme leader",
+  Qassem: "Hezbollah's leader", Aoun: "Lebanon's president", Salam: "Lebanon's prime minister",
+  Netanyahu: "Israel's prime minister", Katz: "Israel's defence minister", 'Sa’ar': "Israel's foreign minister", "Sa'ar": "Israel's foreign minister",
+  Zelensky: "Ukraine's president", Zelenskyy: "Ukraine's president", Sybiha: "Ukraine's foreign minister",
+  Peskov: "the Kremlin's spokesman", Lavrov: "Russia's foreign minister", Medvedev: "Russia's ex-president",
+  Rutte: "NATO's chief", Ratcliffe: "the CIA director", Hegseth: "the US defence secretary", Rubio: "the US secretary of state",
+  Witkoff: "Trump's envoy", Erdogan: "Turkey's president", 'al-Sharaa': "Syria's president", Lai: "Taiwan's president",
+};
+const ROLE = /\b(?:chief|leader|head|president|minister|premier|PM|spokes\w+|envoy|secretary|director|general|commander|chancellor|king|emir|prince)\b/i;
+const WHO_RE = new RegExp(`\\b(?:[A-Z][\\w'’-]+ )?(${Object.keys(WHO).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`);
+
+/**
+ * A wire headline in plain words for a feed (fix 5 of the video research, 6 Dec 2026), rule-based:
+ * drops what outlets tack on (" | Reuters", "LIVE:", "Exclusive:"), says who a known name is
+ * the first time, and turns a "Name: quote" headline into "Name says quote". No AI.
+ */
+export function plainHead(text) {
+  let t = String(text || '').replace(/\s+/g, ' ').trim()
+    .replace(/^(?:live|exclusive|analysis|explainer|watch|video|opinion)\s*[:|—–-]\s*/i, '')
+    .replace(/\s+\|\s+[^|]{2,60}$/, '')
+    .replace(/\s+[–—-]\s+(?:Reuters|AP|AP News|BBC News|CBC News|CNN|Al Jazeera|The Guardian|NPR|Politico|Axios|Bloomberg|Times of Israel|Kyiv Independent)$/i, '');
+  // "Araghchi: Lasting end to war requires diplomacy" -> "Araghchi says lasting end to war requires diplomacy"
+  const said = t.match(/^((?:[A-Z][\w'’-]+ ){0,2}[A-Z][\w'’-]+):\s+(.+)$/);
+  if (said && WHO_RE.test(said[1])) t = `${said[1]} says ${said[2].replace(/^['‘"“](.*)['’"”]$/, '$1').replace(/^([A-Z])(?=[a-z])/, (c) => c.toLowerCase())}`;
+  const m = t.match(WHO_RE);
+  // not when the words before it already say who it is ("Hezbollah chief Naim Qassem")
+  if (m && !ROLE.test(t.slice(0, m.index).split(' ').slice(-4).join(' '))) {
+    t = `${t.slice(0, m.index)}${WHO[m[1]]} ${t.slice(m.index)}`;
+  }
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
 
 const tz = 'America/Toronto';
 /** "5:59 PM" in Toronto. */
@@ -239,6 +279,10 @@ export function changeSince(st, since) {
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const chip = (k, t) => `<span class="chip ${k}">${esc(t)}</span>`;
 const END = 'Live map: link in bio';
+/** How a caption or title opens, per format, in plain words. */
+const TITLE_LEAD = { claim: 'Confirmed:', first: 'Who had it first?', update: 'Update:' };
+/** A question for the comments, per format (fix 3 of the video research). */
+const ASK = { claim: 'Would you have believed the first claim?', first: 'Who do you read first?', update: 'What do you think happens next?' };
 
 /** Which played map to draw on, and where: the topic's place on the Middle East or Ukraine map; no map elsewhere. */
 export function sceneOf(st, topic) {
@@ -261,16 +305,17 @@ export function storyVideoSpec(pick, { topic = null, now = Date.now() } = {}) {
   const st = pick.story;
   const { slug, nomap, scene } = sceneOf(st, topic);
   const n = outlets(st);
-  const head = sayable(st.headline, 110);
+  const head = sayable(plainHead(st.headline), 110);
   const end = (q, f) => ({ q, f, u: END });
   let segs, hook;
   if (pick.format === 'claim') {
     const { claim, witness } = claimPair(st);
     const gap = span(Date.parse(witness.at) - Date.parse(claim.at));
     const who = sideName(claim.side);
-    hook = `It started as a claim by ${who}. It took ${gap.show} for anyone independent to confirm it.`;
+    // The news first, then our angle (video research, 6 Dec 2026: the first 3 seconds say what happened).
+    hook = `At first only ${who} said so. It took ${gap.show} for anyone independent to confirm it.`;
     segs = [
-      { say: `It started as a claim by ${who}. It took ${gap.say} for anyone independent to confirm it.`, show: hook,
+      { say: `${dot(spoken(head))} At first only ${who} said so. Was it true? It took ${gap.say} to find out.`, show: `${dot(head)} At first only ${who} said so. Was it true? It took ${gap.show} to find out.`,
         big: `<em>${esc(gap.show.split(' ')[0])}</em> ${esc(gap.show.split(' ').slice(1).join(' '))}`, small: 'from claim to confirmation', chip: chip('claimed', `${cap(who)} claims`), scene },
       { say: `${clock(claim.at)}. ${claim.by}: ${spoken(sayable(claim.text))}.`, show: `${clock(claim.at)}. ${claim.by}: ${sayable(claim.text)}`,
         big: `<em>${esc(clock(claim.at))}</em>`, small: `${dayOf(claim.at)} · ${claim.by}`, chip: chip('claimed', `${cap(who)} claims`), scene: 'same',
@@ -281,15 +326,15 @@ export function storyVideoSpec(pick, { topic = null, now = Date.now() } = {}) {
     ];
     if (n >= 3) segs.push({ say: `Now ${n} outlets carry the story.`, big: `<em data-count="2,${n}" data-dur="2">2</em> outlets`, small: 'carry it now', chip: chip('confirmed', 'Confirmed'), scene: 'same',
       panel: `<div class="big pop" data-d=".2"><strong data-count="2,${n}" data-dur="2">2</strong><span>outlets carrying it</span></div>` });
-    segs.push({ say: "That's why we label a claim as a claim, until someone independent confirms it. Follow In the Loop.",
+    segs.push({ say: 'Would you have believed the first claim? Follow In the Loop to see what gets confirmed.',
       end: end('Claimed <span class="arrow">→</span> <em>Confirmed.</em>', 'We show you which is which, live, for every story.') });
   } else if (pick.format === 'first') {
     const first = ev(st, 'first')[0];
     const next = [...new Set([...ev(st, 'witness').map((e) => e.by), ...(st.sources || [])])].filter((b) => b && b !== first.by).slice(0, 4);
     const took = span(Math.max(Date.parse(st.lastSeen || 0), now - 1) - Date.parse(first.at));
-    hook = `${n} outlets covered this story. Only one had it first.`;
+    hook = `${n} outlets covered it. Only one had it first.`;
     segs = [
-      { say: hook, big: `<em>${n}</em> outlets`, small: `one story · ${dayOf(first.at)}`, chip: chip('confirmed', 'Confirmed'), scene },
+      { say: `${dot(spoken(head))} ${hook}`, show: `${dot(head)} ${hook}`, big: `<em>${n}</em> outlets`, small: `one story · ${dayOf(first.at)}`, chip: chip('confirmed', 'Confirmed'), scene },
       { say: `${clock(first.at)}. ${first.by}: ${spoken(sayable(first.text))}.`, show: `${clock(first.at)}. ${first.by}: ${sayable(first.text)}`,
         big: `<em>${esc(clock(first.at))}</em>`, small: `${dayOf(first.at)} · first report`, chip: chip('reported', 'Reported once'), scene: 'same',
         panel: `<div class="first pop" data-d=".3"><span class="n">1st</span><div><b>${esc(first.by)}</b><i>“${esc(sayable(first.text))}”</i></div></div>` },
@@ -299,7 +344,7 @@ export function storyVideoSpec(pick, { topic = null, now = Date.now() } = {}) {
       segs.push({ say: `Then ${names} followed.`, big: `<em data-count="2,${n}" data-dur="3.5">2</em> outlets`, small: 'and counting', chip: chip('confirmed', 'Confirmed'), chipFlip: true, scene: 'same',
         panel: `<div class="list">${next.map((b, i) => `<div class="row pop" data-d="${(0.2 + i * 0.7).toFixed(1)}"><span>${i + 2}</span>${esc(b)}</div>`).join('')}${n > next.length + 1 ? `<div class="row pop" data-d="${(0.2 + next.length * 0.7).toFixed(1)}"><span>…</span>${n - next.length - 1} more</div>` : ''}</div>` });
     }
-    segs.push({ say: `${n} outlets in ${took.say}. We track who is first, on every story.`, show: `${n} outlets in ${took.show}. We track who is first, on every story.`,
+    segs.push({ say: `${n} outlets in ${took.say}. Who do you read first? Follow In the Loop to see who breaks the news.`, show: `${n} outlets in ${took.show}. Who do you read first? Follow In the Loop to see who breaks the news.`,
       big: `<em>${n}</em> in ${esc(took.show)}`, small: `since ${clock(first.at)}`, chip: chip('confirmed', 'Confirmed'),
       end: end('Who had it <em>first?</em>', 'Every story on our map shows who reported it first, and who followed.') });
   } else {
@@ -307,7 +352,7 @@ export function storyVideoSpec(pick, { topic = null, now = Date.now() } = {}) {
     const first = ev(st, 'first')[0];
     const e = change.event;
     const earlier = first && !fromTelegram(first) && first.text ? first : null;
-    hook = `Update: ${head}`;
+    hook = change.kind === 'confirmed' ? 'Now it’s confirmed by an independent source.' : change.kind === 'disputed' ? 'Now the sources disagree.' : `A new claim from ${sideName(change.event.side)}.`;
     segs = [{ say: `Update on a story we covered: ${spoken(head)}.`, show: `Update on a story we covered: ${head}`, big: 'Update', small: `on a story from ${dayOf(earlier?.at || st.firstSeen)}`, scene,
       ...(earlier ? { panel: `<div class="reply pop" data-d=".2"><b>Earlier · ${esc(clock(earlier.at))}, ${esc(dayOf(earlier.at))}</b><i>${esc(sayable(earlier.text))}</i><span>${esc(earlier.by)}</span></div>` } : {}) }];
     if (change.kind === 'confirmed') {
@@ -323,12 +368,12 @@ export function storyVideoSpec(pick, { topic = null, now = Date.now() } = {}) {
     }
     if (n >= 3) segs.push({ say: `${n} outlets carry it now.`, big: `<em data-count="1,${n}" data-dur="2">1</em> outlets`, small: 'carry it now', scene: 'same',
       panel: `<div class="big pop" data-d=".2"><strong data-count="1,${n}" data-dur="2">1</strong><span>outlets carrying it</span></div>` });
-    segs.push({ say: "We'll keep following it. Follow so you don't miss what changes.", end: end(change.kind === 'confirmed' ? 'Now it’s <em>confirmed.</em>' : change.kind === 'disputed' ? 'Now it’s <em>disputed.</em>' : 'A <em>new</em> claim.', 'Every story on our map is tracked until it’s confirmed, disputed or denied.') });
+    segs.push({ say: 'What do you think happens next? Follow so you don\'t miss what changes.', end: end(change.kind === 'confirmed' ? 'Now it’s <em>confirmed.</em>' : change.kind === 'disputed' ? 'Now it’s <em>disputed.</em>' : 'A <em>new</em> claim.', 'Every story on our map is tracked until it’s confirmed, disputed or denied.') });
   }
   const link = storyMapUrl(st);
   const id = `${pick.format}-${storyKey(st.id)}-${new Date(now).toISOString().slice(0, 10).replace(/-/g, '')}`;
   const series = FORMATS[pick.format];
-  return { id, format: pick.format, series, storyId: st.id, region: st.region || null, headline: head, slug, nomap, segs, link, captions: captionsOf({ series, hook, head, link }) };
+  return { id, format: pick.format, series, storyId: st.id, region: st.region || null, headline: head, slug, nomap, segs, link, captions: captionsOf({ format: pick.format, hook, head, link }) };
 }
 
 /** Cut `s` at a word so it fits in `room` units of `channel`'s count. */
@@ -340,20 +385,23 @@ function fit(channel, s, room) {
 }
 
 /** Captions for every channel: links to the story on the map, tagged per channel. */
-export function captionsOf({ series, hook, head, link }) {
+export function captionsOf({ format, series, hook, head, link }) {
+  // Plain words, not our format names (video research, 6 Dec 2026: "Claim → Confirmed: …" means nothing to a scroller).
+  const lead = TITLE_LEAD[format] ?? (series ? `${series}:` : '');
   const text = (ch) => {
     const tail = `\n\nFull story: ${tagUrl(link, ch, { campaign: 'story-video' })}`;
-    const top = `${series}: ${head}`;
+    const top = `${lead} ${head}`.trim();
     const room = LIMITS[ch] - lengthFor(ch, `${top}\n\n${tail}`);
     return room > 20 ? `${top}\n\n${fit(ch, hook, room)}${tail}` : `${fit(ch, top, LIMITS[ch] - lengthFor(ch, tail))}${tail}`;
   };
-  const youtubeTitle = fit('youtubeTitle', `${series}: ${head}`, LIMITS.youtubeTitle - 9); // room for " #Shorts"
+  const short = [`${lead} ${head}`.trim(), hook, ASK[format], END].filter(Boolean).join('\n');
+  const youtubeTitle = fit('youtubeTitle', `${lead} ${head}`.trim(), LIMITS.youtubeTitle - 9); // room for " #Shorts"
   return {
     bluesky: { text: text('bluesky') },
     threads: { text: text('threads') },
     x: { text: text('x') },
-    tiktok: { text: `${series}: ${head}\n${hook}\n${END}` },
-    instagram: { text: `${series}: ${head}\n${hook}\n${END}` },
+    tiktok: { text: short },
+    instagram: { text: short },
     youtube: { title: youtubeTitle, text: `${hook}\n\nFollow the story live: ${tagUrl(link, 'youtube', { campaign: 'story-video' })}` },
   };
 }

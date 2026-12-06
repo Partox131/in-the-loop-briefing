@@ -22,7 +22,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { lineFor, synth } = require('./voiceover.cjs');
+const { linesFor, synth } = require('./voiceover.cjs');
 
 const FPS = 30;
 const XF = 0.4; // seconds each story change takes
@@ -52,8 +52,9 @@ function plan(cues, lens, duration) {
   cues.forEach((c, i) => {
     const last = i === cues.length - 1;
     const next = cues[i + 1];
-    // The card is fully drawn a moment after it is noted.
-    const src = c.t + (i === 0 ? 0.15 : 0.05);
+    // The card is fully drawn a moment after it is noted. The first frame is the video's cover
+    // on some apps, so story 1 starts later: at +0.15 s the 6 Dec clip still opened on the page loading.
+    const src = c.t + (i === 0 ? 0.45 : 0.05);
     const room = Math.min(next ? next.t : duration, c.end ? Infinity : c.t + stop) - src - 0.1;
     const voiceAt = i === 0 ? VOICE_IN : XF * 0.6;
     let tempo = 1, cut = null, len;
@@ -120,7 +121,7 @@ function main() {
   const { cues, duration } = JSON.parse(fs.readFileSync(clip.replace(/\.mp4$/, '') + '.cues.json', 'utf8'));
   if (!cues.length) throw new Error('No cues: the loop did not show any story.');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'itl-edit-'));
-  const lines = cues.map((c) => lineFor(c, segWord));
+  const lines = linesFor(cues, segWord);
   const raws = synth(lines, dir);
   const { segs, whooshes, total } = plan(cues, raws.map(seconds), duration);
 
