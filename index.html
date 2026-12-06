@@ -785,7 +785,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=da9330d8fb').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=6de05109b6').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2058,10 +2058,21 @@
       const a = d?.areas?.find((x) => x.id === id);
       if (!a || a.topic) continue;
       if (given && !a.storylines?.[0]) continue;
-      const alert = [...(d.breaking || []), ...(d.hot || [])].find((b) => b.topicId === id || b.trail?.includes(id))
-        || (given?.kind ? { kind: given.kind === 'hot' ? 'hot' : 'breaking', headline: given.headline } : null);
+      // The card shows the story its chip names (Amir, 6 Dec 2026: a Breaking card showed the
+      // place's top story, a Telegram one, titled "What's happening in Lebanon"): the alert
+      // being posted (by id, else by its posts), else this place's alert, with its own story.
+      const alerts = [...(d.breaking || []), ...(d.hot || [])];
+      const uris = new Set(given?.uris || []);
+      const found = (given?.id && alerts.find((b) => b.id === given.id))
+        || (uris.size && alerts.find((b) => b.uris?.some((u) => uris.has(u))))
+        || (!given?.id && alerts.find((b) => b.topicId === id || b.trail?.includes(id)));
+      const alert = found
+        || (given?.kind ? { kind: given.kind === 'hot' ? 'hot' : 'breaking', headline: given.headline, telegram: Boolean(given.telegram) } : null);
+      const lead = found?.story
+        || (uris.size && a.storylines.find((x) => uris.has(x.uri)))
+        || a.storylines[0];
       const place = live.placeOf(id);
-      const model = state.api.card.cardModel({ story: { label: a.label, area: region?.label || (NAT ? SEG.label : ''), place }, lead: a.storylines[0], alert, statusText: storyStatus, bio: Boolean(given?.bio) });
+      const model = state.api.card.cardModel({ story: { label: a.label, area: region?.label || (NAT ? SEG.label : ''), place }, lead, alert, statusText: storyStatus, bio: Boolean(given?.bio) });
       return { model, mapId: region?.map || mapOf(state.view) };
     }
     return null;

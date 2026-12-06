@@ -6,13 +6,13 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=da9330d8fb';
-import { KEEP_PER_VOICE } from './snapshot.js?v=da9330d8fb';
-import { rankPosts } from './rank.js?v=da9330d8fb';
-import { buildStorylines } from './storylines.js?v=da9330d8fb';
-import { byDid, voicesFor } from './voices.js?v=da9330d8fb';
-import { servedSegment, viewOf, windowKey } from './views.js?v=da9330d8fb';
-import { conflictOfNode, roleOf } from './credibility.js?v=da9330d8fb';
+import { buildBrief } from './brief.js?v=6de05109b6';
+import { KEEP_PER_VOICE } from './snapshot.js?v=6de05109b6';
+import { rankPosts } from './rank.js?v=6de05109b6';
+import { buildStorylines } from './storylines.js?v=6de05109b6';
+import { byDid, voicesFor } from './voices.js?v=6de05109b6';
+import { servedSegment, viewOf, windowKey } from './views.js?v=6de05109b6';
+import { conflictOfNode, roleOf } from './credibility.js?v=6de05109b6';
 
 const HOUR = 3_600_000;
 
@@ -158,6 +158,8 @@ function storyCard(s) {
     status: s.status,
     text: s.lead.text,
     headline: storyHeadline(s),
+    // the headline without Telegram text, for share cards (Telegram's terms): null when no other source has one
+    plainHeadline: plainHeadline(s),
     url: s.lead.url,
     // the lead's id: finds the storyline the server keeps (stories.json, its page and timeline)
     uri: s.lead.uri,
@@ -180,7 +182,7 @@ function storyCard(s) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=da9330d8fb').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=6de05109b6').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -395,6 +397,27 @@ export function storyHeadline(s) {
     if (looksLikeHeadline(h)) return h;
   }
   return lead;
+}
+
+/**
+ * A storyline's headline from its non-Telegram items only (articles first), or
+ * null. Share cards can't carry Telegram text, so a Telegram-led story takes
+ * another outlet's headline for the same event (Amir, 6 Dec 2026: a card read
+ * "What's happening in Lebanon").
+ */
+export function plainHeadline(s) {
+  if (s?.rollup) return storyHeadline(s);
+  const items = (s?.posts || []).filter((p) => !p.telegram);
+  if (s?.lead && !s.lead.telegram) {
+    const h = storyHeadline({ ...s, posts: items });
+    if (looksLikeHeadline(h)) return h;
+  }
+  const others = items.filter((p) => p !== s?.lead).sort((a, b) => (b.source === 'news') - (a.source === 'news'));
+  for (const p of others) {
+    const h = headlineOf(p);
+    if (looksLikeHeadline(h)) return h;
+  }
+  return null;
 }
 
 /** A story's headline: an article's title, a link card's title, or a post's first sentence. */
@@ -828,9 +851,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=da9330d8fb').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=da9330d8fb').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=da9330d8fb').Voice[]} o.voices
+ * @param {import('./bsky.js?v=6de05109b6').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=6de05109b6').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=6de05109b6').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null }) {
