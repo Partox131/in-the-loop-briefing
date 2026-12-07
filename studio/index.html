@@ -385,6 +385,13 @@
   const ALERT_CH = ['bluesky', 'threads', 'x', 'igstory'];
   const VIDEO_CH = ['instagram', 'tiktok', 'youtube'];
   const STORY_NAMES = { claim: 'Claim to confirmed', first: 'Who said it first', update: 'Update' };
+  /** Why each Breaking or Hot story did or didn't get a story video at the last check (every 10 minutes). */
+  function storyCheckHtml(c) {
+    if (!c) return '';
+    const when = new Date(c.at).toLocaleTimeString('en-CA', { timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit' });
+    const items = (c.items || []).map((x) => `<div class="row"><span class="chip ${x.why.startsWith('Picked') ? 'sent' : 'off'}">${x.hot === 'breaking' ? 'Breaking' : x.hot === 'hot' ? 'Hot' : 'Not hot'}</span><span class="hl">${esc(x.headline)}</span><span class="muted">${esc(x.why)}</span></div>`).join('');
+    return `<div class="waiting"><h3>Story videos: last check at ${esc(when)}</h3>${c.blocked ? `<p class="muted" style="margin:0">${esc(c.blocked)}</p>` : ''}${items || (c.blocked ? '' : '<p class="muted" style="margin:0">No Breaking or Hot story in the last 12 hours.</p>')}</div>`;
+  }
   const STATUS = { making: ['held', 'Making the video'], held: ['held', 'Waiting'], sending: ['sending', 'Posting…'], sent: ['sent', 'Posted'], cancelled: ['off', 'Cancelled'], dropped: ['off', 'Dropped'], capped: ['off', 'Over the daily limit'], failed: ['failed', 'Failed'] };
   const ago = (t) => { const m = Math.round((Date.now() - Date.parse(t)) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.floor(m / 60)} h ${m % 60} min ago`; };
   function alertsHtml() {
@@ -415,6 +422,7 @@
       <div class="actions"><button class="${st.autopost ? 'quiet' : ''}" data-al="pause">${st.autopost ? 'Pause autopost' : 'Turn autopost on'}</button></div>
       ${rows || '<p class="muted" style="margin:0">Nothing in the last 24 hours.</p>'}
       ${(S.alerts.waiting || []).length ? `<div class="waiting"><h3>Hot stories waiting for a slot</h3>${S.alerts.waiting.map((w) => `<div class="row"><span class="chip off" title="${esc(w.why)}">Waiting · score ${esc(w.score)}</span><span class="hl">${esc(w.headline)}</span><span class="muted">${esc(w.why)}</span></div>`).join('')}<p class="muted" style="margin:0">The best score of at least ${esc(st.balance?.threshold ?? 40)} goes when the next slot opens.</p></div>` : ''}
+      ${storyCheckHtml(S.alerts.storyCheck)}
       <p class="err" id="alerr" role="status"></p>
       <p class="muted" style="margin:0">What pushes, what posts, the channels and the daily limits are in <button class="link" data-tab="settings">Settings</button>.</p>
     </section>`;
