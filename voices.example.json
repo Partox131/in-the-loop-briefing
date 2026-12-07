@@ -120,6 +120,8 @@
     {"handle": "338canada.bsky.social", "name": "338Canada", "tier": 3, "affiliation": "338Canada", "region": "Canada", "lean": "centre", "topics": ["ca-politics"]},
     {"handle": "emmettmacfarlane.com", "name": "Emmett Macfarlane", "tier": 3, "affiliation": "University of Waterloo", "region": "Canada", "lean": "centre", "topics": ["ca-politics"]},
     {"handle": "policyoptions.irpp.org", "name": "Policy Options", "tier": 3, "affiliation": "IRPP", "region": "Canada", "lean": "centre", "topics": ["ca-politics"]},
-    {"handle": "e.electionscanada.ca", "name": "Elections Canada", "tier": 4, "affiliation": "Elections Canada", "region": "Canada", "lean": "centre", "topics": ["ca-politics"]}
+    {"handle": "e.electionscanada.ca", "name": "Elections Canada", "tier": 4, "affiliation": "Elections Canada", "region": "Canada", "lean": "centre", "topics": ["ca-politics"]},
+    {"handle": "youralberta.bsky.social", "name": "Alberta Government", "tier": 4, "affiliation": "Alberta Government", "region": "Canada", "lean": "centre", "topics": ["ca-politics"]},
+    {"handle": "jantafrench.bsky.social", "name": "Janet French (CBC Edmonton)", "tier": 2, "affiliation": "CBC News", "region": "Canada", "lean": "centre", "topics": ["ca-politics"]}
   ]
 }

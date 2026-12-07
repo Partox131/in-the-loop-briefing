@@ -11,8 +11,8 @@
 //
 // Browser-safe: no Node imports. No AI: parsing and matching are rules.
 
-import { canonicalUrl } from './storylines.js?v=cc8702704d';
-import { makeVoice } from './voices.js?v=cc8702704d';
+import { canonicalUrl } from './storylines.js?v=a326e32606';
+import { makeVoice } from './voices.js?v=a326e32606';
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
 
@@ -52,12 +52,16 @@ function toIso(s) {
 }
 
 /**
- * Items of an RSS 2.0, RSS 1.0 (RDF) or Atom feed.
+ * Items of an RSS 2.0, RSS 1.0 (RDF) or Atom feed, or of a news sitemap
+ * (`<url><loc>` with `<news:title>` and `<news:publication_date>`, the format
+ * sites publish for search engines; Korea Times since its feed went empty,
+ * 7 Dec 2026).
  * @returns {{ title: string, url: string, summary: string, published: string|null }[]}
  */
 export function parseFeed(xml) {
   const text = String(xml || '');
   const blocks = [...text.matchAll(/<(item|entry)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/gi)].map((m) => m[2]);
+  if (!blocks.length && /<news:news\b/i.test(text)) return parseNewsSitemap(text);
   const out = [];
   for (const b of blocks) {
     let url = plainText(field(b, ['link']));
@@ -80,6 +84,17 @@ export function parseFeed(xml) {
       summary: plainText(field(b, ['description', 'summary', 'content:encoded', 'content'])).slice(0, 400),
       published: toIso(field(b, ['pubDate', 'published', 'dc:date', 'updated'])),
     });
+  }
+  return out;
+}
+
+function parseNewsSitemap(text) {
+  const out = [];
+  for (const [, b] of text.matchAll(/<url>([\s\S]*?)<\/url>/gi)) {
+    const url = plainText(field(b, ['loc']));
+    const title = plainText(field(b, ['news:title']));
+    if (!/^https?:\/\//.test(url) || !title) continue;
+    out.push({ title, url, summary: '', published: toIso(field(b, ['news:publication_date'])) });
   }
   return out;
 }

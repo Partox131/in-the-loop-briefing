@@ -36,6 +36,11 @@
 //                   acknowledged): the countries whose airspace the EU warns
 //                   airlines about. A new or withdrawn bulletin is a change,
 //                   like travel advice (3 Dec 2026, Amir, weekly source discovery).
+//   PLA around      Taiwan's Ministry of National Defense (Air Force
+//   Taiwan          Command HQ RSS, a government press release; credited):
+//                   each day's count of Chinese military aircraft, navy
+//                   ships and official ships around Taiwan, against the last
+//                   30 days (7 Dec 2026, Amir, weekly source discovery).
 //   Air raid        alerts.in.ua (volunteer-run, official sources; free token,
 //   alerts          our server proxies it): when each Ukrainian oblast had an
 //                   air raid alert. Read every 3 minutes by the worker.
@@ -718,11 +723,80 @@ export function updateUaAlerts(list = [], current = [], { now = new Date(), hour
   return out.sort((p, q) => Date.parse(q.start) - Date.parse(p.start));
 }
 
+// ------------------------------------------------------- PLA around Taiwan (MND)
+
+const unTag = (x) => String(x || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+/**
+ * The daily "PLA activities in the waters and airspace around Taiwan" items
+ * of the Taiwan Air Force's English RSS (air.mnd.gov.tw/EN/WebInfo/RSS.aspx):
+ * "3 sorties of PLA aircraft, 6 PLAN ships and 2 official ships operating
+ * around Taiwan were detected as of 6 a.m. (UTC+8) today." Other items are
+ * skipped. Counts cover the 24 hours to 6 a.m. Taiwan time on `date`.
+ * @returns {{ date: string, aircraft: number, ships: number, official: number, crossed: number|null, balloons: number }[]} newest first
+ */
+export function parsePlaReports(xml) {
+  const out = new Map();
+  for (const [, b] of String(xml || '').matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)) {
+    const get = (n) => unTag(b.match(new RegExp(`<${n}(?:\\s[^>]*)?>([\\s\\S]*?)</${n}>`, 'i'))?.[1]);
+    const title = get('title');
+    if (!/PLA activities/i.test(title)) continue;
+    const text = `${title} ${get('description')}`;
+    const aircraft = text.match(/(\d+)\s+sorties?\s+of\s+PLA\s+aircraft/i);
+    const ships = text.match(/(\d+)\s+PLAN\s+(?:ships|vessels)/i);
+    if (!aircraft && !ships) continue;
+    // The date: pubDate "2026-12-07 00:00", else the title's "Dec. 7 2026".
+    let date = get('pubDate').match(/(\d{4})-(\d\d)-(\d\d)/)?.slice(1, 4).join('-');
+    if (!date) {
+      const m = title.match(/\b([A-Z][a-z]{2})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})/);
+      const mon = m ? MONTHS.indexOf(m[1].toLowerCase()) : -1;
+      if (mon >= 0) date = `${m[3]}-${String(mon + 1).padStart(2, '0')}-${m[2].padStart(2, '0')}`;
+    }
+    if (!date) continue;
+    const num = (re) => Number(text.match(re)?.[1] || 0);
+    const crossed = text.match(/(\d+)\s+(?:out\s+)?of\s+(?:the\s+)?\d+\s+sorties?\s+(?:crossed|entered)/i);
+    out.set(date, {
+      date,
+      aircraft: Number(aircraft?.[1] || 0),
+      ships: Number(ships?.[1] || 0),
+      official: num(/(\d+)\s+official\s+ships?/i),
+      crossed: crossed ? Number(crossed[1]) : null,
+      balloons: num(/(\d+)\s+(?:PRC\s+)?balloons?/i),
+    });
+  }
+  return [...out.values()].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** Days kept so far plus a new read, newest first, at most `keep` days. */
+export function mergePlaDays(before = [], fresh = [], keep = 60) {
+  const by = new Map(before.map((d) => [d.date, d]));
+  for (const d of fresh) by.set(d.date, d);
+  return [...by.values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, keep);
+}
+
+
+/**
+ * For events.json: the latest day, the usual (median of the 30 days before
+ * it) and the last 30 days, or null with no days yet.
+ */
+export function plaSummary(days = []) {
+  if (!days.length) return null;
+  const [latest, ...rest] = days;
+  const before = rest.slice(0, 30);
+  return {
+    latest,
+    usual: before.length >= 7 ? { aircraft: median(before.map((d) => d.aircraft)), ships: median(before.map((d) => d.ships)) } : null,
+    days: days.slice(0, 30).map(({ date, aircraft, ships }) => ({ date, aircraft, ships })),
+  };
+}
+
 // --------------------------------------------------------------- story matching
 
 const STRIKE = /\b(strikes?|struck|drones?|missiles?|explosions?|blasts?|fires?|ablaze|burn(?:s|ing|ed)?|attack(?:s|ed)?|hit|shelling|bomb(?:s|ed|ing)?|refinery|depot)\b/i;
 const BLAST = /\b(explosions?|blasts?|nuclear test|earthquake|tremor|seismic)\b/i;
 const NET = /\b(internet|blackout|connectivity|online|offline|telecoms?|telecommunications|communications?|mobile data|cut off|shutdown)\b/i;
+const PLA_STORY = /\b(PLA|People's Liberation Army|Chinese (?:military|warships?|navy|aircraft|jets?|fighters?|drones?|balloons?|coast guard)|warships?|fighter jets?|sorties|ADIZ|median line|drills?|exercises?|incursions?)\b/i;
 const AIR = /\b(airspace|flights?|airports?|airlines?|planes?|aircraft|aviation|air traffic|Ben Gurion|NOTAMs?)\b/i;
 const fmtDay = (n) => (n >= 10 ? String(Math.round(n)) : String(Math.round(n * 10) / 10));
 const dayText = (d) => { const t = new Date(`${d}T00:00:00Z`); return Number.isFinite(t.getTime()) ? `${t.getUTCDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][t.getUTCMonth()]}` : d; };
@@ -869,6 +943,15 @@ export function evidenceFor(story, events, gazetteer = []) {
       .filter((x) => oblast.includes(x.uid) && Date.parse(x.start) >= t0 - 6 * HOUR && Date.parse(x.start) <= t0 + 2 * HOUR)
       .sort((p, q) => Math.abs(Date.parse(p.start) - t0) - Math.abs(Date.parse(q.start) - t0))[0];
     if (e) out.push({ kind: 'alert', at: e.start, text: `Air raid alert in ${e.name}${e.whole ? '' : ' (parts)'} from ${hhmm(e.start)}${e.end ? ` to ${hhmm(e.end)}` : ', still on'}, ${agoText(Date.parse(e.start) - t0)} the first report`, source: 'alerts.in.ua', url: 'https://alerts.in.ua/en' });
+  }
+  // A story about Chinese military activity around Taiwan gets the defence ministry's count for its day.
+  if (events.pla?.latest && /\btaiwan/i.test(text) && PLA_STORY.test(text)) {
+    const day = new Date(t0 + 8 * HOUR).toISOString().slice(0, 10); // Taiwan's date of the first report
+    const d = events.pla.days?.find((x) => x.date === day) || (events.pla.latest.date === day ? events.pla.latest : null);
+    if (d) {
+      const u = events.pla.usual;
+      out.push({ kind: 'pla', at: `${d.date}T00:00:00+08:00`, text: `Taiwan's defence ministry counted ${d.aircraft} Chinese military aircraft and ${d.ships} navy ships around Taiwan in the 24 hours to 6 a.m. ${dayText(d.date)}${u ? ` (usual: ${fmtDay(u.aircraft)} aircraft, ${fmtDay(u.ships)} ships)` : ''}`, source: "Taiwan's Ministry of National Defense", url: 'https://www.mnd.gov.tw/en/news/plaactlist' });
+    }
   }
   if (events.transits) {
     for (const c of CHOKEPOINTS) {

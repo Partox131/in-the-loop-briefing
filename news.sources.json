@@ -162,7 +162,10 @@
       "topics": [
         "geopolitics"
       ],
-      "feeds": []
+      "feeds": [
+        "https://www.independent.co.uk/news/world/rss"
+      ],
+      "note": "Feed added 7 Dec 2026 from the weekly source discovery (Amir picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov)."
     },
     {
       "domain": "cbc.ca",
@@ -329,7 +332,11 @@
       "topics": [
         "middle-east"
       ],
-      "feeds": []
+      "feeds": [
+        "https://www.ynet.co.il/3rdparty/mobile/rss/ynetnews/3082/",
+        "https://www.ynet.co.il/3rdparty/mobile/rss/ynetnews/3089/"
+      ],
+      "note": "Feed added 7 Dec 2026 from the weekly source discovery (Amir picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov). Ynet serves its English feeds from ynet.co.il; items link to ynetnews.com."
     },
     {
       "domain": "972mag.com",
@@ -472,7 +479,10 @@
       "topics": [
         "eastern-europe"
       ],
-      "feeds": []
+      "feeds": [
+        "https://www.kyivpost.com/feed"
+      ],
+      "note": "Feed added 7 Dec 2026 from the weekly source discovery (Amir picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov)."
     },
     {
       "domain": "pravda.com.ua",
@@ -536,7 +546,13 @@
       "topics": [
         "eastern-europe"
       ],
-      "feeds": []
+      "feeds": [
+        "https://www.rferl.org/api/zviipl-vomx-tpeugmm",
+        "https://www.rferl.org/api/zpiirl-vomx-tpe_gmr",
+        "https://www.rferl.org/api/z-oiil-vomx-tpergmp",
+        "https://www.rferl.org/api/zigkmtl-vomx-tpemm-mr"
+      ],
+      "note": "Feed added 7 Dec 2026 from the weekly source discovery (Amir picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov). Feeds: Ukraine, Russia, Iran, Middle East (rferl.org/rssfeeds)."
     },
     {
       "domain": "notesfrompoland.com",
@@ -1465,8 +1481,9 @@
         "east-asia"
       ],
       "feeds": [
-        "https://feed.koreatimes.co.kr/k/allnews.xml"
-      ]
+        "https://www.koreatimes.co.kr/site_map/news/news.xml"
+      ],
+      "note": "7 Dec 2026 (weekly source discovery, Amir picked it): the old feed feed.koreatimes.co.kr/k/allnews.xml went empty; we read its news sitemap instead (parseFeed reads news sitemaps)."
     },
     {
       "domain": "channelnewsasia.com",
@@ -1791,7 +1808,11 @@
       ],
       "feeds": [
         "https://ottawacitizen.com/feed/"
-      ]
+      ],
+      "parked": {
+        "since": "2026-12-07",
+        "reason": "feed gave no articles (Postmedia, like National Post and Calgary Herald); parked from the weekly source discovery, Amir OK 7 Dec 2026"
+      }
     },
     {
       "domain": "vancouversun.com",
@@ -1804,7 +1825,11 @@
       ],
       "feeds": [
         "https://vancouversun.com/feed/"
-      ]
+      ],
+      "parked": {
+        "since": "2026-12-07",
+        "reason": "feed gave no articles (Postmedia, like National Post and Calgary Herald); parked from the weekly source discovery, Amir OK 7 Dec 2026"
+      }
     },
     {
       "domain": "calgaryherald.com",
@@ -2073,6 +2098,63 @@
         "https://english.president.gov.tw/RSSNEWS.aspx"
       ],
       "note": "Added 3 Dec 2026 from the weekly source discovery (Amir picked it). Official statements in English, a few a week."
+    },
+    {
+      "domain": "shafaq.com",
+      "name": "Shafaq News",
+      "affiliation": "Shafaq News",
+      "region": "Iraq",
+      "topics": [
+        "middle-east"
+      ],
+      "feeds": [
+        "https://www.shafaq.com/rss/en"
+      ],
+      "note": "Added 7 Dec 2026 from the weekly source discovery (Amir picked it). Iraqi outlet (Baghdad), English edition; our first Iraqi source."
+    },
+    {
+      "domain": "tvo.org",
+      "name": "TVO Today",
+      "affiliation": "TVO",
+      "region": "Canada",
+      "lean": "centre",
+      "topics": [
+        "ca-politics"
+      ],
+      "feeds": [
+        "https://feed.tvo.org/politics"
+      ],
+      "note": "Added 7 Dec 2026 from the weekly source discovery (Amir picked it). Ontario's public broadcaster; Ontario and Queen's Park politics. Lean centre: public broadcaster, straight reporting."
+    },
+    {
+      "domain": "english.enabbaladi.net",
+      "name": "Enab Baladi",
+      "affiliation": "Enab Baladi",
+      "region": "Syria",
+      "topics": [
+        "middle-east"
+      ],
+      "feeds": [
+        "https://english.enabbaladi.net/feed/"
+      ],
+      "note": "Added 7 Dec 2026 from the weekly source discovery (Amir picked it). Independent Syrian newsroom with reporters inside Syria, English edition. Its English Telegram channel (enabbaladi_en) is the fallback if the feed fails."
+    },
+    {
+      "domain": "canada.ca",
+      "name": "Government of Canada",
+      "affiliation": "Government of Canada",
+      "region": "Canada",
+      "tier": 4,
+      "lean": "centre",
+      "topics": [
+        "ca-politics"
+      ],
+      "feeds": [
+        "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentnationaldefense&sort=publishedDate&orderBy=desc&publishedDate%3E=2021-10-25&pick=100&format=atom&atomtitle=National%20Defence",
+        "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofforeignaffairstradeanddevelopment&sort=publishedDate&orderBy=desc&publishedDate%3E=2021-07-23&pick=50&format=atom&atomtitle=Global%20Affairs%20Canada",
+        "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=privycouncil&sort=publishedDate&orderBy=desc&publishedDate%3E=2021-07-23&pick=50&format=atom&atomtitle=Privy%20Council%20Office"
+      ],
+      "note": "Added 7 Dec 2026 from the weekly source discovery (Amir picked it). Official federal news (canada.ca/en/news/web-feeds): National Defence, Global Affairs Canada and the Privy Council Office. Official, like the White House and Pentagon feeds; lean centre as for Elections Canada."
     }
   ],
   "telegram": {
@@ -2487,6 +2569,19 @@
         ],
         "verified": false,
         "note": "Anonymous OSINT/aggregator account: labelled unverified, never confirms"
+      },
+      {
+        "channel": "interfaxuk_eng",
+        "name": "Interfax-Ukraine",
+        "affiliation": "Interfax-Ukraine",
+        "region": "Ukraine",
+        "tier": 1,
+        "language": "English",
+        "topics": [
+          "eastern-europe"
+        ],
+        "verified": false,
+        "note": "Added 7 Dec 2026 from the weekly source discovery (Amir picked it). Independent Ukrainian news agency, English channel; fast strike and casualty reports. Telegram text never feeds AI."
       }
     ]
   }
