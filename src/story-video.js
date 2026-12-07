@@ -19,11 +19,11 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=73cd1f9ea1';
-import { storyKey, storyMapUrl } from './story-links.js?v=73cd1f9ea1';
-import { tagUrl } from './utm.js?v=73cd1f9ea1';
-import { wordsOf } from './similar.js?v=73cd1f9ea1';
-import { rank } from './post-score.js?v=73cd1f9ea1';
+import { lengthFor, LIMITS } from './social-publish.js?v=cc8702704d';
+import { storyKey, storyMapUrl } from './story-links.js?v=cc8702704d';
+import { tagUrl } from './utm.js?v=cc8702704d';
+import { wordsOf } from './similar.js?v=cc8702704d';
+import { rank, explain } from './post-score.js?v=cc8702704d';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -188,13 +188,17 @@ function storyWords(st) {
  * in common ("F-16", "Hormuz", "pilot") means the same story.
  */
 export function alreadyCovered(st, covered = [], min = 3) {
-  if (!covered.length) return false;
+  return coveredBy(st, covered, min) !== null;
+}
+/** The earlier video text that already told this storyline (see `alreadyCovered`), or null. */
+export function coveredBy(st, covered = [], min = 3) {
+  if (!covered.length) return null;
   const mine = storyWords(st);
-  return covered.some((text) => {
+  return covered.find((text) => {
     let n = 0;
     for (const w of distinctWords(text)) if (mine.has(w) && ++n >= min) return true;
     return false;
-  });
+  }) ?? null;
 }
 const geo = (s) => !['us-politics', 'ca-politics'].includes(s.region);
 
@@ -213,23 +217,37 @@ const geo = (s) => !['us-politics', 'ca-politics'].includes(s.region);
  *                               Breaking or Hot in the last 12 hours, fair, posted }. With it on, only those stories
  *                               get a video, and the best post score of at least the threshold wins; without it
  *                               (or off), the first format in PRIORITY order wins, as before.
+ * @param {object}   report      optional, filled in for Studio (6 Dec 2026: a busy day went by with no story
+ *                               video and nobody could see why): `blocked` says why nothing could be made at all,
+ *                               `items` lists each Breaking or Hot story (and each story a format fits) with `why`
  * @returns {{format, story, since?, score?}|null}
  */
-export function pickStoryVideo(storylines, past, settings, now, covered = [], balance = null) {
+export function pickStoryVideo(storylines, past, settings, now, covered = [], balance = null, report = null) {
   const s = cleanStorySettings(settings);
-  if (!s.on) return null;
+  const rep = report || { items: [] };
+  rep.items = rep.items || [];
+  rep.blocked = null;
+  if (!s.on) { rep.blocked = 'Story videos are switched off.'; return null; }
   const counted = past.filter((p) => !['failed', 'cancelled', 'dropped'].includes(p.status) && now - p.createdAt < 24 * HOUR);
-  if (counted.length >= s.maxPerDay) return null;
-  if (counted.length && now - Math.max(...counted.map((p) => p.createdAt)) < s.gapMinutes * MIN) return null;
+  if (counted.length >= s.maxPerDay) { rep.blocked = `${counted.length} story videos in the last 24 hours, the most allowed (${s.maxPerDay}).`; return null; }
+  if (counted.length) {
+    const next = Math.max(...counted.map((p) => p.createdAt)) + s.gapMinutes * MIN;
+    if (now < next) { rep.blocked = `Waiting ${s.gapMinutes} minutes after the last story video (next one from ${new Date(next).toLocaleTimeString('en-CA', { timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit' })} Toronto).`; return null; }
+  }
+  const hotOf = (st) => (balance?.on ? balance.hot?.get(storyKey(st.id)) || null : null);
+  const note = (st, why, extra = {}) => rep.items.push({ storyId: st.id, headline: st.headline, hot: hotOf(st)?.kind || null, why, ...extra });
   const done = new Set(past.map((p) => `${p.format}|${p.storyId}`));
   // one Claim → Confirmed or Who said it first per story: never both formats on the same story
   const told = new Set(past.filter((p) => p.format !== 'update' && !['failed', 'cancelled', 'dropped'].includes(p.status) && now - p.createdAt < COVER_HOURS * HOUR).map((p) => p.storyId));
   const out = [];
   for (const st of storylines || []) {
     if (!st?.id || !st.headline) continue;
-    if (fromTelegram({ url: st.url })) continue; // its headline is a Telegram post's words
+    const isHot = !!hotOf(st);
+    if (fromTelegram({ url: st.url })) { if (isHot) note(st, 'Led by a Telegram post: no AI voice or captions on Telegram text.'); continue; }
     const firstEv = ev(st, 'first')[0];
-    const fresh = !told.has(st.id) && !alreadyCovered(st, covered);
+    const coverText = told.has(st.id) ? null : coveredBy(st, covered);
+    const fresh = !told.has(st.id) && coverText === null;
+    const before = out.length;
     // Claim → Confirmed: confirmed in the last 6 hours, at least 30 minutes after a claim of something that happened, 4+ outlets.
     if (s.claim && fresh && !done.has(`claim|${st.id}`) && st.status === 'corroborated' && outlets(st) >= s.claimOutlets) {
       const pair = claimPair(st);
@@ -247,6 +265,13 @@ export function pickStoryVideo(storylines, past, settings, now, covered = [], ba
       const change = changeSince(st, since);
       if (change) out.push({ format: 'update', story: st, at: Date.parse(change.at), since });
     }
+    if (out.length > before) {
+      if (balance?.on && !isHot) for (const p of out.slice(before)) note(st, `${FORMATS[p.format]} fits, but it was not Breaking or Hot in the last 12 hours.`, { format: p.format });
+    } else if (isHot) {
+      note(st, told.has(st.id) ? 'A story video already told it in the last 48 hours.'
+        : coverText !== null ? `Already told by a video in the last 48 hours: "${coverText.split('\n')[0].slice(0, 90)}".`
+          : whyNoFormat(st, s, now));
+    }
   }
   if (balance?.on) {
     const cands = out.flatMap((p) => {
@@ -254,11 +279,32 @@ export function pickStoryVideo(storylines, past, settings, now, covered = [], ba
       return h ? [{ p, kind: h.kind, outlets: h.outlets, status: p.story.status, at: h.lastAt, area: p.story.region, format: p.format }] : [];
     });
     const videos = past.filter((p) => !['failed', 'cancelled', 'dropped'].includes(p.status)).map((p) => ({ format: p.format, at: p.createdAt }));
-    const { best } = rank(cands, { fair: balance.fair || {}, posted: balance.posted || [], videos, strength: balance.strength }, now, balance.threshold);
+    const { best, scored } = rank(cands, { fair: balance.fair || {}, posted: balance.posted || [], videos, strength: balance.strength }, now, balance.threshold);
+    for (const x of scored) {
+      const why = x === best ? `Picked: ${FORMATS[x.c.format]}, score ${explain(x.s)}.`
+        : x.s.score < balance.threshold ? `${FORMATS[x.c.format]} fits, but its score ${explain(x.s)} is below ${balance.threshold}.`
+          : `${FORMATS[x.c.format]} fits, score ${explain(x.s)}; a higher score went first.`;
+      note(x.c.p.story, why, { format: x.c.format, score: x.s.score });
+    }
     return best ? { ...best.c.p, score: best.s } : null;
   }
   out.sort((a, b) => PRIORITY[a.format] - PRIORITY[b.format] || b.at - a.at);
   return out[0] || null;
+}
+
+/** In plain words, why neither Claim → Confirmed nor Who said it first fits a storyline (for Studio). */
+function whyNoFormat(st, s, now) {
+  if (st.status !== 'corroborated') return `Not confirmed yet (${st.status || 'no status'}): both video types need a confirmed story.`;
+  const n = outlets(st);
+  const firstEv = ev(st, 'first')[0];
+  const parts = [];
+  if (s.claim) parts.push(n < s.claimOutlets ? `Claim → Confirmed needs ${s.claimOutlets}+ outlets (has ${n})` : 'no claim confirmed 30+ minutes later in the last 6 hours for Claim → Confirmed');
+  if (s.first) {
+    parts.push(n < s.minOutlets ? `Who said it first needs ${s.minOutlets}+ outlets (has ${n})`
+      : !firstEv || fromTelegram(firstEv) ? 'its first report is from Telegram'
+        : now - Date.parse(firstEv.at) > 12 * HOUR ? 'its first report is over 12 hours old' : 'its first report was a side\'s claim');
+  }
+  return parts.length ? `No video type fits: ${parts.join('; ')}.` : 'Claim → Confirmed and Who said it first are switched off.';
 }
 
 /** What changed in a storyline after `since` (ms): confirmed, disputed, or a new side's claim. Never from Telegram. */

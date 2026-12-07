@@ -45,14 +45,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      # GitHub can start a scheduled run hours late (6 Dec 2026: the 5:30 AM run started at 1:49 PM and
+      # made a second morning video over the first). The schedule is only a back-up for the morning
+      # drafts task, which starts this workflow itself: skip it when today's video is already made.
+      - name: Skip a late scheduled run
+        id: gate
+        if: github.event_name == 'schedule'
+        run: |
+          day=$(TZ=America/Toronto date +%F)
+          code=$(curl -s -o /dev/null -w '%{http_code}' -I -L "https://github.com/${{ github.repository }}/raw/clips/loop-geo-$day.mp4")
+          if [ "$code" = 200 ]; then echo "Today's morning video is already made: nothing to do."; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.skip != '1'
       - uses: actions/setup-node@v4
+        if: steps.gate.outputs.skip != '1'
         with:
           node-version: 22
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != '1'
         with:
           python-version: '3.12'  # Kokoro needs Python < 3.13
       - name: Install Playwright, ffmpeg and the voice
+        if: steps.gate.outputs.skip != '1'
         env:
           VOICE_IN: ${{ inputs.voice || 'kokoro:af_heart' }}
         run: |
@@ -62,6 +76,7 @@ jobs:
           pip install --quiet numpy
           bash tools/setup-voice.sh "$VOICE_IN" "$RUNNER_TEMP"
       - name: Record and add the voiceover
+        if: steps.gate.outputs.skip != '1'
         env:
           MUSIC: ${{ inputs.music || 'tension' }}
           STORIES: ${{ inputs.stories || '3' }}
@@ -98,15 +113,27 @@ jobs:
           done
           ls -la clips
       - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.skip != '1'
         with:
           name: clips
           path: clips/
           retention-days: 14
       - name: Keep the latest clips on the clips branch
         # Only from main: a test run from another branch must not replace the day's clips.
-        if: github.ref == 'refs/heads/main'
+        # Story videos (story-<format>-<id>-<yyyymmdd>.mp4) of the last 3 days stay: one may be
+        # waiting in Studio's hold, or Buffer may still be fetching it. Everything else is replaced, as before.
+        if: github.ref == 'refs/heads/main' && steps.gate.outputs.skip != '1'
         continue-on-error: true
         run: |
+          old="$RUNNER_TEMP/old-clips"
+          keep=" $(for d in 0 1 2 3; do TZ=America/Toronto date -d "-$d day" +%Y%m%d; done | tr '\n' ' ')"
+          if git clone -q --depth 1 --branch clips "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$old"; then
+            for f in "$old"/story-*.mp4; do
+              [ -f "$f" ] || continue
+              b=$(basename "$f" .mp4); day="${b##*-}"
+              case "$keep" in *" $day "*) cp "$f" clips/ ;; esac
+            done
+          fi
           cd clips
           git init -q -b clips
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' add -A
