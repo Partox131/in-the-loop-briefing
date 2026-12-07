@@ -15,10 +15,10 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=a326e32606';
-import { tagUrl } from './utm.js?v=a326e32606';
-import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=a326e32606';
-import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=a326e32606';
+import { lengthFor, LIMITS } from './social-publish.js?v=3b28eda736';
+import { tagUrl } from './utm.js?v=3b28eda736';
+import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=3b28eda736';
+import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=3b28eda736';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -47,6 +47,9 @@ export const DEFAULT_SETTINGS = {
   // youtube can be the morning one for now"; Instagram added 3 Dec 2026 once its
   // connection worked: "make sure instagram posts also upload automatically").
   video: { instagram: true, tiktok: true, youtube: true },
+  // The morning brief (the "Last 24 hours" text post in the drafts) goes to Bluesky, Threads and X
+  // on its own at 8 AM Toronto, like the morning video (Amir, 7 Dec 2026).
+  brief: { bluesky: true, threads: true, x: true },
   // Story videos made from the news and posted on their own (src/story-video.js; Amir, 5 Dec 2026).
   story: STORY_DEFAULTS,
   // Which Hot card or story video goes next: a score for how big the story is, balanced across regions and
@@ -57,6 +60,8 @@ export const DEFAULT_SETTINGS = {
 
 /** Video channels the morning clip may go to on its own. */
 export const VIDEO_CHANNELS = ['instagram', 'tiktok', 'youtube'];
+/** Where the morning brief posts on its own (Amir, 7 Dec 2026). */
+export const BRIEF_CHANNELS = ['bluesky', 'threads', 'x'];
 
 const int = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Math.round(Number(v)))) : d);
 const bool = (v, d) => (typeof v === 'boolean' ? v : d);
@@ -64,7 +69,7 @@ const bool = (v, d) => (typeof v === 'boolean' ? v : d);
 /** Settings from a file or a form, with every value in range and defaults filled in. */
 export function cleanSettings(o = {}) {
   const d = DEFAULT_SETTINGS;
-  const b = o.breaking || {}, h = o.hot || {}, c = o.channels || {}, v = o.video || {};
+  const b = o.breaking || {}, h = o.hot || {}, c = o.channels || {}, v = o.video || {}, br = o.brief || {};
   return {
     autopost: bool(o.autopost, d.autopost),
     holdMinutes: int(o.holdMinutes, 0, 60, d.holdMinutes),
@@ -76,6 +81,7 @@ export function cleanSettings(o = {}) {
     // A file saved before version 2 (4 Dec 2026) had Instagram Story off only for the test, so it turns on.
     channels: Object.fromEntries(ALERT_CHANNELS.map((ch) => [ch, ch === 'igstory' && !(o.v >= 2) ? true : bool(c[ch], d.channels[ch])])),
     video: Object.fromEntries(VIDEO_CHANNELS.map((ch) => [ch, bool(v[ch], d.video[ch])])),
+    brief: Object.fromEntries(BRIEF_CHANNELS.map((ch) => [ch, bool(br[ch], d.brief[ch])])),
     story: cleanStorySettings(o.story),
     balance: cleanBalance(o.balance),
     v: 2,
