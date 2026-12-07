@@ -14,7 +14,7 @@
 // outlet's feed, Bluesky account and Telegram channel count as one source.
 // Anything not listed is independent (tier 4 accounts are official).
 
-import { copyKeyOf, wireOf } from './copies.js?v=cc8702704d';
+import { copyKeyOf, wireOf } from './copies.js?v=a326e32606';
 
 /** Independence classes, most independent first. `short` is the label next to the source. */
 export const CLASSES = {
@@ -125,6 +125,10 @@ export const SOURCE_CLASS = {
   // Added 3 Dec 2026 (weekly source discovery, Amir picked them).
   'Taiwan Government': { independence: 'official' },
   'Iran International': { independence: 'partisan', partyTo: ['iran-war'] },
+  // Added 7 Dec 2026 (weekly source discovery, Amir picked them).
+  TVO: { independence: 'public' },
+  'Alberta Government': { independence: 'official' },
+  'Government of Canada': { independence: 'official' },
 };
 
 const PARTY_CLASSES = new Set(['state-funded', 'state-controlled', 'official']);
