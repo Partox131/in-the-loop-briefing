@@ -84,6 +84,10 @@
   .al .hl { font-weight: 600; overflow-wrap: anywhere; }
   .al .score { text-decoration: underline dotted; cursor: help; }
   .waiting { display: grid; gap: 6px; }
+  .fold { border-top: 1px solid var(--line); padding-top: 10px; }
+  .fold > summary { cursor: pointer; min-height: 32px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+  .fold > summary:focus-visible { outline: 3px solid var(--loop); outline-offset: 2px; border-radius: 6px; }
+  .fold[open] > summary { margin-bottom: 6px; }
   .waiting h3 { margin: 4px 0 0; font-size: 1em; }
   .waiting .hl { font-weight: 500; overflow-wrap: anywhere; }
   .al pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.45 var(--body); background: var(--bg); border-radius: 10px; padding: 10px 12px; }
@@ -384,6 +388,8 @@
   // ---- Breaking news: what pushes and what posts on its own (Amir, 2 Dec 2026) ----
   const ALERT_CH = ['bluesky', 'threads', 'x', 'igstory'];
   const VIDEO_CH = ['instagram', 'tiktok', 'youtube'];
+  const BRIEF_CH = ['bluesky', 'threads', 'x'];
+  const folds = {}; // which autopost folds Amir opened or closed (kept across redraws)
   const STORY_NAMES = { claim: 'Claim to confirmed', first: 'Who said it first', update: 'Update' };
   /** Why each Breaking or Hot story did or didn't get a story video at the last check (every 10 minutes). */
   function storyCheckHtml(c) {
@@ -397,12 +403,12 @@
   function alertsHtml() {
     if (!S.alerts) return '';
     const st = S.alerts.settings, items = S.alerts.items;
-    const rows = items.map((a) => {
+    const row = (a) => {
       const [cls, word] = STATUS[a.status] || ['off', a.status];
       const left = Math.max(0, Math.ceil((Date.parse(a.dueAt) - Date.now()) / 60000));
       const chans = Object.entries(a.sends).map(([c, x]) => `${NAMES[c]} ${chip(x, true)}`).join(' ');
       return `<div class="al" data-alert="${esc(a.id)}">
-        <div class="row"><span class="chip ${cls}">${word}${a.status === 'held' ? ` · posts in ${left} min` : ''}</span><span class="when">${a.kind === 'video' ? 'Morning video · Instagram, TikTok and YouTube' : a.kind === 'story' ? `Story video · ${esc(a.item.areaLabel || '')}` : `${a.kind === 'hot' ? 'Hot' : 'Breaking'} · ${esc(a.item.areaLabel || '')}`} · ${ago(a.createdAt)}${a.item.score ? ` · <span class="score" title="${esc(a.item.score.why)}">score ${esc(a.item.score.score)}</span>` : ''}</span></div>
+        <div class="row"><span class="chip ${cls}">${word}${a.status === 'held' ? ` · posts in ${left} min` : ''}</span><span class="when">${a.kind === 'video' ? 'Morning video · Instagram, TikTok and YouTube' : a.kind === 'brief' ? 'Morning brief · Bluesky, Threads and X' : a.kind === 'story' ? `Story video · ${esc(a.item.areaLabel || '')}` : `${a.kind === 'hot' ? 'Hot' : 'Breaking'} · ${esc(a.item.areaLabel || '')}`} · ${ago(a.createdAt)}${a.item.score ? ` · <span class="score" title="${esc(a.item.score.why)}">score ${esc(a.item.score.score)}</span>` : ''}</span></div>
         <div class="hl">${esc(a.item.headline)}</div>
         ${a.kind === 'story' && a.status === 'held' && a.item.video ? `<div class="video"><a class="dl" href="${esc(a.item.video)}" target="_blank" rel="noopener">Watch the video</a></div>` : ''}
         ${a.item.score && a.status === 'held' ? `<div class="muted">Score ${esc(a.item.score.why)}</div>` : ''}
@@ -413,11 +419,22 @@
         ${a.status === 'held' ? '<div class="actions"><button class="quiet" data-al="cancel">Cancel</button><button data-al="now">Post now</button></div>' : ''}
         ${a.status === 'capped' ? '<div class="actions"><button class="quiet" data-al="now">Post it anyway</button></div>' : ''}
       </div>`;
-    }).join('');
+    };
+    // Amir, 7 Dec 2026: "the first list is too long". What still waits for a Cancel stays on top; the rest
+    // folds into two closed lists, posts and videos, that stay as Amir left them across redraws.
+    const live = (a) => ['making', 'held', 'capped'].includes(a.status);
+    const isVideo = (a) => a.kind === 'video' || a.kind === 'story';
+    const fold = (key, title, list) => {
+      if (!list.length) return '';
+      const sent = list.filter((a) => a.status === 'sent').length;
+      return `<details class="fold" data-fold="${key}" ${folds[key] ? 'open' : ''}><summary><strong>${title}</strong> <span class="muted">${list.length} in the last 24 hours · ${sent} posted</span></summary>${list.map(row).join('')}</details>`;
+    };
+    const done = items.filter((a) => !live(a));
+    const rows = items.filter(live).map(row).join('') + fold('posts', 'Posts', done.filter((a) => !isVideo(a))) + fold('videos', 'Story videos', done.filter(isVideo));
     const where = ALERT_CH.filter((c) => st.channels[c] && S.ready[c]).map((c) => NAMES[c]);
     return `<section class="card alerts" aria-labelledby="alh">
       <h2 id="alh">Breaking news autopost <span class="chip ${st.autopost ? 'sent' : 'off'}">${st.autopost ? 'On' : 'Paused'}</span></h2>
-      <p class="muted" style="margin:0">Every Breaking and Hot story that pushes also posts to ${where.length ? where.join(', ') : 'no connected channel yet'}, and the morning video to ${VIDEO_CH.filter((c) => st.video?.[c]).map((c) => NAMES[c]).join(', ').replace(/, ([^,]*)$/, ' and $1') || 'nowhere'}, after a ${st.holdMinutes}-minute hold. ${st.story?.on ? `Story videos (${['claim', 'first', 'update'].filter((f) => st.story[f]).map((f) => STORY_NAMES[f]).join(', ')}) are made from the news, up to ${st.story.maxPerDay} a day, and post the same way${S.accounts?.github?.connected ? '' : ' once GitHub is connected in Settings'}. ` : ''}Cancel it here before then.</p>
+      <p class="muted" style="margin:0">Every Breaking and Hot story that pushes also posts to ${where.length ? where.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'no connected channel yet'}. The morning brief posts to ${BRIEF_CH.filter((c) => st.brief?.[c]).map((c) => NAMES[c]).join(', ').replace(/, ([^,]*)$/, ' and $1') || 'nowhere'} at 8 AM, and the morning video to ${VIDEO_CH.filter((c) => st.video?.[c]).map((c) => NAMES[c]).join(', ').replace(/, ([^,]*)$/, ' and $1') || 'nowhere'}, after a ${st.holdMinutes}-minute hold. ${st.story?.on ? `Story videos (${['claim', 'first', 'update'].filter((f) => st.story[f]).map((f) => STORY_NAMES[f]).join(', ')}) are made from the news, up to ${st.story.maxPerDay} a day, and post the same way${S.accounts?.github?.connected ? '' : ' once GitHub is connected in Settings'}. ` : ''}Cancel it here before then.</p>
       ${st.unreadable ? '<p class="err" style="margin:0">The settings file on the server could not be read, so autopost is off. Check them in Settings and save them to turn it back on.</p>' : ''}
       <div class="actions"><button class="${st.autopost ? 'quiet' : ''}" data-al="pause">${st.autopost ? 'Pause autopost' : 'Turn autopost on'}</button></div>
       ${rows || '<p class="muted" style="margin:0">Nothing in the last 24 hours.</p>'}
@@ -440,6 +457,7 @@
           <fieldset><legend>Push notifications</legend><div class="opts">${ck('breaking.push', st.breaking.push, 'Breaking')}${ck('hot.push', st.hot.push, 'Hot')}</div></fieldset>
           <fieldset><legend>Post on socials</legend><div class="opts">${ck('breaking.post', st.breaking.post, 'Breaking')}${ck('hot.post', st.hot.post, 'Hot')}</div></fieldset>
           <fieldset><legend>Post alerts to</legend><div class="opts">${ALERT_CH.map((c) => ck(`channels.${c}`, st.channels[c], NAMES[c] + (S.ready[c] ? '' : ' (not connected)'))).join('')}</div></fieldset>
+          <fieldset><legend>Morning brief, on its own at 8 AM</legend><div class="opts">${BRIEF_CH.map((c) => ck(`brief.${c}`, st.brief?.[c], NAMES[c] + (S.ready[c] ? '' : ' (not connected)'))).join('')}</div></fieldset>
           <fieldset><legend>Morning video, on its own</legend><div class="opts">${VIDEO_CH.map((c) => ck(`video.${c}`, st.video?.[c], NAMES[c] + (S.ready[c] ? '' : ' (not connected)'))).join('')}</div></fieldset>
           <fieldset><legend>Story videos, on their own</legend><div class="opts">${ck('story.on', st.story?.on, 'Make and post story videos')}${Object.entries(STORY_NAMES).map(([f, n]) => ck(`story.${f}`, st.story?.[f], n)).join('')}</div>
             <div class="grid2">${num('story.maxPerDay', st.story?.maxPerDay, 'story videos a day at most')}${num('story.gapMinutes', st.story?.gapMinutes, 'min between story videos')}${num('story.minOutlets', st.story?.minOutlets, 'outlets before a "Who said it first"')}</div>
@@ -469,7 +487,7 @@
     const day = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' });
     const cell = (v) => v.sent ? `<td>${v.sent}${v.auto ? `<small>${v.auto} auto</small>` : ''}</td>` : '<td class="zero">0</td>';
     const auto7 = shown.reduce((a, d) => a + d.auto, 0), failed7 = shown.reduce((a, d) => a + d.failed, 0);
-    return `${subscribersHtml(st.subscribers)}${siteHtml(st.site)}<section class="card" aria-labelledby="posth"><h2 id="posth">Posts per day</h2>
+    return `${siteHtml(st.site)}<section class="card" aria-labelledby="posth"><h2 id="posth">Posts per day</h2>
       <div class="kpis"><div><strong>${shown[0]?.total || 0}</strong><span>posts today</span></div><div><strong>${st.last7}</strong><span>last 7 days</span></div><div><strong>${auto7}</strong><span>automatic (7 days)</span></div>${failed7 ? `<div><strong>${failed7}</strong><span>failed (7 days)</span></div>` : ''}</div>
       <div class="stats"><table aria-label="Posts per platform per day">
         <thead><tr><th scope="col">Day</th>${cols.map((c) => `<th scope="col">${short[c]}</th>`).join('')}<th scope="col">Total</th></tr></thead>
@@ -477,7 +495,8 @@
       </table></div>
       <p class="muted" style="margin:0">Posts that went out, per day, Toronto time. "auto" means autopost or the morning video.</p>
     </section>
-    ${engagementHtml(st.engagement)}`;
+    ${engagementHtml(st.engagement)}
+    ${subscribersHtml(st.subscribers)}`;
   }
 
   // ---- Email sign-ups (Amir, 3 Dec 2026): totals and by day, counts only ----
@@ -622,6 +641,8 @@
     if (pick && ev.target.hasAttribute('data-cardig')) { cards[pick.dataset.cardpick].ig = ev.target.checked; const b = pick.closest('article')?.querySelector('[data-act=approve]'); if (b) disarm(b); return; }
     if (pick && ev.target.dataset.card) { cards[pick.dataset.cardpick][ev.target.dataset.card] = ev.target.value; clearTimeout(timer); timer = setTimeout(load, 120000); makeCard(pick.dataset.cardpick); }
   });
+  // Only Amir's own taps count (the toggle event also fires when a fold is drawn open).
+  app.addEventListener('click', (ev) => { const sm = ev.target.closest('[data-fold] > summary'); if (sm) folds[sm.parentElement.dataset.fold] = !sm.parentElement.open; });
   app.addEventListener('toggle', (ev) => { const d = ev.target; if (d.matches?.('[data-cardpick]') && d.open) openCardPick(d.dataset.cardpick); }, true);
 
   function disarm(b) { b.classList.remove('armed'); b.textContent = 'Approve'; delete b.dataset.armed; }
