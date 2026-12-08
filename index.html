@@ -792,7 +792,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=3b28eda736').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=a193e7bb96').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2569,7 +2569,7 @@
           <p class="pabout">${parts.about}</p>
         </div>
       </section>
-      ${state.clipEnd ? `<div class="clipend"><span class="brand">${parts.brand.match(/<svg[\s\S]*?<\/svg>/)?.[0] || ''}in the loop</span><strong>Which one are you watching? Follow for what gets confirmed.</strong><span>inthelooplive.com</span></div>` : ''}
+      ${state.clipEnd ? `<div class="clipend"><span class="brand">${parts.brand.match(/<svg[\s\S]*?<\/svg>/)?.[0] || ''}in the loop</span><strong>Which one are you watching? Follow for ${NAT ? 'what happens next' : 'what gets confirmed'}.</strong><span>inthelooplive.com</span></div>` : ''}
     </div>`;
   }
   // After each phone render: sheet sizes and dragging, map dragging and pinching.
@@ -2759,7 +2759,7 @@
         <div class="loopbars" style="--dur:${STOP_MS}ms;--el:${t.at ? t.at - Date.now() : 0}ms">${t.list.map((_, i) => `<i class="${i < t.i ? 'f' : i === t.i ? 'on' : ''}"><b></b></i>`).join('')}</div>
         <div class="loophead"><span><strong>${esc(where)}</strong>${region && region !== where ? `<small>${esc(region)}</small>` : ''}</span>${CLIP ? '<em class="clipai">AI voice, real reports</em>' : '<button class="loopx" aria-label="Close Today\'s loop">✕</button>'}</div>
         <div class="loopcap">
-          <span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span>
+          ${CLIP && NAT ? '' : `<span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span>`}
           <h2${CLIP ? ` data-full="${esc(String(x.plain || x.headline || '').replace(/\s+/g, ' ').trim())}"` : ''}>${esc(x.plain || shortHead(x.headline))}</h2>
           <p>${esc(factsLine(x) || plural(outlets, 'source'))} · latest ${esc(ago(x.lastSeen))}</p>
           ${CLIP && x.sources.length > 1 ? `<span class="cliptags">${x.sources.slice(0, 5).map((n, i) => `<i style="--d:${(0.6 + i * 0.35).toFixed(2)}s">${esc(n)}</i>`).join('')}</span>` : ''}

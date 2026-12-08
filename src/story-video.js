@@ -19,11 +19,11 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=3b28eda736';
-import { storyKey, storyMapUrl } from './story-links.js?v=3b28eda736';
-import { tagUrl } from './utm.js?v=3b28eda736';
-import { wordsOf } from './similar.js?v=3b28eda736';
-import { rank, explain } from './post-score.js?v=3b28eda736';
+import { lengthFor, LIMITS } from './social-publish.js?v=a193e7bb96';
+import { storyKey, storyMapUrl } from './story-links.js?v=a193e7bb96';
+import { tagUrl } from './utm.js?v=a193e7bb96';
+import { wordsOf } from './similar.js?v=a193e7bb96';
+import { rank, explain } from './post-score.js?v=a193e7bb96';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -40,7 +40,14 @@ export const STORY_DEFAULTS = {
   gapMinutes: 120,     // at least this long between two
   minOutlets: 12,      // Who said it first: a story this many outlets carry
   claimOutlets: 4,     // Claim → Confirmed: a story this many outlets carry
+  // Where the "who claimed it, who confirmed it, who said it first" angle fits (Amir, 8 Dec 2026:
+  // US and Canada news is usually confirmed, so not there; in geopolitics mostly Iran and the
+  // Middle East). US and Canadian politics never get these videos; the Geopolitics regions are
+  // switches in Studio's Settings.
+  areas: { 'middle-east': true, 'eastern-europe': false, 'east-asia': false },
 };
+/** Geopolitics regions a story video can be about, with their names for Studio. */
+export const STORY_AREAS = { 'middle-east': 'Middle East', 'eastern-europe': 'Ukraine and Russia', 'east-asia': 'East Asia' };
 
 const int = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Math.round(Number(v)))) : d);
 const bool = (v, d) => (typeof v === 'boolean' ? v : d);
@@ -49,6 +56,7 @@ export function cleanStorySettings(o = {}) {
   return {
     on: bool(o.on, d.on), claim: bool(o.claim, d.claim), first: bool(o.first, d.first), update: bool(o.update, d.update),
     maxPerDay: int(o.maxPerDay, 0, 10, d.maxPerDay), gapMinutes: int(o.gapMinutes, 0, 720, d.gapMinutes), minOutlets: int(o.minOutlets, 3, 100, d.minOutlets), claimOutlets: int(o.claimOutlets, 2, 100, d.claimOutlets),
+    areas: Object.fromEntries(Object.keys(STORY_AREAS).map((a) => [a, bool(o.areas?.[a], d.areas[a])])),
   };
 }
 
@@ -200,7 +208,13 @@ export function coveredBy(st, covered = [], min = 3) {
     return false;
   }) ?? null;
 }
-const geo = (s) => !['us-politics', 'ca-politics'].includes(s.region);
+/** Is a storyline in a region where story videos tell who claimed, confirmed or said it first? Never US or Canadian politics. */
+export const videoArea = (st, s) => Boolean(st?.region && STORY_AREAS[st.region] && s.areas?.[st.region]);
+/** "Middle East", "Middle East and East Asia", or "no region" (for Studio's reasons). */
+const areaNames = (s) => {
+  const on = Object.keys(STORY_AREAS).filter((a) => s.areas?.[a]).map((a) => STORY_AREAS[a]);
+  return on.length ? on.join(on.length > 2 ? ', ' : ' and ').replace(/, ([^,]*)$/, ' and $1') : 'no region';
+};
 
 // ---------- which videos to make ----------
 
@@ -244,6 +258,10 @@ export function pickStoryVideo(storylines, past, settings, now, covered = [], ba
     if (!st?.id || !st.headline) continue;
     const isHot = !!hotOf(st);
     if (fromTelegram({ url: st.url })) { if (isHot) note(st, 'Led by a Telegram post: no AI voice or captions on Telegram text.'); continue; }
+    if (!videoArea(st, s)) {
+      if (isHot) note(st, `Story videos (who claimed it, who confirmed it, who had it first) are for ${areaNames(s)} stories only${['us-politics', 'ca-politics'].includes(st.region) ? ': US and Canadian news is usually confirmed' : ''}.`);
+      continue;
+    }
     const firstEv = ev(st, 'first')[0];
     const coverText = told.has(st.id) ? null : coveredBy(st, covered);
     const fresh = !told.has(st.id) && coverText === null;

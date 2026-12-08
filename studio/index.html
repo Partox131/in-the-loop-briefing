@@ -391,6 +391,8 @@
   const BRIEF_CH = ['bluesky', 'threads', 'x'];
   const folds = {}; // which autopost folds Amir opened or closed (kept across redraws)
   const STORY_NAMES = { claim: 'Claim to confirmed', first: 'Who said it first', update: 'Update' };
+  /** Regions where story videos may tell who claimed, confirmed or said it first (src/story-video.js STORY_AREAS). */
+  const STORY_AREAS = { 'middle-east': 'Middle East', 'eastern-europe': 'Ukraine and Russia', 'east-asia': 'East Asia' };
   /** Why each Breaking or Hot story did or didn't get a story video at the last check (every 10 minutes). */
   function storyCheckHtml(c) {
     if (!c) return '';
@@ -461,7 +463,8 @@
           <fieldset><legend>Morning video, on its own</legend><div class="opts">${VIDEO_CH.map((c) => ck(`video.${c}`, st.video?.[c], NAMES[c] + (S.ready[c] ? '' : ' (not connected)'))).join('')}</div></fieldset>
           <fieldset><legend>Story videos, on their own</legend><div class="opts">${ck('story.on', st.story?.on, 'Make and post story videos')}${Object.entries(STORY_NAMES).map(([f, n]) => ck(`story.${f}`, st.story?.[f], n)).join('')}</div>
             <div class="grid2">${num('story.maxPerDay', st.story?.maxPerDay, 'story videos a day at most')}${num('story.gapMinutes', st.story?.gapMinutes, 'min between story videos')}${num('story.minOutlets', st.story?.minOutlets, 'outlets before a "Who said it first"')}</div>
-            <p class="muted" style="margin:0">They go to the channels ticked above for alerts and for the morning video.${S.accounts?.github?.connected ? '' : ' Needs GitHub connected under Channels.'}</p></fieldset>
+            <div class="opts" role="group" aria-label="Story videos for these regions">${Object.entries(STORY_AREAS).map(([a, n]) => ck(`story.areas.${a}`, st.story?.areas?.[a], n)).join('')}</div>
+            <p class="muted" style="margin:0">Only stories in the regions ticked get a story video. US and Canadian politics never do: that news is usually confirmed, so who said it first isn't the story. They go to the channels ticked above for alerts and for the morning video.${S.accounts?.github?.connected ? '' : ' Needs GitHub connected under Channels.'}</p></fieldset>
           <fieldset><legend>Balance</legend><div class="opts">${ck('balance.on', st.balance?.on, 'Pick the best story and balance regions and video types')}</div>
             <div class="grid2">${num('balance.threshold', st.balance?.threshold, 'lowest score that posts (0 to 100)')}${num('balance.strength', st.balance?.strength, 'region push: 1 gentle, 2 normal, 3 strong')}</div>
             <p class="muted" style="margin:0">Hot cards and story videos get a score for how big the story is, raised for a region behind its share of the news and lowered for one ahead of it. Breaking always posts at once.</p></fieldset>
