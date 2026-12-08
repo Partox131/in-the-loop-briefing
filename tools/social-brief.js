@@ -12,13 +12,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BskyClient } from '../src/bsky.js?v=3b28eda736';
-import { buildBrief } from '../src/brief.js?v=3b28eda736';
-import { makeHierarchy } from '../src/hierarchy.js?v=3b28eda736';
-import { newsPosts } from '../src/news.js?v=3b28eda736';
-import { makeVoice } from '../src/voices.js?v=3b28eda736';
-import { alertNews, regionSummary, regionsOf } from '../src/live.js?v=3b28eda736';
-import { alertUrl, storyOfItem, storyUrl } from '../src/story-links.js?v=3b28eda736';
+import { BskyClient } from '../src/bsky.js?v=a193e7bb96';
+import { buildBrief } from '../src/brief.js?v=a193e7bb96';
+import { makeHierarchy } from '../src/hierarchy.js?v=a193e7bb96';
+import { newsPosts } from '../src/news.js?v=a193e7bb96';
+import { makeVoice } from '../src/voices.js?v=a193e7bb96';
+import { alertNews, regionSummary, regionsOf } from '../src/live.js?v=a193e7bb96';
+import { alertUrl, storyOfItem, storyUrl } from '../src/story-links.js?v=a193e7bb96';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const HOUR = 3_600_000;

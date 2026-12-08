@@ -3,7 +3,9 @@
 // its <clip>.cues.json: each story card is read out as it appears ("Strait of
 // Hormuz. Tanker seized ..."), then a closing line on the end card. Confirmed
 // stories get no status line (Amir, 27 Nov 2026); a story that is not
-// confirmed keeps a short caveat, so the voice never states a claim as fact. Uses Piper, a free open-source text-to-speech engine that runs
+// confirmed keeps a short caveat, so the voice never states a claim as fact.
+// US and Canadian videos have no status line at all (Amir, 8 Dec 2026: "no
+// mention of confirmation is needed, only reporting the news"). Uses Piper, a free open-source text-to-speech engine that runs
 // offline (https://github.com/rhasspy/piper), and ffmpeg. No AI writes the
 // words: they are the card's own text.
 //
@@ -39,9 +41,11 @@ function cleanHeadline(h) {
 /** What to say for one card: plain words a speech engine reads well. */
 function lineFor(c, segWord = 'around the world') {
   // End on a question and a follow ask, not a web address (video research, 6 Dec 2026).
-  if (c.end) return "Which one are you watching? Follow In the Loop for what gets confirmed.";
+  // US and Canadian news is usually confirmed, so their videos don't talk about confirmation (Amir, 8 Dec 2026).
+  if (c.end) return /US|Canadian/.test(segWord) ? 'Which one are you watching? Follow In the Loop for what happens next.' : 'Which one are you watching? Follow In the Loop for what gets confirmed.';
   const head = cleanHeadline(c.headline).replace(/([^.!?])$/, '$1.');
-  const status = STATUS_LINE[c.status]?.(c.sources) || '';
+  // US and Canadian videos only report the news: no confirmation line (Amir, 8 Dec 2026).
+  const status = /US|Canadian/.test(segWord) ? '' : STATUS_LINE[c.status]?.(c.sources) || '';
   const where = c.where && !head.toLowerCase().includes(c.where.toLowerCase()) ? `${c.where}. ` : ''; // not twice: "Strait of Hormuz. Iran seizes a tanker in the Strait of Hormuz"
   return `${where}${head} ${status}`.trim();
 }
