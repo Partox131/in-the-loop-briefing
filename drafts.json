@@ -1,1 +1,99 @@
-{"date": "2026-12-08", "generatedAt": "2026-12-08T11:53:21Z", "sourceGeneratedAt": "2026-12-08T11:39:47.509Z", "notes": ["Site data is fresh (6:39 AM Toronto). The 5:30 AM daily clip did not record on its own again; I started it by hand (about 4 minutes), then remade it with 3 reworded stories (worked first time). Its first line is 12 words, at the limit.", "Skipped on purpose: the US Navy suicides story (14-18 outlets) because it is a sensitive topic and the video's version came from Telegram; Iran's top nuclear official saying talks aren't authorized (led by Press TV and state outlets); the UK Storm Shadow package for Ukraine (8 outlets) because it will be over 24 hours old by 8 AM.", "No Breaking stories. East Asia was thin (3 outlets at most: Australian police charge an accountant with spying for China). Canada's best was Carney not saying if he'll attend Modi's Toronto rally (5 outlets), weaker than the US pick. Qatar accusing Iran of hitting an LNG tanker (5 outlets, first seen 3 AM today) is a good one to watch."], "posts": [{"id": "2026-12-08-morning-1", "run": "morning", "kind": "brief", "when": "Morning brief · posts on its own at 8 AM", "title": "What moved in the last 24 hours", "why": "The best-sourced story in three areas: Middle East (Iran says four tankers hit mines in Hormuz: 14 outlets incl. Reuters, Anadolu, first seen 10:09 AM yesterday), Eastern Europe (Trump threatens troop and Ukraine aid cuts if the government shuts down: 10 outlets incl. Bloomberg, CNN, BBC, first seen 2:43 PM yesterday) and US politics (Democrats vow to investigate Trump's use of TikTok funds: 14 outlets incl. Washington Post, NBC News, Reuters, PBS, first seen 11:19 AM yesterday).", "platforms": [{"platform": "Bluesky", "text": "Last 24 hours:\n\n- Iran says four oil tankers hit mines and caught fire in Hormuz\n- Trump threatens troop and Ukraine aid cuts if the government shuts down\n- Democrats vow to investigate Trump's use of TikTok funds\n\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"}, {"platform": "Threads", "text": "What moved in the last 24 hours:\n\n- Iran says four oil tankers hit mines and caught fire in Hormuz (14 outlets incl. Reuters).\n- Trump threatens troop and Ukraine aid cuts if the government shuts down (10 outlets incl. Bloomberg, BBC).\n- Democrats vow to investigate Trump's use of TikTok funds (14 outlets incl. Washington Post, NBC News).\n\nSee each story on the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"}, {"platform": "X", "text": "What moved in the last 24 hours:\n\n- Iran says four oil tankers hit mines and caught fire in Hormuz\n- Trump threatens troop and Ukraine aid cuts if the government shuts down\n- Democrats vow to investigate Trump's use of TikTok funds\n\nLive map in the reply 👇", "reply": "Where each story is happening, and what's confirmed: https://inthelooplive.com/?utm_source=x&utm_medium=social&utm_campaign=brief"}]}, {"id": "2026-12-08-morning-2", "run": "morning", "when": "Daily video · TikTok, Reels, Shorts", "title": "Today's loop: 3 stories", "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2026-12-08.mp4", "why": "Three stories from different places, most surprising first: Iran saying four oil tankers hit mines and caught fire in Hormuz (17 outlets), Trump warning he may pull US troops from Europe and Asia (14 outlets), and air defences stopping a Houthi missile aimed at Riyadh (7 outlets).", "platforms": [{"platform": "TikTok", "text": "Iran says four oil tankers hit mines and caught fire in Hormuz.\nTrump warns he may pull US troops from Europe and Asia.\nAir defences stop a Houthi missile from Yemen aimed at Saudi capital Riyadh.\nWhich one are you watching?\nLive map: link in bio"}, {"platform": "Instagram", "text": "Iran says four oil tankers hit mines and caught fire in Hormuz.\nTrump warns he may pull US troops from Europe and Asia.\nAir defences stop a Houthi missile from Yemen aimed at Saudi capital Riyadh.\nWhich one are you watching?\nLive map: link in bio"}, {"platform": "YouTube title", "text": "Iran says four oil tankers hit mines in Hormuz, and 2 more stories"}, {"platform": "YouTube description", "text": "Today's loop, 3 stories:\n\nIran says four oil tankers hit mines and caught fire in Hormuz\nTrump warns he may pull US troops from Europe and Asia\nAir defences stop a Houthi missile from Yemen aimed at Saudi capital Riyadh\n\nFollow what's moving, live: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"}]}]}
+{
+ "date": "2026-12-08",
+ "generatedAt": "2026-12-08T11:53:21Z",
+ "sourceGeneratedAt": "2026-12-08T11:39:47.509Z",
+ "notes": [
+  "Site data is fresh (6:39 AM Toronto). The 5:30 AM daily clip did not record on its own again; I started it by hand (about 4 minutes), then remade it with 3 reworded stories (worked first time). Its first line is 12 words, at the limit.",
+  "Skipped on purpose: the US Navy suicides story (14-18 outlets) because it is a sensitive topic and the video's version came from Telegram; Iran's top nuclear official saying talks aren't authorized (led by Press TV and state outlets); the UK Storm Shadow package for Ukraine (8 outlets) because it will be over 24 hours old by 8 AM.",
+  "No Breaking stories. East Asia was thin (3 outlets at most: Australian police charge an accountant with spying for China). Canada's best was Carney not saying if he'll attend Modi's Toronto rally (5 outlets), weaker than the US pick. Qatar accusing Iran of hitting an LNG tanker (5 outlets, first seen 3 AM today) is a good one to watch."
+ ],
+ "posts": [
+  {
+   "id": "2026-12-08-morning-1",
+   "run": "morning",
+   "kind": "brief",
+   "when": "Morning brief · posts on its own at 8 AM",
+   "title": "What moved in the last 24 hours",
+   "why": "The best-sourced story in three areas: Middle East (Iran says four tankers hit mines in Hormuz: 14 outlets incl. Reuters, Anadolu, first seen 10:09 AM yesterday), Eastern Europe (Trump threatens troop and Ukraine aid cuts if the government shuts down: 10 outlets incl. Bloomberg, CNN, BBC, first seen 2:43 PM yesterday) and US politics (Democrats vow to investigate Trump's use of TikTok funds: 14 outlets incl. Washington Post, NBC News, Reuters, PBS, first seen 11:19 AM yesterday).",
+   "platforms": [
+    {
+     "platform": "Bluesky",
+     "text": "Last 24 hours:\n\n- Iran says four oil tankers hit mines and caught fire in Hormuz\n- Trump threatens troop and Ukraine aid cuts if the government shuts down\n- Democrats vow to investigate Trump's use of TikTok funds\n\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"
+    },
+    {
+     "platform": "Threads",
+     "text": "What moved in the last 24 hours:\n\n- Iran says four oil tankers hit mines and caught fire in Hormuz (14 outlets incl. Reuters).\n- Trump threatens troop and Ukraine aid cuts if the government shuts down (10 outlets incl. Bloomberg, BBC).\n- Democrats vow to investigate Trump's use of TikTok funds (14 outlets incl. Washington Post, NBC News).\n\nSee each story on the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"
+    },
+    {
+     "platform": "X",
+     "text": "What moved in the last 24 hours:\n\n- Iran says four oil tankers hit mines and caught fire in Hormuz\n- Trump threatens troop and Ukraine aid cuts if the government shuts down\n- Democrats vow to investigate Trump's use of TikTok funds\n\nLive map in the reply 👇",
+     "reply": "Where each story is happening, and what's confirmed: https://inthelooplive.com/?utm_source=x&utm_medium=social&utm_campaign=brief"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-08-morning-2",
+   "run": "morning",
+   "when": "Daily video · TikTok, Reels, Shorts",
+   "title": "Today's loop: 3 stories",
+   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2026-12-08.mp4",
+   "why": "Three stories from different places, most surprising first: Iran saying four oil tankers hit mines and caught fire in Hormuz (17 outlets), Trump warning he may pull US troops from Europe and Asia (14 outlets), and air defences stopping a Houthi missile aimed at Riyadh (7 outlets).",
+   "platforms": [
+    {
+     "platform": "TikTok",
+     "text": "Iran says four oil tankers hit mines and caught fire in Hormuz.\nTrump warns he may pull US troops from Europe and Asia.\nAir defences stop a Houthi missile from Yemen aimed at Saudi capital Riyadh.\nWhich one are you watching?\nLive map: link in bio"
+    },
+    {
+     "platform": "Instagram",
+     "text": "Iran says four oil tankers hit mines and caught fire in Hormuz.\nTrump warns he may pull US troops from Europe and Asia.\nAir defences stop a Houthi missile from Yemen aimed at Saudi capital Riyadh.\nWhich one are you watching?\nLive map: link in bio"
+    },
+    {
+     "platform": "YouTube title",
+     "text": "Iran says four oil tankers hit mines in Hormuz, and 2 more stories"
+    },
+    {
+     "platform": "YouTube description",
+     "text": "Today's loop, 3 stories:\n\nIran says four oil tankers hit mines and caught fire in Hormuz\nTrump warns he may pull US troops from Europe and Asia\nAir defences stop a Houthi missile from Yemen aimed at Saudi capital Riyadh\n\nFollow what's moving, live: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-08-timeline-1",
+   "run": "timeline",
+   "when": "Timeline video · approved by Amir",
+   "title": "Israel, Gaza and Lebanon in 72 seconds",
+   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/israel-gaza-lebanon-60s-2026-12-08.mp4",
+   "why": "Amir approved this video on 8 Dec 2026 and asked to post it everywhere. Made from the Israel, Gaza and Lebanon timeline: 11 moments from 7 October 2023 to the 6 December strike in Gaza City, with death tolls and who counted them.",
+   "platforms": [
+    {
+     "platform": "Bluesky",
+     "text": "Israel, Gaza and Lebanon: 1,159 days since 7 October, in 72 seconds. Two ceasefires, and neither is holding.\n\nFollow what happens next on our live map: https://inthelooplive.com/?view=middle-east"
+    },
+    {
+     "platform": "Threads",
+     "text": "Israel, Gaza and Lebanon: 1,159 days since 7 October, in 72 seconds.\n\nFrom the Hamas attack to the Gaza and Lebanon ceasefires, and why neither is holding. Every moment comes with its sources.\n\nFollow what happens next on our live map: https://inthelooplive.com/?view=middle-east"
+    },
+    {
+     "platform": "X",
+     "text": "Israel, Gaza and Lebanon: 1,159 days since 7 October, in 72 seconds. Two ceasefires, and neither is holding.\n\nFollow what happens next on our live map: https://inthelooplive.com/?view=middle-east"
+    },
+    {
+     "platform": "TikTok",
+     "text": "Israel, Gaza and Lebanon: 1,159 days since 7 October, in 72 seconds. Two ceasefires, and neither is holding.\nFollow what happens next on our live map: link in bio\n#Gaza #Israel #Lebanon #news"
+    },
+    {
+     "platform": "Instagram",
+     "text": "Israel, Gaza and Lebanon: 1,159 days since 7 October, in 72 seconds. Two ceasefires, and neither is holding.\nFollow what happens next on our live map: link in bio\n#Gaza #Israel #Lebanon #news"
+    },
+    {
+     "platform": "YouTube title",
+     "text": "Israel, Gaza and Lebanon since 7 October, in 72 seconds"
+    },
+    {
+     "platform": "YouTube description",
+     "text": "1,159 days since 7 October 2023: the Hamas attack, the wars in Gaza and Lebanon, the ceasefires, and why neither is holding. Death tolls are shown with who counted them.\n\nFollow what happens next on our live map: https://inthelooplive.com/?view=middle-east"
+    }
+   ]
+  }
+ ]
+}
