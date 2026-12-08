@@ -659,9 +659,9 @@
   /* The daily clip keeps its text inside the Reels, TikTok and Shorts safe area (Amir, 5 Dec 2026: the app's bar, buttons and caption covered it). Page px; the video is 2.5x. Same numbers as SAFE in tools/story-video.cjs. */
   html.clip .loopbars { top: 104px; left: 44px; right: 64px; }
   html.clip .loophead { top: 116px; left: 44px; right: 64px; }
-  html.clip .loopcap { left: 44px; right: 64px; bottom: 136px; }
+  html.clip .loopcap { left: 44px; right: 64px; bottom: 104px; }
   html.clip .loopshade { background: linear-gradient(180deg, rgba(14, 16, 38, .6) 0, rgba(14, 16, 38, 0) 22%, rgba(14, 16, 38, 0) 28%, rgba(14, 16, 38, .2) 38%, rgba(14, 16, 38, .48) 47%, rgba(14, 16, 38, .64) 56%, rgba(14, 16, 38, .7) 100%); }
-  html.clip .pshell .clipend { padding: 104px 64px 136px 44px; }
+  html.clip .pshell .clipend { padding: 104px 64px 104px 44px; }
   /* Keep it moving (video research fix 6, 6 Dec 2026): the story's bubble breathes and its outlets pop in one by one. */
   html.clip .looping .bubble .disc { transform-box: fill-box; transform-origin: center; animation: clipbeat 1.4s ease-in-out infinite; }
   @keyframes clipbeat { 50% { transform: scale(1.12); } }
@@ -2468,8 +2468,9 @@
       if (pl && m) {
         const [x, y] = state.api.project(m, pl.lon, pl.lat);
         const b0 = portrait(view === 'world' ? { x: 0, y: 0, w: m.width, h: m.height } : cropOf(view), aspect);
-        // The daily clip goes in closer so the place fills the frame (video research fix 6, 6 Dec 2026).
-        const b = CLIP ? { ...b0, w: b0.w * 0.6, h: b0.h * 0.6 } : b0;
+        // The daily clip goes in closer so the place fills the frame (video research fix 6, 6 Dec 2026),
+        // but not so close that you can't tell where it is (Amir, 8 Dec 2026: 0.6 → 0.8).
+        const b = CLIP ? { ...b0, w: b0.w * 0.8, h: b0.h * 0.8 } : b0;
         return { ...b, x: x - b.w / 2, y: y - b.h * 0.36 };
       }
     }
