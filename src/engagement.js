@@ -1,4 +1,4 @@
-// Engagement on our own posts, for Studio's Analytics tab (Amir, 2 Dec 2026:
+// Engagement on our own posts, for Studio's Analytics tab (2 Dec 2026:
 // "later on ... track engagement with those posts too"; "yeah lets go ahead").
 //
 // Free routes only:

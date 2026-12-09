@@ -20,7 +20,7 @@
 // source_click (a link out to an outlet or post), story_open and
 // briefing_open (links into the briefing page).
 (() => {
-  const GA_ID = 'G-Q772FJ2XNV'; // Amir's GA4 property (In the Loop)
+  const GA_ID = 'G-Q772FJ2XNV'; // our GA4 property (In the Loop)
   const ADVANCED = true;
   const KEY = 'itl-consent'; // 'granted' | 'denied'
   // EEA, UK, Switzerland and Quebec: ask before any analytics cookie.

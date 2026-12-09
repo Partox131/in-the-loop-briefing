@@ -11,8 +11,8 @@
 //
 // Browser-safe: no Node imports. No AI: parsing and matching are rules.
 
-import { canonicalUrl } from './storylines.js?v=a193e7bb96';
-import { makeVoice } from './voices.js?v=a193e7bb96';
+import { canonicalUrl } from './storylines.js?v=108fa6b455';
+import { makeVoice } from './voices.js?v=108fa6b455';
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
 
@@ -189,7 +189,7 @@ export function provinceOf(text) {
 
 export const ROLLUP_HOURS = 6;
 /**
- * Ground-report sources with many short reports (Shin's FromIran, Amir 1 Dec
+ * Ground-report sources with many short reports (Shin's FromIran, 1 Dec
  * 2026) are grouped, not capped: one storyline per province per 6-hour block,
  * so a burst of launch reports from Jask is one card, not twenty. Reports
  * with a province also carry its spot, for the map's ground-report markers.

@@ -1,13 +1,13 @@
 // Auto-posting breaking and hot news to our social channels (Studio, server/studio.js).
 //
-// Amir, 2 Dec 2026: "whatever we post on push notification can also be posted on
+// 2 Dec 2026: "whatever we post on push notification can also be posted on
 // our channels, this way we cover hot and breaking news in real time (this
 // excludes channels that require video). Then, we just can tune the content we
 // post or push notif all in one place."
 //
 // The push service (server/push.js) records every breaking or hot storyline in
 // push.db (`stories`). Studio reads that table every minute, picks what to post
-// under the settings below, holds each post for a few minutes so Amir can cancel
+// under the settings below, holds each post for a few minutes so the editor can cancel
 // it, then publishes it to Bluesky, Threads and X, and its share card as an
 // Instagram Story (3 Dec 2026).
 // Both services read the same settings file (alert-settings.json): Studio edits
@@ -15,22 +15,22 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=a193e7bb96';
-import { tagUrl } from './utm.js?v=a193e7bb96';
-import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=a193e7bb96';
-import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=a193e7bb96';
+import { lengthFor, LIMITS } from './social-publish.js?v=108fa6b455';
+import { tagUrl } from './utm.js?v=108fa6b455';
+import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=108fa6b455';
+import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=108fa6b455';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
 
 /**
  * The channels alerts may go to: text posts, plus the story's share card as an
- * Instagram Story (`igstory`, Amir, 3 Dec 2026), drawn on the server by
+ * Instagram Story (`igstory`, 3 Dec 2026), drawn on the server by
  * src/card-render.js. No Instagram feed, TikTok or YouTube (they need video).
  */
 export const ALERT_CHANNELS = ['bluesky', 'threads', 'x', 'igstory'];
 
-/** Defaults (2 Dec 2026). Amir tunes them himself in Studio's Alerts section. */
+/** Defaults (2 Dec 2026). The editor tunes them in Studio's Alerts section. */
 export const DEFAULT_SETTINGS = {
   autopost: true,          // master switch for social posts (Pause in Studio turns it off)
   holdMinutes: 5,          // a post waits this long in Studio, with Cancel, before it goes out
@@ -39,28 +39,28 @@ export const DEFAULT_SETTINGS = {
   maxAgeMinutes: 60,       // only stories first seen alerting this recently
   breaking: { push: true, post: true },
   hot: { push: true, post: true, maxPerDay: 6 },
-  // igstory: the alert's share card as an Instagram Story. Off for Amir's test on 3 Dec 2026, on since
+  // igstory: the alert's share card as an Instagram Story. Off for the editor's test on 3 Dec 2026, on since
   // 4 Dec 2026 ("I want breaking news and hot news cards to be automatically be posted on instagram's stories").
   channels: { bluesky: true, threads: true, x: true, igstory: true },
   // The morning video (the daily clip in the drafts) goes to Instagram (as a Reel),
-  // TikTok and YouTube on its own after the same hold (Amir, 2 Dec 2026: "tiktok and
+  // TikTok and YouTube on its own after the same hold (2 Dec 2026: "tiktok and
   // youtube can be the morning one for now"; Instagram added 3 Dec 2026 once its
   // connection worked: "make sure instagram posts also upload automatically").
   video: { instagram: true, tiktok: true, youtube: true },
   // The morning brief (the "Last 24 hours" text post in the drafts) goes to Bluesky, Threads and X
-  // on its own at 8 AM Toronto, like the morning video (Amir, 7 Dec 2026).
+  // on its own at 8 AM Toronto, like the morning video (7 Dec 2026).
   brief: { bluesky: true, threads: true, x: true },
-  // Story videos made from the news and posted on their own (src/story-video.js; Amir, 5 Dec 2026).
+  // Story videos made from the news and posted on their own (src/story-video.js; 5 Dec 2026).
   story: STORY_DEFAULTS,
   // Which Hot card or story video goes next: a score for how big the story is, balanced across regions and
-  // video types (src/post-score.js; Amir, 6 Dec 2026). Breaking never waits for it.
+  // video types (src/post-score.js; 6 Dec 2026). Breaking never waits for it.
   balance: BALANCE_DEFAULTS,
   v: 2,                    // settings version: files without it predate Instagram Stories being on
 };
 
 /** Video channels the morning clip may go to on its own. */
 export const VIDEO_CHANNELS = ['instagram', 'tiktok', 'youtube'];
-/** Where the morning brief posts on its own (Amir, 7 Dec 2026). */
+/** Where the morning brief posts on its own (7 Dec 2026). */
 export const BRIEF_CHANNELS = ['bluesky', 'threads', 'x'];
 
 const int = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Math.round(Number(v)))) : d);
@@ -92,7 +92,7 @@ export function cleanSettings(o = {}) {
  * The settings from alert-settings.json's text (project review, 2 Dec 2026, A5a).
  * No file yet (`text` null): the defaults. A file that exists but can't be read
  * or isn't valid JSON: the defaults with autoposting **off** and `unreadable`
- * set, so a broken file never posts on its own; Studio shows it and Amir saves
+ * set, so a broken file never posts on its own; Studio shows it and the editor saves
  * the settings again.
  */
 export function settingsFromText(text) {
@@ -169,7 +169,7 @@ export function composeAlert(item, channel) {
  * @param {object}   ctx      for the balance (src/post-score.js): { posted: [{area, at}] our automatic posts
  *                            (cards and videos) of the last 24 hours, videos: [{format, at}], status(story) → its
  *                            storyline's status }
- * Breaking is never capped, never counts toward a cap and never waits (Amir, 3 Dec 2026):
+ * Breaking is never capped, never counts toward a cap and never waits (3 Dec 2026):
  * the daily limits are for Hot only. With the balance on, one Hot story at a time goes out:
  * the best post score of at least the threshold; the rest wait for the next slot.
  * @returns {{post: object[], capped: object[], scored: {key, score, ...}[]}} stories to post, hot ones held
@@ -181,7 +181,7 @@ export function pickAlerts(stories, queued, settings, now, ctx = {}) {
   if (!s.autopost) return out;
   const seen = new Set(queued.map((q) => q.key));
   const counted = queued.filter((q) => ['held', 'sending', 'sent'].includes(q.status) && now - q.createdAt < 24 * HOUR);
-  let hot = counted.filter((q) => q.kind === 'hot').length; // Breaking never counts (Amir, 3 Dec 2026)
+  let hot = counted.filter((q) => q.kind === 'hot').length; // Breaking never counts (3 Dec 2026)
   let last = Math.max(0, ...counted.map((q) => q.createdAt));
   const fresh = stories
     .filter((x) => !seen.has(x.key) && isCurrent(x, now) && now - x.firstAt <= s.maxAgeMinutes * MIN && s[kindOf(x)]?.post)

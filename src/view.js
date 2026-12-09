@@ -1,8 +1,8 @@
 // Turn a brief (see brief.js) into the JSON the briefing web page renders.
 // Kept separate from the server so it's easy to test and to reuse.
 
-import { alertOf, headlineOf, isTopic, storyHeadline, segmentOf, stageTrack, trail } from './live.js?v=a193e7bb96';
-import { TIER_NAME } from './voices.js?v=a193e7bb96';
+import { alertOf, headlineOf, isTopic, storyHeadline, segmentOf, stageTrack, trail } from './live.js?v=108fa6b455';
+import { TIER_NAME } from './voices.js?v=108fa6b455';
 
 const HOUR = 3_600_000;
 // Story statuses that make the Key developments list.
@@ -83,7 +83,7 @@ export function coverage(posts) {
 }
 
 /**
- * Who you're hearing from (Amir, 2 Dec 2026: outlets, not countries): share of
+ * Who you're hearing from (2 Dec 2026: outlets, not countries): share of
  * on-topic posts and articles per outlet (the voice's affiliation), most first.
  * Each row keeps where the outlet is from (`region`) and, for state media, its
  * flag (`country`). Outlets past `top`, or under half a percent, fold into
@@ -120,8 +120,8 @@ export function outlets(posts, { top = 8 } = {}) {
 }
 
 /**
- * @param {Awaited<ReturnType<import('./brief.js?v=a193e7bb96').buildBrief>>} brief
- * @param {ReturnType<import('./hierarchy.js?v=a193e7bb96').makeHierarchy>} h
+ * @param {Awaited<ReturnType<import('./brief.js?v=108fa6b455').buildBrief>>} brief
+ * @param {ReturnType<import('./hierarchy.js?v=108fa6b455').makeHierarchy>} h
  */
 export function briefView(brief, h, { now = new Date() } = {}) {
   const id = brief.node.id;
@@ -179,7 +179,7 @@ export function briefView(brief, h, { now = new Date() } = {}) {
     map: !kind
       ? (seg && seg !== 'geo' ? { view: 'world', area: null, segment: seg } : null)
       : { ...(kind === 'story' ? { view: onMap.at(-2).id, area: id } : { view: h.get(id).place ? id : 'world', area: null }), segment: seg },
-    // The mini map at the top of the page (in place of the 24-hour dial, Amir 27 Nov 2026).
+    // The mini map at the top of the page (in place of the 24-hour dial, 27 Nov 2026).
     mini: miniMap(h, onMap, id, kind, stories),
     // "What changed", built from the data (no AI).
     recap: {

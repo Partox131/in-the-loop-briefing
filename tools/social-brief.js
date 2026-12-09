@@ -3,7 +3,7 @@
 // Runs once a day in the public site's "Resource stats" workflow (deploy/stats.yml),
 // which can reach Bluesky and the site; it is pushed to the "stats" branch next to
 // the dashboard's CSV files. A daily Claude routine reads it and writes the day's
-// post drafts for Amir to review (social media workstream, 26 Nov 2026). No AI here:
+// post drafts for the editor to review (social media workstream, 26 Nov 2026). No AI here:
 // this only picks and describes stories with the same code the live map uses.
 //
 //   node tools/social-brief.js [--news <url or file of news.json>]
@@ -12,13 +12,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BskyClient } from '../src/bsky.js?v=a193e7bb96';
-import { buildBrief } from '../src/brief.js?v=a193e7bb96';
-import { makeHierarchy } from '../src/hierarchy.js?v=a193e7bb96';
-import { newsPosts } from '../src/news.js?v=a193e7bb96';
-import { makeVoice } from '../src/voices.js?v=a193e7bb96';
-import { alertNews, regionSummary, regionsOf } from '../src/live.js?v=a193e7bb96';
-import { alertUrl, storyOfItem, storyUrl } from '../src/story-links.js?v=a193e7bb96';
+import { BskyClient } from '../src/bsky.js?v=108fa6b455';
+import { buildBrief } from '../src/brief.js?v=108fa6b455';
+import { makeHierarchy } from '../src/hierarchy.js?v=108fa6b455';
+import { newsPosts } from '../src/news.js?v=108fa6b455';
+import { makeVoice } from '../src/voices.js?v=108fa6b455';
+import { alertNews, regionSummary, regionsOf } from '../src/live.js?v=108fa6b455';
+import { alertUrl, storyOfItem, storyUrl } from '../src/story-links.js?v=108fa6b455';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const HOUR = 3_600_000;

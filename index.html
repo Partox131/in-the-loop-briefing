@@ -24,8 +24,8 @@
 <meta name="twitter:image" content="https://inthelooplive.com/og-image.png">
 <title>In the Loop: live map of world news, US and Canadian politics</title>
 <script>if (/[?&](node|since)=/.test(location.search)) location.replace('briefing.html' + location.search + location.hash);</script>
-<script src="/alerts.js?v=403593a34b" defer></script>
-<script src="analytics.js?v=0d45e148b4"></script>
+<script src="/alerts.js?v=83ce99459f" defer></script>
+<script src="analytics.js?v=dd1dbf84eb"></script>
 <script src="signup.js?v=1cae810f2d" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://inthelooplive.com/#website","name":"In the Loop","url":"https://inthelooplive.com/","publisher":{"@id":"https://inthelooplive.com/#org"}},{"@type":"Organization","@id":"https://inthelooplive.com/#org","name":"In the Loop","url":"https://inthelooplive.com/","logo":"https://inthelooplive.com/og-image.png"}]}</script>
@@ -215,7 +215,7 @@
   .sq { display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: var(--sq, var(--confirmed)); box-sizing: border-box; flex: none; }
   .sq.k-claim { background: none; border: 1.5px dashed var(--muted); }
   .sq.k-other { background: none; border: 1.5px solid color-mix(in srgb, var(--muted) 70%, transparent); }
-  /* Colour = how far the story got, shape = who said it (Amir, 4 Dec 2026). */
+  /* Colour = how far the story got, shape = who said it (4 Dec 2026). */
   .st-reported { --sq: var(--reported-dot); } .st-disputed { --sq: var(--disputed); }
   .who { font-size: 14px; color: var(--muted); }
   .who > summary { list-style: none; cursor: pointer; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; border-radius: 6px; }
@@ -305,7 +305,7 @@
   .ground:focus-visible circle, .ground.sel circle { stroke-width: calc(2.6px * var(--s, 1)); }
   .ground { cursor: pointer; }
   .ground.sel circle { fill: color-mix(in srgb, #b45309 30%, transparent); }
-  /* The card a ground-report ring opens (Amir, 4 Dec 2026), in the key's corner. */
+  /* The card a ground-report ring opens (4 Dec 2026), in the key's corner. */
   .gcard { width: min(360px, calc(100% - 28px)); font-size: 14px; line-height: 1.45; }
   .gcard .khead b { display: grid; gap: 2px; font: 650 18px/1.2 var(--display); }
   .gcard .gkick { font: 700 11px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: #b45309; }
@@ -387,8 +387,8 @@
   .banner { background: var(--banner-bg); color: var(--reported); padding: 10px 40px; font-size: 14px; }
   .footnote { font-size: 14px; color: var(--muted); max-width: 80ch; margin: 18px 2px 0; }
   .loading { padding: 64px 32px; text-align: center; color: var(--muted); }
-  /* Loading: the Live dial "catching up" (Amir picked it, 26 Nov 2026). The arc closes the loop, then reopens a turn further on. */
-  /* First-load screen fills the window with a big dial (Amir, 27 Nov 2026); anything after it (the crawler text on the map page) sits below the fold. */
+  /* Loading: the Live dial "catching up" (the editor picked it, 26 Nov 2026). The arc closes the loop, then reopens a turn further on. */
+  /* First-load screen fills the window with a big dial (27 Nov 2026); anything after it (the crawler text on the map page) sits below the fold. */
   .loading:has(.loopspin) { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 32px; box-sizing: border-box; font-size: 17px; }
   .loopspin { width: 64px; height: 64px; flex: none; overflow: visible; }
   .loading > .loopspin { width: clamp(120px, 30vmin, 200px); height: auto; aspect-ratio: 1; }
@@ -632,7 +632,7 @@
   .pshell .loopbtn { margin-top: 10px; border: 1px solid var(--line); background: var(--raise); color: var(--ink); border-radius: 999px; min-height: 44px; padding: 0 16px; font-weight: 600; font-size: 14px; }
   .loop { color: #fff; }
   .pshell .loop { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
-  /* Shade fades in from the middle (Amir, 4 Dec 2026: the solid panel from UI review P6 made the bottom of the daily clip too dark). */
+  /* Shade fades in from the middle (4 Dec 2026: the solid panel from UI review P6 made the bottom of the daily clip too dark). */
   .loopshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 16, 38, .6) 0, rgba(14, 16, 38, 0) 22%, rgba(14, 16, 38, 0) 46%, rgba(14, 16, 38, .88) 78%); }
   /* While a story plays only country names stay on the map (UI review P6): no label shows through the caption. */
   .pshell.looping .bubble .lbl, .pshell.looping .btag, .pshell.looping .ground, .pshell.looping .sigm, .pshell.looping .arclabel, .pshell.looping .quake text, .pshell.looping .spot text, .pshell.looping .advtag { display: none; }
@@ -656,7 +656,7 @@
   html.clip .itl-consent { display: none; }
   /* The recorded clip is cut to each story's spoken line (tools/edit-clip.cjs), so a timed fill would stop part-way: show the bars as steps. */
   html.clip .loopbars i.on b { animation: none; }
-  /* The daily clip keeps its text inside the Reels, TikTok and Shorts safe area (Amir, 5 Dec 2026: the app's bar, buttons and caption covered it). Page px; the video is 2.5x. Same numbers as SAFE in tools/story-video.cjs. */
+  /* The daily clip keeps its text inside the Reels, TikTok and Shorts safe area (5 Dec 2026: the app's bar, buttons and caption covered it). Page px; the video is 2.5x. Same numbers as SAFE in tools/story-video.cjs. */
   html.clip .loopbars { top: 104px; left: 44px; right: 64px; }
   html.clip .loophead { top: 116px; left: 44px; right: 64px; }
   html.clip .loopcap { left: 44px; right: 64px; bottom: 104px; }
@@ -792,7 +792,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=a193e7bb96').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=108fa6b455').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -908,7 +908,7 @@
   const factsLine = (x) => state.api?.live?.facts?.(x).line || '';
   const storyStatus = (x) => (x.status === 'claimed' ? claimText(x) : STATUS[x.status] || x.status);
   const COLOR = { corroborated: 'var(--confirmed)', reported: 'var(--reported-dot)', claimed: 'var(--muted)', disputed: 'var(--disputed)', quiet: 'var(--muted)' };
-  // Source tally (Amir, 30 Nov 2026, from the Inspora review): one square per
+  // Source tally (30 Nov 2026, from the Inspora review): one square per
   // voice in the order they reported; filled = an independent source, dashed =
   // a side's claim, empty outline = a voice that doesn't count. `tally` comes
   // from src/live.js tallyOf.
@@ -1137,7 +1137,7 @@
   // What part of its map a view shows, in that map's pixels. A region shows
   // all of it; a broad topic crops to its stories (same aspect, so the frame
   // keeps its height as the camera moves in).
-  // Topics the map zooms far into (Amir, 4 Dec 2026): the narrowest crop as a
+  // Topics the map zooms far into (4 Dec 2026): the narrowest crop as a
   // share of the region map (0.42 for the rest). Close up, the region's
   // `detail` (build/make-detail.js) swaps in sharper outlines and town names.
   const CLOSE = { 'israel-gaza': 0.13 };
@@ -1268,7 +1268,7 @@
     // The night side of the world map, where the sun has set (moves as you watch).
     const night = mapId === 'world' ? nightPath(m) : '';
     // Ground reports (Shin's FromIran) of the last 12 hours: one dashed ring per Iranian province, unverified.
-    // A tap opens a card that says what they are (groundCard), not Shin's site (Amir, 4 Dec 2026).
+    // A tap opens a card that says what they are (groundCard), not Shin's site (4 Dec 2026).
     const ground = mapId !== 'world' && !m.city ? (d.ground || []).slice(0, 12).map((g) => {
       const [x, y] = state.api.project(m, g.lon, g.lat);
       const r = (8 + Math.min(8, Math.sqrt(g.count) * 2.5)) * k;
@@ -1384,7 +1384,7 @@
   // On the world map, pointing at a region lifts the countries at its heart
   // and around it (backgrounders.json "focus" and "watch") off the map,
   // tinted in the region's status colour, like the raised United States.
-  // Since 28 Nov 2026 (Amir) they sit flat with highlighted borders and lift, taller the busier, on hover or tap. Russia stays flat: lifting it would light up all of
+  // Since 28 Nov 2026  they sit flat with highlighted borders and lift, taller the busier, on hover or tap. Russia stays flat: lifting it would light up all of
   // Siberia for "Eastern Europe".
   function lift(r, m, d) {
     const bgr = state.bg?.regions?.[r.id];
@@ -1443,7 +1443,7 @@
   }
 
   /** "@us", "@ca": the flight from the world map into a country's section. */
-  // No "Just in" list on the geopolitics world map (Amir, 25 Nov 2026):
+  // No "Just in" list on the geopolitics world map (25 Nov 2026):
   // people first pick what they want to follow, then get a list. The map
   // takes the whole width there.
   const sideFor = (key, view) => Boolean(SEGS[key]) || view !== 'world' || Boolean(intoSeg(view));
@@ -1722,7 +1722,7 @@
     const signals = liveSignals(regionId, names, ev);
     return advice || deaths || signals ? `<div class="facts">${signals}${advice}${deaths}</div>` : '';
   }
-  // Live signals (2 Dec 2026, Amir, from the OSIRIS review): internet (IODA),
+  // Live signals (2 Dec 2026, from the OSIRIS review): internet (IODA),
   // planes in the sky (adsb.lol), ships through the straits (IMF PortWatch).
   // Measurements, not news: they show something changed, not why.
   function liveSignals(regionId, names, ev) {
@@ -1752,7 +1752,7 @@
       credits.push('Airspace: EASA conflict zone bulletins, warnings to European airlines');
     }
     if (regionId === 'east-asia' && ev.pla?.latest) {
-      // Taiwan's defence ministry's daily count (7 Dec 2026, Amir, weekly source discovery).
+      // Taiwan's defence ministry's daily count (7 Dec 2026, weekly source discovery).
       const d = ev.pla.latest, u = ev.pla.usual;
       const high = u && (d.aircraft >= Math.max(2 * u.aircraft, u.aircraft + 10) || d.ships >= Math.max(2 * u.ships, u.ships + 5));
       rows.push(['PLA around Taiwan', `<a${high ? ' class="down"' : ''} href="https://www.mnd.gov.tw/en/news/plaactlist" target="_blank" rel="noopener">${d.aircraft} aircraft, ${d.ships} navy ships</a>${u ? ` <span class="muted">(usual ${Math.round(u.aircraft)} and ${Math.round(u.ships)})</span>` : ''} <span class="muted">· 24 h to 6 a.m. ${esc(dateText(d.date))}</span>`]);
@@ -1772,7 +1772,7 @@
   const EV_ICON = { fire: '🛰', quake: '〰', ship: '⚓', advice: '⚠', internet: '🌐', air: '✈', transit: '🚢', alert: '🚨', pla: '✈' };
   const evidenceList = (s) => (s.evidence?.length ? `<div class="ev">${s.evidence.map((e) => `<a class="k-${esc(e.kind)}" href="${safeUrl(e.url)}" target="_blank" rel="noopener">${EV_ICON[e.kind] || '⚠'} ${esc(e.text)} <small>· ${esc(e.source)}</small></a>`).join('')}</div>` : '');
 
-  // The way into Timelines (docs/design/timelines.md, mock-up 7; Amir, 4 Dec 2026):
+  // The way into Timelines (docs/design/timelines.md, mock-up 7; 4 Dec 2026):
   // a row in the phone sheet and a panel at the top of the right column on desktop,
   // listing the region's stories. Nothing shows until timelines.json is there.
   const PLAY_SVG = '<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/></svg>';
@@ -1840,7 +1840,7 @@
     };
     const story = (x) => `<div class="row"><span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span><span>${by(x)}</span>${x.place ? `<span class="area-tag">${esc(x.place.label)}</span>` : ''}<span>latest ${esc(ago(x.lastSeen))}</span></div>`;
     const [top, ...more] = s.top;
-    // Facts rows (Amir, 30 Nov 2026, from the Inspora review): label and value
+    // Facts rows (30 Nov 2026, from the Inspora review): label and value
     // pairs instead of number tiles, quicker to scan.
     const statusCell = `<span class="fstat c-${esc(top.status)}">${esc(storyStatus(top))}</span><small>${by(top)}</small>`;
     return `<section class="panel sum" aria-labelledby="sumh">${head}
@@ -1898,7 +1898,7 @@
     </section>`;
   }
 
-  // Story panel (Amir, 30 Nov 2026, from the Inspora review): a picked story
+  // Story panel (30 Nov 2026, from the Inspora review): a picked story
   // opens in a panel over the page instead of the side column, with its own
   // link (?area=), ✕ / Esc to close and ← → through today's biggest stories
   // (live.tour), the map moving to each. On phones it is the top of the sheet.
@@ -2014,7 +2014,7 @@
     const parent = state.api.live.trail(a.id).at(-2);
     const stored = storedOf(a, lead);
     const key = stored ? state.api.links.storyKey(stored.id) : null;
-    // UI review S2 (Amir, 3 Dec 2026: "the same as the review doc"): the panel
+    // UI review S2 (3 Dec 2026: "the same as the review doc"): the panel
     // leads with the news. The place is a small line above; its fixed
     // description moves down to "About this place".
     const title = lead ? lead.headline : stored ? oneLine(stored.headline, 160) : a.label;
@@ -2057,12 +2057,12 @@
     </section>`;
   }
 
-  // Share card (Amir, 2 Dec 2026, second Inspora review): a 1080×1920 image of
+  // Share card (2 Dec 2026, second Inspora review): a 1080×1920 image of
   // a story (src/share-card.js), from the story panel's "Share card" button, and
   // for Studio, which loads this page hidden (?cards=1) and asks window.itlCards.
   // `given` (the server's autopost, src/card-render.js): the alert it is posting, { kind, headline, bio }
   // (bio: an Instagram Story, which can't carry a link, so the footer says "Full story: link in bio").
-  // With it, a place without a story of its own gives no card (Amir, 4 Dec 2026: a Story read
+  // With it, a place without a story of its own gives no card (4 Dec 2026: a Story read
   // "What's happening in Rulings on the administration" with nothing else on it).
   function cardInputs(id, v = state.data, given = null) {
     const live = state.api.live;
@@ -2073,7 +2073,7 @@
       const a = d?.areas?.find((x) => x.id === id);
       if (!a || a.topic) continue;
       if (given && !a.storylines?.[0]) continue;
-      // The card shows the story its chip names (Amir, 6 Dec 2026: a Breaking card showed the
+      // The card shows the story its chip names (6 Dec 2026: a Breaking card showed the
       // place's top story, a Telegram one, titled "What's happening in Lebanon"): the alert
       // being posted (by id, else by its posts), else this place's alert, with its own story.
       const alerts = [...(d.breaking || []), ...(d.hot || [])];
@@ -2186,7 +2186,7 @@
     </section>`;
   }
 
-  // Breaking and hot news anywhere we follow (src/live.js alertNews; Amir,
+  // Breaking and hot news anywhere we follow (src/live.js alertNews;
   // 27 Nov 2026). Breaking: a new event, 2+ independent sources within 30
   // minutes, for an hour. Hot: widely covered now, 4+ independent sources in
   // 6 hours. Since 30 Nov 2026 (Inspora review) one pill on the map instead of
@@ -2238,7 +2238,7 @@
     return `<div class="kcard" role="dialog" aria-labelledby="kh"><div class="khead"><b id="kh">Map key</b><button class="ib" data-key aria-expanded="true" aria-label="Close map key">×</button></div><ul>${keyItems().map(([sw, t]) => `<li>${sw}<span>${esc(t)}</span></li>`).join('')}</ul></div>`;
   }
 
-  // A ground-report ring opens this card in the key's corner (Amir, 4 Dec
+  // A ground-report ring opens this card in the key's corner (4 Dec
   // 2026: going straight to Shin's site was confusing): what the reports are,
   // who sends them, why they're unverified, the newest three, and a link out.
   function groundCard(g) {
@@ -2469,7 +2469,7 @@
         const [x, y] = state.api.project(m, pl.lon, pl.lat);
         const b0 = portrait(view === 'world' ? { x: 0, y: 0, w: m.width, h: m.height } : cropOf(view), aspect);
         // The daily clip goes in closer so the place fills the frame (video research fix 6, 6 Dec 2026),
-        // but not so close that you can't tell where it is (Amir, 8 Dec 2026: 0.6 → 0.8).
+        // but not so close that you can't tell where it is (8 Dec 2026: 0.6 → 0.8).
         const b = CLIP ? { ...b0, w: b0.w * 0.8, h: b0.h * 0.8 } : b0;
         return { ...b, x: x - b.w / 2, y: y - b.h * 0.36 };
       }
@@ -2857,7 +2857,7 @@
     const world = state.view === 'world';
     const topic = topicOf(state.view);
     const region = regionOf(state.view);
-    // A topic gives one total and its breakdown (UI review S2, Amir 3 Dec 2026):
+    // A topic gives one total and its breakdown (UI review S2, 3 Dec 2026):
     // "22 reports in the last 6h: 7 on the Strait of Hormuz, 15 general".
     const byCount = [...active].sort((x, y) => y.count - x.count);
     const sub = topic && (active.length || d.other)
@@ -3082,7 +3082,7 @@
     document.querySelector('.spanel #sph')?.focus({ preventScroll: true });
   }
 
-  // A Breaking or Hot alert's Open button (Amir, 4 Dec 2026): straight to the
+  // A Breaking or Hot alert's Open button (4 Dec 2026): straight to the
   // story it names, the panel open and the map on its place, not just the
   // place's map with its biggest story.
   function openAlert(alertId) {
@@ -3099,7 +3099,7 @@
     showFocus(b.topicId, home, { area: b.topicId, uris: b.uris || [], alert: b.story || null });
   }
 
-  // An alert's deep link (push alerts, social posts; Amir, 5 Dec 2026: a
+  // An alert's deep link (push alerts, social posts; 5 Dec 2026: a
   // tapped alert must land on the news it named). The key is the alert's lead
   // post (src/story-links.js alertUrl). While the story is Breaking or Hot it
   // opens like the pill's Open button; later, the stored storyline holding
@@ -3316,9 +3316,9 @@
   }
 
   function maybeTour() {
-    // Today's loop is never offered on its own (Amir, 4 Dec 2026): phones start it
+    // Today's loop is never offered on its own (4 Dec 2026): phones start it
     // with the "▶ Today's loop" button, desktop with "Take the tour" (no autoplay,
-    // Amir, 1 Dec 2026). Only ?clip=1 (recording the daily clip) plays it by itself.
+    // 1 Dec 2026). Only ?clip=1 (recording the daily clip) plays it by itself.
     if (CLIP && PHONE()) setTimeout(startTour, 1500);
   }
 

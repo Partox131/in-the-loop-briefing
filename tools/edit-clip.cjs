@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Cuts a recording from tools/record-loop.cjs into a tight, voiced clip
-// (Amir, 2 Dec 2026: the first seconds decide whether people keep watching,
+// (2 Dec 2026: the first seconds decide whether people keep watching,
 // so the news has to start at once and the moves between stories must be
 // smooth, with a whoosh).
 //

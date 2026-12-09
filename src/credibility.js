@@ -1,4 +1,4 @@
-// Source credibility profiles (Amir, 26 Nov 2026; framework in the Claude Doc
+// Source credibility profiles (26 Nov 2026; framework in the Claude Doc
 // "Source credibility and event capture", summarised in
 // docs/workstreams/sources.md). Each source has:
 //
@@ -14,7 +14,7 @@
 // outlet's feed, Bluesky account and Telegram channel count as one source.
 // Anything not listed is independent (tier 4 accounts are official).
 
-import { copyKeyOf, wireOf } from './copies.js?v=a193e7bb96';
+import { copyKeyOf, wireOf } from './copies.js?v=108fa6b455';
 
 /** Independence classes, most independent first. `short` is the label next to the source. */
 export const CLASSES = {
@@ -24,7 +24,7 @@ export const CLASSES = {
   'state-controlled': { label: 'State-controlled', short: 'state', note: 'The government or military sets the line' },
   official: { label: 'Official', short: 'official', note: 'Speaks for a government, army or institution' },
   partisan: { label: 'Partisan', short: 'partisan', note: 'Openly aligned with one side, not state-run' },
-  // Anonymous OSINT and aggregator accounts (Amir, 28 Nov 2026): often fast,
+  // Anonymous OSINT and aggregator accounts (28 Nov 2026): often fast,
   // sometimes wrong, owners unknown. Shown, labelled, never confirm.
   unverified: { label: 'Unverified', short: 'unverified', note: 'Anonymous account: who runs it and how it checks is unknown' },
 };
@@ -44,7 +44,7 @@ export const CONFLICTS = {
   // The Houthis have no state media in our list, but outlets quote them ("Houthis say…").
   'yemen': { label: 'Yemen and the Red Sea', parties: ['Houthis', 'SA', 'AE', 'US', 'IL'], nodes: ['red-sea'] },
   // Gulf rivalries: Qatar against Saudi Arabia, the UAE and Bahrain, and Qatar's
-  // own mediation (Amir agreed for Al Jazeera, 26 Nov 2026).
+  // own mediation (the editor agreed for Al Jazeera, 26 Nov 2026).
   'gulf': { label: 'Gulf politics', parties: ['QA', 'SA', 'AE', 'BH'], nodes: [] },
 };
 
@@ -75,7 +75,7 @@ export const SOURCE_CLASS = {
   'Arab News': { independence: 'state-funded' },
   'The National': { independence: 'state-funded' },
   'Anadolu Agency': { independence: 'state-funded' },
-  // Privately owned but government-aligned; labelled like Anadolu (Amir, 1 Dec 2026).
+  // Privately owned but government-aligned; labelled like Anadolu (1 Dec 2026).
   'Daily Sabah': { independence: 'state-funded' },
   // Western and Asian state-funded outlets
   'France 24': { independence: 'state-funded' },
@@ -115,17 +115,17 @@ export const SOURCE_CLASS = {
   'OSINT Live': { independence: 'unverified' },
   'Alsaa Live News': { independence: 'unverified' },
   'Lebanese News and Updates': { independence: 'unverified' },
-  // Anonymous ground reports from inside Iran, via Shin's FromIran network (Amir, 1 Dec 2026).
+  // Anonymous ground reports from inside Iran, via Shin's FromIran network (1 Dec 2026).
   'Shin (FromIran)': { independence: 'unverified' },
   // State media and officials added 28 Nov 2026
   'Mehr News': { independence: 'state-controlled' },
   WAM: { independence: 'state-controlled' },
   CNA: { independence: 'state-funded' },
   'US Government': { independence: 'official' },
-  // Added 3 Dec 2026 (weekly source discovery, Amir picked them).
+  // Added 3 Dec 2026 (weekly source discovery, the editor picked them).
   'Taiwan Government': { independence: 'official' },
   'Iran International': { independence: 'partisan', partyTo: ['iran-war'] },
-  // Added 7 Dec 2026 (weekly source discovery, Amir picked them).
+  // Added 7 Dec 2026 (weekly source discovery, the editor picked them).
   TVO: { independence: 'public' },
   'Alberta Government': { independence: 'official' },
   'Government of Canada': { independence: 'official' },

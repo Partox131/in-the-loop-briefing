@@ -162,7 +162,7 @@
   const cards = {}; // postId -> {story, theme, blob, alt, src}: the share card picked for the post
   const CARD_CH = ['bluesky', 'threads', 'x'];
 
-  // Share cards (Amir, 2 Dec 2026): the live map draws them (window.itlCards in
+  // Share cards (2 Dec 2026): the live map draws them (window.itlCards in
   // public/live.html), so Studio loads it once, hidden, when a card is first wanted.
   let cardsReady = null;
   function cardsApi() {
@@ -201,7 +201,7 @@
       ${c?.blob ? igStoryHtml(p, c) : ''}
       ${c?.err ? `<p class="err">${esc(c.err)}</p>` : ''}</div></details>`;
   }
-  // The same card as an Instagram Story (Amir, 3 Dec 2026). Stories take no caption or link.
+  // The same card as an Instagram Story (3 Dec 2026). Stories take no caption or link.
   function igStoryHtml(p, c) {
     const s = S.sends[p.id]?.igstory;
     const locked = s && (s.status === 'sent' || s.status === 'sending');
@@ -385,11 +385,11 @@
     document.getElementById('out').onclick = async () => { await api('/studio/logout', {}).catch(() => {}); setToken(null); signin(false); };
   }
 
-  // ---- Breaking news: what pushes and what posts on its own (Amir, 2 Dec 2026) ----
+  // ---- Breaking news: what pushes and what posts on its own (2 Dec 2026) ----
   const ALERT_CH = ['bluesky', 'threads', 'x', 'igstory'];
   const VIDEO_CH = ['instagram', 'tiktok', 'youtube'];
   const BRIEF_CH = ['bluesky', 'threads', 'x'];
-  const folds = {}; // which autopost folds Amir opened or closed (kept across redraws)
+  const folds = {}; // which autopost folds the editor opened or closed (kept across redraws)
   const STORY_NAMES = { claim: 'Claim to confirmed', first: 'Who said it first', update: 'Update' };
   /** Regions where story videos may tell who claimed, confirmed or said it first (src/story-video.js STORY_AREAS). */
   const STORY_AREAS = { 'middle-east': 'Middle East', 'eastern-europe': 'Ukraine and Russia', 'east-asia': 'East Asia' };
@@ -422,8 +422,8 @@
         ${a.status === 'capped' ? '<div class="actions"><button class="quiet" data-al="now">Post it anyway</button></div>' : ''}
       </div>`;
     };
-    // Amir, 7 Dec 2026: "the first list is too long". What still waits for a Cancel stays on top; the rest
-    // folds into two closed lists, posts and videos, that stay as Amir left them across redraws.
+    // 7 Dec 2026: "the first list is too long". What still waits for a Cancel stays on top; the rest
+    // folds into two closed lists, posts and videos, that stay as the editor left them across redraws.
     const live = (a) => ['making', 'held', 'capped'].includes(a.status);
     const isVideo = (a) => a.kind === 'video' || a.kind === 'story';
     const fold = (key, title, list) => {
@@ -446,7 +446,7 @@
       <p class="muted" style="margin:0">What pushes, what posts, the channels and the daily limits are in <button class="link" data-tab="settings">Settings</button>.</p>
     </section>`;
   }
-  /** Settings tab: what pushes and posts on its own, and the limits (Amir, 3 Dec 2026: "give settings and channels their own tab"). */
+  /** Settings tab: what pushes and posts on its own, and the limits (3 Dec 2026: "give settings and channels their own tab"). */
   function alertSettingsHtml() {
     if (!S.alerts) return '';
     const st = S.alerts.settings;
@@ -502,7 +502,7 @@
     ${subscribersHtml(st.subscribers)}`;
   }
 
-  // ---- Email sign-ups (Amir, 3 Dec 2026): totals and by day, counts only ----
+  // ---- Email sign-ups (3 Dec 2026): totals and by day, counts only ----
   function subscribersHtml(e) {
     const head = '<section class="card" aria-labelledby="subh"><h2 id="subh">Email sign-ups</h2>';
     if (!e) return `${head}<p class="muted" style="margin:0">No sign-up list on this server yet.</p></section>`;
@@ -644,7 +644,7 @@
     if (pick && ev.target.hasAttribute('data-cardig')) { cards[pick.dataset.cardpick].ig = ev.target.checked; const b = pick.closest('article')?.querySelector('[data-act=approve]'); if (b) disarm(b); return; }
     if (pick && ev.target.dataset.card) { cards[pick.dataset.cardpick][ev.target.dataset.card] = ev.target.value; clearTimeout(timer); timer = setTimeout(load, 120000); makeCard(pick.dataset.cardpick); }
   });
-  // Only Amir's own taps count (the toggle event also fires when a fold is drawn open).
+  // Only the editor's own taps count (the toggle event also fires when a fold is drawn open).
   app.addEventListener('click', (ev) => { const sm = ev.target.closest('[data-fold] > summary'); if (sm) folds[sm.parentElement.dataset.fold] = !sm.parentElement.open; });
   app.addEventListener('toggle', (ev) => { const d = ev.target; if (d.matches?.('[data-cardpick]') && d.open) openCardPick(d.dataset.cardpick); }, true);
 

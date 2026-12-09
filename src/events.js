@@ -1,4 +1,4 @@
-// Free event data (Amir, 28 Nov 2026): measurements and official acts that
+// Free event data (28 Nov 2026): measurements and official acts that
 // aren't news but help check it. Proposal:
 // https://claude.ai/artifact/5c8Txket8XX9mVQTN23RoL
 //
@@ -23,7 +23,7 @@
 //                   a month behind. Backgrounders only, never Breaking or Hot.
 //   Internet        IODA (Georgia Tech, free public API): how many of a
 //                   country's networks answer pings, against its last week.
-//                   A sudden fall is a blackout or a big cut (2 Dec 2026, Amir,
+//                   A sudden fall is a blackout or a big cut (2 Dec 2026,
 //                   from the OSIRIS review).
 //   Flights         adsb.lol (ODbL 1.0): planes seen over a country each
 //                   hour, against the same hour on other days. An emptied sky
@@ -35,12 +35,12 @@
 //   warnings        Safety Agency; reproduction allowed with the source
 //                   acknowledged): the countries whose airspace the EU warns
 //                   airlines about. A new or withdrawn bulletin is a change,
-//                   like travel advice (3 Dec 2026, Amir, weekly source discovery).
+//                   like travel advice (3 Dec 2026, weekly source discovery).
 //   PLA around      Taiwan's Ministry of National Defense (Air Force
 //   Taiwan          Command HQ RSS, a government press release; credited):
 //                   each day's count of Chinese military aircraft, navy
 //                   ships and official ships around Taiwan, against the last
-//                   30 days (7 Dec 2026, Amir, weekly source discovery).
+//                   30 days (7 Dec 2026, weekly source discovery).
 //   Air raid        alerts.in.ua (volunteer-run, official sources; free token,
 //   alerts          our server proxies it): when each Ukrainian oblast had an
 //                   air raid alert. Read every 3 minutes by the worker.

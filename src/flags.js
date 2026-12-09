@@ -1,4 +1,4 @@
-// Country flags for state-affiliated sources (Amir, 23 Nov 2026): a source
+// Country flags for state-affiliated sources (23 Nov 2026): a source
 // funded or run by a state shows that state's flag next to its "state" label.
 // Sources carry a two-letter "country" code (ISO 3166-1) in news.sources.json
 // and voices.example.json; the region a source is based in is the fallback.

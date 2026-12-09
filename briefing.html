@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="What credible voices and outlets are saying, story by story: what's confirmed, what's disputed, and what changed since you last checked.">
 <meta name="twitter:image" content="https://inthelooplive.com/og-image.png">
 <title>Briefing: geopolitics, US and Canadian politics · In the Loop</title>
-<script src="analytics.js?v=0d45e148b4"></script>
+<script src="analytics.js?v=dd1dbf84eb"></script>
 <script src="signup.js?v=1cae810f2d" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,7 +74,7 @@
 
   .hero { display: grid; grid-template-columns: minmax(260px, 420px) minmax(0, 1fr); gap: 24px 64px; align-items: center; padding: 16px 56px 40px; max-width: 1360px; margin: 0 auto; }
   .hero.one { grid-template-columns: minmax(0, 1fr); } .hero.one > div { max-width: 860px; }
-  /* Mini map of where this page's storylines are (replaced the 24-hour dial, Amir 27 Nov 2026). */
+  /* Mini map of where this page's storylines are (replaced the 24-hour dial, 27 Nov 2026). */
   .mini { margin: 0; background: var(--raise); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
   .mini a.mapbox { display: block; aspect-ratio: 4 / 3; background: var(--sea); }
   .mini svg { display: block; width: 100%; height: 100%; }
@@ -163,8 +163,8 @@
   .sitefoot { max-width: 1360px; margin: 0 auto; padding: 0 56px 40px; font-size: 14px; color: var(--muted); }
   .footnote { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch; }
   .loading { padding: 64px 32px; text-align: center; color: var(--muted); }
-  /* Loading: the Live dial "catching up" (Amir picked it, 26 Nov 2026). The arc closes the loop, then reopens a turn further on. */
-  /* First-load screen fills the window with a big dial (Amir, 27 Nov 2026); anything after it (the crawler text on the map page) sits below the fold. */
+  /* Loading: the Live dial "catching up" (the editor picked it, 26 Nov 2026). The arc closes the loop, then reopens a turn further on. */
+  /* First-load screen fills the window with a big dial (27 Nov 2026); anything after it (the crawler text on the map page) sits below the fold. */
   .loading:has(.loopspin) { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 32px; box-sizing: border-box; font-size: 17px; }
   .loopspin { width: 64px; height: 64px; flex: none; overflow: visible; }
   .loading > .loopspin { width: clamp(120px, 30vmin, 200px); height: auto; aspect-ratio: 1; }
@@ -207,7 +207,7 @@
 </head>
 <body>
 <div id="app"><div class="loading" role="status"><svg class="loopspin" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="20"/><circle class="a" cx="32" cy="32" r="20"/><circle class="d" cx="32" cy="32" r="7"/></svg><span>Loading the latest…</span></div></div>
-<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=a193e7bb96').then((m) => m.init({ search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=108fa6b455').then((m) => m.init({ search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -428,7 +428,7 @@
   function side(d) {
     const colors = ['--r1', '--r2', '--r3', '--r4', '--r5', '--r6'];
     const col = (i) => `var(${colors[i % colors.length]})`;
-    // Who you're hearing from: outlets, not countries (Amir, 2 Dec 2026). Each
+    // Who you're hearing from: outlets, not countries (2 Dec 2026). Each
     // row says where the outlet is from; state media keep their flag tag.
     const o = d.outlets;
     const pct = (x) => (x < 0.01 ? '<1%' : `${Math.round(x * 100)}%`);

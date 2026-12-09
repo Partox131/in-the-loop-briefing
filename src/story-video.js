@@ -1,6 +1,6 @@
-// Story videos that post on their own (Amir, 5 Dec 2026: "I want to start adding
-// videos that post automatically depending on the news we're getting", then he
-// picked three formats, posted automatically after the Studio hold, at most 3 a day).
+// Story videos that post on their own (5 Dec 2026: "I want to start adding
+// videos that post automatically depending on the news we're getting", then
+// three formats were picked, posted automatically after the Studio hold, at most 3 a day).
 //
 //   claim   Claim → Confirmed      a side's claim that independent outlets then confirmed
 //   first   Who said it first      a story many outlets carry: who had it first, and how fast it spread
@@ -19,20 +19,20 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=a193e7bb96';
-import { storyKey, storyMapUrl } from './story-links.js?v=a193e7bb96';
-import { tagUrl } from './utm.js?v=a193e7bb96';
-import { wordsOf } from './similar.js?v=a193e7bb96';
-import { rank, explain } from './post-score.js?v=a193e7bb96';
+import { lengthFor, LIMITS } from './social-publish.js?v=108fa6b455';
+import { storyKey, storyMapUrl } from './story-links.js?v=108fa6b455';
+import { tagUrl } from './utm.js?v=108fa6b455';
+import { wordsOf } from './similar.js?v=108fa6b455';
+import { rank, explain } from './post-score.js?v=108fa6b455';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
 
 export const FORMATS = { claim: 'Claim → Confirmed', first: 'Who said it first', update: 'Update' };
-/** Which video goes first when two are due: Amir's strongest format first. */
+/** Which video goes first when two are due: the editor's strongest format first. */
 const PRIORITY = { claim: 0, update: 1, first: 2 };
 
-/** Defaults (5 Dec 2026); Amir tunes them in Studio's Settings. */
+/** Defaults (5 Dec 2026); the editor tunes them in Studio's Settings. */
 export const STORY_DEFAULTS = {
   on: true,            // make and post story videos on their own
   claim: true, first: true, update: true,
@@ -40,7 +40,7 @@ export const STORY_DEFAULTS = {
   gapMinutes: 120,     // at least this long between two
   minOutlets: 12,      // Who said it first: a story this many outlets carry
   claimOutlets: 4,     // Claim → Confirmed: a story this many outlets carry
-  // Where the "who claimed it, who confirmed it, who said it first" angle fits (Amir, 8 Dec 2026:
+  // Where the "who claimed it, who confirmed it, who said it first" angle fits (8 Dec 2026:
   // US and Canada news is usually confirmed, so not there; in geopolitics mostly Iran and the
   // Middle East). US and Canadian politics never get these videos; the Geopolitics regions are
   // switches in Studio's Settings.
@@ -226,7 +226,7 @@ const areaNames = (s) => {
  * @param {number}   now         ms
  * @param {string[]} covered     texts (title, caption) of every video posted in the last COVER_HOURS: Claim → Confirmed
  *                               and Who said it first skip a story one of them already told (`alreadyCovered`)
- * @param {object}   balance     the post score (src/post-score.js; Amir, 6 Dec 2026), from Studio:
+ * @param {object}   balance     the post score (src/post-score.js; 6 Dec 2026), from Studio:
  *                               { on, threshold, strength, hot: Map(storyKey → {kind, outlets, lastAt}) of stories
  *                               Breaking or Hot in the last 12 hours, fair, posted }. With it on, only those stories
  *                               get a video, and the best post score of at least the threshold wins; without it
