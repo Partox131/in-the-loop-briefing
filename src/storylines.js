@@ -8,9 +8,9 @@
 // each other. Embeddings and LLM claim extraction would plug in at
 // `mergeSimilar`/`claimsOf` later.
 
-import { mergeSimilar } from './similar.js?v=a193e7bb96';
-import { roleOf } from './credibility.js?v=a193e7bb96';
-import { markCopies } from './copies.js?v=a193e7bb96';
+import { mergeSimilar } from './similar.js?v=108fa6b455';
+import { roleOf } from './credibility.js?v=108fa6b455';
+import { markCopies } from './copies.js?v=108fa6b455';
 
 const TRACKING_PARAMS = /^(utm_|fbclid|gclid|ref|smid|cmpid|at_|taid|ito|mc_)/i;
 
@@ -104,7 +104,7 @@ export function claimsOf(text) {
 
 /**
  * Status of a storyline from who is reporting it (source credibility plan,
- * docs/design/source-credibility.md, Amir 26 Nov 2026):
+ * docs/design/source-credibility.md, 26 Nov 2026):
  *   claimed       only a side in the story's conflict says it: its own media or
  *                 officials, or outlets writing "Iran says…"
  *   reported      one independent source reporting it in its own voice

@@ -1,5 +1,5 @@
 {
-  "_about": "News sources for In the Loop: outlets and their RSS/Atom feeds. Read by tools/collect-news.js. Only articles from outlets listed here are shown. stateAffiliated outlets are shown and labelled (Amir, 22 Nov 2026). affiliation matches voices.example.json so an outlet's Bluesky post and its article are one source, not two.",
+  "_about": "News sources for In the Loop: outlets and their RSS/Atom feeds. Read by tools/collect-news.js. Only articles from outlets listed here are shown. stateAffiliated outlets are shown and labelled (22 Nov 2026). affiliation matches voices.example.json so an outlet's Bluesky post and its article are one source, not two.",
   "outlets": [
     {
       "domain": "reuters.com",
@@ -165,7 +165,7 @@
       "feeds": [
         "https://www.independent.co.uk/news/world/rss"
       ],
-      "note": "Feed added 7 Dec 2026 from the weekly source discovery (Amir picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov)."
+      "note": "Feed added 7 Dec 2026 from the weekly source discovery (the editor picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov)."
     },
     {
       "domain": "cbc.ca",
@@ -336,7 +336,7 @@
         "https://www.ynet.co.il/3rdparty/mobile/rss/ynetnews/3082/",
         "https://www.ynet.co.il/3rdparty/mobile/rss/ynetnews/3089/"
       ],
-      "note": "Feed added 7 Dec 2026 from the weekly source discovery (Amir picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov). Ynet serves its English feeds from ynet.co.il; items link to ynetnews.com."
+      "note": "Feed added 7 Dec 2026 from the weekly source discovery (the editor picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov). Ynet serves its English feeds from ynet.co.il; items link to ynetnews.com."
     },
     {
       "domain": "972mag.com",
@@ -482,7 +482,7 @@
       "feeds": [
         "https://www.kyivpost.com/feed"
       ],
-      "note": "Feed added 7 Dec 2026 from the weekly source discovery (Amir picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov)."
+      "note": "Feed added 7 Dec 2026 from the weekly source discovery (the editor picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov)."
     },
     {
       "domain": "pravda.com.ua",
@@ -552,7 +552,7 @@
         "https://www.rferl.org/api/z-oiil-vomx-tpergmp",
         "https://www.rferl.org/api/zigkmtl-vomx-tpemm-mr"
       ],
-      "note": "Feed added 7 Dec 2026 from the weekly source discovery (Amir picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov). Feeds: Ukraine, Russia, Iran, Middle East (rferl.org/rssfeeds)."
+      "note": "Feed added 7 Dec 2026 from the weekly source discovery (the editor picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov). Feeds: Ukraine, Russia, Iran, Middle East (rferl.org/rssfeeds)."
     },
     {
       "domain": "notesfrompoland.com",
@@ -1483,7 +1483,7 @@
       "feeds": [
         "https://www.koreatimes.co.kr/site_map/news/news.xml"
       ],
-      "note": "7 Dec 2026 (weekly source discovery, Amir picked it): the old feed feed.koreatimes.co.kr/k/allnews.xml went empty; we read its news sitemap instead (parseFeed reads news sitemaps)."
+      "note": "7 Dec 2026 (weekly source discovery, the editor picked it): the old feed feed.koreatimes.co.kr/k/allnews.xml went empty; we read its news sitemap instead (parseFeed reads news sitemaps)."
     },
     {
       "domain": "channelnewsasia.com",
@@ -1811,7 +1811,7 @@
       ],
       "parked": {
         "since": "2026-12-07",
-        "reason": "feed gave no articles (Postmedia, like National Post and Calgary Herald); parked from the weekly source discovery, Amir OK 7 Dec 2026"
+        "reason": "feed gave no articles (Postmedia, like National Post and Calgary Herald); parked from the weekly source discovery, the editor OK 7 Dec 2026"
       }
     },
     {
@@ -1828,7 +1828,7 @@
       ],
       "parked": {
         "since": "2026-12-07",
-        "reason": "feed gave no articles (Postmedia, like National Post and Calgary Herald); parked from the weekly source discovery, Amir OK 7 Dec 2026"
+        "reason": "feed gave no articles (Postmedia, like National Post and Calgary Herald); parked from the weekly source discovery, the editor OK 7 Dec 2026"
       }
     },
     {
@@ -1946,7 +1946,7 @@
       "feeds": [
         "https://www.dailysabah.com/rss/world"
       ],
-      "note": "Privately owned (Turkuvaz) but government-aligned; labelled with Turkey's flag like Anadolu (Amir, 1 Dec 2026)"
+      "note": "Privately owned (Turkuvaz) but government-aligned; labelled with Turkey's flag like Anadolu (1 Dec 2026)"
     },
     {
       "domain": "news.sky.com",
@@ -1999,7 +1999,7 @@
       ],
       "skip": "^Retweeted by",
       "rollup": "province",
-      "note": "Anonymous ground reports from inside Iran via Shin's FromIran network, public 120 s after paying subscribers. Unverified: shown, never confirms. Grouped one storyline per province per 6 hours (Amir, 1 Dec 2026). docs/research/shin.md"
+      "note": "Anonymous ground reports from inside Iran via Shin's FromIran network, public 120 s after paying subscribers. Unverified: shown, never confirms. Grouped one storyline per province per 6 hours (1 Dec 2026). docs/research/shin.md"
     },
     {
       "domain": "washingtonsun.com",
@@ -2016,7 +2016,7 @@
       "feeds": [
         "https://www.washingtonsun.com/all-notus-stories.rss"
       ],
-      "note": "Added 3 Dec 2026 from the weekly source discovery (Amir picked it). Formerly NOTUS (Allbritton Journalism Institute, nonprofit); relaunched Sept 2026 with former Washington Post staff."
+      "note": "Added 3 Dec 2026 from the weekly source discovery (the editor picked it). Formerly NOTUS (Allbritton Journalism Institute, nonprofit); relaunched Sept 2026 with former Washington Post staff."
     },
     {
       "domain": "iranintl.com",
@@ -2029,7 +2029,7 @@
       "feeds": [
         "https://www.iranintl.com/en/feed"
       ],
-      "note": "Added 3 Dec 2026 from the weekly source discovery (Amir picked it). London-based Persian-language broadcaster, English site. Opposition-aligned, reported Saudi-linked funding: labelled partisan, its claims about Iran show as claims."
+      "note": "Added 3 Dec 2026 from the weekly source discovery (the editor picked it). London-based Persian-language broadcaster, English site. Opposition-aligned, reported Saudi-linked funding: labelled partisan, its claims about Iran show as claims."
     },
     {
       "domain": "militarnyi.com",
@@ -2042,7 +2042,7 @@
       "feeds": [
         "https://militarnyi.com/en/news/feed/"
       ],
-      "note": "Added 3 Dec 2026 from the weekly source discovery (Amir picked it). Ukrainian military news in English (the /en/feed/ address is empty; /en/news/feed/ works)."
+      "note": "Added 3 Dec 2026 from the weekly source discovery (the editor picked it). Ukrainian military news in English (the /en/feed/ address is empty; /en/news/feed/ works)."
     },
     {
       "domain": "novayagazeta.eu",
@@ -2055,7 +2055,7 @@
       "feeds": [
         "https://novayagazeta.eu/feed/rss/en"
       ],
-      "note": "Added 3 Dec 2026 from the weekly source discovery (Amir picked it). English articles only (the main feed is Russian)."
+      "note": "Added 3 Dec 2026 from the weekly source discovery (the editor picked it). English articles only (the main feed is Russian)."
     },
     {
       "domain": "hongkongfp.com",
@@ -2068,7 +2068,7 @@
       "feeds": [
         "https://hongkongfp.com/feed/"
       ],
-      "note": "Added 3 Dec 2026 from the weekly source discovery (Amir picked it)."
+      "note": "Added 3 Dec 2026 from the weekly source discovery (the editor picked it)."
     },
     {
       "domain": "dailynk.com",
@@ -2081,7 +2081,7 @@
       "feeds": [
         "https://www.dailynk.com/english/feed/"
       ],
-      "note": "Added 3 Dec 2026 from the weekly source discovery (Amir picked it). Seoul-based, sources inside North Korea."
+      "note": "Added 3 Dec 2026 from the weekly source discovery (the editor picked it). Seoul-based, sources inside North Korea."
     },
     {
       "domain": "english.president.gov.tw",
@@ -2097,7 +2097,7 @@
       "feeds": [
         "https://english.president.gov.tw/RSSNEWS.aspx"
       ],
-      "note": "Added 3 Dec 2026 from the weekly source discovery (Amir picked it). Official statements in English, a few a week."
+      "note": "Added 3 Dec 2026 from the weekly source discovery (the editor picked it). Official statements in English, a few a week."
     },
     {
       "domain": "shafaq.com",
@@ -2110,7 +2110,7 @@
       "feeds": [
         "https://www.shafaq.com/rss/en"
       ],
-      "note": "Added 7 Dec 2026 from the weekly source discovery (Amir picked it). Iraqi outlet (Baghdad), English edition; our first Iraqi source."
+      "note": "Added 7 Dec 2026 from the weekly source discovery (the editor picked it). Iraqi outlet (Baghdad), English edition; our first Iraqi source."
     },
     {
       "domain": "tvo.org",
@@ -2124,7 +2124,7 @@
       "feeds": [
         "https://feed.tvo.org/politics"
       ],
-      "note": "Added 7 Dec 2026 from the weekly source discovery (Amir picked it). Ontario's public broadcaster; Ontario and Queen's Park politics. Lean centre: public broadcaster, straight reporting."
+      "note": "Added 7 Dec 2026 from the weekly source discovery (the editor picked it). Ontario's public broadcaster; Ontario and Queen's Park politics. Lean centre: public broadcaster, straight reporting."
     },
     {
       "domain": "english.enabbaladi.net",
@@ -2137,7 +2137,7 @@
       "feeds": [
         "https://english.enabbaladi.net/feed/"
       ],
-      "note": "Added 7 Dec 2026 from the weekly source discovery (Amir picked it). Independent Syrian newsroom with reporters inside Syria, English edition. Its English Telegram channel (enabbaladi_en) is the fallback if the feed fails."
+      "note": "Added 7 Dec 2026 from the weekly source discovery (the editor picked it). Independent Syrian newsroom with reporters inside Syria, English edition. Its English Telegram channel (enabbaladi_en) is the fallback if the feed fails."
     },
     {
       "domain": "canada.ca",
@@ -2154,11 +2154,11 @@
         "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofforeignaffairstradeanddevelopment&sort=publishedDate&orderBy=desc&publishedDate%3E=2021-07-23&pick=50&format=atom&atomtitle=Global%20Affairs%20Canada",
         "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=privycouncil&sort=publishedDate&orderBy=desc&publishedDate%3E=2021-07-23&pick=50&format=atom&atomtitle=Privy%20Council%20Office"
       ],
-      "note": "Added 7 Dec 2026 from the weekly source discovery (Amir picked it). Official federal news (canada.ca/en/news/web-feeds): National Defence, Global Affairs Canada and the Privy Council Office. Official, like the White House and Pentagon feeds; lean centre as for Elections Canada."
+      "note": "Added 7 Dec 2026 from the weekly source discovery (the editor picked it). Official federal news (canada.ca/en/news/web-feeds): National Defence, Global Affairs Canada and the Privy Council Office. Official, like the White House and Pentagon feeds; lean centre as for Elections Canada."
     }
   ],
   "telegram": {
-    "_about": "Public Telegram channels read from their web preview (https://t.me/s/<channel>) by tools/collect-news.js. English channels only (Amir, 23 Nov 2026: the Ukrainian ones were removed because non-English posts crowded the pages; they are backlogged in docs/workstreams/sources.md); more candidates in docs/research/telegram.md. Since 28 Nov 2026 (Amir, World Monitor review) partisan channels and anonymous OSINT aggregators are included too, labelled 'partisan' or 'unverified' in src/credibility.js: they show, but never confirm a story. Still no channels run by designated armed groups themselves (IRGC, Hezbollah, Houthis); all of those found are Persian or Arabic anyway. affiliation matches the outlet's feed/Bluesky voice so they count as one source. tier: 1 outlet, 4 official, 5 OSINT. Posts are kept as short excerpts with a link; Telegram's terms ban any AI use of its content.",
+    "_about": "Public Telegram channels read from their web preview (https://t.me/s/<channel>) by tools/collect-news.js. English channels only (23 Nov 2026: the Ukrainian ones were removed because non-English posts crowded the pages; they are backlogged in docs/workstreams/sources.md); more candidates in docs/research/telegram.md. Since 28 Nov 2026 (World Monitor review) partisan channels and anonymous OSINT aggregators are included too, labelled 'partisan' or 'unverified' in src/credibility.js: they show, but never confirm a story. Still no channels run by designated armed groups themselves (IRGC, Hezbollah, Houthis); all of those found are Persian or Arabic anyway. affiliation matches the outlet's feed/Bluesky voice so they count as one source. tier: 1 outlet, 4 official, 5 OSINT. Posts are kept as short excerpts with a link; Telegram's terms ban any AI use of its content.",
     "channels": [
       {
         "channel": "idfofficial",
@@ -2581,7 +2581,7 @@
           "eastern-europe"
         ],
         "verified": false,
-        "note": "Added 7 Dec 2026 from the weekly source discovery (Amir picked it). Independent Ukrainian news agency, English channel; fast strike and casualty reports. Telegram text never feeds AI."
+        "note": "Added 7 Dec 2026 from the weekly source discovery (the editor picked it). Independent Ukrainian news agency, English channel; fast strike and casualty reports. Telegram text never feeds AI."
       }
     ]
   }

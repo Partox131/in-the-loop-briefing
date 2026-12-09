@@ -1,6 +1,6 @@
 name: Voice samples
 
-# Reads the same short script in each voice, so Amir can pick the clip's
+# Reads the same short script in each voice, so the editor can pick the clip's
 # narrator. The MP3s go to the `voice-samples` branch and the run's download.
 # Built from deploy/voice-samples.yml in the private repo; edit it there.
 

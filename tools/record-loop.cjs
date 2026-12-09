@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Records "Today's loop" from the live map as a 1080 × 1920 video for
-// TikTok, Shorts and Reels (Amir, 26 Nov 2026: the daily clip is the phone
+// TikTok, Shorts and Reels (26 Nov 2026: the daily clip is the phone
 // loop, recorded). Needs Playwright with Chromium, and ffmpeg.
 //
 //   node tools/record-loop.cjs [url] [out.mp4]

@@ -1,5 +1,5 @@
 // The Timelines section (docs/design/timelines.md, "How it fits together";
-// Amir, 4 Dec 2026): a section of its own, grouped by region, with one page
+// 4 Dec 2026): a section of its own, grouped by region, with one page
 // per story in chapters (How it started, Turning points, Where it stands) and,
 // for the stories that have one, the story played on the map.
 //
@@ -8,8 +8,8 @@
 // src/timeline-scripts.js, which only the player and the page builder load:
 // this module stays small, so the live map can use it.
 
-// Off until Amir has read the three story scripts and each moment has been
-// checked against its source (Amir, 4 Dec 2026: "build now, go live after
+// Off until the editor has read the three story scripts and each moment has been
+// checked against its source (4 Dec 2026: "build now, go live after
 // your read"). While off, build-site.js writes no Timelines pages and nothing
 // links to them. ITL_TIMELINES=1 turns them on for a local preview build.
 export const TIMELINES_LIVE = true;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The war with Iran: the story on the map · In the Loop</title>
-<script src="/analytics.js?v=0d45e148b4"></script>
+<script src="/analytics.js?v=dd1dbf84eb"></script>
 <script src="/signup.js?v=1cae810f2d" defer></script>
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -221,7 +221,7 @@
 // with <body data-story data-map> naming its script (src/timeline-scripts.js) and
 // map shapes (timeline-maps/). ?embed: the story page's map on desktop, which the
 // page steers by message (one moment at a time) with no controls of its own.
-import { recapOf } from '/src/timeline-scripts.js?v=a193e7bb96';
+import { recapOf } from '/src/timeline-scripts.js?v=108fa6b455';
 
 let GEN = 0;
 const EMBED = new URLSearchParams(location.search).has('embed');
@@ -240,7 +240,7 @@ async function boot(SID, first) {
 
   const STORY = structuredClone(recapOf(SID));
   const { ALL, LAST_DAY, CHAPTERS } = STORY;
-  const LIST = ALL; // one version of each story, every moment (Amir, 4 Dec 2026)
+  const LIST = ALL; // one version of each story, every moment (4 Dec 2026)
 
   // ---------- map ----------
   const svg = $('map');

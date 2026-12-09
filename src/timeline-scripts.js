@@ -3,10 +3,10 @@
 // date, a day number, a title, a caption, its sources, a camera box
 // (west, south, east, north) and the "acts" the player draws on the map:
 // marks, hits, flights (arc), ground pushes, held land (area), zones and
-// ships sailing (sail). Written by hand with sources and approved by Amir
+// ships sailing (sail). Written by hand with sources and approved by the editor
 // before they join; Telegram text never goes through AI.
 //
-// Sides (Amir, 4 Dec 2026): the country the story happens in is indigo ('a'),
+// Sides (4 Dec 2026): the country the story happens in is indigo ('a'),
 // the other side is ink ('b'). Israel, Gaza and Lebanon tints no country.
 //
 // Used by the player (public/timeline-player.html) and by the chapter pages
@@ -16,7 +16,7 @@
 const A = 'a', B = 'b';
 
 function iran() {
-const A = 'b', B = 'a'; // the country the story happens in is indigo, the other side is ink (Amir, 4 Dec 2026)
+const A = 'b', B = 'a'; // the country the story happens in is indigo, the other side is ink (4 Dec 2026)
 // Places (longitude, latitude)
 const TEH = [51.39, 35.69], KAR = [50.97, 35.83], QOM = [50.88, 34.64], KSH = [47.07, 34.31], TBZ = [46.29, 38.08], SHZ = [52.53, 29.59],
   BSH = [50.84, 28.97], URM = [45.07, 37.55], ZNJ = [48.48, 36.67], ILM = [46.42, 33.64], MNB = [57.08, 27.13],

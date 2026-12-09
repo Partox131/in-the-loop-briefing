@@ -68,7 +68,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
   # Uptime check on our server's data (tools/check-server.js): fails, and
-  # opens a "Server data is stale" issue that emails Amir, when snapshot.json,
+  # opens a "Server data is stale" issue that emails the editor, when snapshot.json,
   # stories.json or events.json is down or older than it should be; closes
   # the issue once all are fresh. Independent of the build.
   health:

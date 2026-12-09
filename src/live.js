@@ -6,13 +6,13 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=a193e7bb96';
-import { KEEP_PER_VOICE } from './snapshot.js?v=a193e7bb96';
-import { rankPosts } from './rank.js?v=a193e7bb96';
-import { buildStorylines } from './storylines.js?v=a193e7bb96';
-import { byDid, voicesFor } from './voices.js?v=a193e7bb96';
-import { servedSegment, viewOf, windowKey } from './views.js?v=a193e7bb96';
-import { conflictOfNode, roleOf } from './credibility.js?v=a193e7bb96';
+import { buildBrief } from './brief.js?v=108fa6b455';
+import { KEEP_PER_VOICE } from './snapshot.js?v=108fa6b455';
+import { rankPosts } from './rank.js?v=108fa6b455';
+import { buildStorylines } from './storylines.js?v=108fa6b455';
+import { byDid, voicesFor } from './voices.js?v=108fa6b455';
+import { servedSegment, viewOf, windowKey } from './views.js?v=108fa6b455';
+import { conflictOfNode, roleOf } from './credibility.js?v=108fa6b455';
 
 const HOUR = 3_600_000;
 
@@ -116,7 +116,7 @@ export function trail(h, id) {
 }
 
 /**
- * Bubble colour (UI review S3, Amir 3 Dec 2026: "Colour by the top story"):
+ * Bubble colour (UI review S3, 3 Dec 2026: "Colour by the top story"):
  * the status of the place's biggest story, so green means its main story is
  * confirmed. Official counts as confirmed; a one-sided claim stays 'claimed'.
  */
@@ -182,7 +182,7 @@ function storyCard(s) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=a193e7bb96').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=108fa6b455').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -304,7 +304,7 @@ export function groundSpots(posts, now, hours = GROUND_HOURS) {
     g.recent.push({ at: p.createdAt, title: p.title || headlineOf(p), url: p.url });
     by.set(r.place, g);
   }
-  // The newest few, for the card a tap on the marker opens (Amir, 4 Dec 2026).
+  // The newest few, for the card a tap on the marker opens (4 Dec 2026).
   for (const g of by.values()) {
     g.recent.sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
     g.recent = g.recent.slice(0, 3);
@@ -402,7 +402,7 @@ export function storyHeadline(s) {
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
  * null. Share cards can't carry Telegram text, so a Telegram-led story takes
- * another outlet's headline for the same event (Amir, 6 Dec 2026: a card read
+ * another outlet's headline for the same event (6 Dec 2026: a card read
  * "What's happening in Lebanon").
  */
 export function plainHeadline(s) {
@@ -500,7 +500,7 @@ export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6,
   };
 }
 
-// Breaking and Hot (Amir, 27 Nov 2026). The old single rule (3 outlets within
+// Breaking and Hot (27 Nov 2026). The old single rule (3 outlets within
 // 90 minutes, 24 Nov) flagged what was really "hot": lots of outlets on the
 // same thing. Now there are two labels, both of which push:
 //
@@ -629,7 +629,7 @@ export function alertOf(s, now, { topicPace = null } = {}) {
 }
 
 /**
- * Who has reported a storyline, in the order they came in (Amir, 30 Nov 2026,
+ * Who has reported a storyline, in the order they came in (30 Nov 2026,
  * from the Inspora review): one entry per independent source ('source', counts
  * toward Breaking/Hot), per side making a claim ('claim', never counts) and per
  * other voice ('other': analysts, partisan or state media from outside the
@@ -655,7 +655,7 @@ export function tallyOf(s, max = 12) {
 
 /**
  * Who is covering a set of storylines: one row per source with the status of
- * the story behind each of its items, most items first ("coverage bars", Amir,
+ * the story behind each of its items, most items first ("coverage bars",
  * 30 Nov 2026). A side's own posts count as 'claimed'.
  */
 export function coverageOf(stories, { top = 6 } = {}) {
@@ -851,9 +851,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=a193e7bb96').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=a193e7bb96').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=a193e7bb96').Voice[]} o.voices
+ * @param {import('./bsky.js?v=108fa6b455').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=108fa6b455').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=108fa6b455').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null }) {
@@ -1017,7 +1017,7 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
       const key = `${posts.length}|${posts.at(-1)?.uri}|${Math.floor(now.getTime() / 60_000)}`;
       if (alertCache.key !== key) alertCache = { key, list: alertNews({ posts, hierarchy: h, node, now }) };
       // On the world map the pill lists everything; inside a region or topic
-      // only what sits under it (Amir, 30 Nov 2026).
+      // only what sits under it (30 Nov 2026).
       const here = (b) => world || b.trail.includes(region);
       const breaking = alertCache.list.filter((b) => b.kind === 'breaking' && here(b));
       const hot = alertCache.list.filter((b) => b.kind === 'hot' && here(b));

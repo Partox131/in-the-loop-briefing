@@ -1,4 +1,4 @@
-// Which automatic social post goes out next (Amir, 6 Dec 2026: "come up with a
+// Which automatic social post goes out next (6 Dec 2026: "come up with a
 // system that diversifies everything, but at the same time it balances out ...
 // if there's a lot of things happening in Iran, it doesn't need to necessarily
 // push a Ukraine story ... it needs to be a hot or breaking news story").
@@ -24,7 +24,7 @@
 const MIN = 60_000;
 const HOUR = 60 * MIN;
 
-/** Defaults (6 Dec 2026); Amir tunes them in Studio's Settings → Balance. */
+/** Defaults (6 Dec 2026); the editor tunes them in Studio's Settings → Balance. */
 export const BALANCE_DEFAULTS = {
   on: true,        // off: Hot cards first come, first served; story videos in format order (as before)
   threshold: 40,   // the lowest post score that may go out

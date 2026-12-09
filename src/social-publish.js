@@ -1,21 +1,21 @@
 // Publishing approved social posts (Studio, server/studio.js).
 //
-// Amir, 28 Nov 2026: one tap on Approve in Studio publishes a post everywhere.
-// Nothing here runs on its own: server/studio.js calls these only after Amir
-// approves a post on the Studio page, signed in with his password.
+// 28 Nov 2026: one tap on Approve in Studio publishes a post everywhere.
+// Nothing here runs on its own: server/studio.js calls these only after the editor
+// approves a post on the Studio page, signed in with the password.
 //
 // Routes (all free):
 //   Bluesky    AT Protocol, app password            text + link card
 //   Threads    Threads API, own account as tester    text
 //   Instagram  Instagram API (Instagram login)       the daily video as a Reel
-//   Instagram Story (`igstory`)                      a story's 9:16 share card (Amir, 3 Dec 2026)
+//   Instagram Story (`igstory`)                      a story's 9:16 share card (3 Dec 2026)
 //   X, TikTok, YouTube  Buffer's API (free plan, 3 channels): X text with the
 //              link in a reply (thread), the daily video on TikTok and as a Short
 //
 // Every function takes `deps` ({ fetch, sleep }) so tests can stand in for the
 // networks. No dependencies.
 
-import { tagLinks } from './utm.js?v=a193e7bb96';
+import { tagLinks } from './utm.js?v=108fa6b455';
 
 export const LIMITS = { bluesky: 300, threads: 500, x: 280, instagram: 2200, igstory: 0, tiktok: 2200, youtubeTitle: 100, youtube: 5000 };
 export const CHANNELS = ['bluesky', 'threads', 'x', 'instagram', 'igstory', 'tiktok', 'youtube'];
@@ -353,7 +353,7 @@ export async function postInstagram(deps, { token, api = 'instagram', userId }, 
 
 /**
  * A story's share card (1080×1920 JPEG on our media URL) as an Instagram Story
- * (Amir, 3 Dec 2026: "can we try a breaking story card as story on instagram?").
+ * (3 Dec 2026: "can we try a breaking story card as story on instagram?").
  * Same container / wait / publish steps as a Reel; Stories have no caption.
  */
 export async function postInstagramStory(deps, { token, api = 'instagram', userId }, { imageUrl, waitMs = 3_000, tries = 20 } = {}) {

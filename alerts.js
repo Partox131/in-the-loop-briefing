@@ -3,10 +3,10 @@
 // notifications on or off. Our server sends them (server/push.js); the plan
 // is docs/design/push-notifications.md.
 //
-// Open to everyone since 3 Dec 2026 (project review C5/D5, Amir: "do 1, 2 and
-// 3"); from 26 Nov it only showed after a visit with ?alerts=1 while Amir
+// Open to everyone since 3 Dec 2026 (project review C5/D5, the editor: "do 1, 2 and
+// 3"); from 26 Nov it only showed after a visit with ?alerts=1 while the editor
 // tried it. It never shows in demo mode or clip recordings. Since 5 Dec 2026
-// there is no daily cap: readers pick Breaking, Hot or both instead (Amir).
+// there is no daily cap: readers pick Breaking, Hot or both instead .
 //
 // Rules: permission is asked only when the reader presses "Turn on alerts".
 // On iPhone and iPad, web pages can only get alerts once added to the home

@@ -11,7 +11,7 @@
 // problem) and the last backup (over 36 hours old is a problem). When something is down
 // or stale it fails the job, and with --issue (and GITHUB_TOKEN, GH_REPO set)
 // opens one GitHub issue "Server data is stale" in the public repo, which
-// emails Amir; it comments on it while the problem lasts only when the
+// emails the editor; it comments on it while the problem lasts only when the
 // problem changes, and closes it once everything is fresh again.
 
 import { pathToFileURL } from 'node:url';

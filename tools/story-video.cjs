@@ -58,7 +58,7 @@ function serve(root, slug) {
 const seconds = (file) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString().trim());
 
 // Safe area (page px; the video is 2.5x): Reels, TikTok and Shorts cover the top ~12% with
-// their bar, the right edge with buttons, the bottom ~13.5% with the name and caption (Amir, 6 Dec 2026: text sat too high, so 136 not 176; 8 Dec: still room above the name on Reels, so 104), and tall
+// their bar, the right edge with buttons, the bottom ~13.5% with the name and caption (6 Dec 2026: text sat too high, so 136 not 176; 8 Dec: still room above the name on Reels, so 104), and tall
 // phones crop ~9% off each side in the feed. Everything we show stays inside it.
 const SAFE = { top: 104, left: 44, right: 64, bottom: 104 };
 const CSS = `

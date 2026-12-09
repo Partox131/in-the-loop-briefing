@@ -1,4 +1,4 @@
-// Share card (Amir, 2 Dec 2026, from the second Inspora review): one tall
+// Share card (2 Dec 2026, from the second Inspora review): one tall
 // 1080×1920 image per story, for Studio's social posts and the "Share card"
 // button in the story panel. It carries the story's area and time, its
 // Breaking/Hot and status chips, the headline, a crop of the story's map with
@@ -123,7 +123,7 @@ const plural = (n, w) => `${n} ${n === 1 ? w : `${w}s`}`;
 
 /**
  * The title of a card with no headline we may show (a Telegram-only story): the
- * place and who reported it, never "What's happening in Lebanon" (Amir, 6 Dec 2026).
+ * place and who reported it, never "What's happening in Lebanon" (6 Dec 2026).
  */
 export function placeHeadline(label, lead) {
   const names = (lead?.sources || []).filter(Boolean);
@@ -137,7 +137,7 @@ export function placeHeadline(label, lead) {
  *   story: { label, place: {lon, lat}?, area: 'Middle East'? }
  *   lead:  the story's main storyline (headline, status, statusText, tally, sources, firstSeen, firstBy, telegram)
  *   alert: { kind: 'breaking' | 'hot', headline? } or null
- * Telegram text never goes on the card (Telegram's terms; Amir, 2 Dec 2026):
+ * Telegram text never goes on the card (Telegram's terms; 2 Dec 2026):
  * a Telegram-led story takes another outlet's headline (lead.plainHeadline),
  * else its place and who reported it.
  */
@@ -167,7 +167,7 @@ export function cardModel({ story, lead, alert = null, now = new Date(), statusT
     headline,
     place: story.place && Number.isFinite(story.place.lon) ? { lon: story.place.lon, lat: story.place.lat, label: story.label } : null,
     rows,
-    // An Instagram Story can't carry a link (Amir, 4 Dec 2026): it points to the profile's bio link, which opens this story.
+    // An Instagram Story can't carry a link (4 Dec 2026): it points to the profile's bio link, which opens this story.
     url: bio ? 'Full story: link in bio' : url,
     bio,
   };
@@ -199,7 +199,7 @@ function roundRect(ctx, x, y, w, h, r) {
 /**
  * Where the place's name goes beside the marker: right of it, else left, else
  * centred under it, always inside the map (cut with "…" if it is wider than the
- * map). Amir, 4 Dec 2026: a Story showed "s on the administration", cut by the edge.
+ * map). 4 Dec 2026: a Story showed "s on the administration", cut by the edge.
  */
 export function labelSpot(label, measure, { x, y }, box, gap = 84, edge = 20) {
   const room = box.w - 2 * edge;
