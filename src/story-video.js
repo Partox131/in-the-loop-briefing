@@ -19,11 +19,11 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=108fa6b455';
-import { storyKey, storyMapUrl } from './story-links.js?v=108fa6b455';
-import { tagUrl } from './utm.js?v=108fa6b455';
-import { wordsOf } from './similar.js?v=108fa6b455';
-import { rank, explain } from './post-score.js?v=108fa6b455';
+import { lengthFor, LIMITS } from './social-publish.js?v=e39e058872';
+import { storyKey, storyMapUrl } from './story-links.js?v=e39e058872';
+import { tagUrl } from './utm.js?v=e39e058872';
+import { wordsOf } from './similar.js?v=e39e058872';
+import { rank, explain } from './post-score.js?v=e39e058872';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -227,10 +227,11 @@ const areaNames = (s) => {
  * @param {string[]} covered     texts (title, caption) of every video posted in the last COVER_HOURS: Claim → Confirmed
  *                               and Who said it first skip a story one of them already told (`alreadyCovered`)
  * @param {object}   balance     the post score (src/post-score.js; 6 Dec 2026), from Studio:
- *                               { on, threshold, strength, hot: Map(storyKey → {kind, outlets, lastAt}) of stories
- *                               Breaking or Hot in the last 12 hours, fair, posted }. With it on, only those stories
- *                               get a video, and the best post score of at least the threshold wins; without it
- *                               (or off), the first format in PRIORITY order wins, as before.
+ *                               { on, strength, hot: Map(storyKey → {kind, outlets, lastAt}) of stories
+ *                               Breaking or Hot in the last 12 hours, fair, posted }. With it on, those stories go
+ *                               first and the best post score wins, however low; when none of them fits a format,
+ *                               the other stories a format fits still get one, in PRIORITY order (the score sets the
+ *                               order, never blocks: 10 Dec 2026). Without it (or off), PRIORITY order, as before.
  * @param {object}   report      optional, filled in for Studio (6 Dec 2026: a busy day went by with no story
  *                               video and nobody could see why): `blocked` says why nothing could be made at all,
  *                               `items` lists each Breaking or Hot story (and each story a format fits) with `why`
@@ -284,7 +285,7 @@ export function pickStoryVideo(storylines, past, settings, now, covered = [], ba
       if (change) out.push({ format: 'update', story: st, at: Date.parse(change.at), since });
     }
     if (out.length > before) {
-      if (balance?.on && !isHot) for (const p of out.slice(before)) note(st, `${FORMATS[p.format]} fits, but it was not Breaking or Hot in the last 12 hours.`, { format: p.format });
+      if (balance?.on && !isHot) for (const p of out.slice(before)) note(st, `${FORMATS[p.format]} fits; not Breaking or Hot in the last 12 hours, so it goes only when no Breaking or Hot story fits.`, { format: p.format });
     } else if (isHot) {
       note(st, told.has(st.id) ? 'A story video already told it in the last 48 hours.'
         : coverText !== null ? `Already told by a video in the last 48 hours: "${coverText.split('\n')[0].slice(0, 90)}".`
@@ -297,16 +298,21 @@ export function pickStoryVideo(storylines, past, settings, now, covered = [], ba
       return h ? [{ p, kind: h.kind, outlets: h.outlets, status: p.story.status, at: h.lastAt, area: p.story.region, format: p.format }] : [];
     });
     const videos = past.filter((p) => !['failed', 'cancelled', 'dropped'].includes(p.status)).map((p) => ({ format: p.format, at: p.createdAt }));
-    const { best, scored } = rank(cands, { fair: balance.fair || {}, posted: balance.posted || [], videos, strength: balance.strength }, now, balance.threshold);
+    const { best, scored } = rank(cands, { fair: balance.fair || {}, posted: balance.posted || [], videos, strength: balance.strength }, now);
     for (const x of scored) {
       const why = x === best ? `Picked: ${FORMATS[x.c.format]}, score ${explain(x.s)}.`
-        : x.s.score < balance.threshold ? `${FORMATS[x.c.format]} fits, but its score ${explain(x.s)} is below ${balance.threshold}.`
-          : `${FORMATS[x.c.format]} fits, score ${explain(x.s)}; a higher score went first.`;
+        : `${FORMATS[x.c.format]} fits, score ${explain(x.s)}; a higher score went first.`;
       note(x.c.p.story, why, { format: x.c.format, score: x.s.score });
     }
-    return best ? { ...best.c.p, score: best.s } : null;
+    if (best) return { ...best.c.p, score: best.s };
+    // no Breaking or Hot story fits: the score never blocks a post, so the best of the rest goes (10 Dec 2026)
   }
   out.sort((a, b) => PRIORITY[a.format] - PRIORITY[b.format] || b.at - a.at);
+  if (balance?.on && out[0]) {
+    const st = out[0].story;
+    const i = rep.items.findIndex((x) => x.storyId === st.id && x.format === out[0].format);
+    if (i >= 0) rep.items[i] = { ...rep.items[i], why: `Picked: ${FORMATS[out[0].format]}. No Breaking or Hot story fits a video, so the best of the rest goes.` };
+  }
   return out[0] || null;
 }
 
