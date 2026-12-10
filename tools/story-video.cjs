@@ -126,6 +126,18 @@ const CSS = `
   .tag { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; font: 750 14px var(--body); color: var(--ink); }
   #k-ai { position: absolute; right: ${SAFE.right}px; top: ${SAFE.top + 18}px; z-index: 5; font: 700 10px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   #k-glow { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(60% 34% at 50% 50%, color-mix(in srgb, var(--loop) 16%, transparent), transparent 70%); }
+  /* the news look (10 Dec 2026, as the morning video: src/news-video.js) */
+  .cap { z-index: 6 !important; }
+  #k-cap p { -webkit-text-stroke: 0 !important; color: #fff !important; text-shadow: 0 2px 10px rgba(0,0,0,.85), 0 0 2px #000; }
+  #k-cap span.off { visibility: hidden; } #k-cap span.k { color: #FF6B78 !important; } #k-cap span.on { color: #fff; } #k-cap span.on.k { color: #FF6B78 !important; }
+  .card, .reply { padding: 0 !important; gap: 0 !important; overflow: hidden; border-radius: 10px !important; border: 0 !important; background: #fff !important; box-shadow: 0 10px 30px rgba(0,0,0,.45) !important; }
+  .card b, .reply b { background: #101320; color: #9aa0b5 !important; padding: 8px 12px 2px; font-size: 10.5px !important; }
+  .card.ok b { color: #7FE0C6 !important; }
+  .card > span { background: #101320; color: #fff !important; padding: 0 12px 8px; font: 800 13px var(--body) !important; letter-spacing: .06em; text-transform: uppercase; }
+  .card i, .reply i { color: #141729 !important; font: 700 16px/1.3 Georgia, "DejaVu Serif", serif !important; padding: 10px 12px 10px; }
+  .reply > span { color: #5F6476 !important; padding: 0 12px 9px; }
+  .card i .mk, .reply i .mk { color: #141729 !important; font: inherit !important; background-image: linear-gradient(#FFC2C8, #FFC2C8); background-repeat: no-repeat; background-size: 0% 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 2px; }
+  #k-day .n, #k-day .w, #k-brand, #k-ai, #k-sub { text-shadow: 0 2px 10px rgba(0,0,0,.7); }
   #k-mock { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 700 11px var(--body); color: var(--muted); opacity: .7; z-index: 10; letter-spacing: .04em; }
 `;
 const HTML = `
@@ -145,6 +157,30 @@ function setup(css, html, plan) {
   if (plan.nomap) { $('map').style.opacity = 0; $('stage').style.background = 'radial-gradient(120% 80% at 50% 30%, color-mix(in srgb, var(--loop) 22%, var(--sea)), var(--sea))'; $('stage').insertAdjacentHTML('afterbegin', '<div id="k-glow"></div>'); }
   if (plan.week) { $('k-week').hidden = false; $('k-week').innerHTML = plan.week.map((d) => `<div>${d}</div>`).join(''); }
   const R = window.__rec, LIST = R.LIST, SLOT = structuredClone ? null : null;
+  // The news look (10 Dec 2026): satellite-style land and sea, the story's countries in their flags.
+  if (!plan.nomap && plan.look) {
+    const root = document.documentElement.style;
+    root.setProperty('--sea', '#06183a'); root.setProperty('--land', '#57623d'); root.setProperty('--focus-land', '#66714a'); root.setProperty('--border', 'rgba(255,255,255,.35)');
+    $('stage').style.background = 'radial-gradient(90% 70% at 50% 40%, #0d2f5e, #041026)';
+    const svg = $('map'), NS = 'http://www.w3.org/2000/svg', W = plan.look.width || 1000, f = (15 / W).toFixed(5);
+    const mk = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+    const defs = svg.querySelector('defs');
+    defs.insertAdjacentHTML('beforeend', `<filter id="k-sat" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="5" seed="7"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .6  0 0 0 0 .38  0 0 0 1.4 -.45"/><feComposite in2="SourceGraphic" operator="in" result="n"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="n"/></feMerge></filter>`);
+    $('land').setAttribute('filter', 'url(#k-sat)');
+    // shade the top and bottom so the text reads over flags and land
+    $('stage').insertAdjacentHTML('beforeend', '<div id="k-shade" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,0) 46%,rgba(0,0,0,0) 66%,rgba(0,0,0,.6) 100%)"></div>');
+    const g = mk('g', { id: 'k-flags' }); $('land').after(g);
+    const paths = [...$('land').querySelectorAll('path.country')];
+    plan.look.flags.forEach((fl, i) => {
+      const p = paths.find((x) => x.getAttribute('d') === fl.d) || paths.find((x) => fl.d.startsWith(x.getAttribute('d').slice(0, 120)));
+      if (!p) return;
+      const bb = p.getBBox(), huge = bb.width > W * 0.6;
+      mk('clipPath', { id: `k-cf${i}` }, defs).appendChild(p.cloneNode()).removeAttribute('class');
+      const gg = mk('g', { 'clip-path': `url(#k-cf${i})`, opacity: huge ? 0.45 : 0.75 }, g);
+      mk('image', { href: `/flags/${fl.code}.svg`, x: bb.x, y: bb.y, width: bb.width, height: bb.height, preserveAspectRatio: 'xMidYMid slice' }, gg);
+      mk('path', { d: p.getAttribute('d'), fill: 'none', stroke: '#fff', 'stroke-width': W / 500 }, g);
+    });
+  }
   const ease = (t) => (t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2), clamp = (x) => Math.max(0, Math.min(1, x));
   const endOf = (sc) => Math.min(sc.dur, Math.max(2, ...sc.acts.map((a) => (a.t || 0) + (a.d || 0) + 0.9)));
   for (const s of plan.segs) {
@@ -152,7 +188,9 @@ function setup(css, html, plan) {
     for (const w of words) { cur.push(w); if (cur.length >= 5 || /[.,?!:]$/.test(w) && cur.length >= 2) { chunks.push(cur); cur = []; } }
     if (cur.length) { if (cur.length === 1 && chunks.length) chunks.at(-1).push(...cur); else chunks.push(cur); }
     let n = 0; const tot = words.reduce((a, w) => a + w.length + 1, 0);
-    s.words = []; chunks.forEach((c, ci) => c.forEach((w) => { s.words.push({ w, ci, at: n / tot }); n += w.length + 1; }));
+    const keyTok = new Set((s.keys || []).flatMap((k) => k.toLowerCase().split(/\s+/)));
+    const bare = (w) => w.toLowerCase().replace(/^[^\w$]+|[^\w%]+$/g, '').replace(/['’]s$/, '');
+    s.words = []; chunks.forEach((c, ci) => c.forEach((w) => { s.words.push({ w, ci, at: n / tot, k: keyTok.has(bare(w)) }); n += w.length + 1; }));
   }
   let curSeg = -1, curRun = -1, lastIdx = null;
   window.__renderAt = (vt) => {
@@ -161,6 +199,10 @@ function setup(css, html, plan) {
     if (s.i !== curSeg) {
       curSeg = s.i;
       $('k-panel').innerHTML = s.panel || ''; $('k-n').innerHTML = s.big || $('k-n').innerHTML; $('k-w').textContent = s.small || '';
+      for (const q of $('k-panel').querySelectorAll('.card i, .reply i')) {
+        const t = q.textContent, m = (s.marks || []).find((x) => t.toLowerCase().includes(x.toLowerCase()));
+        if (m) { const a = t.toLowerCase().indexOf(m.toLowerCase()); q.replaceChildren(t.slice(0, a), Object.assign(document.createElement('span'), { className: 'mk', textContent: t.slice(a, a + m.length) }), t.slice(a + m.length)); }
+      }
       $('k-chip').innerHTML = s.chip || '';
       if (s.end) { $('k-end').hidden = false; $('k-q').innerHTML = s.end.q; $('k-f').textContent = s.end.f; $('k-u').textContent = s.end.u; } else $('k-end').hidden = true;
       if (plan.week) [...$('k-week').children].forEach((c, j) => { c.className = j < s.wk ? 'done' : j === s.wk ? 'now' : ''; });
@@ -190,10 +232,11 @@ function setup(css, html, plan) {
     for (const e of document.querySelectorAll('.pop')) { const p = clamp((local - Number(e.dataset.d || 0)) / 0.3); e.style.opacity = p; e.style.transform = `translateY(${(1 - ease(p)) * 14}px)`; }
     const flip = s.chipFlip ? ease(clamp(local / 0.45)) : 1; $('k-chip').style.transform = `scale(${0.6 + 0.4 * flip + (s.chipFlip ? Math.sin(Math.PI * clamp(local / 0.45)) * 0.25 : 0)})`; $('k-chip').style.opacity = s.chipFlip ? flip : 1;
     $('k-fill').style.width = (vt / plan.total * 100) + '%';
+    for (const e of document.querySelectorAll('#k-panel .mk')) e.style.backgroundSize = `${(100 * clamp((local - 0.8) / 1.0)).toFixed(1)}% 100%`;
     if (plan.nomap) { const g = $('k-glow'); g.style.opacity = (0.6 + 0.4 * Math.sin(vt * 2.2)).toFixed(3); g.style.transform = `scale(${(1 + 0.08 * Math.sin(vt * 1.1)).toFixed(4)})`; }
     const p = capBox.firstChild, vl = vt - s.vo;
     if (s.end || vl < -0.05) p.innerHTML = '';
-    else { const f = clamp(vl / s.voLen); let on = 0; s.words.forEach((w, j) => { if (f >= w.at) on = j; }); const ci = s.words[on].ci; p.innerHTML = s.words.filter((w) => w.ci === ci).map((w) => `<span class="${w === s.words[on] ? 'on' : ''}">${w.w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join(' '); }
+    else { const f = clamp(vl / s.voLen); let on = 0; s.words.forEach((w, j) => { if (f >= w.at) on = j; }); const ci = s.words[on].ci; p.innerHTML = s.words.filter((w) => w.ci === ci).map((w) => `<span class="${[s.words.indexOf(w) > on ? 'off' : '', w === s.words[on] ? 'on' : '', w.k ? 'k' : ''].filter(Boolean).join(' ')}">${w.w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join(' '); }
   };
 }
 
@@ -209,6 +252,21 @@ async function main() {
   execFileSync(process.env.PYTHON || 'python3', [tts, process.env.VOICE || 'af_heart', vo, process.env.SPEED || '1.08'], { input: JSON.stringify(spec.segs.map((s) => s.say)), stdio: ['pipe', 'ignore', 'inherit'] });
   const lens = spec.segs.map((_, i) => seconds(path.join(vo, `l${i}.wav`)));
   const plan = planOf(spec, lens);
+  // the news look: red key words, the quote's highlight, the story's flags (src/news-video.js)
+  const look = await import(path.join(__dirname, '..', 'src', 'news-video.js'));
+  const unq = (h) => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  for (const s of plan.segs) {
+    s.keys = look.keyPhrases(s.show || '');
+    const quote = (String(s.panel || '').match(/<i>([\s\S]*?)<\/i>/) || [])[1];
+    s.marks = quote ? look.highlightOf(unq(quote).replace(/^[“"]|[”"]$/g, '')) : [];
+  }
+  if (!plan.nomap) {
+    const play = fs.readFileSync(path.join(path.resolve(site), 'timelines', spec.slug, 'play', 'index.html'), 'utf8');
+    const mapFile = path.join(path.resolve(site), 'timeline-maps', `${(play.match(/data-map(?:-url)?="(?:\/timeline-maps\/)?([\w-]+)/) || [])[1] || 'me'}.json`);
+    const M = fs.existsSync(mapFile) ? JSON.parse(fs.readFileSync(mapFile, 'utf8')) : null;
+    const names = look.countriesIn([spec.headline, ...spec.segs.map((s) => s.say)].join(' '));
+    plan.look = M && { width: M.width, flags: names.map((n) => ({ code: look.MAP_FLAG[n], d: M.countries.find((c) => c.name === n)?.d })).filter((x) => x.code && x.d).slice(0, 3) };
+  }
   if (plan.total > 60) throw new Error(`too long: ${plan.total.toFixed(1)} s`);
   const server = await serve(path.resolve(site), spec.slug);
   const { chromium } = require('playwright');
