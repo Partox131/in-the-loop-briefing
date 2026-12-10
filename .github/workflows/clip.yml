@@ -104,6 +104,13 @@ jobs:
             # The morning drafts task's picks and plain-words headlines (Today's loop, world only).
             rw=$(printf '%s' "$REWRITE" | tr -cd 'A-Za-z0-9_-')
             if [ "$seg" = geo ] && [ -n "$rw" ]; then url="$url&rw=$rw"; fi
+            # Geopolitics: the new look (10 Dec 2026, tools/news-video.cjs); the old recording if it can't be made.
+            if [ "$seg" = geo ]; then
+              m=""; [ "$music" != none ] && m="$RUNNER_TEMP/music/$music.wav"
+              if node tools/news-video.cjs "$url" "clips/loop-$seg-$day.mp4" . "$RUNNER_TEMP/sfx" $m; then continue; fi
+              echo "The new look failed; recording the map the old way."
+              rm -f "clips/loop-$seg-$day.mp4"
+            fi
             node tools/record-loop.cjs "$url" "clips/silent-$seg-$day.mp4" || continue
             # Cut to the news: story 1 from the first frame, each story as long as
             # its line, zoom-through changes with a whoosh (tools/edit-clip.cjs).
