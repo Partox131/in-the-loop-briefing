@@ -13,7 +13,7 @@
 // task's plain-words rewrite of a non-Telegram headline); a story whose headline
 // comes from Telegram is left out; a story that isn't confirmed says so.
 
-import { sayable, plainHead, clock } from './story-video.js?v=211b4b112d';
+import { sayable, plainHead, clock } from './story-video.js?v=1a06a534fd';
 
 /** Map country names (public/maps.json, Natural Earth) -> flag file (public/flags/<code>.svg). */
 export const MAP_FLAG = {
@@ -61,7 +61,9 @@ export function countriesIn(text) {
     .filter(([, i]) => i < Infinity).sort((a, b) => a[1] - b[1]).map(([c]) => c);
 }
 
-const UNITS = 'km|kilomet(?:re|er)s?|miles?|metres?|meters?|people|dead|killed|injured|wounded|soldiers|troops|missiles?|drones?|rockets?|ships?|tankers?|jets?|days?|hours?|weeks?|years?|outlets|billion|million|percent|%';
+const UNITS = 'vessels?|planes?|aircraft|civilians|children|sites?|villages?|settlements|towns?|km|kilomet(?:re|er)s?|miles?|metres?|meters?|people|dead|killed|injured|wounded|soldiers|troops|missiles?|drones?|rockets?|ships?|tankers?|jets?|days?|hours?|weeks?|years?|outlets|billion|million|percent|%';
+// "three vessels", "dozens of drones": a spelled-out count only when it counts something
+const WORDNUM = new RegExp(`\\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozens of|hundreds of|thousands of) (?:${UNITS})\\b`, 'gi');
 const NUM = new RegExp(`(?:under |over |about |nearly |at least |more than |\\$)?\\d[\\d,.]*\\s?(?:${UNITS})?`, 'gi');
 
 /**
@@ -73,6 +75,7 @@ export function keyPhrases(text, place = '', max = 2) {
   const t = String(text || '');
   const found = []; // [index, phrase, rank]: numbers first, then places, then countries
   for (const m of t.matchAll(NUM)) if (/\d/.test(m[0]) && m[0].trim().length > 1) found.push([m.index, m[0].trim(), 0]);
+  for (const m of t.matchAll(WORDNUM)) found.push([m.index, m[0].trim(), 0]);
   const tiers = [[place, ...PLACES], Object.keys(NAMES).flatMap((c) => NAMES[c].filter((w) => w === c || /^[A-Z][a-z]+$/.test(w) && !/(n|ian|ese|ish|i|s)$/.test(w) || w === 'Gaza'))];
   tiers.forEach((ws, r) => { for (const w of ws) { if (!w || w.length < 3) continue; const m = t.match(wordRe(w)); if (m) found.push([m.index, m[0], r + 1]); } });
   found.sort((a, b) => a[2] - b[2] || a[0] - b[0]);
