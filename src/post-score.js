@@ -16,8 +16,10 @@
 //   video type factor  story videos only: ×0.8 the same type as the last one, ×1.1 a
 //                      type not used in 24 hours
 //
-// The highest post score of at least `threshold` (40) goes out when a slot opens.
-// Breaking cards never wait for a score (src/auto-post.js). Rules only, no AI.
+// The highest post score goes out when a slot opens. The score only sets the order:
+// it never stops a post (10 Dec 2026: "I don't want the score limit to block posting,
+// only to dictate what has priority"). Breaking cards never wait for a score
+// (src/auto-post.js). Rules only, no AI.
 //
 // Pure functions only: tested in test/post-score.test.js.
 
@@ -27,7 +29,6 @@ const HOUR = 60 * MIN;
 /** Defaults (6 Dec 2026); the editor tunes them in Studio's Settings → Balance. */
 export const BALANCE_DEFAULTS = {
   on: true,        // off: Hot cards first come, first served; story videos in format order (as before)
-  threshold: 40,   // the lowest post score that may go out
   strength: 2,     // how hard regions are pushed toward their fair share: 1 gentle, 2 normal, 3 strong
 };
 /** Lowest and highest region factor for each strength. */
@@ -36,7 +37,7 @@ const RANGE = { 1: [0.75, 1.1], 2: [0.5, 1.2], 3: [0.35, 1.35] };
 const int = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Math.round(Number(v)))) : d);
 export function cleanBalance(o = {}) {
   const d = BALANCE_DEFAULTS;
-  return { on: typeof o.on === 'boolean' ? o.on : d.on, threshold: int(o.threshold, 0, 100, d.threshold), strength: int(o.strength, 1, 3, d.strength) };
+  return { on: typeof o.on === 'boolean' ? o.on : d.on, strength: int(o.strength, 1, 3, d.strength) };
 }
 
 const round = (x) => Math.round(x * 100) / 100;
@@ -112,12 +113,12 @@ export function postScore(c, ctx, now) {
 }
 
 /**
- * The best candidate that clears the threshold, and every candidate scored (best first).
- * @returns {{best: object|null, scored: {c, s}[]}}
+ * The best candidate, however low its score (no minimum since 10 Dec 2026), and every candidate scored (best first).
+ * @returns {{best: object|null, scored: {c, s}[]}}  best is null only when there are no candidates
  */
-export function rank(candidates, ctx, now, threshold = BALANCE_DEFAULTS.threshold) {
+export function rank(candidates, ctx, now) {
   const scored = candidates.map((c) => ({ c, s: postScore(c, ctx, now) })).sort((a, b) => b.s.score - a.s.score || b.s.news - a.s.news);
-  const best = scored[0] && scored[0].s.score >= threshold ? scored[0] : null;
+  const best = scored[0] || null;
   return { best, scored };
 }
 

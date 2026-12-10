@@ -440,7 +440,7 @@
       ${st.unreadable ? '<p class="err" style="margin:0">The settings file on the server could not be read, so autopost is off. Check them in Settings and save them to turn it back on.</p>' : ''}
       <div class="actions"><button class="${st.autopost ? 'quiet' : ''}" data-al="pause">${st.autopost ? 'Pause autopost' : 'Turn autopost on'}</button></div>
       ${rows || '<p class="muted" style="margin:0">Nothing in the last 24 hours.</p>'}
-      ${(S.alerts.waiting || []).length ? `<div class="waiting"><h3>Hot stories waiting for a slot</h3>${S.alerts.waiting.map((w) => `<div class="row"><span class="chip off" title="${esc(w.why)}">Waiting · score ${esc(w.score)}</span><span class="hl">${esc(w.headline)}</span><span class="muted">${esc(w.why)}</span></div>`).join('')}<p class="muted" style="margin:0">The best score of at least ${esc(st.balance?.threshold ?? 40)} goes when the next slot opens.</p></div>` : ''}
+      ${(S.alerts.waiting || []).length ? `<div class="waiting"><h3>Hot stories waiting for a slot</h3>${S.alerts.waiting.map((w) => `<div class="row"><span class="chip off" title="${esc(w.why)}">Waiting · score ${esc(w.score)}</span><span class="hl">${esc(w.headline)}</span><span class="muted">${esc(w.why)}</span></div>`).join('')}<p class="muted" style="margin:0">The best score goes when the next slot opens. Scores only set the order, they never stop a post.</p></div>` : ''}
       ${storyCheckHtml(S.alerts.storyCheck)}
       <p class="err" id="alerr" role="status"></p>
       <p class="muted" style="margin:0">What pushes, what posts, the channels and the daily limits are in <button class="link" data-tab="settings">Settings</button>.</p>
@@ -466,7 +466,7 @@
             <div class="opts" role="group" aria-label="Story videos for these regions">${Object.entries(STORY_AREAS).map(([a, n]) => ck(`story.areas.${a}`, st.story?.areas?.[a], n)).join('')}</div>
             <p class="muted" style="margin:0">Only stories in the regions ticked get a story video. US and Canadian politics never do: that news is usually confirmed, so who said it first isn't the story. They go to the channels ticked above for alerts and for the morning video.${S.accounts?.github?.connected ? '' : ' Needs GitHub connected under Channels.'}</p></fieldset>
           <fieldset><legend>Balance</legend><div class="opts">${ck('balance.on', st.balance?.on, 'Pick the best story and balance regions and video types')}</div>
-            <div class="grid2">${num('balance.threshold', st.balance?.threshold, 'lowest score that posts (0 to 100)')}${num('balance.strength', st.balance?.strength, 'region push: 1 gentle, 2 normal, 3 strong')}</div>
+            <div class="grid2">${num('balance.strength', st.balance?.strength, 'region push: 1 gentle, 2 normal, 3 strong')}</div>
             <p class="muted" style="margin:0">Hot cards and story videos get a score for how big the story is, raised for a region behind its share of the news and lowered for one ahead of it. Breaking always posts at once.</p></fieldset>
           <fieldset><legend>Limits</legend><div class="grid2">
             ${num('holdMinutes', st.holdMinutes, 'min hold before posting')}

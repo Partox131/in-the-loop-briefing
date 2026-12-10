@@ -15,10 +15,10 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=108fa6b455';
-import { tagUrl } from './utm.js?v=108fa6b455';
-import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=108fa6b455';
-import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=108fa6b455';
+import { lengthFor, LIMITS } from './social-publish.js?v=e39e058872';
+import { tagUrl } from './utm.js?v=e39e058872';
+import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=e39e058872';
+import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=e39e058872';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -171,7 +171,7 @@ export function composeAlert(item, channel) {
  *                            storyline's status }
  * Breaking is never capped, never counts toward a cap and never waits (3 Dec 2026):
  * the daily limits are for Hot only. With the balance on, one Hot story at a time goes out:
- * the best post score of at least the threshold; the rest wait for the next slot.
+ * the best post score, however low (the score sets the order, never blocks; 10 Dec 2026); the rest wait for the next slot.
  * @returns {{post: object[], capped: object[], scored: {key, score, ...}[]}} stories to post, hot ones held
  *   back by a daily cap, and every Hot story scored this round (for Studio)
  */
@@ -194,9 +194,9 @@ export function pickAlerts(stories, queued, settings, now, ctx = {}) {
     if (hot >= capHot) { out.capped.push(...hots); return out; }
     const posted = [...(ctx.posted || []), ...out.post.map((x) => ({ area: x.item?.area, at: now }))];
     const { best, scored } = rank(hots.map((x) => ({ x, kind: 'hot', outlets: x.item?.outlets, status: ctx.status?.(x) ?? 'corroborated', at: x.firstAt, area: x.item?.area })),
-      { fair: fairShares(stories.map((y) => ({ area: y.item?.area, firstAt: y.firstAt })), now), posted, strength: s.balance.strength }, now, s.balance.threshold);
+      { fair: fairShares(stories.map((y) => ({ area: y.item?.area, firstAt: y.firstAt })), now), posted, strength: s.balance.strength }, now);
     out.scored = scored.map(({ c, s: sc }) => ({ key: c.x.key, area: c.area, ...sc }));
-    if (best && now - last >= s.gapMinutes * MIN) out.post.push(best.c.x); // else: wait for the gap, or for a better story
+    if (best && now - last >= s.gapMinutes * MIN) out.post.push(best.c.x); // else: wait for the gap
     return out;
   }
   for (const x of fresh) {
