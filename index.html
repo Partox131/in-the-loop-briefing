@@ -792,7 +792,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=e39e058872').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=211b4b112d').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2727,7 +2727,7 @@
   })();
   const normHead = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   /** The clip's stories: the rewrite's picks in its order when at least 2 are still in today's loop, else the loop's first n. */
-  function clipList(all) {
+  function clipList(all, n = CLIP_N) {
     if (CLIP_RW?.length) {
       const used = new Set();
       const picked = CLIP_RW.map((r) => {
@@ -2737,12 +2737,21 @@
         return r.show && String(r.show).trim() ? { ...x, plain: String(r.show).replace(/\s+/g, ' ').trim().slice(0, 160) } : x;
       }).filter(Boolean);
       // topped up from the rest of the loop if a pick has dropped out since
-      if (picked.length >= 2) return [...picked, ...all.filter((y) => !used.has(y))].slice(0, CLIP_N);
+      if (picked.length >= 2) return [...picked, ...all.filter((y) => !used.has(y))].slice(0, n);
     }
-    return all.slice(0, CLIP_N);
+    return all.slice(0, n);
   }
   // For tools/record-loop.cjs: the stories the morning drafts task can pick from (and rewrite).
   if (CLIP) window.itlClipCandidates = () => (state.api?.live.tour({ now: new Date(), n: 8 }) || []).map((x) => ({ headline: x.headline, place: x.place?.label || '', status: x.status, outlets: x.sources.length, firstSeen: x.firstSeen, telegram: /(^|\/\/|\.)t\.me\//i.test(String(x.url || '')) }));
+  // For tools/news-video.cjs (the morning video's look, 10 Dec 2026): the clip's stories in order
+  // (the rewrite's picks first), with who wrote each headline, where it is and its region's map.
+  if (CLIP) window.itlClipStories = () => clipList(state.api?.live.tour({ now: new Date(), n: 8 }) || [], 8).map((x) => ({
+    headline: x.headline, plain: x.plain || null, by: x.headlineBy || null, at: x.headlineAt || null, url: x.headlineUrl || x.url || null,
+    status: x.status, statusWords: storyStatus(x), sources: x.sources, firstSeen: x.firstSeen, lastSeen: x.lastSeen,
+    place: x.place?.label || '', lonlat: state.api.live.placeOf(x.place?.id) || state.api.live.placeOf(x.topicId) || null,
+    region: state.api.live.trail(x.topicId)[0]?.id || null,
+    telegram: /(^|\/\/|\.)t\.me\//i.test(String(x.headlineUrl || x.url || '')),
+  }));
   const segWord = () => (NAT ? `in ${SEG.label}` : 'around the world');
   const dayText = () => new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   const storyHref = (id) => `briefing.html?node=${encodeURIComponent(id)}&since=24h${state.demo ? '&demo=1' : ''}`;
