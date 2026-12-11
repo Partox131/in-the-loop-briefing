@@ -1,9 +1,11 @@
-// The morning video's look (10 Dec 2026, after the editor picked ideas from a
-// "last 24 hours in geopolitics" video): a satellite-style map with the story's
-// countries filled with their flags, a caption at the top that builds word by word
-// with its key words in red, the outlet's own headline on a card with the key
-// phrase highlighted, and an evidence panel (status, outlets, first seen) where
-// other channels put news footage (we can't use footage: it isn't ours).
+// The morning video's look. 10 Dec 2026: a satellite-style map with the story's
+// countries filled with their flags, red key words, the outlet's headline. 11 Dec 2026
+// (the editor approved a mock based on another "last 24 hours in 30 seconds" video):
+// a globe opening that dives into the first story, per story a two-part headline
+// ("Car blast in central Kyiv:" + a red box "4 people killed."), one big number that
+// counts up with a row of icons, a NEXT chip, a one-line source, small toy objects
+// that act the story out (`sceneOf`), and a globe ending with a Follow card. No news
+// footage and no logos: none of it is ours.
 //
 // tools/news-video.cjs reads the day's stories from the live map (?clip=1,
 // window.itlClipStories), builds the video's script with `newsVideoSpec` and draws
@@ -13,7 +15,7 @@
 // task's plain-words rewrite of a non-Telegram headline); a story whose headline
 // comes from Telegram is left out; a story that isn't confirmed says so.
 
-import { sayable, plainHead, clock } from './story-video.js?v=1a06a534fd';
+import { sayable, plainHead, clock } from './story-video.js?v=7710235a3b';
 
 /** Map country names (public/maps.json, Natural Earth) -> flag file (public/flags/<code>.svg). */
 export const MAP_FLAG = {
@@ -109,6 +111,76 @@ export function captionWords(marked) {
   return out;
 }
 
+const WORDN = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, dozen: 12, dozens: 24 };
+const ICON_OF = [
+  [/^(?:people|dead|killed|civilians|children|soldiers|troops|injured|wounded|casualties|hostages|prisoners)$/i, 'person'],
+  [/^drones?$/i, 'drone'], [/^(?:missiles?|rockets?)$/i, 'missile'], [/^(?:ships?|tankers?|vessels?)$/i, 'ship'],
+  [/^(?:jets?|planes?|aircraft)$/i, 'jet'],
+];
+/**
+ * The big number a story shows, counted up with a row of icons: the first count of
+ * people, drones, missiles, ships or planes its words give ("four people", "20
+ * casualties", "2 tankers"); else, for a confirmed story, how many outlets confirm it
+ * (newspaper icons). At most 12 icons: a bigger number shows one icon per `each`.
+ */
+export function countOf(text, s = {}) {
+  const t = String(text || '').replace(/\*/g, '');
+  const re = /\b(\d[\d,]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozens?)(?: of)?\s+([a-z-]+)(?:\s+([a-z]+))?/gi;
+  for (const m of t.matchAll(re)) {
+    const n = /\d/.test(m[1]) ? Number(m[1].replace(/,/g, '')) : WORDN[m[1].toLowerCase()];
+    const word = [m[2], m[3]].find((w) => w && ICON_OF.some(([r]) => r.test(w)));
+    const icon = word && ICON_OF.find(([r]) => r.test(word))[1];
+    if (icon && n > 0 && n < 1e6) {
+      const w = word.toLowerCase();
+      const label = icon !== 'person' ? w : /injur|wound/.test(w) ? 'injured' : /casualt/.test(w) ? 'casualties' : /kill|dead/.test(w) || /\b(?:killed|dead|kills)\b/i.test(t) ? 'killed' : w;
+      return { n, icon, each: n > 12 ? Math.ceil(n / 12) : 1, label };
+    }
+  }
+  const outlets = (s.sources || []).length;
+  if ((s.status === 'corroborated' || s.status === 'official') && outlets >= 2) return { n: outlets, icon: 'paper', each: outlets > 12 ? Math.ceil(outlets / 12) : 1, label: 'outlets confirm' };
+  return null;
+}
+
+/** The toy scene that acts a story out on the map, by its words; null when nothing fits. */
+export function sceneOf(text) {
+  const t = String(text || '').toLowerCase();
+  if (/\b(?:car bomb|car blast|car explosion|explosion|blast|bombing)\b/.test(t)) return 'blast';
+  if (/\b(?:intercept\w*|shot down|shoots? down|downs?|downed|air defen[cs]e)\b/.test(t)) return 'intercept';
+  if (/\b(?:tankers?|ships?|vessels?|cargo|freighter|warship|navy|mines?)\b/.test(t)) return /\b(?:hit|struck|strikes?|attack\w*|mines?|fire|sinks?|sank|seized?)\b/.test(t) ? 'shipHit' : 'ship';
+  if (/\b(?:drones?|missiles?|rockets?|strikes?|struck|shelling|airstrikes?|bombard\w*|attack\w*)\b/.test(t)) return 'strike';
+  if (/\b(?:jets?|f-\d+|fighter|aircraft|plane|crash\w*)\b/.test(t)) return 'jet';
+  if (/\b(?:troops|soldiers|forces|advance\w*|captur\w*|offensive|front ?line)\b/.test(t)) return 'troops';
+  if (/\b(?:protest\w*|rall(?:y|ies)|demonstrat\w*|march\w*)\b/.test(t)) return 'protest';
+  if (/\b(?:talks|meet\w*|summit|truce|ceasefire|deal|agreement|visit\w*|negotiat\w*|sanctions?|says|said|warns?)\b/.test(t)) return 'talks';
+  return null;
+}
+
+/**
+ * The two-part headline: a short topic and the punch line in the red box. The plain
+ * words' own colon splits them ("Strait of Hormuz: Iran says 2 tankers hit mines");
+ * else the topic is the place (or first place or country the words name) and the
+ * punch is the whole line.
+ */
+export function splitHead(words, place = '') {
+  const t = String(words || '').replace(/\*/g, '').replace(/\s+/g, ' ').trim().replace(/[.]$/, '');
+  const c = t.indexOf(': ');
+  if (c > 2 && c < 40) return { topic: `${t.slice(0, c)}:`, punch: `${t.slice(c + 2).replace(/^./, (x) => x.toUpperCase())}.` };
+  const where = [place, ...PLACES].find((w) => w && w.length < 28 && wordRe(w).test(t)) || countriesIn(t)[0] || (place && place.length < 28 ? place : '');
+  return { topic: where ? `${where}:` : '', punch: `${t}.` };
+}
+
+/** The NEXT chip: the next story's place (when short) or first country, in capitals. */
+export const nextLabel = (seg) => (seg ? String((seg.place && seg.place.length <= 18 ? seg.place : '') || seg.countries?.[0] || seg.place || '').toUpperCase().slice(0, 18) : '');
+
+/** The one-line source: who wrote it, how many confirm (or whose claim it is), when it was first seen. */
+export function sourceLine(s) {
+  const n = (s.sources || []).length;
+  const status = s.status === 'corroborated' || s.status === 'official' ? `confirmed by ${plural(n, 'outlet')}`
+    : s.status === 'claimed' ? `${s.statusWords || 'one side claims'} · not confirmed`
+      : s.status === 'disputed' ? `sources disagree · ${plural(n, 'outlet')}` : n > 1 ? `${plural(n, 'outlet')} report it · not yet confirmed` : 'reported once · not yet confirmed';
+  return [s.by, status, s.firstSeen ? `first ${clock(s.firstSeen)} ET` : ''].filter(Boolean).join(' · ');
+}
+
 const STATUS_LINE = { reported: 'Not yet confirmed.', claimed: "That's one side's claim.", disputed: 'Sources disagree.' };
 const day = (iso) => new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Toronto', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso));
 const shortDay = (iso) => new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Toronto', day: 'numeric', month: 'short' }).format(new Date(iso));
@@ -156,7 +228,13 @@ export function newsVideoSpec(stories, { n = 3, now = new Date(), segWord = 'in 
     const caveat = STATUS_LINE[s.status] || '';
     const marked = markKeys(plain, keyPhrases(words, s.place));
     const n2 = (s.sources || []).length;
+    const ok = s.status === 'corroborated' || s.status === 'official';
     segs.push({
+      ...splitHead(words, s.place),
+      count: countOf(words, s) || countOf(s.headline, s),
+      scene: sceneOf(`${words} ${s.headline}`),
+      source: sourceLine(s),
+      tone: ok ? 'ok' : 'warn',
       kind: 'story',
       say: `${/[.?!]$/.test(words) ? words : `${words}.`}${caveat ? ` ${caveat}` : ''}`,
       show: marked,
@@ -169,6 +247,8 @@ export function newsVideoSpec(stories, { n = 3, now = new Date(), segWord = 'in 
       evidence: { ...evidenceOf(s), first: s.firstSeen ? `first ${clock(s.firstSeen)} ET` : '', chips: [...(s.sources || []).slice(0, 4), ...(n2 > 4 ? [`+${n2 - 4} more`] : [])] },
     });
   }
-  segs.push({ kind: 'end', say: 'Follow along on our live map. Link in bio.' });
+  const told = segs.filter((x) => x.kind === 'story');
+  told.forEach((x, i) => { x.next = nextLabel(told[i + 1]); });
+  segs.push({ kind: 'end', say: 'Follow In the Loop for the next 24 hours.' });
   return { segs, stories: picked.length };
 }

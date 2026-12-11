@@ -2,57 +2,57 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>news look</title>
 <!--
-  The morning video's look (src/news-video.js, 10 Dec 2026), drawn one frame at a time
-  by tools/news-video.cjs: window.build(plan) once, then window.render(seconds) per frame.
-  Served from the site folder (it reads /maps.json and /flags/). Page px 432 x 768; the
-  video is 2.5x. Everything stays inside the safe area (SAFE in tools/story-video.cjs).
+  The morning video's look (src/news-video.js; 10 Dec 2026, reworked 11 Dec 2026), drawn
+  one frame at a time by tools/news-video.cjs: window.build(plan) once (it returns the
+  times of the icon ticks), then window.render(seconds) per frame. Served from the site
+  folder (it reads /maps.json, /maps/ and /flags/). Page px 432 x 768; the video is 2.5x.
+  Text stays inside the safe area (SAFE in tools/story-video.cjs). The toy objects are
+  our own isometric drawings: no models, footage or logos.
 -->
 <style>
   html, body { margin: 0; background: #000; }
   #f { position: relative; width: 432px; height: 768px; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #fff; background: #041026; }
   .layer { position: absolute; inset: 0; opacity: 0; }
-  .layer svg.map { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 40%; }
+  svg.map { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 60%; }
+  svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 5px rgba(0,0,0,.45)); }
   .safe { position: absolute; left: 44px; right: 64px; }
-  .cap { top: 128px; font: 800 21px/1.2 Inter, system-ui, sans-serif; letter-spacing: -.01em; text-shadow: 0 2px 10px rgba(0,0,0,.85); text-align: center; text-wrap: balance; }
-  .cap span { display: inline-block; opacity: 0; }
-  .cap span.k { color: #FF6B78; }
-  .card { border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.45); opacity: 0; }
-  .card .hd { background: #101320; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 11px; font: 800 10.5px/1 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
-  .card .hd > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .card .hd i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #FF6B78; margin-right: 7px; vertical-align: 1px; }
-  .card .hd .dt { font: 600 9.5px/1 ui-monospace, monospace; color: #9aa0b5; letter-spacing: .08em; white-space: nowrap; }
-  .card .bd { background: #fff; color: #141729; padding: 10px 12px 9px; font: 700 15px/1.3 Georgia, "DejaVu Serif", serif; }
-  .card .bd .mk { background-image: linear-gradient(#FFC2C8, #FFC2C8); background-repeat: no-repeat; background-size: 0% 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 2px; }
-  .card .ft { background: #fff; color: #8a8fa3; font: 600 8.5px/1 ui-monospace, monospace; padding: 0 12px 9px; letter-spacing: .04em; }
-  .ev { background: rgba(16,19,32,.92); border: 1px solid rgba(255,255,255,.08); padding: 10px 12px; margin-top: 8px; border-radius: 10px; opacity: 0; }
-  .ev .t { font: 800 10px/1.2 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; display: flex; justify-content: space-between; gap: 8px; }
-  .ev.ok .t span { color: #7FE0C6; } .ev.warn .t span { color: #F0C27A; } .ev.bad .t span { color: #F29BC0; }
-  .ev .t b { color: #9aa0b5; font-weight: 600; white-space: nowrap; }
-  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
-  .chips span { font: 600 9.5px/1 Inter, system-ui, sans-serif; background: rgba(255,255,255,.1); padding: 4px 6px; border-radius: 5px; opacity: 0; }
-  .tag { position: absolute; width: 140px; font: 800 9px/1.15 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; text-shadow: 0 1px 4px #000, 0 0 2px #000; opacity: 0; }
-  .tag img { width: 26px; height: 19px; border: 1.5px solid #fff; border-radius: 2px; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
-  #chrome { position: absolute; inset: 0; pointer-events: none; }
-  #chrome .prog { position: absolute; top: 96px; left: 44px; right: 64px; display: flex; gap: 4px; }
+  .mono { font: 600 8.5px/1.5 ui-monospace, "DejaVu Sans Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #c9cdd9; text-shadow: 0 1px 4px #000; }
+  .head { top: 128px; font: 800 22px/1.2 Inter, system-ui, sans-serif; letter-spacing: -.01em; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+  .head .tp .w { display: inline-block; opacity: 0; }
+  .head .pb { margin-top: 3px; }
+  .head .hl { background: #E5484D; padding: 1px 5px; border-radius: 2px; text-shadow: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .head.warn .hl { background: #D9912B; }
+  .big { font: 900 72px/1 Inter, system-ui, sans-serif; letter-spacing: -.04em; margin-top: 10px; display: flex; align-items: center; gap: 14px; opacity: 0; }
+  .grid { display: grid; gap: 4px; line-height: 0; }
+  .grid span { display: block; line-height: 0; opacity: 0; }
+  .src { margin-top: 8px; min-height: 13px; }
+  .pill { display: inline-block; background: #D9912B; font: 800 11px Inter, system-ui, sans-serif; padding: 5px 8px; border-radius: 4px; margin-top: 8px; opacity: 0; text-shadow: none; }
+  .label { position: absolute; font: 800 8.5px/1.2 ui-monospace, "DejaVu Sans Mono", monospace; letter-spacing: .08em; text-transform: uppercase; background: rgba(10,12,20,.85); border: 1px solid rgba(255,255,255,.25); padding: 4px 6px; white-space: nowrap; opacity: 0; display: flex; gap: 6px; align-items: center; }
+  .label img { width: 16px; height: 12px; border-radius: 1px; }
+  #chrome { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+  #chrome .prog { position: absolute; top: 94px; left: 44px; right: 64px; display: flex; gap: 4px; }
   #chrome .prog div { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.25); overflow: hidden; }
   #chrome .prog b { display: block; height: 100%; width: 0; background: #fff; }
-  #chrome .brand { position: absolute; top: 106px; left: 44px; font: 800 12px Inter, system-ui, sans-serif; display: flex; gap: 6px; align-items: center; }
-  #chrome .brand i { width: 9px; height: 9px; border-radius: 50%; background: #FF6B78; display: inline-block; }
-  #chrome .ai { position: absolute; top: 108px; right: 64px; font: 700 8.5px Inter, system-ui, sans-serif; letter-spacing: .07em; text-transform: uppercase; color: #c3c8da; }
-  .hook { position: absolute; left: 44px; right: 64px; top: 150px; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
-  .hook .l1, .hook .l3 { font: 800 17px/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: 0; }
-  .hook .l2 { font: 900 76px/0.95 Inter, system-ui, sans-serif; letter-spacing: -.03em; margin: 6px 0; opacity: 0; transform-origin: 0 60%; }
-  .hook .l2 span { color: #FF6B78; }
-  .hook ol { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-direction: column; gap: 9px; }
-  .hook li { display: flex; gap: 9px; align-items: center; font: 700 14px/1.25 Inter, system-ui, sans-serif; background: rgba(10,14,30,.8); padding: 8px 10px; border-radius: 9px; opacity: 0; text-shadow: none; }
-  .hook li img { width: 24px; height: 18px; border-radius: 2px; flex: none; }
-  .end { position: absolute; inset: 0; background: rgba(4,10,24,.86); display: flex; flex-direction: column; justify-content: center; padding: 0 64px 0 44px; }
+  #chrome .top { position: absolute; top: 104px; left: 44px; right: 64px; display: flex; justify-content: space-between; align-items: center; font: 800 12px Inter, system-ui, sans-serif; }
+  #chrome .b { display: flex; gap: 6px; align-items: center; }
+  #chrome .b i { width: 9px; height: 9px; border-radius: 50%; background: #FF6B78; display: inline-block; }
+  #chrome .chip { font: 700 8.5px ui-monospace, "DejaVu Sans Mono", monospace; letter-spacing: .1em; color: #c3c8da; display: flex; gap: 6px; align-items: center; }
+  #chrome .chip s { display: inline-block; width: 30px; border-top: 2px dashed #FF6B78; }
+  #chrome .chip em { font-style: normal; color: #8d93a8; }
+  .hook { position: absolute; left: 30px; right: 40px; top: 128px; text-align: center; }
+  .hook > * { opacity: 0; }
+  .hook .t { font: 900 50px/1 Inter, system-ui, sans-serif; letter-spacing: -.03em; margin-top: 10px; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+  .hook .s { display: inline-block; margin-top: 10px; font: 800 30px/1.1 Inter, system-ui, sans-serif; background: #E5484D; padding: 1px 6px; border-radius: 2px; }
+  .end { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
   .end > * { opacity: 0; }
-  .end .b { font: 800 24px Inter, system-ui, sans-serif; display: flex; align-items: center; gap: 10px; }
-  .end .b i { width: 14px; height: 14px; border-radius: 50%; background: #FF6B78; display: inline-block; }
-  .end h2 { font: 800 30px/1.15 Inter, system-ui, sans-serif; margin: 22px 0 18px; letter-spacing: -.02em; }
-  .end h2 span { color: #FF6B78; }
-  .end .pill { align-self: flex-start; background: #3047D6; font: 800 15px Inter, system-ui, sans-serif; padding: 10px 16px; border-radius: 999px; }
+  .end .lg { font: 900 34px Inter, system-ui, sans-serif; display: flex; gap: 10px; justify-content: center; align-items: center; }
+  .end .lg i, .end .av i { width: 18px; height: 18px; border-radius: 50%; background: #FF6B78; display: inline-block; }
+  .end .card { margin: 18px auto 0; width: 280px; display: flex; align-items: center; gap: 10px; background: rgba(20,22,30,.92); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 10px 12px; text-align: left; }
+  .end .av { width: 34px; height: 34px; border-radius: 50%; background: #0b0d14; border: 2px solid #FF6B78; display: grid; place-items: center; flex: none; }
+  .end .av i { width: 12px; height: 12px; }
+  .end .nm { flex: 1; font: 800 13px Inter, system-ui, sans-serif; }
+  .end .nm div { font: 500 10px Inter, system-ui, sans-serif; color: #9aa0b5; }
+  .end .fb { background: #E5484D; font: 800 12px Inter, system-ui, sans-serif; padding: 7px 10px; border-radius: 6px; min-width: 62px; text-align: center; }
 </style></head>
 <body><div id="f"></div>
 <script>
@@ -62,31 +62,34 @@ const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (c
 const html = (s) => { const d = document.createElement('div'); d.innerHTML = s.trim(); return d.firstElementChild; };
 const escH = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const clamp = (x) => Math.max(0, Math.min(1, x)), ease = (x) => { x = clamp(x); return 1 - (1 - x) ** 3; };
-const rng = (a, b, t) => ease((t - a) / (b - a));
+const rng = (a, b, t) => ease((t - a) / (b - a)), lerp = (a, b, q) => a + (b - a) * q, sm = (q) => { q = clamp(q); return q * q * (3 - 2 * q); };
+const back = (x) => { x = clamp(x); return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2; };
 const f = document.getElementById('f');
-let V = null, FLAG = {}, L = [], PLAN = null, chrome = null;
+let V = null, FLAG = {}, L = [], PLAN = null, chrome = null, GL = null, TICKS = [];
 
 // src/geo.js: equirectangular, squashed at the view's middle latitude
-function proj(v, lon, lat) { const k = Math.cos((v.north + v.south) / 2 * Math.PI / 180), sx = v.width / (v.east - v.west); return [(lon - v.west) * sx, (v.north - lat) * sx / k]; }
+const kOf = (v) => Math.cos((v.north + v.south) / 2 * Math.PI / 180), sxOf = (v) => v.width / (v.east - v.west);
+const proj = (v, lon, lat) => [(lon - v.west) * sxOf(v), (v.north - lat) * sxOf(v) / kOf(v)];
+const unproj = (v, x, y) => [x / sxOf(v) + v.west, v.north - y * kOf(v) / sxOf(v)];
 const toScreen = (box, [x, y]) => { const s = Math.max(432 / box[2], 768 / box[3]); return [(x - box[0]) * s + (432 - box[2] * s) / 2, (y - box[1]) * s + (768 - box[3] * s) / 2]; };
 let uid = 0;
+/** Degrees of longitude a story's map shows: wide enough to see the region around the place. */
+const SPAN = { 'eastern-europe': 28, 'middle-east': 16, 'east-asia': 24 };
 
 /** A region map around a place: satellite-style land and sea, the story's countries in their flags. */
 function drawMap(layer, view, lonlat, named) {
   const v = V[view], id = ++uid;
-  const sx = v.width / (v.east - v.west), W = 22 * sx, H = W * 768 / 432;
-  const c = proj(v, lonlat.lon, lonlat.lat), box = [c[0] - W / 2, c[1] - H * 0.4, W, H];
+  const W = (SPAN[view] || 20) * sxOf(v), H = W * 768 / 432;
+  const c = proj(v, lonlat.lon, lonlat.lat), box = [c[0] - W / 2, c[1] - H * 0.6, W, H];
   const svg = el('svg', { class: 'map', viewBox: box.join(' '), preserveAspectRatio: 'xMidYMid slice' }); layer.appendChild(svg);
   const defs = el('defs', {}, svg);
   defs.innerHTML = `
   <filter id="lt${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${(0.022 * 700 / W).toFixed(4)}" numOctaves="5" seed="7"/>
    <feColorMatrix values="0 0 0 0 .32  0 0 0 0 .38  0 0 0 0 .2  0 0 0 1.6 -.35"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-  <filter id="st${id}"><feTurbulence type="fractalNoise" baseFrequency="${(0.01 * 700 / W).toFixed(4)}" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .02 0 0 0 0 .1 0 0 0 0 .25 0 0 0 .7 0"/></filter>
   <radialGradient id="sea${id}" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#0d2f5e"/><stop offset="1" stop-color="#041026"/></radialGradient>
   <linearGradient id="lg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f5a3a"/><stop offset=".55" stop-color="#5c6a3c"/><stop offset="1" stop-color="#9b8455"/></linearGradient>
-  <linearGradient id="fd${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset=".14" stop-color="#000" stop-opacity=".65"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>`;
-  const big = { x: box[0] - W, y: box[1] - H, width: W * 3, height: H * 3 };
-  el('rect', { ...big, fill: `url(#sea${id})` }, svg); el('rect', { ...big, filter: `url(#st${id})` }, svg);
+  <linearGradient id="fd${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset=".32" stop-color="#000" stop-opacity=".45"/><stop offset=".48" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>`;
+  el('rect', { x: box[0] - W, y: box[1] - H, width: W * 3, height: H * 3, fill: `url(#sea${id})` }, svg);
   // Crimea: its own piece, never Russia's (as on the Timelines map, src/timeline-scripts.js carve)
   const countries = v.countries.map((x) => ({ ...x }));
   const ru = countries.find((x) => x.name === 'Russia');
@@ -95,16 +98,17 @@ function drawMap(layer, view, lonlat, named) {
     const hit = parts.findIndex((d) => { const p = el('path', { d }, svg); const inside = p.isPointInFill(pt); p.remove(); return inside; });
     if (hit >= 0) { countries.push({ name: 'Crimea', d: parts[hit] }); ru.d = parts.filter((_, i) => i !== hit).join(''); }
   }
-  const g = el('g', {}, svg); for (const x of countries) el('path', { d: x.d, fill: `url(#lg${id})` }, g);
+  for (const x of countries) el('path', { d: x.d, fill: `url(#lg${id})` }, svg);
   const t = el('g', { filter: `url(#lt${id})` }, svg); for (const x of countries) el('path', { d: x.d, fill: '#fff' }, t);
   for (const x of countries) el('path', { d: x.d, fill: 'none', stroke: 'rgba(255,255,255,.35)', 'stroke-width': W / 800 }, svg);
-  // the country the place is in comes first, then those the headline names
   const pt = svg.createSVGPoint(); [pt.x, pt.y] = c;
   const home = countries.find((x) => { const p = el('path', { d: x.d }, svg); const inside = p.isPointInFill(pt); p.remove(); return inside; })?.name || null;
   let list = [...new Set([home, ...named].filter(Boolean))];
   if (list.includes('Ukraine')) list.push('Crimea');
   list = list.filter((n) => countries.some((x) => x.name === n) && (FLAG[n] || n === 'Crimea')).slice(0, 4);
-  const flagG = el('g', {}, svg);
+  // flags fade out above the map's middle, so a big country never sits behind the headline
+  defs.insertAdjacentHTML('beforeend', `<linearGradient id="fm${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${box[1] + H * 0.36}" x2="0" y2="${box[1] + H * 0.52}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="fk${id}" maskUnits="userSpaceOnUse" x="${box[0] - W}" y="${box[1] - H}" width="${W * 3}" height="${H * 3}"><rect x="${box[0] - W}" y="${box[1] - H}" width="${W * 3}" height="${H * 3}" fill="url(#fm${id})"/></mask>`);
+  const flagG = el('g', { mask: `url(#fk${id})` }, svg);
   list.forEach((name, i) => {
     const x = countries.find((y) => y.name === name), code = name === 'Crimea' ? FLAG.Ukraine : FLAG[name];
     const p = el('path', { d: x.d }, svg); const bb = p.getBBox(); p.remove();
@@ -118,47 +122,161 @@ function drawMap(layer, view, lonlat, named) {
   });
   const fx = el('g', {}, svg);
   el('rect', { x: box[0], y: box[1], width: W, height: H, fill: `url(#fd${id})` }, svg);
-  return { svg, flagG, fx, v, box, c, W, home };
+  return { svg, flagG, fx, W, home, c, at: (lo, la) => toScreen(box, proj(v, lo, la)) };
 }
 
-/** Caption words, timed by length, in pages of at most ~70 characters. */
-function caption(layer, words) {
-  const pages = []; let cur = [], len = 0;
-  for (const w of words) { if (cur.length && len + w.w.length > 70) { pages.push(cur); cur = []; len = 0; } cur.push(w); len += w.w.length + 1; }
-  if (cur.length) pages.push(cur);
-  const wts = words.map((w) => w.w.length + 2 + (/[,.;:]$/.test(w.w) ? 4 : 0)), sum = wts.reduce((a, b) => a + b, 0);
-  let acc = 0; const times = wts.map((x) => { const t = acc / sum; acc += x; return t; });
-  const box = html('<div class="cap safe"></div>'); layer.appendChild(box);
-  let k = 0;
-  const pageEls = pages.map((pg) => { const d = html(`<div>${pg.map((w) => `<span class="${w.k ? 'k' : ''}">${escH(w.w)}</span>`).join(' ')}</div>`); box.appendChild(d); const spans = [...d.children].map((s) => ({ s, at: times[k++] })); return { d, spans }; });
-  return pageEls;
+// ---- the globe: world outlines in lon/lat, re-projected each frame (orthographic) ----
+function globeInit() {
+  const v = V.world;
+  GL = v.countries.map((c) => ({ name: c.name, rings: c.d.split(/(?=M)/).map((r) => r.replace(/Z/g, '').split(/[ML]/).filter(Boolean).map((s) => { const [x, y] = s.trim().split(/[ ,]+/).map(Number); return unproj(v, x, y); })) }));
+}
+function globeLayer(lay, marks, dim) {
+  const svg = el('svg', { class: 'map', viewBox: '0 0 432 768' }); lay.appendChild(svg);
+  const id = ++uid;
+  el('defs', {}, svg).innerHTML = `<radialGradient id="gg${id}" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#1d1d24"/><stop offset="1" stop-color="#0a0a0d"/></radialGradient><radialGradient id="ha${id}"><stop offset=".85" stop-color="#E5484D" stop-opacity=".18"/><stop offset="1" stop-color="#E5484D" stop-opacity="0"/></radialGradient>`;
+  const halo = el('circle', { cx: 216, fill: `url(#ha${id})` }, svg), disc = el('circle', { cx: 216, fill: `url(#gg${id})`, stroke: 'rgba(255,255,255,.18)' }, svg);
+  const paths = GL.map(() => el('path', { 'stroke-width': 0.6, 'fill-opacity': dim ? 0.6 : 1 }, svg));
+  const mk = marks.map((m) => { const g = el('g', {}, svg); const r1 = el('circle', { r: 16, fill: 'none', stroke: '#FF6B78' }, g); el('circle', { r: 9, fill: 'rgba(255,107,120,.25)', stroke: '#FF6B78', 'stroke-width': 1.5 }, g); el('circle', { r: 3, fill: '#fff' }, g); return { m, g, r1 }; });
+  return {
+    draw(lon0, lat0, t, lit, r, cy) {
+      halo.setAttribute('r', r * 1.12); halo.setAttribute('cy', cy); disc.setAttribute('r', r); disc.setAttribute('cy', cy);
+      const L0 = lon0 * Math.PI / 180, P0 = lat0 * Math.PI / 180, sP = Math.sin(P0), cP = Math.cos(P0);
+      const P = (lo, la) => { const l = lo * Math.PI / 180 - L0, p = la * Math.PI / 180, cp = Math.cos(p); return [216 + r * cp * Math.sin(l), cy - r * (cP * Math.sin(p) - sP * cp * Math.cos(l)), sP * Math.sin(p) + cP * cp * Math.cos(l)]; };
+      const hot = new Set(marks.slice(0, lit).map((m) => m.fill).filter(Boolean));
+      GL.forEach((c, i) => {
+        let d = '';
+        for (const ring of c.rings) { let pen = false; for (const [lo, la] of ring) { const q = P(lo, la); if (q[2] > 0.02) { d += (pen ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); pen = true; } else pen = false; } }
+        const h = hot.has(c.name);
+        paths[i].setAttribute('d', d); paths[i].setAttribute('fill', h ? '#C8323A' : '#2a2a31'); paths[i].setAttribute('stroke', h ? '#ff8a8f' : 'rgba(255,255,255,.16)');
+      });
+      mk.forEach((o, k) => { const q = P(o.m.lon, o.m.lat), on = k < lit && q[2] > 0; o.g.style.display = on ? '' : 'none'; if (!on) return; o.g.setAttribute('transform', `translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})`); const ph = (t * 1.1 + k * 0.3) % 1; o.r1.setAttribute('r', (9 + 16 * ph).toFixed(1)); o.r1.setAttribute('stroke-opacity', (1 - ph).toFixed(2)); });
+    },
+  };
 }
 
-/** Wraps the card's highlighted phrases in <span class="mk">. */
-function marked(text, marks) {
-  let out = escH(text);
-  for (const m of marks || []) { const e = escH(m); const i = out.toLowerCase().indexOf(e.toLowerCase()); if (i >= 0) out = `${out.slice(0, i)}<span class="mk">${out.slice(i, i + e.length)}</span>${out.slice(i + e.length)}`; }
-  return out;
+// ---- toy objects: isometric boxes with toy-plastic shading ----
+const ISO = { c: Math.cos(Math.PI / 6), s: Math.sin(Math.PI / 6) };
+const ip = (x, y, z) => [(x - y) * ISO.c, (x + y) * ISO.s - z];
+const pts = (a) => a.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ');
+const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); const f = (v) => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k))); return '#' + [n >> 16, n >> 8 & 255, n & 255].map((v) => f(v).toString(16).padStart(2, '0')).join(''); };
+const ST = 'stroke="#14161f" stroke-width=".7" stroke-linejoin="round"';
+function box(x, y, z, w, d, h, col, shine) {
+  const T = [ip(x, y, z + h), ip(x + w, y, z + h), ip(x + w, y + d, z + h), ip(x, y + d, z + h)], Lf = [ip(x, y + d, z), ip(x + w, y + d, z), ip(x + w, y + d, z + h), ip(x, y + d, z + h)], R = [ip(x + w, y, z), ip(x + w, y + d, z), ip(x + w, y + d, z + h), ip(x + w, y, z + h)];
+  return `<polygon points="${pts(Lf)}" fill="${shade(col, 0.78)}" ${ST}/><polygon points="${pts(R)}" fill="${shade(col, 0.58)}" ${ST}/><polygon points="${pts(T)}" fill="${shade(col, 1.18)}" ${ST}/>` + (shine ? `<polyline points="${pts([ip(x + 2, y + d, z + h - 1.5), ip(x + w - 2, y + d, z + h - 1.5)])}" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" fill="none"/>` : '');
 }
+const DEFS = `<defs><radialGradient id="tySkin" cx="35%" cy="30%"><stop offset="0" stop-color="#ffe0c2"/><stop offset="1" stop-color="#c98a5c"/></radialGradient>
+ <radialGradient id="tyMine" cx="35%" cy="30%"><stop offset="0" stop-color="#7d8494"/><stop offset="1" stop-color="#1c1f27"/></radialGradient>
+ <radialGradient id="tyFire" cx="50%" cy="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffb02e"/><stop offset="1" stop-color="#e2361b" stop-opacity="0"/></radialGradient>
+ <radialGradient id="tyShadow"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>`;
+const shadow = (x, y, rx, ry) => { const [X, Y] = ip(x, y, 0); return `<ellipse cx="${X}" cy="${Y}" rx="${rx}" ry="${ry}" fill="url(#tyShadow)"/>`; };
+const wheel = (x, y, r = 3.2) => { const [X, Y] = ip(x, y, r); return `<ellipse cx="${X}" cy="${Y}" rx="${r * 0.75}" ry="${r}" fill="#15161b" transform="rotate(-28 ${X} ${Y})"/><ellipse cx="${X}" cy="${Y}" rx="${r * 0.3}" ry="${r * 0.42}" fill="#8b909c" transform="rotate(-28 ${X} ${Y})"/>`; };
+function figure(suit, hat) {
+  const [X, Y] = ip(1.5, 1.2, 15.5), [hx, hy] = ip(1.5, 1.2, 17.5);
+  return box(0, 0, 0, 3, 2.4, 6, '#2b2f3d') + box(-0.6, -0.4, 6, 4.2, 3.2, 7, suit, 1) + box(3.6, 0.2, 7, 1.4, 1.6, 5.5, suit) + `<circle cx="${X}" cy="${Y}" r="3.6" fill="url(#tySkin)" ${ST}/>` +
+    (hat ? `<path d="M${hx - 4.2} ${hy + 1} a4.2 3.6 0 0 1 8.4 0 z" fill="${hat}" ${ST}/><rect x="${hx - 5}" y="${hy + 0.4}" width="10" height="1.6" rx=".8" fill="${shade(hat, 0.7)}"/>` : '');
+}
+function smoke(x, y, z, t, n = 5, spread = 6) { let s = ''; for (let i = 0; i < n; i++) { const ph = (t * 0.55 + i / n) % 1; const [X, Y] = ip(x + Math.sin(i * 2.3) * 2, y, z + ph * 34); s += `<circle cx="${(X + ph * spread * Math.sin(i)).toFixed(1)}" cy="${Y.toFixed(1)}" r="${(3 + ph * 9).toFixed(1)}" fill="#5b5f69" fill-opacity="${(0.75 * (1 - ph)).toFixed(2)}"/>`; } return s; }
+function fire(x, y, z, t, sz = 1) { const [X, Y] = ip(x, y, z); const q = 1 + 0.12 * Math.sin(t * 23) + 0.08 * Math.sin(t * 37); return `<ellipse cx="${X}" cy="${Y - 5 * sz * q}" rx="${6 * sz}" ry="${9 * sz * q}" fill="url(#tyFire)"/><ellipse cx="${X}" cy="${Y - 3 * sz}" rx="${2.6 * sz}" ry="${4 * sz * q}" fill="#fff6c8" opacity=".9"/>`; }
+const car = (burnt) => shadow(19, 8, 26, 9) + wheel(6, 16) + wheel(30, 16) + box(0, 0, 3, 38, 16, 7, burnt ? '#34353b' : '#3d6fd0', !burnt) + box(9, 1, 10, 18, 14, 7, burnt ? '#27282d' : '#3461b8') + `<polygon points="${pts([ip(11, 15, 11), ip(25, 15, 11), ip(25, 15, 16), ip(11, 15, 16)])}" fill="${burnt ? '#0d0e12' : '#9fd0ff'}" opacity=".85"/>` + wheel(6, 0) + wheel(30, 0);
+const ambulance = (t) => { const [X, Y] = ip(17, 16, 11); return shadow(22, 8, 30, 10) + wheel(7, 16) + wheel(36, 16) + box(0, 0, 3, 44, 16, 13, '#f2f3f6', 1) + box(32, 1, 16, 10, 14, 3, '#e6e7eb') + `<polygon points="${pts([ip(4, 16, 6), ip(30, 16, 6), ip(30, 16, 9), ip(4, 16, 9)])}" fill="#c8323a"/><path d="M${X - 3} ${Y - 1}h6v2h-6zM${X - 1} ${Y - 3}h2v6h-2z" fill="#c8323a"/>` + box(14, 5, 16, 6, 6, 2.5, Math.floor(t * 6) % 2 ? '#3d7bff' : '#ff3b3b') + wheel(7, 0) + wheel(36, 0); };
+const launcher = () => shadow(22, 7, 30, 10) + box(0, 0, 3, 44, 14, 5, '#5b6a3a') + wheel(7, 14) + wheel(20, 14) + wheel(36, 14) + box(32, 0, 8, 12, 14, 10, '#67774a', 1) + box(4, 2, 8, 24, 10, 4, '#4c5a30') + `<polygon points="${pts([ip(6, 3, 12), ip(24, 3, 24), ip(24, 11, 24), ip(6, 11, 12)])}" fill="#3f4b28" ${ST}/>` + wheel(7, 0) + wheel(20, 0) + wheel(36, 0);
+const tanker = (t, bowRight, burn, list) => { const bx = bowRight ? 3 : 54, fx = bowRight ? 50 : 22; return `<g transform="rotate(${list.toFixed(1)})">` + box(0, 0, 0, 70, 16, 6, '#a3262d') + box(0, 0, 6, 70, 16, 3, '#5b6170') + box(bowRight ? 24 : 4, 3, 9, 40, 10, 2.5, '#7a8090') + box(bx, 1, 9, 13, 14, 12, '#e9ecf2', 1) + box(bx + 4, 4, 21, 6, 8, 6, '#c8323a') + (burn ? fire(fx, 8, 12, t, 1.2) + smoke(fx, 8, 18, t, 5, 10) : '') + '</g>'; };
+const mine = (t) => { const bob = Math.sin(t * 2.8) * 2; let s = `<ellipse cx="0" cy="12" rx="16" ry="5" fill="none" stroke="#bfe0ff" stroke-opacity=".4" stroke-width="1.2"/>`; for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; s += `<line x1="${Math.cos(a) * 7}" y1="${bob + Math.sin(a) * 7}" x2="${Math.cos(a) * 11}" y2="${bob + Math.sin(a) * 11}" stroke="#2b2f3a" stroke-width="2.2" stroke-linecap="round"/><circle cx="${Math.cos(a) * 11}" cy="${bob + Math.sin(a) * 11}" r="1.6" fill="#c8a33a"/>`; } return s + `<circle cx="0" cy="${bob}" r="9" fill="url(#tyMine)" ${ST}/><circle cx="-3" cy="${bob - 3}" r="2" fill="#fff" opacity=".35"/>`; };
+const drone = () => `<path d="M-11 0 L11 0 L0 -6z" fill="#8a909c" ${ST}/><path d="M-11 0 L0 3 L11 0" fill="#4d525c" ${ST}/>`;
+const jet = () => `<path d="M-16 0 L14 -2 L18 0 L14 2 Z" fill="#9aa1ad" ${ST}/><path d="M-2 -1 L-10 -12 L-6 -12 L6 -1Z M-2 1 L-10 12 L-6 12 L6 1Z" fill="#7b828e" ${ST}/><path d="M-14 -1 L-18 -6 L-15 -6 L-10 -1Z" fill="#7b828e" ${ST}/>`;
+const missile = (ang) => `<g transform="rotate(${ang.toFixed(1)})"><rect x="-1.6" y="-7" width="3.2" height="10" rx="1.6" fill="#f4f4f6" ${ST}/><path d="M-1.6 -7 L0 -10 L1.6 -7z" fill="#c8323a"/><ellipse cx="0" cy="5" rx="2" ry="4" fill="url(#tyFire)"/></g>`;
+const building = (burn, t) => shadow(10, 10, 22, 9) + box(0, 0, 0, 20, 18, 16, burn ? '#5d5f66' : '#a9aeb8') + box(3, 3, 16, 8, 8, 4, burn ? '#4a4c52' : '#8d929c') + (burn ? fire(10, 9, 18, t, 1) + smoke(10, 9, 22, t, 5, 8) : '');
+const burst = (p, q, r = 26) => (q <= 0 || q >= 1 ? '' : `<circle cx="${p[0]}" cy="${p[1]}" r="${(5 + r * q).toFixed(1)}" fill="url(#tyFire)" opacity="${(1 - q).toFixed(2)}"/><circle cx="${p[0]}" cy="${p[1]}" r="${(4 + r * 1.2 * q).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity="${((1 - q) * 0.8).toFixed(2)}" stroke-width="1.6"/>`);
+const splash = (p, q) => { if (q <= 0 || q >= 1) return ''; let s = ''; for (let i = 0; i < 7; i++) { const a = -Math.PI * (0.15 + 0.7 * i / 6), d = 18 * q; s += `<circle cx="${(p[0] + Math.cos(a) * d).toFixed(1)}" cy="${(p[1] + Math.sin(a) * d * 1.3 + q * q * 14).toFixed(1)}" r="${(2.4 * (1 - q) + 0.6).toFixed(1)}" fill="#dff1ff" opacity="${(1 - q).toFixed(2)}"/>`; } return s + burst(p, q, 22); };
+const put = (p, k, inner, extra = '') => `<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) scale(${k})${extra}">${inner}</g>`;
+const mid = (a, b, q) => [lerp(a[0], b[0], q), lerp(a[1], b[1], q)];
+const pop = (u, at) => back((u - at) / 0.3);
+/** An arc from a to b (the missile's path) at q in 0..1, with its trail. */
+function arc(a, b, q, lift = 60) {
+  const cp = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - lift], bz = (s) => [(1 - s) ** 2 * a[0] + 2 * (1 - s) * s * cp[0] + s * s * b[0], (1 - s) ** 2 * a[1] + 2 * (1 - s) * s * cp[1] + s * s * b[1]];
+  let d = ''; for (let i = 0; i <= 20; i++) { const p = bz(q * i / 20); d += (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+  const p = bz(q), p2 = bz(Math.min(1, q + 0.02));
+  return `<path d="${d}" stroke="#e9ecf2" stroke-opacity=".6" stroke-width="2.4" fill="none" stroke-linecap="round"/>` + (q < 1 ? put(p, 1, missile(Math.atan2(p2[1] - p[1], p2[0] - p[0]) * 180 / Math.PI + 90)) : '');
+}
+/** Each scene acts its story out around the story's point P (screen px), u seconds into the story. */
+const SCENES = {
+  blast(P, u, t) { // a car drives in and explodes; an ambulance and two paramedics arrive
+    const A = [P[0] - 104, P[1] - 60], q = sm((u - 0.5) / 1.2), c = mid(A, [P[0] - 12, P[1] + 6], q), blown = u > 1.8; let s = '';
+    if (u > 0.3) s += put(c, 1, car(blown) + (blown ? fire(5, 8, 11, t, 1.1) + smoke(8, 8, 16, t, 6, 8) : ''));
+    s += burst([c[0] + 14, c[1] - 6], (u - 1.8) / 0.6, 34);
+    if (u > 2.4) s += put(mid([P[0] + 121, P[1] + 70], [P[0] + 38, P[1] + 28], sm((u - 2.5) / 1)), 1, ambulance(t));
+    if (u > 3.6) s += put([P[0] + 14, P[1] + 30], pop(u, 3.6), figure('#2e7d5b', '#f2f3f6')) + put([P[0] + 30, P[1] + 44], pop(u, 3.75), figure('#2e7d5b', '#f2f3f6'));
+    return s;
+  },
+  intercept(P, u, t) { // a drone flies in; a launcher fires; the interceptor hits it
+    const Lp = [P[0] - 120, P[1] + 95], X = [P[0] - 4, P[1] - 30]; let s = put(Lp, pop(u, 0.4) * 0.95, launcher());
+    if (u > 0.6 && u < 3.0) s += put(mid([P[0] + 150, P[1] - 80], X, sm((u - 0.6) / 2.4)), 1, drone());
+    if (u > 2.0) s += arc([Lp[0] + 14, Lp[1] - 22], X, clamp((u - 2.0) / 1.0), 70);
+    s += burst(X, (u - 3.0) / 0.8, 30);
+    if (u > 3.1 && u < 4.4) { const q = (u - 3.1) / 1.3; for (let i = 0; i < 5; i++) s += `<rect x="${(X[0] + (i - 2) * 6 * q).toFixed(1)}" y="${(X[1] + q * q * 50 + i * 3).toFixed(1)}" width="2.4" height="2.4" fill="#6c717c" opacity="${(1 - q).toFixed(2)}"/>`; }
+    return s;
+  },
+  strike(P, u, t) { // a building stands; a missile arcs in and hits it; it burns
+    const B = [P[0] + 6, P[1] + 22], hit = 2.4; let s = put(B, pop(u, 0.4), building(u > hit, t));
+    if (u > 1.2) s += arc([P[0] - 170, P[1] - 40], [B[0], B[1] - 8], clamp((u - 1.2) / (hit - 1.2)), 90);
+    return s + burst([B[0], B[1] - 8], (u - hit) / 0.7, 34);
+  },
+  ship(P, u, t, hit) { // a tanker sails in; with `hit` it strikes a mine there and burns
+    const M = [P[0] + 14, P[1] + 22], at = 2.6, q = sm((u - 0.4) / (at - 0.4)), p = mid([P[0] - 190, P[1] - 60], [M[0] - 56, M[1] - 12], q);
+    let s = hit && u < at + 0.1 ? put(M, 1.1, mine(t)) : '';
+    s += put(p, 0.75, tanker(t, true, hit && u > at, hit && u > at ? Math.min(6, (u - at) * 8) : 0));
+    return s + (hit ? splash(M, (u - at) / 0.7) : '');
+  },
+  shipHit(P, u, t) { return SCENES.ship(P, u, t, true); },
+  jet(P, u) { const q = sm((u - 0.6) / 2.2), p = mid([P[0] - 220, P[1] - 30], [P[0] + 220, P[1] - 80], q); return u > 0.6 && q < 1 ? `<path d="M${P[0] - 220} ${P[1] - 30} L${p[0]} ${p[1]}" stroke="#e9ecf2" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 4" fill="none"/>` + put(p, 1.2, jet(), ' rotate(-7)') : ''; },
+  troops(P, u, t) { let s = ''; for (let i = 0; i < 3; i++) { const q = sm((u - 0.5 - i * 0.25) / 2), p = mid([P[0] - 140 + i * 10, P[1] + 40 + i * 14], [P[0] - 26 + i * 16, P[1] + 22 + i * 12], q); if (q > 0) s += put([p[0], p[1] + (q < 1 ? Math.abs(Math.sin(t * 9 + i)) * -2 : 0)], 1, figure('#556b3a', '#3f4b28')); } return s; },
+  protest(P, u, t) { let s = ''; for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2, p = [P[0] + Math.cos(a) * 26, P[1] + 22 + Math.sin(a) * 12 + Math.sin(t * 6 + i) * 1.5]; if (u > 0.5 + i * 0.15) s += put(p, pop(u, 0.5 + i * 0.15), figure(['#3d6fd0', '#d99a2b', '#c8323a', '#2e7d5b', '#8a5cc7'][i], null) + (i % 2 ? `<rect x="2" y="-38" width="18" height="11" fill="#f2f3f6" ${ST}/><line x1="6" y1="-27" x2="6" y2="-14" stroke="#14161f"/>` : '')); } return s; },
+  talks(P, u, t) { // two figures walk up and meet; a speech bubble pops
+    const q = sm((u - 0.5) / 1.4); let s = put(mid([P[0] - 90, P[1] + 40], [P[0] - 18, P[1] + 30], q), 1.1, figure('#2b3550', null)) + put(mid([P[0] + 90, P[1] + 50], [P[0] + 14, P[1] + 38], q), 1.1, figure('#3d3d46', null));
+    if (u > 2.1) { const k = pop(u, 2.1); s += `<g transform="translate(${P[0] - 4} ${P[1] - 14}) scale(${k})"><rect x="-16" y="-14" width="32" height="18" rx="6" fill="#f2f3f6" ${ST}/><path d="M-4 4 L0 10 L4 4z" fill="#f2f3f6"/>${[0, 1, 2].map((i) => `<circle cx="${-8 + i * 8}" cy="-5" r="2" fill="#14161f" opacity="${0.3 + 0.7 * (Math.floor(t * 4) % 3 === i)}"/>`).join('')}</g>`; }
+    return s;
+  },
+};
 
-function storyLayer(s) {
+/** Every icon in the count's row. */
+const ICONS = {
+  person: (c) => `<svg viewBox="0 0 20 28" width="20" height="27"><circle cx="10" cy="6" r="5" fill="${c}"/><path d="M2 27v-9a8 8 0 0 1 16 0v9z" fill="${c}"/></svg>`,
+  paper: (c) => `<svg viewBox="0 0 24 28" width="19" height="22"><rect x="1" y="1" width="22" height="26" rx="2" fill="${c}"/><rect x="4" y="5" width="16" height="4" fill="#0b0d14" opacity=".55"/><rect x="4" y="12" width="7" height="7" fill="#0b0d14" opacity=".35"/><g stroke="#0b0d14" stroke-opacity=".4" stroke-width="1.5"><path d="M13 13h7M13 17h7M4 22h16"/></g></svg>`,
+  drone: (c) => `<svg viewBox="0 0 28 16" width="26" height="15"><path d="M1 10 L27 10 L14 2z" fill="${c}"/><path d="M1 10 L14 14 L27 10" fill="${c}" opacity=".7"/></svg>`,
+  missile: (c) => `<svg viewBox="0 0 10 30" width="9" height="27"><rect x="2" y="6" width="6" height="20" rx="3" fill="${c}"/><path d="M2 6 L5 0 L8 6z" fill="${c}"/><path d="M2 22 L0 28 L2 26z M8 22 L10 28 L8 26z" fill="${c}"/></svg>`,
+  ship: (c) => `<svg viewBox="0 0 34 18" width="32" height="17"><path d="M1 9 H33 L29 17 H5z" fill="${c}"/><rect x="22" y="2" width="7" height="7" fill="${c}"/></svg>`,
+  jet: (c) => `<svg viewBox="0 0 30 22" width="28" height="20"><path d="M1 11 L25 9 L29 11 L25 13Z M12 10 L5 1 L9 1 L18 10Z M12 12 L5 21 L9 21 L18 12Z" fill="${c}"/></svg>`,
+};
+const words = (s) => escH(s).split(' ').map((w) => `<span class="w">${w}</span>`).join(' ');
+const NOT_OK = { reported: 'Not yet confirmed', claimed: '', disputed: 'Sources disagree' };
+
+function storyLayer(s, i) {
   const lay = html('<div class="layer"></div>'); f.appendChild(lay);
   const m = drawMap(lay, s.region, s.lonlat, s.countries || []);
-  const ring = el('circle', { cx: m.c[0], cy: m.c[1], r: m.W / 30, fill: 'rgba(255,107,120,.25)', stroke: '#FF6B78', 'stroke-width': m.W / 280 }, m.fx);
-  el('circle', { cx: m.c[0], cy: m.c[1], r: m.W / 95, fill: '#fff', stroke: '#FF6B78', 'stroke-width': m.W / 230 }, m.fx);
-  const sc = toScreen(m.box, m.c);
-  const hf = m.home && FLAG[m.home];
-  const tag = html(`<div class="tag" style="left:${sc[0] - 70}px;top:${sc[1] + 18}px">${hf ? `<img src="flags/${hf}.svg" alt="">` : ''}${escH(s.place || m.home || '')}</div>`); lay.appendChild(tag);
-  const cap = caption(lay, s.words);
-  const ev = s.evidence;
-  const box = html(`<div class="safe" style="top:416px">
-   <div class="card"><div class="hd"><span><i></i>${escH(s.card.by)}</span><span class="dt">${escH(s.card.date)}</span></div>
-   <div class="bd">${marked(s.card.text, s.card.marks)}</div><div class="ft">Headline as published · via In the Loop</div></div>
-   <div class="ev ${ev.tone}"><div class="t"><span>${ev.tone === 'ok' ? '✓ ' : ''}${escH(ev.label)}</span><b>${escH(ev.first)}</b></div>
-   <div class="chips">${ev.chips.map((x) => `<span>${escH(x)}</span>`).join('')}</div></div></div>`);
-  lay.appendChild(box);
-  return { lay, m, cap, card: box.querySelector('.card'), ev: box.querySelector('.ev'), mk: [...box.querySelectorAll('.mk')], chips: [...box.querySelectorAll('.chips span')],
-    run(u) { const q = (u * 1.2) % 1; ring.setAttribute('r', (m.W / 45 + m.W / 30 * q).toFixed(2)); ring.setAttribute('opacity', (1 - q * 0.8).toFixed(3)); const k = rng(0.9, 1.25, u); tag.style.opacity = k; tag.style.transform = `translateY(${(1 - k) * 8}px)`; } };
+  const ring = el('circle', { cx: m.c[0], cy: m.c[1], r: m.W / 30, fill: 'none', stroke: '#FF6B78', 'stroke-width': m.W / 400 }, m.fx);
+  el('circle', { cx: m.c[0], cy: m.c[1], r: m.W / 50, fill: 'rgba(255,107,120,.25)', stroke: '#FF6B78', 'stroke-width': m.W / 300 }, m.fx);
+  el('circle', { cx: m.c[0], cy: m.c[1], r: m.W / 140, fill: '#fff', stroke: '#FF6B78', 'stroke-width': m.W / 250 }, m.fx);
+  const P = m.at(s.lonlat.lon, s.lonlat.lat);
+  const scene = s.scene && SCENES[s.scene] ? el('svg', { class: 'scene', viewBox: '0 0 432 768' }, lay) : null;
+  const hf = m.home && FLAG[m.home], placeName = s.place && s.place.length < 26 ? s.place : m.home || '';
+  const left = P[0] > 250;
+  const tag = placeName ? html(`<div class="label" style="${left ? `right:${432 - P[0] + 16}px` : `left:${P[0] + 16}px`};top:${P[1] - 34}px">${hf ? `<img src="flags/${hf}.svg" alt="">` : ''}${escH(placeName)}</div>`) : null;
+  if (tag) lay.appendChild(tag);
+  const c = s.count, cols = c ? Math.min(6, Math.ceil(Math.min(12, Math.ceil(c.n / c.each)) / (c.n / c.each > 6 ? 2 : 1))) : 0;
+  const nIcons = c ? Math.min(12, Math.ceil(c.n / c.each)) : 0;
+  const tone = s.tone === 'ok' ? '' : 'warn';
+  const note = s.tone === 'ok' ? '' : (s.evidence?.label || '').split(' · ')[0] || NOT_OK.reported;
+  const head = html(`<div class="safe head ${tone}"><div class="tp">${words(s.topic || '')}</div><div class="pb"><span class="hl">${escH(s.punch || '')}</span></div>
+    ${c ? `<div class="big"><span class="num">0</span><div><div class="grid" style="grid-template-columns:repeat(${cols},auto)">${Array.from({ length: nIcons }, () => `<span>${ICONS[c.icon]('#fff')}</span>`).join('')}</div>
+      <div class="mono">${escH(c.each > 1 ? `${c.label} · each = ${c.each}` : c.label)}</div></div></div>` : ''}
+    <div class="mono src"></div>${note ? `<div class="pill">${escH(note)}</div>` : ''}</div>`);
+  lay.appendChild(head);
+  if (c) for (let k = 0; k < nIcons; k++) TICKS.push(+(s.start + 1.1 + k * 0.6 / nIcons).toFixed(3));
+  return {
+    lay, m, P, s, scene, head, tag, ring,
+    tp: [...head.querySelectorAll('.tp .w')], hl: head.querySelector('.hl'), big: head.querySelector('.big'), num: head.querySelector('.num'),
+    icons: [...head.querySelectorAll('.grid span')], src: head.querySelector('.src'), pill: head.querySelector('.pill'),
+  };
 }
 
 window.build = async (plan) => {
@@ -169,65 +287,73 @@ window.build = async (plan) => {
     if (!V[id].countries && V[id].lazy) Object.assign(V[id], await (await fetch(V[id].lazy)).json());
   }
   FLAG = plan.flags;
-  const stories = plan.segs.filter((s) => s.kind === 'story');
-  for (const s of plan.segs) {
-    if (s.kind === 'story') L.push(storyLayer(s));
-    else if (s.kind === 'hook') {
-      const lay = html('<div class="layer"></div>'); f.appendChild(lay);
-      const first = stories[0];
-      const m = drawMap(lay, first.region, first.lonlat, first.countries || []);
-      L.push({ lay, m, hook: true });
-    } else {
-      const lay = html('<div class="layer"></div>'); f.appendChild(lay);
-      const e = html('<div class="end"><div class="b"><i></i>In the Loop</div><h2>Follow along on our <span>live map</span>.</h2><div class="pill">Link in bio</div></div>');
-      lay.appendChild(e);
-      L.push({ lay, end: e });
+  globeInit();
+  const segs = plan.segs, stories = segs.filter((s) => s.kind === 'story');
+  for (const s of segs) if (s.kind === 'story') L.push(storyLayer(s));
+  const storyL = [...L];
+  const marks = stories.map((s, i) => ({ lon: s.lonlat.lon, lat: s.lonlat.lat, fill: storyL[i].m.home }));
+  L = segs.map((s) => {
+    if (s.kind === 'story') return storyL.shift();
+    const lay = html('<div class="layer"></div>'); f.appendChild(lay);
+    if (s.kind === 'hook') {
+      const g = globeLayer(lay, marks, false);
+      const h = html(`<div class="hook"><div class="mono" style="font-size:10px">${escH(plan.dayLong || plan.day)}</div><div class="t">The last<br>24 hours</div><div><span class="s">in ${Math.max(15, Math.round(plan.total / 5) * 5)} seconds</span></div><div class="mono" style="margin-top:12px">${escH(plan.hookWord)} · AI voice · real reports</div></div>`);
+      lay.appendChild(h);
+      return { lay, s, g, h, first: stories[0] };
     }
-  }
-  // the opening's list: each story's flag and its first words
-  const hookL = L.find((x) => x.hook);
-  if (hookL) {
-    const items = stories.map((s, i) => { const st = L.filter((x) => x.cap)[i]; const code = FLAG[st.m.home] || FLAG[(s.countries || [])[0]]; return `<li>${code ? `<img src="flags/${code}.svg" alt="">` : ''}${escH(s.list)}</li>`; });
-    const h = html(`<div class="hook"><div class="l1">The last</div><div class="l2"><span>24</span> hours</div><div class="l3">${escH(plan.hookWord)} · ${escH(plan.day)}</div><ol>${items.join('')}</ol></div>`);
-    hookL.lay.appendChild(h); hookL.h = h;
-  }
-  chrome = html(`<div id="chrome"><div class="prog">${stories.map(() => '<div><b></b></div>').join('')}</div><div class="brand"><i></i>In the Loop</div><div class="ai">AI voice · real reports</div></div>`);
+    const g = globeLayer(lay, [], true);
+    const e = html(`<div class="end"><div class="lg"><i></i>In the Loop</div><div class="card"><div class="av"><i></i></div><div class="nm">In the Loop<div>World news, every morning</div></div><div class="fb">Follow</div></div><div class="mono" style="margin-top:16px">Live map · link in bio</div></div>`);
+    lay.appendChild(e);
+    return { lay, s, g, e, fb: e.querySelector('.fb'), last: stories.at(-1) };
+  });
+  chrome = html(`<div id="chrome"><div class="prog">${stories.map(() => '<div><b></b></div>').join('')}</div><div class="top"><div class="b"><i></i>In the Loop</div><div class="chip"><s></s><span></span></div></div></div>`);
   f.appendChild(chrome);
   await Promise.all([...document.images].map((im) => im.complete ? 0 : new Promise((ok) => { im.onload = im.onerror = ok; })));
   await document.fonts.ready;
+  await new Promise((ok) => setTimeout(ok, 400)); // the flags inside the maps' <image>
+  return TICKS;
 };
 
 window.render = (t) => {
-  const segs = PLAN.segs, endAt = segs.at(-1).start;
+  const segs = PLAN.segs; let cur = 0;
   segs.forEach((s, i) => {
-    const l = L[i], u = t - s.start, vv = t - s.vo;
-    const nextStart = i + 1 < segs.length ? segs[i + 1].start : Infinity;
-    const vis = u > -0.3 && (l.end || (t < nextStart + 0.4 && t < endAt + 0.6));
+    const l = L[i], u = t - s.start, vv = t - s.vo, next = i + 1 < segs.length ? segs[i + 1].start : Infinity;
+    const vis = u > -0.3 && t < next + 0.3;
     l.lay.style.display = vis ? 'block' : 'none'; if (!vis) return;
-    l.lay.style.opacity = l.end ? rng(-0.1, 0.4, u) : rng(-0.25, 0.25, u);
-    if (l.m) { const zin = 1.14 - 0.14 * ease((u + 0.25) / 0.6), push = 1 + 0.035 * clamp(u / s.dur); l.m.svg.style.transform = `scale(${(zin * push).toFixed(4)})`; l.m.flagG.style.opacity = rng(0.1, 0.6, u); }
-    if (l.cap) {
-      let page = 0; l.cap.forEach((p, k) => { if (vv >= p.spans[0].at * s.len * 0.92 - 0.05) page = k; });
-      l.cap.forEach((p, k) => { p.d.style.display = k === page ? 'block' : 'none'; });
-      for (const w of l.cap[page].spans) { const at = w.at * s.len * 0.92, q = clamp((vv - at) / 0.12); w.s.style.opacity = q; w.s.style.transform = `translateY(${((1 - q) * 6).toFixed(2)}px)`; }
+    if (u >= 0) cur = i;
+    l.lay.style.opacity = rng(-0.25, 0.2, u);
+    if (s.kind === 'hook') { // the globe turns, its stories light up, then it dives into the first
+      const z0 = s.dur - 1.0, zq = clamp((u - z0) / 1.0), lo = l.first.lonlat.lon, la = l.first.lonlat.lat;
+      l.g.draw(lerp(lo - 35, lo + 10, ease(u / z0)) + (lo - (lo + 10)) * ease(zq * 1.4), lerp(la - 20, la - 12, ease(u / z0)) + 12 * ease(zq * 1.4), t, Math.floor(clamp((u - 0.5) / 1.4) * (segs.length - 2 + 0.99)), 250 + 1500 * zq ** 3, lerp(500, 460, ease(zq)));
+      const q = l.h.children;
+      [0, 0.1, 0.45, 0.6].forEach((d, k) => { const e = rng(d, d + 0.35, u); q[k].style.opacity = e * (1 - clamp((u - z0) / 0.45)); q[k].style.transform = k === 1 ? `scale(${1.2 - 0.2 * e})` : k === 2 ? `scale(${0.6 + 0.4 * back((u - d) / 0.35)})` : `translateY(${(1 - e) * 10}px)`; });
+    } else if (s.kind === 'end') { // pulls back from the last story to the whole globe, then the Follow card
+      const zq = ease((u + 0.1) / 1.1), lo = l.last.lonlat.lon, la = l.last.lonlat.lat;
+      l.g.draw(lerp(lo, 10, zq) + 14 * clamp((u - 1) / 3), lerp(la, 22, zq), t, 0, 200 + 1500 * (1 - zq) ** 3, lerp(460, 430, zq));
+      [...l.e.children].forEach((x, k) => { const d = [0.9, 1.15, 1.4][k], e = rng(d, d + 0.35, u); x.style.opacity = e; x.style.transform = `translateY(${(1 - e) * 14}px)`; });
+      const press = s.dur > 3 ? Math.min(2.4, s.dur - 0.9) : 99;
+      l.fb.style.transform = `scale(${u > press && u < press + 0.12 ? 0.9 : 1})`;
+      l.fb.textContent = u > press + 0.1 ? 'Following' : 'Follow'; l.fb.style.background = u > press + 0.1 ? '#3a3d4a' : '#E5484D';
+    } else {
+      const m = l.m, zin = 1.18 - 0.18 * ease((u + 0.25) / 0.7), push = 1 + 0.04 * clamp(u / s.dur);
+      m.svg.style.transform = `scale(${(zin * push).toFixed(4)})`; m.flagG.style.opacity = rng(0.1, 0.6, u);
+      const ph = (u * 1.1) % 1; l.ring.setAttribute('r', (m.W / 50 + m.W / 22 * ph).toFixed(2)); l.ring.setAttribute('stroke-opacity', (1 - ph).toFixed(2));
+      if (l.tag) { const e = rng(1.6, 2, u); l.tag.style.opacity = e; l.tag.style.transform = `translateY(${(1 - e) * 8}px)`; }
+      if (l.scene) l.scene.innerHTML = DEFS + SCENES[s.scene](l.P, u, t);
+      l.tp.forEach((w, k) => { const e = rng(0.05 + k * 0.09, 0.2 + k * 0.09, vv); w.style.opacity = e; w.style.transform = `translateY(${(1 - e) * 6}px)`; });
+      const a = Math.min(s.len * 0.3, 0.2 + l.tp.length * 0.09), e = rng(a, a + 0.4, vv); l.hl.parentElement.style.clipPath = `inset(-4px ${(100 * (1 - e)).toFixed(1)}% -4px -4px)`;
+      if (l.big) {
+        const c = s.count; l.big.style.opacity = rng(0.9, 1.15, u); l.num.textContent = Math.round(c.n * ease((u - 1.0) / 0.6)).toLocaleString('en-US');
+        l.icons.forEach((x, k) => { const q = clamp((u - 1.1 - k * 0.6 / l.icons.length) / 0.18); x.style.opacity = q; x.style.transform = `scale(${(0.3 + 0.7 * back(q)).toFixed(3)})`; });
+      }
+      const txt = s.source || '', n = Math.floor(txt.length * clamp((u - 1.9) / 0.8)); l.src.textContent = txt.slice(0, n) + (n > 0 && n < txt.length ? '▌' : '');
+      if (l.pill) { const q = clamp((u - 2.9) / 0.3); l.pill.style.opacity = q; l.pill.style.transform = `scale(${(0.5 + 0.5 * back(q)).toFixed(3)})`; }
     }
-    if (l.card) {
-      const c = rng(0.35, 0.8, u); l.card.style.opacity = c; l.card.style.transform = `translateY(${((1 - c) * 40).toFixed(1)}px)`;
-      const e = rng(1.0, 1.4, u); l.ev.style.opacity = e; l.ev.style.transform = `translateY(${((1 - e) * 20).toFixed(1)}px)`;
-      l.chips.forEach((x, k) => { x.style.opacity = rng(1.3 + k * 0.12, 1.5 + k * 0.12, u); });
-      const n = l.mk.length; l.mk.forEach((mk, k) => { const a0 = s.len * (0.35 + 0.5 * k / n), a1 = a0 + s.len * 0.5 / n; mk.style.backgroundSize = `${(100 * clamp((vv - a0) / (a1 - a0))).toFixed(1)}% 100%`; });
-      l.run(u);
-    }
-    if (l.h) {
-      const q = l.h.querySelectorAll('.l1,.l2,.l3,li');
-      [0, 0.12, 0.24].forEach((d, k) => { const e = rng(d, d + 0.35, u); q[k].style.opacity = e; q[k].style.transform = k === 1 ? `scale(${1.25 - 0.25 * e})` : `translateY(${(1 - e) * 12}px)`; });
-      [...q].slice(3).forEach((x, k) => { const d = 0.7 + k * 0.35, e = rng(d, d + 0.3, u); x.style.opacity = e; x.style.transform = `translateX(${(1 - e) * -24}px)`; });
-    }
-    if (l.end) [...l.end.children].forEach((x, k) => { const d = [0, 0.2, 0.45][k], e = rng(d, d + 0.35, u); x.style.opacity = e; x.style.transform = `translateY(${(1 - e) * 14}px)`; });
   });
-  const first = segs.findIndex((s) => s.kind === 'story');
-  chrome.style.opacity = t > segs[first].start - 0.1 && t < endAt + 0.3 ? 1 : 0;
-  [...chrome.querySelectorAll('.prog b')].forEach((b, k) => { const s = segs[first + k]; b.style.width = `${(100 * clamp((t - s.start) / s.dur)).toFixed(1)}%`; });
+  const s = segs[cur]; chrome.style.opacity = s.kind === 'story' ? rng(0, 0.3, t - s.start) : 0;
+  if (s.kind === 'story') chrome.querySelector('.chip span').innerHTML = s.next ? `<em>NEXT</em> › ${escH(s.next)}` : escH((L[cur].m.home || s.place || '').toUpperCase());
+  const first = segs.findIndex((x) => x.kind === 'story');
+  [...chrome.querySelectorAll('.prog b')].forEach((b, k) => { const x = segs[first + k]; b.style.width = `${(100 * clamp((t - x.start) / x.dur)).toFixed(1)}%`; });
 };
 })();
 </script></body></html>
