@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Makes the morning video in its new look (10 Dec 2026, src/news-video.js): reads the
+// Makes the morning video in its look (10 Dec 2026, reworked 11 Dec 2026: globe, toy
+// scenes, big numbers; src/news-video.js): reads the
 // day's stories from the live map (?clip=1, window.itlClipStories, with the morning
 // drafts task's &rw= picks and plain words), writes the script, reads it with Kokoro
 // (tools/tts-kokoro.py) and draws it frame by frame with tools/news-look.html.
@@ -23,7 +24,7 @@ const seconds = (file) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_
 function timing(segs, lens) {
   let at = 0;
   return segs.map((s, i) => {
-    const pad = s.kind === 'hook' ? 0.6 : s.kind === 'end' ? 1.2 : 1.7;
+    const pad = s.kind === 'hook' ? 1.0 : s.kind === 'end' ? 1.6 : 1.4;
     const dur = s.kind === 'story' ? Math.max(lens[i] + pad, 5) : lens[i] + pad;
     const o = { ...s, start: at, dur, vo: at + (i === 0 ? 0.15 : 0.35), len: lens[i] };
     at += dur;
@@ -67,7 +68,8 @@ async function main() {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'news-video-'));
   let server = null;
   try {
-    const { stories, candidates } = await storiesFrom(browser, url);
+    // STORIES=<file.json>: the stories to tell instead of the live map's (to try the look offline)
+    const { stories, candidates } = process.env.STORIES ? { stories: JSON.parse(fs.readFileSync(process.env.STORIES, 'utf8')), candidates: [] } : await storiesFrom(browser, url);
     fs.writeFileSync(out.replace(/\.mp4$/, '') + '.stories.json', JSON.stringify(candidates, null, 2) + '\n');
     const n = Math.min(5, Math.max(1, Number(new URL(url).searchParams.get('n')) || 3));
     const spec = newsVideoSpec(stories, { n });
@@ -81,13 +83,14 @@ async function main() {
     const segs = timing(spec.segs, lens).map((s) => (s.show ? { ...s, words: captionWords(s.show) } : s));
     const total = segs.at(-1).start + segs.at(-1).dur;
     const day = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Toronto', day: 'numeric', month: 'short' }).format(new Date());
-    const plan = { segs, total, flags: MAP_FLAG, day, hookWord: 'in geopolitics' };
+    const dayLong = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date()).replace(/^(\w+), /, '$1 · ');
+    const plan = { segs, total, flags: MAP_FLAG, day, dayLong, hookWord: 'in geopolitics' };
     server = await serve(path.resolve(site), path.join(__dirname, 'news-look.html'));
     const ctx = await browser.newContext({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5 });
     const p = await ctx.newPage();
     p.on('pageerror', (e) => console.error('page error:', e.message));
     await p.goto(`http://127.0.0.1:${server.address().port}/news-look.html`);
-    await p.evaluate((pl) => window.build(pl), plan);
+    const ticks = await p.evaluate((pl) => window.build(pl), plan);
     const frames = path.join(work, 'frames');
     fs.mkdirSync(frames);
     const FPS = 30;
@@ -103,6 +106,12 @@ async function main() {
     segs.forEach((s, i) => add(path.join(vo, `l${i}.wav`), s.vo, 1, `v${i}`));
     if (sfx && fs.existsSync(path.join(sfx, 'hit.wav'))) add(path.join(sfx, 'hit.wav'), 0, -5, 'h');
     if (sfx && fs.existsSync(path.join(sfx, 'whoosh.wav'))) segs.slice(1).forEach((s, i) => add(path.join(sfx, 'whoosh.wav'), s.start - 0.3, -6, `w${i}`));
+    // a soft tick as each icon of a story's count pops in (made here: a 40 ms tone)
+    if (ticks.length) {
+      const tick = path.join(work, 'tick.wav');
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=f=1800:d=0.04', '-af', 'afade=t=out:d=0.04,volume=0.6', tick]);
+      ticks.forEach((at, i) => add(tick, at, -12, `t${i}`));
+    }
     if (music && fs.existsSync(music)) {
       ins.push('-i', music);
       fx.push(`[${k}:a]aresample=48000,aformat=channel_layouts=mono,atrim=0:${total.toFixed(2)},volume=-17dB,afade=t=in:d=0.4,afade=t=out:st=${(total - 2).toFixed(2)}:d=2[m]`); labels.push('[m]');
