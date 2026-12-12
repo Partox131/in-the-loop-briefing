@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T09:51:20.223Z",
+  "generatedAt": "2026-12-12T10:06:56.201Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 414,
-      "posts": 660,
+      "stories": 418,
+      "posts": 665,
       "confirmed": 34,
       "disputed": 0,
-      "newStories": 45,
+      "newStories": 49,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -92,25 +92,6 @@
           "lastSeen": "2026-12-11T22:36:50.000Z"
         },
         {
-          "headline": "Israeli forces kill 22-year-old Palestinian hours after engagement ceremony.",
-          "url": "https://t.me/presstv/218418",
-          "page": "https://inthelooplive.com/story/tj3xv4wt/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Press TV",
-            "Middle East Monitor",
-            "Anadolu Agency",
-            "The Cradle",
-            "Arab News",
-            "Quds News Network"
-          ],
-          "outletCount": 6,
-          "place": "West Bank",
-          "firstSeen": "2026-12-11T11:08:13.000Z",
-          "lastSeen": "2026-12-11T20:57:42.000Z"
-        },
-        {
           "headline": "IRGC says it downed US drones in southern Iran",
           "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-it-downed-us-drones-southern-iran",
           "page": "https://inthelooplive.com/story/bs3arc3d/",
@@ -149,22 +130,40 @@
           "lastSeen": "2026-12-12T06:18:24.123Z"
         },
         {
-          "headline": "❗️ Newborn wounded inside mother's womb survives Israeli strike that killed both parents in Gaza.",
-          "url": "https://t.me/thecradlemedia/72286",
-          "page": "https://inthelooplive.com/story/0fjsxqxf/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
+          "headline": "Israeli forces kill 22-year-old Palestinian hours after engagement ceremony.",
+          "url": "https://t.me/presstv/218418",
+          "page": "https://inthelooplive.com/story/tj3xv4wt/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
-            "The Cradle",
-            "Middle East Eye",
             "Press TV",
-            "Middle East Now",
-            "WarfareAnalysis"
+            "Middle East Monitor",
+            "Anadolu Agency",
+            "The Cradle",
+            "Quds News Network"
           ],
           "outletCount": 5,
-          "place": "Gaza",
-          "firstSeen": "2026-12-12T00:28:57.000Z",
-          "lastSeen": "2026-12-12T09:18:10.000Z"
+          "place": "West Bank",
+          "firstSeen": "2026-12-11T11:08:13.000Z",
+          "lastSeen": "2026-12-11T20:57:42.000Z"
+        },
+        {
+          "headline": "Saudi Arabia’s MBS to skip G20 in Miami",
+          "url": "https://bsky.app/profile/semafor.com/post/3n4fyffkt5q24",
+          "page": "https://inthelooplive.com/?alert=x432bibd&topic=red-sea",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Semafor",
+            "The Cradle",
+            "Anadolu Agency",
+            "Alsaa Live News",
+            "Middle East Monitor"
+          ],
+          "outletCount": 5,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-11T12:23:48.000Z",
+          "lastSeen": "2026-12-12T10:05:54.030Z"
         }
       ],
       "breaking": [],
@@ -175,11 +174,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 410,
-      "posts": 653,
+      "stories": 400,
+      "posts": 643,
       "confirmed": 50,
       "disputed": 1,
-      "newStories": 34,
+      "newStories": 36,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -229,8 +228,8 @@
           "outlets": [
             "Al Jazeera",
             "Ukrinform",
-            "Meduza",
             "Kyiv Post",
+            "Meduza",
             "OSINT Live",
             "Clash Report"
           ],
@@ -309,21 +308,21 @@
           "lastSeen": "2026-12-11T17:32:50.760Z"
         },
         {
-          "headline": "President Donald Trump said Friday that Russian President Vladimir Putin has agreed to two temporary holiday ceasefires in the war with Ukraine.",
-          "url": "https://bsky.app/profile/cnn.com/post/3n4gc4c26hh2m",
-          "page": "https://inthelooplive.com/?alert=6xnj2ltg&topic=ukraine-war",
+          "headline": "Germany Eyes 4–10 Radars in Poland and Romania to Detect Russian Ballistic Missiles for Ukraine",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4fjmjhgws25",
+          "page": "https://inthelooplive.com/story/nxsmqzyk/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "CNN",
-            "Meduza",
-            "The Hill",
-            "Washington Examiner"
+            "Kyiv Post",
+            "Arab News",
+            "Militarnyi",
+            "OSINT Live"
           ],
           "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T17:24:42.000Z",
-          "lastSeen": "2026-12-11T21:03:01.963Z"
+          "place": "Poland",
+          "firstSeen": "2026-12-11T10:58:41.000Z",
+          "lastSeen": "2026-12-11T20:22:00.000Z"
         }
       ],
       "breaking": [],
@@ -334,7 +333,7 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 53,
+      "stories": 52,
       "posts": 63,
       "confirmed": 4,
       "disputed": 0,
@@ -351,9 +350,10 @@
             "Hong Kong Free Press",
             "Washington Examiner",
             "The Hill",
-            "CNA"
+            "CNA",
+            "Bloomberg"
           ],
-          "outletCount": 4,
+          "outletCount": 5,
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-11T10:40:44.000Z",
           "lastSeen": "2026-12-12T07:25:49.000Z"
@@ -468,11 +468,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 359,
-      "posts": 587,
-      "confirmed": 50,
+      "stories": 353,
+      "posts": 574,
+      "confirmed": 48,
       "disputed": 0,
-      "newStories": 13,
+      "newStories": 9,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -484,8 +484,8 @@
           "outlets": [
             "Associated Press",
             "NBC News",
-            "CNN",
             "New York Times",
+            "CNN",
             "States Newsroom",
             "Axios"
           ],
@@ -514,44 +514,6 @@
           "lastSeen": "2026-12-12T03:30:05.374Z"
         },
         {
-          "headline": "Trump invites Israel’s Eisenkot to the White House as both sides seek to mend ties.",
-          "url": "https://www.arabnews.com/middle-east/trump-invites-israels-eisenkot-to-the-white-house-as-both-sides-seek-to-mend-ties-3016176",
-          "page": "https://inthelooplive.com/story/uldgzsrl/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Arab News",
-            "Japan Today",
-            "South China Morning Post",
-            "Independent",
-            "Korea Times",
-            "Al-Monitor"
-          ],
-          "outletCount": 11,
-          "place": "White House",
-          "firstSeen": "2026-12-11T09:53:07.000Z",
-          "lastSeen": "2026-12-12T03:31:30.000Z"
-        },
-        {
-          "headline": "Nvidia's Huang announces new safeguards to prevent chip transfers to China",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n4glytsxh32c",
-          "page": "https://inthelooplive.com/?segment=us&alert=wecgias4&topic=congress",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "New York Times",
-            "Japan Today",
-            "France 24",
-            "Wall Street Journal",
-            "Washington Examiner"
-          ],
-          "outletCount": 10,
-          "place": "Congress",
-          "firstSeen": "2026-12-11T10:24:02.000Z",
-          "lastSeen": "2026-12-12T00:00:03.806Z"
-        },
-        {
           "headline": "Supreme Court to Weigh Trump’s Power to Tap Acting US Attorneys",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n4gq6zpgia2k",
           "page": "https://inthelooplive.com/?segment=us&alert=zo2by7mc&topic=supreme-court",
@@ -565,10 +527,29 @@
             "USA Today",
             "Japan Times"
           ],
-          "outletCount": 10,
+          "outletCount": 11,
           "place": "Supreme Court",
           "firstSeen": "2026-12-11T21:03:04.000Z",
           "lastSeen": "2026-12-12T04:04:58.000Z"
+        },
+        {
+          "headline": "Nvidia's Huang announces new safeguards to prevent chip transfers to China",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n4glytsxh32c",
+          "page": "https://inthelooplive.com/?segment=us&alert=wecgias4&topic=congress",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "New York Times",
+            "Japan Today",
+            "France 24",
+            "Washington Examiner",
+            "Wall Street Journal"
+          ],
+          "outletCount": 10,
+          "place": "Congress",
+          "firstSeen": "2026-12-11T10:24:02.000Z",
+          "lastSeen": "2026-12-12T00:00:03.806Z"
         },
         {
           "headline": "Maryland governor declares state of emergency amid cyberattacks on unemployment insurance system",
@@ -597,8 +578,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Bloomberg",
-            "Wall Street Journal",
             "Washington Post",
+            "Wall Street Journal",
             "The Washington Sun",
             "PBS",
             "New York Times"
@@ -626,6 +607,24 @@
           "place": "Government funding",
           "firstSeen": "2026-12-11T19:30:06.487Z",
           "lastSeen": "2026-12-12T08:30:04.994Z"
+        },
+        {
+          "headline": "US Senate Democrats probe Trump's use of $300 million TikTok settlement for arch",
+          "url": "https://bsky.app/profile/reuters.com/post/3n4g2533mxk27",
+          "page": "https://inthelooplive.com/story/d4xz83fa/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "France 24",
+            "CNA",
+            "New York Times",
+            "Jerusalem Post"
+          ],
+          "outletCount": 5,
+          "place": "Congress",
+          "firstSeen": "2026-12-11T13:00:05.000Z",
+          "lastSeen": "2026-12-11T18:40:18.000Z"
         }
       ],
       "breaking": [],
@@ -636,8 +635,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 129,
-      "posts": 150,
+      "stories": 126,
+      "posts": 147,
       "confirmed": 15,
       "disputed": 0,
       "newStories": 5,
@@ -690,6 +689,21 @@
           "place": "PM and cabinet",
           "firstSeen": "2026-12-11T21:00:00.000Z",
           "lastSeen": "2026-12-12T05:03:27.000Z"
+        },
+        {
+          "headline": "Mark Carney and Doug Ford may have skipped the Modi rally but former prime minister Stephen Harper and Saskatchewan Premier Scott Moe are in attendance here at Rogers Centre in To…",
+          "url": "https://bsky.app/profile/stevenchase.bsky.social/post/3n4grvboq422i",
+          "page": "https://inthelooplive.com/?segment=ca&alert=067u7fpp&topic=ontario",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Globe and Mail",
+            "Toronto Sun"
+          ],
+          "outletCount": 2,
+          "place": "Ontario",
+          "firstSeen": "2026-12-11T21:39:10.000Z",
+          "lastSeen": "2026-12-12T01:45:26.695Z"
         },
         {
           "headline": "India’s Modi arrives in Canada with a trade deal in sight 2 years after diplomatic expulsions.",
@@ -750,21 +764,6 @@
           "place": "Ontario",
           "firstSeen": "2026-12-11T16:15:24.000Z",
           "lastSeen": "2026-12-11T18:38:08.000Z"
-        },
-        {
-          "headline": "WATCH: Ford government slams Toronto data centre moratorium as self-sabotage.",
-          "url": "https://www.westernstandard.news/watch/watch-ford-government-slams-toronto-data-centre-moratorium-as-self-sabotage/79517",
-          "page": "https://inthelooplive.com/story/gihq6sp0/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Western Standard",
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 2,
-          "place": "Ontario",
-          "firstSeen": "2026-12-11T16:15:29.000Z",
-          "lastSeen": "2026-12-11T17:28:24.000Z"
         }
       ],
       "breaking": [],
