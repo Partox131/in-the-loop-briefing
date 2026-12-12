@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T04:42:25.152Z",
+  "generatedAt": "2026-12-12T04:57:58.730Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 431,
-      "posts": 678,
-      "confirmed": 36,
+      "stories": 429,
+      "posts": 674,
+      "confirmed": 37,
       "disputed": 0,
-      "newStories": 36,
+      "newStories": 34,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -52,25 +52,6 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-11T08:30:34.000Z",
           "lastSeen": "2026-12-11T17:43:15.000Z"
-        },
-        {
-          "headline": "Saudi-led coalition intercepts 2 Houthi drones targeting Riyadh, western Saudi Arabia.",
-          "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-intercepts-2-houthi-drones-targeting-riyadh-western-saudi-arabia/4156445",
-          "page": "https://inthelooplive.com/story/m2b6afic/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Anadolu Agency",
-            "Khaleej Times",
-            "Arab News",
-            "Middle East Eye",
-            "Gulf News",
-            "Al-Monitor"
-          ],
-          "outletCount": 8,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T04:57:25.000Z",
-          "lastSeen": "2026-12-12T04:24:12.000Z"
         },
         {
           "headline": "New Israeli defense minister brings back administrative detention for violent West Bank settlers.",
@@ -148,6 +129,24 @@
           "lastSeen": "2026-12-11T17:43:52.000Z"
         },
         {
+          "headline": "Saudi-led coalition intercepts 2 Houthi drones targeting Riyadh, western Saudi Arabia.",
+          "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-intercepts-2-houthi-drones-targeting-riyadh-western-saudi-arabia/4156445",
+          "page": "https://inthelooplive.com/story/m2b6afic/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Anadolu Agency",
+            "Khaleej Times",
+            "Arab News",
+            "Middle East Eye",
+            "Shafaq News"
+          ],
+          "outletCount": 5,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-11T10:29:14.000Z",
+          "lastSeen": "2026-12-12T04:24:12.000Z"
+        },
+        {
           "headline": "IRGC says it downed US drones in southern Iran",
           "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-it-downed-us-drones-southern-iran",
           "page": "https://inthelooplive.com/story/bs3arc3d/",
@@ -167,21 +166,7 @@
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "Saudi-led coalition intercepts 2 Houthi drones targeting Riyadh, western Saudi Arabia.",
-          "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-intercepts-2-houthi-drones-targeting-riyadh-western-saudi-arabia/4156445",
-          "page": "https://inthelooplive.com/story/m2b6afic/",
-          "outlets": 4,
-          "names": [
-            "Khaleej Times",
-            "Gulf News",
-            "Al-Monitor"
-          ],
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T04:57:25.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "eastern-europe",
@@ -189,8 +174,8 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 448,
-      "posts": 722,
-      "confirmed": 56,
+      "posts": 723,
+      "confirmed": 57,
       "disputed": 1,
       "newStories": 31,
       "busiestPlace": "Ukraine–Russia war",
@@ -348,8 +333,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 61,
-      "posts": 72,
+      "stories": 60,
+      "posts": 71,
       "confirmed": 7,
       "disputed": 0,
       "newStories": 2,
@@ -482,11 +467,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 377,
-      "posts": 616,
+      "stories": 375,
+      "posts": 613,
       "confirmed": 59,
       "disputed": 0,
-      "newStories": 63,
+      "newStories": 61,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -556,8 +541,8 @@
             "Al Jazeera",
             "New York Times",
             "Japan Today",
-            "Euronews",
             "Independent",
+            "Euronews",
             "France 24"
           ],
           "outletCount": 10,
@@ -663,11 +648,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 147,
-      "posts": 168,
-      "confirmed": 14,
+      "stories": 143,
+      "posts": 166,
+      "confirmed": 15,
       "disputed": 0,
-      "newStories": 16,
+      "newStories": 13,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -702,6 +687,22 @@
           "place": "British Columbia",
           "firstSeen": "2026-12-11T18:39:40.000Z",
           "lastSeen": "2026-12-12T00:20:25.000Z"
+        },
+        {
+          "headline": "Former spy chiefs warn Carney to tread carefully with new foreign spy service.",
+          "url": "https://www.thestar.com/politics/federal/former-spy-chiefs-warn-carney-to-tread-carefully-with-new-foreign-spy-service/article_9add579e-5310-4176-9a59-653809265e5e.html",
+          "page": "https://inthelooplive.com/?segment=ca&alert=whk29ovv&topic=pm-cabinet",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Toronto Star",
+            "Al Jazeera",
+            "CTV News"
+          ],
+          "outletCount": 3,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-11T05:20:11.000Z",
+          "lastSeen": "2026-12-11T20:45:00.000Z"
         },
         {
           "headline": "India’s Modi arrives in Canada with a trade deal in sight 2 years after diplomatic expulsions.",
@@ -777,21 +778,6 @@
           "place": "Ontario",
           "firstSeen": "2026-12-11T10:00:00.000Z",
           "lastSeen": "2026-12-11T21:39:10.000Z"
-        },
-        {
-          "headline": "WARMINGTON: MP Roman Baber's bill will let houses of worship, schools hire armed guards.",
-          "url": "https://torontosun.com/news/local-news/mp-roman-babers-bill-houses-worship-schools-hire-armed-guards",
-          "page": "https://inthelooplive.com/story/vr52nil1/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Toronto Sun",
-            "Western Standard"
-          ],
-          "outletCount": 2,
-          "place": "House of Commons",
-          "firstSeen": "2026-12-11T14:14:43.000Z",
-          "lastSeen": "2026-12-11T16:04:44.000Z"
         }
       ],
       "breaking": [],
