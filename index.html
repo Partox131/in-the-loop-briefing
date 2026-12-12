@@ -59,6 +59,7 @@
     }
   }
   * { box-sizing: border-box; }
+  .intro-cover { position: fixed; inset: 0; z-index: 59; background: var(--bg); }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--body); }
   a { color: var(--loop); }
   :focus-visible { outline: 3px solid var(--loop); outline-offset: 2px; border-radius: 4px; }
@@ -792,7 +793,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=7710235a3b').then((m) => m.initLive({ demo, node, search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=0b11e62bce').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=0b11e62bce');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -3347,6 +3348,44 @@
     if (e.key === 'Escape') { state.area = null; refresh(); document.querySelector('.map')?.focus({ preventScroll: true }); }
     else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stepStory(e.key === 'ArrowRight' ? 1 : -1); }
   });
+  // The globe opening (12 Dec 2026): a turning globe passes over the US and
+  // Canada and unrolls into the home map (src/globe-intro.js draws it). It plays
+  // on the first visit of the reader's day to the Geopolitics home map; ?intro=1
+  // forces it, ?nointro skips it.
+  // Until the globe is drawn a plain cover hides the map, so it doesn't flash first.
+  const INTRO_KEY = 'itl-intro-day', today = new Date().toLocaleDateString('en-CA');
+  const introDue = () => { try { return localStorage.getItem(INTRO_KEY) !== today; } catch { return false; } };
+  const introCover = (params.has('intro') || introDue()) && !params.has('nointro') && !['segment', 'view', 'story', 'alert', 'clip'].some((k) => params.has(k))
+    && !matchMedia('(prefers-reduced-motion: reduce)').matches && document.body.appendChild(Object.assign(document.createElement('div'), { className: 'intro-cover' }));
+  if (introCover) setTimeout(() => introCover.remove(), 8000); // never stuck behind it
+  function maybeIntro() {
+    const uncover = () => introCover && introCover.remove();
+    if (!introCover || !window.itlIntro || NAT || state.view !== 'world' || state.story || state.alertLink || CLIP || reduceMotion()) return uncover();
+    const svg = document.querySelector('.map > svg'), W = state.api.maps.world;
+    const ctm = svg?.getScreenCTM();
+    if (!ctm || !W?.countries) return uncover();
+    const host = (PHONE() && document.querySelector('.pshell')) || document.querySelector('.map');
+    const hb = host.getBoundingClientRect();
+    const k = Math.cos((((W.north + W.south) / 2) * Math.PI) / 180), sx = W.width / (W.east - W.west);
+    const unproject = (x, y) => [x / sx + W.west, W.north - (y * k) / sx];
+    const scr = (x, y) => [ctm.a * x + ctm.c * y + ctm.e - hb.left, ctm.b * x + ctm.d * y + ctm.f - hb.top];
+    const toScreen = (lon, lat) => { const [x, y] = state.api.project(W, lon, lat); return scr(x, y); };
+    const inv = ctm.inverse(), mx = inv.a * (hb.left + hb.width / 2) + inv.c * (hb.top + hb.height / 2) + inv.e, my = inv.b * (hb.left + hb.width / 2) + inv.d * (hb.top + hb.height / 2) + inv.f;
+    const [lon, lat] = unproject(mx, my);
+    const r = ((toScreen(lon + 1, lat)[0] - toScreen(lon - 1, lat)[0]) / 2) * (180 / Math.PI);
+    const dots = [...document.querySelectorAll('.map .bubble[data-cx]')].map((b) => {
+      const [dl, da] = unproject(+b.dataset.cx, +b.dataset.cy);
+      return { lon: dl, lat: da, r: +b.dataset.r * ctm.a, color: getComputedStyle(b.querySelector('.disc')).stroke };
+    });
+    const css = getComputedStyle(document.documentElement), v = (n) => css.getPropertyValue(n).trim();
+    const colors = { space: v('--bg'), sea: v('--sea'), land: v('--land'), border: v('--border'), loop: v('--loop'), ink: v('--ink'), muted: v('--muted') };
+    const pass = [
+      { name: 'United States of America', label: 'US politics', fill: '#C9D1F5', stroke: v('--loop'), lon: -98, lat: 39 },
+      { name: 'Canada', label: 'Canadian politics', fill: '#F5C9C9', stroke: '#C8102E', lon: -104, lat: 58 },
+    ];
+    window.itlIntro().then((m) => m.playGlobeIntro({ host, world: { countries: W.countries, unproject }, toScreen, end: { lon, lat, r }, dots, pass, colors, onStart: () => { uncover(); try { localStorage.setItem(INTRO_KEY, today); } catch {} } }))
+      .catch(uncover);
+  }
   async function start() {
     try {
       const bgLoad = fetch('backgrounders.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -3355,6 +3394,7 @@
       if (!validView(state.view)) state.view = 'world';
       history.replaceState({ seg: SEG_KEY, view: state.view }, '', urlFor(state.view));
       refresh();
+      maybeIntro();
       // Timelines (timelines.json, written by build-site.js while the section is on):
       // the way in from each region. Fetched after the first draw so the map comes first.
       setTimeout(() => fetch('/timelines.json').then((r) => (r.ok ? r.json() : null)).then((doc) => { if (doc?.stories?.length) { state.tl = doc; refresh(); } }).catch(() => {}), 1200);
@@ -3391,6 +3431,7 @@
         try { await api.live.load(); if (entry) entry.loadedAt = Date.now(); if (state.api === api) { if (api.live.dids().join() !== dids) follow(); refresh(); } } catch {}
       }, 3 * 60_000);
     } catch (err) {
+      if (introCover) introCover.remove();
       document.getElementById('app').innerHTML = `<p class="loading">Could not load the live map: ${esc(err.message)}</p>`;
     }
   }
