@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T08:35:58.344Z",
+  "generatedAt": "2026-12-12T08:49:15.848Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,10 +9,10 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 414,
-      "posts": 648,
+      "posts": 651,
       "confirmed": 36,
       "disputed": 0,
-      "newStories": 27,
+      "newStories": 26,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -175,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 424,
-      "posts": 674,
-      "confirmed": 53,
+      "stories": 421,
+      "posts": 670,
+      "confirmed": 52,
       "disputed": 1,
-      "newStories": 22,
+      "newStories": 24,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -240,25 +240,6 @@
           "lastSeen": "2026-12-11T21:30:01.237Z"
         },
         {
-          "headline": "Germany Eyes 4–10 Radars in Poland and Romania to Detect Russian Ballistic Missiles for Ukraine",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n4fjmjhgws25",
-          "page": "https://inthelooplive.com/story/nxsmqzyk/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "Arab News",
-            "Militarnyi",
-            "Meduza",
-            "OSINT Live",
-            "Geopolitics Prime"
-          ],
-          "outletCount": 6,
-          "place": "Poland",
-          "firstSeen": "2026-12-11T08:47:01.000Z",
-          "lastSeen": "2026-12-11T20:22:00.000Z"
-        },
-        {
           "headline": "Trump Announces Ukraine Ceasefire Over Russia’s Christmas After Putin Call",
           "url": "https://bsky.app/profile/wsj.com/post/3n4g3vpzsjc2u",
           "page": "https://inthelooplive.com/?alert=a2yienkk&topic=ukraine-war",
@@ -275,6 +256,24 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T17:24:42.000Z",
           "lastSeen": "2026-12-11T21:03:01.963Z"
+        },
+        {
+          "headline": "Germany Eyes 4–10 Radars in Poland and Romania to Detect Russian Ballistic Missiles for Ukraine",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4fjmjhgws25",
+          "page": "https://inthelooplive.com/story/nxsmqzyk/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Arab News",
+            "Militarnyi",
+            "Meduza",
+            "OSINT Live"
+          ],
+          "outletCount": 5,
+          "place": "Poland",
+          "firstSeen": "2026-12-11T09:37:36.000Z",
+          "lastSeen": "2026-12-11T20:22:00.000Z"
         },
         {
           "headline": "Trump Raises Voice at Zelensky in Tense Call, Repeats Musk’s Claims – Axios.",
@@ -472,11 +471,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 364,
-      "posts": 597,
+      "stories": 362,
+      "posts": 595,
       "confirmed": 52,
       "disputed": 0,
-      "newStories": 18,
+      "newStories": 16,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -613,14 +612,14 @@
           "lastSeen": "2026-12-11T23:45:23.000Z"
         },
         {
-          "headline": "Senate votes to avert government shutdown, sending bill to Trump’s desk",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n4gtmkcil42d",
-          "page": "https://inthelooplive.com/story/q2n9fxjh/",
+          "headline": "US Senate passes bill to avert government shutdown, sending it to Trump",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n4hiitnzuh2k",
+          "page": "https://inthelooplive.com/?segment=us&alert=gmog9jj3&topic=funding",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Washington Post",
             "Al Jazeera",
+            "Washington Post",
             "CNN",
             "Anadolu Agency",
             "Military Times",
@@ -644,7 +643,7 @@
       "posts": 155,
       "confirmed": 15,
       "disputed": 0,
-      "newStories": 6,
+      "newStories": 5,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
