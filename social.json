@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:27:23.095Z",
+  "generatedAt": "2026-12-12T12:43:01.497Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,32 +8,13 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 409,
-      "posts": 660,
-      "confirmed": 40,
+      "stories": 412,
+      "posts": 658,
+      "confirmed": 39,
       "disputed": 0,
-      "newStories": 82,
+      "newStories": 86,
       "busiestPlace": "Gaza",
       "top": [
-        {
-          "headline": "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port.",
-          "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-attacks-riyadh-financial-district-jeddah-port",
-          "page": "https://inthelooplive.com/story/hdmhmwpo/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al-Monitor",
-            "Shafaq News",
-            "The New Arab",
-            "The National",
-            "Anadolu Agency",
-            "Press TV"
-          ],
-          "outletCount": 15,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T12:30:05.000Z",
-          "lastSeen": "2026-12-11T21:46:31.000Z"
-        },
         {
           "headline": "Saudi-led coalition intercepts two Houthi missiles.",
           "url": "https://www.newarab.com/news/saudi-led-coalition-intercepts-two-houthi-missiles",
@@ -52,6 +33,25 @@
           "place": "Gaza",
           "firstSeen": "2026-12-11T14:21:01.000Z",
           "lastSeen": "2026-12-12T08:31:56.000Z"
+        },
+        {
+          "headline": "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port.",
+          "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-attacks-riyadh-financial-district-jeddah-port",
+          "page": "https://inthelooplive.com/story/hdmhmwpo/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al-Monitor",
+            "Shafaq News",
+            "The National",
+            "Anadolu Agency",
+            "Press TV",
+            "CBS News"
+          ],
+          "outletCount": 10,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-11T12:58:07.000Z",
+          "lastSeen": "2026-12-11T21:46:31.000Z"
         },
         {
           "headline": "❗️ IRGC brings down three advanced US Red Dragon attack drones over southern Iran.",
@@ -84,12 +84,31 @@
             "Arab News",
             "The Cradle",
             "Naharnet",
-            "WarFront Witness"
+            "Jerusalem Post"
           ],
           "outletCount": 7,
           "place": "West Bank",
-          "firstSeen": "2026-12-11T12:36:40.000Z",
+          "firstSeen": "2026-12-11T13:16:49.000Z",
           "lastSeen": "2026-12-11T22:36:50.000Z"
+        },
+        {
+          "headline": "IRGC navy says supertanker exploded after hitting Hormuz mine",
+          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-navy-says-supertanker-exploded-after-hitting-hormuz-mine",
+          "page": "https://inthelooplive.com/story/fj0mnjal/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Middle East Eye",
+            "Middle East Monitor",
+            "Press TV",
+            "Anadolu Agency",
+            "Geopolitics Prime",
+            "WarFront Witness"
+          ],
+          "outletCount": 6,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-11T12:53:19.000Z",
+          "lastSeen": "2026-12-12T12:25:28.000Z"
         },
         {
           "headline": "Tanker struck by unidentified projectile in Strait of Hormuz: UK maritime agency.",
@@ -111,24 +130,6 @@
           "lastSeen": "2026-12-12T06:18:24.123Z"
         },
         {
-          "headline": "Supertanker catches fire after striking naval mine in Hormuz: Iran’s IRGC.",
-          "url": "https://www.middleeastmonitor.com/20261212-supertanker-catches-fire-after-striking-naval-mine-in-hormuz-irans-irgc/",
-          "page": "https://inthelooplive.com/story/s0ubaazk/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Middle East Monitor",
-            "Press TV",
-            "Anadolu Agency",
-            "Geopolitics Prime",
-            "WarFront Witness"
-          ],
-          "outletCount": 5,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-11T12:53:19.000Z",
-          "lastSeen": "2026-12-12T12:09:00.852Z"
-        },
-        {
           "headline": "Gaza baby delivered after Israeli strike kills pregnant mother and father.",
           "url": "https://t.me/presstv/218474",
           "page": "https://inthelooplive.com/story/0fjsxqxf/",
@@ -147,22 +148,21 @@
           "lastSeen": "2026-12-12T11:00:00.000Z"
         },
         {
-          "headline": "Saudi Crown Prince Mohammed bin Salman has canceled his participation in the G20 summit to oversee the kingdom’s security amid escalating Houthi attacks, Saudi broadcaster Al Arab…",
-          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n4hnu5ybgs2k",
-          "page": "https://inthelooplive.com/story/zibhog0y/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "headline": "🔻 IAEA chief must condemn aggression, not praise its outcomes: Iran.",
+          "url": "https://t.me/Irna_en/43167",
+          "page": "https://inthelooplive.com/story/r3zlt73n/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
           "outlets": [
-            "Middle East Monitor",
+            "IRNA",
             "The Cradle",
-            "Anadolu Agency",
-            "Semafor",
-            "Alsaa Live News"
+            "Press TV",
+            "Geopolitics Prime"
           ],
-          "outletCount": 5,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T12:42:43.000Z",
-          "lastSeen": "2026-12-12T10:05:54.030Z"
+          "outletCount": 4,
+          "place": "War in Iran",
+          "firstSeen": "2026-12-12T01:37:46.000Z",
+          "lastSeen": "2026-12-12T12:23:56.000Z"
         }
       ],
       "breaking": [],
@@ -173,32 +173,13 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 354,
-      "posts": 571,
-      "confirmed": 44,
+      "stories": 357,
+      "posts": 564,
+      "confirmed": 45,
       "disputed": 0,
-      "newStories": 55,
+      "newStories": 58,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
-        {
-          "headline": "Trump says Putin agrees to Ukraine ceasefire during holidays",
-          "url": "https://bsky.app/profile/axios.com/post/3n4fxvkwdis23",
-          "page": "https://inthelooplive.com/story/7vx3p9mn/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Axios",
-            "Guardian",
-            "Japan Times",
-            "Japan Today",
-            "Gulf News",
-            "CNA"
-          ],
-          "outletCount": 13,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T17:24:16.000Z",
-          "lastSeen": "2026-12-12T02:56:14.000Z"
-        },
         {
           "headline": "Trump, Putin agree on ceasefire in Ukraine from December 31 to January 2.",
           "url": "https://tass.com/politics/2233881",
@@ -324,6 +305,23 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T14:50:03.000Z",
           "lastSeen": "2026-12-11T17:32:50.760Z"
+        },
+        {
+          "headline": "The IMF warned that Ukraine cannot borrow on international capital markets without risking its debt sustainability rules, deepening Kyiv's reliance on grants and concessional aid.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4hq7twzdc2r",
+          "page": "https://inthelooplive.com/story/ohdzfrqh/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "TASS",
+            "Ukrainska Pravda",
+            "DD Geopolitics"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T20:24:59.000Z",
+          "lastSeen": "2026-12-12T10:48:13.641Z"
         }
       ],
       "breaking": [],
@@ -334,11 +332,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 49,
-      "posts": 60,
+      "stories": 48,
+      "posts": 58,
       "confirmed": 4,
       "disputed": 0,
-      "newStories": 9,
+      "newStories": 10,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -350,12 +348,11 @@
           "outlets": [
             "Hong Kong Free Press",
             "Washington Examiner",
-            "The Hill",
-            "Bloomberg"
+            "The Hill"
           ],
-          "outletCount": 4,
+          "outletCount": 3,
           "place": "Beijing and US–China",
-          "firstSeen": "2026-12-11T12:30:14.000Z",
+          "firstSeen": "2026-12-11T12:50:43.000Z",
           "lastSeen": "2026-12-12T07:25:49.000Z"
         },
         {
@@ -470,10 +467,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 327,
-      "posts": 539,
-      "confirmed": 47,
+      "posts": 538,
+      "confirmed": 48,
       "disputed": 0,
-      "newStories": 23,
+      "newStories": 25,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -553,6 +550,25 @@
           "lastSeen": "2026-12-12T03:14:14.000Z"
         },
         {
+          "headline": "Nvidia's Huang announces new safeguards to prevent chip transfers to China",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n4glytsxh32c",
+          "page": "https://inthelooplive.com/?segment=us&alert=wecgias4&topic=congress",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "New York Times",
+            "Japan Today",
+            "France 24",
+            "Washington Examiner",
+            "Wall Street Journal"
+          ],
+          "outletCount": 8,
+          "place": "Congress",
+          "firstSeen": "2026-12-11T13:47:06.222Z",
+          "lastSeen": "2026-12-12T00:00:03.806Z"
+        },
+        {
           "headline": "Lisa Cook’s Lawyer Raises New Concerns Over White House Hearing",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n4gl6m547m2e",
           "page": "https://inthelooplive.com/?segment=us&alert=9rltok02&topic=fed",
@@ -589,25 +605,6 @@
           "place": "Midterm results",
           "firstSeen": "2026-12-11T14:37:24.212Z",
           "lastSeen": "2026-12-12T11:00:09.000Z"
-        },
-        {
-          "headline": "Nvidia's Huang announces new safeguards to prevent chip transfers to China",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n4glytsxh32c",
-          "page": "https://inthelooplive.com/?segment=us&alert=wecgias4&topic=congress",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "New York Times",
-            "Japan Today",
-            "France 24",
-            "Washington Examiner",
-            "Independent"
-          ],
-          "outletCount": 7,
-          "place": "Congress",
-          "firstSeen": "2026-12-11T12:40:03.000Z",
-          "lastSeen": "2026-12-12T00:00:03.806Z"
         },
         {
           "headline": "Senate votes to avert government shutdown, sending bill to Trump’s desk",
@@ -651,9 +648,9 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 127,
+      "stories": 126,
       "posts": 150,
-      "confirmed": 14,
+      "confirmed": 13,
       "disputed": 0,
       "newStories": 12,
       "busiestPlace": "PM and cabinet",
@@ -691,6 +688,22 @@
           "place": "Ontario",
           "firstSeen": "2026-12-11T13:11:05.000Z",
           "lastSeen": "2026-12-11T18:38:08.000Z"
+        },
+        {
+          "headline": "Indian Prime Minister Narendra Modi is set to visit Parliament Hill, Rideau Hall today",
+          "url": "https://www.nationalobserver.com/2026/12/12/news/indian-prime-minister-narendra-modi-set-visit-parliament-hill-rideau-hall-today",
+          "page": "https://inthelooplive.com/story/ne5zq16s/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "National Observer",
+            "Toronto Star",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 3,
+          "place": "House of Commons",
+          "firstSeen": "2026-12-12T11:00:19.000Z",
+          "lastSeen": "2026-12-12T12:12:42.000Z"
         },
         {
           "headline": "India’s Modi arrives in Canada with a trade deal in sight 2 years after diplomatic expulsions.",
@@ -738,21 +751,6 @@
           "place": "Bills in Parliament",
           "firstSeen": "2026-12-11T14:02:06.000Z",
           "lastSeen": "2026-12-12T11:00:21.000Z"
-        },
-        {
-          "headline": "Indian Prime Minister Narendra Modi set to visit Parliament Hill, Rideau Hall today.",
-          "url": "https://www.thestar.com/politics/federal/indian-prime-minister-narendra-modi-set-to-visit-parliament-hill-rideau-hall-today/article_57ba00c7-6927-57c1-815f-fdfcb0577861.html",
-          "page": "https://inthelooplive.com/story/ne5zq16s/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Toronto Star",
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 2,
-          "place": "House of Commons",
-          "firstSeen": "2026-12-12T11:00:19.000Z",
-          "lastSeen": "2026-12-12T11:00:19.000Z"
         },
         {
           "headline": "Indian PM hails 'new momentum' in Canada ties in Toronto stadium speech.",
