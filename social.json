@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:36:31.652Z",
+  "generatedAt": "2026-12-12T15:52:00.109Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,13 +8,51 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 377,
-      "posts": 631,
-      "confirmed": 42,
+      "stories": 372,
+      "posts": 628,
+      "confirmed": 41,
       "disputed": 0,
-      "newStories": 110,
+      "newStories": 112,
       "busiestPlace": "Gaza",
       "top": [
+        {
+          "headline": "Saudi-led coalition intercepts two Houthi missiles.",
+          "url": "https://www.newarab.com/news/saudi-led-coalition-intercepts-two-houthi-missiles",
+          "page": "https://inthelooplive.com/story/m2b6afic/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The New Arab",
+            "The National",
+            "Anadolu Agency",
+            "Khaleej Times",
+            "Arab News",
+            "Middle East Eye"
+          ],
+          "outletCount": 8,
+          "place": "Gaza",
+          "firstSeen": "2026-12-11T20:05:42.000Z",
+          "lastSeen": "2026-12-12T08:31:56.000Z"
+        },
+        {
+          "headline": "Iraq denies it is seeking to buy Russian S-400 air defences",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n4i7xuq3wz2z",
+          "page": "https://inthelooplive.com/story/iz7qfjmp/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Middle East Eye",
+            "The Cradle",
+            "The National",
+            "Shafaq News",
+            "DD Geopolitics"
+          ],
+          "outletCount": 7,
+          "place": "Iraq",
+          "firstSeen": "2026-12-11T22:23:59.000Z",
+          "lastSeen": "2026-12-12T15:30:05.595Z"
+        },
         {
           "headline": "Supertanker burns in southern Hormuz after hitting sea mine.",
           "url": "https://en.mehrnews.com/news/250062/Supertanker-burns-in-southern-Hormuz-after-hitting-sea-mine",
@@ -54,80 +92,23 @@
           "lastSeen": "2026-12-12T10:24:01.000Z"
         },
         {
-          "headline": "According to the Israeli military radio, Gadi Eisenkot, the regime's new prime minister, has instructed that the assassination campaign in Gaza be maintained..",
-          "url": "https://t.me/Irna_en/43173",
-          "page": "https://inthelooplive.com/story/0jpyqg9k/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "IRNA",
-            "The Cradle",
-            "Quds News Network",
-            "Press TV",
-            "Al Jazeera",
-            "Resistance Trench"
-          ],
-          "outletCount": 7,
-          "place": "Gaza",
-          "firstSeen": "2026-12-11T16:54:56.000Z",
-          "lastSeen": "2026-12-12T15:08:58.000Z"
-        },
-        {
-          "headline": "Iraq denies it is seeking to buy Russian S-400 air defences",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n4i7xuq3wz2z",
-          "page": "https://inthelooplive.com/?alert=srztzv7h&topic=iraq",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "The Cradle",
-            "The National",
-            "Shafaq News",
-            "DD Geopolitics",
-            "Alsaa Live News"
-          ],
-          "outletCount": 6,
-          "place": "Iraq",
-          "firstSeen": "2026-12-11T22:23:59.000Z",
-          "lastSeen": "2026-12-12T15:30:05.595Z"
-        },
-        {
-          "headline": "Middle East latest: Houthi drones fired towards Saudi Arabia intercepted",
-          "url": "https://www.thenationalnews.com/news/mena/2026/12/12/live-latest-saudi-arabia-houthis-yemen/",
+          "headline": "Middle East War: Houthis threaten Jeddah port and Riyadh towers; Gaza strikes kill 10.",
+          "url": "https://gulfnews.com/world/gulf/middle-east-war-houthis-threaten-jeddah-port-and-riyadh-towers-gaza-strikes-kill-10-1.500780930",
           "page": "https://inthelooplive.com/story/m2b6afic/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "The National",
-            "Anadolu Agency",
-            "Khaleej Times",
-            "Arab News",
-            "Middle East Eye",
-            "Ynet News"
-          ],
-          "outletCount": 6,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T20:05:42.000Z",
-          "lastSeen": "2026-12-12T06:08:36.000Z"
-        },
-        {
-          "headline": "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port.",
-          "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-attacks-riyadh-financial-district-jeddah-port",
-          "page": "https://inthelooplive.com/story/hdmhmwpo/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
+            "Gulf News",
             "Al-Monitor",
             "Shafaq News",
             "The National",
             "CBS News",
-            "Reuters",
-            "Alsaa Live News"
+            "Reuters"
           ],
           "outletCount": 6,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T15:51:15.000Z",
-          "lastSeen": "2026-12-11T21:46:31.000Z"
+          "place": "Gaza",
+          "firstSeen": "2026-12-11T17:01:30.000Z",
+          "lastSeen": "2026-12-12T02:42:30.000Z"
         },
         {
           "headline": "Tanker struck by unidentified projectile in Strait of Hormuz: UK maritime agency.",
@@ -165,21 +146,77 @@
           "place": "Gaza",
           "firstSeen": "2026-12-12T00:28:57.000Z",
           "lastSeen": "2026-12-12T14:03:38.000Z"
+        },
+        {
+          "headline": "The Palestinian Basketball Federation mourned the Palestinian basketball player Mousa Mousa, who was killed in an Israeli airstrike on Friday, in a tribute titled \"The Journey of …",
+          "url": "https://bsky.app/profile/thenewarab.bsky.social/post/3n4hqrqnxak2r",
+          "page": "https://inthelooplive.com/story/1n82xegn/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The New Arab",
+            "Arab News",
+            "Daily Sabah",
+            "Al-Monitor",
+            "Middle East Eye"
+          ],
+          "outletCount": 5,
+          "place": "Gaza",
+          "firstSeen": "2026-12-11T21:22:06.000Z",
+          "lastSeen": "2026-12-12T14:48:35.000Z"
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "Several wounded in Houthi attack on Coast Guard headquarters in Yemen’s Aden: Government",
+          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n4i7e2prrc2f",
+          "page": "https://inthelooplive.com/story/0txze1wk/",
+          "outlets": 3,
+          "names": [
+            "Middle East Monitor",
+            "Middle East Eye"
+          ],
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-12T13:04:13.000Z"
+        },
+        {
+          "headline": "Baby delivered in critical condition after Israeli strike.",
+          "url": "https://www.newarab.com/news/baby-delivered-critical-condition-after-israeli-strike",
+          "page": "https://inthelooplive.com/story/fzh1ywss/",
+          "outlets": 3,
+          "names": [
+            "The New Arab",
+            "BBC",
+            "Middle East Eye"
+          ],
+          "place": "Gaza",
+          "firstSeen": "2026-12-12T06:57:54.000Z"
+        },
+        {
+          "headline": "Iraq denies it is seeking to buy Russian S-400 air defences",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n4i7xuq3wz2z",
+          "page": "https://inthelooplive.com/story/iz7qfjmp/",
+          "outlets": 3,
+          "names": [
+            "Middle East Eye",
+            "Shafaq News"
+          ],
+          "place": "Iraq",
+          "firstSeen": "2026-12-11T22:23:59.000Z"
+        }
+      ]
     },
     {
       "id": "eastern-europe",
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 336,
-      "posts": 517,
-      "confirmed": 36,
+      "stories": 344,
+      "posts": 521,
+      "confirmed": 34,
       "disputed": 1,
-      "newStories": 86,
+      "newStories": 93,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -291,7 +328,7 @@
         {
           "headline": "Ukraine war briefing: Putin agrees to holiday ceasefire and prisoner swap in ‘constructive’ Trump call.",
           "url": "https://www.theguardian.com/world/2026/dec/12/ukraine-war-briefing-putin-agrees-to-holiday-ceasefire-and-prisoner-swap-in-constructive-trump-call",
-          "page": "https://inthelooplive.com/story/7vx3p9mn/",
+          "page": "https://inthelooplive.com/story/c805crgm/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -341,7 +378,7 @@
         {
           "headline": "China says Xi to attend G20, mum on trade truce extension.",
           "url": "https://hongkongfp.com/2026/12/12/china-says-xi-to-attend-g20-mum-on-trade-truce-extension/",
-          "page": "https://inthelooplive.com/story/pp03n6h9/",
+          "page": "https://inthelooplive.com/story/rqlwn3h9/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -388,7 +425,7 @@
         {
           "headline": "US-China AI safety talks falter under fresh chip export curbs",
           "url": "https://bsky.app/profile/asia.nikkei.com/post/3n4hpvf6zqm24",
-          "page": "https://inthelooplive.com/?alert=wwkso3om&topic=us-china",
+          "page": "https://inthelooplive.com/story/v7dy27uk/",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
@@ -465,30 +502,30 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 300,
-      "posts": 488,
-      "confirmed": 40,
+      "stories": 294,
+      "posts": 483,
+      "confirmed": 39,
       "disputed": 0,
-      "newStories": 46,
+      "newStories": 48,
       "busiestPlace": "Congress",
       "top": [
         {
-          "headline": "Court rules Pentagon lacks authority to punish senator for video to troops",
-          "url": "https://bsky.app/profile/apnews.com/post/3n4fqnq22qd2z",
+          "headline": "Breaking News: The Pentagon’s punishment of Senator Mark Kelly for a video addressing military personnel was unlawful, an appeals court ruled.",
+          "url": "https://bsky.app/profile/nytimes.com/post/3n4ft6niwck2t",
           "page": "https://inthelooplive.com/story/uuzuk27u/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Associated Press",
             "New York Times",
             "CNN",
             "NBC News",
             "Axios",
-            "States Newsroom"
+            "States Newsroom",
+            "Reuters"
           ],
           "outletCount": 19,
           "place": "Rulings on the administration",
-          "firstSeen": "2026-12-11T15:50:39.000Z",
+          "firstSeen": "2026-12-11T15:54:37.000Z",
           "lastSeen": "2026-12-12T00:45:11.000Z"
         },
         {
@@ -501,9 +538,9 @@
             "Al Jazeera",
             "Associated Press",
             "PBS",
-            "Politico",
             "Washington Examiner",
-            "New York Times"
+            "New York Times",
+            "Washington Post"
           ],
           "outletCount": 11,
           "place": "Bills and votes",
@@ -518,8 +555,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Bloomberg",
-            "CNN",
             "Associated Press",
+            "CNN",
             "New York Times",
             "Japan Times",
             "The Washington Sun"
@@ -549,6 +586,25 @@
           "lastSeen": "2026-12-12T03:14:14.000Z"
         },
         {
+          "headline": "Donald Trump invites Israel's new PM Gadi Eisenkot to White House.",
+          "url": "https://gulfnews.com/world/americas/donald-trump-invites-israels-new-pm-gadi-eisenkot-to-white-house-1.500781359",
+          "page": "https://inthelooplive.com/story/uldgzsrl/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Gulf News",
+            "Arab News",
+            "Japan Today",
+            "South China Morning Post",
+            "Independent",
+            "Korea Times"
+          ],
+          "outletCount": 8,
+          "place": "White House",
+          "firstSeen": "2026-12-11T16:07:23.000Z",
+          "lastSeen": "2026-12-12T12:18:23.000Z"
+        },
+        {
           "headline": "Lisa Cook’s Lawyer Raises New Concerns Over White House Hearing",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n4gl6m547m2e",
           "page": "https://inthelooplive.com/?segment=us&alert=9rltok02&topic=fed",
@@ -566,25 +622,6 @@
           "place": "The Fed",
           "firstSeen": "2026-12-11T18:03:00.000Z",
           "lastSeen": "2026-12-11T23:45:23.000Z"
-        },
-        {
-          "headline": "Donald Trump invites Israel's new PM Gadi Eisenkot to White House.",
-          "url": "https://gulfnews.com/world/americas/donald-trump-invites-israels-new-pm-gadi-eisenkot-to-white-house-1.500781359",
-          "page": "https://inthelooplive.com/story/uldgzsrl/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Gulf News",
-            "Arab News",
-            "Japan Today",
-            "South China Morning Post",
-            "Independent",
-            "Korea Times"
-          ],
-          "outletCount": 7,
-          "place": "White House",
-          "firstSeen": "2026-12-11T16:07:23.000Z",
-          "lastSeen": "2026-12-12T12:18:23.000Z"
         },
         {
           "headline": "Senate votes to avert government shutdown, sending bill to Trump’s desk",
@@ -616,9 +653,10 @@
             "Washington Post",
             "Politico",
             "The Washington Sun",
+            "PBS",
             "Anadolu Agency"
           ],
-          "outletCount": 5,
+          "outletCount": 6,
           "place": "White House",
           "firstSeen": "2026-12-11T16:21:46.000Z",
           "lastSeen": "2026-12-12T00:15:03.207Z"
@@ -632,8 +670,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 104,
-      "posts": 128,
+      "stories": 102,
+      "posts": 126,
       "confirmed": 11,
       "disputed": 0,
       "newStories": 14,
