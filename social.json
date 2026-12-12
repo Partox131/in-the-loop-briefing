@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T07:49:26.733Z",
+  "generatedAt": "2026-12-12T08:04:56.289Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 411,
-      "posts": 654,
-      "confirmed": 37,
+      "stories": 413,
+      "posts": 656,
+      "confirmed": 38,
       "disputed": 0,
-      "newStories": 27,
+      "newStories": 26,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -175,8 +175,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 439,
-      "posts": 690,
+      "stories": 431,
+      "posts": 682,
       "confirmed": 53,
       "disputed": 1,
       "newStories": 22,
@@ -228,8 +228,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Axios",
-            "CBS News",
             "Gulf News",
+            "CBS News",
             "CNA",
             "Anadolu Agency",
             "Independent"
@@ -311,21 +311,21 @@
           "lastSeen": "2026-12-11T13:41:31.795Z"
         },
         {
-          "headline": "Kushner: No Final Commitments on Ukraine’s Postwar Security After Brussels Talks.",
-          "url": "https://www.kyivpost.com/post/92742",
-          "page": "https://inthelooplive.com/story/snxdt9yf/",
+          "headline": "Ukraine reports first successful use of drone swarm technology in combat",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4fvsyhgt22i",
+          "page": "https://inthelooplive.com/story/9gigwbfi/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Kyiv Post",
-            "Ukrinform",
-            "TASS",
-            "Anadolu Agency"
+            "Kyiv Independent",
+            "Interfax-Ukraine",
+            "Ukrainska Pravda",
+            "ECFR"
           ],
           "outletCount": 4,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T14:50:03.000Z",
-          "lastSeen": "2026-12-11T17:32:50.760Z"
+          "firstSeen": "2026-12-11T15:33:00.000Z",
+          "lastSeen": "2026-12-11T18:19:35.000Z"
         }
       ],
       "breaking": [],
@@ -336,8 +336,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 52,
-      "posts": 63,
+      "stories": 51,
+      "posts": 62,
       "confirmed": 5,
       "disputed": 0,
       "newStories": 3,
@@ -471,11 +471,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 369,
-      "posts": 603,
-      "confirmed": 54,
+      "stories": 371,
+      "posts": 605,
+      "confirmed": 53,
       "disputed": 0,
-      "newStories": 32,
+      "newStories": 29,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -653,11 +653,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 138,
-      "posts": 162,
+      "stories": 135,
+      "posts": 158,
       "confirmed": 16,
       "disputed": 0,
-      "newStories": 7,
+      "newStories": 6,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
