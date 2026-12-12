@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:05:10.052Z",
+  "generatedAt": "2026-12-12T15:20:50.287Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 377,
-      "posts": 639,
+      "stories": 376,
+      "posts": 634,
       "confirmed": 39,
       "disputed": 0,
-      "newStories": 114,
+      "newStories": 111,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -54,25 +54,6 @@
           "lastSeen": "2026-12-12T14:55:34.000Z"
         },
         {
-          "headline": "❗️ ​ Israel’s new government, led by Prime Minister Gadi Eisenkot, is maintaining the previous administration's policies across both Gaza and Israeli prisons, signaling continuity…",
-          "url": "https://t.me/thecradlemedia/72304",
-          "page": "https://inthelooplive.com/story/m9c1z9a1/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Cradle",
-            "Quds News Network",
-            "Associated Press",
-            "Press TV",
-            "Al Jazeera",
-            "Resistance Trench"
-          ],
-          "outletCount": 8,
-          "place": "Gaza",
-          "firstSeen": "2026-12-11T15:09:37.392Z",
-          "lastSeen": "2026-12-12T14:42:57.000Z"
-        },
-        {
           "headline": "Supertanker burns in southern Hormuz after hitting sea mine.",
           "url": "https://en.mehrnews.com/news/250062/Supertanker-burns-in-southern-Hormuz-after-hitting-sea-mine",
           "page": "https://inthelooplive.com/story/s0ubaazk/",
@@ -111,23 +92,23 @@
           "lastSeen": "2026-12-12T10:24:01.000Z"
         },
         {
-          "headline": "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port.",
-          "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-attacks-riyadh-financial-district-jeddah-port",
-          "page": "https://inthelooplive.com/story/hdmhmwpo/",
+          "headline": "❗️ ​ Israel’s new government, led by Prime Minister Gadi Eisenkot, is maintaining the previous administration's policies across both Gaza and Israeli prisons, signaling continuity…",
+          "url": "https://t.me/thecradlemedia/72304",
+          "page": "https://inthelooplive.com/story/m9c1z9a1/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Al-Monitor",
-            "Shafaq News",
-            "The National",
-            "CBS News",
-            "Reuters",
-            "Alsaa Live News"
+            "The Cradle",
+            "Quds News Network",
+            "Associated Press",
+            "Press TV",
+            "Al Jazeera",
+            "Resistance Trench"
           ],
           "outletCount": 7,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T15:11:46.094Z",
-          "lastSeen": "2026-12-11T21:46:31.000Z"
+          "place": "Gaza",
+          "firstSeen": "2026-12-11T16:54:56.000Z",
+          "lastSeen": "2026-12-12T14:42:57.000Z"
         },
         {
           "headline": "Iraq denies it is seeking to buy Russian S-400 air defences.",
@@ -147,6 +128,25 @@
           "place": "Iraq",
           "firstSeen": "2026-12-11T22:23:59.000Z",
           "lastSeen": "2026-12-12T14:39:43.000Z"
+        },
+        {
+          "headline": "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port.",
+          "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-attacks-riyadh-financial-district-jeddah-port",
+          "page": "https://inthelooplive.com/story/hdmhmwpo/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al-Monitor",
+            "Shafaq News",
+            "The National",
+            "CBS News",
+            "Reuters",
+            "Alsaa Live News"
+          ],
+          "outletCount": 6,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-11T15:51:15.000Z",
+          "lastSeen": "2026-12-11T21:46:31.000Z"
         },
         {
           "headline": "Tanker struck by unidentified projectile in Strait of Hormuz: UK maritime agency.",
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 347,
-      "posts": 526,
-      "confirmed": 36,
+      "stories": 350,
+      "posts": 525,
+      "confirmed": 35,
       "disputed": 1,
-      "newStories": 86,
+      "newStories": 90,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -237,23 +237,6 @@
           "place": "Front line",
           "firstSeen": "2026-12-11T16:29:17.000Z",
           "lastSeen": "2026-12-12T10:20:00.000Z"
-        },
-        {
-          "headline": "Russian strikes on public transport in Zaporizhzhia: death toll rises to 27, including one child",
-          "url": "https://bsky.app/profile/pravda.ua/post/3n4hg3rrdsk2h",
-          "page": "https://inthelooplive.com/story/06tk8aaa/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Ukrainska Pravda",
-            "Anadolu Agency",
-            "Ukrinform",
-            "Al Jazeera"
-          ],
-          "outletCount": 4,
-          "place": "Front line",
-          "firstSeen": "2026-12-11T16:05:00.000Z",
-          "lastSeen": "2026-12-12T13:20:00.000Z"
         },
         {
           "headline": "'We thought we wouldn't survive' — 24 hours in Russian-occupied Oleshky.",
@@ -321,6 +304,22 @@
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-12T06:30:00.000Z",
           "lastSeen": "2026-12-12T13:29:13.008Z"
+        },
+        {
+          "headline": "Russian strikes on public transport in Zaporizhzhia: death toll rises to 27, including one child",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n4hg3rrdsk2h",
+          "page": "https://inthelooplive.com/story/06tk8aaa/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrainska Pravda",
+            "Anadolu Agency",
+            "Ukrinform"
+          ],
+          "outletCount": 3,
+          "place": "Front line",
+          "firstSeen": "2026-12-11T16:05:00.000Z",
+          "lastSeen": "2026-12-12T10:05:53.000Z"
         }
       ],
       "breaking": [],
@@ -465,8 +464,8 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 307,
-      "posts": 501,
+      "stories": 302,
+      "posts": 495,
       "confirmed": 41,
       "disputed": 0,
       "newStories": 43,
@@ -518,8 +517,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Bloomberg",
-            "CNN",
             "Associated Press",
+            "CNN",
             "New York Times",
             "Japan Times",
             "The Washington Sun"
@@ -633,7 +632,7 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 109,
+      "stories": 107,
       "posts": 133,
       "confirmed": 11,
       "disputed": 0,
@@ -676,20 +675,21 @@
           "lastSeen": "2026-12-11T18:45:55.000Z"
         },
         {
-          "headline": "Indian Prime Minister Narendra Modi is set to visit Parliament Hill, Rideau Hall today",
-          "url": "https://www.nationalobserver.com/2026/12/12/news/indian-prime-minister-narendra-modi-set-visit-parliament-hill-rideau-hall-today",
+          "headline": "Indian PM Modi set to visit Parliament Hill, Rideau Hall Saturday.",
+          "url": "https://globalnews.ca/news/12190297/indias-modi-in-ottawa/",
           "page": "https://inthelooplive.com/story/ne5zq16s/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Global News",
             "National Observer",
             "Toronto Star",
             "Winnipeg Free Press"
           ],
-          "outletCount": 3,
-          "place": "House of Commons",
+          "outletCount": 4,
+          "place": "PM and cabinet",
           "firstSeen": "2026-12-12T11:00:19.000Z",
-          "lastSeen": "2026-12-12T12:12:42.000Z"
+          "lastSeen": "2026-12-12T15:04:14.000Z"
         },
         {
           "headline": "A ‘step-forward’ or ‘bargain-basement’ price: B.C.’s royalty system gets mixed review.",
@@ -706,6 +706,21 @@
           "place": "British Columbia",
           "firstSeen": "2026-12-11T18:39:40.000Z",
           "lastSeen": "2026-12-12T00:20:25.000Z"
+        },
+        {
+          "headline": "Elbows up for Medicare: Defending what makes us Canadian.",
+          "url": "https://www.winnipegfreepress.com/opinion/analysis/2026/12/12/elbows-up-for-medicare-defending-what-makes-us-canadian",
+          "page": "https://inthelooplive.com/story/y2mqkj86/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Winnipeg Free Press",
+            "The Hill Times"
+          ],
+          "outletCount": 2,
+          "place": "Canada and the US",
+          "firstSeen": "2026-12-11T17:54:03.050Z",
+          "lastSeen": "2026-12-12T15:20:10.895Z"
         },
         {
           "headline": "Indian PM hails 'new momentum' in Canada ties in Toronto stadium speech.",
@@ -751,25 +766,24 @@
           "place": "Ontario",
           "firstSeen": "2026-12-11T19:31:07.000Z",
           "lastSeen": "2026-12-11T21:30:44.000Z"
-        },
-        {
-          "headline": "Canada Pays Carmaker to Mothball Plant and Keep Workers Until Trump Leaves.",
-          "url": "https://www.nytimes.com/2026/12/11/world/canada/autos-trade-tariffs-stellantis.html",
-          "page": "https://inthelooplive.com/story/dqkvmcz0/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "New York Times",
-            "Western Standard"
-          ],
-          "outletCount": 2,
-          "place": "Ontario",
-          "firstSeen": "2026-12-11T16:15:24.000Z",
-          "lastSeen": "2026-12-11T18:38:08.000Z"
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "Indian PM Modi set to visit Parliament Hill, Rideau Hall Saturday.",
+          "url": "https://globalnews.ca/news/12190297/indias-modi-in-ottawa/",
+          "page": "https://inthelooplive.com/story/ne5zq16s/",
+          "outlets": 4,
+          "names": [
+            "Global News",
+            "National Observer",
+            "Toronto Star"
+          ],
+          "place": "House of Commons",
+          "firstSeen": "2026-12-12T11:00:19.000Z"
+        }
+      ]
     }
   ],
   "errors": 0
