@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T04:57:58.730Z",
+  "generatedAt": "2026-12-12T05:13:30.634Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 429,
-      "posts": 674,
+      "stories": 426,
+      "posts": 670,
       "confirmed": 37,
       "disputed": 0,
-      "newStories": 34,
+      "newStories": 35,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -173,11 +173,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 448,
-      "posts": 723,
-      "confirmed": 57,
+      "stories": 443,
+      "posts": 716,
+      "confirmed": 55,
       "disputed": 1,
-      "newStories": 31,
+      "newStories": 28,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -308,21 +308,21 @@
           "lastSeen": "2026-12-11T10:16:21.000Z"
         },
         {
-          "headline": "Ukraine reports first successful use of drone swarm technology in combat",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4fvsyhgt22i",
-          "page": "https://inthelooplive.com/story/9gigwbfi/",
+          "headline": "Kushner: No Final Commitments on Ukraine’s Postwar Security After Brussels Talks.",
+          "url": "https://www.kyivpost.com/post/92742",
+          "page": "https://inthelooplive.com/story/snxdt9yf/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Kyiv Independent",
-            "Interfax-Ukraine",
-            "Ukrainska Pravda",
-            "ECFR"
+            "Kyiv Post",
+            "Ukrinform",
+            "TASS",
+            "Anadolu Agency"
           ],
           "outletCount": 4,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T15:33:00.000Z",
-          "lastSeen": "2026-12-11T18:19:35.000Z"
+          "firstSeen": "2026-12-11T14:50:03.000Z",
+          "lastSeen": "2026-12-11T17:32:50.760Z"
         }
       ],
       "breaking": [],
@@ -333,11 +333,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 60,
-      "posts": 71,
+      "stories": 59,
+      "posts": 70,
       "confirmed": 7,
       "disputed": 0,
-      "newStories": 2,
+      "newStories": 3,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -467,8 +467,8 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 375,
-      "posts": 613,
+      "stories": 374,
+      "posts": 612,
       "confirmed": 59,
       "disputed": 0,
       "newStories": 61,
@@ -541,8 +541,8 @@
             "Al Jazeera",
             "New York Times",
             "Japan Today",
-            "Independent",
             "Euronews",
+            "Independent",
             "France 24"
           ],
           "outletCount": 10,
@@ -561,8 +561,8 @@
             "Bloomberg",
             "Associated Press",
             "New York Times",
-            "Reuters",
-            "USA Today"
+            "USA Today",
+            "Reuters"
           ],
           "outletCount": 9,
           "place": "Supreme Court",
@@ -652,7 +652,7 @@
       "posts": 166,
       "confirmed": 15,
       "disputed": 0,
-      "newStories": 13,
+      "newStories": 9,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
