@@ -32,7 +32,7 @@ function timing(segs, lens) {
   });
 }
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 /** Serves the site folder, with the look page at /news-look.html (so maps.json and flags/ are beside it). */
 function serve(root, page) {
   const server = http.createServer((req, res) => {
