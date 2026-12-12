@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T09:04:44.458Z",
+  "generatedAt": "2026-12-12T09:20:19.555Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 415,
+      "stories": 413,
       "posts": 651,
-      "confirmed": 36,
+      "confirmed": 35,
       "disputed": 0,
-      "newStories": 29,
+      "newStories": 32,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -175,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 416,
+      "stories": 412,
       "posts": 662,
-      "confirmed": 50,
+      "confirmed": 52,
       "disputed": 1,
-      "newStories": 22,
+      "newStories": 27,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -204,7 +204,7 @@
         {
           "headline": "Russian strike on bus kills 20 in Ukraine’s Zaporizhzhia.",
           "url": "https://www.aljazeera.com/video/newsfeed/2026/12/11/russian-strike-on-bus-kills-20-in-ukraines-zaporizhzhia?traffic_source=rss",
-          "page": "https://inthelooplive.com/story/4k3ljoy9/",
+          "page": "https://inthelooplive.com/story/wn3nkmiu/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -238,6 +238,24 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T17:24:16.000Z",
           "lastSeen": "2026-12-11T21:30:01.237Z"
+        },
+        {
+          "headline": "Donald Trump raised his voice and accused President Volodymyr Zelensky of not wanting to end Russia's war during a tense 50-minute call on Dec.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4hkwr2gh22r",
+          "page": "https://inthelooplive.com/story/syiarokt/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "TASS",
+            "OSINT Live",
+            "Clash Report",
+            "DD Geopolitics"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T21:02:11.000Z",
+          "lastSeen": "2026-12-12T09:13:39.907Z"
         },
         {
           "headline": "Trump Announces Ukraine Ceasefire Over Russia’s Christmas After Putin Call",
@@ -274,24 +292,6 @@
           "place": "Poland",
           "firstSeen": "2026-12-11T09:37:36.000Z",
           "lastSeen": "2026-12-11T20:22:00.000Z"
-        },
-        {
-          "headline": "Trump Raises Voice at Zelensky in Tense Call, Repeats Musk’s Claims – Axios.",
-          "url": "https://www.kyivpost.com/post/92775",
-          "page": "https://inthelooplive.com/story/syiarokt/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "TASS",
-            "OSINT Live",
-            "Clash Report",
-            "DD Geopolitics"
-          ],
-          "outletCount": 5,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T21:02:11.000Z",
-          "lastSeen": "2026-12-12T08:07:05.000Z"
         },
         {
           "headline": "Russia plans to launch at least 200 jet-powered drones daily against Ukraine in 2027, intelligence official says",
@@ -340,7 +340,7 @@
       "posts": 64,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 5,
+      "newStories": 6,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -472,10 +472,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 361,
-      "posts": 593,
+      "posts": 592,
       "confirmed": 51,
       "disputed": 0,
-      "newStories": 16,
+      "newStories": 14,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -564,9 +564,9 @@
             "Al Jazeera",
             "New York Times",
             "Japan Today",
-            "Independent",
             "France 24",
-            "Washington Examiner"
+            "Washington Examiner",
+            "Euronews"
           ],
           "outletCount": 10,
           "place": "Congress",
@@ -639,8 +639,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 129,
-      "posts": 150,
+      "stories": 128,
+      "posts": 149,
       "confirmed": 15,
       "disputed": 0,
       "newStories": 5,
