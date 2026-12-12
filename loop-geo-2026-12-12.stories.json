@@ -1,0 +1,66 @@
+[
+  {
+    "headline": "Trump says Putin agreed to holiday ceasefire in Ukraine",
+    "place": "Ukraine–Russia war",
+    "status": "corroborated",
+    "outlets": 31,
+    "firstSeen": "2026-12-11T17:07:02.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port.",
+    "place": "Yemen and Red Sea",
+    "status": "corroborated",
+    "outlets": 14,
+    "firstSeen": "2026-12-11T12:30:05.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Senior Ukrainian general among four killed in Kyiv car bombing",
+    "place": "Strikes on Ukrainian cities",
+    "status": "corroborated",
+    "outlets": 13,
+    "firstSeen": "2026-12-11T12:40:48.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Supertanker catches fire after striking naval mine in Hormuz: Iran's IRGC.",
+    "place": "Strait of Hormuz",
+    "status": "corroborated",
+    "outlets": 10,
+    "firstSeen": "2026-12-11T12:53:19.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Saudi-led coalition intercepts two Houthi missiles.",
+    "place": "Gaza",
+    "status": "corroborated",
+    "outlets": 9,
+    "firstSeen": "2026-12-11T14:21:01.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "❗️ IRGC brings down three advanced US Red Dragon attack drones over southern Iran.",
+    "place": "War in Iran",
+    "status": "claimed",
+    "outlets": 8,
+    "firstSeen": "2026-12-11T19:24:21.000Z",
+    "telegram": true
+  },
+  {
+    "headline": "New Israeli defense minister brings back administrative detention for violent West Bank settlers.",
+    "place": "West Bank",
+    "status": "corroborated",
+    "outlets": 7,
+    "firstSeen": "2026-12-11T12:36:40.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Russian strike on bus kills 20 in Ukraine’s Zaporizhzhia.",
+    "place": "Front line",
+    "status": "corroborated",
+    "outlets": 6,
+    "firstSeen": "2026-12-11T14:08:37.000Z",
+    "telegram": false
+  }
+]

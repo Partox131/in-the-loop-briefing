@@ -1,0 +1,30 @@
+{
+  "duration": 42.03028893470764,
+  "cues": [
+    {
+      "t": 3.0956108570098877,
+      "headline": "Trump says Putin agreed to a holiday ceasefire in Ukraine",
+      "where": "Ukraine–Russia war",
+      "status": "Confirmed",
+      "sources": 0
+    },
+    {
+      "t": 14.119610786437988,
+      "headline": "Car bombing in Kyiv kills four, including a senior Ukrainian general",
+      "where": "Strikes on Ukrainian cities",
+      "status": "Confirmed",
+      "sources": 0
+    },
+    {
+      "t": 27.705610990524292,
+      "headline": "Saudi-led forces stop two missiles from Yemen's Houthi rebels",
+      "where": "Gaza",
+      "status": "Confirmed",
+      "sources": 0
+    },
+    {
+      "t": 41.31661081314087,
+      "end": true
+    }
+  ]
+}
