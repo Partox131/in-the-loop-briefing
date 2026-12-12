@@ -1,0 +1,812 @@
+{
+  "generatedAt": "2026-12-12T03:41:42.111Z",
+  "site": "https://inthelooplive.com/",
+  "hours": 24,
+  "areas": [
+    {
+      "id": "middle-east",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=middle-east",
+      "label": "Middle East",
+      "stories": 433,
+      "posts": 685,
+      "confirmed": 37,
+      "disputed": 0,
+      "newStories": 38,
+      "busiestPlace": "Gaza",
+      "top": [
+        {
+          "headline": "Iran orders second nationwide shutdown in a week as Houthis threaten Saudi financial district",
+          "url": "https://bsky.app/profile/cbsnews.com/post/3n4gcrqqyny2d",
+          "page": "https://inthelooplive.com/?alert=omok1xxb&topic=red-sea",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CBS News",
+            "Al-Monitor",
+            "Shafaq News",
+            "The New Arab",
+            "The National",
+            "Anadolu Agency"
+          ],
+          "outletCount": 16,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-11T11:48:05.000Z",
+          "lastSeen": "2026-12-11T21:46:31.000Z"
+        },
+        {
+          "headline": "Two tankers hit mines in Hormuz, IRGC said.",
+          "url": "https://tass.com/world/2233731",
+          "page": "https://inthelooplive.com/story/s0ubaazk/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "TASS",
+            "Press TV",
+            "Middle East Monitor",
+            "IRNA",
+            "Shafaq News",
+            "Anadolu Agency"
+          ],
+          "outletCount": 12,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-11T08:30:34.000Z",
+          "lastSeen": "2026-12-11T17:43:15.000Z"
+        },
+        {
+          "headline": "Saudi-led coalition destroys 2 drones, 2 missiles launched by Houthis towards Riyadh.",
+          "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-12-2026",
+          "page": "https://inthelooplive.com/story/m2b6afic/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Khaleej Times",
+            "Arab News",
+            "Middle East Eye",
+            "Gulf News",
+            "Al-Monitor",
+            "Ynet News"
+          ],
+          "outletCount": 8,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-11T03:53:12.000Z",
+          "lastSeen": "2026-12-12T03:28:17.000Z"
+        },
+        {
+          "headline": "New Israeli defense minister brings back administrative detention for violent West Bank settlers.",
+          "url": "https://www.washingtonexaminer.com/news/world/4831524/israel-defense-minister-revives-administrative-detention-violent-west-bank-settlers/",
+          "page": "https://inthelooplive.com/story/ctr30nz6/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Examiner",
+            "Anadolu Agency",
+            "Arab News",
+            "The Cradle",
+            "Naharnet",
+            "WarFront Witness"
+          ],
+          "outletCount": 7,
+          "place": "West Bank",
+          "firstSeen": "2026-12-11T12:36:40.000Z",
+          "lastSeen": "2026-12-11T22:36:50.000Z"
+        },
+        {
+          "headline": "Netanyahu the 'Butcher of Gaza’ defeated: Rezaei.",
+          "url": "https://en.mehrnews.com/news/250044/Netanyahu-the-Butcher-of-Gaza-defeated-Rezaei",
+          "page": "https://inthelooplive.com/story/0nw44d5q/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Mehr News",
+            "Middle East Monitor",
+            "Anadolu Agency",
+            "Press TV",
+            "IRNA",
+            "Abu Ali Express"
+          ],
+          "outletCount": 7,
+          "place": "Gaza",
+          "firstSeen": "2026-12-11T04:01:01.000Z",
+          "lastSeen": "2026-12-11T14:05:01.055Z"
+        },
+        {
+          "headline": "Israeli forces kill 22-year-old Palestinian hours after engagement ceremony.",
+          "url": "https://t.me/presstv/218418",
+          "page": "https://inthelooplive.com/story/tj3xv4wt/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Press TV",
+            "Middle East Monitor",
+            "Quds News Network",
+            "Anadolu Agency",
+            "The Cradle",
+            "WarfareAnalysis"
+          ],
+          "outletCount": 6,
+          "place": "West Bank",
+          "firstSeen": "2026-12-11T09:21:28.000Z",
+          "lastSeen": "2026-12-11T20:57:42.000Z"
+        },
+        {
+          "headline": "Iran bars all ships docking in Israel from crossing Hormuz.",
+          "url": "https://t.me/thecradlemedia/72279",
+          "page": "https://inthelooplive.com/story/u01ie85c/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Cradle",
+            "Anadolu Agency",
+            "Shafaq News",
+            "Al Jazeera",
+            "Press TV"
+          ],
+          "outletCount": 5,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-11T09:25:12.000Z",
+          "lastSeen": "2026-12-11T17:43:52.000Z"
+        },
+        {
+          "headline": "IRGC says it downed US drones in southern Iran",
+          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-it-downed-us-drones-southern-iran",
+          "page": "https://inthelooplive.com/story/bs3arc3d/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Middle East Eye",
+            "Press TV",
+            "TASS",
+            "Mehr News",
+            "WarFront Witness"
+          ],
+          "outletCount": 5,
+          "place": "War in Iran",
+          "firstSeen": "2026-12-11T20:39:42.000Z",
+          "lastSeen": "2026-12-11T23:38:23.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "eastern-europe",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=eastern-europe",
+      "label": "Eastern Europe",
+      "stories": 450,
+      "posts": 734,
+      "confirmed": 59,
+      "disputed": 1,
+      "newStories": 36,
+      "busiestPlace": "Ukraine–Russia war",
+      "top": [
+        {
+          "headline": "Trump says Putin has agreed to holiday ceasefires with Ukraine",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n4g24pfe572z",
+          "page": "https://inthelooplive.com/?alert=dce3su9m&topic=ukraine-war",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "NBC News",
+            "Axios",
+            "Meduza",
+            "CBS News",
+            "Guardian",
+            "CGTN"
+          ],
+          "outletCount": 28,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T17:07:02.000Z",
+          "lastSeen": "2026-12-12T02:56:14.000Z"
+        },
+        {
+          "headline": "Germany Eyes 4–10 Radars in Poland and Romania to Detect Russian Ballistic Missiles for Ukraine",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4fjmjhgws25",
+          "page": "https://inthelooplive.com/story/nxsmqzyk/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Arab News",
+            "Militarnyi",
+            "Meduza",
+            "Financial Times",
+            "OSINT Live"
+          ],
+          "outletCount": 9,
+          "place": "Poland",
+          "firstSeen": "2026-12-11T05:25:34.082Z",
+          "lastSeen": "2026-12-11T20:22:00.000Z"
+        },
+        {
+          "headline": "Russian strike on bus kills 20 in Ukraine’s Zaporizhzhia.",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/11/russian-strike-on-bus-kills-20-in-ukraines-zaporizhzhia?traffic_source=rss",
+          "page": "https://inthelooplive.com/story/4k3ljoy9/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Ukrinform",
+            "Kyiv Post",
+            "Meduza",
+            "OSINT Live",
+            "Clash Report"
+          ],
+          "outletCount": 6,
+          "place": "Front line",
+          "firstSeen": "2026-12-11T14:08:37.000Z",
+          "lastSeen": "2026-12-11T21:15:44.000Z"
+        },
+        {
+          "headline": "Russia plans to deploy at least 200 jet-powered drones daily – Ukrainian intelligence",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n4fikq2sck2q",
+          "page": "https://inthelooplive.com/story/gqym8qha/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrainska Pravda",
+            "Kyiv Post",
+            "Kyiv Independent",
+            "Militarnyi"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T11:56:00.000Z",
+          "lastSeen": "2026-12-11T20:08:59.000Z"
+        },
+        {
+          "headline": "EU approves around €3bn in funding for Ukraine under Ukraine Facility",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n4ffobhkv22e",
+          "page": "https://inthelooplive.com/story/2fd9wiyi/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrainska Pravda",
+            "Kyiv Post",
+            "Ukrinform",
+            "Interfax-Ukraine"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T10:58:54.000Z",
+          "lastSeen": "2026-12-11T13:41:31.795Z"
+        },
+        {
+          "headline": "Fires reported at Russian Baltic Sea port, near chemical plant amid overnight drone attacks",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4enz6upk22x",
+          "page": "https://inthelooplive.com/story/o1l0urns/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Kyiv Post",
+            "Shafaq News",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-11T05:21:35.000Z",
+          "lastSeen": "2026-12-11T08:20:23.651Z"
+        },
+        {
+          "headline": "⚡️ US Embassy moves staff to remote work as Russia continues to attack Kyiv..",
+          "url": "https://t.me/KyivIndependent_official/57550",
+          "page": "https://inthelooplive.com/story/dnpg044m/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Kyiv Post",
+            "Ukrainska Pravda",
+            "WarFront Witness"
+          ],
+          "outletCount": 4,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-11T07:08:00.000Z",
+          "lastSeen": "2026-12-11T10:16:21.000Z"
+        },
+        {
+          "headline": "Ukraine reports first successful use of drone swarm technology in combat",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4fvsyhgt22i",
+          "page": "https://inthelooplive.com/story/9gigwbfi/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Interfax-Ukraine",
+            "Ukrainska Pravda",
+            "ECFR"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T15:33:00.000Z",
+          "lastSeen": "2026-12-11T18:19:35.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "east-asia",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=east-asia",
+      "label": "East Asia",
+      "stories": 61,
+      "posts": 72,
+      "confirmed": 7,
+      "disputed": 0,
+      "newStories": 2,
+      "busiestPlace": "Beijing and US–China",
+      "top": [
+        {
+          "headline": "Original post on pbs.idv.tw",
+          "url": "https://bsky.app/profile/taipei-times.pbs.idv.tw.ap.brid.gy/post/3n4frf4s3f652",
+          "page": "https://inthelooplive.com/story/vrz6iymc/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Taipei Times",
+            "Central News Agency"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-11T07:15:02.000Z",
+          "lastSeen": "2026-12-11T16:03:40.000Z"
+        },
+        {
+          "headline": "Over half of Americans back defense of S.",
+          "url": "https://www.koreatimes.co.kr/foreignaffairs/20261212/over-half-of-americans-back-defense-of-s-korea-in-simultaneous-conflicts-involving-taiwan-survey",
+          "page": "https://inthelooplive.com/story/94hw0r66/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Korea Times",
+            "Yonhap"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-11T20:01:44.000Z",
+          "lastSeen": "2026-12-11T23:22:00.000Z"
+        },
+        {
+          "headline": "Xi Jinping will attend G20 in Miami: Who else will be there — and who won’t.",
+          "url": "https://www.washingtonexaminer.com/news/world/4831134/xi-jinping-attend-g20-miami-who-else-will-be-there/",
+          "page": "https://inthelooplive.com/story/pp03n6h9/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Examiner",
+            "The Hill"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-11T12:50:43.000Z",
+          "lastSeen": "2026-12-11T16:01:47.000Z"
+        },
+        {
+          "headline": "Barrot presses China on EU trade deficit during Beijing visit.",
+          "url": "https://www.euronews.com/2026/12/11/barrot-presses-china-on-eu-trade-deficit-during-beijing-visit",
+          "page": "https://inthelooplive.com/story/0sbn7orp/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Euronews",
+            "South China Morning Post"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-11T07:00:07.000Z",
+          "lastSeen": "2026-12-11T12:36:20.000Z"
+        },
+        {
+          "headline": "PLA Showcases New Hypersonic, Ballistic Missiles at Chinese Air Show.",
+          "url": "https://news.usni.org/2026/12/11/pla-showcases-new-hypersonic-ballistic-missiles-at-chinese-air-show",
+          "page": "https://inthelooplive.com/?alert=3omytlz3&topic=us-china",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "USNI News",
+            "The Diplomat"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-11T13:28:02.749Z",
+          "lastSeen": "2026-12-11T16:45:35.000Z"
+        },
+        {
+          "headline": "OSINTdefender The Chinese Embassy in the United States has announced that Chinese President Xi Jinping will attend the G20 summit in Miami, Florida December 13th-16th.….",
+          "url": "https://t.me/OSINTLive/601610",
+          "page": "https://inthelooplive.com/story/uc9hx4kj/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "OSINT Live",
+            "The Defender Dome"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-11T17:29:12.000Z",
+          "lastSeen": "2026-12-11T17:56:49.000Z"
+        },
+        {
+          "headline": "UK plays down Chinese claim of closer military ties",
+          "url": "https://bsky.app/profile/euronews.com/post/3n4g43gzenl2s",
+          "page": "https://inthelooplive.com/story/yryaqswg/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Euronews"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-11T16:21:05.000Z",
+          "lastSeen": "2026-12-11T19:15:04.000Z"
+        },
+        {
+          "headline": "Trump spoke with China’s Xi Jinping to offer condolences after the beating death of a Chinese citizen in the New York City subway, as Beijing warns of rising anti-Chinese sentimen…",
+          "url": "https://www.wsj.com/world/china/trump-calls-chinas-xi-jinping-as-friction-emerges-ahead-of-meeting-week-e45796f4?mod=rss_socialpoliticsfeed",
+          "page": "https://inthelooplive.com/story/2bk9oko2/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Wall Street Journal"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-11T05:17:00.000Z",
+          "lastSeen": "2026-12-11T09:59:30.504Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "us-politics",
+      "segment": "US politics",
+      "link": "https://inthelooplive.com/?segment=us",
+      "label": "US politics",
+      "stories": 375,
+      "posts": 612,
+      "confirmed": 58,
+      "disputed": 0,
+      "newStories": 77,
+      "busiestPlace": "Congress",
+      "top": [
+        {
+          "headline": "Court rules Pentagon lacks authority to punish senator for video to troops",
+          "url": "https://bsky.app/profile/apnews.com/post/3n4fqnq22qd2z",
+          "page": "https://inthelooplive.com/story/uuzuk27u/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Associated Press",
+            "NBC News",
+            "CNN",
+            "New York Times",
+            "Reuters",
+            "Axios"
+          ],
+          "outletCount": 19,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-11T15:50:39.000Z",
+          "lastSeen": "2026-12-12T00:45:11.000Z"
+        },
+        {
+          "headline": "Trump invites Israel’s Eisenkot to the White House as both sides seek to mend ties.",
+          "url": "https://www.arabnews.com/middle-east/trump-invites-israels-eisenkot-to-the-white-house-as-both-sides-seek-to-mend-ties-3016176",
+          "page": "https://inthelooplive.com/?segment=us&alert=i6yyurmo&topic=white-house",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "Japan Today",
+            "South China Morning Post",
+            "Independent",
+            "Korea Times",
+            "Press TV"
+          ],
+          "outletCount": 12,
+          "place": "White House",
+          "firstSeen": "2026-12-11T03:43:09.000Z",
+          "lastSeen": "2026-12-12T03:31:30.000Z"
+        },
+        {
+          "headline": "US House passes a 5-year farm bill with rare buy-in from both parties",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n4gxqfqkn32z",
+          "page": "https://inthelooplive.com/?segment=us&alert=cn7keayw&topic=bills",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Associated Press",
+            "PBS",
+            "Politico",
+            "Washington Examiner",
+            "New York Times"
+          ],
+          "outletCount": 11,
+          "place": "Bills and votes",
+          "firstSeen": "2026-12-11T15:25:31.000Z",
+          "lastSeen": "2026-12-12T03:30:05.374Z"
+        },
+        {
+          "headline": "Nvidia's Huang announces new safeguards to prevent chip transfers to China",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n4glytsxh32c",
+          "page": "https://inthelooplive.com/?segment=us&alert=wecgias4&topic=congress",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "New York Times",
+            "Japan Today",
+            "Euronews",
+            "Independent",
+            "France 24"
+          ],
+          "outletCount": 10,
+          "place": "Congress",
+          "firstSeen": "2026-12-11T09:42:32.000Z",
+          "lastSeen": "2026-12-12T00:00:03.806Z"
+        },
+        {
+          "headline": "The Supreme Court has agreed to review the Trump administration's maneuvering to install acting federal prosecutors without Senate confirmation in a case that could have wide impl…",
+          "url": "https://bsky.app/profile/cnn.com/post/3n4gvtiulkv2m",
+          "page": "https://inthelooplive.com/story/jb7loxeu/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNN",
+            "Bloomberg",
+            "Associated Press",
+            "New York Times",
+            "Reuters",
+            "USA Today"
+          ],
+          "outletCount": 9,
+          "place": "Supreme Court",
+          "firstSeen": "2026-12-11T21:03:04.000Z",
+          "lastSeen": "2026-12-12T02:56:01.961Z"
+        },
+        {
+          "headline": "Maryland governor declares state of emergency amid cyberattacks on unemployment insurance system",
+          "url": "https://bsky.app/profile/reuters.com/post/3n4gttd5xub27",
+          "page": "https://inthelooplive.com/story/e54zr2pp/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "Bloomberg",
+            "Al Jazeera",
+            "CNA",
+            "Guardian",
+            "Washington Examiner"
+          ],
+          "outletCount": 8,
+          "place": "States",
+          "firstSeen": "2026-12-11T20:34:32.000Z",
+          "lastSeen": "2026-12-12T03:14:14.000Z"
+        },
+        {
+          "headline": "Lisa Cook’s Lawyer Raises New Concerns Over White House Hearing",
+          "url": "https://bsky.app/profile/bloomberg.com/post/3n4gl6m547m2e",
+          "page": "https://inthelooplive.com/?segment=us&alert=9rltok02&topic=fed",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Bloomberg",
+            "Wall Street Journal",
+            "Washington Post",
+            "Reuters",
+            "The Washington Sun",
+            "PBS"
+          ],
+          "outletCount": 7,
+          "place": "The Fed",
+          "firstSeen": "2026-12-11T18:03:00.000Z",
+          "lastSeen": "2026-12-11T23:45:23.000Z"
+        },
+        {
+          "headline": "US Senate Democrats probe Trump's use of $300 million TikTok settlement for arch",
+          "url": "https://bsky.app/profile/reuters.com/post/3n4g2533mxk27",
+          "page": "https://inthelooplive.com/story/d4xz83fa/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "France 24",
+            "CNA",
+            "New York Times",
+            "Jerusalem Post"
+          ],
+          "outletCount": 5,
+          "place": "Congress",
+          "firstSeen": "2026-12-11T13:00:05.000Z",
+          "lastSeen": "2026-12-11T18:40:18.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": [
+        {
+          "headline": "The Supreme Court has agreed to review the Trump administration's maneuvering to install acting federal prosecutors without Senate confirmation in a case that could have wide impl…",
+          "url": "https://bsky.app/profile/cnn.com/post/3n4gvtiulkv2m",
+          "page": "https://inthelooplive.com/story/jb7loxeu/",
+          "outlets": 7,
+          "names": [
+            "CNN",
+            "Bloomberg",
+            "Associated Press"
+          ],
+          "place": "Supreme Court",
+          "firstSeen": "2026-12-11T21:03:04.000Z"
+        },
+        {
+          "headline": "Maryland governor declares state of emergency amid cyberattacks on unemployment insurance system",
+          "url": "https://bsky.app/profile/reuters.com/post/3n4gttd5xub27",
+          "page": "https://inthelooplive.com/story/e54zr2pp/",
+          "outlets": 4,
+          "names": [
+            "Reuters",
+            "Bloomberg",
+            "Guardian"
+          ],
+          "place": "States",
+          "firstSeen": "2026-12-11T20:34:32.000Z"
+        },
+        {
+          "headline": "Senate votes to avert government shutdown, sending bill to Trump’s desk",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n4gtmkcil42d",
+          "page": "https://inthelooplive.com/story/q2n9fxjh/",
+          "outlets": 4,
+          "names": [
+            "Washington Post",
+            "CNN",
+            "Military Times"
+          ],
+          "place": "Government funding",
+          "firstSeen": "2026-12-11T19:30:06.487Z"
+        }
+      ]
+    },
+    {
+      "id": "ca-politics",
+      "segment": "Canadian politics",
+      "link": "https://inthelooplive.com/?segment=ca",
+      "label": "Canadian politics",
+      "stories": 148,
+      "posts": 170,
+      "confirmed": 15,
+      "disputed": 0,
+      "newStories": 26,
+      "busiestPlace": "PM and cabinet",
+      "top": [
+        {
+          "headline": "Saskatchewan Conservative MP Michael Kram says he isn’t seeking re-election.",
+          "url": "https://www.theglobeandmail.com/politics/article-saskatchewan-conservative-mp-michael-kram-re-election/",
+          "page": "https://inthelooplive.com/story/gk88lov7/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Globe and Mail",
+            "Global News",
+            "Western Standard",
+            "iPolitics"
+          ],
+          "outletCount": 4,
+          "place": "Manitoba and Saskatchewan",
+          "firstSeen": "2026-12-11T15:00:38.000Z",
+          "lastSeen": "2026-12-11T18:45:55.000Z"
+        },
+        {
+          "headline": "A ‘step-forward’ or ‘bargain-basement’ price: B.C.’s royalty system gets mixed review.",
+          "url": "https://www.ctvnews.ca/politics/article/oil-and-gas-royalties-in-bc-to-go-up-as-prices-rise-under-new-system/",
+          "page": "https://inthelooplive.com/story/lm57ret5/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CTV News",
+            "Western Standard",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 3,
+          "place": "British Columbia",
+          "firstSeen": "2026-12-11T18:39:40.000Z",
+          "lastSeen": "2026-12-12T00:20:25.000Z"
+        },
+        {
+          "headline": "India’s Modi arrives in Canada with a trade deal in sight 2 years after diplomatic expulsions.",
+          "url": "https://www.arabnews.com/world/indias-modi-arrives-in-canada-with-a-trade-deal-in-sight-2-years-after-diplomatic-expulsions-3016167",
+          "page": "https://inthelooplive.com/story/mqan2n7c/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "Japan Today"
+          ],
+          "outletCount": 2,
+          "place": "Trade agreement review",
+          "firstSeen": "2026-12-11T23:19:47.000Z",
+          "lastSeen": "2026-12-11T23:59:32.000Z"
+        },
+        {
+          "headline": "Criminal networks recruit GTA youths to traffic drugs in Northern Ontario.",
+          "url": "https://torontosun.com/news/local-news/criminal-networks-recruit-gta-youths-traffic-drugs-northern-ontario",
+          "page": "https://inthelooplive.com/story/jd21qdms/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Toronto Sun",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "Ontario",
+          "firstSeen": "2026-12-11T19:31:07.000Z",
+          "lastSeen": "2026-12-11T21:30:44.000Z"
+        },
+        {
+          "headline": "Indian Prime Minister Modi Holds Rally in Toronto, Drawing Thousands.",
+          "url": "https://www.nytimes.com/2026/12/11/world/canada/modi-india-toronto-rally.html",
+          "page": "https://inthelooplive.com/story/sl74qvwk/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "New York Times",
+            "Global News"
+          ],
+          "outletCount": 2,
+          "place": "Trade agreement review",
+          "firstSeen": "2026-12-11T12:36:59.000Z",
+          "lastSeen": "2026-12-12T02:13:21.000Z"
+        },
+        {
+          "headline": "WATCH: Ford government slams Toronto data centre moratorium as self-sabotage.",
+          "url": "https://www.westernstandard.news/watch/watch-ford-government-slams-toronto-data-centre-moratorium-as-self-sabotage/79517",
+          "page": "https://inthelooplive.com/story/gihq6sp0/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Western Standard",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "Ontario",
+          "firstSeen": "2026-12-11T16:15:29.000Z",
+          "lastSeen": "2026-12-11T17:28:24.000Z"
+        },
+        {
+          "headline": "LILLEY: Doug Ford should accept Mike Layton's dare.",
+          "url": "https://torontosun.com/opinion/columnists/doug-ford-accept-mike-layton-dare",
+          "page": "https://inthelooplive.com/?segment=ca&alert=vu2xtqu3&topic=ontario",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Toronto Sun",
+            "Toronto Star"
+          ],
+          "outletCount": 2,
+          "place": "Ontario",
+          "firstSeen": "2026-12-11T10:00:00.000Z",
+          "lastSeen": "2026-12-11T21:39:10.000Z"
+        },
+        {
+          "headline": "WARMINGTON: MP Roman Baber's bill will let houses of worship, schools hire armed guards.",
+          "url": "https://torontosun.com/news/local-news/mp-roman-babers-bill-houses-worship-schools-hire-armed-guards",
+          "page": "https://inthelooplive.com/story/vr52nil1/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Toronto Sun",
+            "Western Standard"
+          ],
+          "outletCount": 2,
+          "place": "House of Commons",
+          "firstSeen": "2026-12-11T14:14:43.000Z",
+          "lastSeen": "2026-12-11T16:04:44.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    }
+  ],
+  "errors": 0
+}
