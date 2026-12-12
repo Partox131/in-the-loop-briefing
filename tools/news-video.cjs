@@ -68,8 +68,9 @@ async function main() {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'news-video-'));
   let server = null;
   try {
-    // STORIES=<file.json>: the stories to tell instead of the live map's (to try the look offline)
-    const { stories, candidates } = process.env.STORIES ? { stories: JSON.parse(fs.readFileSync(process.env.STORIES, 'utf8')), candidates: [] } : await storiesFrom(browser, url);
+    // STORIES_FILE=<file.json>: the stories to tell instead of the live map's (to try the look offline;
+    // not STORIES, which clip.yml already uses for how many stories to tell)
+    const { stories, candidates } = process.env.STORIES_FILE ? { stories: JSON.parse(fs.readFileSync(process.env.STORIES_FILE, 'utf8')), candidates: [] } : await storiesFrom(browser, url);
     fs.writeFileSync(out.replace(/\.mp4$/, '') + '.stories.json', JSON.stringify(candidates, null, 2) + '\n');
     const n = Math.min(5, Math.max(1, Number(new URL(url).searchParams.get('n')) || 3));
     const spec = newsVideoSpec(stories, { n });
