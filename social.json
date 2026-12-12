@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T08:20:29.750Z",
+  "generatedAt": "2026-12-12T08:35:58.344Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,22 +8,22 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 413,
-      "posts": 654,
-      "confirmed": 38,
+      "stories": 414,
+      "posts": 648,
+      "confirmed": 36,
       "disputed": 0,
-      "newStories": 28,
+      "newStories": 27,
       "busiestPlace": "Gaza",
       "top": [
         {
-          "headline": "Iran orders second nationwide shutdown in a week as Houthis threaten Saudi financial district",
-          "url": "https://bsky.app/profile/cbsnews.com/post/3n4gcrqqyny2d",
-          "page": "https://inthelooplive.com/?alert=omok1xxb&topic=red-sea",
+          "headline": "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port.",
+          "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-attacks-riyadh-financial-district-jeddah-port",
+          "page": "https://inthelooplive.com/story/hdmhmwpo/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "CBS News",
             "Al-Monitor",
+            "CBS News",
             "Shafaq News",
             "The New Arab",
             "The National",
@@ -35,23 +35,23 @@
           "lastSeen": "2026-12-11T21:46:31.000Z"
         },
         {
-          "headline": "UK Maritime Trade Agency: Tanker Hit by Fire in Strait of Hormuz, No Casualties",
-          "url": "https://www.ynetnews.com/article/agekm1ah8",
+          "headline": "Two tankers hit mines in Hormuz, IRGC said.",
+          "url": "https://tass.com/world/2233731",
           "page": "https://inthelooplive.com/story/s0ubaazk/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "status": "claimed",
+          "statusWords": "one side's claim",
           "outlets": [
-            "Ynet News",
             "TASS",
             "Press TV",
             "Middle East Monitor",
             "IRNA",
-            "Shafaq News"
+            "Shafaq News",
+            "Anadolu Agency"
           ],
-          "outletCount": 13,
+          "outletCount": 9,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-11T08:30:34.000Z",
-          "lastSeen": "2026-12-11T23:35:04.000Z"
+          "firstSeen": "2026-12-11T09:50:41.000Z",
+          "lastSeen": "2026-12-11T14:22:45.000Z"
         },
         {
           "headline": "New Israeli defense minister brings back administrative detention for violent West Bank settlers.",
@@ -175,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 425,
-      "posts": 672,
+      "stories": 424,
+      "posts": 674,
       "confirmed": 53,
       "disputed": 1,
-      "newStories": 23,
+      "newStories": 22,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -266,8 +266,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Wall Street Journal",
-            "Meduza",
             "CNN",
+            "Meduza",
             "The Hill",
             "Washington Examiner"
           ],
@@ -275,6 +275,24 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T17:24:42.000Z",
           "lastSeen": "2026-12-11T21:03:01.963Z"
+        },
+        {
+          "headline": "Trump Raises Voice at Zelensky in Tense Call, Repeats Musk’s Claims – Axios.",
+          "url": "https://www.kyivpost.com/post/92775",
+          "page": "https://inthelooplive.com/story/syiarokt/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "TASS",
+            "OSINT Live",
+            "Clash Report",
+            "DD Geopolitics"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T21:02:11.000Z",
+          "lastSeen": "2026-12-12T08:07:05.000Z"
         },
         {
           "headline": "Russia plans to launch at least 200 jet-powered drones daily against Ukraine in 2027, intelligence official says",
@@ -309,23 +327,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T10:58:54.000Z",
           "lastSeen": "2026-12-11T13:41:31.795Z"
-        },
-        {
-          "headline": "Ukraine reports first successful use of drone swarm technology in combat",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4fvsyhgt22i",
-          "page": "https://inthelooplive.com/story/9gigwbfi/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Independent",
-            "Interfax-Ukraine",
-            "Ukrainska Pravda",
-            "ECFR"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T15:33:00.000Z",
-          "lastSeen": "2026-12-11T18:19:35.000Z"
         }
       ],
       "breaking": [],
@@ -471,8 +472,8 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 365,
-      "posts": 600,
+      "stories": 364,
+      "posts": 597,
       "confirmed": 52,
       "disputed": 0,
       "newStories": 18,
@@ -513,7 +514,7 @@
           ],
           "outletCount": 11,
           "place": "Bills and votes",
-          "firstSeen": "2026-12-11T15:25:31.000Z",
+          "firstSeen": "2026-12-11T15:55:52.000Z",
           "lastSeen": "2026-12-12T03:30:05.374Z"
         },
         {
@@ -547,7 +548,7 @@
             "Associated Press",
             "New York Times",
             "USA Today",
-            "Reuters"
+            "Japan Times"
           ],
           "outletCount": 11,
           "place": "Supreme Court",
@@ -602,9 +603,9 @@
             "Bloomberg",
             "Wall Street Journal",
             "Washington Post",
-            "Reuters",
             "The Washington Sun",
-            "PBS"
+            "PBS",
+            "New York Times"
           ],
           "outletCount": 7,
           "place": "The Fed",
@@ -619,16 +620,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Washington Post",
-            "CNN",
             "Al Jazeera",
+            "CNN",
             "Anadolu Agency",
-            "TASS",
-            "Military Times"
+            "Military Times",
+            "The Hill"
           ],
-          "outletCount": 7,
+          "outletCount": 6,
           "place": "Government funding",
           "firstSeen": "2026-12-11T19:30:06.487Z",
-          "lastSeen": "2026-12-12T07:47:21.000Z"
+          "lastSeen": "2026-12-12T08:30:04.994Z"
         }
       ],
       "breaking": [],
@@ -640,8 +641,8 @@
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
       "stories": 133,
-      "posts": 156,
-      "confirmed": 16,
+      "posts": 155,
+      "confirmed": 15,
       "disputed": 0,
       "newStories": 6,
       "busiestPlace": "PM and cabinet",
