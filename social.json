@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:03:17.924Z",
+  "generatedAt": "2026-12-12T15:05:10.052Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 366,
-      "posts": 623,
+      "stories": 377,
+      "posts": 639,
       "confirmed": 39,
       "disputed": 0,
-      "newStories": 105,
+      "newStories": 114,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -50,8 +50,8 @@
           ],
           "outletCount": 8,
           "place": "Lebanon",
-          "firstSeen": "2026-12-11T19:23:54.000Z",
-          "lastSeen": "2026-12-12T14:06:20.000Z"
+          "firstSeen": "2026-12-11T20:39:16.000Z",
+          "lastSeen": "2026-12-12T14:55:34.000Z"
         },
         {
           "headline": "❗️ ​ Israel’s new government, led by Prime Minister Gadi Eisenkot, is maintaining the previous administration's policies across both Gaza and Israeli prisons, signaling continuity…",
@@ -130,6 +130,25 @@
           "lastSeen": "2026-12-11T21:46:31.000Z"
         },
         {
+          "headline": "Iraq denies it is seeking to buy Russian S-400 air defences.",
+          "url": "https://www.aljazeera.com/news/2026/12/12/iraq-denies-it-is-seeking-to-buy-russian-s-400-air-defences?traffic_source=rss",
+          "page": "https://inthelooplive.com/story/iz7qfjmp/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "The Cradle",
+            "The National",
+            "Shafaq News",
+            "DD Geopolitics",
+            "Alsaa Live News"
+          ],
+          "outletCount": 6,
+          "place": "Iraq",
+          "firstSeen": "2026-12-11T22:23:59.000Z",
+          "lastSeen": "2026-12-12T14:39:43.000Z"
+        },
+        {
           "headline": "Tanker struck by unidentified projectile in Strait of Hormuz: UK maritime agency.",
           "url": "https://www.aa.com.tr/en/middle-east/tanker-struck-by-unidentified-projectile-in-strait-of-hormuz-uk-maritime-agency/4156437",
           "page": "https://inthelooplive.com/story/cjb141p2/",
@@ -147,24 +166,6 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-12T00:30:58.000Z",
           "lastSeen": "2026-12-12T06:18:24.123Z"
-        },
-        {
-          "headline": "Breaking | Israeli naval forces open fire towards Khan Younis, southern Gaza Strip.",
-          "url": "https://t.me/QudsNen/248114",
-          "page": "https://inthelooplive.com/story/0fjsxqxf/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Quds News Network",
-            "Press TV",
-            "The Cradle",
-            "Middle East Now",
-            "WarfareAnalysis"
-          ],
-          "outletCount": 5,
-          "place": "Gaza",
-          "firstSeen": "2026-12-12T00:28:57.000Z",
-          "lastSeen": "2026-12-12T14:03:38.000Z"
         }
       ],
       "breaking": [],
@@ -175,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 343,
-      "posts": 517,
-      "confirmed": 38,
-      "disputed": 0,
-      "newStories": 83,
+      "stories": 347,
+      "posts": 526,
+      "confirmed": 36,
+      "disputed": 1,
+      "newStories": 86,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -218,6 +219,24 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T21:02:11.000Z",
           "lastSeen": "2026-12-12T09:13:39.907Z"
+        },
+        {
+          "headline": "Kyiv car bomb kills general as Russian strikes kill 25 in Zaporizhzhia.",
+          "url": "https://www.dailysabah.com/world/europe/kyiv-car-bomb-kills-general-as-russian-strikes-kill-25-in-zaporizhzhia",
+          "page": "https://inthelooplive.com/story/s0sqsupe/",
+          "status": "disputed",
+          "statusWords": "disputed",
+          "outlets": [
+            "Daily Sabah",
+            "Japan Today",
+            "Korea Times",
+            "Independent",
+            "Anadolu Agency"
+          ],
+          "outletCount": 5,
+          "place": "Front line",
+          "firstSeen": "2026-12-11T16:29:17.000Z",
+          "lastSeen": "2026-12-12T10:20:00.000Z"
         },
         {
           "headline": "Russian strikes on public transport in Zaporizhzhia: death toll rises to 27, including one child",
@@ -288,23 +307,6 @@
           "lastSeen": "2026-12-12T10:48:13.641Z"
         },
         {
-          "headline": "Kyiv car bomb kills general as Russian strikes kill 25 in Zaporizhzhia.",
-          "url": "https://www.dailysabah.com/world/europe/kyiv-car-bomb-kills-general-as-russian-strikes-kill-25-in-zaporizhzhia",
-          "page": "https://inthelooplive.com/story/s0sqsupe/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Daily Sabah",
-            "Japan Today",
-            "Korea Times",
-            "Independent"
-          ],
-          "outletCount": 4,
-          "place": "Front line",
-          "firstSeen": "2026-12-11T17:40:13.000Z",
-          "lastSeen": "2026-12-12T10:20:00.000Z"
-        },
-        {
           "headline": "The number of people injured in Saturday morning's Russian drone strike on a parking lot in Dnipro has risen to three, including a 47-year-old woman in serious condition.",
           "url": "https://bsky.app/profile/kyivpost.com/post/3n4hz7ptjvc2r",
           "page": "https://inthelooplive.com/story/lxtl9e6v/",
@@ -329,11 +331,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 38,
-      "posts": 47,
+      "stories": 39,
+      "posts": 48,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 7,
+      "newStories": 8,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -635,7 +637,7 @@
       "posts": 133,
       "confirmed": 11,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 15,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
