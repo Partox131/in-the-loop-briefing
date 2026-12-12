@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:22:31.946Z",
+  "generatedAt": "2026-12-12T10:38:04.000Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 422,
+      "stories": 415,
       "posts": 671,
-      "confirmed": 35,
+      "confirmed": 37,
       "disputed": 0,
-      "newStories": 54,
+      "newStories": 57,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -26,8 +26,8 @@
             "Shafaq News",
             "The New Arab",
             "The National",
-            "CBS News",
-            "Anadolu Agency"
+            "Anadolu Agency",
+            "CBS News"
           ],
           "outletCount": 16,
           "place": "Yemen and Red Sea",
@@ -50,27 +50,27 @@
           ],
           "outletCount": 10,
           "place": "Gaza",
-          "firstSeen": "2026-12-11T10:29:14.000Z",
+          "firstSeen": "2026-12-11T14:21:01.000Z",
           "lastSeen": "2026-12-12T08:31:56.000Z"
         },
         {
-          "headline": "Two tankers hit mines in Hormuz, IRGC said.",
-          "url": "https://tass.com/world/2233731",
+          "headline": "▶️ Footage shows a massive explosion and fire aboard a supertanker carrying more than two million barrels of crude oil after it struck a sea mine south of the Strait of Hormuz, ac…",
+          "url": "https://t.me/presstv/218470",
           "page": "https://inthelooplive.com/story/s0ubaazk/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
-            "TASS",
             "Press TV",
+            "Ynet News",
+            "TASS",
             "Middle East Monitor",
             "IRNA",
-            "Shafaq News",
-            "Anadolu Agency"
+            "Shafaq News"
           ],
-          "outletCount": 8,
+          "outletCount": 7,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-11T10:29:30.000Z",
-          "lastSeen": "2026-12-11T14:22:45.000Z"
+          "firstSeen": "2026-12-11T11:09:38.000Z",
+          "lastSeen": "2026-12-12T10:15:14.000Z"
         },
         {
           "headline": "New Israeli defense minister brings back administrative detention for violent West Bank settlers.",
@@ -103,11 +103,11 @@
             "Press TV",
             "TASS",
             "Mehr News",
-            "WarFront Witness"
+            "Anadolu Agency"
           ],
-          "outletCount": 6,
+          "outletCount": 7,
           "place": "War in Iran",
-          "firstSeen": "2026-12-11T20:39:42.000Z",
+          "firstSeen": "2026-12-11T20:02:25.000Z",
           "lastSeen": "2026-12-12T09:54:39.000Z"
         },
         {
@@ -120,9 +120,9 @@
             "Anadolu Agency",
             "Middle East Eye",
             "Press TV",
+            "Jerusalem Post",
             "WarFront Witness",
-            "Geopolitics Watch",
-            "Jerusalem Post"
+            "Geopolitics Watch"
           ],
           "outletCount": 6,
           "place": "Strait of Hormuz",
@@ -174,10 +174,10 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 391,
-      "posts": 633,
-      "confirmed": 49,
-      "disputed": 1,
+      "stories": 388,
+      "posts": 624,
+      "confirmed": 50,
+      "disputed": 0,
       "newStories": 37,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
@@ -333,8 +333,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 51,
-      "posts": 62,
+      "stories": 49,
+      "posts": 61,
       "confirmed": 4,
       "disputed": 0,
       "newStories": 7,
@@ -404,8 +404,8 @@
           "lastSeen": "2026-12-11T17:56:49.000Z"
         },
         {
-          "headline": "UK plays down Chinese claim of closer military ties",
-          "url": "https://bsky.app/profile/euronews.com/post/3n4g43gzenl2s",
+          "headline": "China says it has agreed to expand military ties with UK.",
+          "url": "https://www.euronews.com/2026/12/11/china-says-it-has-agreed-to-expand-military-ties-with-uk",
           "page": "https://inthelooplive.com/story/yryaqswg/",
           "status": "claimed",
           "statusWords": "one side's claim",
@@ -468,8 +468,8 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 353,
-      "posts": 576,
+      "stories": 352,
+      "posts": 573,
       "confirmed": 47,
       "disputed": 0,
       "newStories": 13,
@@ -527,29 +527,10 @@
             "USA Today",
             "Japan Times"
           ],
-          "outletCount": 11,
+          "outletCount": 10,
           "place": "Supreme Court",
           "firstSeen": "2026-12-11T21:03:04.000Z",
           "lastSeen": "2026-12-12T04:04:58.000Z"
-        },
-        {
-          "headline": "Nvidia's Huang announces new safeguards to prevent chip transfers to China",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n4glytsxh32c",
-          "page": "https://inthelooplive.com/?segment=us&alert=wecgias4&topic=congress",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "New York Times",
-            "Japan Today",
-            "France 24",
-            "Wall Street Journal",
-            "Washington Examiner"
-          ],
-          "outletCount": 10,
-          "place": "Congress",
-          "firstSeen": "2026-12-11T10:24:02.000Z",
-          "lastSeen": "2026-12-12T00:00:03.806Z"
         },
         {
           "headline": "Maryland governor declares state of emergency amid cyberattacks on unemployment insurance system",
@@ -571,14 +552,14 @@
           "lastSeen": "2026-12-12T03:14:14.000Z"
         },
         {
-          "headline": "US Senate passes bill to avert government shutdown, sending it to Trump",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n4hiitnzuh2k",
-          "page": "https://inthelooplive.com/?segment=us&alert=gmog9jj3&topic=funding",
+          "headline": "Senate votes to avert government shutdown, sending bill to Trump’s desk",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n4gtmkcil42d",
+          "page": "https://inthelooplive.com/story/q2n9fxjh/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Al Jazeera",
             "Washington Post",
+            "Al Jazeera",
             "CNN",
             "Anadolu Agency",
             "TASS",
@@ -609,22 +590,42 @@
           "lastSeen": "2026-12-11T23:45:23.000Z"
         },
         {
-          "headline": "US Senate Democrats probe Trump's use of $300 million TikTok settlement for arch",
-          "url": "https://bsky.app/profile/reuters.com/post/3n4g2533mxk27",
-          "page": "https://inthelooplive.com/story/d4xz83fa/",
+          "headline": "Senate passes stopgap bill to keep government open, sends to Trump's desk for signature",
+          "url": "https://bsky.app/profile/apnews.com/post/3n4gtch3fkx2z",
+          "page": "https://inthelooplive.com/story/uhs21h4z/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Reuters",
-            "France 24",
-            "CNA",
-            "New York Times",
-            "Jerusalem Post"
+            "Associated Press",
+            "States Newsroom",
+            "Kyiv Post",
+            "South China Morning Post",
+            "Wall Street Journal",
+            "New York Post"
           ],
-          "outletCount": 5,
+          "outletCount": 7,
+          "place": "Government funding",
+          "firstSeen": "2026-12-11T17:34:16.000Z",
+          "lastSeen": "2026-12-12T10:06:00.000Z"
+        },
+        {
+          "headline": "Nvidia's Huang announces new safeguards to prevent chip transfers to China",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n4glytsxh32c",
+          "page": "https://inthelooplive.com/?segment=us&alert=wecgias4&topic=congress",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "New York Times",
+            "Japan Today",
+            "France 24",
+            "Washington Examiner",
+            "Independent"
+          ],
+          "outletCount": 7,
           "place": "Congress",
-          "firstSeen": "2026-12-11T13:00:05.000Z",
-          "lastSeen": "2026-12-11T18:40:18.000Z"
+          "firstSeen": "2026-12-11T12:40:03.000Z",
+          "lastSeen": "2026-12-12T00:00:03.806Z"
         }
       ],
       "breaking": [],
