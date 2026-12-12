@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T06:47:08.395Z",
+  "generatedAt": "2026-12-12T07:02:41.728Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 418,
-      "posts": 662,
+      "stories": 417,
+      "posts": 659,
       "confirmed": 34,
       "disputed": 0,
-      "newStories": 28,
+      "newStories": 29,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -175,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 439,
-      "posts": 698,
-      "confirmed": 55,
+      "stories": 441,
+      "posts": 696,
+      "confirmed": 52,
       "disputed": 1,
-      "newStories": 21,
+      "newStories": 22,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -191,9 +191,9 @@
           "outlets": [
             "Axios",
             "Guardian",
-            "CBS News",
             "Kyiv Post",
             "Japan Times",
+            "CBS News",
             "Japan Today"
           ],
           "outletCount": 12,
@@ -221,6 +221,25 @@
           "lastSeen": "2026-12-11T19:28:27.000Z"
         },
         {
+          "headline": "Russian strike on bus kills 20 in Ukraine’s Zaporizhzhia.",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/11/russian-strike-on-bus-kills-20-in-ukraines-zaporizhzhia?traffic_source=rss",
+          "page": "https://inthelooplive.com/story/4k3ljoy9/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Meduza",
+            "Ukrinform",
+            "Kyiv Post",
+            "OSINT Live",
+            "Clash Report"
+          ],
+          "outletCount": 6,
+          "place": "Front line",
+          "firstSeen": "2026-12-11T14:08:37.000Z",
+          "lastSeen": "2026-12-11T21:15:44.000Z"
+        },
+        {
           "headline": "Germany Eyes 4–10 Radars in Poland and Romania to Detect Russian Ballistic Missiles for Ukraine",
           "url": "https://bsky.app/profile/kyivpost.com/post/3n4fjmjhgws25",
           "page": "https://inthelooplive.com/story/nxsmqzyk/",
@@ -234,47 +253,10 @@
             "Geopolitics Prime",
             "DD Geopolitics"
           ],
-          "outletCount": 7,
-          "place": "Poland",
-          "firstSeen": "2026-12-11T06:52:35.000Z",
-          "lastSeen": "2026-12-11T20:22:00.000Z"
-        },
-        {
-          "headline": "Russian strike on bus kills 20 in Ukraine’s Zaporizhzhia.",
-          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/11/russian-strike-on-bus-kills-20-in-ukraines-zaporizhzhia?traffic_source=rss",
-          "page": "https://inthelooplive.com/story/4k3ljoy9/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Ukrinform",
-            "Kyiv Post",
-            "Meduza",
-            "OSINT Live",
-            "Clash Report"
-          ],
           "outletCount": 6,
-          "place": "Front line",
-          "firstSeen": "2026-12-11T14:08:37.000Z",
-          "lastSeen": "2026-12-11T21:15:44.000Z"
-        },
-        {
-          "headline": "482 Drones, 2 Strategic Targets: Fires Reported at Russian Chemical Plant and Baltic Sea Port",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n4exilfop22o",
-          "page": "https://inthelooplive.com/story/o1l0urns/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "Meduza",
-            "Shafaq News",
-            "TASS",
-            "OSINT Live"
-          ],
-          "outletCount": 5,
-          "place": "Strikes inside Russia",
-          "firstSeen": "2026-12-11T06:50:22.000Z",
-          "lastSeen": "2026-12-11T09:17:01.673Z"
+          "place": "Poland",
+          "firstSeen": "2026-12-11T08:14:01.000Z",
+          "lastSeen": "2026-12-11T20:22:00.000Z"
         },
         {
           "headline": "U.S. President Donald Trump announces holiday ceasefires in Ukraine after a call with Russian President Vladimir Putin — Meduza",
@@ -302,8 +284,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Ukrainska Pravda",
-            "Kyiv Independent",
             "Kyiv Post",
+            "Kyiv Independent",
             "Militarnyi"
           ],
           "outletCount": 4,
@@ -327,6 +309,23 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T10:58:54.000Z",
           "lastSeen": "2026-12-11T13:41:31.795Z"
+        },
+        {
+          "headline": "The US Embassy in Kyiv has moved to remote operations because of the risk of Russian strikes and will resume public services on Monday, Dec.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4eyzjkup22p",
+          "page": "https://inthelooplive.com/story/dnpg044m/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Kyiv Independent",
+            "Ukrainska Pravda",
+            "WarFront Witness"
+          ],
+          "outletCount": 4,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-11T07:08:00.000Z",
+          "lastSeen": "2026-12-11T10:16:21.000Z"
         }
       ],
       "breaking": [],
@@ -338,8 +337,8 @@
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
       "stories": 56,
-      "posts": 67,
-      "confirmed": 6,
+      "posts": 66,
+      "confirmed": 5,
       "disputed": 0,
       "newStories": 2,
       "busiestPlace": "Beijing and US–China",
@@ -388,21 +387,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-11T12:50:43.000Z",
           "lastSeen": "2026-12-11T16:01:47.000Z"
-        },
-        {
-          "headline": "Barrot presses China on EU trade deficit during Beijing visit.",
-          "url": "https://www.euronews.com/2026/12/11/barrot-presses-china-on-eu-trade-deficit-during-beijing-visit",
-          "page": "https://inthelooplive.com/story/0sbn7orp/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Euronews",
-            "South China Morning Post"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-11T07:00:07.000Z",
-          "lastSeen": "2026-12-11T12:36:20.000Z"
         },
         {
           "headline": "PLA Showcases New Hypersonic, Ballistic Missiles at Chinese Air Show.",
@@ -461,6 +445,20 @@
           "place": "Taiwan",
           "firstSeen": "2026-12-11T14:00:00.000Z",
           "lastSeen": "2026-12-11T22:44:10.619Z"
+        },
+        {
+          "headline": "Nepali PM Balen Shah’s Unease with BRI Makes His China Visit Uncertain.",
+          "url": "https://thediplomat.com/2026/12/nepali-pm-balen-shahs-unease-with-bri-makes-his-china-visit-uncertain/",
+          "page": "https://inthelooplive.com/?alert=x1c0hztz&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Diplomat"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-11T11:49:00.000Z",
+          "lastSeen": "2026-12-11T17:25:05.260Z"
         }
       ],
       "breaking": [],
@@ -471,11 +469,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 372,
-      "posts": 609,
-      "confirmed": 56,
+      "stories": 373,
+      "posts": 608,
+      "confirmed": 55,
       "disputed": 0,
-      "newStories": 46,
+      "newStories": 43,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -536,6 +534,25 @@
           "lastSeen": "2026-12-12T03:31:30.000Z"
         },
         {
+          "headline": "Nvidia's Huang announces new safeguards to prevent chip transfers to China",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n4glytsxh32c",
+          "page": "https://inthelooplive.com/?segment=us&alert=wecgias4&topic=congress",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "New York Times",
+            "Japan Today",
+            "Independent",
+            "France 24",
+            "Euronews"
+          ],
+          "outletCount": 10,
+          "place": "Congress",
+          "firstSeen": "2026-12-11T09:42:32.000Z",
+          "lastSeen": "2026-12-12T00:00:03.806Z"
+        },
+        {
           "headline": "The Supreme Court has agreed to review the Trump administration's maneuvering to install acting federal prosecutors without Senate confirmation in a case that could have wide impl…",
           "url": "https://bsky.app/profile/cnn.com/post/3n4gvtiulkv2m",
           "page": "https://inthelooplive.com/story/jb7loxeu/",
@@ -549,29 +566,10 @@
             "USA Today",
             "Reuters"
           ],
-          "outletCount": 11,
+          "outletCount": 10,
           "place": "Supreme Court",
           "firstSeen": "2026-12-11T21:03:04.000Z",
           "lastSeen": "2026-12-12T04:04:58.000Z"
-        },
-        {
-          "headline": "Nvidia's Huang announces new safeguards to prevent chip transfers to China",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n4glytsxh32c",
-          "page": "https://inthelooplive.com/?segment=us&alert=wecgias4&topic=congress",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "New York Times",
-            "Japan Today",
-            "Independent",
-            "Euronews",
-            "France 24"
-          ],
-          "outletCount": 10,
-          "place": "Congress",
-          "firstSeen": "2026-12-11T09:42:32.000Z",
-          "lastSeen": "2026-12-12T00:00:03.806Z"
         },
         {
           "headline": "Maryland governor declares state of emergency amid cyberattacks on unemployment insurance system",
@@ -653,11 +651,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 140,
-      "posts": 163,
+      "stories": 136,
+      "posts": 159,
       "confirmed": 16,
       "disputed": 0,
-      "newStories": 6,
+      "newStories": 5,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
