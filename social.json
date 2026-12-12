@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:40:39.009Z",
+  "generatedAt": "2026-12-12T11:56:20.140Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 408,
-      "posts": 660,
-      "confirmed": 37,
+      "stories": 406,
+      "posts": 658,
+      "confirmed": 39,
       "disputed": 0,
-      "newStories": 70,
+      "newStories": 74,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -27,11 +27,11 @@
             "The New Arab",
             "The National",
             "Anadolu Agency",
-            "The Cradle"
+            "Press TV"
           ],
           "outletCount": 15,
           "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T11:48:05.000Z",
+          "firstSeen": "2026-12-11T12:30:05.000Z",
           "lastSeen": "2026-12-11T21:46:31.000Z"
         },
         {
@@ -92,25 +92,6 @@
           "lastSeen": "2026-12-11T22:36:50.000Z"
         },
         {
-          "headline": "Gaza baby delivered after Israeli strike kills pregnant mother and father.",
-          "url": "https://t.me/presstv/218474",
-          "page": "https://inthelooplive.com/story/0fjsxqxf/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Press TV",
-            "Quds News Network",
-            "The Cradle",
-            "Middle East Eye",
-            "Middle East Now",
-            "WarfareAnalysis"
-          ],
-          "outletCount": 6,
-          "place": "Gaza",
-          "firstSeen": "2026-12-12T00:28:57.000Z",
-          "lastSeen": "2026-12-12T11:00:00.000Z"
-        },
-        {
           "headline": "Tanker struck by unidentified projectile in Strait of Hormuz: UK maritime agency.",
           "url": "https://www.aa.com.tr/en/middle-east/tanker-struck-by-unidentified-projectile-in-strait-of-hormuz-uk-maritime-agency/4156437",
           "page": "https://inthelooplive.com/story/cjb141p2/",
@@ -128,6 +109,24 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-12T00:30:58.000Z",
           "lastSeen": "2026-12-12T06:18:24.123Z"
+        },
+        {
+          "headline": "Gaza baby delivered after Israeli strike kills pregnant mother and father.",
+          "url": "https://t.me/presstv/218474",
+          "page": "https://inthelooplive.com/story/0fjsxqxf/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Press TV",
+            "Quds News Network",
+            "The Cradle",
+            "Middle East Now",
+            "WarfareAnalysis"
+          ],
+          "outletCount": 5,
+          "place": "Gaza",
+          "firstSeen": "2026-12-12T00:28:57.000Z",
+          "lastSeen": "2026-12-12T11:00:00.000Z"
         },
         {
           "headline": "Supertanker catches fire after striking naval mine in Hormuz: Iran's IRGC.",
@@ -174,11 +173,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 372,
-      "posts": 600,
-      "confirmed": 48,
-      "disputed": 1,
-      "newStories": 46,
+      "stories": 361,
+      "posts": 584,
+      "confirmed": 49,
+      "disputed": 0,
+      "newStories": 47,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -257,23 +256,6 @@
           "lastSeen": "2026-12-12T09:13:39.907Z"
         },
         {
-          "headline": "Russian attack on public minibus in Zaporizhzhia kills 20, injures 11",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4fnweweqc2i",
-          "page": "https://inthelooplive.com/story/06tk8aaa/",
-          "status": "disputed",
-          "statusWords": "disputed",
-          "outlets": [
-            "Kyiv Independent",
-            "Anadolu Agency",
-            "Kyiv Post",
-            "Ukrinform"
-          ],
-          "outletCount": 4,
-          "place": "Front line",
-          "firstSeen": "2026-12-11T12:12:00.000Z",
-          "lastSeen": "2026-12-11T16:29:17.000Z"
-        },
-        {
           "headline": "A retired serviceman with ties to Russia is suspected of organizing Friday's deadly car bombing in central Kyiv and fled via Poland to Belarus, Volodymyr Zelensky said on Dec.",
           "url": "https://bsky.app/profile/kyivpost.com/post/3n4hdicdmtk2r",
           "page": "https://inthelooplive.com/story/lg9k7cm1/",
@@ -304,7 +286,7 @@
           ],
           "outletCount": 4,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T11:56:00.000Z",
+          "firstSeen": "2026-12-11T13:25:49.258Z",
           "lastSeen": "2026-12-11T20:08:59.000Z"
         },
         {
@@ -323,6 +305,23 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T19:17:29.000Z",
           "lastSeen": "2026-12-12T11:21:48.996Z"
+        },
+        {
+          "headline": "Kushner: No Final Commitments on Ukraine’s Postwar Security After Brussels Talks.",
+          "url": "https://www.kyivpost.com/post/92742",
+          "page": "https://inthelooplive.com/story/snxdt9yf/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Ukrinform",
+            "TASS",
+            "Anadolu Agency"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T14:50:03.000Z",
+          "lastSeen": "2026-12-11T17:32:50.760Z"
         }
       ],
       "breaking": [],
@@ -333,8 +332,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 50,
-      "posts": 62,
+      "stories": 49,
+      "posts": 60,
       "confirmed": 4,
       "disputed": 0,
       "newStories": 9,
@@ -446,9 +445,9 @@
           "lastSeen": "2026-12-11T22:44:10.619Z"
         },
         {
-          "headline": "Nepali PM Balen Shah’s Unease with BRI Makes His China Visit Uncertain.",
-          "url": "https://thediplomat.com/2026/12/nepali-pm-balen-shahs-unease-with-bri-makes-his-china-visit-uncertain/",
-          "page": "https://inthelooplive.com/?alert=x1c0hztz&topic=us-china",
+          "headline": "Downstream and Depleted: How China is Siphoning the Kazakh Steppe",
+          "url": "https://bsky.app/profile/thediplomat.com/post/3n4fzxbabmn23",
+          "page": "https://inthelooplive.com/?alert=2vzsfqgd&topic=us-china",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
@@ -456,8 +455,8 @@
           ],
           "outletCount": 1,
           "place": "Beijing and US–China",
-          "firstSeen": "2026-12-11T11:49:00.000Z",
-          "lastSeen": "2026-12-11T17:25:05.260Z"
+          "firstSeen": "2026-12-11T18:37:03.126Z",
+          "lastSeen": "2026-12-12T06:40:02.897Z"
         }
       ],
       "breaking": [],
@@ -468,11 +467,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 340,
+      "stories": 341,
       "posts": 558,
-      "confirmed": 46,
+      "confirmed": 47,
       "disputed": 0,
-      "newStories": 18,
+      "newStories": 20,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -571,25 +570,6 @@
           "lastSeen": "2026-12-11T23:45:23.000Z"
         },
         {
-          "headline": "Senate passes stopgap bill to keep government open, sends to Trump's desk for signature",
-          "url": "https://bsky.app/profile/apnews.com/post/3n4gtch3fkx2z",
-          "page": "https://inthelooplive.com/story/uhs21h4z/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Associated Press",
-            "States Newsroom",
-            "Kyiv Post",
-            "South China Morning Post",
-            "Wall Street Journal",
-            "New York Post"
-          ],
-          "outletCount": 7,
-          "place": "Government funding",
-          "firstSeen": "2026-12-11T17:34:16.000Z",
-          "lastSeen": "2026-12-12T10:06:00.000Z"
-        },
-        {
           "headline": "Anti-white racism, rape allegation, residency questions cloud final two midterm races to decide House split.",
           "url": "https://www.foxnews.com/politics/anti-white-racism-rape-allegation-residency-questions-cloud-final-two-midterm-races-decide-house-split",
           "page": "https://inthelooplive.com/story/ntzz7od9/",
@@ -626,6 +606,25 @@
           "place": "Congress",
           "firstSeen": "2026-12-11T12:40:03.000Z",
           "lastSeen": "2026-12-12T00:00:03.806Z"
+        },
+        {
+          "headline": "Senate votes to avert government shutdown, sending bill to Trump’s desk",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n4gtmkcil42d",
+          "page": "https://inthelooplive.com/story/q2n9fxjh/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "Al Jazeera",
+            "CNN",
+            "Anadolu Agency",
+            "Military Times",
+            "The Hill"
+          ],
+          "outletCount": 6,
+          "place": "Government funding",
+          "firstSeen": "2026-12-11T19:30:06.487Z",
+          "lastSeen": "2026-12-12T08:30:04.994Z"
         }
       ],
       "breaking": [],
@@ -650,11 +649,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 127,
+      "stories": 128,
       "posts": 151,
       "confirmed": 14,
       "disputed": 0,
-      "newStories": 10,
+      "newStories": 11,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
