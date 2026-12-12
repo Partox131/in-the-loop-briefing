@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:38:04.000Z",
+  "generatedAt": "2026-12-12T10:53:47.911Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,9 +8,9 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 415,
-      "posts": 671,
-      "confirmed": 37,
+      "stories": 411,
+      "posts": 676,
+      "confirmed": 39,
       "disputed": 0,
       "newStories": 57,
       "busiestPlace": "Gaza",
@@ -27,7 +27,7 @@
             "The New Arab",
             "The National",
             "Anadolu Agency",
-            "CBS News"
+            "The Cradle"
           ],
           "outletCount": 16,
           "place": "Yemen and Red Sea",
@@ -52,6 +52,25 @@
           "place": "Gaza",
           "firstSeen": "2026-12-11T14:21:01.000Z",
           "lastSeen": "2026-12-12T08:31:56.000Z"
+        },
+        {
+          "headline": "❗️ IRGC brings down three advanced US Red Dragon attack drones over southern Iran.",
+          "url": "https://t.me/thecradlemedia/72292",
+          "page": "https://inthelooplive.com/story/bs3arc3d/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "The Cradle",
+            "IRNA",
+            "Middle East Eye",
+            "Press TV",
+            "TASS",
+            "Mehr News"
+          ],
+          "outletCount": 8,
+          "place": "War in Iran",
+          "firstSeen": "2026-12-11T20:02:25.000Z",
+          "lastSeen": "2026-12-12T10:24:01.000Z"
         },
         {
           "headline": "▶️ Footage shows a massive explosion and fire aboard a supertanker carrying more than two million barrels of crude oil after it struck a sea mine south of the Strait of Hormuz, ac…",
@@ -92,23 +111,23 @@
           "lastSeen": "2026-12-11T22:36:50.000Z"
         },
         {
-          "headline": "📄 IRGC intercepts, brings down three US Red Dragon attack drones in southern Iran.",
-          "url": "https://t.me/Irna_en/43159",
-          "page": "https://inthelooplive.com/story/bs3arc3d/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
+          "headline": "A Palestinian couple, including a pregnant woman, were killed in an Israeli airstrike targeting tents sheltering displaced families in Al-Mawasi, west of Khan Younis, in southern …",
+          "url": "https://t.me/QudsNen/248098",
+          "page": "https://inthelooplive.com/story/0fjsxqxf/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
-            "IRNA",
+            "Quds News Network",
+            "The Cradle",
             "Middle East Eye",
             "Press TV",
-            "TASS",
-            "Mehr News",
-            "Anadolu Agency"
+            "Middle East Now",
+            "WarfareAnalysis"
           ],
-          "outletCount": 7,
-          "place": "War in Iran",
-          "firstSeen": "2026-12-11T20:02:25.000Z",
-          "lastSeen": "2026-12-12T09:54:39.000Z"
+          "outletCount": 6,
+          "place": "Gaza",
+          "firstSeen": "2026-12-12T00:28:57.000Z",
+          "lastSeen": "2026-12-12T10:28:51.000Z"
         },
         {
           "headline": "Tanker struck by unidentified projectile in Strait of Hormuz: UK maritime agency.",
@@ -146,24 +165,6 @@
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-11T12:23:48.000Z",
           "lastSeen": "2026-12-12T10:05:54.030Z"
-        },
-        {
-          "headline": "Israeli forces kill 22-year-old Palestinian hours after engagement ceremony.",
-          "url": "https://t.me/presstv/218418",
-          "page": "https://inthelooplive.com/story/tj3xv4wt/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Press TV",
-            "Middle East Monitor",
-            "Anadolu Agency",
-            "The Cradle",
-            "Quds News Network"
-          ],
-          "outletCount": 5,
-          "place": "West Bank",
-          "firstSeen": "2026-12-11T11:08:13.000Z",
-          "lastSeen": "2026-12-11T20:57:42.000Z"
         }
       ],
       "breaking": [],
@@ -174,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 388,
-      "posts": 624,
-      "confirmed": 50,
+      "stories": 381,
+      "posts": 616,
+      "confirmed": 51,
       "disputed": 0,
-      "newStories": 37,
+      "newStories": 38,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -257,6 +258,23 @@
           "lastSeen": "2026-12-12T09:13:39.907Z"
         },
         {
+          "headline": "A retired serviceman with ties to Russia is suspected of organizing Friday's deadly car bombing in central Kyiv and fled via Poland to Belarus, Volodymyr Zelensky said on Dec.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4hdicdmtk2r",
+          "page": "https://inthelooplive.com/story/lg9k7cm1/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "POLITICO Europe",
+            "Interfax-Ukraine",
+            "Euromaidan Press"
+          ],
+          "outletCount": 4,
+          "place": "Poland",
+          "firstSeen": "2026-12-11T13:01:37.594Z",
+          "lastSeen": "2026-12-12T07:00:18.525Z"
+        },
+        {
           "headline": "Russia plans to deploy at least 200 jet-powered drones daily – Ukrainian intelligence",
           "url": "https://bsky.app/profile/pravda.ua/post/3n4fikq2sck2q",
           "page": "https://inthelooplive.com/story/gqym8qha/",
@@ -306,23 +324,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T14:50:03.000Z",
           "lastSeen": "2026-12-11T17:32:50.760Z"
-        },
-        {
-          "headline": "Volodymyr Zelensky thanked EU member states on Dec.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n4fwhezpak23",
-          "page": "https://inthelooplive.com/?alert=rweor4nx&topic=ukraine-war",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "Interfax-Ukraine",
-            "Ukrainska Pravda",
-            "POLITICO Europe"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T16:17:30.000Z",
-          "lastSeen": "2026-12-11T18:39:55.000Z"
         }
       ],
       "breaking": [],
@@ -333,11 +334,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 49,
-      "posts": 61,
+      "stories": 50,
+      "posts": 62,
       "confirmed": 4,
       "disputed": 0,
-      "newStories": 7,
+      "newStories": 9,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -350,12 +351,11 @@
             "Hong Kong Free Press",
             "Washington Examiner",
             "The Hill",
-            "CNA",
             "Bloomberg"
           ],
-          "outletCount": 5,
+          "outletCount": 4,
           "place": "Beijing and US–China",
-          "firstSeen": "2026-12-11T10:40:44.000Z",
+          "firstSeen": "2026-12-11T12:30:14.000Z",
           "lastSeen": "2026-12-12T07:25:49.000Z"
         },
         {
@@ -404,6 +404,21 @@
           "lastSeen": "2026-12-11T17:56:49.000Z"
         },
         {
+          "headline": "WarMonitor RT @McFaul: If China had the world's most advanced chips, do you really think Beijing would allow Chinese companies to sell them to us?.",
+          "url": "https://t.me/OSINTLive/601799",
+          "page": "https://inthelooplive.com/?alert=v7dy27uk&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "OSINT Live",
+            "Nikkei"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-12T07:06:34.000Z",
+          "lastSeen": "2026-12-12T10:42:22.495Z"
+        },
+        {
           "headline": "China says it has agreed to expand military ties with UK.",
           "url": "https://www.euronews.com/2026/12/11/china-says-it-has-agreed-to-expand-military-ties-with-uk",
           "page": "https://inthelooplive.com/story/yryaqswg/",
@@ -444,20 +459,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-11T11:49:00.000Z",
           "lastSeen": "2026-12-11T17:25:05.260Z"
-        },
-        {
-          "headline": "Downstream and Depleted: How China is Siphoning the Kazakh Steppe",
-          "url": "https://bsky.app/profile/thediplomat.com/post/3n4fzxbabmn23",
-          "page": "https://inthelooplive.com/?alert=2vzsfqgd&topic=us-china",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The Diplomat"
-          ],
-          "outletCount": 1,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-11T18:37:03.126Z",
-          "lastSeen": "2026-12-12T06:40:02.897Z"
         }
       ],
       "breaking": [],
@@ -468,11 +469,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 352,
-      "posts": 573,
+      "stories": 349,
+      "posts": 572,
       "confirmed": 47,
       "disputed": 0,
-      "newStories": 13,
+      "newStories": 11,
       "busiestPlace": "Congress",
       "top": [
         {
