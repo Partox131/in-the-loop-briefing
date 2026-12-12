@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T13:14:21.475Z",
+  "generatedAt": "2026-12-12T13:29:54.840Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 398,
-      "posts": 640,
+      "stories": 402,
+      "posts": 643,
       "confirmed": 39,
       "disputed": 0,
-      "newStories": 93,
+      "newStories": 96,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -92,25 +92,6 @@
           "lastSeen": "2026-12-12T10:24:01.000Z"
         },
         {
-          "headline": "New Israeli defense minister brings back administrative detention for violent West Bank settlers.",
-          "url": "https://www.washingtonexaminer.com/news/world/4831524/israel-defense-minister-revives-administrative-detention-violent-west-bank-settlers/",
-          "page": "https://inthelooplive.com/story/ctr30nz6/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Washington Examiner",
-            "Anadolu Agency",
-            "Arab News",
-            "The Cradle",
-            "Naharnet",
-            "Jerusalem Post"
-          ],
-          "outletCount": 7,
-          "place": "West Bank",
-          "firstSeen": "2026-12-11T13:16:49.000Z",
-          "lastSeen": "2026-12-11T22:36:50.000Z"
-        },
-        {
           "headline": "Supertanker burns in southern Hormuz after hitting sea mine.",
           "url": "https://en.mehrnews.com/news/250062/Supertanker-burns-in-southern-Hormuz-after-hitting-sea-mine",
           "page": "https://inthelooplive.com/story/s0ubaazk/",
@@ -128,6 +109,25 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-12T10:15:14.000Z",
           "lastSeen": "2026-12-12T12:42:07.000Z"
+        },
+        {
+          "headline": "Israeli defence minister restores detention without trial for West Bank settlers",
+          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-defence-minister-restores-detention-without-trial-west-bank",
+          "page": "https://inthelooplive.com/story/0avbbydt/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Middle East Eye",
+            "Washington Examiner",
+            "Arab News",
+            "New York Post",
+            "The Cradle",
+            "Jerusalem Post"
+          ],
+          "outletCount": 6,
+          "place": "West Bank",
+          "firstSeen": "2026-12-11T13:57:58.000Z",
+          "lastSeen": "2026-12-11T23:02:12.000Z"
         },
         {
           "headline": "14-year-old Hala Abu Musa recounts the terrifying moments when Israeli forces bombed her family’s metal-roofed home in Al-Mawasi, Khan Younis, in the southern Gaza Strip, killing …",
@@ -174,11 +174,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 359,
-      "posts": 556,
+      "stories": 351,
+      "posts": 548,
       "confirmed": 42,
       "disputed": 0,
-      "newStories": 59,
+      "newStories": 62,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -236,23 +236,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T21:02:11.000Z",
           "lastSeen": "2026-12-12T09:13:39.907Z"
-        },
-        {
-          "headline": "Russia plans to deploy at least 200 jet-powered drones daily – Ukrainian intelligence",
-          "url": "https://bsky.app/profile/pravda.ua/post/3n4fikq2sck2q",
-          "page": "https://inthelooplive.com/story/gqym8qha/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Ukrainska Pravda",
-            "Militarnyi",
-            "Kyiv Post",
-            "Kyiv Independent"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T13:25:49.258Z",
-          "lastSeen": "2026-12-11T20:08:59.000Z"
         },
         {
           "headline": "Ukraine reports first successful use of drone swarm technology in combat",
@@ -321,6 +304,23 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T16:46:11.255Z",
           "lastSeen": "2026-12-12T12:57:16.000Z"
+        },
+        {
+          "headline": "Ukraine war briefing: Putin agrees to holiday ceasefire and prisoner swap in ‘constructive’ Trump call.",
+          "url": "https://www.theguardian.com/world/2026/dec/12/ukraine-war-briefing-putin-agrees-to-holiday-ceasefire-and-prisoner-swap-in-constructive-trump-call",
+          "page": "https://inthelooplive.com/story/7vx3p9mn/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Guardian",
+            "CNA",
+            "Anadolu Agency",
+            "CBS News"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T17:24:16.000Z",
+          "lastSeen": "2026-12-12T02:56:14.000Z"
         }
       ],
       "breaking": [],
@@ -333,7 +333,7 @@
       "label": "East Asia",
       "stories": 42,
       "posts": 53,
-      "confirmed": 3,
+      "confirmed": 2,
       "disputed": 0,
       "newStories": 9,
       "busiestPlace": "Beijing and US–China",
@@ -387,19 +387,18 @@
           "lastSeen": "2026-12-12T10:42:22.495Z"
         },
         {
-          "headline": "PLA Showcases New Hypersonic, Ballistic Missiles at Chinese Air Show.",
-          "url": "https://news.usni.org/2026/12/11/pla-showcases-new-hypersonic-ballistic-missiles-at-chinese-air-show",
-          "page": "https://inthelooplive.com/?alert=3omytlz3&topic=us-china",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "headline": "Would Japan Fight in a Taiwan Strait War?",
+          "url": "https://bsky.app/profile/thediplomat.com/post/3n4hz5lc4ek23",
+          "page": "https://inthelooplive.com/?alert=3j4u97fb&topic=taiwan",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "USNI News",
             "The Diplomat"
           ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-11T13:28:02.749Z",
-          "lastSeen": "2026-12-11T16:45:35.000Z"
+          "outletCount": 1,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-11T14:30:59.456Z",
+          "lastSeen": "2026-12-12T13:28:00.820Z"
         },
         {
           "headline": "China says it has agreed to expand military ties with UK.",
@@ -444,18 +443,18 @@
           "lastSeen": "2026-12-12T06:40:02.897Z"
         },
         {
-          "headline": "Would Japan Fight in a Taiwan Strait War?",
-          "url": "https://bsky.app/profile/thediplomat.com/post/3n4hpjzcisy23",
-          "page": "https://inthelooplive.com/?alert=7hvxpy1r&topic=taiwan",
+          "headline": "'Stop being obsessed with US-China,' says former Google China boss ➡️",
+          "url": "https://bsky.app/profile/euronews.com/post/3n4hkafvxek2s",
+          "page": "https://inthelooplive.com/?alert=roawoc2a&topic=us-china",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "The Diplomat"
+            "Euronews"
           ],
           "outletCount": 1,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-11T14:30:59.456Z",
-          "lastSeen": "2026-12-12T10:36:00.749Z"
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-12T09:01:04.000Z",
+          "lastSeen": "2026-12-12T09:01:04.000Z"
         }
       ],
       "breaking": [],
@@ -466,11 +465,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 321,
-      "posts": 531,
-      "confirmed": 46,
+      "stories": 320,
+      "posts": 528,
+      "confirmed": 45,
       "disputed": 0,
-      "newStories": 29,
+      "newStories": 30,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -482,8 +481,8 @@
           "outlets": [
             "Associated Press",
             "CNN",
-            "NBC News",
             "New York Times",
+            "NBC News",
             "States Newsroom",
             "Axios"
           ],
@@ -588,6 +587,25 @@
           "lastSeen": "2026-12-11T23:45:23.000Z"
         },
         {
+          "headline": "Donald Trump invites Israel's new PM Gadi Eisenkot to White House.",
+          "url": "https://gulfnews.com/world/americas/donald-trump-invites-israels-new-pm-gadi-eisenkot-to-white-house-1.500781359",
+          "page": "https://inthelooplive.com/story/uldgzsrl/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Gulf News",
+            "Arab News",
+            "Japan Today",
+            "South China Morning Post",
+            "Independent",
+            "Korea Times"
+          ],
+          "outletCount": 7,
+          "place": "White House",
+          "firstSeen": "2026-12-11T16:07:23.000Z",
+          "lastSeen": "2026-12-12T12:18:23.000Z"
+        },
+        {
           "headline": "Anti-white racism, rape allegation, residency questions cloud final two midterm races to decide House split.",
           "url": "https://www.foxnews.com/politics/anti-white-racism-rape-allegation-residency-questions-cloud-final-two-midterm-races-decide-house-split",
           "page": "https://inthelooplive.com/story/ntzz7od9/",
@@ -605,25 +623,6 @@
           "place": "Midterm results",
           "firstSeen": "2026-12-11T14:37:24.212Z",
           "lastSeen": "2026-12-12T11:00:09.000Z"
-        },
-        {
-          "headline": "Senate votes to avert government shutdown, sending bill to Trump’s desk",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n4gtmkcil42d",
-          "page": "https://inthelooplive.com/story/q2n9fxjh/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Washington Post",
-            "Al Jazeera",
-            "CNN",
-            "Anadolu Agency",
-            "Military Times",
-            "The Hill"
-          ],
-          "outletCount": 6,
-          "place": "Government funding",
-          "firstSeen": "2026-12-11T19:30:06.487Z",
-          "lastSeen": "2026-12-12T08:30:04.994Z"
         }
       ],
       "breaking": [],
@@ -634,8 +633,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 126,
-      "posts": 148,
+      "stories": 122,
+      "posts": 144,
       "confirmed": 13,
       "disputed": 0,
       "newStories": 8,
