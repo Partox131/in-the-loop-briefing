@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T09:20:19.555Z",
+  "generatedAt": "2026-12-12T09:36:02.004Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 413,
-      "posts": 651,
+      "stories": 410,
+      "posts": 650,
       "confirmed": 35,
       "disputed": 0,
-      "newStories": 32,
+      "newStories": 36,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -92,25 +92,6 @@
           "lastSeen": "2026-12-11T22:36:50.000Z"
         },
         {
-          "headline": "Israeli forces kill 22-year-old Palestinian hours after engagement ceremony.",
-          "url": "https://t.me/presstv/218418",
-          "page": "https://inthelooplive.com/story/tj3xv4wt/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Press TV",
-            "Middle East Monitor",
-            "Quds News Network",
-            "Anadolu Agency",
-            "The Cradle",
-            "WarfareAnalysis"
-          ],
-          "outletCount": 6,
-          "place": "West Bank",
-          "firstSeen": "2026-12-11T09:21:28.000Z",
-          "lastSeen": "2026-12-11T20:57:42.000Z"
-        },
-        {
           "headline": "IRGC says it downed US drones in southern Iran",
           "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-it-downed-us-drones-southern-iran",
           "page": "https://inthelooplive.com/story/bs3arc3d/",
@@ -149,22 +130,40 @@
           "lastSeen": "2026-12-12T06:18:24.123Z"
         },
         {
-          "headline": "Iran bars all ships docking in Israel from crossing Hormuz.",
-          "url": "https://t.me/thecradlemedia/72279",
-          "page": "https://inthelooplive.com/story/u01ie85c/",
+          "headline": "Israeli forces kill 22-year-old Palestinian hours after engagement ceremony.",
+          "url": "https://t.me/presstv/218418",
+          "page": "https://inthelooplive.com/story/tj3xv4wt/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "The Cradle",
+            "Press TV",
+            "Middle East Monitor",
             "Anadolu Agency",
-            "Shafaq News",
-            "Al Jazeera",
-            "Press TV"
+            "The Cradle",
+            "Quds News Network"
           ],
           "outletCount": 5,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-11T09:25:12.000Z",
-          "lastSeen": "2026-12-11T17:43:52.000Z"
+          "place": "West Bank",
+          "firstSeen": "2026-12-11T11:08:13.000Z",
+          "lastSeen": "2026-12-11T20:57:42.000Z"
+        },
+        {
+          "headline": "❗️ Newborn wounded inside mother's womb survives Israeli strike that killed both parents in Gaza.",
+          "url": "https://t.me/thecradlemedia/72286",
+          "page": "https://inthelooplive.com/story/0fjsxqxf/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Cradle",
+            "Middle East Eye",
+            "Press TV",
+            "Middle East Now",
+            "WarfareAnalysis"
+          ],
+          "outletCount": 5,
+          "place": "Gaza",
+          "firstSeen": "2026-12-12T00:28:57.000Z",
+          "lastSeen": "2026-12-12T09:18:10.000Z"
         }
       ],
       "breaking": [],
@@ -175,11 +174,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 412,
-      "posts": 662,
-      "confirmed": 52,
+      "stories": 411,
+      "posts": 657,
+      "confirmed": 51,
       "disputed": 1,
-      "newStories": 27,
+      "newStories": 31,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -204,7 +203,7 @@
         {
           "headline": "Russian strike on bus kills 20 in Ukraine’s Zaporizhzhia.",
           "url": "https://www.aljazeera.com/video/newsfeed/2026/12/11/russian-strike-on-bus-kills-20-in-ukraines-zaporizhzhia?traffic_source=rss",
-          "page": "https://inthelooplive.com/story/wn3nkmiu/",
+          "page": "https://inthelooplive.com/story/4k3ljoy9/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -294,14 +293,14 @@
           "lastSeen": "2026-12-11T20:22:00.000Z"
         },
         {
-          "headline": "Russia plans to launch at least 200 jet-powered drones daily against Ukraine in 2027, intelligence official says",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4frw5pyes2i",
+          "headline": "Russia plans to deploy at least 200 jet-powered drones daily – Ukrainian intelligence",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n4fikq2sck2q",
           "page": "https://inthelooplive.com/story/gqym8qha/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Kyiv Independent",
             "Ukrainska Pravda",
+            "Kyiv Independent",
             "Kyiv Post",
             "Militarnyi"
           ],
@@ -336,11 +335,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 53,
+      "stories": 54,
       "posts": 64,
-      "confirmed": 5,
+      "confirmed": 4,
       "disputed": 0,
-      "newStories": 6,
+      "newStories": 7,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -406,21 +405,6 @@
           "lastSeen": "2026-12-11T17:56:49.000Z"
         },
         {
-          "headline": "Original post on pbs.idv.tw",
-          "url": "https://bsky.app/profile/taipei-times.pbs.idv.tw.ap.brid.gy/post/3n4frf4s3f652",
-          "page": "https://inthelooplive.com/story/vrz6iymc/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Taipei Times",
-            "Central News Agency"
-          ],
-          "outletCount": 2,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-11T09:30:02.000Z",
-          "lastSeen": "2026-12-11T16:03:40.000Z"
-        },
-        {
           "headline": "UK plays down Chinese claim of closer military ties",
           "url": "https://bsky.app/profile/euronews.com/post/3n4g43gzenl2s",
           "page": "https://inthelooplive.com/story/yryaqswg/",
@@ -461,6 +445,20 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-11T11:49:00.000Z",
           "lastSeen": "2026-12-11T17:25:05.260Z"
+        },
+        {
+          "headline": "Downstream and Depleted: How China is Siphoning the Kazakh Steppe",
+          "url": "https://bsky.app/profile/thediplomat.com/post/3n4fzxbabmn23",
+          "page": "https://inthelooplive.com/?alert=2vzsfqgd&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Diplomat"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-11T18:37:03.126Z",
+          "lastSeen": "2026-12-12T06:40:02.897Z"
         }
       ],
       "breaking": [],
@@ -471,9 +469,9 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 361,
-      "posts": 592,
-      "confirmed": 51,
+      "stories": 359,
+      "posts": 591,
+      "confirmed": 52,
       "disputed": 0,
       "newStories": 14,
       "busiestPlace": "Congress",
@@ -536,25 +534,6 @@
           "lastSeen": "2026-12-12T03:31:30.000Z"
         },
         {
-          "headline": "Supreme Court to Weigh Trump’s Power to Tap Acting US Attorneys",
-          "url": "https://bsky.app/profile/bloomberg.com/post/3n4gq6zpgia2k",
-          "page": "https://inthelooplive.com/?segment=us&alert=zo2by7mc&topic=supreme-court",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Bloomberg",
-            "CNN",
-            "Associated Press",
-            "New York Times",
-            "USA Today",
-            "Japan Times"
-          ],
-          "outletCount": 11,
-          "place": "Supreme Court",
-          "firstSeen": "2026-12-11T21:03:04.000Z",
-          "lastSeen": "2026-12-12T04:04:58.000Z"
-        },
-        {
           "headline": "Nvidia's Huang announces new safeguards to prevent chip transfers to China",
           "url": "https://bsky.app/profile/aljazeera.com/post/3n4glytsxh32c",
           "page": "https://inthelooplive.com/?segment=us&alert=wecgias4&topic=congress",
@@ -572,6 +551,25 @@
           "place": "Congress",
           "firstSeen": "2026-12-11T09:42:32.000Z",
           "lastSeen": "2026-12-12T00:00:03.806Z"
+        },
+        {
+          "headline": "Supreme Court to Weigh Trump’s Power to Tap Acting US Attorneys",
+          "url": "https://bsky.app/profile/bloomberg.com/post/3n4gq6zpgia2k",
+          "page": "https://inthelooplive.com/?segment=us&alert=zo2by7mc&topic=supreme-court",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Bloomberg",
+            "CNN",
+            "Associated Press",
+            "New York Times",
+            "USA Today",
+            "Japan Times"
+          ],
+          "outletCount": 10,
+          "place": "Supreme Court",
+          "firstSeen": "2026-12-11T21:03:04.000Z",
+          "lastSeen": "2026-12-12T04:04:58.000Z"
         },
         {
           "headline": "Maryland governor declares state of emergency amid cyberattacks on unemployment insurance system",
@@ -643,7 +641,7 @@
       "posts": 149,
       "confirmed": 15,
       "disputed": 0,
-      "newStories": 5,
+      "newStories": 4,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
