@@ -1,0 +1,20 @@
+{
+ "middle-east": {
+  "west": 16,
+  "east": 72,
+  "south": 3,
+  "north": 49
+ },
+ "eastern-europe": {
+  "west": 1,
+  "east": 57,
+  "south": 33,
+  "north": 73
+ },
+ "east-asia": {
+  "west": 92,
+  "east": 144,
+  "south": 0,
+  "north": 51
+ }
+}
