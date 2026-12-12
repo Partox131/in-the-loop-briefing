@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://inthelooplive.com/og-image.png">
 <title>Briefing: geopolitics, US and Canadian politics · In the Loop</title>
 <script src="analytics.js?v=dd1dbf84eb"></script>
-<script src="signup.js?v=1cae810f2d" defer></script>
+<script src="signup.js?v=6d39c52842" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -514,13 +514,19 @@
         <div class="col">
           <div class="listhead"><h2>${d.node.kind === 'story' ? 'Updates in this story' : 'Storylines'}</h2><div class="lenses" role="group" aria-label="Lens">${LENSES.map(([k, l]) => `<button data-lens="${k}" aria-pressed="${k === state.lens}">${l}</button>`).join('')}</div></div>
           ${visible.length ? visible.map((s) => story(s, !seen || !seen.status[s.id])).join('') : '<p class="muted" style="padding:28px 0">No storylines for this lens in this window.</p>'}
-          <itl-signup source="briefing"></itl-signup>
+          <div class="endmark" aria-hidden="true"></div>
           ${d.missingVoices.length ? `<p class="notes">Voices not found on Bluesky: ${esc(d.missingVoices.join(', '))}</p>` : ''}
           ${d.errors.length ? `<details class="notes"><summary>${plural(d.errors.length, 'warning')}</summary><ul>${d.errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></details>` : ''}
         </div>
         ${side(d)}
       </main>
       <footer class="sitefoot"><a href="/about/">About In the Loop and how it works</a> · <a href="/privacy/">Privacy</a></footer>`;
+    // Reaching the end of the storylines is a moment to offer the brief by email (public/signup.js).
+    const end = app.querySelector('.endmark');
+    if (end && window.IntersectionObserver && window.itlSignup) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); window.itlSignup.ask('briefing'); } });
+      io.observe(end);
+    }
     app.querySelectorAll('[data-lens]').forEach((b) => b.addEventListener('click', () => { window.itlTrack?.('briefing_filter', { filter: 'lens', value: b.dataset.lens, node: d.node.id }); state.lens = b.dataset.lens; render(); }));
     app.querySelectorAll('[data-since]').forEach((b) => b.addEventListener('click', () => { window.itlTrack?.('briefing_filter', { filter: 'since', value: b.dataset.since, node: d.node.id }); state.since = b.dataset.since; load(); }));
     if (d.mini) fillMini(d);

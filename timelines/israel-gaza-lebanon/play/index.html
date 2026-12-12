@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Israel, Gaza and Lebanon: the story on the map · In the Loop</title>
 <script src="/analytics.js?v=dd1dbf84eb"></script>
-<script src="/signup.js?v=1cae810f2d" defer></script>
+<script src="/signup.js?v=6d39c52842" defer></script>
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="robots" content="noindex">
@@ -416,7 +416,7 @@ async function boot(SID, first) {
     segs.children[idx].firstChild.style.width = (t / s.dur * 100) + '%';
     if (playing && t >= s.dur) {
       if (idx < LIST.length - 1 && !EMBED) show(idx + 1);
-      else { setPlaying(false); if (!EMBED) window.itlTrack?.('timeline_finish', { story: SID }); }
+      else { setPlaying(false); if (!EMBED) { window.itlTrack?.('timeline_finish', { story: SID }); setTimeout(() => window.itlSignup?.ask('timeline'), 1200); } }
     }
   }
   function loop(now) { if (gen !== GEN) return; const dt = Math.min(.1, (now - last) / 1000); last = now; if (playing || camFrom) frame(playing ? dt : dt, !playing); requestAnimationFrame(loop); }
