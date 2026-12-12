@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T05:29:03.039Z",
+  "generatedAt": "2026-12-12T05:44:59.983Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 425,
-      "posts": 669,
-      "confirmed": 37,
+      "stories": 423,
+      "posts": 671,
+      "confirmed": 36,
       "disputed": 0,
-      "newStories": 34,
+      "newStories": 31,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -52,6 +52,25 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-11T08:30:34.000Z",
           "lastSeen": "2026-12-11T17:43:15.000Z"
+        },
+        {
+          "headline": "Saudi-led coalition intercepts 2 Houthi drones targeting Riyadh, western Saudi Arabia.",
+          "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-intercepts-2-houthi-drones-targeting-riyadh-western-saudi-arabia/4156445",
+          "page": "https://inthelooplive.com/story/m2b6afic/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Anadolu Agency",
+            "Khaleej Times",
+            "Arab News",
+            "Middle East Eye",
+            "Gulf News",
+            "Al-Monitor"
+          ],
+          "outletCount": 8,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-11T10:29:14.000Z",
+          "lastSeen": "2026-12-12T04:24:12.000Z"
         },
         {
           "headline": "New Israeli defense minister brings back administrative detention for violent West Bank settlers.",
@@ -129,24 +148,6 @@
           "lastSeen": "2026-12-11T17:43:52.000Z"
         },
         {
-          "headline": "Saudi-led coalition intercepts 2 Houthi drones targeting Riyadh, western Saudi Arabia.",
-          "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-intercepts-2-houthi-drones-targeting-riyadh-western-saudi-arabia/4156445",
-          "page": "https://inthelooplive.com/story/m2b6afic/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Anadolu Agency",
-            "Khaleej Times",
-            "Arab News",
-            "Middle East Eye",
-            "Shafaq News"
-          ],
-          "outletCount": 5,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T10:29:14.000Z",
-          "lastSeen": "2026-12-12T04:24:12.000Z"
-        },
-        {
           "headline": "IRGC says it downed US drones in southern Iran",
           "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-it-downed-us-drones-southern-iran",
           "page": "https://inthelooplive.com/story/bs3arc3d/",
@@ -166,18 +167,32 @@
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "Saudi-led coalition intercepts 2 Houthi drones targeting Riyadh, western Saudi Arabia.",
+          "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-intercepts-2-houthi-drones-targeting-riyadh-western-saudi-arabia/4156445",
+          "page": "https://inthelooplive.com/story/m2b6afic/",
+          "outlets": 4,
+          "names": [
+            "Khaleej Times",
+            "Gulf News",
+            "Al-Monitor"
+          ],
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-11T10:29:14.000Z"
+        }
+      ]
     },
     {
       "id": "eastern-europe",
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 441,
-      "posts": 710,
-      "confirmed": 55,
+      "stories": 435,
+      "posts": 703,
+      "confirmed": 56,
       "disputed": 1,
-      "newStories": 28,
+      "newStories": 26,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -219,25 +234,6 @@
           "lastSeen": "2026-12-11T20:22:00.000Z"
         },
         {
-          "headline": "Fires reported at Russian Baltic Sea port, near chemical plant amid overnight drone attacks",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4enz6upk22x",
-          "page": "https://inthelooplive.com/story/o1l0urns/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Independent",
-            "Kyiv Post",
-            "Meduza",
-            "Shafaq News",
-            "TASS",
-            "OSINT Live"
-          ],
-          "outletCount": 6,
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-11T05:30:43.519Z",
-          "lastSeen": "2026-12-11T09:17:01.673Z"
-        },
-        {
           "headline": "Russian strike on bus kills 20 in Ukraine’s Zaporizhzhia.",
           "url": "https://www.aljazeera.com/video/newsfeed/2026/12/11/russian-strike-on-bus-kills-20-in-ukraines-zaporizhzhia?traffic_source=rss",
           "page": "https://inthelooplive.com/story/4k3ljoy9/",
@@ -246,8 +242,8 @@
           "outlets": [
             "Al Jazeera",
             "Ukrinform",
-            "Meduza",
             "Kyiv Post",
+            "Meduza",
             "OSINT Live",
             "Clash Report"
           ],
@@ -257,6 +253,24 @@
           "lastSeen": "2026-12-11T21:15:44.000Z"
         },
         {
+          "headline": "482 Drones, 2 Strategic Targets: Fires Reported at Russian Chemical Plant and Baltic Sea Port",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4exilfop22o",
+          "page": "https://inthelooplive.com/story/o1l0urns/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Meduza",
+            "Shafaq News",
+            "TASS",
+            "OSINT Live"
+          ],
+          "outletCount": 5,
+          "place": "Strikes inside Russia",
+          "firstSeen": "2026-12-11T06:50:22.000Z",
+          "lastSeen": "2026-12-11T09:17:01.673Z"
+        },
+        {
           "headline": "Russia plans to deploy at least 200 jet-powered drones daily – Ukrainian intelligence",
           "url": "https://bsky.app/profile/pravda.ua/post/3n4fikq2sck2q",
           "page": "https://inthelooplive.com/story/gqym8qha/",
@@ -264,8 +278,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Ukrainska Pravda",
-            "Kyiv Post",
             "Kyiv Independent",
+            "Kyiv Post",
             "Militarnyi"
           ],
           "outletCount": 4,
@@ -308,21 +322,21 @@
           "lastSeen": "2026-12-11T10:16:21.000Z"
         },
         {
-          "headline": "Kushner: No Final Commitments on Ukraine’s Postwar Security After Brussels Talks.",
-          "url": "https://www.kyivpost.com/post/92742",
-          "page": "https://inthelooplive.com/story/snxdt9yf/",
+          "headline": "Ukraine reports first successful use of drone swarm technology in combat",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4fvsyhgt22i",
+          "page": "https://inthelooplive.com/story/9gigwbfi/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Kyiv Post",
-            "Ukrinform",
-            "TASS",
-            "Anadolu Agency"
+            "Kyiv Independent",
+            "Interfax-Ukraine",
+            "Ukrainska Pravda",
+            "ECFR"
           ],
           "outletCount": 4,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T14:50:03.000Z",
-          "lastSeen": "2026-12-11T17:32:50.760Z"
+          "firstSeen": "2026-12-11T15:33:00.000Z",
+          "lastSeen": "2026-12-11T18:19:35.000Z"
         }
       ],
       "breaking": [],
@@ -467,11 +481,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 374,
-      "posts": 611,
+      "stories": 372,
+      "posts": 610,
       "confirmed": 59,
       "disputed": 0,
-      "newStories": 59,
+      "newStories": 55,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -638,7 +652,7 @@
       "posts": 165,
       "confirmed": 15,
       "disputed": 0,
-      "newStories": 8,
+      "newStories": 7,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
