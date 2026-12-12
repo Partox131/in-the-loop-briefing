@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T06:15:54.522Z",
+  "generatedAt": "2026-12-12T06:31:33.628Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 419,
+      "stories": 418,
       "posts": 663,
       "confirmed": 34,
       "disputed": 0,
-      "newStories": 28,
+      "newStories": 27,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -54,23 +54,23 @@
           "lastSeen": "2026-12-11T17:43:15.000Z"
         },
         {
-          "headline": "Saudi-led coalition intercepts 2 Houthi drones targeting Riyadh, western Saudi Arabia.",
-          "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-intercepts-2-houthi-drones-targeting-riyadh-western-saudi-arabia/4156445",
+          "headline": "Middle East latest: Houthi drones fired towards Saudi Arabia intercepted",
+          "url": "https://www.thenationalnews.com/news/mena/2026/12/12/live-latest-saudi-arabia-houthis-yemen/",
           "page": "https://inthelooplive.com/story/m2b6afic/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "The National",
             "Anadolu Agency",
             "Khaleej Times",
             "Arab News",
             "Middle East Eye",
-            "Gulf News",
-            "Al-Monitor"
+            "Gulf News"
           ],
-          "outletCount": 8,
+          "outletCount": 9,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-11T10:29:14.000Z",
-          "lastSeen": "2026-12-12T04:24:12.000Z"
+          "lastSeen": "2026-12-12T06:08:36.000Z"
         },
         {
           "headline": "New Israeli defense minister brings back administrative detention for violent West Bank settlers.",
@@ -130,6 +130,25 @@
           "lastSeen": "2026-12-11T23:38:23.000Z"
         },
         {
+          "headline": "Tanker struck by unidentified projectile in Strait of Hormuz: UK maritime agency.",
+          "url": "https://www.aa.com.tr/en/middle-east/tanker-struck-by-unidentified-projectile-in-strait-of-hormuz-uk-maritime-agency/4156437",
+          "page": "https://inthelooplive.com/story/cjb141p2/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Anadolu Agency",
+            "Middle East Eye",
+            "Press TV",
+            "WarFront Witness",
+            "Geopolitics Watch",
+            "Jerusalem Post"
+          ],
+          "outletCount": 6,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-12T00:30:58.000Z",
+          "lastSeen": "2026-12-12T06:18:24.123Z"
+        },
+        {
           "headline": "Iran bars all ships docking in Israel from crossing Hormuz.",
           "url": "https://t.me/thecradlemedia/72279",
           "page": "https://inthelooplive.com/story/u01ie85c/",
@@ -146,53 +165,21 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-11T09:25:12.000Z",
           "lastSeen": "2026-12-11T17:43:52.000Z"
-        },
-        {
-          "headline": "Netanyahu the 'Butcher of Gaza’ defeated: Rezaei.",
-          "url": "https://en.mehrnews.com/news/250044/Netanyahu-the-Butcher-of-Gaza-defeated-Rezaei",
-          "page": "https://inthelooplive.com/story/0nw44d5q/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Mehr News",
-            "Middle East Monitor",
-            "Anadolu Agency",
-            "Press TV",
-            "Abu Ali Express"
-          ],
-          "outletCount": 5,
-          "place": "Gaza",
-          "firstSeen": "2026-12-11T08:04:06.000Z",
-          "lastSeen": "2026-12-11T14:05:01.055Z"
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "Saudi-led coalition intercepts 2 Houthi drones targeting Riyadh, western Saudi Arabia.",
-          "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-intercepts-2-houthi-drones-targeting-riyadh-western-saudi-arabia/4156445",
-          "page": "https://inthelooplive.com/story/m2b6afic/",
-          "outlets": 4,
-          "names": [
-            "Khaleej Times",
-            "Gulf News",
-            "Al-Monitor"
-          ],
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T10:29:14.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "eastern-europe",
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 435,
-      "posts": 703,
+      "stories": 432,
+      "posts": 701,
       "confirmed": 55,
       "disputed": 1,
-      "newStories": 26,
+      "newStories": 24,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -204,9 +191,9 @@
           "outlets": [
             "NBC News",
             "Axios",
-            "CBS News",
             "Meduza",
             "Guardian",
+            "CBS News",
             "Japan Times"
           ],
           "outletCount": 27,
@@ -347,8 +334,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 58,
-      "posts": 68,
+      "stories": 56,
+      "posts": 66,
       "confirmed": 6,
       "disputed": 0,
       "newStories": 2,
@@ -481,11 +468,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 372,
+      "stories": 373,
       "posts": 609,
       "confirmed": 56,
       "disputed": 0,
-      "newStories": 49,
+      "newStories": 47,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -556,8 +543,8 @@
             "Bloomberg",
             "Associated Press",
             "New York Times",
-            "Reuters",
-            "USA Today"
+            "USA Today",
+            "Reuters"
           ],
           "outletCount": 11,
           "place": "Supreme Court",
@@ -662,8 +649,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 141,
-      "posts": 164,
+      "stories": 140,
+      "posts": 163,
       "confirmed": 16,
       "disputed": 0,
       "newStories": 6,
