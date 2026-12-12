@@ -4,13 +4,20 @@
 // the public site's Pages workflow every 15 minutes (deploy/pages.yml) from
 // the site folder, after the news collector:
 //
-//   node tools/make-pages.js [--dir .] [--snapshot <url>]
+//   node tools/make-pages.js [--dir .] [--snapshot <url>] [--archive <stories-archive.json.gz>]
+//
+// Story pages (/story/<key>/) come from the server's stories.json, which keeps
+// 7 days. With --archive, storylines two or more sources reported are also kept
+// in that file for ARCHIVE_DAYS, so their pages (and search results) stay up
+// after the server lets them go; the workflow stores the file on the public
+// repo's "story-archive" branch between runs (12 Dec 2026 SEO review).
 //
 // If the snapshot is missing or stale, it leaves the pages as built (the
 // backgrounder and topics, no live summary) and exits cleanly: it never calls
 // Bluesky directly. Pages and plan: tools/region-pages.js, docs/design/seo.md.
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { makeHierarchy } from '../src/hierarchy.js?v=7710235a3b';
@@ -18,7 +25,7 @@ import { makeLive } from '../src/live.js?v=7710235a3b';
 import { newsPosts } from '../src/news.js?v=7710235a3b';
 import { SnapshotClient } from '../src/snapshot.js?v=7710235a3b';
 import { makeVoice } from '../src/voices.js?v=7710235a3b';
-import { PAGES, renderPage, renderStoryPage, sitemap } from './region-pages.js';
+import { PAGES, renderPage, renderStoryPage, sitemap, storyIndexable } from './region-pages.js';
 import { storyKey, storyOfItem } from '../src/story-links.js?v=7710235a3b';
 
 const SNAPSHOT_URL = 'https://api.inthelooplive.com/snapshot.json';
@@ -86,6 +93,64 @@ export async function storyPages({ url, doc = null, hierarchy, now = new Date(),
   return out;
 }
 
+// How long a story page stays up after the story was last reported.
+export const ARCHIVE_DAYS = 90;
+
+/**
+ * The archive after this run: every storyline worth a search result (two or
+ * more sources) from the last archive and from stories.json, the server's copy
+ * winning, minus those not reported for ARCHIVE_DAYS. Items (post ids for the
+ * map's story links) are dropped: the pages don't need them.
+ */
+export function mergeArchive(previous = [], current = [], now = new Date()) {
+  const byId = new Map();
+  for (const st of [...previous, ...current]) if (st?.id) byId.set(st.id, st);
+  const cutoff = now.getTime() - ARCHIVE_DAYS * 86_400_000;
+  return [...byId.values()]
+    .filter((st) => storyIndexable(st) && Date.parse(st.lastSeen || st.firstSeen) >= cutoff)
+    .map(({ items, ...rest }) => rest);
+}
+
+/** The archive file's storylines, [] if there is none yet, null if it can't be read. */
+export function readArchive(file) {
+  if (!existsSync(file)) return [];
+  try {
+    const doc = JSON.parse(gunzipSync(readFileSync(file)));
+    return doc?.version === 1 && Array.isArray(doc.storylines) ? doc.storylines : null;
+  } catch {
+    return null;
+  }
+}
+
+export const writeArchive = (file, storylines, now = new Date()) =>
+  writeFileSync(file, gzipSync(JSON.stringify({ version: 1, savedAt: now.toISOString(), storylines })));
+
+/** Story pages from the server's copy plus the archive; the sitemap lists those worth a search result. */
+export async function writeStories({ dir, storiesDoc, archiveFile, hierarchy, now, analytics }) {
+  const current = storiesDoc?.version === 1 && Array.isArray(storiesDoc.storylines) ? storiesDoc.storylines : [];
+  let all = current;
+  if (archiveFile) {
+    const previous = readArchive(archiveFile);
+    if (previous === null) {
+      console.log('Story archive unreadable: left as it was, only the server\'s stories written.');
+    } else {
+      const kept = mergeArchive(previous, current, now);
+      writeArchive(archiveFile, kept, now);
+      const live = new Set(current.map((s) => s.id));
+      all = [...current, ...kept.filter((s) => !live.has(s.id))];
+      console.log(`Story archive: ${kept.length} kept (${previous.length} before).`);
+    }
+  }
+  const pages = await storyPages({ doc: { version: 1, storylines: all }, hierarchy, now, analytics, dir });
+  for (const [path, html] of Object.entries(pages)) {
+    mkdirSync(join(dir, path, '..'), { recursive: true });
+    writeFileSync(join(dir, path), html);
+  }
+  const listed = all.filter(storyIndexable).map((st) => ({ loc: `https://inthelooplive.com/story/${storyKey(st.id)}/`, lastmod: st.lastSeen || st.firstSeen }));
+  writeFileSync(join(dir, 'sitemap.xml'), sitemap(now, listed));
+  return { pages: Object.keys(pages).length, listed: listed.length };
+}
+
 async function main() {
   const argv = process.argv.slice(2);
   const opt = { dir: '.', snapshot: SNAPSHOT_URL };
@@ -103,28 +168,25 @@ async function main() {
     .map((re) => (home.match(re)?.[0] || '').replace('src="', 'src="/')).filter(Boolean).join('\n') + '\n';
   const client = new SnapshotClient({ url: opt.snapshot, fallback: noDirect, timeoutMs: 20_000 });
   const now = new Date();
+  const storiesDoc = await getJson(opt.stories || opt.snapshot.replace(/snapshot\.json$/, 'stories.json'));
+  // Story pages and the sitemap first: they don't need a fresh snapshot, and
+  // the archive keeps them up even when the server is down.
+  const st = await writeStories({ dir, storiesDoc, archiveFile: opt.archive ? resolve(opt.archive) : null, hierarchy, now, analytics });
+  console.log(`Wrote ${st.pages} story pages; ${st.listed} in the sitemap.`);
   if (!(await client.usable(new Date(now - 24 * 3_600_000)))) {
-    console.log('Snapshot missing or stale: pages left as built.');
+    console.log('Snapshot missing or stale: region pages left as built.');
     return;
   }
   const loadNews = async () => {
     const n = await client.news();
     return n ? newsPosts(n) : null;
   };
-  const storiesDoc = await getJson(opt.stories || opt.snapshot.replace(/snapshot\.json$/, 'stories.json'));
   const pages = await livePages({ client, loadNews, hierarchy, voices, backgrounders, now, analytics, stories: storiesDoc });
   for (const [path, html] of Object.entries(pages)) {
     mkdirSync(join(dir, path, '..'), { recursive: true });
     writeFileSync(join(dir, path), html);
   }
-  // A page per storyline the server keeps (project review D4).
-  const stories = await storyPages({ doc: storiesDoc, hierarchy, now, analytics, dir });
-  for (const [path, html] of Object.entries(stories)) {
-    mkdirSync(join(dir, path, '..'), { recursive: true });
-    writeFileSync(join(dir, path), html);
-  }
-  writeFileSync(join(dir, 'sitemap.xml'), sitemap(now, Object.keys(stories).map((p) => `https://inthelooplive.com/${p.replace(/index\.html$/, '')}`)));
-  console.log(`Wrote ${Object.keys(pages).length} pages, ${Object.keys(stories).length} story pages and the sitemap.`);
+  console.log(`Wrote ${Object.keys(pages).length} region pages.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

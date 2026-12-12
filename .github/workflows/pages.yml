@@ -29,6 +29,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write # saves the story archive branch
     concurrency:
       group: pages-build
       cancel-in-progress: false
@@ -42,10 +44,46 @@ jobs:
         run: node tools/collect-news.js --sources news.sources.json --hierarchy topics.hierarchy.example.json --previous https://inthelooplive.com/news.json --out news.json
       - name: Keep the last news.json if collecting failed
         run: test -s news.json || curl -sfL https://inthelooplive.com/news.json -o news.json || true
-      - name: Refresh the region pages and sitemap from the server's snapshot
+      # Story pages stay up for 90 days, not just the server's 7 (12 Dec 2026
+      # SEO review: Google had indexed pages that later turned into 404s). The
+      # kept storylines live in stories-archive.json.gz on the "story-archive"
+      # branch, one commit replaced each run. If the branch exists but can't be
+      # read, this run neither uses nor saves the archive, so it is never lost.
+      - name: Fetch the story archive
+        id: archive
         continue-on-error: true
-        timeout-minutes: 3
-        run: node tools/make-pages.js --dir .
+        run: |
+          file="$RUNNER_TEMP/stories-archive.json.gz"
+          if git fetch -q --depth 1 origin story-archive 2>/dev/null && git show FETCH_HEAD:stories-archive.json.gz > "$file"; then
+            echo "use=1" >> "$GITHUB_OUTPUT"
+          elif git ls-remote --exit-code --heads origin story-archive >/dev/null 2>&1; then
+            echo "Archive branch exists but could not be read: skipping it this run."
+            rm -f "$file"
+          else
+            echo "No archive yet: this run starts one."
+            rm -f "$file"
+            echo "use=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Refresh the region pages, story pages and sitemap from the server
+        continue-on-error: true
+        timeout-minutes: 4
+        run: node tools/make-pages.js --dir . ${{ steps.archive.outputs.use == '1' && format('--archive {0}/stories-archive.json.gz', runner.temp) || '' }}
+      - name: Save the story archive
+        if: steps.archive.outputs.use == '1'
+        continue-on-error: true
+        run: |
+          file="$RUNNER_TEMP/stories-archive.json.gz"
+          test -s "$file" || { echo "No archive written."; exit 0; }
+          dir="$RUNNER_TEMP/archive-branch"
+          mkdir -p "$dir" && cp "$file" "$dir/" && cd "$dir"
+          git init -q -b story-archive
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add stories-archive.json.gz
+          git commit -q -m "Story archive $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" story-archive
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
