@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:06:56.201Z",
+  "generatedAt": "2026-12-12T10:22:31.946Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 418,
-      "posts": 665,
-      "confirmed": 34,
+      "stories": 422,
+      "posts": 671,
+      "confirmed": 35,
       "disputed": 0,
-      "newStories": 49,
+      "newStories": 54,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -35,25 +35,6 @@
           "lastSeen": "2026-12-11T21:46:31.000Z"
         },
         {
-          "headline": "Two tankers hit mines in Hormuz, IRGC said.",
-          "url": "https://tass.com/world/2233731",
-          "page": "https://inthelooplive.com/story/s0ubaazk/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "TASS",
-            "Press TV",
-            "Middle East Monitor",
-            "IRNA",
-            "Shafaq News",
-            "Anadolu Agency"
-          ],
-          "outletCount": 12,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-11T10:10:56.000Z",
-          "lastSeen": "2026-12-11T17:43:15.000Z"
-        },
-        {
           "headline": "Saudi-led coalition intercepts two Houthi missiles.",
           "url": "https://www.newarab.com/news/saudi-led-coalition-intercepts-two-houthi-missiles",
           "page": "https://inthelooplive.com/story/m2b6afic/",
@@ -71,6 +52,25 @@
           "place": "Gaza",
           "firstSeen": "2026-12-11T10:29:14.000Z",
           "lastSeen": "2026-12-12T08:31:56.000Z"
+        },
+        {
+          "headline": "Two tankers hit mines in Hormuz, IRGC said.",
+          "url": "https://tass.com/world/2233731",
+          "page": "https://inthelooplive.com/story/s0ubaazk/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "TASS",
+            "Press TV",
+            "Middle East Monitor",
+            "IRNA",
+            "Shafaq News",
+            "Anadolu Agency"
+          ],
+          "outletCount": 8,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-11T10:29:30.000Z",
+          "lastSeen": "2026-12-11T14:22:45.000Z"
         },
         {
           "headline": "New Israeli defense minister brings back administrative detention for violent West Bank settlers.",
@@ -92,23 +92,23 @@
           "lastSeen": "2026-12-11T22:36:50.000Z"
         },
         {
-          "headline": "IRGC says it downed US drones in southern Iran",
-          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-it-downed-us-drones-southern-iran",
+          "headline": "📄 IRGC intercepts, brings down three US Red Dragon attack drones in southern Iran.",
+          "url": "https://t.me/Irna_en/43159",
           "page": "https://inthelooplive.com/story/bs3arc3d/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
+            "IRNA",
             "Middle East Eye",
             "Press TV",
             "TASS",
             "Mehr News",
-            "Anadolu Agency",
             "WarFront Witness"
           ],
           "outletCount": 6,
           "place": "War in Iran",
-          "firstSeen": "2026-12-11T20:02:25.000Z",
-          "lastSeen": "2026-12-11T23:38:23.000Z"
+          "firstSeen": "2026-12-11T20:39:42.000Z",
+          "lastSeen": "2026-12-12T09:54:39.000Z"
         },
         {
           "headline": "Tanker struck by unidentified projectile in Strait of Hormuz: UK maritime agency.",
@@ -130,6 +130,24 @@
           "lastSeen": "2026-12-12T06:18:24.123Z"
         },
         {
+          "headline": "Saudi Crown Prince Mohammed bin Salman has canceled his participation in the G20 summit to oversee the kingdom’s security amid escalating Houthi attacks, Saudi broadcaster Al Arab…",
+          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n4hnu5ybgs2k",
+          "page": "https://inthelooplive.com/story/zibhog0y/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Middle East Monitor",
+            "Semafor",
+            "The Cradle",
+            "Anadolu Agency",
+            "Alsaa Live News"
+          ],
+          "outletCount": 5,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-11T12:23:48.000Z",
+          "lastSeen": "2026-12-12T10:05:54.030Z"
+        },
+        {
           "headline": "Israeli forces kill 22-year-old Palestinian hours after engagement ceremony.",
           "url": "https://t.me/presstv/218418",
           "page": "https://inthelooplive.com/story/tj3xv4wt/",
@@ -146,24 +164,6 @@
           "place": "West Bank",
           "firstSeen": "2026-12-11T11:08:13.000Z",
           "lastSeen": "2026-12-11T20:57:42.000Z"
-        },
-        {
-          "headline": "Saudi Arabia’s MBS to skip G20 in Miami",
-          "url": "https://bsky.app/profile/semafor.com/post/3n4fyffkt5q24",
-          "page": "https://inthelooplive.com/?alert=x432bibd&topic=red-sea",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Semafor",
-            "The Cradle",
-            "Anadolu Agency",
-            "Alsaa Live News",
-            "Middle East Monitor"
-          ],
-          "outletCount": 5,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T12:23:48.000Z",
-          "lastSeen": "2026-12-12T10:05:54.030Z"
         }
       ],
       "breaking": [],
@@ -174,11 +174,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 400,
-      "posts": 643,
-      "confirmed": 50,
+      "stories": 391,
+      "posts": 633,
+      "confirmed": 49,
       "disputed": 1,
-      "newStories": 36,
+      "newStories": 37,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -195,7 +195,7 @@
             "Japan Times",
             "Japan Today"
           ],
-          "outletCount": 15,
+          "outletCount": 16,
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T17:24:16.000Z",
           "lastSeen": "2026-12-12T09:21:34.000Z"
@@ -308,21 +308,21 @@
           "lastSeen": "2026-12-11T17:32:50.760Z"
         },
         {
-          "headline": "Germany Eyes 4–10 Radars in Poland and Romania to Detect Russian Ballistic Missiles for Ukraine",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n4fjmjhgws25",
-          "page": "https://inthelooplive.com/story/nxsmqzyk/",
+          "headline": "Volodymyr Zelensky thanked EU member states on Dec.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4fwhezpak23",
+          "page": "https://inthelooplive.com/?alert=rweor4nx&topic=ukraine-war",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Kyiv Post",
-            "Arab News",
-            "Militarnyi",
-            "OSINT Live"
+            "Interfax-Ukraine",
+            "Ukrainska Pravda",
+            "POLITICO Europe"
           ],
           "outletCount": 4,
-          "place": "Poland",
-          "firstSeen": "2026-12-11T10:58:41.000Z",
-          "lastSeen": "2026-12-11T20:22:00.000Z"
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T16:17:30.000Z",
+          "lastSeen": "2026-12-11T18:39:55.000Z"
         }
       ],
       "breaking": [],
@@ -333,8 +333,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 52,
-      "posts": 63,
+      "stories": 51,
+      "posts": 62,
       "confirmed": 4,
       "disputed": 0,
       "newStories": 7,
@@ -469,10 +469,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 353,
-      "posts": 574,
-      "confirmed": 48,
+      "posts": 576,
+      "confirmed": 47,
       "disputed": 0,
-      "newStories": 9,
+      "newStories": 13,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -484,8 +484,8 @@
           "outlets": [
             "Associated Press",
             "NBC News",
-            "New York Times",
             "CNN",
+            "New York Times",
             "States Newsroom",
             "Axios"
           ],
@@ -543,8 +543,8 @@
             "New York Times",
             "Japan Today",
             "France 24",
-            "Washington Examiner",
-            "Wall Street Journal"
+            "Wall Street Journal",
+            "Washington Examiner"
           ],
           "outletCount": 10,
           "place": "Congress",
@@ -571,6 +571,25 @@
           "lastSeen": "2026-12-12T03:14:14.000Z"
         },
         {
+          "headline": "US Senate passes bill to avert government shutdown, sending it to Trump",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n4hiitnzuh2k",
+          "page": "https://inthelooplive.com/?segment=us&alert=gmog9jj3&topic=funding",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Washington Post",
+            "CNN",
+            "Anadolu Agency",
+            "TASS",
+            "Military Times"
+          ],
+          "outletCount": 7,
+          "place": "Government funding",
+          "firstSeen": "2026-12-11T19:30:06.487Z",
+          "lastSeen": "2026-12-12T08:30:04.994Z"
+        },
+        {
           "headline": "Lisa Cook’s Lawyer Raises New Concerns Over White House Hearing",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n4gl6m547m2e",
           "page": "https://inthelooplive.com/?segment=us&alert=9rltok02&topic=fed",
@@ -588,25 +607,6 @@
           "place": "The Fed",
           "firstSeen": "2026-12-11T18:03:00.000Z",
           "lastSeen": "2026-12-11T23:45:23.000Z"
-        },
-        {
-          "headline": "US Senate passes bill to avert government shutdown, sending it to Trump",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n4hiitnzuh2k",
-          "page": "https://inthelooplive.com/?segment=us&alert=gmog9jj3&topic=funding",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Washington Post",
-            "CNN",
-            "Anadolu Agency",
-            "Military Times",
-            "The Hill"
-          ],
-          "outletCount": 6,
-          "place": "Government funding",
-          "firstSeen": "2026-12-11T19:30:06.487Z",
-          "lastSeen": "2026-12-12T08:30:04.994Z"
         },
         {
           "headline": "US Senate Democrats probe Trump's use of $300 million TikTok settlement for arch",
@@ -636,7 +636,7 @@
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
       "stories": 126,
-      "posts": 147,
+      "posts": 148,
       "confirmed": 15,
       "disputed": 0,
       "newStories": 5,
@@ -658,6 +658,22 @@
           "place": "Manitoba and Saskatchewan",
           "firstSeen": "2026-12-11T15:00:38.000Z",
           "lastSeen": "2026-12-11T18:45:55.000Z"
+        },
+        {
+          "headline": "India’s Modi arrives in Canada with a trade deal in sight 2 years after diplomatic expulsions.",
+          "url": "https://gulfnews.com/world/asia/india/indias-modi-arrives-in-canada-with-a-trade-deal-in-sight-2-years-after-diplomatic-expulsions-1.500779667",
+          "page": "https://inthelooplive.com/story/mqan2n7c/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Gulf News",
+            "Arab News",
+            "Japan Today"
+          ],
+          "outletCount": 3,
+          "place": "Trade agreement review",
+          "firstSeen": "2026-12-11T23:19:47.000Z",
+          "lastSeen": "2026-12-12T09:49:14.000Z"
         },
         {
           "headline": "A ‘step-forward’ or ‘bargain-basement’ price: B.C.’s royalty system gets mixed review.",
@@ -704,21 +720,6 @@
           "place": "Ontario",
           "firstSeen": "2026-12-11T21:39:10.000Z",
           "lastSeen": "2026-12-12T01:45:26.695Z"
-        },
-        {
-          "headline": "India’s Modi arrives in Canada with a trade deal in sight 2 years after diplomatic expulsions.",
-          "url": "https://www.arabnews.com/world/indias-modi-arrives-in-canada-with-a-trade-deal-in-sight-2-years-after-diplomatic-expulsions-3016167",
-          "page": "https://inthelooplive.com/story/mqan2n7c/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Arab News",
-            "Japan Today"
-          ],
-          "outletCount": 2,
-          "place": "Trade agreement review",
-          "firstSeen": "2026-12-11T23:19:47.000Z",
-          "lastSeen": "2026-12-11T23:59:32.000Z"
         },
         {
           "headline": "Criminal networks recruit GTA youths to traffic drugs in Northern Ontario.",
