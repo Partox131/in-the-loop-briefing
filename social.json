@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T09:36:02.004Z",
+  "generatedAt": "2026-12-12T09:51:20.223Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 410,
-      "posts": 650,
-      "confirmed": 35,
+      "stories": 414,
+      "posts": 660,
+      "confirmed": 34,
       "disputed": 0,
-      "newStories": 36,
+      "newStories": 45,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -23,16 +23,35 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Al-Monitor",
-            "CBS News",
             "Shafaq News",
             "The New Arab",
             "The National",
+            "CBS News",
             "Anadolu Agency"
           ],
           "outletCount": 16,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-11T11:48:05.000Z",
           "lastSeen": "2026-12-11T21:46:31.000Z"
+        },
+        {
+          "headline": "Two tankers hit mines in Hormuz, IRGC said.",
+          "url": "https://tass.com/world/2233731",
+          "page": "https://inthelooplive.com/story/s0ubaazk/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "TASS",
+            "Press TV",
+            "Middle East Monitor",
+            "IRNA",
+            "Shafaq News",
+            "Anadolu Agency"
+          ],
+          "outletCount": 12,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-11T10:10:56.000Z",
+          "lastSeen": "2026-12-11T17:43:15.000Z"
         },
         {
           "headline": "Saudi-led coalition intercepts two Houthi missiles.",
@@ -54,25 +73,6 @@
           "lastSeen": "2026-12-12T08:31:56.000Z"
         },
         {
-          "headline": "Two tankers hit mines in Hormuz, IRGC said.",
-          "url": "https://tass.com/world/2233731",
-          "page": "https://inthelooplive.com/story/s0ubaazk/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "TASS",
-            "Press TV",
-            "Middle East Monitor",
-            "IRNA",
-            "Shafaq News",
-            "Anadolu Agency"
-          ],
-          "outletCount": 9,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-11T09:50:41.000Z",
-          "lastSeen": "2026-12-11T14:22:45.000Z"
-        },
-        {
           "headline": "New Israeli defense minister brings back administrative detention for violent West Bank settlers.",
           "url": "https://www.washingtonexaminer.com/news/world/4831524/israel-defense-minister-revives-administrative-detention-violent-west-bank-settlers/",
           "page": "https://inthelooplive.com/story/ctr30nz6/",
@@ -90,6 +90,25 @@
           "place": "West Bank",
           "firstSeen": "2026-12-11T12:36:40.000Z",
           "lastSeen": "2026-12-11T22:36:50.000Z"
+        },
+        {
+          "headline": "Israeli forces kill 22-year-old Palestinian hours after engagement ceremony.",
+          "url": "https://t.me/presstv/218418",
+          "page": "https://inthelooplive.com/story/tj3xv4wt/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Press TV",
+            "Middle East Monitor",
+            "Anadolu Agency",
+            "The Cradle",
+            "Arab News",
+            "Quds News Network"
+          ],
+          "outletCount": 6,
+          "place": "West Bank",
+          "firstSeen": "2026-12-11T11:08:13.000Z",
+          "lastSeen": "2026-12-11T20:57:42.000Z"
         },
         {
           "headline": "IRGC says it downed US drones in southern Iran",
@@ -130,24 +149,6 @@
           "lastSeen": "2026-12-12T06:18:24.123Z"
         },
         {
-          "headline": "Israeli forces kill 22-year-old Palestinian hours after engagement ceremony.",
-          "url": "https://t.me/presstv/218418",
-          "page": "https://inthelooplive.com/story/tj3xv4wt/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Press TV",
-            "Middle East Monitor",
-            "Anadolu Agency",
-            "The Cradle",
-            "Quds News Network"
-          ],
-          "outletCount": 5,
-          "place": "West Bank",
-          "firstSeen": "2026-12-11T11:08:13.000Z",
-          "lastSeen": "2026-12-11T20:57:42.000Z"
-        },
-        {
           "headline": "❗️ Newborn wounded inside mother's womb survives Israeli strike that killed both parents in Gaza.",
           "url": "https://t.me/thecradlemedia/72286",
           "page": "https://inthelooplive.com/story/0fjsxqxf/",
@@ -174,31 +175,50 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 411,
-      "posts": 657,
-      "confirmed": 51,
+      "stories": 410,
+      "posts": 653,
+      "confirmed": 50,
       "disputed": 1,
-      "newStories": 31,
+      "newStories": 34,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
-          "headline": "Ukraine war briefing: Putin agrees to holiday ceasefire and prisoner swap in ‘constructive’ Trump call.",
-          "url": "https://www.theguardian.com/world/2026/dec/12/ukraine-war-briefing-putin-agrees-to-holiday-ceasefire-and-prisoner-swap-in-constructive-trump-call",
+          "headline": "Trump says Putin agrees to Ukraine ceasefire during holidays",
+          "url": "https://bsky.app/profile/axios.com/post/3n4fxvkwdis23",
           "page": "https://inthelooplive.com/story/7vx3p9mn/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Axios",
+            "France 24",
             "Guardian",
+            "Kyiv Post",
             "Japan Times",
-            "Japan Today",
-            "The National",
-            "TASS",
-            "South China Morning Post"
+            "Japan Today"
           ],
-          "outletCount": 12,
+          "outletCount": 15,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T17:24:16.000Z",
+          "lastSeen": "2026-12-12T09:21:34.000Z"
+        },
+        {
+          "headline": "Trump, Putin agree on ceasefire in Ukraine from December 31 to January 2.",
+          "url": "https://tass.com/politics/2233881",
+          "page": "https://inthelooplive.com/story/7vx3p9mn/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "TASS",
+            "Abu Ali Express",
+            "OSINT Live",
+            "Liveuamap",
+            "Clash Report",
+            "WarFront Witness"
+          ],
+          "outletCount": 6,
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T17:07:02.000Z",
-          "lastSeen": "2026-12-12T02:56:14.000Z"
+          "lastSeen": "2026-12-11T19:28:27.000Z"
         },
         {
           "headline": "Russian strike on bus kills 20 in Ukraine’s Zaporizhzhia.",
@@ -208,8 +228,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Al Jazeera",
-            "Meduza",
             "Ukrinform",
+            "Meduza",
             "Kyiv Post",
             "OSINT Live",
             "Clash Report"
@@ -218,25 +238,6 @@
           "place": "Front line",
           "firstSeen": "2026-12-11T14:08:37.000Z",
           "lastSeen": "2026-12-11T21:15:44.000Z"
-        },
-        {
-          "headline": "Trump says Putin agrees to Ukraine ceasefire during holidays",
-          "url": "https://bsky.app/profile/axios.com/post/3n4fxvkwdis23",
-          "page": "https://inthelooplive.com/story/7vx3p9mn/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Axios",
-            "Gulf News",
-            "CNA",
-            "Anadolu Agency",
-            "Independent",
-            "CBS News"
-          ],
-          "outletCount": 6,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T17:24:16.000Z",
-          "lastSeen": "2026-12-11T21:30:01.237Z"
         },
         {
           "headline": "Donald Trump raised his voice and accused President Volodymyr Zelensky of not wanting to end Russia's war during a tense 50-minute call on Dec.",
@@ -255,42 +256,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T21:02:11.000Z",
           "lastSeen": "2026-12-12T09:13:39.907Z"
-        },
-        {
-          "headline": "Trump Announces Ukraine Ceasefire Over Russia’s Christmas After Putin Call",
-          "url": "https://bsky.app/profile/wsj.com/post/3n4g3vpzsjc2u",
-          "page": "https://inthelooplive.com/?alert=a2yienkk&topic=ukraine-war",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Wall Street Journal",
-            "CNN",
-            "Meduza",
-            "The Hill",
-            "Washington Examiner"
-          ],
-          "outletCount": 5,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T17:24:42.000Z",
-          "lastSeen": "2026-12-11T21:03:01.963Z"
-        },
-        {
-          "headline": "Germany Eyes 4–10 Radars in Poland and Romania to Detect Russian Ballistic Missiles for Ukraine",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n4fjmjhgws25",
-          "page": "https://inthelooplive.com/story/nxsmqzyk/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "Arab News",
-            "Militarnyi",
-            "Meduza",
-            "OSINT Live"
-          ],
-          "outletCount": 5,
-          "place": "Poland",
-          "firstSeen": "2026-12-11T09:37:36.000Z",
-          "lastSeen": "2026-12-11T20:22:00.000Z"
         },
         {
           "headline": "Russia plans to deploy at least 200 jet-powered drones daily – Ukrainian intelligence",
@@ -325,6 +290,40 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T10:58:54.000Z",
           "lastSeen": "2026-12-11T13:41:31.795Z"
+        },
+        {
+          "headline": "Kushner: No Final Commitments on Ukraine’s Postwar Security After Brussels Talks.",
+          "url": "https://www.kyivpost.com/post/92742",
+          "page": "https://inthelooplive.com/story/snxdt9yf/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Ukrinform",
+            "TASS",
+            "Anadolu Agency"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T14:50:03.000Z",
+          "lastSeen": "2026-12-11T17:32:50.760Z"
+        },
+        {
+          "headline": "President Donald Trump said Friday that Russian President Vladimir Putin has agreed to two temporary holiday ceasefires in the war with Ukraine.",
+          "url": "https://bsky.app/profile/cnn.com/post/3n4gc4c26hh2m",
+          "page": "https://inthelooplive.com/?alert=6xnj2ltg&topic=ukraine-war",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNN",
+            "Meduza",
+            "The Hill",
+            "Washington Examiner"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T17:24:42.000Z",
+          "lastSeen": "2026-12-11T21:03:01.963Z"
         }
       ],
       "breaking": [],
@@ -335,8 +334,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 54,
-      "posts": 64,
+      "stories": 53,
+      "posts": 63,
       "confirmed": 4,
       "disputed": 0,
       "newStories": 7,
@@ -470,10 +469,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 359,
-      "posts": 591,
-      "confirmed": 52,
+      "posts": 587,
+      "confirmed": 50,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 13,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -544,12 +543,12 @@
             "New York Times",
             "Japan Today",
             "France 24",
-            "Washington Examiner",
-            "Euronews"
+            "Wall Street Journal",
+            "Washington Examiner"
           ],
           "outletCount": 10,
           "place": "Congress",
-          "firstSeen": "2026-12-11T09:42:32.000Z",
+          "firstSeen": "2026-12-11T10:24:02.000Z",
           "lastSeen": "2026-12-12T00:00:03.806Z"
         },
         {
@@ -637,11 +636,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 128,
-      "posts": 149,
+      "stories": 129,
+      "posts": 150,
       "confirmed": 15,
       "disputed": 0,
-      "newStories": 4,
+      "newStories": 5,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
