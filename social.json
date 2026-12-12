@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:11:44.721Z",
+  "generatedAt": "2026-12-12T12:27:23.095Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 410,
+      "stories": 409,
       "posts": 660,
-      "confirmed": 39,
+      "confirmed": 40,
       "disputed": 0,
-      "newStories": 81,
+      "newStories": 82,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -111,6 +111,24 @@
           "lastSeen": "2026-12-12T06:18:24.123Z"
         },
         {
+          "headline": "Supertanker catches fire after striking naval mine in Hormuz: Iran’s IRGC.",
+          "url": "https://www.middleeastmonitor.com/20261212-supertanker-catches-fire-after-striking-naval-mine-in-hormuz-irans-irgc/",
+          "page": "https://inthelooplive.com/story/s0ubaazk/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Middle East Monitor",
+            "Press TV",
+            "Anadolu Agency",
+            "Geopolitics Prime",
+            "WarFront Witness"
+          ],
+          "outletCount": 5,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-11T12:53:19.000Z",
+          "lastSeen": "2026-12-12T12:09:00.852Z"
+        },
+        {
           "headline": "Gaza baby delivered after Israeli strike kills pregnant mother and father.",
           "url": "https://t.me/presstv/218474",
           "page": "https://inthelooplive.com/story/0fjsxqxf/",
@@ -129,24 +147,6 @@
           "lastSeen": "2026-12-12T11:00:00.000Z"
         },
         {
-          "headline": "Supertanker catches fire after striking naval mine in Hormuz: Iran's IRGC.",
-          "url": "https://www.aa.com.tr/en/middle-east/supertanker-catches-fire-after-striking-naval-mine-in-hormuz-irans-irgc/4156705",
-          "page": "https://inthelooplive.com/story/s0ubaazk/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Anadolu Agency",
-            "Press TV",
-            "Middle East Monitor",
-            "Geopolitics Prime",
-            "WarFront Witness"
-          ],
-          "outletCount": 5,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-11T12:53:19.000Z",
-          "lastSeen": "2026-12-12T12:09:00.852Z"
-        },
-        {
           "headline": "Saudi Crown Prince Mohammed bin Salman has canceled his participation in the G20 summit to oversee the kingdom’s security amid escalating Houthi attacks, Saudi broadcaster Al Arab…",
           "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n4hnu5ybgs2k",
           "page": "https://inthelooplive.com/story/zibhog0y/",
@@ -161,7 +161,7 @@
           ],
           "outletCount": 5,
           "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T12:23:48.000Z",
+          "firstSeen": "2026-12-11T12:42:43.000Z",
           "lastSeen": "2026-12-12T10:05:54.030Z"
         }
       ],
@@ -173,11 +173,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 359,
-      "posts": 580,
-      "confirmed": 47,
+      "stories": 354,
+      "posts": 571,
+      "confirmed": 44,
       "disputed": 0,
-      "newStories": 51,
+      "newStories": 55,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -219,6 +219,25 @@
           "lastSeen": "2026-12-11T19:28:27.000Z"
         },
         {
+          "headline": "‼️ Brigadier General Syrchenko, Lt.",
+          "url": "https://t.me/interfaxuk_eng/51690",
+          "page": "https://inthelooplive.com/story/gcxxsjba/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Interfax-Ukraine",
+            "Ukrinform",
+            "Kyiv Independent",
+            "Ukrainska Pravda",
+            "OSINT Live",
+            "Clash Report"
+          ],
+          "outletCount": 6,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-11T13:03:00.000Z",
+          "lastSeen": "2026-12-12T09:37:39.000Z"
+        },
+        {
           "headline": "Russian strike on bus kills 20 in Ukraine’s Zaporizhzhia.",
           "url": "https://www.aljazeera.com/video/newsfeed/2026/12/11/russian-strike-on-bus-kills-20-in-ukraines-zaporizhzhia?traffic_source=rss",
           "page": "https://inthelooplive.com/story/4k3ljoy9/",
@@ -236,24 +255,6 @@
           "place": "Front line",
           "firstSeen": "2026-12-11T14:08:37.000Z",
           "lastSeen": "2026-12-11T21:15:44.000Z"
-        },
-        {
-          "headline": "‼️ Brigadier General Syrchenko, Lt.",
-          "url": "https://t.me/interfaxuk_eng/51690",
-          "page": "https://inthelooplive.com/story/gcxxsjba/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Interfax-Ukraine",
-            "Ukrinform",
-            "Ukrainska Pravda",
-            "OSINT Live",
-            "Clash Report"
-          ],
-          "outletCount": 5,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-11T12:14:43.000Z",
-          "lastSeen": "2026-12-12T09:37:39.000Z"
         },
         {
           "headline": "Donald Trump raised his voice and accused President Volodymyr Zelensky of not wanting to end Russia's war during a tense 50-minute call on Dec.",
@@ -298,9 +299,9 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Ukrainska Pravda",
-            "Kyiv Independent",
+            "Militarnyi",
             "Kyiv Post",
-            "Militarnyi"
+            "Kyiv Independent"
           ],
           "outletCount": 4,
           "place": "Ukraine–Russia war",
@@ -308,21 +309,21 @@
           "lastSeen": "2026-12-11T20:08:59.000Z"
         },
         {
-          "headline": "Vladimir Putin decided against attending next week's G20 summit in Miami over concerns Donald Trump would also invite Volodymyr Zelensky.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n4hs3vwsgc2r",
-          "page": "https://inthelooplive.com/story/ve1ptbqj/",
+          "headline": "Kushner: No Final Commitments on Ukraine’s Postwar Security After Brussels Talks.",
+          "url": "https://www.kyivpost.com/post/92742",
+          "page": "https://inthelooplive.com/story/snxdt9yf/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Kyiv Post",
-            "Kyiv Independent",
-            "Ukrainska Pravda",
+            "Ukrinform",
+            "TASS",
             "Anadolu Agency"
           ],
           "outletCount": 4,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T19:17:29.000Z",
-          "lastSeen": "2026-12-12T11:21:48.996Z"
+          "firstSeen": "2026-12-11T14:50:03.000Z",
+          "lastSeen": "2026-12-11T17:32:50.760Z"
         }
       ],
       "breaking": [],
@@ -468,11 +469,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 326,
-      "posts": 538,
+      "stories": 327,
+      "posts": 539,
       "confirmed": 47,
       "disputed": 0,
-      "newStories": 21,
+      "newStories": 23,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -650,11 +651,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 125,
-      "posts": 149,
-      "confirmed": 15,
+      "stories": 127,
+      "posts": 150,
+      "confirmed": 14,
       "disputed": 0,
-      "newStories": 10,
+      "newStories": 12,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -754,21 +755,6 @@
           "lastSeen": "2026-12-12T11:00:19.000Z"
         },
         {
-          "headline": "‘Canada can satisfy many of India’s needs’: On Modi visiting Canada, Carney’s trade deal with India, and the threat of foreign interference—Q&A with former B.C.",
-          "url": "https://thehub.ca/2026/12/12/canada-can-satisfy-many-of-indias-needs-modi-visiting-canada-carneys-trade-deal-with-india-and-the-threat-of-foreign-interference-qa-with-former-b-c-pr/",
-          "page": "https://inthelooplive.com/story/dywf3asl/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Hub",
-            "CTV News"
-          ],
-          "outletCount": 2,
-          "place": "RCMP, CSIS and foreign interference",
-          "firstSeen": "2026-12-11T16:57:20.000Z",
-          "lastSeen": "2026-12-12T10:43:40.000Z"
-        },
-        {
           "headline": "Indian PM hails 'new momentum' in Canada ties in Toronto stadium speech.",
           "url": "https://www.channelnewsasia.com/world/narendra-modi-new-momentum-india-canada-ties-6711716",
           "page": "https://inthelooplive.com/story/f7dwq9bw/",
@@ -782,6 +768,21 @@
           "place": "PM and cabinet",
           "firstSeen": "2026-12-11T21:00:00.000Z",
           "lastSeen": "2026-12-12T05:03:27.000Z"
+        },
+        {
+          "headline": "Mark Carney and Doug Ford may have skipped the Modi rally but former prime minister Stephen Harper and Saskatchewan Premier Scott Moe are in attendance here at Rogers Centre in To…",
+          "url": "https://bsky.app/profile/stevenchase.bsky.social/post/3n4grvboq422i",
+          "page": "https://inthelooplive.com/?segment=ca&alert=067u7fpp&topic=ontario",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Globe and Mail",
+            "Toronto Sun"
+          ],
+          "outletCount": 2,
+          "place": "Ontario",
+          "firstSeen": "2026-12-11T21:39:10.000Z",
+          "lastSeen": "2026-12-12T01:45:26.695Z"
         }
       ],
       "breaking": [],
