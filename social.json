@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:53:47.911Z",
+  "generatedAt": "2026-12-12T11:09:30.777Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 411,
-      "posts": 676,
-      "confirmed": 39,
+      "stories": 409,
+      "posts": 668,
+      "confirmed": 38,
       "disputed": 0,
-      "newStories": 57,
+      "newStories": 60,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -175,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 381,
-      "posts": 616,
-      "confirmed": 51,
-      "disputed": 0,
-      "newStories": 38,
+      "stories": 374,
+      "posts": 607,
+      "confirmed": 50,
+      "disputed": 1,
+      "newStories": 39,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -192,11 +192,11 @@
             "Axios",
             "France 24",
             "Guardian",
-            "Kyiv Post",
             "Japan Times",
-            "Japan Today"
+            "Japan Today",
+            "Gulf News"
           ],
-          "outletCount": 16,
+          "outletCount": 14,
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T17:24:16.000Z",
           "lastSeen": "2026-12-12T09:21:34.000Z"
@@ -258,6 +258,23 @@
           "lastSeen": "2026-12-12T09:13:39.907Z"
         },
         {
+          "headline": "Russian attack on public minibus in Zaporizhzhia kills 20, injures 11",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4fnweweqc2i",
+          "page": "https://inthelooplive.com/story/06tk8aaa/",
+          "status": "disputed",
+          "statusWords": "disputed",
+          "outlets": [
+            "Kyiv Independent",
+            "Anadolu Agency",
+            "Kyiv Post",
+            "Ukrinform"
+          ],
+          "outletCount": 4,
+          "place": "Front line",
+          "firstSeen": "2026-12-11T12:12:00.000Z",
+          "lastSeen": "2026-12-11T16:29:17.000Z"
+        },
+        {
           "headline": "A retired serviceman with ties to Russia is suspected of organizing Friday's deadly car bombing in central Kyiv and fled via Poland to Belarus, Volodymyr Zelensky said on Dec.",
           "url": "https://bsky.app/profile/kyivpost.com/post/3n4hdicdmtk2r",
           "page": "https://inthelooplive.com/story/lg9k7cm1/",
@@ -290,23 +307,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T11:56:00.000Z",
           "lastSeen": "2026-12-11T20:08:59.000Z"
-        },
-        {
-          "headline": "EU approves around €3bn in funding for Ukraine under Ukraine Facility",
-          "url": "https://bsky.app/profile/pravda.ua/post/3n4ffobhkv22e",
-          "page": "https://inthelooplive.com/story/2fd9wiyi/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Ukrainska Pravda",
-            "Kyiv Post",
-            "Ukrinform",
-            "Interfax-Ukraine"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T10:58:54.000Z",
-          "lastSeen": "2026-12-11T13:41:31.795Z"
         },
         {
           "headline": "Kushner: No Final Commitments on Ukraine’s Postwar Security After Brussels Talks.",
@@ -469,11 +469,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 349,
-      "posts": 572,
-      "confirmed": 47,
+      "stories": 342,
+      "posts": 558,
+      "confirmed": 46,
       "disputed": 0,
-      "newStories": 11,
+      "newStories": 12,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -553,25 +553,6 @@
           "lastSeen": "2026-12-12T03:14:14.000Z"
         },
         {
-          "headline": "Senate votes to avert government shutdown, sending bill to Trump’s desk",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n4gtmkcil42d",
-          "page": "https://inthelooplive.com/story/q2n9fxjh/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Washington Post",
-            "Al Jazeera",
-            "CNN",
-            "Anadolu Agency",
-            "TASS",
-            "Military Times"
-          ],
-          "outletCount": 7,
-          "place": "Government funding",
-          "firstSeen": "2026-12-11T19:30:06.487Z",
-          "lastSeen": "2026-12-12T08:30:04.994Z"
-        },
-        {
           "headline": "Lisa Cook’s Lawyer Raises New Concerns Over White House Hearing",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n4gl6m547m2e",
           "page": "https://inthelooplive.com/?segment=us&alert=9rltok02&topic=fed",
@@ -627,6 +608,25 @@
           "place": "Congress",
           "firstSeen": "2026-12-11T12:40:03.000Z",
           "lastSeen": "2026-12-12T00:00:03.806Z"
+        },
+        {
+          "headline": "Senate votes to avert government shutdown, sending bill to Trump’s desk",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n4gtmkcil42d",
+          "page": "https://inthelooplive.com/story/q2n9fxjh/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "Al Jazeera",
+            "CNN",
+            "Anadolu Agency",
+            "Military Times",
+            "The Hill"
+          ],
+          "outletCount": 6,
+          "place": "Government funding",
+          "firstSeen": "2026-12-11T19:30:06.487Z",
+          "lastSeen": "2026-12-12T08:30:04.994Z"
         }
       ],
       "breaking": [],
@@ -637,11 +637,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 126,
-      "posts": 148,
-      "confirmed": 15,
+      "stories": 127,
+      "posts": 147,
+      "confirmed": 13,
       "disputed": 0,
-      "newStories": 5,
+      "newStories": 6,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
