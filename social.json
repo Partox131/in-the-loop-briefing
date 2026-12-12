@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T05:13:30.634Z",
+  "generatedAt": "2026-12-12T05:29:03.039Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 426,
-      "posts": 670,
+      "stories": 425,
+      "posts": 669,
       "confirmed": 37,
       "disputed": 0,
-      "newStories": 35,
+      "newStories": 34,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -73,6 +73,25 @@
           "lastSeen": "2026-12-11T22:36:50.000Z"
         },
         {
+          "headline": "Netanyahu the 'Butcher of Gaza’ defeated: Rezaei.",
+          "url": "https://en.mehrnews.com/news/250044/Netanyahu-the-Butcher-of-Gaza-defeated-Rezaei",
+          "page": "https://inthelooplive.com/story/0nw44d5q/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Mehr News",
+            "Middle East Monitor",
+            "Anadolu Agency",
+            "Press TV",
+            "IRNA",
+            "Abu Ali Express"
+          ],
+          "outletCount": 7,
+          "place": "Gaza",
+          "firstSeen": "2026-12-11T05:59:52.000Z",
+          "lastSeen": "2026-12-11T21:15:09.000Z"
+        },
+        {
           "headline": "Israeli forces kill 22-year-old Palestinian hours after engagement ceremony.",
           "url": "https://t.me/presstv/218418",
           "page": "https://inthelooplive.com/story/tj3xv4wt/",
@@ -90,25 +109,6 @@
           "place": "West Bank",
           "firstSeen": "2026-12-11T09:21:28.000Z",
           "lastSeen": "2026-12-11T20:57:42.000Z"
-        },
-        {
-          "headline": "Netanyahu the 'Butcher of Gaza’ defeated: Rezaei.",
-          "url": "https://en.mehrnews.com/news/250044/Netanyahu-the-Butcher-of-Gaza-defeated-Rezaei",
-          "page": "https://inthelooplive.com/story/0nw44d5q/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Mehr News",
-            "Middle East Monitor",
-            "Anadolu Agency",
-            "Press TV",
-            "IRNA",
-            "Abu Ali Express"
-          ],
-          "outletCount": 6,
-          "place": "Gaza",
-          "firstSeen": "2026-12-11T05:59:52.000Z",
-          "lastSeen": "2026-12-11T14:05:01.055Z"
         },
         {
           "headline": "Iran bars all ships docking in Israel from crossing Hormuz.",
@@ -173,8 +173,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 443,
-      "posts": 716,
+      "stories": 441,
+      "posts": 710,
       "confirmed": 55,
       "disputed": 1,
       "newStories": 28,
@@ -210,12 +210,12 @@
             "Arab News",
             "Militarnyi",
             "Meduza",
-            "Financial Times",
-            "OSINT Live"
+            "Geopolitics Prime",
+            "DD Geopolitics"
           ],
-          "outletCount": 9,
+          "outletCount": 7,
           "place": "Poland",
-          "firstSeen": "2026-12-11T05:25:34.082Z",
+          "firstSeen": "2026-12-11T06:52:35.000Z",
           "lastSeen": "2026-12-11T20:22:00.000Z"
         },
         {
@@ -234,7 +234,7 @@
           ],
           "outletCount": 6,
           "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-11T05:21:35.000Z",
+          "firstSeen": "2026-12-11T05:30:43.519Z",
           "lastSeen": "2026-12-11T09:17:01.673Z"
         },
         {
@@ -246,8 +246,8 @@
           "outlets": [
             "Al Jazeera",
             "Ukrinform",
-            "Kyiv Post",
             "Meduza",
+            "Kyiv Post",
             "OSINT Live",
             "Clash Report"
           ],
@@ -333,9 +333,9 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 59,
-      "posts": 70,
-      "confirmed": 7,
+      "stories": 58,
+      "posts": 68,
+      "confirmed": 6,
       "disputed": 0,
       "newStories": 3,
       "busiestPlace": "Beijing and US–China",
@@ -445,18 +445,18 @@
           "lastSeen": "2026-12-11T19:15:04.000Z"
         },
         {
-          "headline": "Trump spoke with China’s Xi Jinping to offer condolences after the beating death of a Chinese citizen in the New York City subway, as Beijing warns of rising anti-Chinese sentimen…",
-          "url": "https://www.wsj.com/world/china/trump-calls-chinas-xi-jinping-as-friction-emerges-ahead-of-meeting-week-e45796f4?mod=rss_socialpoliticsfeed",
-          "page": "https://inthelooplive.com/story/2bk9oko2/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "headline": "Taiwan’s Women Are Winning Elections as Equals.",
+          "url": "https://thediplomat.com/2026/12/taiwans-women-are-winning-elections-as-equals/",
+          "page": "https://inthelooplive.com/?alert=10z71nhz&topic=taiwan",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "Wall Street Journal"
+            "The Diplomat"
           ],
           "outletCount": 1,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-11T05:17:00.000Z",
-          "lastSeen": "2026-12-11T09:59:30.504Z"
+          "place": "Taiwan",
+          "firstSeen": "2026-12-11T14:00:00.000Z",
+          "lastSeen": "2026-12-11T22:44:10.619Z"
         }
       ],
       "breaking": [],
@@ -468,10 +468,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 374,
-      "posts": 612,
+      "posts": 611,
       "confirmed": 59,
       "disputed": 0,
-      "newStories": 61,
+      "newStories": 59,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -485,8 +485,8 @@
             "NBC News",
             "CNN",
             "New York Times",
-            "Reuters",
-            "Axios"
+            "Axios",
+            "Reuters"
           ],
           "outletCount": 19,
           "place": "Rulings on the administration",
@@ -561,8 +561,8 @@
             "Bloomberg",
             "Associated Press",
             "New York Times",
-            "USA Today",
-            "Reuters"
+            "Reuters",
+            "USA Today"
           ],
           "outletCount": 9,
           "place": "Supreme Court",
@@ -627,21 +627,7 @@
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "Maryland governor declares state of emergency amid cyberattacks on unemployment insurance system",
-          "url": "https://bsky.app/profile/reuters.com/post/3n4gttd5xub27",
-          "page": "https://inthelooplive.com/story/e54zr2pp/",
-          "outlets": 4,
-          "names": [
-            "Reuters",
-            "Bloomberg",
-            "Guardian"
-          ],
-          "place": "States",
-          "firstSeen": "2026-12-11T20:34:32.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "ca-politics",
@@ -649,10 +635,10 @@
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
       "stories": 143,
-      "posts": 166,
+      "posts": 165,
       "confirmed": 15,
       "disputed": 0,
-      "newStories": 9,
+      "newStories": 8,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -689,20 +675,19 @@
           "lastSeen": "2026-12-12T00:20:25.000Z"
         },
         {
-          "headline": "Former spy chiefs warn Carney to tread carefully with new foreign spy service.",
-          "url": "https://www.thestar.com/politics/federal/former-spy-chiefs-warn-carney-to-tread-carefully-with-new-foreign-spy-service/article_9add579e-5310-4176-9a59-653809265e5e.html",
-          "page": "https://inthelooplive.com/?segment=ca&alert=whk29ovv&topic=pm-cabinet",
+          "headline": "Indian PM hails 'new momentum' in Canada ties in Toronto stadium speech.",
+          "url": "https://www.channelnewsasia.com/world/narendra-modi-new-momentum-india-canada-ties-6711716",
+          "page": "https://inthelooplive.com/story/f7dwq9bw/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Toronto Star",
-            "Al Jazeera",
-            "CTV News"
+            "CNA",
+            "Toronto Star"
           ],
-          "outletCount": 3,
+          "outletCount": 2,
           "place": "PM and cabinet",
-          "firstSeen": "2026-12-11T05:20:11.000Z",
-          "lastSeen": "2026-12-11T20:45:00.000Z"
+          "firstSeen": "2026-12-11T21:00:00.000Z",
+          "lastSeen": "2026-12-12T05:03:27.000Z"
         },
         {
           "headline": "India’s Modi arrives in Canada with a trade deal in sight 2 years after diplomatic expulsions.",
