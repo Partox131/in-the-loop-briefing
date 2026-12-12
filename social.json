@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T05:44:59.983Z",
+  "generatedAt": "2026-12-12T06:00:19.086Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 423,
-      "posts": 671,
+      "stories": 422,
+      "posts": 669,
       "confirmed": 36,
       "disputed": 0,
-      "newStories": 31,
+      "newStories": 28,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -92,25 +92,6 @@
           "lastSeen": "2026-12-11T22:36:50.000Z"
         },
         {
-          "headline": "Netanyahu the 'Butcher of Gaza’ defeated: Rezaei.",
-          "url": "https://en.mehrnews.com/news/250044/Netanyahu-the-Butcher-of-Gaza-defeated-Rezaei",
-          "page": "https://inthelooplive.com/story/0nw44d5q/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Mehr News",
-            "Middle East Monitor",
-            "Anadolu Agency",
-            "Press TV",
-            "IRNA",
-            "Abu Ali Express"
-          ],
-          "outletCount": 7,
-          "place": "Gaza",
-          "firstSeen": "2026-12-11T05:59:52.000Z",
-          "lastSeen": "2026-12-11T21:15:09.000Z"
-        },
-        {
           "headline": "Israeli forces kill 22-year-old Palestinian hours after engagement ceremony.",
           "url": "https://t.me/presstv/218418",
           "page": "https://inthelooplive.com/story/tj3xv4wt/",
@@ -130,6 +111,44 @@
           "lastSeen": "2026-12-11T20:57:42.000Z"
         },
         {
+          "headline": "Netanyahu the 'Butcher of Gaza’ defeated: Rezaei.",
+          "url": "https://en.mehrnews.com/news/250044/Netanyahu-the-Butcher-of-Gaza-defeated-Rezaei",
+          "page": "https://inthelooplive.com/story/0nw44d5q/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Mehr News",
+            "Middle East Monitor",
+            "Anadolu Agency",
+            "Press TV",
+            "IRNA",
+            "Abu Ali Express"
+          ],
+          "outletCount": 6,
+          "place": "Gaza",
+          "firstSeen": "2026-12-11T06:00:57.000Z",
+          "lastSeen": "2026-12-11T14:05:01.055Z"
+        },
+        {
+          "headline": "IRGC says it downed US drones in southern Iran",
+          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-it-downed-us-drones-southern-iran",
+          "page": "https://inthelooplive.com/story/bs3arc3d/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Middle East Eye",
+            "Press TV",
+            "TASS",
+            "Mehr News",
+            "Anadolu Agency",
+            "WarFront Witness"
+          ],
+          "outletCount": 6,
+          "place": "War in Iran",
+          "firstSeen": "2026-12-11T20:02:25.000Z",
+          "lastSeen": "2026-12-11T23:38:23.000Z"
+        },
+        {
           "headline": "Iran bars all ships docking in Israel from crossing Hormuz.",
           "url": "https://t.me/thecradlemedia/72279",
           "page": "https://inthelooplive.com/story/u01ie85c/",
@@ -146,24 +165,6 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-11T09:25:12.000Z",
           "lastSeen": "2026-12-11T17:43:52.000Z"
-        },
-        {
-          "headline": "IRGC says it downed US drones in southern Iran",
-          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-it-downed-us-drones-southern-iran",
-          "page": "https://inthelooplive.com/story/bs3arc3d/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Middle East Eye",
-            "Press TV",
-            "TASS",
-            "Mehr News",
-            "WarFront Witness"
-          ],
-          "outletCount": 5,
-          "place": "War in Iran",
-          "firstSeen": "2026-12-11T20:39:42.000Z",
-          "lastSeen": "2026-12-11T23:38:23.000Z"
         }
       ],
       "breaking": [],
@@ -188,11 +189,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 435,
+      "stories": 436,
       "posts": 703,
-      "confirmed": 56,
+      "confirmed": 55,
       "disputed": 1,
-      "newStories": 26,
+      "newStories": 25,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -351,7 +352,7 @@
       "posts": 68,
       "confirmed": 6,
       "disputed": 0,
-      "newStories": 3,
+      "newStories": 2,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -481,11 +482,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 372,
-      "posts": 610,
+      "stories": 371,
+      "posts": 611,
       "confirmed": 59,
       "disputed": 0,
-      "newStories": 55,
+      "newStories": 52,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -578,7 +579,7 @@
             "Reuters",
             "USA Today"
           ],
-          "outletCount": 9,
+          "outletCount": 10,
           "place": "Supreme Court",
           "firstSeen": "2026-12-11T21:03:04.000Z",
           "lastSeen": "2026-12-12T04:04:58.000Z"
@@ -641,7 +642,34 @@
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "The Supreme Court has agreed to review the Trump administration's maneuvering to install acting federal prosecutors without Senate confirmation in a case that could have wide impl…",
+          "url": "https://bsky.app/profile/cnn.com/post/3n4gvtiulkv2m",
+          "page": "https://inthelooplive.com/story/jb7loxeu/",
+          "outlets": 4,
+          "names": [
+            "CNN",
+            "Bloomberg",
+            "Associated Press"
+          ],
+          "place": "Supreme Court",
+          "firstSeen": "2026-12-11T21:03:04.000Z"
+        },
+        {
+          "headline": "US Senate passes stopgap funding bill to avert Christmas shutdown",
+          "url": "https://bsky.app/profile/en.france24.com/post/3n4h7jef4d72k",
+          "page": "https://inthelooplive.com/story/py9l0axm/",
+          "outlets": 4,
+          "names": [
+            "Khaleej Times",
+            "Japan Times",
+            "Gulf News"
+          ],
+          "place": "Government funding",
+          "firstSeen": "2026-12-11T09:11:23.000Z"
+        }
+      ]
     },
     {
       "id": "ca-politics",
