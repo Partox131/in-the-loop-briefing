@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T07:18:11.982Z",
+  "generatedAt": "2026-12-12T07:33:39.829Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 413,
-      "posts": 657,
-      "confirmed": 36,
+      "stories": 410,
+      "posts": 653,
+      "confirmed": 37,
       "disputed": 0,
-      "newStories": 31,
+      "newStories": 28,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -35,23 +35,23 @@
           "lastSeen": "2026-12-11T21:46:31.000Z"
         },
         {
-          "headline": "Two tankers hit mines in Hormuz, IRGC said.",
-          "url": "https://tass.com/world/2233731",
+          "headline": "UK Maritime Trade Agency: Tanker Hit by Fire in Strait of Hormuz, No Casualties",
+          "url": "https://www.ynetnews.com/article/agekm1ah8",
           "page": "https://inthelooplive.com/story/s0ubaazk/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Ynet News",
             "TASS",
             "Press TV",
             "Middle East Monitor",
             "IRNA",
-            "Shafaq News",
-            "Anadolu Agency"
+            "Shafaq News"
           ],
-          "outletCount": 12,
+          "outletCount": 13,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-11T08:30:34.000Z",
-          "lastSeen": "2026-12-11T17:43:15.000Z"
+          "lastSeen": "2026-12-11T23:35:04.000Z"
         },
         {
           "headline": "New Israeli defense minister brings back administrative detention for violent West Bank settlers.",
@@ -73,6 +73,25 @@
           "lastSeen": "2026-12-11T22:36:50.000Z"
         },
         {
+          "headline": "Israeli forces kill 22-year-old Palestinian hours after engagement ceremony.",
+          "url": "https://t.me/presstv/218418",
+          "page": "https://inthelooplive.com/story/tj3xv4wt/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Press TV",
+            "Middle East Monitor",
+            "Quds News Network",
+            "Anadolu Agency",
+            "The Cradle",
+            "WarfareAnalysis"
+          ],
+          "outletCount": 6,
+          "place": "West Bank",
+          "firstSeen": "2026-12-11T09:21:28.000Z",
+          "lastSeen": "2026-12-11T20:57:42.000Z"
+        },
+        {
           "headline": "Middle East latest: Houthi drones fired towards Saudi Arabia intercepted",
           "url": "https://www.thenationalnews.com/news/mena/2026/12/12/live-latest-saudi-arabia-houthis-yemen/",
           "page": "https://inthelooplive.com/story/m2b6afic/",
@@ -90,25 +109,6 @@
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-11T10:29:14.000Z",
           "lastSeen": "2026-12-12T06:08:36.000Z"
-        },
-        {
-          "headline": "Israeli forces kill 22-year-old Palestinian hours after engagement ceremony.",
-          "url": "https://t.me/presstv/218418",
-          "page": "https://inthelooplive.com/story/tj3xv4wt/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Press TV",
-            "Middle East Monitor",
-            "Anadolu Agency",
-            "The Cradle",
-            "Arab News",
-            "Quds News Network"
-          ],
-          "outletCount": 6,
-          "place": "West Bank",
-          "firstSeen": "2026-12-11T11:08:13.000Z",
-          "lastSeen": "2026-12-11T20:57:42.000Z"
         },
         {
           "headline": "IRGC says it downed US drones in southern Iran",
@@ -175,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 444,
-      "posts": 698,
-      "confirmed": 52,
+      "stories": 441,
+      "posts": 693,
+      "confirmed": 51,
       "disputed": 1,
-      "newStories": 23,
+      "newStories": 21,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -336,13 +336,45 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 55,
+      "stories": 53,
       "posts": 64,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 2,
+      "newStories": 3,
       "busiestPlace": "Beijing and US–China",
       "top": [
+        {
+          "headline": "Xi Jinping will attend G20 in Miami: Who else will be there — and who won’t.",
+          "url": "https://www.washingtonexaminer.com/news/world/4831134/xi-jinping-attend-g20-miami-who-else-will-be-there/",
+          "page": "https://inthelooplive.com/story/pp03n6h9/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Examiner",
+            "The Hill",
+            "CNA"
+          ],
+          "outletCount": 3,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-11T10:40:44.000Z",
+          "lastSeen": "2026-12-11T16:01:47.000Z"
+        },
+        {
+          "headline": "Chinese President Xi Jinping to attend G20 Summit in Miami",
+          "url": "https://news.cgtn.com/news/2026-12-11/Chinese-President-Xi-Jinping-to-attend-G20-Summit-in-Miami-1SMYuxWH0OY/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=World",
+          "page": "https://inthelooplive.com/story/dkj1mgck/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "CGTN",
+            "OSINT Live",
+            "The Defender Dome"
+          ],
+          "outletCount": 3,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-11T10:17:05.000Z",
+          "lastSeen": "2026-12-11T17:56:49.000Z"
+        },
         {
           "headline": "Over half of Americans back defense of S.",
           "url": "https://www.koreatimes.co.kr/foreignaffairs/20261212/over-half-of-americans-back-defense-of-s-korea-in-simultaneous-conflicts-involving-taiwan-survey",
@@ -359,21 +391,6 @@
           "lastSeen": "2026-12-11T23:22:00.000Z"
         },
         {
-          "headline": "Xi Jinping will attend G20 in Miami: Who else will be there — and who won’t.",
-          "url": "https://www.washingtonexaminer.com/news/world/4831134/xi-jinping-attend-g20-miami-who-else-will-be-there/",
-          "page": "https://inthelooplive.com/story/pp03n6h9/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Washington Examiner",
-            "The Hill"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-11T12:50:43.000Z",
-          "lastSeen": "2026-12-11T16:01:47.000Z"
-        },
-        {
           "headline": "PLA Showcases New Hypersonic, Ballistic Missiles at Chinese Air Show.",
           "url": "https://news.usni.org/2026/12/11/pla-showcases-new-hypersonic-ballistic-missiles-at-chinese-air-show",
           "page": "https://inthelooplive.com/?alert=3omytlz3&topic=us-china",
@@ -387,21 +404,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-11T13:28:02.749Z",
           "lastSeen": "2026-12-11T16:45:35.000Z"
-        },
-        {
-          "headline": "OSINTdefender The Chinese Embassy in the United States has announced that Chinese President Xi Jinping will attend the G20 summit in Miami, Florida December 13th-16th.….",
-          "url": "https://t.me/OSINTLive/601610",
-          "page": "https://inthelooplive.com/story/uc9hx4kj/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "OSINT Live",
-            "The Defender Dome"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-11T17:29:12.000Z",
-          "lastSeen": "2026-12-11T17:56:49.000Z"
         },
         {
           "headline": "Original post on pbs.idv.tw",
@@ -469,11 +471,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 373,
-      "posts": 607,
-      "confirmed": 54,
+      "stories": 371,
+      "posts": 605,
+      "confirmed": 53,
       "disputed": 0,
-      "newStories": 37,
+      "newStories": 33,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -534,6 +536,25 @@
           "lastSeen": "2026-12-12T03:31:30.000Z"
         },
         {
+          "headline": "Supreme Court to Weigh Trump’s Power to Tap Acting US Attorneys",
+          "url": "https://bsky.app/profile/bloomberg.com/post/3n4gq6zpgia2k",
+          "page": "https://inthelooplive.com/?segment=us&alert=zo2by7mc&topic=supreme-court",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Bloomberg",
+            "CNN",
+            "Associated Press",
+            "New York Times",
+            "USA Today",
+            "Reuters"
+          ],
+          "outletCount": 11,
+          "place": "Supreme Court",
+          "firstSeen": "2026-12-11T21:03:04.000Z",
+          "lastSeen": "2026-12-12T04:04:58.000Z"
+        },
+        {
           "headline": "Nvidia's Huang announces new safeguards to prevent chip transfers to China",
           "url": "https://bsky.app/profile/aljazeera.com/post/3n4glytsxh32c",
           "page": "https://inthelooplive.com/?segment=us&alert=wecgias4&topic=congress",
@@ -551,25 +572,6 @@
           "place": "Congress",
           "firstSeen": "2026-12-11T09:42:32.000Z",
           "lastSeen": "2026-12-12T00:00:03.806Z"
-        },
-        {
-          "headline": "The Supreme Court has agreed to review the Trump administration's maneuvering to install acting federal prosecutors without Senate confirmation in a case that could have wide impl…",
-          "url": "https://bsky.app/profile/cnn.com/post/3n4gvtiulkv2m",
-          "page": "https://inthelooplive.com/story/jb7loxeu/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CNN",
-            "Bloomberg",
-            "Associated Press",
-            "New York Times",
-            "USA Today",
-            "Reuters"
-          ],
-          "outletCount": 10,
-          "place": "Supreme Court",
-          "firstSeen": "2026-12-11T21:03:04.000Z",
-          "lastSeen": "2026-12-12T04:04:58.000Z"
         },
         {
           "headline": "Maryland governor declares state of emergency amid cyberattacks on unemployment insurance system",
@@ -651,8 +653,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 139,
-      "posts": 163,
+      "stories": 138,
+      "posts": 162,
       "confirmed": 16,
       "disputed": 0,
       "newStories": 8,
