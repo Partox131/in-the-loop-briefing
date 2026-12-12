@@ -24,9 +24,9 @@
 <meta name="twitter:image" content="https://inthelooplive.com/og-image.png">
 <title>In the Loop: live map of world news, US and Canadian politics</title>
 <script>if (/[?&](node|since)=/.test(location.search)) location.replace('briefing.html' + location.search + location.hash);</script>
-<script src="/alerts.js?v=83ce99459f" defer></script>
+<script src="/alerts.js?v=b83e53fea7" defer></script>
 <script src="analytics.js?v=dd1dbf84eb"></script>
-<script src="signup.js?v=1cae810f2d" defer></script>
+<script src="signup.js?v=6d39c52842" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://inthelooplive.com/#website","name":"In the Loop","url":"https://inthelooplive.com/","publisher":{"@id":"https://inthelooplive.com/#org"}},{"@type":"Organization","@id":"https://inthelooplive.com/#org","name":"In the Loop","url":"https://inthelooplive.com/","logo":"https://inthelooplive.com/og-image.png"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2052,7 +2052,7 @@
         ${updates ? `<h3>More from ${esc(a.label)}</h3>${updates}` : !lead && !stored ? `<p class="muted" style="margin:0">Nothing from tracked voices in the last ${esc(state.window)}.</p>` : ''}
         ${a.coverage?.length ? `<h3>Who's covering it</h3>${coverage(a.coverage)}` : ''}
         ${a.about ? `<h3>About this place</h3><p class="about">${esc(a.about)}</p>` : ''}
-        <div class="sacts"><a class="btn" href="${full}"${key ? ` data-storypage="${esc(key)}"` : ''}>Open the full story ›</a><button class="btn ghost" data-card="${esc(a.id)}">Share card</button></div>
+        <div class="sacts"><a class="btn" href="${full}"${key ? ` data-storypage="${esc(key)}"` : ''}>Open the full story ›</a><button class="btn ghost" data-card="${esc(a.id)}">Share card</button>${window.itlSignup?.on ? `<button class="btn ghost" data-follow="${esc(a.id)}" data-label="${esc(a.label)}">Follow</button>` : ''}</div>
       </div>
     </section>`;
   }
@@ -2137,17 +2137,21 @@
       <img src="${url}" alt="${esc(r.alt)}" width="1080" height="1920">
       <div class="cvacts">${canShare ? '<button class="btn cvshare">Share</button>' : ''}<a class="btn${canShare ? ' ghost' : ''} cvdl" href="${url}" download="${esc(name)}">Download</a></div>
     </div>`;
-    const close = () => { URL.revokeObjectURL(url); box.remove(); document.querySelector(`.spanel [data-card]`)?.focus({ preventScroll: true }); };
+    const close = () => {
+      URL.revokeObjectURL(url); box.remove(); document.querySelector(`.spanel [data-card]`)?.focus({ preventScroll: true });
+      // Someone who saved or shared a card is a good one to ask (public/signup.js).
+      if (state.cardSaved) { state.cardSaved = false; setTimeout(() => window.itlSignup?.ask('share'), 600); }
+    };
     box.querySelector('.cvx').addEventListener('click', close);
     box.addEventListener('click', (e) => { if (e.target === box) close(); });
     box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
     box.querySelectorAll('[data-theme-card]').forEach((b) => b.addEventListener('click', () => { URL.revokeObjectURL(url); openCard(id, b.dataset.themeCard, true); }));
     // What people do with a card: saved it, or sent it through the share sheet
     // (counted once the sheet reports it went; cancelling sends nothing).
-    box.querySelector('.cvdl')?.addEventListener('click', () => window.itlTrack?.('share_card_save', { story: id, theme, method: 'download' }));
+    box.querySelector('.cvdl')?.addEventListener('click', () => { state.cardSaved = true; window.itlTrack?.('share_card_save', { story: id, theme, method: 'download' }); });
     // The link carries utm tags so GA4 counts the visits shared cards bring.
     box.querySelector('.cvshare')?.addEventListener('click', () => navigator.share({ files: [file], title: r.model.headline, url: `https://inthelooplive.com/?area=${encodeURIComponent(id)}&utm_source=share_card&utm_medium=share` })
-      .then(() => window.itlTrack?.('share_card_save', { story: id, theme, method: 'share' })).catch(() => {}));
+      .then(() => { state.cardSaved = true; window.itlTrack?.('share_card_save', { story: id, theme, method: 'share' }); }).catch(() => {}));
     box.querySelector('.cvx').focus({ preventScroll: true });
   }
   function stepStory(dir) {
@@ -2562,7 +2566,6 @@
         <div class="sheetbody">
           ${isStory(pickedArea) && !state.tour ? '' : `<div class="ptop"><h1 class="vh">${title}</h1>${restStories(d)}<button class="loopbtn" data-tour>▶ Today's loop</button>${topic ? '' : timelineRows('tlsheet')}</div>`}
           ${body}
-          <itl-signup source="sheet"></itl-signup>
           <p>${parts.brief}</p>
           ${parts.status}
           ${parts.banner}${parts.errs}
@@ -2861,6 +2864,8 @@
     needMap(mapOf(state.view));
     const d = state.data;
     const app = document.getElementById('app');
+    // The email pop-up asks when a story panel closes, after a few this visit (public/signup.js).
+    window.itlSignup?.view({ story: isStory(d.areas.find((x) => x.id === state.area)) ? state.area : null, busy: Boolean(state.tour || CLIP) });
     const active = d.areas.filter((a) => a.count);
     const hot = d.areas.filter(isBusy).map((a) => a.label);
     const world = state.view === 'world';
@@ -2912,7 +2917,6 @@
           <div class="mapcol">
             ${mapEl(mapSvg(d) + cartouche() + livePill(d) + mapKey() + scaleBar())}${tourCaption()}
             ${world && !NAT ? regionList() : summaryPanel(d) + background()}
-            <itl-signup source="map"></itl-signup>
             ${sideOf(state.view) ? '' : `<p class="brieffoot">${parts.brief}</p>`}
             ${parts.errs}
           </div>
@@ -3005,6 +3009,8 @@
     });
     app.querySelectorAll('.spanel [data-step]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); stepStory(Number(b.dataset.step)); }));
     app.querySelector('.spanel [data-card]')?.addEventListener('click', (e) => { e.stopPropagation(); openCard(e.currentTarget.dataset.card); });
+    // Follow a story's place by email: the reader asks, so the pop-up opens at once.
+    app.querySelector('.spanel [data-follow]')?.addEventListener('click', (e) => { e.stopPropagation(); const b = e.currentTarget; window.itlSignup?.open('follow', { follow: { id: b.dataset.follow, label: b.dataset.label } }); });
     // Phones: swipe the story sideways for the next or previous one.
     const sp = app.querySelector('.pshell .spanel');
     if (sp) {
@@ -3283,7 +3289,10 @@
     clearTimeout(t.timer);
     state.tour = null;
     // How far people watch: finished (home after the last story) or stopped early.
-    if (!CLIP) window.itlTrack?.('tour_end', { stories_seen: Math.max(0, Math.min(t.i + 1, t.list.length)), stories: t.list.length, completed: Boolean(home && t.i >= t.list.length) });
+    const completed = Boolean(home && t.i >= t.list.length);
+    if (!CLIP) window.itlTrack?.('tour_end', { stories_seen: Math.max(0, Math.min(t.i + 1, t.list.length)), stories: t.list.length, completed });
+    // A finished loop is the moment to offer tomorrow's by email, with a sample of the brief from what was just played.
+    if (completed && !CLIP) setTimeout(() => window.itlSignup?.ask('loop', { preview: t.list.slice(0, 3).map((x) => ({ status: x.status, label: storyStatus(x), title: oneLine(x.headline, 90) })) }), 900);
     state.focusId = null;
     if (CLIP && home) state.clipEnd = true;
     if (home && state.view !== 'world') go('world', { track: false });

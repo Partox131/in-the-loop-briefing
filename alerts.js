@@ -115,6 +115,7 @@ itl-alerts[hidden]{display:none}
     } catch (e) {
       window.itlTrack?.('alerts_error', { reason: ['denied', 'dismissed'].includes(e.message) ? e.message : 'failed' });
       ui.err = true;
+      ui.denied = e.message === 'denied';
       ui.msg = e.message === 'denied' ? 'Notifications are blocked for this site. You can allow them in your browser\'s site settings.'
         : e.message === 'dismissed' ? 'No problem. Press the button again whenever you want alerts.'
           : 'That didn\'t work. Please try again in a minute.';
@@ -140,9 +141,9 @@ itl-alerts[hidden]{display:none}
     if (!supported && ios && !standalone) {
       return `<h3>Alerts on iPhone and iPad</h3><p>Apple only lets websites send alerts once they're on your home screen. It takes a few seconds:</p>
 <ol><li>Tap the <b>Share</b> button in Safari.</li><li>Tap <b>Add to Home Screen</b>.</li><li>Open In the Loop from your home screen and tap the bell again.</li></ol>
-<div class="row"><button class="plain" data-close>Close</button></div>`;
+<div class="row">${byEmail()}<button class="plain" data-close>Close</button></div>`;
     }
-    if (!supported) return `<h3>News alerts</h3><p>This browser can't show alerts from websites. Chrome, Edge, Firefox and Safari can.</p><div class="row"><button class="plain" data-close>Close</button></div>`;
+    if (!supported) return `<h3>News alerts</h3><p>This browser can't show alerts from websites. Chrome, Edge, Firefox and Safari can.</p><div class="row">${byEmail()}<button class="plain" data-close>Close</button></div>`;
     const geo = s.topics.includes('geopolitics');
     const kinds = Array.isArray(s.kinds) && s.kinds.length ? s.kinds : ['breaking', 'hot'];
     const kind = (id, label, hint) => `<label><input type="checkbox" name="${id}"${kinds.includes(id) ? ' checked' : ''}><span>${label}<small>${hint}</small></span></label>`;
@@ -160,8 +161,13 @@ ${kind('hot', 'Hot', 'A story widely covered right now, by 4 or more independent
 </fieldset>
 <div class="row"><button type="submit"${ui.busy ? ' disabled' : ''}>${s.on ? 'Save' : 'Turn on alerts'}</button>${s.on ? `<button type="button" class="plain" data-off${ui.busy ? ' disabled' : ''}>Turn off alerts</button>` : ''}<button type="button" class="plain" data-close>Close</button></div>
 ${ui.msg ? `<p class="msg${ui.err ? ' err' : ''}" role="status">${esc(ui.msg)}</p>` : ''}
+${ui.denied ? `<div class="row">${byEmail()}</div>` : ''}
 </form>`;
   }
+
+  // Where alerts can't work (blocked, or iPhone outside the home screen), offer
+  // the email brief instead (public/signup.js; the editor, 12 Dec 2026).
+  const byEmail = () => (window.itlSignup?.on ? '<button type="button" data-email>Get it by email instead</button>' : '');
 
   function draw() {
     for (const el of all) el.draw();
@@ -169,6 +175,7 @@ ${ui.msg ? `<p class="msg${ui.err ? ' err' : ''}" role="status">${esc(ui.msg)}</
     dialog.innerHTML = panel();
     const form = dialog.querySelector('form');
     dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
+    dialog.querySelector('[data-email]')?.addEventListener('click', () => { dialog.close(); window.itlSignup.open('alerts'); });
     dialog.querySelector('[data-off]')?.addEventListener('click', turnOff);
     if (!form) return;
     form.addEventListener('submit', (e) => { e.preventDefault(); turnOn(form); });
@@ -187,7 +194,7 @@ ${ui.msg ? `<p class="msg${ui.err ? ' err' : ''}" role="status">${esc(ui.msg)}</
       document.body.appendChild(dialog);
       dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
     }
-    ui.msg = ''; ui.err = false;
+    ui.msg = ''; ui.err = false; ui.denied = false;
     if (supported) reg().catch(() => {}); // early, so turning on is quick
     dialog.showModal();
     draw();
