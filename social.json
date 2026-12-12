@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:41:42.111Z",
+  "generatedAt": "2026-12-12T03:55:33.233Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 433,
-      "posts": 685,
+      "stories": 432,
+      "posts": 683,
       "confirmed": 37,
       "disputed": 0,
-      "newStories": 38,
+      "newStories": 37,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -69,7 +69,7 @@
           ],
           "outletCount": 8,
           "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T03:53:12.000Z",
+          "firstSeen": "2026-12-11T04:19:51.000Z",
           "lastSeen": "2026-12-12T03:28:17.000Z"
         },
         {
@@ -174,11 +174,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 450,
-      "posts": 734,
+      "stories": 447,
+      "posts": 730,
       "confirmed": 59,
       "disputed": 1,
-      "newStories": 36,
+      "newStories": 34,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -190,8 +190,8 @@
           "outlets": [
             "NBC News",
             "Axios",
-            "Meduza",
             "CBS News",
+            "Meduza",
             "Guardian",
             "CGTN"
           ],
@@ -466,11 +466,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 375,
-      "posts": 612,
-      "confirmed": 58,
+      "stories": 373,
+      "posts": 610,
+      "confirmed": 59,
       "disputed": 0,
-      "newStories": 77,
+      "newStories": 75,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -493,25 +493,6 @@
           "lastSeen": "2026-12-12T00:45:11.000Z"
         },
         {
-          "headline": "Trump invites Israel’s Eisenkot to the White House as both sides seek to mend ties.",
-          "url": "https://www.arabnews.com/middle-east/trump-invites-israels-eisenkot-to-the-white-house-as-both-sides-seek-to-mend-ties-3016176",
-          "page": "https://inthelooplive.com/?segment=us&alert=i6yyurmo&topic=white-house",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Arab News",
-            "Japan Today",
-            "South China Morning Post",
-            "Independent",
-            "Korea Times",
-            "Press TV"
-          ],
-          "outletCount": 12,
-          "place": "White House",
-          "firstSeen": "2026-12-11T03:43:09.000Z",
-          "lastSeen": "2026-12-12T03:31:30.000Z"
-        },
-        {
           "headline": "US House passes a 5-year farm bill with rare buy-in from both parties",
           "url": "https://bsky.app/profile/aljazeera.com/post/3n4gxqfqkn32z",
           "page": "https://inthelooplive.com/?segment=us&alert=cn7keayw&topic=bills",
@@ -529,6 +510,25 @@
           "place": "Bills and votes",
           "firstSeen": "2026-12-11T15:25:31.000Z",
           "lastSeen": "2026-12-12T03:30:05.374Z"
+        },
+        {
+          "headline": "Trump invites Israel’s Eisenkot to the White House as both sides seek to mend ties.",
+          "url": "https://www.arabnews.com/middle-east/trump-invites-israels-eisenkot-to-the-white-house-as-both-sides-seek-to-mend-ties-3016176",
+          "page": "https://inthelooplive.com/story/uldgzsrl/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "Japan Today",
+            "South China Morning Post",
+            "Independent",
+            "Korea Times",
+            "Al-Monitor"
+          ],
+          "outletCount": 11,
+          "place": "White House",
+          "firstSeen": "2026-12-11T09:53:07.000Z",
+          "lastSeen": "2026-12-12T03:31:30.000Z"
         },
         {
           "headline": "Nvidia's Huang announces new safeguards to prevent chip transfers to China",
@@ -677,7 +677,7 @@
       "posts": 170,
       "confirmed": 15,
       "disputed": 0,
-      "newStories": 26,
+      "newStories": 23,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
