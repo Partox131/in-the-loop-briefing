@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:25:05.553Z",
+  "generatedAt": "2026-12-12T11:40:39.009Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 409,
+      "stories": 408,
       "posts": 660,
       "confirmed": 37,
       "disputed": 0,
-      "newStories": 66,
+      "newStories": 70,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -130,6 +130,24 @@
           "lastSeen": "2026-12-12T06:18:24.123Z"
         },
         {
+          "headline": "Supertanker catches fire after striking naval mine in Hormuz: Iran's IRGC.",
+          "url": "https://www.aa.com.tr/en/middle-east/supertanker-catches-fire-after-striking-naval-mine-in-hormuz-irans-irgc/4156705",
+          "page": "https://inthelooplive.com/story/s0ubaazk/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Anadolu Agency",
+            "Press TV",
+            "Middle East Monitor",
+            "Geopolitics Prime",
+            "WarFront Witness"
+          ],
+          "outletCount": 5,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-11T12:53:19.000Z",
+          "lastSeen": "2026-12-12T11:25:01.000Z"
+        },
+        {
           "headline": "Israeli forces killed Palestinian Muneer Rami Qaddah, 22, hours after his engagement ceremony in the occupied West Bank village of Shuqba early on Friday.",
           "url": "https://bsky.app/profile/thenewarab.bsky.social/post/3n4hlw63etk2r",
           "page": "https://inthelooplive.com/?alert=ne6cqbew&topic=west-bank",
@@ -146,24 +164,6 @@
           "place": "West Bank",
           "firstSeen": "2026-12-11T11:57:32.000Z",
           "lastSeen": "2026-12-12T09:31:13.752Z"
-        },
-        {
-          "headline": "Saudi Crown Prince Mohammed bin Salman has canceled his participation in the G20 summit to oversee the kingdom’s security amid escalating Houthi attacks, Saudi broadcaster Al Arab…",
-          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n4hnu5ybgs2k",
-          "page": "https://inthelooplive.com/story/zibhog0y/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Middle East Monitor",
-            "Semafor",
-            "The Cradle",
-            "Anadolu Agency",
-            "Alsaa Live News"
-          ],
-          "outletCount": 5,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T12:23:48.000Z",
-          "lastSeen": "2026-12-12T10:05:54.030Z"
         }
       ],
       "breaking": [],
@@ -175,10 +175,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 372,
-      "posts": 604,
-      "confirmed": 49,
+      "posts": 600,
+      "confirmed": 48,
       "disputed": 1,
-      "newStories": 45,
+      "newStories": 46,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -310,7 +310,7 @@
         {
           "headline": "Vladimir Putin decided against attending next week's G20 summit in Miami over concerns Donald Trump would also invite Volodymyr Zelensky.",
           "url": "https://bsky.app/profile/kyivpost.com/post/3n4hs3vwsgc2r",
-          "page": "https://inthelooplive.com/?alert=uc4j6y1k&topic=ukraine-war",
+          "page": "https://inthelooplive.com/story/ve1ptbqj/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -468,11 +468,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 343,
-      "posts": 559,
+      "stories": 340,
+      "posts": 558,
       "confirmed": 46,
       "disputed": 0,
-      "newStories": 16,
+      "newStories": 18,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -483,8 +483,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Associated Press",
-            "NBC News",
             "CNN",
+            "NBC News",
             "New York Times",
             "States Newsroom",
             "Axios"
@@ -590,6 +590,25 @@
           "lastSeen": "2026-12-12T10:06:00.000Z"
         },
         {
+          "headline": "Anti-white racism, rape allegation, residency questions cloud final two midterm races to decide House split.",
+          "url": "https://www.foxnews.com/politics/anti-white-racism-rape-allegation-residency-questions-cloud-final-two-midterm-races-decide-house-split",
+          "page": "https://inthelooplive.com/story/ntzz7od9/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Fox News",
+            "Washington Examiner",
+            "NBC News",
+            "New York Times",
+            "PBS",
+            "States Newsroom"
+          ],
+          "outletCount": 7,
+          "place": "Midterm results",
+          "firstSeen": "2026-12-11T14:37:24.212Z",
+          "lastSeen": "2026-12-12T11:00:09.000Z"
+        },
+        {
           "headline": "Nvidia's Huang announces new safeguards to prevent chip transfers to China",
           "url": "https://bsky.app/profile/aljazeera.com/post/3n4glytsxh32c",
           "page": "https://inthelooplive.com/?segment=us&alert=wecgias4&topic=congress",
@@ -607,37 +626,32 @@
           "place": "Congress",
           "firstSeen": "2026-12-11T12:40:03.000Z",
           "lastSeen": "2026-12-12T00:00:03.806Z"
-        },
-        {
-          "headline": "Senate votes to avert government shutdown, sending bill to Trump’s desk",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n4gtmkcil42d",
-          "page": "https://inthelooplive.com/story/q2n9fxjh/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Washington Post",
-            "Al Jazeera",
-            "CNN",
-            "Anadolu Agency",
-            "Military Times",
-            "The Hill"
-          ],
-          "outletCount": 6,
-          "place": "Government funding",
-          "firstSeen": "2026-12-11T19:30:06.487Z",
-          "lastSeen": "2026-12-12T08:30:04.994Z"
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "Anti-white racism, rape allegation, residency questions cloud final two midterm races to decide House split.",
+          "url": "https://www.foxnews.com/politics/anti-white-racism-rape-allegation-residency-questions-cloud-final-two-midterm-races-decide-house-split",
+          "page": "https://inthelooplive.com/story/ntzz7od9/",
+          "outlets": 4,
+          "names": [
+            "Fox News",
+            "Washington Examiner",
+            "NBC News"
+          ],
+          "place": "Midterm results",
+          "firstSeen": "2026-12-11T14:37:24.212Z"
+        }
+      ]
     },
     {
       "id": "ca-politics",
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 128,
-      "posts": 152,
+      "stories": 127,
+      "posts": 151,
       "confirmed": 14,
       "disputed": 0,
       "newStories": 10,
