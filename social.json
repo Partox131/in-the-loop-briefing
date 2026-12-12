@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T06:00:19.086Z",
+  "generatedAt": "2026-12-12T06:15:54.522Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,9 +8,9 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 422,
-      "posts": 669,
-      "confirmed": 36,
+      "stories": 419,
+      "posts": 663,
+      "confirmed": 34,
       "disputed": 0,
       "newStories": 28,
       "busiestPlace": "Gaza",
@@ -111,25 +111,6 @@
           "lastSeen": "2026-12-11T20:57:42.000Z"
         },
         {
-          "headline": "Netanyahu the 'Butcher of Gaza’ defeated: Rezaei.",
-          "url": "https://en.mehrnews.com/news/250044/Netanyahu-the-Butcher-of-Gaza-defeated-Rezaei",
-          "page": "https://inthelooplive.com/story/0nw44d5q/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Mehr News",
-            "Middle East Monitor",
-            "Anadolu Agency",
-            "Press TV",
-            "IRNA",
-            "Abu Ali Express"
-          ],
-          "outletCount": 6,
-          "place": "Gaza",
-          "firstSeen": "2026-12-11T06:00:57.000Z",
-          "lastSeen": "2026-12-11T14:05:01.055Z"
-        },
-        {
           "headline": "IRGC says it downed US drones in southern Iran",
           "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-it-downed-us-drones-southern-iran",
           "page": "https://inthelooplive.com/story/bs3arc3d/",
@@ -165,6 +146,24 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-11T09:25:12.000Z",
           "lastSeen": "2026-12-11T17:43:52.000Z"
+        },
+        {
+          "headline": "Netanyahu the 'Butcher of Gaza’ defeated: Rezaei.",
+          "url": "https://en.mehrnews.com/news/250044/Netanyahu-the-Butcher-of-Gaza-defeated-Rezaei",
+          "page": "https://inthelooplive.com/story/0nw44d5q/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Mehr News",
+            "Middle East Monitor",
+            "Anadolu Agency",
+            "Press TV",
+            "Abu Ali Express"
+          ],
+          "outletCount": 5,
+          "place": "Gaza",
+          "firstSeen": "2026-12-11T08:04:06.000Z",
+          "lastSeen": "2026-12-11T14:05:01.055Z"
         }
       ],
       "breaking": [],
@@ -189,11 +188,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 436,
+      "stories": 435,
       "posts": 703,
       "confirmed": 55,
       "disputed": 1,
-      "newStories": 25,
+      "newStories": 26,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -482,11 +481,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 371,
-      "posts": 611,
-      "confirmed": 59,
+      "stories": 372,
+      "posts": 609,
+      "confirmed": 56,
       "disputed": 0,
-      "newStories": 52,
+      "newStories": 49,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -500,8 +499,8 @@
             "NBC News",
             "CNN",
             "New York Times",
-            "Axios",
-            "Reuters"
+            "States Newsroom",
+            "Axios"
           ],
           "outletCount": 19,
           "place": "Rulings on the administration",
@@ -547,25 +546,6 @@
           "lastSeen": "2026-12-12T03:31:30.000Z"
         },
         {
-          "headline": "Nvidia's Huang announces new safeguards to prevent chip transfers to China",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n4glytsxh32c",
-          "page": "https://inthelooplive.com/?segment=us&alert=wecgias4&topic=congress",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "New York Times",
-            "Japan Today",
-            "Euronews",
-            "Independent",
-            "France 24"
-          ],
-          "outletCount": 10,
-          "place": "Congress",
-          "firstSeen": "2026-12-11T09:42:32.000Z",
-          "lastSeen": "2026-12-12T00:00:03.806Z"
-        },
-        {
           "headline": "The Supreme Court has agreed to review the Trump administration's maneuvering to install acting federal prosecutors without Senate confirmation in a case that could have wide impl…",
           "url": "https://bsky.app/profile/cnn.com/post/3n4gvtiulkv2m",
           "page": "https://inthelooplive.com/story/jb7loxeu/",
@@ -579,10 +559,29 @@
             "Reuters",
             "USA Today"
           ],
-          "outletCount": 10,
+          "outletCount": 11,
           "place": "Supreme Court",
           "firstSeen": "2026-12-11T21:03:04.000Z",
           "lastSeen": "2026-12-12T04:04:58.000Z"
+        },
+        {
+          "headline": "Nvidia's Huang announces new safeguards to prevent chip transfers to China",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n4glytsxh32c",
+          "page": "https://inthelooplive.com/?segment=us&alert=wecgias4&topic=congress",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "New York Times",
+            "Japan Today",
+            "Independent",
+            "Euronews",
+            "France 24"
+          ],
+          "outletCount": 10,
+          "place": "Congress",
+          "firstSeen": "2026-12-11T09:42:32.000Z",
+          "lastSeen": "2026-12-12T00:00:03.806Z"
         },
         {
           "headline": "Maryland governor declares state of emergency amid cyberattacks on unemployment insurance system",
@@ -644,19 +643,6 @@
       "breaking": [],
       "hot": [
         {
-          "headline": "The Supreme Court has agreed to review the Trump administration's maneuvering to install acting federal prosecutors without Senate confirmation in a case that could have wide impl…",
-          "url": "https://bsky.app/profile/cnn.com/post/3n4gvtiulkv2m",
-          "page": "https://inthelooplive.com/story/jb7loxeu/",
-          "outlets": 4,
-          "names": [
-            "CNN",
-            "Bloomberg",
-            "Associated Press"
-          ],
-          "place": "Supreme Court",
-          "firstSeen": "2026-12-11T21:03:04.000Z"
-        },
-        {
           "headline": "US Senate passes stopgap funding bill to avert Christmas shutdown",
           "url": "https://bsky.app/profile/en.france24.com/post/3n4h7jef4d72k",
           "page": "https://inthelooplive.com/story/py9l0axm/",
@@ -676,11 +662,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 143,
-      "posts": 165,
-      "confirmed": 15,
+      "stories": 141,
+      "posts": 164,
+      "confirmed": 16,
       "disputed": 0,
-      "newStories": 7,
+      "newStories": 6,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -777,6 +763,21 @@
           "lastSeen": "2026-12-12T02:13:21.000Z"
         },
         {
+          "headline": "Canada Pays Carmaker to Mothball Plant and Keep Workers Until Trump Leaves.",
+          "url": "https://www.nytimes.com/2026/12/11/world/canada/autos-trade-tariffs-stellantis.html",
+          "page": "https://inthelooplive.com/story/dqkvmcz0/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "New York Times",
+            "Western Standard"
+          ],
+          "outletCount": 2,
+          "place": "Ontario",
+          "firstSeen": "2026-12-11T16:15:24.000Z",
+          "lastSeen": "2026-12-11T18:38:08.000Z"
+        },
+        {
           "headline": "WATCH: Ford government slams Toronto data centre moratorium as self-sabotage.",
           "url": "https://www.westernstandard.news/watch/watch-ford-government-slams-toronto-data-centre-moratorium-as-self-sabotage/79517",
           "page": "https://inthelooplive.com/story/gihq6sp0/",
@@ -790,21 +791,6 @@
           "place": "Ontario",
           "firstSeen": "2026-12-11T16:15:29.000Z",
           "lastSeen": "2026-12-11T17:28:24.000Z"
-        },
-        {
-          "headline": "LILLEY: Doug Ford should accept Mike Layton's dare.",
-          "url": "https://torontosun.com/opinion/columnists/doug-ford-accept-mike-layton-dare",
-          "page": "https://inthelooplive.com/?segment=ca&alert=vu2xtqu3&topic=ontario",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Toronto Sun",
-            "Toronto Star"
-          ],
-          "outletCount": 2,
-          "place": "Ontario",
-          "firstSeen": "2026-12-11T10:00:00.000Z",
-          "lastSeen": "2026-12-11T21:39:10.000Z"
         }
       ],
       "breaking": [],
