@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T04:27:08.345Z",
+  "generatedAt": "2026-12-12T04:42:25.152Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,7 +9,7 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 431,
-      "posts": 677,
+      "posts": 678,
       "confirmed": 36,
       "disputed": 0,
       "newStories": 36,
@@ -54,23 +54,23 @@
           "lastSeen": "2026-12-11T17:43:15.000Z"
         },
         {
-          "headline": "Saudi-led coalition destroys 2 drones, 2 missiles launched by Houthis towards Riyadh.",
-          "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-12-2026",
+          "headline": "Saudi-led coalition intercepts 2 Houthi drones targeting Riyadh, western Saudi Arabia.",
+          "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-intercepts-2-houthi-drones-targeting-riyadh-western-saudi-arabia/4156445",
           "page": "https://inthelooplive.com/story/m2b6afic/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Anadolu Agency",
             "Khaleej Times",
             "Arab News",
             "Middle East Eye",
             "Gulf News",
-            "Al-Monitor",
-            "Ynet News"
+            "Al-Monitor"
           ],
           "outletCount": 8,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-11T04:57:25.000Z",
-          "lastSeen": "2026-12-12T03:28:17.000Z"
+          "lastSeen": "2026-12-12T04:24:12.000Z"
         },
         {
           "headline": "New Israeli defense minister brings back administrative detention for violent West Bank settlers.",
@@ -167,18 +167,32 @@
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "Saudi-led coalition intercepts 2 Houthi drones targeting Riyadh, western Saudi Arabia.",
+          "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-intercepts-2-houthi-drones-targeting-riyadh-western-saudi-arabia/4156445",
+          "page": "https://inthelooplive.com/story/m2b6afic/",
+          "outlets": 4,
+          "names": [
+            "Khaleej Times",
+            "Gulf News",
+            "Al-Monitor"
+          ],
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-11T04:57:25.000Z"
+        }
+      ]
     },
     {
       "id": "eastern-europe",
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 447,
-      "posts": 724,
-      "confirmed": 58,
+      "stories": 448,
+      "posts": 722,
+      "confirmed": 56,
       "disputed": 1,
-      "newStories": 30,
+      "newStories": 31,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -193,9 +207,9 @@
             "CBS News",
             "Meduza",
             "Guardian",
-            "CGTN"
+            "Japan Times"
           ],
-          "outletCount": 28,
+          "outletCount": 27,
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T17:07:02.000Z",
           "lastSeen": "2026-12-12T02:56:14.000Z"
@@ -468,11 +482,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 376,
-      "posts": 613,
-      "confirmed": 58,
+      "stories": 377,
+      "posts": 616,
+      "confirmed": 59,
       "disputed": 0,
-      "newStories": 68,
+      "newStories": 63,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -562,8 +576,8 @@
             "Bloomberg",
             "Associated Press",
             "New York Times",
-            "USA Today",
-            "Reuters"
+            "Reuters",
+            "USA Today"
           ],
           "outletCount": 9,
           "place": "Supreme Court",
@@ -630,19 +644,6 @@
       "breaking": [],
       "hot": [
         {
-          "headline": "The Supreme Court has agreed to review the Trump administration's maneuvering to install acting federal prosecutors without Senate confirmation in a case that could have wide impl…",
-          "url": "https://bsky.app/profile/cnn.com/post/3n4gvtiulkv2m",
-          "page": "https://inthelooplive.com/story/jb7loxeu/",
-          "outlets": 4,
-          "names": [
-            "CNN",
-            "Bloomberg",
-            "Associated Press"
-          ],
-          "place": "Supreme Court",
-          "firstSeen": "2026-12-11T21:03:04.000Z"
-        },
-        {
           "headline": "Maryland governor declares state of emergency amid cyberattacks on unemployment insurance system",
           "url": "https://bsky.app/profile/reuters.com/post/3n4gttd5xub27",
           "page": "https://inthelooplive.com/story/e54zr2pp/",
@@ -664,9 +665,9 @@
       "label": "Canadian politics",
       "stories": 147,
       "posts": 168,
-      "confirmed": 15,
+      "confirmed": 14,
       "disputed": 0,
-      "newStories": 20,
+      "newStories": 16,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
