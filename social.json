@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:52:00.109Z",
+  "generatedAt": "2026-12-12T16:07:42.535Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,32 +8,13 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 372,
-      "posts": 628,
+      "stories": 376,
+      "posts": 632,
       "confirmed": 41,
       "disputed": 0,
-      "newStories": 112,
+      "newStories": 117,
       "busiestPlace": "Gaza",
       "top": [
-        {
-          "headline": "Saudi-led coalition intercepts two Houthi missiles.",
-          "url": "https://www.newarab.com/news/saudi-led-coalition-intercepts-two-houthi-missiles",
-          "page": "https://inthelooplive.com/story/m2b6afic/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The New Arab",
-            "The National",
-            "Anadolu Agency",
-            "Khaleej Times",
-            "Arab News",
-            "Middle East Eye"
-          ],
-          "outletCount": 8,
-          "place": "Gaza",
-          "firstSeen": "2026-12-11T20:05:42.000Z",
-          "lastSeen": "2026-12-12T08:31:56.000Z"
-        },
         {
           "headline": "Iraq denies it is seeking to buy Russian S-400 air defences",
           "url": "https://bsky.app/profile/aljazeera.com/post/3n4i7xuq3wz2z",
@@ -73,6 +54,25 @@
           "lastSeen": "2026-12-12T14:47:11.000Z"
         },
         {
+          "headline": "Saudi-led coalition intercepts two Houthi missiles.",
+          "url": "https://www.newarab.com/news/saudi-led-coalition-intercepts-two-houthi-missiles",
+          "page": "https://inthelooplive.com/story/m2b6afic/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The New Arab",
+            "The National",
+            "Anadolu Agency",
+            "Khaleej Times",
+            "Arab News",
+            "Middle East Eye"
+          ],
+          "outletCount": 7,
+          "place": "Gaza",
+          "firstSeen": "2026-12-11T20:05:42.000Z",
+          "lastSeen": "2026-12-12T08:31:56.000Z"
+        },
+        {
           "headline": "❗️ IRGC brings down three advanced US Red Dragon attack drones over southern Iran.",
           "url": "https://t.me/thecradlemedia/72292",
           "page": "https://inthelooplive.com/story/bs3arc3d/",
@@ -90,6 +90,25 @@
           "place": "War in Iran",
           "firstSeen": "2026-12-11T20:39:42.000Z",
           "lastSeen": "2026-12-12T10:24:01.000Z"
+        },
+        {
+          "headline": "Gaza doctors rescue baby from mother’s womb after Israeli strike kills both parents.",
+          "url": "https://www.aa.com.tr/en/features/gaza-doctors-rescue-baby-from-mother-s-womb-after-israeli-strike-kills-both-parents/4156946",
+          "page": "https://inthelooplive.com/story/0fjsxqxf/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Anadolu Agency",
+            "Quds News Network",
+            "Press TV",
+            "The Cradle",
+            "Middle East Now",
+            "WarfareAnalysis"
+          ],
+          "outletCount": 6,
+          "place": "Gaza",
+          "firstSeen": "2026-12-12T00:28:57.000Z",
+          "lastSeen": "2026-12-12T15:49:12.000Z"
         },
         {
           "headline": "Middle East War: Houthis threaten Jeddah port and Riyadh towers; Gaza strikes kill 10.",
@@ -130,80 +149,37 @@
           "lastSeen": "2026-12-12T06:18:24.123Z"
         },
         {
-          "headline": "Breaking | Israeli naval forces open fire towards Khan Younis, southern Gaza Strip.",
-          "url": "https://t.me/QudsNen/248114",
-          "page": "https://inthelooplive.com/story/0fjsxqxf/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Quds News Network",
-            "Press TV",
-            "The Cradle",
-            "Middle East Now",
-            "WarfareAnalysis"
-          ],
-          "outletCount": 5,
-          "place": "Gaza",
-          "firstSeen": "2026-12-12T00:28:57.000Z",
-          "lastSeen": "2026-12-12T14:03:38.000Z"
-        },
-        {
-          "headline": "The Palestinian Basketball Federation mourned the Palestinian basketball player Mousa Mousa, who was killed in an Israeli airstrike on Friday, in a tribute titled \"The Journey of …",
-          "url": "https://bsky.app/profile/thenewarab.bsky.social/post/3n4hqrqnxak2r",
-          "page": "https://inthelooplive.com/story/1n82xegn/",
+          "headline": "Pregnant woman and husband among five killed in Israeli attacks on Gaza",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n4hp7gbjzk2a",
+          "page": "https://inthelooplive.com/story/bfhstd7f/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "The New Arab",
-            "Arab News",
-            "Daily Sabah",
-            "Al-Monitor",
-            "Middle East Eye"
+            "Al Jazeera",
+            "Middle East Monitor",
+            "Middle East Eye",
+            "Quds News Network",
+            "Anadolu Agency"
           ],
           "outletCount": 5,
           "place": "Gaza",
-          "firstSeen": "2026-12-11T21:22:06.000Z",
-          "lastSeen": "2026-12-12T14:48:35.000Z"
+          "firstSeen": "2026-12-12T07:32:04.000Z",
+          "lastSeen": "2026-12-12T15:50:35.000Z"
         }
       ],
       "breaking": [],
       "hot": [
         {
-          "headline": "Several wounded in Houthi attack on Coast Guard headquarters in Yemen’s Aden: Government",
-          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n4i7e2prrc2f",
-          "page": "https://inthelooplive.com/story/0txze1wk/",
+          "headline": "Pregnant woman and husband among five killed in Israeli attacks on Gaza",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n4hp7gbjzk2a",
+          "page": "https://inthelooplive.com/story/bfhstd7f/",
           "outlets": 3,
           "names": [
             "Middle East Monitor",
             "Middle East Eye"
           ],
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-12T13:04:13.000Z"
-        },
-        {
-          "headline": "Baby delivered in critical condition after Israeli strike.",
-          "url": "https://www.newarab.com/news/baby-delivered-critical-condition-after-israeli-strike",
-          "page": "https://inthelooplive.com/story/fzh1ywss/",
-          "outlets": 3,
-          "names": [
-            "The New Arab",
-            "BBC",
-            "Middle East Eye"
-          ],
           "place": "Gaza",
-          "firstSeen": "2026-12-12T06:57:54.000Z"
-        },
-        {
-          "headline": "Iraq denies it is seeking to buy Russian S-400 air defences",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n4i7xuq3wz2z",
-          "page": "https://inthelooplive.com/story/iz7qfjmp/",
-          "outlets": 3,
-          "names": [
-            "Middle East Eye",
-            "Shafaq News"
-          ],
-          "place": "Iraq",
-          "firstSeen": "2026-12-11T22:23:59.000Z"
+          "firstSeen": "2026-12-12T07:32:04.000Z"
         }
       ]
     },
@@ -212,11 +188,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 344,
-      "posts": 521,
-      "confirmed": 34,
+      "stories": 339,
+      "posts": 507,
+      "confirmed": 32,
       "disputed": 1,
-      "newStories": 93,
+      "newStories": 94,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -273,23 +249,6 @@
           "place": "Front line",
           "firstSeen": "2026-12-11T16:29:17.000Z",
           "lastSeen": "2026-12-12T10:20:00.000Z"
-        },
-        {
-          "headline": "Russian strikes on public transport in Zaporizhzhia: death toll rises to 27, including one child",
-          "url": "https://bsky.app/profile/pravda.ua/post/3n4hg3rrdsk2h",
-          "page": "https://inthelooplive.com/story/06tk8aaa/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Ukrainska Pravda",
-            "Anadolu Agency",
-            "Ukrinform",
-            "Al Jazeera"
-          ],
-          "outletCount": 4,
-          "place": "Front line",
-          "firstSeen": "2026-12-11T16:05:00.000Z",
-          "lastSeen": "2026-12-12T13:20:00.000Z"
         },
         {
           "headline": "Ukraine reports first successful use of drone swarm technology in combat",
@@ -358,6 +317,22 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T20:24:59.000Z",
           "lastSeen": "2026-12-12T10:48:13.641Z"
+        },
+        {
+          "headline": "The number of people injured in Saturday morning's Russian drone strike on a parking lot in Dnipro has risen to three, including a 47-year-old woman in serious condition.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4hz7ptjvc2r",
+          "page": "https://inthelooplive.com/story/lxtl9e6v/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Ukrinform",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 3,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-12T06:30:00.000Z",
+          "lastSeen": "2026-12-12T13:29:13.008Z"
         }
       ],
       "breaking": [],
@@ -368,28 +343,27 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 38,
+      "stories": 40,
       "posts": 47,
-      "confirmed": 3,
+      "confirmed": 2,
       "disputed": 0,
-      "newStories": 8,
+      "newStories": 15,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
           "headline": "China says Xi to attend G20, mum on trade truce extension.",
           "url": "https://hongkongfp.com/2026/12/12/china-says-xi-to-attend-g20-mum-on-trade-truce-extension/",
-          "page": "https://inthelooplive.com/story/rqlwn3h9/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "page": "https://inthelooplive.com/story/pp03n6h9/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
           "outlets": [
             "Hong Kong Free Press",
-            "Washington Examiner",
             "OSINT Live",
             "The Defender Dome"
           ],
-          "outletCount": 4,
+          "outletCount": 3,
           "place": "Beijing and US–China",
-          "firstSeen": "2026-12-11T16:01:47.000Z",
+          "firstSeen": "2026-12-11T17:29:12.000Z",
           "lastSeen": "2026-12-12T07:25:49.000Z"
         },
         {
@@ -421,21 +395,6 @@
           "place": "Taiwan",
           "firstSeen": "2026-12-11T20:01:44.000Z",
           "lastSeen": "2026-12-11T23:22:00.000Z"
-        },
-        {
-          "headline": "US-China AI safety talks falter under fresh chip export curbs",
-          "url": "https://bsky.app/profile/asia.nikkei.com/post/3n4hpvf6zqm24",
-          "page": "https://inthelooplive.com/story/v7dy27uk/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Nikkei",
-            "OSINT Live"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-12T07:06:34.000Z",
-          "lastSeen": "2026-12-12T10:42:22.495Z"
         },
         {
           "headline": "China says it has agreed to expand military ties with UK.",
@@ -492,6 +451,20 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-12T09:01:04.000Z",
           "lastSeen": "2026-12-12T09:01:04.000Z"
+        },
+        {
+          "headline": "The AI Cold War with China: Stealing the software.",
+          "url": "https://www.washingtonexaminer.com/restoring-america/courage-strength-optimism/4831813/chinese-ai-distillation-congress-must-act/",
+          "page": "https://inthelooplive.com/?alert=9jr3pql3&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Washington Examiner"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-12T15:00:00.000Z",
+          "lastSeen": "2026-12-12T15:00:00.000Z"
         }
       ],
       "breaking": [],
@@ -502,50 +475,31 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 294,
-      "posts": 483,
-      "confirmed": 39,
+      "stories": 293,
+      "posts": 469,
+      "confirmed": 38,
       "disputed": 0,
-      "newStories": 48,
+      "newStories": 43,
       "busiestPlace": "Congress",
       "top": [
         {
-          "headline": "Breaking News: The Pentagon’s punishment of Senator Mark Kelly for a video addressing military personnel was unlawful, an appeals court ruled.",
-          "url": "https://bsky.app/profile/nytimes.com/post/3n4ft6niwck2t",
+          "headline": "A divided federal appeals court on Friday said the Defense Department cannot punish Democratic Sen.",
+          "url": "https://bsky.app/profile/cnn.com/post/3n4fsgn6xoa2m",
           "page": "https://inthelooplive.com/story/uuzuk27u/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "New York Times",
             "CNN",
+            "New York Times",
             "NBC News",
-            "Axios",
+            "Wall Street Journal",
             "States Newsroom",
             "Reuters"
           ],
-          "outletCount": 19,
+          "outletCount": 20,
           "place": "Rulings on the administration",
-          "firstSeen": "2026-12-11T15:54:37.000Z",
-          "lastSeen": "2026-12-12T00:45:11.000Z"
-        },
-        {
-          "headline": "US House passes a 5-year farm bill with rare buy-in from both parties",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n4gxqfqkn32z",
-          "page": "https://inthelooplive.com/?segment=us&alert=cn7keayw&topic=bills",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Associated Press",
-            "PBS",
-            "Washington Examiner",
-            "New York Times",
-            "Washington Post"
-          ],
-          "outletCount": 11,
-          "place": "Bills and votes",
-          "firstSeen": "2026-12-11T15:55:52.000Z",
-          "lastSeen": "2026-12-12T03:30:05.374Z"
+          "firstSeen": "2026-12-11T16:19:49.000Z",
+          "lastSeen": "2026-12-12T01:02:07.000Z"
         },
         {
           "headline": "Supreme Court to Weigh Trump’s Power to Tap Acting US Attorneys",
@@ -555,8 +509,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Bloomberg",
-            "Associated Press",
             "CNN",
+            "Associated Press",
             "New York Times",
             "Japan Times",
             "The Washington Sun"
@@ -586,25 +540,6 @@
           "lastSeen": "2026-12-12T03:14:14.000Z"
         },
         {
-          "headline": "Donald Trump invites Israel's new PM Gadi Eisenkot to White House.",
-          "url": "https://gulfnews.com/world/americas/donald-trump-invites-israels-new-pm-gadi-eisenkot-to-white-house-1.500781359",
-          "page": "https://inthelooplive.com/story/uldgzsrl/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Gulf News",
-            "Arab News",
-            "Japan Today",
-            "South China Morning Post",
-            "Independent",
-            "Korea Times"
-          ],
-          "outletCount": 8,
-          "place": "White House",
-          "firstSeen": "2026-12-11T16:07:23.000Z",
-          "lastSeen": "2026-12-12T12:18:23.000Z"
-        },
-        {
           "headline": "Lisa Cook’s Lawyer Raises New Concerns Over White House Hearing",
           "url": "https://bsky.app/profile/bloomberg.com/post/3n4gl6m547m2e",
           "page": "https://inthelooplive.com/?segment=us&alert=9rltok02&topic=fed",
@@ -622,6 +557,25 @@
           "place": "The Fed",
           "firstSeen": "2026-12-11T18:03:00.000Z",
           "lastSeen": "2026-12-11T23:45:23.000Z"
+        },
+        {
+          "headline": "Donald Trump invites Israel's new PM Gadi Eisenkot to White House.",
+          "url": "https://gulfnews.com/world/americas/donald-trump-invites-israels-new-pm-gadi-eisenkot-to-white-house-1.500781359",
+          "page": "https://inthelooplive.com/story/uldgzsrl/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Gulf News",
+            "Arab News",
+            "Japan Today",
+            "South China Morning Post",
+            "Independent",
+            "Korea Times"
+          ],
+          "outletCount": 7,
+          "place": "White House",
+          "firstSeen": "2026-12-11T16:20:00.000Z",
+          "lastSeen": "2026-12-12T12:18:23.000Z"
         },
         {
           "headline": "Senate votes to avert government shutdown, sending bill to Trump’s desk",
@@ -660,6 +614,25 @@
           "place": "White House",
           "firstSeen": "2026-12-11T16:21:46.000Z",
           "lastSeen": "2026-12-12T00:15:03.207Z"
+        },
+        {
+          "headline": "House passes long-awaited farm bill that delays cuts to SNAP funding",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n4ftp7uhon2p",
+          "page": "https://inthelooplive.com/story/jjkcqzg0/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "PBS",
+            "New York Times",
+            "NBC News",
+            "Anadolu Agency",
+            "The Hill"
+          ],
+          "outletCount": 6,
+          "place": "Bills and votes",
+          "firstSeen": "2026-12-11T16:14:43.000Z",
+          "lastSeen": "2026-12-11T17:49:30.000Z"
         }
       ],
       "breaking": [],
@@ -670,31 +643,13 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 102,
-      "posts": 126,
-      "confirmed": 11,
+      "stories": 100,
+      "posts": 123,
+      "confirmed": 12,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 15,
       "busiestPlace": "PM and cabinet",
       "top": [
-        {
-          "headline": "‘Canada can satisfy many of India’s needs’: On Modi visiting Canada, Carney’s trade deal with India, and the threat of foreign interference—Q&A with former B.C.",
-          "url": "https://thehub.ca/2026/12/12/canada-can-satisfy-many-of-indias-needs-modi-visiting-canada-carneys-trade-deal-with-india-and-the-threat-of-foreign-interference-qa-with-former-b-c-pr/",
-          "page": "https://inthelooplive.com/story/dywf3asl/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Hub",
-            "Gulf News",
-            "Arab News",
-            "Japan Today",
-            "CTV News"
-          ],
-          "outletCount": 5,
-          "place": "RCMP, CSIS and foreign interference",
-          "firstSeen": "2026-12-11T16:57:20.000Z",
-          "lastSeen": "2026-12-12T10:43:40.000Z"
-        },
         {
           "headline": "Indian PM Modi set to visit Parliament Hill, Rideau Hall Saturday.",
           "url": "https://globalnews.ca/news/12190297/indias-modi-in-ottawa/",
@@ -713,6 +668,22 @@
           "lastSeen": "2026-12-12T15:04:14.000Z"
         },
         {
+          "headline": "India’s Modi arrives in Canada with a trade deal in sight 2 years after diplomatic expulsions.",
+          "url": "https://gulfnews.com/world/asia/india/indias-modi-arrives-in-canada-with-a-trade-deal-in-sight-2-years-after-diplomatic-expulsions-1.500779667",
+          "page": "https://inthelooplive.com/story/mqan2n7c/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Gulf News",
+            "Arab News",
+            "Japan Today"
+          ],
+          "outletCount": 3,
+          "place": "Trade agreement review",
+          "firstSeen": "2026-12-11T23:19:47.000Z",
+          "lastSeen": "2026-12-12T09:49:14.000Z"
+        },
+        {
           "headline": "A ‘step-forward’ or ‘bargain-basement’ price: B.C.’s royalty system gets mixed review.",
           "url": "https://www.ctvnews.ca/politics/article/oil-and-gas-royalties-in-bc-to-go-up-as-prices-rise-under-new-system/",
           "page": "https://inthelooplive.com/story/lm57ret5/",
@@ -729,22 +700,6 @@
           "lastSeen": "2026-12-12T00:20:25.000Z"
         },
         {
-          "headline": "Saskatchewan Conservative MP Michael Kram says he isn’t seeking re-election.",
-          "url": "https://www.theglobeandmail.com/politics/article-saskatchewan-conservative-mp-michael-kram-re-election/",
-          "page": "https://inthelooplive.com/story/gk88lov7/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Globe and Mail",
-            "Global News",
-            "iPolitics"
-          ],
-          "outletCount": 3,
-          "place": "Manitoba and Saskatchewan",
-          "firstSeen": "2026-12-11T15:58:27.000Z",
-          "lastSeen": "2026-12-11T18:45:55.000Z"
-        },
-        {
           "headline": "Elbows up for medicare: defending what makes us Canadian - The Hill Times",
           "url": "https://bsky.app/profile/hilltimes.com/post/3n4i7g6gi532w",
           "page": "https://inthelooplive.com/story/y2mqkj86/",
@@ -758,6 +713,36 @@
           "place": "Quebec",
           "firstSeen": "2026-12-11T17:54:03.050Z",
           "lastSeen": "2026-12-12T15:20:10.895Z"
+        },
+        {
+          "headline": "Trade tensions loom over Carney’s trip to Miami for AI-focused G20 summit.",
+          "url": "https://globalnews.ca/news/12190310/carney-in-miami-g20-ai-summit/",
+          "page": "https://inthelooplive.com/story/wgli61ms/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Global News",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-12T11:00:16.000Z",
+          "lastSeen": "2026-12-12T15:46:32.000Z"
+        },
+        {
+          "headline": "‘Canada can satisfy many of India’s needs’: On Modi visiting Canada, Carney’s trade deal with India, and the threat of foreign interference—Q&A with former B.C.",
+          "url": "https://thehub.ca/2026/12/12/canada-can-satisfy-many-of-indias-needs-modi-visiting-canada-carneys-trade-deal-with-india-and-the-threat-of-foreign-interference-qa-with-former-b-c-pr/",
+          "page": "https://inthelooplive.com/story/dywf3asl/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Hub",
+            "CTV News"
+          ],
+          "outletCount": 2,
+          "place": "RCMP, CSIS and foreign interference",
+          "firstSeen": "2026-12-11T16:57:20.000Z",
+          "lastSeen": "2026-12-12T10:43:40.000Z"
         },
         {
           "headline": "Indian PM hails 'new momentum' in Canada ties in Toronto stadium speech.",
@@ -788,21 +773,6 @@
           "place": "Ontario",
           "firstSeen": "2026-12-11T21:39:10.000Z",
           "lastSeen": "2026-12-12T01:45:26.695Z"
-        },
-        {
-          "headline": "Criminal networks recruit GTA youths to traffic drugs in Northern Ontario.",
-          "url": "https://torontosun.com/news/local-news/criminal-networks-recruit-gta-youths-traffic-drugs-northern-ontario",
-          "page": "https://inthelooplive.com/story/jd21qdms/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Toronto Sun",
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 2,
-          "place": "Ontario",
-          "firstSeen": "2026-12-11T19:31:07.000Z",
-          "lastSeen": "2026-12-11T21:30:44.000Z"
         }
       ],
       "breaking": [],
