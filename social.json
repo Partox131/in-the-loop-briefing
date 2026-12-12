@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:55:33.233Z",
+  "generatedAt": "2026-12-12T04:11:16.416Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,7 +9,7 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 432,
-      "posts": 683,
+      "posts": 680,
       "confirmed": 37,
       "disputed": 0,
       "newStories": 37,
@@ -92,25 +92,6 @@
           "lastSeen": "2026-12-11T22:36:50.000Z"
         },
         {
-          "headline": "Netanyahu the 'Butcher of Gaza’ defeated: Rezaei.",
-          "url": "https://en.mehrnews.com/news/250044/Netanyahu-the-Butcher-of-Gaza-defeated-Rezaei",
-          "page": "https://inthelooplive.com/story/0nw44d5q/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Mehr News",
-            "Middle East Monitor",
-            "Anadolu Agency",
-            "Press TV",
-            "IRNA",
-            "Abu Ali Express"
-          ],
-          "outletCount": 7,
-          "place": "Gaza",
-          "firstSeen": "2026-12-11T04:01:01.000Z",
-          "lastSeen": "2026-12-11T14:05:01.055Z"
-        },
-        {
           "headline": "Israeli forces kill 22-year-old Palestinian hours after engagement ceremony.",
           "url": "https://t.me/presstv/218418",
           "page": "https://inthelooplive.com/story/tj3xv4wt/",
@@ -128,6 +109,25 @@
           "place": "West Bank",
           "firstSeen": "2026-12-11T09:21:28.000Z",
           "lastSeen": "2026-12-11T20:57:42.000Z"
+        },
+        {
+          "headline": "Netanyahu the 'Butcher of Gaza’ defeated: Rezaei.",
+          "url": "https://en.mehrnews.com/news/250044/Netanyahu-the-Butcher-of-Gaza-defeated-Rezaei",
+          "page": "https://inthelooplive.com/story/0nw44d5q/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Mehr News",
+            "Middle East Monitor",
+            "Anadolu Agency",
+            "Press TV",
+            "IRNA",
+            "Abu Ali Express"
+          ],
+          "outletCount": 6,
+          "place": "Gaza",
+          "firstSeen": "2026-12-11T05:59:52.000Z",
+          "lastSeen": "2026-12-11T14:05:01.055Z"
         },
         {
           "headline": "Iran bars all ships docking in Israel from crossing Hormuz.",
@@ -174,11 +174,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 447,
-      "posts": 730,
-      "confirmed": 59,
+      "stories": 448,
+      "posts": 727,
+      "confirmed": 58,
       "disputed": 1,
-      "newStories": 34,
+      "newStories": 31,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -218,6 +218,25 @@
           "place": "Poland",
           "firstSeen": "2026-12-11T05:25:34.082Z",
           "lastSeen": "2026-12-11T20:22:00.000Z"
+        },
+        {
+          "headline": "Fires reported at Russian Baltic Sea port, near chemical plant amid overnight drone attacks",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4enz6upk22x",
+          "page": "https://inthelooplive.com/story/o1l0urns/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Kyiv Post",
+            "Meduza",
+            "Shafaq News",
+            "TASS",
+            "OSINT Live"
+          ],
+          "outletCount": 6,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-11T05:21:35.000Z",
+          "lastSeen": "2026-12-11T09:17:01.673Z"
         },
         {
           "headline": "Russian strike on bus kills 20 in Ukraine’s Zaporizhzhia.",
@@ -273,31 +292,14 @@
           "lastSeen": "2026-12-11T13:41:31.795Z"
         },
         {
-          "headline": "Fires reported at Russian Baltic Sea port, near chemical plant amid overnight drone attacks",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4enz6upk22x",
-          "page": "https://inthelooplive.com/story/o1l0urns/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Independent",
-            "Kyiv Post",
-            "Shafaq News",
-            "OSINT Live"
-          ],
-          "outletCount": 4,
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-11T05:21:35.000Z",
-          "lastSeen": "2026-12-11T08:20:23.651Z"
-        },
-        {
-          "headline": "⚡️ US Embassy moves staff to remote work as Russia continues to attack Kyiv..",
-          "url": "https://t.me/KyivIndependent_official/57550",
+          "headline": "The US Embassy in Kyiv has moved to remote operations because of the risk of Russian strikes and will resume public services on Monday, Dec.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4eyzjkup22p",
           "page": "https://inthelooplive.com/story/dnpg044m/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Kyiv Independent",
             "Kyiv Post",
+            "Kyiv Independent",
             "Ukrainska Pravda",
             "WarFront Witness"
           ],
@@ -332,11 +334,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 61,
-      "posts": 72,
+      "stories": 60,
+      "posts": 71,
       "confirmed": 7,
       "disputed": 0,
-      "newStories": 2,
+      "newStories": 1,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -466,11 +468,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 373,
-      "posts": 610,
+      "stories": 375,
+      "posts": 613,
       "confirmed": 59,
       "disputed": 0,
-      "newStories": 75,
+      "newStories": 70,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -501,8 +503,8 @@
           "outlets": [
             "Al Jazeera",
             "Associated Press",
-            "PBS",
             "Politico",
+            "PBS",
             "Washington Examiner",
             "New York Times"
           ],
@@ -560,8 +562,8 @@
             "Bloomberg",
             "Associated Press",
             "New York Times",
-            "Reuters",
-            "USA Today"
+            "USA Today",
+            "Reuters"
           ],
           "outletCount": 9,
           "place": "Supreme Court",
@@ -631,7 +633,7 @@
           "headline": "The Supreme Court has agreed to review the Trump administration's maneuvering to install acting federal prosecutors without Senate confirmation in a case that could have wide impl…",
           "url": "https://bsky.app/profile/cnn.com/post/3n4gvtiulkv2m",
           "page": "https://inthelooplive.com/story/jb7loxeu/",
-          "outlets": 7,
+          "outlets": 5,
           "names": [
             "CNN",
             "Bloomberg",
@@ -673,11 +675,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 148,
-      "posts": 170,
+      "stories": 147,
+      "posts": 169,
       "confirmed": 15,
       "disputed": 0,
-      "newStories": 23,
+      "newStories": 22,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
