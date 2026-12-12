@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T07:02:41.728Z",
+  "generatedAt": "2026-12-12T07:18:11.982Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 417,
-      "posts": 659,
-      "confirmed": 34,
+      "stories": 413,
+      "posts": 657,
+      "confirmed": 36,
       "disputed": 0,
-      "newStories": 29,
+      "newStories": 31,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -54,25 +54,6 @@
           "lastSeen": "2026-12-11T17:43:15.000Z"
         },
         {
-          "headline": "Middle East latest: Houthi drones fired towards Saudi Arabia intercepted",
-          "url": "https://www.thenationalnews.com/news/mena/2026/12/12/live-latest-saudi-arabia-houthis-yemen/",
-          "page": "https://inthelooplive.com/story/m2b6afic/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The National",
-            "Anadolu Agency",
-            "Khaleej Times",
-            "Arab News",
-            "Middle East Eye",
-            "Gulf News"
-          ],
-          "outletCount": 9,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T10:29:14.000Z",
-          "lastSeen": "2026-12-12T06:08:36.000Z"
-        },
-        {
           "headline": "New Israeli defense minister brings back administrative detention for violent West Bank settlers.",
           "url": "https://www.washingtonexaminer.com/news/world/4831524/israel-defense-minister-revives-administrative-detention-violent-west-bank-settlers/",
           "page": "https://inthelooplive.com/story/ctr30nz6/",
@@ -92,6 +73,25 @@
           "lastSeen": "2026-12-11T22:36:50.000Z"
         },
         {
+          "headline": "Middle East latest: Houthi drones fired towards Saudi Arabia intercepted",
+          "url": "https://www.thenationalnews.com/news/mena/2026/12/12/live-latest-saudi-arabia-houthis-yemen/",
+          "page": "https://inthelooplive.com/story/m2b6afic/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The National",
+            "Anadolu Agency",
+            "Khaleej Times",
+            "Arab News",
+            "Middle East Eye",
+            "Shafaq News"
+          ],
+          "outletCount": 6,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-11T10:29:14.000Z",
+          "lastSeen": "2026-12-12T06:08:36.000Z"
+        },
+        {
           "headline": "Israeli forces kill 22-year-old Palestinian hours after engagement ceremony.",
           "url": "https://t.me/presstv/218418",
           "page": "https://inthelooplive.com/story/tj3xv4wt/",
@@ -100,14 +100,14 @@
           "outlets": [
             "Press TV",
             "Middle East Monitor",
-            "Quds News Network",
             "Anadolu Agency",
             "The Cradle",
-            "WarfareAnalysis"
+            "Arab News",
+            "Quds News Network"
           ],
           "outletCount": 6,
           "place": "West Bank",
-          "firstSeen": "2026-12-11T09:21:28.000Z",
+          "firstSeen": "2026-12-11T11:08:13.000Z",
           "lastSeen": "2026-12-11T20:57:42.000Z"
         },
         {
@@ -175,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 441,
-      "posts": 696,
+      "stories": 444,
+      "posts": 698,
       "confirmed": 52,
       "disputed": 1,
-      "newStories": 22,
+      "newStories": 23,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -221,23 +221,23 @@
           "lastSeen": "2026-12-11T19:28:27.000Z"
         },
         {
-          "headline": "Russian strike on bus kills 20 in Ukraine’s Zaporizhzhia.",
-          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/11/russian-strike-on-bus-kills-20-in-ukraines-zaporizhzhia?traffic_source=rss",
+          "headline": "Russian strike on bus in Zaporizhzhia: death toll rises to six.",
+          "url": "https://www.pravda.com.ua/eng/news/2026/12/12/8067398/",
           "page": "https://inthelooplive.com/story/4k3ljoy9/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Ukrainska Pravda",
             "Al Jazeera",
             "Meduza",
             "Ukrinform",
             "Kyiv Post",
-            "OSINT Live",
-            "Clash Report"
+            "OSINT Live"
           ],
-          "outletCount": 6,
+          "outletCount": 7,
           "place": "Front line",
           "firstSeen": "2026-12-11T14:08:37.000Z",
-          "lastSeen": "2026-12-11T21:15:44.000Z"
+          "lastSeen": "2026-12-12T00:41:00.000Z"
         },
         {
           "headline": "Germany Eyes 4–10 Radars in Poland and Romania to Detect Russian Ballistic Missiles for Ukraine",
@@ -284,8 +284,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Ukrainska Pravda",
-            "Kyiv Post",
             "Kyiv Independent",
+            "Kyiv Post",
             "Militarnyi"
           ],
           "outletCount": 4,
@@ -311,21 +311,21 @@
           "lastSeen": "2026-12-11T13:41:31.795Z"
         },
         {
-          "headline": "The US Embassy in Kyiv has moved to remote operations because of the risk of Russian strikes and will resume public services on Monday, Dec.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n4eyzjkup22p",
-          "page": "https://inthelooplive.com/story/dnpg044m/",
+          "headline": "Kushner: No Final Commitments on Ukraine’s Postwar Security After Brussels Talks.",
+          "url": "https://www.kyivpost.com/post/92742",
+          "page": "https://inthelooplive.com/story/snxdt9yf/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Kyiv Post",
-            "Kyiv Independent",
-            "Ukrainska Pravda",
-            "WarFront Witness"
+            "Ukrinform",
+            "TASS",
+            "Anadolu Agency"
           ],
           "outletCount": 4,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-11T07:08:00.000Z",
-          "lastSeen": "2026-12-11T10:16:21.000Z"
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T14:50:03.000Z",
+          "lastSeen": "2026-12-11T17:32:50.760Z"
         }
       ],
       "breaking": [],
@@ -336,28 +336,13 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 56,
-      "posts": 66,
+      "stories": 55,
+      "posts": 64,
       "confirmed": 5,
       "disputed": 0,
       "newStories": 2,
       "busiestPlace": "Beijing and US–China",
       "top": [
-        {
-          "headline": "Original post on pbs.idv.tw",
-          "url": "https://bsky.app/profile/taipei-times.pbs.idv.tw.ap.brid.gy/post/3n4frf4s3f652",
-          "page": "https://inthelooplive.com/story/vrz6iymc/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Taipei Times",
-            "Central News Agency"
-          ],
-          "outletCount": 2,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-11T07:15:02.000Z",
-          "lastSeen": "2026-12-11T16:03:40.000Z"
-        },
         {
           "headline": "Over half of Americans back defense of S.",
           "url": "https://www.koreatimes.co.kr/foreignaffairs/20261212/over-half-of-americans-back-defense-of-s-korea-in-simultaneous-conflicts-involving-taiwan-survey",
@@ -419,6 +404,21 @@
           "lastSeen": "2026-12-11T17:56:49.000Z"
         },
         {
+          "headline": "Original post on pbs.idv.tw",
+          "url": "https://bsky.app/profile/taipei-times.pbs.idv.tw.ap.brid.gy/post/3n4frf4s3f652",
+          "page": "https://inthelooplive.com/story/vrz6iymc/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Taipei Times",
+            "Central News Agency"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-11T09:30:02.000Z",
+          "lastSeen": "2026-12-11T16:03:40.000Z"
+        },
+        {
           "headline": "UK plays down Chinese claim of closer military ties",
           "url": "https://bsky.app/profile/euronews.com/post/3n4g43gzenl2s",
           "page": "https://inthelooplive.com/story/yryaqswg/",
@@ -470,10 +470,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 373,
-      "posts": 608,
-      "confirmed": 55,
+      "posts": 607,
+      "confirmed": 54,
       "disputed": 0,
-      "newStories": 43,
+      "newStories": 37,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -545,7 +545,7 @@
             "Japan Today",
             "Independent",
             "France 24",
-            "Euronews"
+            "Washington Examiner"
           ],
           "outletCount": 10,
           "place": "Congress",
@@ -651,11 +651,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 136,
-      "posts": 159,
+      "stories": 139,
+      "posts": 163,
       "confirmed": 16,
       "disputed": 0,
-      "newStories": 5,
+      "newStories": 8,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
