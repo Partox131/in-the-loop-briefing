@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:09:30.777Z",
+  "generatedAt": "2026-12-12T11:25:05.553Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,10 +9,10 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 409,
-      "posts": 668,
-      "confirmed": 38,
+      "posts": 660,
+      "confirmed": 37,
       "disputed": 0,
-      "newStories": 60,
+      "newStories": 66,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -29,7 +29,7 @@
             "Anadolu Agency",
             "The Cradle"
           ],
-          "outletCount": 16,
+          "outletCount": 15,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-11T11:48:05.000Z",
           "lastSeen": "2026-12-11T21:46:31.000Z"
@@ -73,25 +73,6 @@
           "lastSeen": "2026-12-12T10:24:01.000Z"
         },
         {
-          "headline": "▶️ Footage shows a massive explosion and fire aboard a supertanker carrying more than two million barrels of crude oil after it struck a sea mine south of the Strait of Hormuz, ac…",
-          "url": "https://t.me/presstv/218470",
-          "page": "https://inthelooplive.com/story/s0ubaazk/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Press TV",
-            "Ynet News",
-            "TASS",
-            "Middle East Monitor",
-            "IRNA",
-            "Shafaq News"
-          ],
-          "outletCount": 7,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-11T11:09:38.000Z",
-          "lastSeen": "2026-12-12T10:15:14.000Z"
-        },
-        {
           "headline": "New Israeli defense minister brings back administrative detention for violent West Bank settlers.",
           "url": "https://www.washingtonexaminer.com/news/world/4831524/israel-defense-minister-revives-administrative-detention-violent-west-bank-settlers/",
           "page": "https://inthelooplive.com/story/ctr30nz6/",
@@ -111,23 +92,23 @@
           "lastSeen": "2026-12-11T22:36:50.000Z"
         },
         {
-          "headline": "A Palestinian couple, including a pregnant woman, were killed in an Israeli airstrike targeting tents sheltering displaced families in Al-Mawasi, west of Khan Younis, in southern …",
-          "url": "https://t.me/QudsNen/248098",
+          "headline": "Gaza baby delivered after Israeli strike kills pregnant mother and father.",
+          "url": "https://t.me/presstv/218474",
           "page": "https://inthelooplive.com/story/0fjsxqxf/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Press TV",
             "Quds News Network",
             "The Cradle",
             "Middle East Eye",
-            "Press TV",
             "Middle East Now",
             "WarfareAnalysis"
           ],
           "outletCount": 6,
           "place": "Gaza",
           "firstSeen": "2026-12-12T00:28:57.000Z",
-          "lastSeen": "2026-12-12T10:28:51.000Z"
+          "lastSeen": "2026-12-12T11:00:00.000Z"
         },
         {
           "headline": "Tanker struck by unidentified projectile in Strait of Hormuz: UK maritime agency.",
@@ -147,6 +128,24 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-12T00:30:58.000Z",
           "lastSeen": "2026-12-12T06:18:24.123Z"
+        },
+        {
+          "headline": "Israeli forces killed Palestinian Muneer Rami Qaddah, 22, hours after his engagement ceremony in the occupied West Bank village of Shuqba early on Friday.",
+          "url": "https://bsky.app/profile/thenewarab.bsky.social/post/3n4hlw63etk2r",
+          "page": "https://inthelooplive.com/?alert=ne6cqbew&topic=west-bank",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The New Arab",
+            "Press TV",
+            "Middle East Monitor",
+            "Quds News Network",
+            "Anadolu Agency"
+          ],
+          "outletCount": 5,
+          "place": "West Bank",
+          "firstSeen": "2026-12-11T11:57:32.000Z",
+          "lastSeen": "2026-12-12T09:31:13.752Z"
         },
         {
           "headline": "Saudi Crown Prince Mohammed bin Salman has canceled his participation in the G20 summit to oversee the kingdom’s security amid escalating Houthi attacks, Saudi broadcaster Al Arab…",
@@ -175,11 +174,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 374,
-      "posts": 607,
-      "confirmed": 50,
+      "stories": 372,
+      "posts": 604,
+      "confirmed": 49,
       "disputed": 1,
-      "newStories": 39,
+      "newStories": 45,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -190,16 +189,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Axios",
-            "France 24",
             "Guardian",
             "Japan Times",
             "Japan Today",
-            "Gulf News"
+            "Gulf News",
+            "CNA"
           ],
-          "outletCount": 14,
+          "outletCount": 13,
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T17:24:16.000Z",
-          "lastSeen": "2026-12-12T09:21:34.000Z"
+          "lastSeen": "2026-12-12T02:56:14.000Z"
         },
         {
           "headline": "Trump, Putin agree on ceasefire in Ukraine from December 31 to January 2.",
@@ -300,8 +299,8 @@
           "outlets": [
             "Ukrainska Pravda",
             "Kyiv Independent",
-            "Kyiv Post",
-            "Militarnyi"
+            "Militarnyi",
+            "Kyiv Post"
           ],
           "outletCount": 4,
           "place": "Ukraine–Russia war",
@@ -309,21 +308,21 @@
           "lastSeen": "2026-12-11T20:08:59.000Z"
         },
         {
-          "headline": "Kushner: No Final Commitments on Ukraine’s Postwar Security After Brussels Talks.",
-          "url": "https://www.kyivpost.com/post/92742",
-          "page": "https://inthelooplive.com/story/snxdt9yf/",
+          "headline": "Vladimir Putin decided against attending next week's G20 summit in Miami over concerns Donald Trump would also invite Volodymyr Zelensky.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4hs3vwsgc2r",
+          "page": "https://inthelooplive.com/?alert=uc4j6y1k&topic=ukraine-war",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Kyiv Post",
-            "Ukrinform",
-            "TASS",
+            "Kyiv Independent",
+            "Ukrainska Pravda",
             "Anadolu Agency"
           ],
           "outletCount": 4,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T14:50:03.000Z",
-          "lastSeen": "2026-12-11T17:32:50.760Z"
+          "firstSeen": "2026-12-11T19:17:29.000Z",
+          "lastSeen": "2026-12-12T11:21:48.996Z"
         }
       ],
       "breaking": [],
@@ -469,11 +468,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 342,
-      "posts": 558,
+      "stories": 343,
+      "posts": 559,
       "confirmed": 46,
       "disputed": 0,
-      "newStories": 12,
+      "newStories": 16,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -637,11 +636,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 127,
-      "posts": 147,
-      "confirmed": 13,
+      "stories": 128,
+      "posts": 152,
+      "confirmed": 14,
       "disputed": 0,
-      "newStories": 6,
+      "newStories": 10,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -660,6 +659,23 @@
           "place": "Manitoba and Saskatchewan",
           "firstSeen": "2026-12-11T15:00:38.000Z",
           "lastSeen": "2026-12-11T18:45:55.000Z"
+        },
+        {
+          "headline": "Canada Pays Carmaker to Mothball Plant and Keep Workers Until Trump Leaves.",
+          "url": "https://www.nytimes.com/2026/12/11/world/canada/autos-trade-tariffs-stellantis.html",
+          "page": "https://inthelooplive.com/story/dqkvmcz0/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "New York Times",
+            "Western Standard",
+            "Global News",
+            "iPolitics"
+          ],
+          "outletCount": 4,
+          "place": "Ontario",
+          "firstSeen": "2026-12-11T13:11:05.000Z",
+          "lastSeen": "2026-12-11T18:38:08.000Z"
         },
         {
           "headline": "India’s Modi arrives in Canada with a trade deal in sight 2 years after diplomatic expulsions.",
@@ -694,6 +710,36 @@
           "lastSeen": "2026-12-12T00:20:25.000Z"
         },
         {
+          "headline": "'A deadly serious business': What the new Canadian foreign spy service might do.",
+          "url": "https://www.thestar.com/politics/federal/a-deadly-serious-business-what-the-new-canadian-foreign-spy-service-might-do/article_95ea8876-a14c-55a0-a34f-82edfa82b5ae.html",
+          "page": "https://inthelooplive.com/?segment=ca&alert=oelki294&topic=ca-bills",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Toronto Star",
+            "Al Jazeera"
+          ],
+          "outletCount": 2,
+          "place": "Bills in Parliament",
+          "firstSeen": "2026-12-11T14:02:06.000Z",
+          "lastSeen": "2026-12-12T11:00:21.000Z"
+        },
+        {
+          "headline": "Indian Prime Minister Narendra Modi set to visit Parliament Hill, Rideau Hall today.",
+          "url": "https://www.thestar.com/politics/federal/indian-prime-minister-narendra-modi-set-to-visit-parliament-hill-rideau-hall-today/article_57ba00c7-6927-57c1-815f-fdfcb0577861.html",
+          "page": "https://inthelooplive.com/story/ne5zq16s/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Toronto Star",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "House of Commons",
+          "firstSeen": "2026-12-12T11:00:19.000Z",
+          "lastSeen": "2026-12-12T11:00:19.000Z"
+        },
+        {
           "headline": "Indian PM hails 'new momentum' in Canada ties in Toronto stadium speech.",
           "url": "https://www.channelnewsasia.com/world/narendra-modi-new-momentum-india-canada-ties-6711716",
           "page": "https://inthelooplive.com/story/f7dwq9bw/",
@@ -722,51 +768,6 @@
           "place": "Ontario",
           "firstSeen": "2026-12-11T21:39:10.000Z",
           "lastSeen": "2026-12-12T01:45:26.695Z"
-        },
-        {
-          "headline": "Criminal networks recruit GTA youths to traffic drugs in Northern Ontario.",
-          "url": "https://torontosun.com/news/local-news/criminal-networks-recruit-gta-youths-traffic-drugs-northern-ontario",
-          "page": "https://inthelooplive.com/story/jd21qdms/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Toronto Sun",
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 2,
-          "place": "Ontario",
-          "firstSeen": "2026-12-11T19:31:07.000Z",
-          "lastSeen": "2026-12-11T21:30:44.000Z"
-        },
-        {
-          "headline": "Indian Prime Minister Modi Holds Rally in Toronto, Drawing Thousands.",
-          "url": "https://www.nytimes.com/2026/12/11/world/canada/modi-india-toronto-rally.html",
-          "page": "https://inthelooplive.com/story/sl74qvwk/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "New York Times",
-            "Global News"
-          ],
-          "outletCount": 2,
-          "place": "Trade agreement review",
-          "firstSeen": "2026-12-11T12:36:59.000Z",
-          "lastSeen": "2026-12-12T02:13:21.000Z"
-        },
-        {
-          "headline": "Canada Pays Carmaker to Mothball Plant and Keep Workers Until Trump Leaves.",
-          "url": "https://www.nytimes.com/2026/12/11/world/canada/autos-trade-tariffs-stellantis.html",
-          "page": "https://inthelooplive.com/story/dqkvmcz0/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "New York Times",
-            "Western Standard"
-          ],
-          "outletCount": 2,
-          "place": "Ontario",
-          "firstSeen": "2026-12-11T16:15:24.000Z",
-          "lastSeen": "2026-12-11T18:38:08.000Z"
         }
       ],
       "breaking": [],
