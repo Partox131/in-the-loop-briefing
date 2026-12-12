@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T06:31:33.628Z",
+  "generatedAt": "2026-12-12T06:47:08.395Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,10 +9,10 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 418,
-      "posts": 663,
+      "posts": 662,
       "confirmed": 34,
       "disputed": 0,
-      "newStories": 27,
+      "newStories": 28,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -175,31 +175,50 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 432,
-      "posts": 701,
+      "stories": 439,
+      "posts": 698,
       "confirmed": 55,
       "disputed": 1,
-      "newStories": 24,
+      "newStories": 21,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
-          "headline": "Trump says Putin has agreed to holiday ceasefires with Ukraine",
-          "url": "https://bsky.app/profile/nbcnews.com/post/3n4g24pfe572z",
-          "page": "https://inthelooplive.com/?alert=dce3su9m&topic=ukraine-war",
+          "headline": "Trump says Putin agrees to Ukraine ceasefire during holidays",
+          "url": "https://bsky.app/profile/axios.com/post/3n4fxvkwdis23",
+          "page": "https://inthelooplive.com/story/7vx3p9mn/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "NBC News",
             "Axios",
-            "Meduza",
             "Guardian",
             "CBS News",
-            "Japan Times"
+            "Kyiv Post",
+            "Japan Times",
+            "Japan Today"
           ],
-          "outletCount": 27,
+          "outletCount": 12,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T17:24:16.000Z",
+          "lastSeen": "2026-12-12T02:56:14.000Z"
+        },
+        {
+          "headline": "Trump, Putin agree on ceasefire in Ukraine from December 31 to January 2.",
+          "url": "https://tass.com/politics/2233881",
+          "page": "https://inthelooplive.com/story/7vx3p9mn/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "TASS",
+            "Abu Ali Express",
+            "Jerusalem Post",
+            "OSINT Live",
+            "Liveuamap",
+            "Clash Report"
+          ],
+          "outletCount": 7,
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T17:07:02.000Z",
-          "lastSeen": "2026-12-12T02:56:14.000Z"
+          "lastSeen": "2026-12-11T19:28:27.000Z"
         },
         {
           "headline": "Germany Eyes 4–10 Radars in Poland and Romania to Detect Russian Ballistic Missiles for Ukraine",
@@ -258,6 +277,24 @@
           "lastSeen": "2026-12-11T09:17:01.673Z"
         },
         {
+          "headline": "U.S. President Donald Trump announces holiday ceasefires in Ukraine after a call with Russian President Vladimir Putin — Meduza",
+          "url": "https://bsky.app/profile/meduza.io/post/3n4g7syxvja26",
+          "page": "https://inthelooplive.com/story/7vx3p9mn/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Meduza",
+            "CNN",
+            "The Hill",
+            "Washington Examiner",
+            "New York Post"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T17:22:58.000Z",
+          "lastSeen": "2026-12-11T21:03:01.963Z"
+        },
+        {
           "headline": "Russia plans to deploy at least 200 jet-powered drones daily – Ukrainian intelligence",
           "url": "https://bsky.app/profile/pravda.ua/post/3n4fikq2sck2q",
           "page": "https://inthelooplive.com/story/gqym8qha/",
@@ -290,40 +327,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T10:58:54.000Z",
           "lastSeen": "2026-12-11T13:41:31.795Z"
-        },
-        {
-          "headline": "The US Embassy in Kyiv has moved to remote operations because of the risk of Russian strikes and will resume public services on Monday, Dec.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n4eyzjkup22p",
-          "page": "https://inthelooplive.com/story/dnpg044m/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "Kyiv Independent",
-            "Ukrainska Pravda",
-            "WarFront Witness"
-          ],
-          "outletCount": 4,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-11T07:08:00.000Z",
-          "lastSeen": "2026-12-11T10:16:21.000Z"
-        },
-        {
-          "headline": "Ukraine reports first successful use of drone swarm technology in combat",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4fvsyhgt22i",
-          "page": "https://inthelooplive.com/story/9gigwbfi/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Independent",
-            "Interfax-Ukraine",
-            "Ukrainska Pravda",
-            "ECFR"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T15:33:00.000Z",
-          "lastSeen": "2026-12-11T18:19:35.000Z"
         }
       ],
       "breaking": [],
@@ -335,7 +338,7 @@
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
       "stories": 56,
-      "posts": 66,
+      "posts": 67,
       "confirmed": 6,
       "disputed": 0,
       "newStories": 2,
@@ -468,11 +471,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 373,
+      "stories": 372,
       "posts": 609,
       "confirmed": 56,
       "disputed": 0,
-      "newStories": 47,
+      "newStories": 46,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -609,22 +612,23 @@
           "lastSeen": "2026-12-11T23:45:23.000Z"
         },
         {
-          "headline": "US Senate Democrats probe Trump's use of $300 million TikTok settlement for arch",
-          "url": "https://bsky.app/profile/reuters.com/post/3n4g2533mxk27",
-          "page": "https://inthelooplive.com/story/d4xz83fa/",
+          "headline": "US Senate passes stopgap funding bill to avert Christmas shutdown",
+          "url": "https://bsky.app/profile/en.france24.com/post/3n4h7jef4d72k",
+          "page": "https://inthelooplive.com/?segment=us&alert=7ki5gzye&topic=funding",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Reuters",
             "France 24",
-            "CNA",
-            "New York Times",
-            "Jerusalem Post"
+            "Korea Times",
+            "Khaleej Times",
+            "Japan Times",
+            "Gulf News",
+            "Kyiv Post"
           ],
-          "outletCount": 5,
-          "place": "Congress",
-          "firstSeen": "2026-12-11T13:00:05.000Z",
-          "lastSeen": "2026-12-11T18:40:18.000Z"
+          "outletCount": 6,
+          "place": "Government funding",
+          "firstSeen": "2026-12-11T09:11:23.000Z",
+          "lastSeen": "2026-12-12T06:22:00.000Z"
         }
       ],
       "breaking": [],
@@ -633,11 +637,11 @@
           "headline": "US Senate passes stopgap funding bill to avert Christmas shutdown",
           "url": "https://bsky.app/profile/en.france24.com/post/3n4h7jef4d72k",
           "page": "https://inthelooplive.com/story/py9l0axm/",
-          "outlets": 4,
+          "outlets": 5,
           "names": [
+            "Korea Times",
             "Khaleej Times",
-            "Japan Times",
-            "Gulf News"
+            "Japan Times"
           ],
           "place": "Government funding",
           "firstSeen": "2026-12-11T09:11:23.000Z"
