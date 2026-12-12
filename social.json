@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:43:01.497Z",
+  "generatedAt": "2026-12-12T12:58:48.359Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,13 +8,32 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 412,
-      "posts": 658,
-      "confirmed": 39,
+      "stories": 403,
+      "posts": 648,
+      "confirmed": 38,
       "disputed": 0,
-      "newStories": 86,
+      "newStories": 88,
       "busiestPlace": "Gaza",
       "top": [
+        {
+          "headline": "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port.",
+          "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-attacks-riyadh-financial-district-jeddah-port",
+          "page": "https://inthelooplive.com/story/hdmhmwpo/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al-Monitor",
+            "Shafaq News",
+            "The New Arab",
+            "The National",
+            "Anadolu Agency",
+            "CBS News"
+          ],
+          "outletCount": 10,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-11T13:02:24.000Z",
+          "lastSeen": "2026-12-11T21:46:31.000Z"
+        },
         {
           "headline": "Saudi-led coalition intercepts two Houthi missiles.",
           "url": "https://www.newarab.com/news/saudi-led-coalition-intercepts-two-houthi-missiles",
@@ -29,29 +48,10 @@
             "Arab News",
             "Middle East Eye"
           ],
-          "outletCount": 10,
+          "outletCount": 9,
           "place": "Gaza",
           "firstSeen": "2026-12-11T14:21:01.000Z",
           "lastSeen": "2026-12-12T08:31:56.000Z"
-        },
-        {
-          "headline": "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port.",
-          "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-attacks-riyadh-financial-district-jeddah-port",
-          "page": "https://inthelooplive.com/story/hdmhmwpo/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al-Monitor",
-            "Shafaq News",
-            "The National",
-            "Anadolu Agency",
-            "Press TV",
-            "CBS News"
-          ],
-          "outletCount": 10,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-11T12:58:07.000Z",
-          "lastSeen": "2026-12-11T21:46:31.000Z"
         },
         {
           "headline": "❗️ IRGC brings down three advanced US Red Dragon attack drones over southern Iran.",
@@ -73,6 +73,25 @@
           "lastSeen": "2026-12-12T10:24:01.000Z"
         },
         {
+          "headline": "Supertanker catches fire after striking naval mine in Hormuz: Iran’s IRGC",
+          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n4huqcm4ts2f",
+          "page": "https://inthelooplive.com/story/s0ubaazk/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Middle East Monitor",
+            "Middle East Eye",
+            "Press TV",
+            "Anadolu Agency",
+            "Ynet News",
+            "Geopolitics Prime"
+          ],
+          "outletCount": 7,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-11T14:15:09.000Z",
+          "lastSeen": "2026-12-12T12:25:28.000Z"
+        },
+        {
           "headline": "New Israeli defense minister brings back administrative detention for violent West Bank settlers.",
           "url": "https://www.washingtonexaminer.com/news/world/4831524/israel-defense-minister-revives-administrative-detention-violent-west-bank-settlers/",
           "page": "https://inthelooplive.com/story/ctr30nz6/",
@@ -90,25 +109,6 @@
           "place": "West Bank",
           "firstSeen": "2026-12-11T13:16:49.000Z",
           "lastSeen": "2026-12-11T22:36:50.000Z"
-        },
-        {
-          "headline": "IRGC navy says supertanker exploded after hitting Hormuz mine",
-          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-navy-says-supertanker-exploded-after-hitting-hormuz-mine",
-          "page": "https://inthelooplive.com/story/fj0mnjal/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Middle East Eye",
-            "Middle East Monitor",
-            "Press TV",
-            "Anadolu Agency",
-            "Geopolitics Prime",
-            "WarFront Witness"
-          ],
-          "outletCount": 6,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-11T12:53:19.000Z",
-          "lastSeen": "2026-12-12T12:25:28.000Z"
         },
         {
           "headline": "Tanker struck by unidentified projectile in Strait of Hormuz: UK maritime agency.",
@@ -130,14 +130,14 @@
           "lastSeen": "2026-12-12T06:18:24.123Z"
         },
         {
-          "headline": "Gaza baby delivered after Israeli strike kills pregnant mother and father.",
-          "url": "https://t.me/presstv/218474",
+          "headline": "14-year-old Hala Abu Musa recounts the terrifying moments when Israeli forces bombed her family’s metal-roofed home in Al-Mawasi, Khan Younis, in the southern Gaza Strip, killing …",
+          "url": "https://t.me/QudsNen/248108",
           "page": "https://inthelooplive.com/story/0fjsxqxf/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
-            "Press TV",
             "Quds News Network",
+            "Press TV",
             "The Cradle",
             "Middle East Now",
             "WarfareAnalysis"
@@ -145,7 +145,7 @@
           "outletCount": 5,
           "place": "Gaza",
           "firstSeen": "2026-12-12T00:28:57.000Z",
-          "lastSeen": "2026-12-12T11:00:00.000Z"
+          "lastSeen": "2026-12-12T12:41:36.000Z"
         },
         {
           "headline": "🔻 IAEA chief must condemn aggression, not praise its outcomes: Iran.",
@@ -173,11 +173,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 357,
-      "posts": 564,
-      "confirmed": 45,
+      "stories": 362,
+      "posts": 566,
+      "confirmed": 43,
       "disputed": 0,
-      "newStories": 58,
+      "newStories": 59,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -290,6 +290,23 @@
           "lastSeen": "2026-12-11T20:08:59.000Z"
         },
         {
+          "headline": "Ukraine reports first successful use of drone swarm technology in combat",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4fvsyhgt22i",
+          "page": "https://inthelooplive.com/story/9gigwbfi/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Interfax-Ukraine",
+            "Ukrainska Pravda",
+            "ECFR"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T15:33:00.000Z",
+          "lastSeen": "2026-12-11T18:19:35.000Z"
+        },
+        {
           "headline": "Kushner: No Final Commitments on Ukraine’s Postwar Security After Brussels Talks.",
           "url": "https://www.kyivpost.com/post/92742",
           "page": "https://inthelooplive.com/story/snxdt9yf/",
@@ -305,23 +322,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T14:50:03.000Z",
           "lastSeen": "2026-12-11T17:32:50.760Z"
-        },
-        {
-          "headline": "The IMF warned that Ukraine cannot borrow on international capital markets without risking its debt sustainability rules, deepening Kyiv's reliance on grants and concessional aid.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n4hq7twzdc2r",
-          "page": "https://inthelooplive.com/story/ohdzfrqh/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "TASS",
-            "Ukrainska Pravda",
-            "DD Geopolitics"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T20:24:59.000Z",
-          "lastSeen": "2026-12-12T10:48:13.641Z"
         }
       ],
       "breaking": [],
@@ -332,9 +332,9 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 48,
-      "posts": 58,
-      "confirmed": 4,
+      "stories": 43,
+      "posts": 54,
+      "confirmed": 3,
       "disputed": 0,
       "newStories": 10,
       "busiestPlace": "Beijing and US–China",
@@ -347,12 +347,14 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Hong Kong Free Press",
+            "NPR",
             "Washington Examiner",
-            "The Hill"
+            "OSINT Live",
+            "The Defender Dome"
           ],
-          "outletCount": 3,
+          "outletCount": 5,
           "place": "Beijing and US–China",
-          "firstSeen": "2026-12-11T12:50:43.000Z",
+          "firstSeen": "2026-12-11T16:01:47.000Z",
           "lastSeen": "2026-12-12T07:25:49.000Z"
         },
         {
@@ -384,21 +386,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-11T13:28:02.749Z",
           "lastSeen": "2026-12-11T16:45:35.000Z"
-        },
-        {
-          "headline": "OSINTdefender The Chinese Embassy in the United States has announced that Chinese President Xi Jinping will attend the G20 summit in Miami, Florida December 13th-16th.….",
-          "url": "https://t.me/OSINTLive/601610",
-          "page": "https://inthelooplive.com/story/uc9hx4kj/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "OSINT Live",
-            "The Defender Dome"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-11T17:29:12.000Z",
-          "lastSeen": "2026-12-11T17:56:49.000Z"
         },
         {
           "headline": "WarMonitor RT @McFaul: If China had the world's most advanced chips, do you really think Beijing would allow Chinese companies to sell them to us?.",
@@ -456,6 +443,20 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-11T18:37:03.126Z",
           "lastSeen": "2026-12-12T06:40:02.897Z"
+        },
+        {
+          "headline": "Would Japan Fight in a Taiwan Strait War?",
+          "url": "https://bsky.app/profile/thediplomat.com/post/3n4hpjzcisy23",
+          "page": "https://inthelooplive.com/?alert=7hvxpy1r&topic=taiwan",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Diplomat"
+          ],
+          "outletCount": 1,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-11T14:30:59.456Z",
+          "lastSeen": "2026-12-12T10:36:00.749Z"
         }
       ],
       "breaking": [],
@@ -466,11 +467,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 327,
-      "posts": 538,
+      "stories": 328,
+      "posts": 540,
       "confirmed": 48,
       "disputed": 0,
-      "newStories": 25,
+      "newStories": 29,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -522,8 +523,8 @@
             "CNN",
             "Associated Press",
             "New York Times",
-            "USA Today",
-            "Japan Times"
+            "Japan Times",
+            "USA Today"
           ],
           "outletCount": 10,
           "place": "Supreme Court",
@@ -648,8 +649,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 126,
-      "posts": 150,
+      "stories": 127,
+      "posts": 151,
       "confirmed": 13,
       "disputed": 0,
       "newStories": 12,
