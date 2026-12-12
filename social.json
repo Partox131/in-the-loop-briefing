@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T14:01:02.392Z",
+  "generatedAt": "2026-12-12T14:16:28.702Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 398,
-      "posts": 642,
-      "confirmed": 40,
+      "stories": 394,
+      "posts": 635,
+      "confirmed": 41,
       "disputed": 0,
-      "newStories": 98,
+      "newStories": 97,
       "busiestPlace": "Gaza",
       "top": [
         {
@@ -43,34 +43,15 @@
           "outlets": [
             "Al-Monitor",
             "Shafaq News",
-            "The New Arab",
             "The National",
             "Anadolu Agency",
-            "CBS News"
+            "CBS News",
+            "Reuters"
           ],
-          "outletCount": 9,
+          "outletCount": 8,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-11T14:34:42.000Z",
           "lastSeen": "2026-12-11T21:46:31.000Z"
-        },
-        {
-          "headline": "Tanker struck by unidentified projectile in Strait of Hormuz: UK maritime agency.",
-          "url": "https://www.aa.com.tr/en/middle-east/tanker-struck-by-unidentified-projectile-in-strait-of-hormuz-uk-maritime-agency/4156437",
-          "page": "https://inthelooplive.com/story/cjb141p2/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Anadolu Agency",
-            "Middle East Eye",
-            "Press TV",
-            "Ynet News",
-            "TASS",
-            "Jerusalem Post"
-          ],
-          "outletCount": 8,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-11T14:15:09.000Z",
-          "lastSeen": "2026-12-12T06:18:24.123Z"
         },
         {
           "headline": "❗️ IRGC brings down three advanced US Red Dragon attack drones over southern Iran.",
@@ -111,6 +92,25 @@
           "lastSeen": "2026-12-12T12:42:07.000Z"
         },
         {
+          "headline": "Tanker struck by unidentified projectile in Strait of Hormuz: UK maritime agency.",
+          "url": "https://www.aa.com.tr/en/middle-east/tanker-struck-by-unidentified-projectile-in-strait-of-hormuz-uk-maritime-agency/4156437",
+          "page": "https://inthelooplive.com/story/cjb141p2/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Anadolu Agency",
+            "Middle East Eye",
+            "Press TV",
+            "Jerusalem Post",
+            "WarFront Witness",
+            "Geopolitics Watch"
+          ],
+          "outletCount": 6,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-12T00:30:58.000Z",
+          "lastSeen": "2026-12-12T06:18:24.123Z"
+        },
+        {
           "headline": "14-year-old Hala Abu Musa recounts the terrifying moments when Israeli forces bombed her family’s metal-roofed home in Al-Mawasi, Khan Younis, in the southern Gaza Strip, killing …",
           "url": "https://t.me/QudsNen/248108",
           "page": "https://inthelooplive.com/story/0fjsxqxf/",
@@ -147,21 +147,22 @@
           "lastSeen": "2026-12-12T12:57:44.000Z"
         },
         {
-          "headline": "Pregnant woman and husband among five killed in Israeli attacks on Gaza",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n4hp7gbjzk2a",
-          "page": "https://inthelooplive.com/story/bfhstd7f/",
+          "headline": "IDF, Shin Bet: We Eliminated 8 Hamas Terrorists in the Last 24 Hours",
+          "url": "https://www.ynetnews.com/article/oq80xzl8b",
+          "page": "https://inthelooplive.com/story/gzb9knvy/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Al Jazeera",
-            "Middle East Monitor",
-            "Quds News Network",
-            "Anadolu Agency"
+            "Ynet News",
+            "Israel Defense Forces",
+            "Abu Ali Express",
+            "WarFront Witness",
+            "Jerusalem Post"
           ],
-          "outletCount": 4,
+          "outletCount": 5,
           "place": "Gaza",
-          "firstSeen": "2026-12-12T07:32:04.000Z",
-          "lastSeen": "2026-12-12T13:59:44.965Z"
+          "firstSeen": "2026-12-12T12:39:07.000Z",
+          "lastSeen": "2026-12-12T14:11:25.805Z"
         }
       ],
       "breaking": [],
@@ -172,11 +173,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 344,
-      "posts": 535,
-      "confirmed": 40,
+      "stories": 340,
+      "posts": 526,
+      "confirmed": 39,
       "disputed": 1,
-      "newStories": 63,
+      "newStories": 68,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -197,25 +198,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T17:07:02.000Z",
           "lastSeen": "2026-12-11T19:28:27.000Z"
-        },
-        {
-          "headline": "Russian strike on bus kills 20 in Ukraine’s Zaporizhzhia.",
-          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/11/russian-strike-on-bus-kills-20-in-ukraines-zaporizhzhia?traffic_source=rss",
-          "page": "https://inthelooplive.com/story/4k3ljoy9/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Ukrinform",
-            "Kyiv Post",
-            "Meduza",
-            "OSINT Live",
-            "Clash Report"
-          ],
-          "outletCount": 6,
-          "place": "Front line",
-          "firstSeen": "2026-12-11T14:08:37.000Z",
-          "lastSeen": "2026-12-11T21:15:44.000Z"
         },
         {
           "headline": "Donald Trump raised his voice and accused President Volodymyr Zelensky of not wanting to end Russia's war during a tense 50-minute call on Dec.",
@@ -254,6 +236,41 @@
           "lastSeen": "2026-12-12T13:20:17.000Z"
         },
         {
+          "headline": "Russian strike on bus kills 20 in Ukraine’s Zaporizhzhia.",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/11/russian-strike-on-bus-kills-20-in-ukraines-zaporizhzhia?traffic_source=rss",
+          "page": "https://inthelooplive.com/story/4k3ljoy9/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Ukrinform",
+            "Kyiv Post",
+            "OSINT Live",
+            "Clash Report"
+          ],
+          "outletCount": 5,
+          "place": "Front line",
+          "firstSeen": "2026-12-11T14:21:00.000Z",
+          "lastSeen": "2026-12-11T21:15:44.000Z"
+        },
+        {
+          "headline": "Russian strikes on public transport in Zaporizhzhia: death toll rises to 27, including one child",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n4hg3rrdsk2h",
+          "page": "https://inthelooplive.com/story/06tk8aaa/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrainska Pravda",
+            "Anadolu Agency",
+            "Ukrinform",
+            "Kyiv Independent"
+          ],
+          "outletCount": 4,
+          "place": "Front line",
+          "firstSeen": "2026-12-11T14:21:07.000Z",
+          "lastSeen": "2026-12-12T10:05:53.000Z"
+        },
+        {
           "headline": "Kushner: No Final Commitments on Ukraine’s Postwar Security After Brussels Talks.",
           "url": "https://www.kyivpost.com/post/92742",
           "page": "https://inthelooplive.com/story/snxdt9yf/",
@@ -269,23 +286,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T14:50:03.000Z",
           "lastSeen": "2026-12-11T17:32:50.760Z"
-        },
-        {
-          "headline": "The IMF warned that Ukraine cannot borrow on international capital markets without risking its debt sustainability rules, deepening Kyiv's reliance on grants and concessional aid.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n4hq7twzdc2r",
-          "page": "https://inthelooplive.com/story/ohdzfrqh/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "TASS",
-            "Ukrainska Pravda",
-            "DD Geopolitics"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T20:24:59.000Z",
-          "lastSeen": "2026-12-12T10:48:13.641Z"
         },
         {
           "headline": "'We thought we wouldn't survive' — 24 hours in Russian-occupied Oleshky.",
@@ -305,21 +305,21 @@
           "lastSeen": "2026-12-12T12:57:16.000Z"
         },
         {
-          "headline": "Ukraine war briefing: Putin agrees to holiday ceasefire and prisoner swap in ‘constructive’ Trump call.",
-          "url": "https://www.theguardian.com/world/2026/dec/12/ukraine-war-briefing-putin-agrees-to-holiday-ceasefire-and-prisoner-swap-in-constructive-trump-call",
-          "page": "https://inthelooplive.com/story/7vx3p9mn/",
+          "headline": "The IMF warned that Ukraine cannot borrow on international capital markets without risking its debt sustainability rules, deepening Kyiv's reliance on grants and concessional aid.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4hq7twzdc2r",
+          "page": "https://inthelooplive.com/story/ohdzfrqh/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Guardian",
-            "CNA",
-            "Anadolu Agency",
-            "CBS News"
+            "Kyiv Post",
+            "TASS",
+            "Ukrainska Pravda",
+            "DD Geopolitics"
           ],
           "outletCount": 4,
           "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-11T17:24:16.000Z",
-          "lastSeen": "2026-12-12T02:56:14.000Z"
+          "firstSeen": "2026-12-11T20:24:59.000Z",
+          "lastSeen": "2026-12-12T10:48:13.641Z"
         }
       ],
       "breaking": [],
@@ -330,8 +330,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 43,
-      "posts": 53,
+      "stories": 42,
+      "posts": 52,
       "confirmed": 3,
       "disputed": 0,
       "newStories": 10,
@@ -466,9 +466,9 @@
       "label": "US politics",
       "stories": 314,
       "posts": 515,
-      "confirmed": 45,
+      "confirmed": 43,
       "disputed": 0,
-      "newStories": 30,
+      "newStories": 34,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -482,8 +482,8 @@
             "New York Times",
             "NBC News",
             "CNN",
-            "States Newsroom",
-            "Axios"
+            "Axios",
+            "States Newsroom"
           ],
           "outletCount": 19,
           "place": "Rulings on the administration",
@@ -567,25 +567,6 @@
           "lastSeen": "2026-12-11T23:45:23.000Z"
         },
         {
-          "headline": "Anti-white racism, rape allegation, residency questions cloud final two midterm races to decide House split.",
-          "url": "https://www.foxnews.com/politics/anti-white-racism-rape-allegation-residency-questions-cloud-final-two-midterm-races-decide-house-split",
-          "page": "https://inthelooplive.com/story/ntzz7od9/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Fox News",
-            "Washington Examiner",
-            "NBC News",
-            "New York Times",
-            "PBS",
-            "States Newsroom"
-          ],
-          "outletCount": 7,
-          "place": "Midterm results",
-          "firstSeen": "2026-12-11T14:37:24.212Z",
-          "lastSeen": "2026-12-12T11:00:09.000Z"
-        },
-        {
           "headline": "Donald Trump invites Israel's new PM Gadi Eisenkot to White House.",
           "url": "https://gulfnews.com/world/americas/donald-trump-invites-israels-new-pm-gadi-eisenkot-to-white-house-1.500781359",
           "page": "https://inthelooplive.com/story/uldgzsrl/",
@@ -603,6 +584,25 @@
           "place": "White House",
           "firstSeen": "2026-12-11T16:07:23.000Z",
           "lastSeen": "2026-12-12T12:18:23.000Z"
+        },
+        {
+          "headline": "Anti-white racism, rape allegation, residency questions cloud final two midterm races to decide House split.",
+          "url": "https://www.foxnews.com/politics/anti-white-racism-rape-allegation-residency-questions-cloud-final-two-midterm-races-decide-house-split",
+          "page": "https://inthelooplive.com/story/ntzz7od9/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Fox News",
+            "Washington Examiner",
+            "NBC News",
+            "New York Times",
+            "PBS",
+            "States Newsroom"
+          ],
+          "outletCount": 7,
+          "place": "Midterm results",
+          "firstSeen": "2026-12-11T14:37:24.212Z",
+          "lastSeen": "2026-12-12T11:00:09.000Z"
         },
         {
           "headline": "Senate votes to avert government shutdown, sending bill to Trump’s desk",
@@ -632,11 +632,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 119,
-      "posts": 142,
-      "confirmed": 13,
+      "stories": 115,
+      "posts": 137,
+      "confirmed": 11,
       "disputed": 0,
-      "newStories": 9,
+      "newStories": 10,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -705,21 +705,6 @@
           "lastSeen": "2026-12-12T00:20:25.000Z"
         },
         {
-          "headline": "'A deadly serious business': What the new Canadian foreign spy service might do.",
-          "url": "https://www.thestar.com/politics/federal/a-deadly-serious-business-what-the-new-canadian-foreign-spy-service-might-do/article_95ea8876-a14c-55a0-a34f-82edfa82b5ae.html",
-          "page": "https://inthelooplive.com/?segment=ca&alert=oelki294&topic=ca-bills",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Toronto Star",
-            "Al Jazeera"
-          ],
-          "outletCount": 2,
-          "place": "Bills in Parliament",
-          "firstSeen": "2026-12-11T14:02:06.000Z",
-          "lastSeen": "2026-12-12T11:00:21.000Z"
-        },
-        {
           "headline": "Indian PM hails 'new momentum' in Canada ties in Toronto stadium speech.",
           "url": "https://www.channelnewsasia.com/world/narendra-modi-new-momentum-india-canada-ties-6711716",
           "page": "https://inthelooplive.com/story/f7dwq9bw/",
@@ -763,6 +748,21 @@
           "place": "Ontario",
           "firstSeen": "2026-12-11T19:31:07.000Z",
           "lastSeen": "2026-12-11T21:30:44.000Z"
+        },
+        {
+          "headline": "Canada Pays Carmaker to Mothball Plant and Keep Workers Until Trump Leaves.",
+          "url": "https://www.nytimes.com/2026/12/11/world/canada/autos-trade-tariffs-stellantis.html",
+          "page": "https://inthelooplive.com/story/dqkvmcz0/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "New York Times",
+            "Western Standard"
+          ],
+          "outletCount": 2,
+          "place": "Ontario",
+          "firstSeen": "2026-12-11T16:15:24.000Z",
+          "lastSeen": "2026-12-11T18:38:08.000Z"
         }
       ],
       "breaking": [],
