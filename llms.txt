@@ -1,0 +1,22 @@
+# In the Loop
+
+> In the Loop is a free live map of world news, US politics and Canadian politics. It gathers what credible outlets and reporters publish (122 accounts on Bluesky, 161 news outlets' feeds, 32 public Telegram channels), groups reports of the same event across outlets, and shows where each story stands: reported once, confirmed by two independent sources, claimed by one side, or disputed. No AI writes or summarizes the news; headlines are the outlets' own, with links.
+
+Labels follow fixed rules, explained on the About page: "Confirmed" means two independent sources; a state-affiliated outlet is labelled with its country and its claims read as "Iran claims", never as confirmation; "Breaking" and "Hot" depend on how many outlets report a new event and how fast.
+
+## Sections
+- [Live map](https://inthelooplive.com/): the home page, updated every few minutes
+- [Middle East](https://inthelooplive.com/middle-east/): the war with Iran, Gaza and Lebanon, with a backgrounder and the last 24 hours
+- [Ukraine and NATO's eastern flank](https://inthelooplive.com/eastern-europe/)
+- [China and Taiwan](https://inthelooplive.com/east-asia/)
+- [US politics](https://inthelooplive.com/us-politics/): the White House, Congress, courts and states
+- [Canadian politics](https://inthelooplive.com/canadian-politics/): Ottawa and the provinces
+- [Timelines](https://inthelooplive.com/timelines/): how each conflict got here, moment by moment, with sources
+- [Daily briefing](https://inthelooplive.com/briefing.html)
+
+## Stories
+- Each story that two or more outlets reported has its own page at https://inthelooplive.com/story/<key>/ with who reported it, when, its status and how it developed. The sitemap lists them: https://inthelooplive.com/sitemap.xml
+
+## About
+- [About and how it works](https://inthelooplive.com/about/): sources, how they are chosen, what each label means
+- [Privacy](https://inthelooplive.com/privacy/)

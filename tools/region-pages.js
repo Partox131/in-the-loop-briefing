@@ -57,13 +57,26 @@ const stamp = (d) => `${d.toLocaleString('en-GB', { day: 'numeric', month: 'long
 /** Every page URL, for the sitemap. */
 export const pageUrls = () => [...PAGES.map((p) => `${SITE}${p.slug}/`), ...(timelinesOn() ? [`${SITE}timelines/`, ...TIMELINES.map((t) => `${SITE}timelines/${t.slug}/`)] : []), `${SITE}about/`];
 
+/**
+ * The sitemap. `extra` entries are URLs or { loc, lastmod } (story pages give
+ * the day they last changed). Google only trusts lastmod when it's accurate
+ * (seo.md, 12 Dec 2026 review), so a story keeps its own date instead of today's.
+ */
 export function sitemap(now = new Date(), extra = []) {
-  const lastmod = now.toISOString().slice(0, 10);
-  const urls = [SITE, `${SITE}briefing.html`, ...pageUrls(), ...extra];
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>\n`).join('')}</urlset>\n`;
+  const today = now.toISOString().slice(0, 10);
+  const urls = [SITE, `${SITE}briefing.html`, ...pageUrls(), ...extra].map((u) => (typeof u === 'string' ? { loc: u } : u));
+  const date = (d) => { const t = d ? new Date(d) : null; return t && !Number.isNaN(+t) ? t.toISOString().slice(0, 10) : today; };
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${date(u.lastmod)}</lastmod></url>\n`).join('')}</urlset>\n`;
 }
 
-export function shell({ path, title, description, body, jsonLd, analytics = '', signup = true, image = 'og-image.png', type = 'website', css = '', wide = false, foot = '' }) {
+/**
+ * Whether a story page is worth a search result: two or more sources. A story
+ * one outlet reported is mostly that outlet's headline, so its page stays up for
+ * readers (noindex, follow) but out of the index and the sitemap (seo.md rule).
+ */
+export const storyIndexable = (st) => (st?.sources?.length || 0) >= 2;
+
+export function shell({ path, title, description, body, jsonLd, analytics = '', signup = true, image = 'og-image.png', type = 'website', css = '', wide = false, foot = '', noindex = false }) {
   const url = `${SITE}${path}`;
   return `<!doctype html>
 <html lang="en">
@@ -75,7 +88,7 @@ export function shell({ path, title, description, body, jsonLd, analytics = '', 
 <title>${esc(title)} · In the Loop</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
-<meta property="og:type" content="${type}">
+${noindex ? '<meta name="robots" content="noindex, follow">\n' : ''}<meta property="og:type" content="${type}">
 <meta property="og:site_name" content="In the Loop">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -358,6 +371,64 @@ export function renderPrivacy({ analytics = '', updated = '26 November 2026' } =
   });
 }
 
+/**
+ * The "not found" page GitHub Pages serves for any missing address (404.html,
+ * 12 Dec 2026 SEO review). Until then a story page that had left the server's
+ * 7 days showed GitHub's own error. A missing /story/<key>/ address forwards to
+ * the live map with that story's key, which opens it if the map still has it;
+ * anything else gets links to every section. noindex: it is never a result.
+ */
+export function render404({ analytics = '' } = {}) {
+  const body = `<h1>That page isn't here</h1>
+<p class="lede">It may have moved, or it was a story that has dropped out of our archive. Everything we follow is on the live map.</p>
+<a class="cta" id="go" href="/">Open the live map</a>
+<h2>Sections</h2>
+<ul class="topics">${PAGES.map((p) => `<li><a href="/${p.slug}/">${esc(p.title)}</a></li>`).join('')}${timelinesOn() ? '<li><a href="/timelines/">Timelines</a></li>' : ''}<li><a href="/briefing.html">Daily briefing</a></li><li><a href="/about/">About and how it works</a></li></ul>
+<script>(function(){var m=location.pathname.match(/^\\/story\\/([0-9a-z]{8})\\/?$/);if(!m)return;var u='/index.html?story='+m[1];document.getElementById('go').href=u;location.replace(u);})();</script>`;
+  return shell({
+    path: '404.html',
+    title: 'Page not found',
+    description: 'This page is not on In the Loop any more. The live map has every story we follow.',
+    body,
+    jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Page not found', isPartOf: { '@id': `${SITE}#website` } },
+    analytics,
+    signup: false,
+    noindex: true,
+  });
+}
+
+/**
+ * /llms.txt (llmstxt.org): a plain-language map of the site for AI assistants
+ * and their crawlers, which don't run the map's JavaScript. Facts only, the
+ * same ones the About page states; no instructions to the assistant.
+ */
+export function llmsTxt({ counts = null } = {}) {
+  const c = counts ? ` (${counts.voices} accounts on Bluesky, ${counts.outlets} news outlets' feeds, ${counts.telegram} public Telegram channels)` : '';
+  return `# In the Loop
+
+> In the Loop is a free live map of world news, US politics and Canadian politics. It gathers what credible outlets and reporters publish${c}, groups reports of the same event across outlets, and shows where each story stands: reported once, confirmed by two independent sources, claimed by one side, or disputed. No AI writes or summarizes the news; headlines are the outlets' own, with links.
+
+Labels follow fixed rules, explained on the About page: "Confirmed" means two independent sources; a state-affiliated outlet is labelled with its country and its claims read as "Iran claims", never as confirmation; "Breaking" and "Hot" depend on how many outlets report a new event and how fast.
+
+## Sections
+- [Live map](${SITE}): the home page, updated every few minutes
+- [Middle East](${SITE}middle-east/): the war with Iran, Gaza and Lebanon, with a backgrounder and the last 24 hours
+- [Ukraine and NATO's eastern flank](${SITE}eastern-europe/)
+- [China and Taiwan](${SITE}east-asia/)
+- [US politics](${SITE}us-politics/): the White House, Congress, courts and states
+- [Canadian politics](${SITE}canadian-politics/): Ottawa and the provinces
+${timelinesOn() ? `- [Timelines](${SITE}timelines/): how each conflict got here, moment by moment, with sources
+` : ''}- [Daily briefing](${SITE}briefing.html)
+
+## Stories
+- Each story that two or more outlets reported has its own page at ${SITE}story/<key>/ with who reported it, when, its status and how it developed. The sitemap lists them: ${SITE}sitemap.xml
+
+## About
+- [About and how it works](${SITE}about/): sources, how they are chosen, what each label means
+- [Privacy](${SITE}privacy/)
+`;
+}
+
 // ---- Story pages (project review D4, 3 Dec 2026) ----
 // One plain page per storyline the server keeps (stories.json, 7 days), at
 // /story/<key>/ (src/story-links.js): the headline, where it stands, who
@@ -448,5 +519,5 @@ ${st.url ? `<p><a href="${esc(st.url)}" rel="nofollow noopener">Read the main re
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'In the Loop', item: SITE }, ...(region ? [{ '@type': 'ListItem', position: 2, name: region, item: regionPage ? `${SITE}${regionPage.slug}/` : SITE }] : []), { '@type': 'ListItem', position: region ? 3 : 2, name: headline, item: url }] },
     ],
   };
-  return shell({ path, title: headline, description, body, jsonLd, analytics, image, type: 'article' });
+  return shell({ path, title: headline, description, body, jsonLd, analytics, image, type: 'article', noindex: !storyIndexable(st) });
 }
