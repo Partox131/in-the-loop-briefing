@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:20:50.287Z",
+  "generatedAt": "2026-12-12T15:36:31.652Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,51 +8,13 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 376,
-      "posts": 634,
-      "confirmed": 39,
+      "stories": 377,
+      "posts": 631,
+      "confirmed": 42,
       "disputed": 0,
-      "newStories": 111,
+      "newStories": 110,
       "busiestPlace": "Gaza",
       "top": [
-        {
-          "headline": "Saudi-led coalition intercepts two Houthi missiles.",
-          "url": "https://www.newarab.com/news/saudi-led-coalition-intercepts-two-houthi-missiles",
-          "page": "https://inthelooplive.com/story/m2b6afic/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The New Arab",
-            "The National",
-            "Anadolu Agency",
-            "Khaleej Times",
-            "Arab News",
-            "Middle East Eye"
-          ],
-          "outletCount": 9,
-          "place": "Gaza",
-          "firstSeen": "2026-12-11T20:05:42.000Z",
-          "lastSeen": "2026-12-12T08:31:56.000Z"
-        },
-        {
-          "headline": "Hezbollah supporters close Beirut roads overnight before planned march",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n4hk6hyzle2z",
-          "page": "https://inthelooplive.com/?alert=z32yuq94&topic=lebanon",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Middle East Eye",
-            "Naharnet",
-            "Arab News",
-            "Middle East Monitor",
-            "Anadolu Agency"
-          ],
-          "outletCount": 8,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-11T20:39:16.000Z",
-          "lastSeen": "2026-12-12T14:55:34.000Z"
-        },
         {
           "headline": "Supertanker burns in southern Hormuz after hitting sea mine.",
           "url": "https://en.mehrnews.com/news/250062/Supertanker-burns-in-southern-Hormuz-after-hitting-sea-mine",
@@ -92,15 +54,15 @@
           "lastSeen": "2026-12-12T10:24:01.000Z"
         },
         {
-          "headline": "❗️ ​ Israel’s new government, led by Prime Minister Gadi Eisenkot, is maintaining the previous administration's policies across both Gaza and Israeli prisons, signaling continuity…",
-          "url": "https://t.me/thecradlemedia/72304",
-          "page": "https://inthelooplive.com/story/m9c1z9a1/",
+          "headline": "According to the Israeli military radio, Gadi Eisenkot, the regime's new prime minister, has instructed that the assassination campaign in Gaza be maintained..",
+          "url": "https://t.me/Irna_en/43173",
+          "page": "https://inthelooplive.com/story/0jpyqg9k/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "IRNA",
             "The Cradle",
             "Quds News Network",
-            "Associated Press",
             "Press TV",
             "Al Jazeera",
             "Resistance Trench"
@@ -108,12 +70,12 @@
           "outletCount": 7,
           "place": "Gaza",
           "firstSeen": "2026-12-11T16:54:56.000Z",
-          "lastSeen": "2026-12-12T14:42:57.000Z"
+          "lastSeen": "2026-12-12T15:08:58.000Z"
         },
         {
-          "headline": "Iraq denies it is seeking to buy Russian S-400 air defences.",
-          "url": "https://www.aljazeera.com/news/2026/12/12/iraq-denies-it-is-seeking-to-buy-russian-s-400-air-defences?traffic_source=rss",
-          "page": "https://inthelooplive.com/story/iz7qfjmp/",
+          "headline": "Iraq denies it is seeking to buy Russian S-400 air defences",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n4i7xuq3wz2z",
+          "page": "https://inthelooplive.com/?alert=srztzv7h&topic=iraq",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -127,7 +89,26 @@
           "outletCount": 6,
           "place": "Iraq",
           "firstSeen": "2026-12-11T22:23:59.000Z",
-          "lastSeen": "2026-12-12T14:39:43.000Z"
+          "lastSeen": "2026-12-12T15:30:05.595Z"
+        },
+        {
+          "headline": "Middle East latest: Houthi drones fired towards Saudi Arabia intercepted",
+          "url": "https://www.thenationalnews.com/news/mena/2026/12/12/live-latest-saudi-arabia-houthis-yemen/",
+          "page": "https://inthelooplive.com/story/m2b6afic/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The National",
+            "Anadolu Agency",
+            "Khaleej Times",
+            "Arab News",
+            "Middle East Eye",
+            "Ynet News"
+          ],
+          "outletCount": 6,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-11T20:05:42.000Z",
+          "lastSeen": "2026-12-12T06:08:36.000Z"
         },
         {
           "headline": "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port.",
@@ -166,6 +147,24 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-12T00:30:58.000Z",
           "lastSeen": "2026-12-12T06:18:24.123Z"
+        },
+        {
+          "headline": "Breaking | Israeli naval forces open fire towards Khan Younis, southern Gaza Strip.",
+          "url": "https://t.me/QudsNen/248114",
+          "page": "https://inthelooplive.com/story/0fjsxqxf/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Quds News Network",
+            "Press TV",
+            "The Cradle",
+            "Middle East Now",
+            "WarfareAnalysis"
+          ],
+          "outletCount": 5,
+          "place": "Gaza",
+          "firstSeen": "2026-12-12T00:28:57.000Z",
+          "lastSeen": "2026-12-12T14:03:38.000Z"
         }
       ],
       "breaking": [],
@@ -176,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 350,
-      "posts": 525,
-      "confirmed": 35,
+      "stories": 336,
+      "posts": 517,
+      "confirmed": 36,
       "disputed": 1,
-      "newStories": 90,
+      "newStories": 86,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -239,6 +238,40 @@
           "lastSeen": "2026-12-12T10:20:00.000Z"
         },
         {
+          "headline": "Russian strikes on public transport in Zaporizhzhia: death toll rises to 27, including one child",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n4hg3rrdsk2h",
+          "page": "https://inthelooplive.com/story/06tk8aaa/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrainska Pravda",
+            "Anadolu Agency",
+            "Ukrinform",
+            "Al Jazeera"
+          ],
+          "outletCount": 4,
+          "place": "Front line",
+          "firstSeen": "2026-12-11T16:05:00.000Z",
+          "lastSeen": "2026-12-12T13:20:00.000Z"
+        },
+        {
+          "headline": "Ukraine reports first successful use of drone swarm technology in combat",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4fvsyhgt22i",
+          "page": "https://inthelooplive.com/story/9gigwbfi/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Interfax-Ukraine",
+            "ECFR",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-11T16:25:56.000Z",
+          "lastSeen": "2026-12-11T18:19:35.000Z"
+        },
+        {
           "headline": "'We thought we wouldn't survive' — 24 hours in Russian-occupied Oleshky.",
           "url": "https://t.me/KyivIndependent_official/57577",
           "page": "https://inthelooplive.com/story/10mokvcu/",
@@ -288,38 +321,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-11T20:24:59.000Z",
           "lastSeen": "2026-12-12T10:48:13.641Z"
-        },
-        {
-          "headline": "The number of people injured in Saturday morning's Russian drone strike on a parking lot in Dnipro has risen to three, including a 47-year-old woman in serious condition.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n4hz7ptjvc2r",
-          "page": "https://inthelooplive.com/story/lxtl9e6v/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "Ukrinform",
-            "Ukrainska Pravda"
-          ],
-          "outletCount": 3,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-12T06:30:00.000Z",
-          "lastSeen": "2026-12-12T13:29:13.008Z"
-        },
-        {
-          "headline": "Russian strikes on public transport in Zaporizhzhia: death toll rises to 27, including one child",
-          "url": "https://bsky.app/profile/pravda.ua/post/3n4hg3rrdsk2h",
-          "page": "https://inthelooplive.com/story/06tk8aaa/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Ukrainska Pravda",
-            "Anadolu Agency",
-            "Ukrinform"
-          ],
-          "outletCount": 3,
-          "place": "Front line",
-          "firstSeen": "2026-12-11T16:05:00.000Z",
-          "lastSeen": "2026-12-12T10:05:53.000Z"
         }
       ],
       "breaking": [],
@@ -330,8 +331,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 39,
-      "posts": 48,
+      "stories": 38,
+      "posts": 47,
       "confirmed": 3,
       "disputed": 0,
       "newStories": 8,
@@ -464,11 +465,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 302,
-      "posts": 495,
-      "confirmed": 41,
+      "stories": 300,
+      "posts": 488,
+      "confirmed": 40,
       "disputed": 0,
-      "newStories": 43,
+      "newStories": 46,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -480,8 +481,8 @@
           "outlets": [
             "Associated Press",
             "New York Times",
-            "NBC News",
             "CNN",
+            "NBC News",
             "Axios",
             "States Newsroom"
           ],
@@ -499,8 +500,8 @@
           "outlets": [
             "Al Jazeera",
             "Associated Press",
-            "Politico",
             "PBS",
+            "Politico",
             "Washington Examiner",
             "New York Times"
           ],
@@ -517,8 +518,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Bloomberg",
-            "Associated Press",
             "CNN",
+            "Associated Press",
             "New York Times",
             "Japan Times",
             "The Washington Sun"
@@ -594,8 +595,8 @@
           "outlets": [
             "Washington Post",
             "Al Jazeera",
-            "Anadolu Agency",
             "CNN",
+            "Anadolu Agency",
             "Military Times",
             "The Hill"
           ],
@@ -615,10 +616,9 @@
             "Washington Post",
             "Politico",
             "The Washington Sun",
-            "PBS",
             "Anadolu Agency"
           ],
-          "outletCount": 6,
+          "outletCount": 5,
           "place": "White House",
           "firstSeen": "2026-12-11T16:21:46.000Z",
           "lastSeen": "2026-12-12T00:15:03.207Z"
@@ -632,11 +632,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 107,
-      "posts": 133,
+      "stories": 104,
+      "posts": 128,
       "confirmed": 11,
       "disputed": 0,
-      "newStories": 15,
+      "newStories": 14,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -656,23 +656,6 @@
           "place": "RCMP, CSIS and foreign interference",
           "firstSeen": "2026-12-11T16:57:20.000Z",
           "lastSeen": "2026-12-12T10:43:40.000Z"
-        },
-        {
-          "headline": "Saskatchewan Conservative MP Michael Kram says he isn’t seeking re-election.",
-          "url": "https://www.theglobeandmail.com/politics/article-saskatchewan-conservative-mp-michael-kram-re-election/",
-          "page": "https://inthelooplive.com/story/gk88lov7/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Globe and Mail",
-            "Global News",
-            "Toronto Star",
-            "iPolitics"
-          ],
-          "outletCount": 4,
-          "place": "Manitoba and Saskatchewan",
-          "firstSeen": "2026-12-11T15:30:00.000Z",
-          "lastSeen": "2026-12-11T18:45:55.000Z"
         },
         {
           "headline": "Indian PM Modi set to visit Parliament Hill, Rideau Hall Saturday.",
@@ -708,17 +691,33 @@
           "lastSeen": "2026-12-12T00:20:25.000Z"
         },
         {
-          "headline": "Elbows up for Medicare: Defending what makes us Canadian.",
-          "url": "https://www.winnipegfreepress.com/opinion/analysis/2026/12/12/elbows-up-for-medicare-defending-what-makes-us-canadian",
+          "headline": "Saskatchewan Conservative MP Michael Kram says he isn’t seeking re-election.",
+          "url": "https://www.theglobeandmail.com/politics/article-saskatchewan-conservative-mp-michael-kram-re-election/",
+          "page": "https://inthelooplive.com/story/gk88lov7/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Globe and Mail",
+            "Global News",
+            "iPolitics"
+          ],
+          "outletCount": 3,
+          "place": "Manitoba and Saskatchewan",
+          "firstSeen": "2026-12-11T15:58:27.000Z",
+          "lastSeen": "2026-12-11T18:45:55.000Z"
+        },
+        {
+          "headline": "Elbows up for medicare: defending what makes us Canadian - The Hill Times",
+          "url": "https://bsky.app/profile/hilltimes.com/post/3n4i7g6gi532w",
           "page": "https://inthelooplive.com/story/y2mqkj86/",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "Winnipeg Free Press",
-            "The Hill Times"
+            "The Hill Times",
+            "Winnipeg Free Press"
           ],
           "outletCount": 2,
-          "place": "Canada and the US",
+          "place": "Quebec",
           "firstSeen": "2026-12-11T17:54:03.050Z",
           "lastSeen": "2026-12-12T15:20:10.895Z"
         },
