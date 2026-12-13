@@ -116,8 +116,9 @@ function drawMap(layer, view, lonlat, named) {
   // flags fade out above the map's middle, so a big country never sits behind the headline
   defs.insertAdjacentHTML('beforeend', `<linearGradient id="fm${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${box[1] + H * 0.36}" x2="0" y2="${box[1] + H * 0.52}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="fk${id}" maskUnits="userSpaceOnUse" x="${box[0] - W}" y="${box[1] - H}" width="${W * 3}" height="${H * 3}"><rect x="${box[0] - W}" y="${box[1] - H}" width="${W * 3}" height="${H * 3}" fill="url(#fm${id})"/></mask>`);
   const flagG = el('g', { mask: `url(#fk${id})` }, svg);
-  // over terrain the flags multiply into the land, so mountains and deserts still show (12 Dec 2026)
-  const fk = rf ? 0.5 : 1; if (rf) flagG.style.mixBlendMode = 'multiply';
+  // over terrain the flags keep their true colours and get the terrain's shading on top (12 Dec 2026:
+  // multiplying them into the land turned Ukraine's yellow green)
+  const fk = rf ? 0.85 : 1;
   list.forEach((name, i) => {
     const x = countries.find((y) => y.name === name), code = name === 'Crimea' ? FLAG.Ukraine : FLAG[name];
     const p = el('path', { d: x.d }, svg); const bb = p.getBBox(); p.remove();
@@ -127,6 +128,7 @@ function drawMap(layer, view, lonlat, named) {
     const huge = bb.width * bb.height > W * H * 1.5; // Russia: its flag, but lighter
     const gg = el('g', { 'clip-path': `url(#c${id}_${i})`, opacity: fk * (huge ? 0.55 : name === home || i === 0 ? 0.92 : 0.8) }, flagG);
     el('image', { href: `flags/${code}.svg`, x: x0, y: y0, width: x1 - x0, height: y1 - y0, preserveAspectRatio: 'xMidYMid slice' }, gg);
+    if (rf) { const a = proj(v, rf.west, rf.north), b = proj(v, rf.east, rf.south); el('image', { href: `relief/${view}-shade.jpg`, x: a[0], y: a[1], width: b[0] - a[0], height: b[1] - a[1], preserveAspectRatio: 'none', style: 'mix-blend-mode:multiply' }, gg); }
     el('path', { d: x.d, fill: 'none', stroke: '#fff', 'stroke-width': W / 330 }, flagG);
   });
   const fx = el('g', {}, svg);
