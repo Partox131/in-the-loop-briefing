@@ -3,7 +3,7 @@
   "geopolitics": {
     "label": "Geopolitics",
     "gateIgnore": ["price war", "price wars", "bidding war", "bidding wars", "culture war", "culture wars", "talent war", "console war", "streaming war", "streaming wars", "star wars", "war room", "first aid", "hearing aid", "hearing aids", "financial aid", "student aid", "legal aid", "band-aid"],
-    "gate": ["war", "wars", "wartime", "warship", "warships", "military", "militarily", "army", "navy", "naval", "air force", "troops", "soldier", "soldiers", "forces", "strike", "strikes", "struck", "airstrike", "airstrikes", "attack", "attacks", "attacked", "missile", "missiles", "drone", "drones", "rocket", "rockets", "bomb", "bombs", "bombing", "bombed", "shelling", "artillery", "explosion", "explosions", "air raid", "sirens", "casualties", "wounded", "kidnapped", "kidnapping", "abducted", "ceasefire", "truce", "invasion", "invaded", "occupation", "occupied", "occupier", "occupiers", "offensive", "front line", "frontline", "blockade", "sanctions", "sanctioned", "embargo", "militia", "militias", "militant", "militants", "insurgents", "rebels", "islamic state", "isis", "terrorism", "terrorist", "terrorists", "hostage", "hostages", "settler", "settlers", "genocide", "war crimes", "tribunal", "icj", "icc", "hague", "humanitarian", "aid", "refugees", "displaced", "displacement", "rubble", "airspace", "border", "sovereignty", "independence", "annexation", "nuclear", "intercept", "intercepted", "interception", "air defense", "air defenses", "air defence", "defense", "defence", "national security", "security forces", "security official", "security officials", "security guarantees", "security council", "intelligence", "spy", "spies", "espionage", "sabotage", "coup", "regime", "purge", "crackdown", "political prisoners", "crisis", "escalation", "deterrence", "alliance", "allies", "nato", "united nations", "diplomacy", "diplomat", "diplomats", "diplomatic", "envoy", "talks", "negotiations", "summit", "treaty", "peace", "foreign minister", "foreign ministry", "defense minister", "prime minister", "president", "presidential", "election", "elections", "referendum", "kremlin", "pentagon", "white house", "tariff", "tariffs", "trade war", "export controls", "tanker", "tankers", "shipping", "russia", "russian", "ukraine", "ukrainian", "israel", "israeli", "iran", "iranian", "hamas", "hezbollah", "houthi", "houthis", "irgc", "idf", "putin", "zelensky", "zelenskyy", "netanyahu", "xi jinping", "china", "chinese", "beijing", "pla", "palestinian", "palestinians", "palestine", "війн*", "військ*", "зсу", "сили оборони", "армі*", "атак*", "удар*", "ракет*", "дрон*", "бпла", "шахед*", "обстріл*", "вибух*", "загибл*", "загинув", "загинули", "поранен*", "окупант*", "окупац*", "фронт*", "штурм*", "повітрян* тривог*", "тривог*", "санкці*", "переговор*", "перемир*", "мобілізац*", "полонен*", "обмін полоненими", "протиповітрян*", "ппо", "збит*"],
+    "gate": ["war", "wars", "cartel", "cartels", "gang", "gangs", "drug trafficking", "drug-trafficking", "narco", "narcos", "narco-terrorist", "narco-terrorists", "narcoterrorism", "coast guard", "wartime", "warship", "warships", "military", "militarily", "army", "navy", "naval", "air force", "troops", "soldier", "soldiers", "forces", "strike", "strikes", "struck", "airstrike", "airstrikes", "attack", "attacks", "attacked", "missile", "missiles", "drone", "drones", "rocket", "rockets", "bomb", "bombs", "bombing", "bombed", "shelling", "artillery", "explosion", "explosions", "air raid", "sirens", "casualties", "wounded", "kidnapped", "kidnapping", "abducted", "ceasefire", "truce", "invasion", "invaded", "occupation", "occupied", "occupier", "occupiers", "offensive", "front line", "frontline", "blockade", "sanctions", "sanctioned", "embargo", "militia", "militias", "militant", "militants", "insurgents", "rebels", "islamic state", "isis", "terrorism", "terrorist", "terrorists", "hostage", "hostages", "settler", "settlers", "genocide", "war crimes", "tribunal", "icj", "icc", "hague", "humanitarian", "aid", "refugees", "displaced", "displacement", "rubble", "airspace", "border", "sovereignty", "independence", "annexation", "nuclear", "intercept", "intercepted", "interception", "air defense", "air defenses", "air defence", "defense", "defence", "national security", "security forces", "security official", "security officials", "security guarantees", "security council", "intelligence", "spy", "spies", "espionage", "sabotage", "coup", "regime", "purge", "crackdown", "political prisoners", "crisis", "escalation", "deterrence", "alliance", "allies", "nato", "united nations", "diplomacy", "diplomat", "diplomats", "diplomatic", "envoy", "talks", "negotiations", "summit", "treaty", "peace", "foreign minister", "foreign ministry", "defense minister", "prime minister", "president", "presidential", "election", "elections", "referendum", "kremlin", "pentagon", "white house", "tariff", "tariffs", "trade war", "export controls", "tanker", "tankers", "shipping", "russia", "russian", "ukraine", "ukrainian", "israel", "israeli", "iran", "iranian", "hamas", "hezbollah", "houthi", "houthis", "irgc", "idf", "putin", "zelensky", "zelenskyy", "netanyahu", "xi jinping", "china", "chinese", "beijing", "pla", "palestinian", "palestinians", "palestine", "війн*", "військ*", "зсу", "сили оборони", "армі*", "атак*", "удар*", "ракет*", "дрон*", "бпла", "шахед*", "обстріл*", "вибух*", "загибл*", "загинув", "загинули", "поранен*", "окупант*", "окупац*", "фронт*", "штурм*", "повітрян* тривог*", "тривог*", "санкці*", "переговор*", "перемир*", "мобілізац*", "полонен*", "обмін полоненими", "протиповітрян*", "ппо", "збит*"],
     "parent": "politics",
     "lenses": {
       "military": ["strike", "strikes", "missile", "missiles", "drone", "drones", "airstrike", "air defense", "troops", "idf", "irgc"],
@@ -262,6 +262,67 @@
     "include": ["south china sea", "scarborough", "second thomas shoal", "spratly", "spratlys", "paracel", "paracels", "philippine coast guard"],
     "exclude": [],
     "place": {"lon": 114, "lat": 13}
+  },
+  "latin-america": {
+    "label": "Latin America",
+    "about": "Latin America and the Caribbean: Venezuela after Maduro, US strikes at sea, Cuba, Haiti's gangs, Mexico's cartels and Colombia.",
+    "parent": "geopolitics",
+    "map": "latin-america",
+    "place": {"lon": -80, "lat": 14}
+  },
+  "venezuela-us": {
+    "label": "Venezuela and the US",
+    "about": "Venezuela since US forces seized Maduro, and the US military campaign against drug boats around it.",
+    "parent": "latin-america",
+    "place": {"lon": -67, "lat": 11}
+  },
+  "venezuela": {
+    "label": "Venezuela",
+    "about": "Who runs Venezuela after Maduro: Delcy Rodríguez's interim government, the opposition, oil and the road to an election.",
+    "parent": "venezuela-us",
+    "include": ["venezuela", "venezuelan", "venezuelans", "caracas", "maduro", "delcy rodríguez", "delcy rodriguez", "maría corina machado", "maria corina machado", "machado", "edmundo gonzález", "edmundo gonzalez", "chavismo", "chavista", "chavistas", "pdvsa", "#Venezuela"],
+    "exclude": [],
+    "place": {"lon": -66.9, "lat": 10.5}
+  },
+  "caribbean-strikes": {
+    "label": "US strikes at sea",
+    "about": "US military strikes on boats it says carry drugs, in the Caribbean and the eastern Pacific.",
+    "parent": "venezuela-us",
+    "include": ["boat strike", "boat strikes", "drug boat", "drug boats", "drug-boat", "narco boat", "narco boats", "narco-boat", "drug-smuggling boat", "drug-trafficking vessel", "drug-trafficking vessels", "alleged drug", "southcom", "southern command", "southern spear"],
+    "exclude": [],
+    "place": {"lon": -71, "lat": 14.5}
+  },
+  "cuba": {
+    "label": "Cuba",
+    "about": "Cuba's fuel and power crisis and the pressure from Washington on its government.",
+    "parent": "latin-america",
+    "include": ["cuba", "cuban", "cubans", "havana", "díaz-canel", "diaz-canel", "#Cuba"],
+    "exclude": ["cuba gooding"],
+    "place": {"lon": -82.4, "lat": 23.1}
+  },
+  "haiti": {
+    "label": "Haiti",
+    "about": "The fight to take back Haiti's capital from armed gangs, with a UN-backed foreign force.",
+    "parent": "latin-america",
+    "include": ["haiti", "haitian", "haitians", "port-au-prince", "gang suppression force", "viv ansanm", "cherizier", "#Haiti"],
+    "exclude": ["temporary protected status", "springfield"],
+    "place": {"lon": -72.3, "lat": 18.5}
+  },
+  "mexico": {
+    "label": "Mexico and the cartels",
+    "about": "Mexico's cartels, its government's crackdown and US threats to strike them on Mexican soil.",
+    "parent": "latin-america",
+    "include": ["mexico", "mexican", "sheinbaum", "cartel", "cartels", "sinaloa", "cjng", "jalisco new generation", "#Mexico"],
+    "exclude": ["new mexico", "gulf of mexico", "gulf of america", "mexican restaurant"],
+    "place": {"lon": -99.1, "lat": 19.4}
+  },
+  "colombia": {
+    "label": "Colombia",
+    "about": "Colombia's armed groups, the cocaine trade and its relations with Washington.",
+    "parent": "latin-america",
+    "include": ["colombia", "colombian", "colombians", "bogotá", "bogota", "gustavo petro", "eln", "farc", "#Colombia"],
+    "exclude": ["british columbia", "district of columbia", "columbia university"],
+    "place": {"lon": -74.1, "lat": 4.7}
   },
   "us-politics": {
     "label": "US politics",

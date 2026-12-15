@@ -5,7 +5,7 @@
 // The data goes through the real pipeline (classify, rank, storylines), so
 // the demo also shows what the code does with it.
 
-import { makeVoice } from './voices.js?v=812e3a0fe7';
+import { makeVoice } from './voices.js?v=a5be0f85b1';
 
 const MIN = 60_000;
 
@@ -131,12 +131,14 @@ function demoFeeds(now) {
       pv('wire-a.example.com', 'a6', 55, 'Russian drones hit power stations in Kharkiv overnight, Ukraine says; parts of the city without electricity.', { ...o, likes: 700, reposts: 210 }),
       pv('wire-a.example.com', 'a7', 95, 'Taiwan reports Chinese warships and aircraft near the island as PLA drills continue.', { ...o, likes: 650, reposts: 180 }),
       pv('wire-a.example.com', 'a8', 30, "Breaking: Iran's navy seizes an oil tanker in the Strait of Hormuz, maritime security sources say.", { ...o, likes: 1300, reposts: 700, link: tanker }),
+      pv('wire-a.example.com', 'a9', 70, 'Haiti: forces push into gang-held Carrefour; thousands evacuated by boat, officials say.', { ...o, likes: 420, reposts: 120 }),
       pv('wire-a.example.com', 'a4', 300, 'Talks planned in Muscat between Iran and US envoys are postponed amid the war, mediators say.', { ...o, likes: 900, reposts: 200, link: 'https://wire-a.example.com/world/muscat-talks' }),
     ],
     'wire-b.example.com': [
       pv('wire-b.example.com', 'b1', 165, 'Iran: strikes reported on a military site outside Isfahan.', { ...o, likes: 1100, reposts: 400, link: 'https://www.wire-a.example.com/world/isfahan-strikes' }),
       pv('wire-b.example.com', 'b2', 280, 'Muscat round of talks on the Iran war delayed, not cancelled, mediators tell us.', { ...o, likes: 700, reposts: 150, link: 'https://wire-a.example.com/world/muscat-talks' }),
       pv('wire-b.example.com', 'b3', 80, 'Poland closes airspace near the border after a Russian drone incursion, NATO allies consulted.', { ...o, likes: 500, reposts: 140 }),
+      pv('wire-b.example.com', 'b6', 140, 'US military strike on an alleged drug boat in the Caribbean kills two, Southern Command says.', { ...o, likes: 380, reposts: 110 }),
       pv('wire-b.example.com', 'b5', 22, 'Tanker seized by Iranian forces in the Strait of Hormuz, shipping monitor says.', { ...o, likes: 600, reposts: 250, link: tanker }),
       pv('wire-b.example.com', 'b4', 45, 'Ukraine front line: Russian forces press near Pokrovsk, Ukraine military says.', { ...o, likes: 420, reposts: 90 }),
     ],

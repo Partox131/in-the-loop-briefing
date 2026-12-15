@@ -102,6 +102,12 @@ export const COUNTRIES = [
   { name: 'Vietnam', region: 'east-asia', us: ['Vietnam'], uk: 'vietnam', terms: ['vietnam', 'vietnamese', 'hanoi'] },
   { name: 'South Korea', region: 'east-asia', us: ['South Korea', 'Korea, South', 'Republic of Korea'], uk: 'south-korea', terms: ['south korea', 'seoul'] },
   { name: 'North Korea', region: 'east-asia', us: ['North Korea', 'Korea, North', 'Democratic People'], uk: 'north-korea', terms: ['north korea', 'pyongyang'] },
+  // Latin America and the Caribbean (15 Dec 2026)
+  { name: 'Venezuela', region: 'latin-america', us: ['Venezuela'], uk: 'venezuela', terms: ['venezuela', 'venezuelan', 'caracas'] },
+  { name: 'Cuba', region: 'latin-america', us: ['Cuba'], uk: 'cuba', terms: ['cuba', 'cuban', 'havana'] },
+  { name: 'Haiti', region: 'latin-america', us: ['Haiti'], uk: 'haiti', terms: ['haiti', 'haitian', 'port-au-prince'] },
+  { name: 'Mexico', region: 'latin-america', us: ['Mexico'], uk: 'mexico', terms: ['mexico', 'mexican', 'mexico city'] },
+  { name: 'Colombia', region: 'latin-america', us: ['Colombia'], uk: 'colombia', terms: ['colombia', 'colombian', 'bogota', 'bogotá'] },
 ];
 
 // ISO codes (IODA) and a point near the capital for map badges.
@@ -113,6 +119,7 @@ const COUNTRY_GEO = {
   Estonia: ['EE', 24.75, 59.44], Finland: ['FI', 24.94, 60.17], Belarus: ['BY', 27.56, 53.9], Romania: ['RO', 26.1, 44.43], Moldova: ['MD', 28.86, 47.01],
   China: ['CN', 116.4, 39.9], Taiwan: ['TW', 121.56, 25.04], Philippines: ['PH', 120.98, 14.6], Japan: ['JP', 139.69, 35.69], Vietnam: ['VN', 105.85, 21.03],
   'South Korea': ['KR', 126.98, 37.57], 'North Korea': ['KP', 125.75, 39.02],
+  Venezuela: ['VE', -66.9, 10.5], Cuba: ['CU', -82.37, 23.11], Haiti: ['HT', -72.34, 18.54], Mexico: ['MX', -99.13, 19.43], Colombia: ['CO', -74.07, 4.71],
 };
 for (const c of COUNTRIES) {
   const g = COUNTRY_GEO[c.name];
@@ -134,6 +141,7 @@ export const REGION_BOXES = {
   'middle-east': [32, 12, 63, 40],
   'eastern-europe': [14, 43, 50, 61],
   'east-asia': [100, 4, 146, 46],
+  'latin-america': [-118, -5, -58, 33],
 };
 // Where fires are worth checking: the areas with strike reports (Ukraine and
 // western Russia, the Middle East). East Asia has none, and the farmland

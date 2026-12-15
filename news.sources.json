@@ -2240,6 +2240,153 @@
         "https://news.gov.bc.ca/feed"
       ],
       "note": "Added 15 Dec 2026 from the weekly source discovery (the editor picked it). Official provincial newsroom. Lean centre as an official source, but it speaks for the governing party of the day."
+    },
+    {
+      "domain": "caracaschronicles.com",
+      "name": "Caracas Chronicles",
+      "affiliation": "Caracas Chronicles",
+      "region": "Venezuela",
+      "topics": [
+        "latin-america"
+      ],
+      "feeds": [
+        "https://www.caracaschronicles.com/feed/"
+      ],
+      "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day."
+    },
+    {
+      "domain": "insightcrime.org",
+      "name": "InSight Crime",
+      "affiliation": "InSight Crime",
+      "region": "Latin America",
+      "topics": [
+        "latin-america"
+      ],
+      "feeds": [
+        "https://insightcrime.org/feed/"
+      ],
+      "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day."
+    },
+    {
+      "domain": "haitiantimes.com",
+      "name": "The Haitian Times",
+      "affiliation": "The Haitian Times",
+      "region": "Haiti",
+      "topics": [
+        "latin-america"
+      ],
+      "feeds": [
+        "https://haitiantimes.com/feed/"
+      ],
+      "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day."
+    },
+    {
+      "domain": "havanatimes.org",
+      "name": "Havana Times",
+      "affiliation": "Havana Times",
+      "region": "Cuba",
+      "topics": [
+        "latin-america"
+      ],
+      "feeds": [
+        "https://havanatimes.org/feed/"
+      ],
+      "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day."
+    },
+    {
+      "domain": "mexiconewsdaily.com",
+      "name": "Mexico News Daily",
+      "affiliation": "Mexico News Daily",
+      "region": "Mexico",
+      "topics": [
+        "latin-america"
+      ],
+      "feeds": [
+        "https://mexiconewsdaily.com/feed/"
+      ],
+      "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day."
+    },
+    {
+      "domain": "colombiareports.com",
+      "name": "Colombia Reports",
+      "affiliation": "Colombia Reports",
+      "region": "Colombia",
+      "topics": [
+        "latin-america"
+      ],
+      "feeds": [
+        "https://colombiareports.com/feed/"
+      ],
+      "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day."
+    },
+    {
+      "domain": "ticotimes.net",
+      "name": "The Tico Times",
+      "affiliation": "The Tico Times",
+      "region": "Costa Rica",
+      "topics": [
+        "latin-america"
+      ],
+      "feeds": [
+        "https://ticotimes.net/feed"
+      ],
+      "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day."
+    },
+    {
+      "domain": "latinamericareports.com",
+      "name": "Latin America Reports",
+      "affiliation": "Latin America Reports",
+      "region": "Latin America",
+      "topics": [
+        "latin-america"
+      ],
+      "feeds": [
+        "https://latinamericareports.com/feed/"
+      ],
+      "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day."
+    },
+    {
+      "domain": "en.mercopress.com",
+      "name": "MercoPress",
+      "affiliation": "MercoPress",
+      "region": "Latin America",
+      "topics": [
+        "latin-america"
+      ],
+      "feeds": [
+        "https://en.mercopress.com/rss/"
+      ],
+      "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day."
+    },
+    {
+      "domain": "dialogo-americas.com",
+      "name": "Diálogo Americas",
+      "affiliation": "Diálogo Americas",
+      "region": "US",
+      "stateAffiliated": true,
+      "country": "US",
+      "topics": [
+        "latin-america"
+      ],
+      "feeds": [
+        "https://dialogo-americas.com/feed/"
+      ],
+      "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day. Published by US Southern Command, so it is labelled as state media."
+    },
+    {
+      "domain": "telesurenglish.net",
+      "name": "teleSUR English",
+      "affiliation": "teleSUR English",
+      "region": "Venezuela",
+      "stateAffiliated": true,
+      "country": "VE",
+      "topics": [
+        "latin-america"
+      ],
+      "feeds": [
+        "https://www.telesurenglish.net/feed/"
+      ],
+      "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day. Funded by Venezuela's government (with Cuba and others), so it is labelled as state media."
     }
   ],
   "telegram": {

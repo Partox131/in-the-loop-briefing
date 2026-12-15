@@ -9,9 +9,9 @@
 // server's snapshot and rewrites them with the last 24 hours. No AI: the
 // summary is counts and the lead headlines of the biggest stories, as on the map.
 
-import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=812e3a0fe7';
-import { TIMELINES, timelinesOn } from '../src/timelines.js?v=812e3a0fe7';
-import { SEGMENT_OF_REGION } from '../src/story-links.js?v=812e3a0fe7';
+import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=a5be0f85b1';
+import { TIMELINES, timelinesOn } from '../src/timelines.js?v=a5be0f85b1';
+import { SEGMENT_OF_REGION } from '../src/story-links.js?v=a5be0f85b1';
 
 export const SITE = 'https://inthelooplive.com/';
 
@@ -21,6 +21,7 @@ export const PAGES = [
   { slug: 'middle-east', node: 'middle-east', segment: 'geopolitics', seg: '', map: 'index.html?view=middle-east', title: 'Middle East: the war with Iran, Gaza and Lebanon, live' },
   { slug: 'eastern-europe', node: 'eastern-europe', segment: 'geopolitics', seg: '', map: 'index.html?view=eastern-europe', title: "Ukraine war and NATO's eastern flank, live" },
   { slug: 'east-asia', node: 'east-asia', segment: 'geopolitics', seg: '', map: 'index.html?view=east-asia', title: 'China and Taiwan, live' },
+  { slug: 'latin-america', node: 'latin-america', segment: 'geopolitics', seg: '', map: 'index.html?view=latin-america', title: 'Latin America and the Caribbean: Venezuela, Cuba, Haiti and Mexico, live' },
   { slug: 'us-politics', node: 'us-politics', segment: 'us-politics', seg: 'us', map: 'index.html?segment=us', title: 'US politics today: the White House, Congress, courts and states' },
   { slug: 'canadian-politics', node: 'ca-politics', segment: 'ca-politics', seg: 'ca', map: 'index.html?segment=ca', title: 'Canadian politics today: Ottawa and the provinces' },
 ];
@@ -185,7 +186,7 @@ ${foot}</body>
 }
 
 function shortLabel(p) {
-  return { 'middle-east': 'Middle East', 'eastern-europe': 'Ukraine and NATO east', 'east-asia': 'China and Taiwan', 'us-politics': 'US politics', 'canadian-politics': 'Canadian politics' }[p.slug] || p.slug;
+  return { 'middle-east': 'Middle East', 'eastern-europe': 'Ukraine and NATO east', 'east-asia': 'China and Taiwan', 'latin-america': 'Latin America', 'us-politics': 'US politics', 'canadian-politics': 'Canadian politics' }[p.slug] || p.slug;
 }
 
 /** The broad topics on a page's map: the region's own, or a segment's home topics plus its city region's. */
@@ -282,7 +283,7 @@ export function renderAbout({ counts, analytics = '' }) {
 <a class="cta" href="/">Open the live map</a>
 
 <h2>What we cover</h2>
-<p>Three segments today: <a href="/middle-east/">geopolitics</a> (the Middle East, <a href="/eastern-europe/">Ukraine and NATO's eastern flank</a>, <a href="/east-asia/">China and Taiwan</a>), <a href="/us-politics/">US politics</a> and <a href="/canadian-politics/">Canadian politics</a> (English-language sources for now). More topics come as we add sources.</p>
+<p>Three segments today: <a href="/middle-east/">geopolitics</a> (the Middle East, <a href="/eastern-europe/">Ukraine and NATO's eastern flank</a>, <a href="/east-asia/">China and Taiwan</a>, <a href="/latin-america/">Latin America and the Caribbean</a>), <a href="/us-politics/">US politics</a> and <a href="/canadian-politics/">Canadian politics</a> (English-language sources for now). More topics come as we add sources.</p>
 
 <h2>Where the stories come from</h2>
 <ul>
@@ -415,6 +416,7 @@ Labels follow fixed rules, explained on the About page: "Confirmed" means two in
 - [Middle East](${SITE}middle-east/): the war with Iran, Gaza and Lebanon, with a backgrounder and the last 24 hours
 - [Ukraine and NATO's eastern flank](${SITE}eastern-europe/)
 - [China and Taiwan](${SITE}east-asia/)
+- [Latin America and the Caribbean](${SITE}latin-america/): Venezuela, US strikes at sea, Cuba, Haiti and Mexico
 - [US politics](${SITE}us-politics/): the White House, Congress, courts and states
 - [Canadian politics](${SITE}canadian-politics/): Ottawa and the provinces
 ${timelinesOn() ? `- [Timelines](${SITE}timelines/): how each conflict got here, moment by moment, with sources
