@@ -27,10 +27,11 @@
     ['middle-east', 'Middle East', ''],
     ['eastern-europe', 'Eastern Europe', 'Ukraine, Russia, NATO\'s eastern flank'],
     ['east-asia', 'East Asia', 'China and Taiwan'],
+    ['latin-america', 'Latin America', 'Venezuela, the Caribbean, Cuba, Haiti, Mexico'],
     ['us-politics', 'US politics', ''],
     ['ca-politics', 'Canadian politics', ''],
   ];
-  const REGIONS = ['middle-east', 'eastern-europe', 'east-asia'];
+  const REGIONS = ['middle-east', 'eastern-europe', 'east-asia', 'latin-america'];
   const saved = () => { try { return JSON.parse(store.get(KEY) || 'null'); } catch { return null; } };
   const defaults = () => {
     const seg = q.get('segment');

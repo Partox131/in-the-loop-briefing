@@ -19,11 +19,11 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=812e3a0fe7';
-import { storyKey, storyMapUrl } from './story-links.js?v=812e3a0fe7';
-import { tagUrl } from './utm.js?v=812e3a0fe7';
-import { wordsOf } from './similar.js?v=812e3a0fe7';
-import { rank, explain } from './post-score.js?v=812e3a0fe7';
+import { lengthFor, LIMITS } from './social-publish.js?v=a5be0f85b1';
+import { storyKey, storyMapUrl } from './story-links.js?v=a5be0f85b1';
+import { tagUrl } from './utm.js?v=a5be0f85b1';
+import { wordsOf } from './similar.js?v=a5be0f85b1';
+import { rank, explain } from './post-score.js?v=a5be0f85b1';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -44,10 +44,10 @@ export const STORY_DEFAULTS = {
   // US and Canada news is usually confirmed, so not there; in geopolitics mostly Iran and the
   // Middle East). US and Canadian politics never get these videos; the Geopolitics regions are
   // switches in Studio's Settings.
-  areas: { 'middle-east': true, 'eastern-europe': false, 'east-asia': false },
+  areas: { 'middle-east': true, 'eastern-europe': false, 'east-asia': false, 'latin-america': false },
 };
 /** Geopolitics regions a story video can be about, with their names for Studio. */
-export const STORY_AREAS = { 'middle-east': 'Middle East', 'eastern-europe': 'Ukraine and Russia', 'east-asia': 'East Asia' };
+export const STORY_AREAS = { 'middle-east': 'Middle East', 'eastern-europe': 'Ukraine and Russia', 'east-asia': 'East Asia', 'latin-america': 'Latin America' };
 
 const int = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Math.round(Number(v)))) : d);
 const bool = (v, d) => (typeof v === 'boolean' ? v : d);

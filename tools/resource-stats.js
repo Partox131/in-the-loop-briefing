@@ -19,17 +19,17 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BskyClient } from '../src/bsky.js?v=812e3a0fe7';
-import { buildBrief } from '../src/brief.js?v=812e3a0fe7';
-import { makeHierarchy } from '../src/hierarchy.js?v=812e3a0fe7';
-import { newsPosts } from '../src/news.js?v=812e3a0fe7';
-import { TIER_NAME, makeVoice } from '../src/voices.js?v=812e3a0fe7';
-import { stateCountry } from '../src/flags.js?v=812e3a0fe7';
+import { BskyClient } from '../src/bsky.js?v=a5be0f85b1';
+import { buildBrief } from '../src/brief.js?v=a5be0f85b1';
+import { makeHierarchy } from '../src/hierarchy.js?v=a5be0f85b1';
+import { newsPosts } from '../src/news.js?v=a5be0f85b1';
+import { TIER_NAME, makeVoice } from '../src/voices.js?v=a5be0f85b1';
+import { stateCountry } from '../src/flags.js?v=a5be0f85b1';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const HOUR = 3_600_000;
 const ROLE = Object.fromEntries(Object.entries(TIER_NAME).map(([k, v]) => [k, v === 'OSINT' ? v : v[0].toUpperCase() + v.slice(1)]));
-const COVERAGE = { 'middle-east': 'Middle East', 'eastern-europe': 'Ukraine, Russia and NATO east', 'east-asia': 'China and Taiwan' };
+const COVERAGE = { 'middle-east': 'Middle East', 'eastern-europe': 'Ukraine, Russia and NATO east', 'east-asia': 'China and Taiwan', 'latin-america': 'Latin America and the Caribbean' };
 const FEED_STATUS = ['Working', 'Partly failing', 'Failing', 'No RSS feed'];
 
 /**

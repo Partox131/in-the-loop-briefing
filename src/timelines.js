@@ -29,6 +29,7 @@ export const TIMELINE_REGIONS = [
   ['middle-east', 'Middle East'],
   ['eastern-europe', 'Eastern Europe'],
   ['east-asia', 'East Asia'],
+  ['latin-america', 'Latin America'],
 ];
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

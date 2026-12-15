@@ -14,7 +14,7 @@
 // outlet's feed, Bluesky account and Telegram channel count as one source.
 // Anything not listed is independent (tier 4 accounts are official).
 
-import { copyKeyOf, wireOf } from './copies.js?v=812e3a0fe7';
+import { copyKeyOf, wireOf } from './copies.js?v=a5be0f85b1';
 
 /** Independence classes, most independent first. `short` is the label next to the source. */
 export const CLASSES = {
@@ -46,6 +46,8 @@ export const CONFLICTS = {
   // Gulf rivalries: Qatar against Saudi Arabia, the UAE and Bahrain, and Qatar's
   // own mediation (the editor agreed for Al Jazeera, 26 Nov 2026).
   'gulf': { label: 'Gulf politics', parties: ['QA', 'SA', 'AE', 'BH'], nodes: [] },
+  // Latin America (15 Dec 2026): Venezuela's interim government and Washington.
+  'venezuela-us': { label: 'Venezuela and the US', parties: ['VE', 'US'], nodes: ['venezuela-us'] },
 };
 
 /**
@@ -61,6 +63,9 @@ export const SOURCE_CLASS = {
   'Tehran Times': { independence: 'state-controlled' },
   // Russia
   TASS: { independence: 'state-controlled' },
+  // Latin America (15 Dec 2026)
+  'teleSUR English': { independence: 'state-controlled' },
+  'Diálogo Americas': { independence: 'official' },
   'Russian Government': { independence: 'official' },
   // China
   Xinhua: { independence: 'state-controlled' },

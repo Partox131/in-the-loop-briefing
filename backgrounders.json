@@ -234,6 +234,103 @@
           "places": ["south-china-sea"]
         }
       ]
+    },
+    "latin-america": {
+      "title": "Why we're watching Latin America and the Caribbean",
+      "kicker": "Venezuela · US strikes at sea · Cuba · Haiti · Mexico",
+      "teaser": "The United States is using force in its own hemisphere again: it seized Venezuela's leader, strikes boats at sea and squeezes Cuba, while Haiti fights its gangs.",
+      "lede": "In January 2026 US forces seized Nicolás Maduro in Caracas. Since September 2025 the US military has struck boats it says carry drugs, killing about 250 people. Cuba is short of fuel under a US oil embargo, a foreign-backed force is trying to take Haiti's capital back from armed gangs, and Washington keeps up pressure on Mexico's cartels.",
+      "focus": ["Venezuela", "Cuba", "Haiti"],
+      "watch": ["Mexico", "Colombia"],
+      "labels": [
+        { "text": "Mexico", "lon": -102.5, "lat": 24, "size": 20 },
+        { "text": "Venezuela", "lon": -66, "lat": 7 },
+        { "text": "Colombia", "lon": -73.5, "lat": 3 },
+        { "text": "Cuba", "lon": -78.5, "lat": 22.3 },
+        { "text": "Caribbean Sea", "lon": -75, "lat": 15 }
+      ],
+      "conflicts": [
+        {
+          "id": "venezuela",
+          "title": "Venezuela and the United States",
+          "sinceText": "US campaign since September 2025",
+          "started": [
+            "In September 2025 the US military began striking boats in the Caribbean, and later the eastern Pacific, that it says carry drugs for cartels it calls narco-terrorists. President Trump says the United States is in an armed conflict with the cartels; the administration has not published its legal case, and UN human rights experts and many US Democrats have condemned the killings.",
+            "On 3 January 2026 US forces struck air defences in and around Caracas and seized President Nicolás Maduro and his wife, Cilia Flores, who were flown to New York to face drug-trafficking charges. Venezuela's Supreme Court made Vice-President Delcy Rodríguez acting president."
+          ],
+          "goals": [
+            { "side": "United States", "text": "Stop drugs it blames on cartels, and shape who governs Venezuela after Maduro. On 18 November 2026 it signed a deal to restore military ties with the interim government." },
+            { "side": "Venezuela's interim government", "text": "Delcy Rodríguez, Maduro's vice-president, governs as acting president and works with Washington. Her court-allowed term ran out in July 2026; no election date is set." },
+            { "side": "Opposition", "text": "María Corina Machado, back from exile, and the opposition want a free presidential election." }
+          ],
+          "figures": [
+            { "value": "246", "label": "people killed in US strikes on boats since September 2025", "source": "USNI News", "asOf": "2026-12-07", "url": "https://news.usni.org/2026/12/07/u-s-forces-kill-2-instrike-on-alleged-drug-boat-in-caribbean" },
+            { "value": "74", "label": "deadly boat strikes the US military has acknowledged, in the Caribbean and eastern Pacific", "source": "Al Jazeera", "asOf": "2026-12-07", "url": "https://aljazeera.com/news/2026/12/7/us-military-launches-another-boat-strike-in-caribbean-sea-killing-two" },
+            { "value": "40+", "label": "people killed in the raid to seize Maduro, a US official told the New York Times (no official count)", "source": "Al Jazeera", "asOf": "2026-01-04", "url": "https://www.aljazeera.com/news/2026/1/4/how-the-us-attack-on-venezuela-abduction-of-maduro-unfolded" }
+          ],
+          "timeline": [
+            { "date": "2025-09", "text": "US strikes on boats it says carry drugs begin in the Caribbean." },
+            { "date": "2026-01-03", "text": "US forces seize Maduro and his wife in Caracas." },
+            { "date": "2026-01-04", "text": "Venezuela's Supreme Court makes Delcy Rodríguez acting president." },
+            { "date": "2026-11-18", "text": "The US and Venezuela sign a deal to restore military ties." },
+            { "date": "2026-12-06", "text": "A US strike on a boat in the Caribbean kills two." }
+          ],
+          "now": "Rodríguez still governs with no election date, Machado is back in the country, and the strikes at sea go on, now about one a month.",
+          "places": ["venezuela", "caribbean-strikes"]
+        },
+        {
+          "id": "haiti",
+          "title": "Haiti's gangs",
+          "sinceText": "Gang war since 2021",
+          "started": [
+            "Armed gangs grew after President Jovenel Moïse was assassinated in July 2021, and joined forces in the Viv Ansanm coalition. They control most of the capital region, Port-au-Prince, and the roads out of it, and live off kidnapping and extortion.",
+            "A Kenyan-led police mission arrived in 2024 but was too small. The UN Security Council approved a larger Gang Suppression Force in 2025; in October 2026 El Salvador sent 2,500 troops, working with Haitian police and a private security firm."
+          ],
+          "goals": [
+            { "side": "Haiti's government and the foreign force", "text": "Take the capital region back from the gangs, district by district, and open the roads and the port." },
+            { "side": "The gangs (Viv Ansanm)", "text": "Keep the territory and the money they make from it; some of their leaders also claim a say in Haiti's politics." }
+          ],
+          "figures": [
+            { "value": "80%+", "label": "of the capital region controlled by gangs", "source": "Reuters, via Al Jazeera", "asOf": "2026-12-04", "url": "https://www.aljazeera.com/news/2026/12/4/salvadoran-troops-in-haiti-seize-critical-infrastructure-from-gangs" },
+            { "value": "22,000+", "label": "people killed in gang violence since 2022", "source": "Reuters, via Al Jazeera", "asOf": "2026-12-04", "url": "https://www.aljazeera.com/news/2026/12/4/salvadoran-troops-in-haiti-seize-critical-infrastructure-from-gangs" },
+            { "value": "2,800+", "label": "people displaced around Carrefour in the first nine days of the December offensive", "source": "IOM, via Al Jazeera", "asOf": "2026-12-11", "url": "https://aljazeera.com/news/2026/12/11/battle-against-armed-gangs-leaves-haitian-neighbourhood-under-siege" }
+          ],
+          "timeline": [
+            { "date": "2021-07-07", "text": "President Jovenel Moïse is assassinated." },
+            { "date": "2024-06", "text": "A Kenyan-led police mission arrives." },
+            { "date": "2026-10", "text": "El Salvador sends 2,500 troops." },
+            { "date": "2026-12-02", "text": "An offensive on gang-held Carrefour begins from the sea." },
+            { "date": "2026-12-13", "text": "Thousands are evacuated from Carrefour by boat." }
+          ],
+          "now": "Forces are pushing into Carrefour, a city of about half a million next to the capital, and say they have retaken the coast guard base and the national penitentiary.",
+          "places": ["haiti"]
+        },
+        {
+          "id": "cuba",
+          "title": "Cuba under a US oil embargo",
+          "sinceText": "Crisis since January 2026",
+          "started": [
+            "On 29 January 2026 the United States declared an emergency and moved to punish countries that supply Cuba with oil. Mexico paused its shipments. In May Washington added sanctions on foreign firms working in Cuba's energy sector.",
+            "By June the island had run out of fuel oil: public transport stopped and blackouts lasted up to 22 hours a day. The US sends some aid through the Catholic Church."
+          ],
+          "goals": [
+            { "side": "United States", "text": "Force change in Cuba's communist government by cutting its oil and money. Trump said in November 2026 he would 'certainly consider' force." },
+            { "side": "Cuba's government", "text": "President Miguel Díaz-Canel and the Communist Party want to stay in power and say they will resist US pressure." }
+          ],
+          "figures": [
+            { "value": "22 h", "label": "a day without power in the worst blackouts", "source": "Crisis24", "asOf": "2026-06-11", "url": "https://www.crisis24.com/en/articles/cuba-crisis-raises-risk-of-us-escalation-and-operational-disruption-0" },
+            { "value": "1,353", "label": "political prisoners, counted by a Spain-based rights group", "source": "Congressional Research Service", "asOf": "2026-10-31", "url": "https://www.everycrsreport.com/files/2026-12-02_R49526_d84007d1202046932737f3bd98838a1fd99b1887.html" }
+          ],
+          "timeline": [
+            { "date": "2026-01-29", "text": "US emergency order targets countries that supply Cuba with oil." },
+            { "date": "2026-05-01", "text": "US sanctions on foreign firms in Cuba's energy sector." },
+            { "date": "2026-05-13", "text": "Cuba says its fuel oil has run out." },
+            { "date": "2026-07-21", "text": "First flight of US humanitarian aid." }
+          ],
+          "now": "Fuel and power shortages go on, and Washington has not ruled out force.",
+          "places": ["cuba"]
+        }
+      ]
     }
   }
 }
