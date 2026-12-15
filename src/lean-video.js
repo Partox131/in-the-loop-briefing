@@ -18,10 +18,10 @@
 // labels follow src/lean.js (each country its own scale). Pure functions,
 // tested in test/lean-video.test.js.
 
-import { SIDE, termsOf } from './lean.js?v=b55d09a434';
-import { lengthFor, LIMITS } from './social-publish.js?v=b55d09a434';
-import { alertUrl, SITE, storyKey } from './story-links.js?v=b55d09a434';
-import { tagUrl } from './utm.js?v=b55d09a434';
+import { SIDE, termsOf } from './lean.js?v=465fc966aa';
+import { lengthFor, LIMITS } from './social-publish.js?v=465fc966aa';
+import { alertUrl, SITE, storyKey } from './story-links.js?v=465fc966aa';
+import { tagUrl } from './utm.js?v=465fc966aa';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -87,10 +87,22 @@ export function headsBySide(st) {
   for (const x of st.lean?.spectrum || []) {
     const side = SIDE[x.lean];
     const head = cleanHead(x.head);
-    if (!side || !head || head.length < 25 || out[side].some((h) => h.text.toLowerCase() === head.toLowerCase())) continue;
+    // a news lede passed off as a headline (cut mid-sentence) reads badly on screen and in the voice
+    if (!side || !head || head.length < 25 || head.endsWith('…') || cleanHead(x.head, 999).length > 130 || out[side].some((h) => h.text.toLowerCase() === head.toLowerCase())) continue;
     out[side].push({ by: x.name, lean: x.lean, text: head, url: x.url || null, at: x.at });
   }
   return out;
+}
+
+/**
+ * The story's headline for the video: ours when it is a real headline, else (a long news
+ * lede, 15 Dec 2026) the shortest whole outlet headline, the centre's first.
+ */
+export function storyHeadline(st, h = headsBySide(st)) {
+  const own = cleanHead(st.plainHeadline || st.headline, 999);
+  if (own.length <= 110) return own;
+  const all = [...h.centre, ...h.left, ...h.right].filter((x) => x.text.length <= 110);
+  return (h.centre.find((x) => x.text.length <= 110) || all.sort((a, b) => a.text.length - b.text.length)[0])?.text || cleanHead(own, 110);
 }
 
 /** The words a side's headline has that none of the other side's do, longest pair first: what gets highlighted. */
@@ -270,8 +282,8 @@ export function leanVideoSpec(pick, { now = Date.now() } = {}) {
     storyId = st.uri;
     key = storyKey(st.uri);
     link = alertUrl({ id: st.uri, segment: pick.seg });
-    headline = cleanHead(st.plainHeadline || st.headline, 110);
     const h = headsBySide(st);
+    headline = storyHeadline(st, h);
     const toy = toyOf(`${headline} ${st.place?.label || ''}`, pick.seg, st.place?.id);
     if (pick.format === 'words') {
       const L = h.left.slice(0, 2), R = h.right.slice(0, 2), C = h.centre.slice(0, 2);

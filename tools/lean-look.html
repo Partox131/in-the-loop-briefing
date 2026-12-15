@@ -9,14 +9,14 @@ html,body{margin:0;background:#000}
 #f{position:relative;width:432px;height:768px;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#fff;background:radial-gradient(120% 80% at 50% 0%,#16213d 0%,#0a0f1e 60%,#070a14 100%)}
 #f:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px}
 .safe{position:absolute;left:44px;right:64px}
-.brand{top:106px;display:flex;justify-content:space-between;align-items:center;font:800 12px Inter}
+.brand{top:106px;display:flex;justify-content:space-between;align-items:center;font:800 12px Inter,'DejaVu Sans',sans-serif}
 .brand .b{display:flex;gap:6px;align-items:center}
 .brand .seg{font:700 8.5px ui-monospace,monospace;letter-spacing:.12em;color:#c3c8da;text-transform:uppercase}
 .stage{top:134px;bottom:200px;position:absolute;left:44px;right:64px}
 .scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
 .kick{font:700 8.5px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9aa3bd;margin-bottom:8px}
-.h1{font:800 26px/1.12 Inter;letter-spacing:-.015em;text-wrap:balance}
-.h2{font:800 19px/1.2 Inter;letter-spacing:-.01em;text-wrap:balance}
+.h1{font:800 26px/1.12 Inter,'DejaVu Sans',sans-serif;letter-spacing:-.015em;text-wrap:balance}
+.h2{font:800 19px/1.2 Inter,'DejaVu Sans',sans-serif;letter-spacing:-.01em;text-wrap:balance}
 .box{display:inline;background:var(--c,#E8C547);color:#0a0f1e;padding:0 5px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .track{position:relative;height:120px;margin-top:14px}
 .track .line{position:absolute;left:0;right:0;bottom:30px;height:6px;border-radius:3px;background:linear-gradient(90deg,#5FD0D6,#5FD0D6 30%,#AEB4C2 42%,#AEB4C2 58%,#E8C547 70%,#E8C547)}
@@ -26,22 +26,22 @@ html,body{margin:0;background:#000}
 .dot.dim{opacity:.28}
 .dl{position:absolute;font:700 7.5px ui-monospace,monospace;letter-spacing:.04em;white-space:nowrap;transform:translateX(-50%);color:#dfe3ee}
 .counts{display:flex;gap:6px;margin-top:10px}
-.counts span{flex:1;border-radius:6px;padding:7px 8px;font:800 20px Inter;color:#0a0f1e}
+.counts span{flex:1;border-radius:6px;padding:7px 8px;font:800 20px Inter,'DejaVu Sans',sans-serif;color:#0a0f1e}
 .counts small{display:block;font:700 7.5px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
 .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--c);border-radius:8px;padding:9px 10px;margin-top:9px}
 .card .who{font:700 8.5px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c);display:flex;justify-content:space-between}
 .card .who em{font-style:normal;color:#9aa3bd}
-.card .t{font:700 13.5px/1.3 Inter;margin-top:4px;color:#eef0f6}
+.card .t{font:700 13.5px/1.3 Inter,'DejaVu Sans',sans-serif;margin-top:4px;color:#eef0f6}
 .mark{background:linear-gradient(90deg,var(--c) var(--p,0%),transparent var(--p,0%));color:inherit;border-radius:2px;padding:0 2px}
 .mark.on{color:#0a0f1e}
 .bar{display:flex;height:9px;border-radius:5px;overflow:hidden;margin-top:6px}
 .bar i{display:block}
 .chips{display:flex;gap:6px;margin-top:10px}
-.chip{flex:1;border:1.5px dashed var(--c);border-radius:8px;padding:8px;font:800 13px Inter;color:var(--c)}
-.chip b{display:block;font:900 28px Inter;color:#fff}
+.chip{flex:1;border:1.5px dashed var(--c);border-radius:8px;padding:8px;font:800 13px Inter,'DejaVu Sans',sans-serif;color:var(--c)}
+.chip b{display:block;font:900 28px Inter,'DejaVu Sans',sans-serif;color:#fff}
 .dials{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:12px}
 .dial{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 8px 7px;text-align:center}
-.dial .n{font:800 12px Inter;margin-top:2px}
+.dial .n{font:800 12px Inter,'DejaVu Sans',sans-serif;margin-top:2px}
 .dial .s{font:700 7.5px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
 .foot{bottom:184px;font:600 7.5px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#7f88a3}
 .toy{flex:none;margin:0 -20px 10px}
@@ -91,7 +91,7 @@ window.render=t=>{const s=P.findLast(x=>t>=x.start)||P[0],lt=t-s.start,k=lt/s.du
  if(s.kind==='setup'){body=`<div class="kick">${esc(s.k)}</div>`+s.lines.map((l,i)=>{const q=ease((lt-.2-i*3.2)/.35);return `<div class="h2" style="margin-top:12px;opacity:${q};transform:translateY(${(1-q)*10}px)">${i?`<span class="box" style="--c:#fff">${esc(l)}</span>`:esc(l)}</div>`}).join('')}
  if(s.kind==='ladder'){const L=S.ladder,ladderStart=P.find(x=>x.kind==='ladder').start;const list=L.map((h,i)=>({name:h.by,lean:h.lean,t:ladderStart+.2+i*.18}));
   body=`<div class="kick">Who covered it · ${esc(S.scale)}</div>${strip(list,t,{active:s.show,labels:false,h:56})}<div class="kick" style="margin-top:4px;color:${C[L.find(h=>h.by===s.show[0]).lean]}">${esc(s.k)}</div>`+L.filter(h=>s.show.includes(h.by)).map((h,i)=>card(h,(lt-.1-i*.45)/(s.show.length>1?1.4:2.2))).join('')}
- if(s.kind==='end'){const a=ease(lt/.4),b=ease((lt-.5)/.4);body=`<div class="end"><div style="opacity:${a};transform:scale(${.8+.2*a})">${dialSvg(Math.sin(lt*2.2)*.6,120)}</div><div class="h2" style="margin-top:14px;opacity:${a}">${esc(s.a)}</div><div style="margin-top:12px;opacity:${b}"><span class="box" style="--c:#FF6B78;color:#fff;font:800 15px Inter;padding:5px 10px">${esc(s.b)}</span></div></div>`}
+ if(s.kind==='end'){const a=ease(lt/.4),b=ease((lt-.5)/.4);body=`<div class="end"><div style="opacity:${a};transform:scale(${.8+.2*a})">${dialSvg(Math.sin(lt*2.2)*.6,120)}</div><div class="h2" style="margin-top:14px;opacity:${a}">${esc(s.a)}</div><div style="margin-top:12px;opacity:${b}"><span class="box" style="--c:#FF6B78;color:#fff;font:800 15px Inter,'DejaVu Sans',sans-serif;padding:5px 10px">${esc(s.b)}</span></div></div>`}
  if(s.toy&&window.TOYS[s.toy])body=`<div class="toy" style="height:${s.toyH||170}px">${TOYS[s.toy](lt,s)}</div>`+body;
  document.getElementById('f').innerHTML=`<div class="safe brand"><span class="b">${LOGO()}In the Loop</span><span class="seg">${esc(S.segLabel)}</span></div><div class="stage"><div class="scene" style="opacity:${Math.min(fin,fout)};transform:translateY(${(1-fin)*8}px)">${body}</div></div><div class="safe foot">${esc(S.foot)}</div>`};
 </script></body></html>
