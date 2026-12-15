@@ -19,11 +19,11 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=465fc966aa';
-import { storyKey, storyMapUrl } from './story-links.js?v=465fc966aa';
-import { tagUrl } from './utm.js?v=465fc966aa';
-import { wordsOf } from './similar.js?v=465fc966aa';
-import { rank, explain } from './post-score.js?v=465fc966aa';
+import { lengthFor, LIMITS } from './social-publish.js?v=557c15254f';
+import { storyKey, storyMapUrl } from './story-links.js?v=557c15254f';
+import { tagUrl } from './utm.js?v=557c15254f';
+import { wordsOf } from './similar.js?v=557c15254f';
+import { rank, explain } from './post-score.js?v=557c15254f';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;

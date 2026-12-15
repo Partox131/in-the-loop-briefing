@@ -18,10 +18,10 @@
 // labels follow src/lean.js (each country its own scale). Pure functions,
 // tested in test/lean-video.test.js.
 
-import { SIDE, termsOf } from './lean.js?v=465fc966aa';
-import { lengthFor, LIMITS } from './social-publish.js?v=465fc966aa';
-import { alertUrl, SITE, storyKey } from './story-links.js?v=465fc966aa';
-import { tagUrl } from './utm.js?v=465fc966aa';
+import { SIDE, termsOf } from './lean.js?v=557c15254f';
+import { lengthFor, LIMITS } from './social-publish.js?v=557c15254f';
+import { alertUrl, SITE, storyKey } from './story-links.js?v=557c15254f';
+import { tagUrl } from './utm.js?v=557c15254f';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -34,8 +34,10 @@ export const LEAN_SEGMENTS = { us: 'US politics', ca: 'Canadian politics' };
 export const LEAN_DEFAULTS = {
   on: true,
   words: true, ladder: true, split: true,
-  maxPerDay: 2,          // lean videos in 24 hours (both countries together)
-  gapMinutes: 180,       // at least this long between two
+  // Each country is its own track (15 Dec 2026, the editor: "dont let scoring be shared between US and CA,
+  // obviously US gets more attention so I dont want CA to be a blocker"): its own cap, gap and pick.
+  maxPerDay: { us: 2, ca: 1 }, // lean videos in 24 hours, per country
+  gapMinutes: 180,       // at least this long between two of the same country
   wordsOutlets: 6,       // Same story: outlets with a lean covering it (and 2+ on each side)
   ladderOutlets: 4,      // Left to right: outlets with a lean covering it (1+ on each side)
   splitHour: 17,         // Today's split: not before this hour, Toronto time (the day's news is in)
@@ -48,7 +50,9 @@ export function cleanLeanSettings(o = {}) {
   const d = LEAN_DEFAULTS;
   return {
     on: bool(o.on, d.on), words: bool(o.words, d.words), ladder: bool(o.ladder, d.ladder), split: bool(o.split, d.split),
-    maxPerDay: int(o.maxPerDay, 0, 10, d.maxPerDay), gapMinutes: int(o.gapMinutes, 0, 720, d.gapMinutes),
+    // a single number (before 15 Dec 2026, both countries together) becomes each country's cap
+    maxPerDay: Object.fromEntries(Object.keys(SEGS).map((k) => [k, int(typeof o.maxPerDay === 'object' ? o.maxPerDay?.[k] : o.maxPerDay, 0, 10, d.maxPerDay[k])])),
+    gapMinutes: int(o.gapMinutes, 0, 720, d.gapMinutes),
     wordsOutlets: int(o.wordsOutlets, 4, 60, d.wordsOutlets), ladderOutlets: int(o.ladderOutlets, 3, 60, d.ladderOutlets), splitHour: int(o.splitHour, 0, 23, d.splitHour),
     segments: Object.fromEntries(Object.keys(SEGS).map((s) => [s, bool(o.segments?.[s], d.segments[s])])),
   };
@@ -157,66 +161,84 @@ const torontoDay = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/
 const torontoHour = (t) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Toronto', hour: '2-digit', hourCycle: 'h23' }).format(new Date(t)));
 
 /**
- * How big a story is for a lean video, and the nudges (like post-score.js): a
- * country without a lean video today goes up, one that had one goes down, and
- * the format the last lean video used goes down a little, so the days vary.
+ * How big a story is for a lean video (like post-score.js), and one nudge: the
+ * format the country's last lean video used goes down a little, so the days vary.
+ * Countries never compete: each picks from its own stories (`past` is its own).
  */
 export function leanScore(c, past, now) {
-  const today = past.filter((p) => torontoDay(p.at) === torontoDay(now));
   const n = c.story ? c.story.lean.counts.n : 12;
   const both = c.story ? Math.min(c.story.lean.counts.left, c.story.lean.counts.right) : 3;
   const hoursOld = c.story ? Math.max(0, (now - Date.parse(c.story.lastSeen || c.story.firstSeen || now)) / HOUR) : 0;
   const news = Math.max(5, Math.round(Math.min(60, n * 3) + both * 4 - Math.min(20, hoursOld * 1.5)));
-  const seg = today.some((p) => p.seg === c.seg) ? 0.8 : 1.2;
-  const last = [...past].sort((a, b) => b.at - a.at)[0];
+  const last = past.filter((p) => p.seg === c.seg).sort((a, b) => b.at - a.at)[0];
   const type = last?.format === c.format ? 0.85 : 1;
-  return { score: Math.round(news * seg * type), news, seg, type };
+  return { score: Math.round(news * type), news, type };
 }
-export const explainLean = (s) => `${s.score} = news ${s.news}${s.seg !== 1 ? ` × country ${s.seg}` : ''}${s.type !== 1 ? ` × type ${s.type}` : ''}`;
+export const explainLean = (s) => `${s.score} = news ${s.news}${s.type !== 1 ? ` × type ${s.type}` : ''}`;
 
 /**
- * The lean video to make now, or null.
+ * The lean videos to make now: at most one per country, each country on its own track
+ * (its own cap, gap and candidates), so a busy US day never holds Canada back, or the reverse.
  * @param {object} views   views.json
  * @param {Array}  past    lean videos asked for in the last 3 days: [{ id, storyId, seg, format, status, at }]
  * @param {object} settings cleanLeanSettings() output
  * @param {number} now     ms
  * @param {object} [report] filled with { blocked, items: [{ headline, seg, why }] } for Studio
- * @returns {{ format, seg, story?, split?, score }|null}
+ * @returns {Array<{ format, seg, story?, split?, score }>}
  */
-export function pickLeanVideo(views, past, settings, now, report = {}) {
+export function pickLeanVideos(views, past, settings, now, report = {}) {
   const s = cleanLeanSettings(settings);
+  report.items = [];
+  report.blocked = null;
+  if (!s.on) { report.blocked = 'Lean videos are switched off.'; return []; }
+  const picks = [], blocked = [];
+  for (const seg of Object.keys(SEGS)) {
+    if (!s.segments[seg]) continue;
+    const r = {};
+    const pick = pickFor(seg, views, past.filter((p) => p.seg === seg), s, now, r);
+    report.items.push(...r.items);
+    if (r.blocked) blocked.push(`${SEGS[seg].country === 'US' ? 'US' : 'Canada'}: ${r.blocked}`);
+    if (pick) picks.push(pick);
+  }
+  report.items.sort((a, b) => (b.why.startsWith('Picked') - a.why.startsWith('Picked')));
+  report.blocked = blocked.join(' ') || (Object.values(s.segments).some(Boolean) ? null : 'Both countries are switched off.');
+  return picks;
+}
+/** The first of `pickLeanVideos` (tests and one-off use). */
+export function pickLeanVideo(views, past, settings, now, report = {}) {
+  return pickLeanVideos(views, past, settings, now, report)[0] || null;
+}
+
+/** One country's pick, from its own lean videos (`past`) and its own cap and gap. */
+function pickFor(seg, views, past, s, now, report) {
   report.items = [];
   const live = past.filter((p) => !['failed', 'cancelled', 'dropped'].includes(p.status));
   const day = live.filter((p) => now - p.at < 24 * HOUR);
-  if (!s.on) { report.blocked = 'Lean videos are switched off.'; return null; }
-  if (day.length >= s.maxPerDay) { report.blocked = `${day.length} lean videos in the last 24 hours (the cap is ${s.maxPerDay}).`; return null; }
+  const cap = s.maxPerDay[seg];
+  if (day.length >= cap) { report.blocked = `${day.length} lean video${day.length === 1 ? '' : 's'} in the last 24 hours (the cap is ${cap}).`; return null; }
   const lastAt = Math.max(0, ...live.map((p) => p.at));
-  if (now - lastAt < s.gapMinutes * MIN) { report.blocked = `The last lean video was ${Math.round((now - lastAt) / MIN)} min ago (the gap is ${s.gapMinutes} min).`; return null; }
+  if (now - lastAt < s.gapMinutes * MIN) { report.blocked = `the last lean video was ${Math.round((now - lastAt) / MIN)} min ago (the gap is ${s.gapMinutes} min).`; return null; }
   const told = new Set(live.filter((p) => now - p.at < 48 * HOUR).map((p) => p.storyId).filter(Boolean));
   const cands = [];
-  for (const seg of Object.keys(SEGS)) {
-    if (!s.segments[seg]) continue;
-    for (const st of leanStories(views, seg)) {
-      if (told.has(st.uri)) { report.items.push({ headline: st.headline, seg, why: 'Already had a lean video in the last 48 hours.' }); continue; }
-      const w = s.words ? wordsFits(st, s) : 'Same story is switched off';
-      const l = s.ladder ? ladderFits(st, s) : 'Left to right is switched off';
-      // Same story is the stronger telling when both fit: two sides, word against word
-      if (!w) cands.push({ format: 'words', seg, story: st });
-      else if (!l) cands.push({ format: 'ladder', seg, story: st });
-      else if ((st.lean?.counts?.n || 0) >= 4) report.items.push({ headline: st.headline, seg, why: `No lean video fits: ${w}; ${l}.` });
-    }
-    if (s.split && torontoHour(now) >= s.splitHour && !live.some((p) => p.format === 'split' && p.seg === seg && torontoDay(p.at) === torontoDay(now))) {
-      const sp = splitOf(views, seg);
-      if (sp) cands.push({ format: 'split', seg, split: sp });
-      else report.items.push({ headline: `Today’s split · ${SEGS[seg].label}`, seg, why: 'Too few stories or places with a lean today.' });
-    }
+  for (const st of leanStories(views, seg)) {
+    if (told.has(st.uri)) { report.items.push({ headline: st.headline, seg, why: 'Already had a lean video in the last 48 hours.' }); continue; }
+    const w = s.words ? wordsFits(st, s) : 'Same story is switched off';
+    const l = s.ladder ? ladderFits(st, s) : 'Left to right is switched off';
+    // Same story is the stronger telling when both fit: two sides, word against word
+    if (!w) cands.push({ format: 'words', seg, story: st });
+    else if (!l) cands.push({ format: 'ladder', seg, story: st });
+    else if ((st.lean?.counts?.n || 0) >= 4) report.items.push({ headline: st.headline, seg, why: `No lean video fits: ${w}; ${l}.` });
+  }
+  if (s.split && torontoHour(now) >= s.splitHour && !live.some((p) => p.format === 'split' && torontoDay(p.at) === torontoDay(now))) {
+    const sp = splitOf(views, seg);
+    if (sp) cands.push({ format: 'split', seg, split: sp });
+    else report.items.push({ headline: `Today’s split · ${SEGS[seg].label}`, seg, why: 'Too few stories or places with a lean today.' });
   }
   const scored = cands.map((c) => ({ c, s: leanScore(c, live, now) })).sort((a, b) => b.s.score - a.s.score);
-  for (const x of scored.slice(0, 10)) {
-    report.items.push({ headline: x.c.story?.headline || `Today’s split · ${SEGS[x.c.seg].label}`, seg: x.c.seg, why: `${x === scored[0] ? 'Picked' : 'Fits, a higher score went first'}: ${LEAN_FORMATS[x.c.format]}, score ${explainLean(x.s)}.` });
+  for (const x of scored.slice(0, 8)) {
+    report.items.push({ headline: x.c.story?.headline || `Today’s split · ${SEGS[x.c.seg].label}`, seg, why: `${x === scored[0] ? 'Picked' : 'Fits, a higher score went first'}: ${LEAN_FORMATS[x.c.format]}, score ${explainLean(x.s)}.` });
   }
-  report.items.sort((a, b) => (b.why.startsWith('Picked') - a.why.startsWith('Picked')));
-  if (!scored.length) { report.blocked = report.blocked || 'No US or Canadian story fits a lean video right now.'; return null; }
+  if (!scored.length) { report.blocked = `no ${SEGS[seg].country} story fits a lean video right now.`; return null; }
   return { ...scored[0].c, score: scored[0].s };
 }
 
