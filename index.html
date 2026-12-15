@@ -793,7 +793,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=a823947c71').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=a823947c71');</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=0517adb00b').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=0517adb00b');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -3368,11 +3368,22 @@
   function maybeIntro() {
     const uncover = () => introCover && introCover.remove();
     if (!introCover || !window.itlIntro || NAT || state.view !== 'world' || state.story || state.alertLink || CLIP || reduceMotion()) return uncover();
+    // Measured once the drawing code has loaded: the map may have been redrawn
+    // by then (events, timelines), and the old one is no longer on screen
+    // (15 Dec 2026: on real days the globe measured a detached map and never drew).
+    window.itlIntro().then((m) => {
+      const o = introOpts();
+      if (!o || state.view !== 'world' || NAT) return uncover();
+      m.playGlobeIntro({ ...o, onStart: () => { uncover(); try { localStorage.setItem(INTRO_KEY, today); } catch {} } });
+    }).catch(uncover);
+  }
+  function introOpts() {
     const svg = document.querySelector('.map > svg'), W = state.api.maps.world;
     const ctm = svg?.getScreenCTM();
-    if (!ctm || !W?.countries) return uncover();
+    if (!ctm || !W?.countries) return null;
     const host = (PHONE() && document.querySelector('.pshell')) || document.querySelector('.map');
     const hb = host.getBoundingClientRect();
+    if (!hb.width || !hb.height) return null;
     const k = Math.cos((((W.north + W.south) / 2) * Math.PI) / 180), sx = W.width / (W.east - W.west);
     const unproject = (x, y) => [x / sx + W.west, W.north - (y * k) / sx];
     const scr = (x, y) => [ctm.a * x + ctm.c * y + ctm.e - hb.left, ctm.b * x + ctm.d * y + ctm.f - hb.top];
@@ -3390,8 +3401,8 @@
       { name: 'United States of America', label: 'US politics', fill: '#C9D1F5', stroke: v('--loop'), lon: -98, lat: 39 },
       { name: 'Canada', label: 'Canadian politics', fill: '#F5C9C9', stroke: '#C8102E', lon: -104, lat: 58 },
     ];
-    window.itlIntro().then((m) => m.playGlobeIntro({ host, world: { countries: W.countries, unproject }, toScreen, end: { lon, lat, r }, dots, pass, colors, onStart: () => { uncover(); try { localStorage.setItem(INTRO_KEY, today); } catch {} } }))
-      .catch(uncover);
+    if (![lon, lat, r].every(Number.isFinite) || r <= 0) return null;
+    return { host, world: { countries: W.countries, unproject }, toScreen, end: { lon, lat, r }, dots: dots.filter((d) => Number.isFinite(d.lon + d.lat + d.r)), pass, colors };
   }
   async function start() {
     try {

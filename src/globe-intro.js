@@ -136,7 +136,9 @@ export function playGlobeIntro(opts) {
   window.addEventListener('keydown', onKey, true);
 
   const mix = (a, b, t) => `color-mix(in srgb, ${b} ${(t * 100).toFixed(1)}%, ${a})`;
-  function frame(now) {
+  // Never left half-drawn: anything that goes wrong ends the opening and shows the map.
+  const frame = (now) => { try { draw(now); } catch { stop(0); } };
+  function draw(now) {
     if (stopped) return;
     if (t0 == null) t0 = now;
     lighten(now);
@@ -242,6 +244,7 @@ export function playGlobeIntro(opts) {
     if (t >= TOTAL - TIMES.fade) { stop(TIMES.fade * 1000); return; }
     requestAnimationFrame(frame);
   }
+  if (!(W > 0 && H > 0)) { stop(0); return { finished, skip: stop }; }
   requestAnimationFrame(frame);
   return { finished, skip: stop };
 }
