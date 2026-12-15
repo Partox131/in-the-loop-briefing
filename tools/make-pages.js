@@ -4,13 +4,16 @@
 // the public site's Pages workflow every 15 minutes (deploy/pages.yml) from
 // the site folder, after the news collector:
 //
-//   node tools/make-pages.js [--dir .] [--snapshot <url>] [--archive <stories-archive.json.gz>]
+//   node tools/make-pages.js [--dir .] [--snapshot <url>] [--archive <stories-archive.json.gz>] [--older <url>]
 //
 // Story pages (/story/<key>/) come from the server's stories.json, which keeps
 // 7 days. With --archive, storylines two or more sources reported are also kept
 // in that file for ARCHIVE_DAYS, so their pages (and search results) stay up
 // after the server lets them go; the workflow stores the file on the public
-// repo's "story-archive" branch between runs (12 Dec 2026 SEO review).
+// repo's "story-archive" branch between runs (12 Dec 2026 SEO review). The
+// server's stories-older.json (90 days of such storylines, written hourly)
+// is added to the archive too, so pages of stories that ended before the
+// archive began, or while this job wasn't running, come back (15 Dec 2026).
 //
 // If the snapshot is missing or stale, it leaves the pages as built (the
 // backgrounder and topics, no live summary) and exits cleanly: it never calls
@@ -126,15 +129,16 @@ export const writeArchive = (file, storylines, now = new Date()) =>
   writeFileSync(file, gzipSync(JSON.stringify({ version: 1, savedAt: now.toISOString(), storylines })));
 
 /** Story pages from the server's copy plus the archive; the sitemap lists those worth a search result. */
-export async function writeStories({ dir, storiesDoc, archiveFile, hierarchy, now, analytics }) {
+export async function writeStories({ dir, storiesDoc, olderDoc = null, archiveFile, hierarchy, now, analytics }) {
   const current = storiesDoc?.version === 1 && Array.isArray(storiesDoc.storylines) ? storiesDoc.storylines : [];
+  const older = olderDoc?.version === 1 && Array.isArray(olderDoc.storylines) ? olderDoc.storylines : [];
   let all = current;
   if (archiveFile) {
     const previous = readArchive(archiveFile);
     if (previous === null) {
       console.log('Story archive unreadable: left as it was, only the server\'s stories written.');
     } else {
-      const kept = mergeArchive(previous, current, now);
+      const kept = mergeArchive([...previous, ...older], current, now);
       writeArchive(archiveFile, kept, now);
       const live = new Set(current.map((s) => s.id));
       all = [...current, ...kept.filter((s) => !live.has(s.id))];
@@ -169,9 +173,10 @@ async function main() {
   const client = new SnapshotClient({ url: opt.snapshot, fallback: noDirect, timeoutMs: 20_000 });
   const now = new Date();
   const storiesDoc = await getJson(opt.stories || opt.snapshot.replace(/snapshot\.json$/, 'stories.json'));
+  const olderDoc = opt.archive ? await getJson(opt.older || opt.snapshot.replace(/snapshot\.json$/, 'stories-older.json')) : null;
   // Story pages and the sitemap first: they don't need a fresh snapshot, and
   // the archive keeps them up even when the server is down.
-  const st = await writeStories({ dir, storiesDoc, archiveFile: opt.archive ? resolve(opt.archive) : null, hierarchy, now, analytics });
+  const st = await writeStories({ dir, storiesDoc, olderDoc, archiveFile: opt.archive ? resolve(opt.archive) : null, hierarchy, now, analytics });
   console.log(`Wrote ${st.pages} story pages; ${st.listed} in the sitemap.`);
   if (!(await client.usable(new Date(now - 24 * 3_600_000)))) {
     console.log('Snapshot missing or stale: region pages left as built.');
