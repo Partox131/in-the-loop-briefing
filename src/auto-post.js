@@ -15,10 +15,11 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=a5be0f85b1';
-import { tagUrl } from './utm.js?v=a5be0f85b1';
-import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=a5be0f85b1';
-import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=a5be0f85b1';
+import { lengthFor, LIMITS } from './social-publish.js?v=b55d09a434';
+import { tagUrl } from './utm.js?v=b55d09a434';
+import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=b55d09a434';
+import { cleanLeanSettings, LEAN_DEFAULTS } from './lean-video.js?v=b55d09a434';
+import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=b55d09a434';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -52,6 +53,8 @@ export const DEFAULT_SETTINGS = {
   brief: { bluesky: true, threads: true, x: true },
   // Story videos made from the news and posted on their own (src/story-video.js; 5 Dec 2026).
   story: STORY_DEFAULTS,
+  // US and Canadian lean videos, a pipeline of their own with their own cap (src/lean-video.js; 15 Dec 2026).
+  lean: LEAN_DEFAULTS,
   // Which Hot card or story video goes next: a score for how big the story is, balanced across regions and
   // video types (src/post-score.js; 6 Dec 2026). Breaking never waits for it.
   balance: BALANCE_DEFAULTS,
@@ -83,6 +86,7 @@ export function cleanSettings(o = {}) {
     video: Object.fromEntries(VIDEO_CHANNELS.map((ch) => [ch, bool(v[ch], d.video[ch])])),
     brief: Object.fromEntries(BRIEF_CHANNELS.map((ch) => [ch, bool(br[ch], d.brief[ch])])),
     story: cleanStorySettings(o.story),
+    lean: cleanLeanSettings(o.lean),
     balance: cleanBalance(o.balance),
     v: 2,
   };

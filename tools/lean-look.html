@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- The lean videos' look (src/lean-video.js, 15 Dec 2026): a 432x768 page drawn at 2.5x,
+     one frame at a time by tools/lean-video.cjs (window.boot(spec, lens), then window.render(t)).
+     Text stays inside the platforms' safe area (top 104, left 44, right 64, bottom 176). -->
+<meta charset="utf-8"><title>Lean video</title>
+<style>
+html,body{margin:0;background:#000}
+#f{position:relative;width:432px;height:768px;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#fff;background:radial-gradient(120% 80% at 50% 0%,#16213d 0%,#0a0f1e 60%,#070a14 100%)}
+#f:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px}
+.safe{position:absolute;left:44px;right:64px}
+.brand{top:106px;display:flex;justify-content:space-between;align-items:center;font:800 12px Inter}
+.brand .b{display:flex;gap:6px;align-items:center}
+.brand .seg{font:700 8.5px ui-monospace,monospace;letter-spacing:.12em;color:#c3c8da;text-transform:uppercase}
+.stage{top:134px;bottom:200px;position:absolute;left:44px;right:64px}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+.kick{font:700 8.5px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9aa3bd;margin-bottom:8px}
+.h1{font:800 26px/1.12 Inter;letter-spacing:-.015em;text-wrap:balance}
+.h2{font:800 19px/1.2 Inter;letter-spacing:-.01em;text-wrap:balance}
+.box{display:inline;background:var(--c,#E8C547);color:#0a0f1e;padding:0 5px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.track{position:relative;height:120px;margin-top:14px}
+.track .line{position:absolute;left:0;right:0;bottom:30px;height:6px;border-radius:3px;background:linear-gradient(90deg,#5FD0D6,#5FD0D6 30%,#AEB4C2 42%,#AEB4C2 58%,#E8C547 70%,#E8C547)}
+.track .ends{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:space-between;font:700 8.5px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#c3c8da}
+.dot{position:absolute;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;border:2px solid #0a0f1e;box-sizing:border-box}
+.dot.first{box-shadow:0 0 0 2.5px #fff}
+.dot.dim{opacity:.28}
+.dl{position:absolute;font:700 7.5px ui-monospace,monospace;letter-spacing:.04em;white-space:nowrap;transform:translateX(-50%);color:#dfe3ee}
+.counts{display:flex;gap:6px;margin-top:10px}
+.counts span{flex:1;border-radius:6px;padding:7px 8px;font:800 20px Inter;color:#0a0f1e}
+.counts small{display:block;font:700 7.5px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--c);border-radius:8px;padding:9px 10px;margin-top:9px}
+.card .who{font:700 8.5px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c);display:flex;justify-content:space-between}
+.card .who em{font-style:normal;color:#9aa3bd}
+.card .t{font:700 13.5px/1.3 Inter;margin-top:4px;color:#eef0f6}
+.mark{background:linear-gradient(90deg,var(--c) var(--p,0%),transparent var(--p,0%));color:inherit;border-radius:2px;padding:0 2px}
+.mark.on{color:#0a0f1e}
+.bar{display:flex;height:9px;border-radius:5px;overflow:hidden;margin-top:6px}
+.bar i{display:block}
+.chips{display:flex;gap:6px;margin-top:10px}
+.chip{flex:1;border:1.5px dashed var(--c);border-radius:8px;padding:8px;font:800 13px Inter;color:var(--c)}
+.chip b{display:block;font:900 28px Inter;color:#fff}
+.dials{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:12px}
+.dial{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 8px 7px;text-align:center}
+.dial .n{font:800 12px Inter;margin-top:2px}
+.dial .s{font:700 7.5px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.foot{bottom:184px;font:600 7.5px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#7f88a3}
+.toy{flex:none;margin:0 -20px 10px}
+.end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%}
+</style></head><body><div id="f"></div>
+<script src="lean-toys.js"></script>
+<script>
+const C={left:'#5FD0D6','centre-left':'#5FD0D6',centre:'#AEB4C2','centre-right':'#E8C547',right:'#E8C547'};
+const AT={left:.06,'centre-left':.27,centre:.5,'centre-right':.73,right:.94};
+const WORD={left:'left','centre-left':'centre-left',centre:'centre','centre-right':'centre-right',right:'right'};
+const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const LOGO=(s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M12 12 L12 4" stroke="#FF6B78" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></svg>`;
+function dialSvg(tilt,s=86){const a=tilt*80*Math.PI/180,r=s*.4,cx=s/2,cy=s*.58,x=cx+Math.sin(a)*r*.95,y=cy-Math.cos(a)*r*.95;
+ const arc=(a0,a1,c)=>{const p=t=>[cx+Math.sin(t)*r,cy-Math.cos(t)*r];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `<path d="M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}" stroke="${c}" stroke-width="${s*.09}" fill="none" stroke-linecap="butt"/>`};
+ const d=Math.PI/180;return `<svg width="${s}" height="${s*.66}" viewBox="0 0 ${s} ${s*.66}">${arc(-90*d,-12*d,'#5FD0D6')}${arc(-12*d,12*d,'#AEB4C2')}${arc(12*d,90*d,'#E8C547')}<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#fff" stroke-width="${s*.045}" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="${s*.06}" fill="#fff"/></svg>`}
+function marked(text,phrase,c,p){if(!phrase)return esc(text);const i=text.indexOf(phrase);if(i<0)return esc(text);
+ return esc(text.slice(0,i))+`<span class="mark${p>.55?' on':''}" style="--c:${c};--p:${(p*100).toFixed(1)}%">${esc(phrase)}</span>`+esc(text.slice(i+phrase.length))}
+function card(h,k){const c=C[h.lean];const show=ease(k*3);return `<div class="card" style="--c:${c};opacity:${show};transform:translateY(${(1-show)*14}px)"><div class="who"><span>${esc(h.by)}</span><em>${WORD[h.lean]}</em></div><div class="t">${marked(h.text,h.mark,c,clamp((k-.25)*2.2,0,1))}</div></div>`}
+// spread dots that share a lean upward
+function strip(list,t,{firstName,active,labels=true,h=120}={}){let out='',seen={};const most=Math.max(1,...Object.values(list.reduce((m,o)=>(m[o.lean]=(m[o.lean]||0)+1,m),{})));const gap=Math.min(16,(h-50)/Math.max(1,most-1));
+ list.forEach((o,i)=>{const k=ease((t-o.t)/.35);if(k<=0)return;const n=seen[o.lean]=(seen[o.lean]||0)+1;const x=AT[o.lean]*100,b=30+(n-1)*gap-4.5;
+  const dim=active&&!active.includes(o.name);
+  out+=`<div class="dot${o.name===firstName?' first':''}${dim?' dim':''}" style="left:${x}%;bottom:${b}px;background:${C[o.lean]};transform:scale(${.3+.7*k});opacity:${k}"></div>`;
+  if(labels&&o.label&&!dim)out+=`<div class="dl" style="left:${clamp(x,14,86)}%;bottom:${b+19}px;opacity:${k}">${esc(o.name)}</div>`});
+ return `<div class="track" style="height:${h}px"><div class="line"></div>${out}<div class="ends"><span>Left</span><span>Centre</span><span>Right</span></div></div>`}
+const counts=(c,k)=>`<div class="counts" style="opacity:${ease(k)}"><span style="background:#5FD0D6">${c.left}<small>left-leaning</small></span><span style="background:#AEB4C2">${c.centre}<small>centre</small></span><span style="background:#E8C547">${c.right}<small>right-leaning</small></span></div>`;
+const bar=c=>{const n=c.left+c.centre+c.right;return `<div class="bar"><i style="width:${c.left/n*100}%;background:#5FD0D6"></i><i style="width:${c.centre/n*100}%;background:#AEB4C2"></i><i style="width:${c.right/n*100}%;background:#E8C547"></i></div>`};
+const lean2=t=>Math.abs(t)<.2?['even','#AEB4C2']:t<0?['leans left','#5FD0D6']:['leans right','#E8C547'];
+
+let S,P,ticks=[];
+// spec: from src/lean-video.js leanVideoSpec; lens: seconds of each scene's voice line
+window.boot=(spec,lens)=>{S={...spec,scale:spec.seg==='ca'?'Canadian scale':'US scale'};ticks=[];let at=0;P=S.scenes.map((s,i)=>{const pad=s.kind==='hook'?.7:s.kind==='end'?1.8:s.kind==='strip'?1.6:1.2;const o={...s,start:+at.toFixed(3),vo:+(at+(i?0.3:0.15)).toFixed(3),len:lens[i],dur:lens[i]+pad};at+=o.dur;return o});
+ for(const s of P)if(s.kind==='strip'){const span=Math.min(s.len,4.2);s.list=s.list.map(([name,lean],i)=>({name,lean,t:s.start+.5+i*span/s.list.length}));s.list.forEach(o=>ticks.push(+o.t.toFixed(3)))}
+ return {scenes:P.map(({kind,start,vo,len,dur})=>({kind,start,vo,len,dur})),total:+at.toFixed(3),ticks}};
+window.render=t=>{const s=P.findLast(x=>t>=x.start)||P[0],lt=t-s.start,k=lt/s.dur,fin=ease(lt/.35),fout=s.kind==='end'?1:1-ease((lt-s.dur+.25)/.25);
+ let body='';
+ if(s.kind==='hook'){const a=ease(lt/.3),b=ease((lt-.5)/.3);body=`<div class="kick">${esc(s.k)}</div><div class="h1" style="font-size:31px"><div style="opacity:${a};transform:translateY(${(1-a)*10}px)">${esc(s.a)}</div><div style="margin-top:6px;opacity:${b};transform:translateY(${(1-b)*10}px)"><span class="box" style="--c:${s.c}">${esc(s.b)}</span></div></div>`}
+ if(s.kind==='strip'){const ring=s.list[0];body=`<div class="kick">${esc(s.k)}</div><div class="h2">${esc(s.h)}</div>${strip(s.list,t,{firstName:s.first,labels:false})}<div style="font:700 9px ui-monospace,monospace;letter-spacing:.06em;color:#c3c8da;margin-top:2px;opacity:${ease((lt-1)/.4)}">○ RINGED = FIRST TO REPORT (${esc(s.first).toUpperCase()})</div>${counts(s.counts,(t-s.list.at(-1).t-.2)/.4)}`}
+ if(s.kind==='heads'){const c=s.side==='left'?'#5FD0D6':'#E8C547';body=`<div class="kick" style="color:${c}">${esc(s.k)}</div>`+s.heads.map((h,i)=>card(h,(lt-.15-i*Math.min(1.8,s.len/2))/2.2)).join('')}
+ if(s.kind==='both'){const b=ease((lt-.1)/.35);body=`<div class="kick">${esc(s.k)}</div><div class="h1" style="opacity:${b}"><span class="box" style="--c:#fff">${esc(s.big)}</span></div>`+s.heads.map((h,i)=>card(h,(lt-.6-i*.7)/2)).join('')}
+ if(s.kind==='split'){const row=(x,c,i)=>{const q=ease((lt-.9-i*.45)/.35);return `<div class="card" style="--c:${c};opacity:${q};transform:translateY(${(1-q)*12}px)"><div class="t" style="font-size:13px;margin:0">${esc(x.h)}</div>${bar(x.c)}<div class="who" style="margin-top:4px"><span style="color:#5FD0D6">${x.c.left} left-leaning</span><span style="color:#AEB4C2">${x.c.centre} centre</span><span style="color:#E8C547">${x.c.right} right-leaning</span></div></div>`};
+  const cards=[...s.left.map(x=>[x,'#5FD0D6']),...s.right.map(x=>[x,'#E8C547']),...s.both.map(x=>[x,'#AEB4C2'])].slice(0,3);
+  body=`<div class="kick">${esc(s.k)}</div><div class="chips" style="opacity:${ease((lt-.1)/.3)}"><div class="chip" style="--c:#5FD0D6">Mostly left-leaning<b>${s.left.length}</b></div><div class="chip" style="--c:#E8C547">Mostly right-leaning<b>${s.right.length}</b></div></div><div class="kick" style="margin-top:14px;opacity:${ease((lt-.6)/.3)}">${s.left.length+s.right.length?'The stories':'Covered by both sides'}</div>`+cards.map(([x,c],i)=>row(x,c,i)).join('')}
+ if(s.kind==='dials'){body=`<div class="kick">${esc(s.k)}</div><div class="dials">`+s.d.map(([n,tl,o],i)=>{const q=ease((lt-.2-i*.25)/.3),sw=ease((lt-.4-i*.25)/.8);const [w,c]=lean2(tl);return `<div class="dial" style="opacity:${q}">${dialSvg(tl*sw)}<div class="n">${esc(n)}</div><div class="s" style="color:${c};opacity:${ease((lt-.9-i*.25)/.3)}">${w} · ${o} outlets</div></div>`}).join('')+`</div><div style="font:600 7.5px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9aa3bd;margin-top:8px;opacity:${ease((lt-2)/.4)}">Needle allows for the mix of outlets we follow</div>`}
+ if(s.kind==='setup'){body=`<div class="kick">${esc(s.k)}</div>`+s.lines.map((l,i)=>{const q=ease((lt-.2-i*3.2)/.35);return `<div class="h2" style="margin-top:12px;opacity:${q};transform:translateY(${(1-q)*10}px)">${i?`<span class="box" style="--c:#fff">${esc(l)}</span>`:esc(l)}</div>`}).join('')}
+ if(s.kind==='ladder'){const L=S.ladder,ladderStart=P.find(x=>x.kind==='ladder').start;const list=L.map((h,i)=>({name:h.by,lean:h.lean,t:ladderStart+.2+i*.18}));
+  body=`<div class="kick">Who covered it · ${esc(S.scale)}</div>${strip(list,t,{active:s.show,labels:false,h:56})}<div class="kick" style="margin-top:4px;color:${C[L.find(h=>h.by===s.show[0]).lean]}">${esc(s.k)}</div>`+L.filter(h=>s.show.includes(h.by)).map((h,i)=>card(h,(lt-.1-i*.45)/(s.show.length>1?1.4:2.2))).join('')}
+ if(s.kind==='end'){const a=ease(lt/.4),b=ease((lt-.5)/.4);body=`<div class="end"><div style="opacity:${a};transform:scale(${.8+.2*a})">${dialSvg(Math.sin(lt*2.2)*.6,120)}</div><div class="h2" style="margin-top:14px;opacity:${a}">${esc(s.a)}</div><div style="margin-top:12px;opacity:${b}"><span class="box" style="--c:#FF6B78;color:#fff;font:800 15px Inter;padding:5px 10px">${esc(s.b)}</span></div></div>`}
+ if(s.toy&&window.TOYS[s.toy])body=`<div class="toy" style="height:${s.toyH||170}px">${TOYS[s.toy](lt,s)}</div>`+body;
+ document.getElementById('f').innerHTML=`<div class="safe brand"><span class="b">${LOGO()}In the Loop</span><span class="seg">${esc(S.segLabel)}</span></div><div class="stage"><div class="scene" style="opacity:${Math.min(fin,fout)};transform:translateY(${(1-fin)*8}px)">${body}</div></div><div class="safe foot">${esc(S.foot)}</div>`};
+</script></body></html>

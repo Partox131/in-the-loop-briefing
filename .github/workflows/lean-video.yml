@@ -1,0 +1,77 @@
+name: Lean video
+
+# Makes one US or Canadian lean video (Same story different headlines, One story
+# left to right, or Today's split) as a 1080 x 1920 MP4 and puts it on the `clips`
+# branch as lean-<id>.mp4. Studio on our server starts it (a repository_dispatch
+# "lean-video" with the script in client_payload.spec, written by src/lean-video.js
+# from outlets' own headlines and fixed templates, no AI), then picks the video up
+# from the clips branch, holds it and posts it. A pipeline of its own, apart from
+# the story videos. Built from deploy/lean-video.yml in the private repo; edit it
+# there, not here.
+
+on:
+  repository_dispatch:
+    types: [lean-video]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lean-video
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the script
+        id: spec
+        env:
+          SPEC: ${{ toJSON(github.event.client_payload.spec) }}
+        run: |
+          printf '%s' "$SPEC" > "$RUNNER_TEMP/spec.json"
+          id=$(node -e 'const s = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); if (!/^(words|ladder|split)-[0-9a-z]{8}-[0-9]{8}$/.test(s.id || "") || !Array.isArray(s.scenes)) process.exit(1); console.log(s.id)' "$RUNNER_TEMP/spec.json")
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'  # Kokoro needs Python < 3.13
+      - name: Install Playwright, ffmpeg and the voice
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng >/dev/null
+          npm install --no-save --silent playwright@1.49.1
+          npx playwright install --with-deps chromium >/dev/null
+          pip install --quiet numpy
+          bash tools/setup-voice.sh kokoro:af_heart "$RUNNER_TEMP"
+      - name: Make the video
+        run: |
+          set -a; . "$RUNNER_TEMP/voice.env"; set +a
+          python3 tools/make-sfx.py "$RUNNER_TEMP/sfx"
+          python3 tools/make-music.py "$RUNNER_TEMP/music" drift
+          mkdir -p out
+          SPEED=1.1 node tools/lean-video.cjs "$RUNNER_TEMP/spec.json" "out/lean-${{ steps.spec.outputs.id }}.mp4" "$RUNNER_TEMP/sfx" "$RUNNER_TEMP/music/drift.wav"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-${{ steps.spec.outputs.id }}
+          path: out/
+          retention-days: 7
+      - name: Put it on the clips branch
+        # Added to what is there (the day's clips stay); retried if another run pushed first.
+        run: |
+          f="lean-${{ steps.spec.outputs.id }}.mp4"
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for i in 1 2 3 4 5; do
+            rm -rf "$RUNNER_TEMP/clips"
+            git clone -q --depth 1 --branch clips "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$RUNNER_TEMP/clips"
+            cp "out/$f" "$RUNNER_TEMP/clips/$f"
+            git -C "$RUNNER_TEMP/clips" add "$f"
+            git -C "$RUNNER_TEMP/clips" commit -q -m "Lean video $f"
+            git -C "$RUNNER_TEMP/clips" push -q origin clips && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

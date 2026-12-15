@@ -9,7 +9,7 @@
 // reconnect resumes without gaps, and a cursor in the recent past replays
 // the last few minutes/hours (Jetstream keeps a rolling buffer).
 
-import { fromJetstream } from './normalize.js?v=a5be0f85b1';
+import { fromJetstream } from './normalize.js?v=b55d09a434';
 
 export const JETSTREAM_HOSTS = [
   'jetstream2.us-east.bsky.network',

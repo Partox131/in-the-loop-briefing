@@ -400,6 +400,14 @@
     const items = (c.items || []).map((x) => `<div class="row"><span class="chip ${x.why.startsWith('Picked') ? 'sent' : 'off'}">${x.hot === 'breaking' ? 'Breaking' : x.hot === 'hot' ? 'Hot' : 'Not hot'}</span><span class="hl">${esc(x.headline)}</span><span class="muted">${esc(x.why)}</span></div>`).join('');
     return `<div class="waiting"><h3>Story videos: last check at ${esc(when)}</h3>${c.blocked ? `<p class="muted" style="margin:0">${esc(c.blocked)}</p>` : ''}${items || (c.blocked ? '' : '<p class="muted" style="margin:0">No Breaking or Hot story in the last 12 hours.</p>')}</div>`;
   }
+  const LEAN_NAMES = { words: 'Same story, different headlines', ladder: 'One story, left to right', split: 'Today’s split' };
+  /** Why each US or Canadian story did or didn't get a lean video at the last check (every 15 minutes). */
+  function leanCheckHtml(c) {
+    if (!c) return '';
+    const when = new Date(c.at).toLocaleTimeString('en-CA', { timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit' });
+    const items = (c.items || []).map((x) => `<div class="row"><span class="chip ${x.why.startsWith('Picked') ? 'sent' : 'off'}">${x.seg === 'ca' ? 'Canada' : 'US'}</span><span class="hl">${esc(x.headline)}</span><span class="muted">${esc(x.why)}</span></div>`).join('');
+    return `<div class="waiting"><h3>Lean videos: last check at ${esc(when)}</h3>${c.blocked ? `<p class="muted" style="margin:0">${esc(c.blocked)}</p>` : ''}${items}</div>`;
+  }
   const STATUS = { making: ['held', 'Making the video'], held: ['held', 'Waiting'], sending: ['sending', 'Posting…'], sent: ['sent', 'Posted'], cancelled: ['off', 'Cancelled'], dropped: ['off', 'Dropped'], capped: ['off', 'Over the daily limit'], failed: ['failed', 'Failed'] };
   const ago = (t) => { const m = Math.round((Date.now() - Date.parse(t)) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.floor(m / 60)} h ${m % 60} min ago`; };
   function alertsHtml() {
@@ -410,9 +418,9 @@
       const left = Math.max(0, Math.ceil((Date.parse(a.dueAt) - Date.now()) / 60000));
       const chans = Object.entries(a.sends).map(([c, x]) => `${NAMES[c]} ${chip(x, true)}`).join(' ');
       return `<div class="al" data-alert="${esc(a.id)}">
-        <div class="row"><span class="chip ${cls}">${word}${a.status === 'held' ? ` · posts in ${left} min` : ''}</span><span class="when">${a.kind === 'video' ? 'Morning video · Instagram, TikTok and YouTube' : a.kind === 'brief' ? 'Morning brief · Bluesky, Threads and X' : a.kind === 'story' ? `Story video · ${esc(a.item.areaLabel || '')}` : `${a.kind === 'hot' ? 'Hot' : 'Breaking'} · ${esc(a.item.areaLabel || '')}`} · ${ago(a.createdAt)}${a.item.score ? ` · <span class="score" title="${esc(a.item.score.why)}">score ${esc(a.item.score.score)}</span>` : ''}</span></div>
+        <div class="row"><span class="chip ${cls}">${word}${a.status === 'held' ? ` · posts in ${left} min` : ''}</span><span class="when">${a.kind === 'video' ? 'Morning video · Instagram, TikTok and YouTube' : a.kind === 'brief' ? 'Morning brief · Bluesky, Threads and X' : a.kind === 'story' ? `Story video · ${esc(a.item.areaLabel || '')}` : a.kind === 'lean' ? `Lean video · ${esc(a.item.areaLabel || '')}` : `${a.kind === 'hot' ? 'Hot' : 'Breaking'} · ${esc(a.item.areaLabel || '')}`} · ${ago(a.createdAt)}${a.item.score ? ` · <span class="score" title="${esc(a.item.score.why)}">score ${esc(a.item.score.score)}</span>` : ''}</span></div>
         <div class="hl">${esc(a.item.headline)}</div>
-        ${a.kind === 'story' && a.status === 'held' && a.item.video ? `<div class="video"><a class="dl" href="${esc(a.item.video)}" target="_blank" rel="noopener">Watch the video</a></div>` : ''}
+        ${(a.kind === 'story' || a.kind === 'lean') && a.status === 'held' && a.item.video ? `<div class="video"><a class="dl" href="${esc(a.item.video)}" target="_blank" rel="noopener">Watch the video</a></div>` : ''}
         ${a.item.score && a.status === 'held' ? `<div class="muted">Score ${esc(a.item.score.why)}</div>` : ''}
         ${a.preview && (a.status === 'held' || a.status === 'capped') ? `<pre>${esc(a.preview.bluesky.text)}</pre>` : ''}
         ${chans ? `<div class="row">${chans}</div>` : ''}
@@ -425,23 +433,24 @@
     // 7 Dec 2026: "the first list is too long". What still waits for a Cancel stays on top; the rest
     // folds into two closed lists, posts and videos, that stay as the editor left them across redraws.
     const live = (a) => ['making', 'held', 'capped'].includes(a.status);
-    const isVideo = (a) => a.kind === 'video' || a.kind === 'story';
+    const isVideo = (a) => ['video', 'story', 'lean'].includes(a.kind);
     const fold = (key, title, list) => {
       if (!list.length) return '';
       const sent = list.filter((a) => a.status === 'sent').length;
       return `<details class="fold" data-fold="${key}" ${folds[key] ? 'open' : ''}><summary><strong>${title}</strong> <span class="muted">${list.length} in the last 24 hours · ${sent} posted</span></summary>${list.map(row).join('')}</details>`;
     };
     const done = items.filter((a) => !live(a));
-    const rows = items.filter(live).map(row).join('') + fold('posts', 'Posts', done.filter((a) => !isVideo(a))) + fold('videos', 'Story videos', done.filter(isVideo));
+    const rows = items.filter(live).map(row).join('') + fold('posts', 'Posts', done.filter((a) => !isVideo(a))) + fold('videos', 'Videos', done.filter(isVideo));
     const where = ALERT_CH.filter((c) => st.channels[c] && S.ready[c]).map((c) => NAMES[c]);
     return `<section class="card alerts" aria-labelledby="alh">
       <h2 id="alh">Breaking news autopost <span class="chip ${st.autopost ? 'sent' : 'off'}">${st.autopost ? 'On' : 'Paused'}</span></h2>
-      <p class="muted" style="margin:0">Every Breaking and Hot story that pushes also posts to ${where.length ? where.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'no connected channel yet'}. The morning brief posts to ${BRIEF_CH.filter((c) => st.brief?.[c]).map((c) => NAMES[c]).join(', ').replace(/, ([^,]*)$/, ' and $1') || 'nowhere'} at 8 AM, and the morning video to ${VIDEO_CH.filter((c) => st.video?.[c]).map((c) => NAMES[c]).join(', ').replace(/, ([^,]*)$/, ' and $1') || 'nowhere'}, after a ${st.holdMinutes}-minute hold. ${st.story?.on ? `Story videos (${['claim', 'first', 'update'].filter((f) => st.story[f]).map((f) => STORY_NAMES[f]).join(', ')}) are made from the news, up to ${st.story.maxPerDay} a day, and post the same way${S.accounts?.github?.connected ? '' : ' once GitHub is connected in Settings'}. ` : ''}Cancel it here before then.</p>
+      <p class="muted" style="margin:0">Every Breaking and Hot story that pushes also posts to ${where.length ? where.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'no connected channel yet'}. The morning brief posts to ${BRIEF_CH.filter((c) => st.brief?.[c]).map((c) => NAMES[c]).join(', ').replace(/, ([^,]*)$/, ' and $1') || 'nowhere'} at 8 AM, and the morning video to ${VIDEO_CH.filter((c) => st.video?.[c]).map((c) => NAMES[c]).join(', ').replace(/, ([^,]*)$/, ' and $1') || 'nowhere'}, after a ${st.holdMinutes}-minute hold. ${st.story?.on ? `Story videos (${['claim', 'first', 'update'].filter((f) => st.story[f]).map((f) => STORY_NAMES[f]).join(', ')}) are made from the news, up to ${st.story.maxPerDay} a day, and post the same way${S.accounts?.github?.connected ? '' : ' once GitHub is connected in Settings'}. ` : ''}${st.lean?.on ? `US and Canadian lean videos are made up to ${st.lean.maxPerDay} a day and post the same way. ` : ''}Cancel it here before then.</p>
       ${st.unreadable ? '<p class="err" style="margin:0">The settings file on the server could not be read, so autopost is off. Check them in Settings and save them to turn it back on.</p>' : ''}
       <div class="actions"><button class="${st.autopost ? 'quiet' : ''}" data-al="pause">${st.autopost ? 'Pause autopost' : 'Turn autopost on'}</button></div>
       ${rows || '<p class="muted" style="margin:0">Nothing in the last 24 hours.</p>'}
       ${(S.alerts.waiting || []).length ? `<div class="waiting"><h3>Hot stories waiting for a slot</h3>${S.alerts.waiting.map((w) => `<div class="row"><span class="chip off" title="${esc(w.why)}">Waiting · score ${esc(w.score)}</span><span class="hl">${esc(w.headline)}</span><span class="muted">${esc(w.why)}</span></div>`).join('')}<p class="muted" style="margin:0">The best score goes when the next slot opens. Scores only set the order, they never stop a post.</p></div>` : ''}
       ${storyCheckHtml(S.alerts.storyCheck)}
+      ${leanCheckHtml(S.alerts.leanCheck)}
       <p class="err" id="alerr" role="status"></p>
       <p class="muted" style="margin:0">What pushes, what posts, the channels and the daily limits are in <button class="link" data-tab="settings">Settings</button>.</p>
     </section>`;
@@ -465,6 +474,10 @@
             <div class="grid2">${num('story.maxPerDay', st.story?.maxPerDay, 'story videos a day at most')}${num('story.gapMinutes', st.story?.gapMinutes, 'min between story videos')}${num('story.minOutlets', st.story?.minOutlets, 'outlets before a "Who said it first"')}</div>
             <div class="opts" role="group" aria-label="Story videos for these regions">${Object.entries(STORY_AREAS).map(([a, n]) => ck(`story.areas.${a}`, st.story?.areas?.[a], n)).join('')}</div>
             <p class="muted" style="margin:0">Only stories in the regions ticked get a story video. US and Canadian politics never do: that news is usually confirmed, so who said it first isn't the story. They go to the channels ticked above for alerts and for the morning video.${S.accounts?.github?.connected ? '' : ' Needs GitHub connected under Channels.'}</p></fieldset>
+          <fieldset><legend>Lean videos (US and Canada), on their own</legend><div class="opts">${ck('lean.on', st.lean?.on, 'Make and post lean videos')}${Object.entries(LEAN_NAMES).map(([f, n]) => ck(`lean.${f}`, st.lean?.[f], n)).join('')}</div>
+            <div class="grid2">${num('lean.maxPerDay', st.lean?.maxPerDay, 'lean videos a day at most (US and Canada together)')}${num('lean.gapMinutes', st.lean?.gapMinutes, 'min between lean videos')}${num('lean.wordsOutlets', st.lean?.wordsOutlets, 'outlets before a "Same story, different headlines"')}${num('lean.ladderOutlets', st.lean?.ladderOutlets, 'outlets before a "One story, left to right"')}${num('lean.splitHour', st.lean?.splitHour, 'o’clock: "Today’s split" not before (Toronto)')}</div>
+            <div class="opts" role="group" aria-label="Lean videos for these countries">${ck('lean.segments.us', st.lean?.segments?.us, 'US politics')}${ck('lean.segments.ca', st.lean?.segments?.ca, 'Canadian politics')}</div>
+            <p class="muted" style="margin:0">A pipeline of their own, with their own cap: how left- and right-leaning outlets covered the same US or Canadian story, from the outlets' own headlines. Scored like story videos (bigger, newer stories first, and the country without one today first); a story gets at most one lean video in 48 hours.${S.accounts?.github?.connected ? '' : ' Needs GitHub connected under Channels.'}</p></fieldset>
           <fieldset><legend>Balance</legend><div class="opts">${ck('balance.on', st.balance?.on, 'Pick the best story and balance regions and video types')}</div>
             <div class="grid2">${num('balance.strength', st.balance?.strength, 'region push: 1 gentle, 2 normal, 3 strong')}</div>
             <p class="muted" style="margin:0">Hot cards and story videos get a score for how big the story is, raised for a region behind its share of the news and lowered for one ahead of it. Breaking always posts at once.</p></fieldset>

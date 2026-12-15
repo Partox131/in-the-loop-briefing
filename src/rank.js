@@ -7,7 +7,7 @@
 // velocity means a reporter with 5k followers getting 500 likes outranks a
 // 2M-follower outlet getting 500 likes. See docs/design/topic-tracking.md 2.4.
 
-import { engagement } from './digest.js?v=a5be0f85b1';
+import { engagement } from './digest.js?v=b55d09a434';
 
 /** Weight for accounts that are not in the voice registry (the open conversation). */
 export const NON_VOICE_WEIGHT = 0.15;
@@ -36,7 +36,7 @@ function median(xs) {
 /**
  * @param {Array} posts            normalised posts (with counts)
  * @param {object} o
- * @param {Map<string, import('./voices.js?v=a5be0f85b1').Voice>} o.voices  by DID
+ * @param {Map<string, import('./voices.js?v=b55d09a434').Voice>} o.voices  by DID
  * @param {Date} [o.now]
  * @param {number} [o.halfLifeHours]
  * @param {Map<string, number>} [o.baselines]  did -> usual velocity; otherwise the median in this set
