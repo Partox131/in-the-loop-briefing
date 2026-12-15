@@ -15,7 +15,7 @@
 //   of the outlets posting in the segment that day (the baseline).
 // No AI: counting only. Runs in the browser and in Node.
 
-import { LEANS } from './voices.js?v=a5be0f85b1';
+import { LEANS } from './voices.js?v=b55d09a434';
 
 /** The three sides a 5-step lean folds into. */
 export const SIDE = { left: 'left', 'centre-left': 'left', centre: 'centre', 'centre-right': 'right', right: 'right' };
@@ -30,15 +30,18 @@ const outletName = (p) => p.voice?.affiliation || p.voice?.name || null;
 
 /**
  * The outlets with a lean that covered these posts, one entry per outlet,
- * in the order they first reported: [{ name, lean, at }].
+ * in the order they first reported: [{ name, lean, at }]. With `headOf(post)`
+ * each entry also carries the outlet's first headline and its link
+ * ({ head, url }, never from Telegram), for the lean videos (src/lean-video.js).
  */
-export function spectrumOf(posts, max = 24) {
+export function spectrumOf(posts, max = 24, headOf = null) {
   const seen = new Map();
   for (const p of [...posts].filter((x) => !Number.isNaN(timeOf(x))).sort((a, b) => timeOf(a) - timeOf(b))) {
     const lean = p.voice?.lean;
     const name = outletName(p);
     if (!name || !LEANS.includes(lean) || seen.has(name)) continue;
-    seen.set(name, { name, lean, at: p.createdAt });
+    const head = headOf && !p.telegram ? headOf(p) : '';
+    seen.set(name, { name, lean, at: p.createdAt, ...(head ? { head, url: p.url || null } : {}) });
   }
   return [...seen.values()].slice(0, max);
 }
@@ -100,8 +103,8 @@ export function tiltOf(counts, baseline = null, rules = ONE_SIDE) {
  * Everything the map needs for one story or place: the strip, the counts and
  * the flag. null when fewer than 2 outlets with a lean covered it (nothing to show).
  */
-export function leanOf(posts, baseline = null, max = 24) {
-  const spectrum = spectrumOf(posts, Infinity);
+export function leanOf(posts, baseline = null, max = 24, headOf = null) {
+  const spectrum = spectrumOf(posts, Infinity, headOf);
   if (spectrum.length < 2) return null;
   const counts = sideCounts(spectrum);
   return { spectrum: spectrum.slice(0, max), counts, oneSide: oneSideOf(counts, baseline), tilt: tiltOf(counts, baseline) };
@@ -124,7 +127,7 @@ const SPLIT = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
 const keyOf = (w) => w.toLowerCase().replace(/['’]s$/, '').replace(/(?<=[a-z]{3})s$/, '');
 
 /** Content words of a headline and the pairs of neighbouring ones: [{ key, text }]. */
-function termsOf(headline) {
+export function termsOf(headline) {
   const raw = headline.match(SPLIT) || [];
   const content = (w) => Boolean(w) && !STOP.has(w.toLowerCase().replace(/['’]s$/, '')) && (w.length > 2 || /^[A-Z]{2}$/.test(w)) && !/^\d+$/.test(w);
   const out = new Map();
