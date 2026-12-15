@@ -41,6 +41,16 @@
 //                   each day's count of Chinese military aircraft, navy
 //                   ships and official ships around Taiwan, against the last
 //                   30 days (7 Dec 2026, weekly source discovery).
+//   Near Japan      Japan's Joint Staff press releases (mod.go.jp/js/press,
+//                   a government press release; credited): each report of
+//                   Chinese or Russian navy ships, military aircraft or
+//                   drones near Japan (15 Dec 2026, weekly source discovery).
+//   Presidential    The Federal Register API (US government work, public
+//   documents       domain): executive orders, proclamations and memoranda
+//                   with their signing date (15 Dec 2026).
+//   Commons votes   The House of Commons' open data (ourcommons.ca votes XML,
+//   and bills       parl.ca LEGISinfo bills JSON): recorded votes and each
+//                   bill's latest stage (15 Dec 2026).
 //   Air raid        alerts.in.ua (volunteer-run, official sources; free token,
 //   alerts          our server proxies it): when each Ukrainian oblast had an
 //                   air raid alert. Read every 3 minutes by the worker.
@@ -50,6 +60,7 @@
 
 const KM = 6371;
 const HOUR = 3_600_000;
+const DAY = 24 * HOUR;
 
 /**
  * The countries on our maps (backgrounders.json focus and watch), with how
@@ -791,12 +802,161 @@ export function plaSummary(days = []) {
   };
 }
 
+// ------------------------------------------- Chinese and Russian forces near Japan
+
+/**
+ * Japan's Joint Staff press list (mod.go.jp/js/press/, Japanese). Each report
+ * is a link to a PDF named p<YYYYMMDD>_<NN>.pdf whose title uses fixed phrases:
+ * 中国海軍艦艇の動向について (Chinese navy ships), 中国軍機の動向について
+ * (Chinese military aircraft), ロシア… (Russian), 無人機 (drones). We count
+ * the reports by who and what, with the Latin type names in the brackets
+ * (Y-9, H-6, TB-001); nothing is translated.
+ * @returns {{ date: string, who: 'China'|'Russia', what: 'ships'|'aircraft'|'drones', types: string, url: string }[]} newest first
+ */
+export function parseJapanReports(html, base = 'https://www.mod.go.jp/js/press/') {
+  const out = new Map();
+  for (const [, href, inner] of String(html || '').matchAll(/<a\s[^>]*href="([^"]*p(\d{8})_\d+e?\.pdf)"[^>]*>([\s\S]*?)<\/a>/gi).map((m) => [m[0], m[1], m[3]])) {
+    const title = unTag(inner);
+    const who = /中国/.test(title) ? 'China' : /ロシア/.test(title) ? 'Russia' : null;
+    if (!who || !/動向/.test(title)) continue;
+    const what = /無人機/.test(title) ? 'drones' : /艦艇|艦船/.test(title) ? 'ships' : /軍機|航空機|ヘリ/.test(title) ? 'aircraft' : null;
+    if (!what) continue;
+    const d = href.match(/p(\d{4})(\d\d)(\d\d)_(\d+)/);
+    const date = `${d[1]}-${d[2]}-${d[3]}`;
+    const inBrackets = (title.match(/[（(]([^）)]*)[）)]/)?.[1] || '').normalize('NFKC');
+    const types = [...new Set(inBrackets.match(/[A-Za-z][A-Za-z0-9-]*\d[A-Za-z0-9-]*|[A-Z]{2,}[A-Za-z0-9-]*/g) || [])].join(', ');
+    let url;
+    try { url = new URL(href, base).href; } catch { continue; }
+    out.set(`${d[1]}${d[2]}${d[3]}_${Number(d[4])}`, { date, who, what, types, url });
+  }
+  return [...out.values()].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** Reports kept so far plus a new read (by PDF), newest first, those of the last `days` days. */
+export function mergeJapanReports(before = [], fresh = [], { now = Date.now(), days = 60 } = {}) {
+  const by = new Map(before.map((r) => [r.url, r]));
+  for (const r of fresh) by.set(r.url, r);
+  return [...by.values()].filter((r) => now - Date.parse(`${r.date}T00:00:00+09:00`) < days * DAY).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** For events.json: the reports of the last 30 days and how many in the last 7, by who and what. */
+export function japanSummary(reports = [], { now = Date.now() } = {}) {
+  if (!reports.length) return null;
+  const week = reports.filter((r) => now - Date.parse(`${r.date}T00:00:00+09:00`) < 7 * DAY);
+  const count = (who, what) => week.filter((r) => r.who === who && r.what === what).length;
+  return {
+    week: { chinaShips: count('China', 'ships'), chinaAircraft: count('China', 'aircraft') + count('China', 'drones'), russiaShips: count('Russia', 'ships'), russiaAircraft: count('Russia', 'aircraft') + count('Russia', 'drones') },
+    reports: reports.filter((r) => now - Date.parse(`${r.date}T00:00:00+09:00`) < 30 * DAY),
+  };
+}
+
+// ------------------------------------------------- US presidential documents
+
+/**
+ * The Federal Register API's presidential documents (documents.json with
+ * conditions[type][]=PRESDOCU): executive orders, proclamations, memoranda.
+ * @returns {{ id: string, title: string, kind: string, eo: number|null, signed: string|null, published: string|null, url: string }[]}
+ */
+export function parsePresidentialDocs(json) {
+  return (json?.results || []).map((r) => ({
+    id: String(r.document_number || ''),
+    title: String(r.title || '').replace(/\s+/g, ' ').trim(),
+    kind: String(r.subtype || 'Presidential document'),
+    eo: r.executive_order_number ? Number(r.executive_order_number) : null,
+    signed: /^\d{4}-\d\d-\d\d$/.test(r.signing_date || '') ? r.signing_date : null,
+    published: /^\d{4}-\d\d-\d\d$/.test(r.publication_date || '') ? r.publication_date : null,
+    url: String(r.html_url || ''),
+  })).filter((d) => d.id && d.title && /^https:\/\//.test(d.url));
+}
+
+/** Documents kept plus a new read (by number), newest signing first, the last `days` days. */
+export function mergeById(before = [], fresh = [], { now = Date.now(), days = 60, at = (x) => x.signed || x.published } = {}) {
+  const by = new Map(before.map((d) => [d.id, d]));
+  for (const d of fresh) by.set(d.id, d);
+  return [...by.values()].filter((d) => at(d) && now - Date.parse(at(d)) < days * DAY).sort((a, b) => String(at(b)).localeCompare(String(at(a))));
+}
+
+// --------------------------------------------------- House of Commons (Canada)
+
+/** "2026-12-08T18:25:46" in Ottawa's time (no zone in the XML) as an ISO time in UTC. */
+export function ottawaTime(local) {
+  const m = String(local || '').match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/);
+  if (!m) return null;
+  // Eastern time: UTC-4 from the second Sunday of March to the first Sunday of November, else UTC-5.
+  const y = Number(m[1]);
+  const sunday = (month, nth) => { const d = new Date(Date.UTC(y, month, 1)); return 1 + ((7 - d.getUTCDay()) % 7) + 7 * (nth - 1); };
+  const day = Date.UTC(y, Number(m[2]) - 1, Number(m[3]));
+  const dst = day >= Date.UTC(y, 2, sunday(2, 2)) && day < Date.UTC(y, 10, sunday(10, 1));
+  return new Date(Date.UTC(y, Number(m[2]) - 1, Number(m[3]), Number(m[4]) + (dst ? 4 : 5), Number(m[5]))).toISOString();
+}
+
+/**
+ * The House of Commons' recorded votes (ourcommons.ca/members/en/votes/xml):
+ * <ArrayOfVote><Vote> with DecisionDivisionNumber, DecisionEventDateTime,
+ * DecisionDivisionSubject, DecisionResultName, …NumberOfYeas/Nays, BillNumberCode.
+ */
+export function parseCommonsVotes(xml) {
+  const out = [];
+  for (const [, b] of String(xml || '').matchAll(/<Vote>([\s\S]*?)<\/Vote>/gi)) {
+    const get = (n) => unTag(b.match(new RegExp(`<${n}>([\\s\\S]*?)</${n}>`))?.[1]);
+    const n = Number(get('DecisionDivisionNumber'));
+    const at = ottawaTime(get('DecisionEventDateTime'));
+    if (!n || !at) continue;
+    const parl = get('ParliamentNumber'), sess = get('SessionNumber');
+    out.push({
+      id: `${parl}-${sess}-${n}`,
+      n,
+      at,
+      subject: get('DecisionDivisionSubject'),
+      result: get('DecisionResultName'),
+      yeas: Number(get('DecisionDivisionNumberOfYeas')) || 0,
+      nays: Number(get('DecisionDivisionNumberOfNays')) || 0,
+      bill: get('BillNumberCode'),
+      url: `https://www.ourcommons.ca/members/en/votes/${parl}/${sess}/${n}`,
+    });
+  }
+  return out;
+}
+
+/**
+ * LEGISinfo's bills (parl.ca/legisinfo/en/bills/json): each bill's latest
+ * event, kept when it falls in the last `days` days.
+ */
+export function parseBills(json, { now = Date.now(), days = 30 } = {}) {
+  const out = [];
+  for (const b of Array.isArray(json) ? json : []) {
+    const at = Date.parse(b.LatestBillEventDateTime);
+    if (!b.NumberCode || !Number.isFinite(at) || at < 0 || now - at > days * DAY || at > now + DAY) continue;
+    out.push({
+      code: String(b.NumberCode),
+      title: String(b.ShortTitleEn || b.LongTitleEn || '').trim(),
+      stage: String(b.LatestBillEventTypeNameEn || b.LatestCompletedBillStageNameEn || '').trim(),
+      chamber: String(b.LatestBillEventChamberNameEn || '').trim(),
+      at: new Date(at).toISOString(),
+      government: !!b.IsGovernmentBill,
+      assent: !!b.ReceivedRoyalAssent,
+      url: `https://www.parl.ca/legisinfo/en/bill/${b.ParliamentNumber}-${b.SessionNumber}/${String(b.NumberCode).toLowerCase()}`,
+    });
+  }
+  return out.sort((a, b) => b.at.localeCompare(a.at));
+}
+
 // --------------------------------------------------------------- story matching
 
 const STRIKE = /\b(strikes?|struck|drones?|missiles?|explosions?|blasts?|fires?|ablaze|burn(?:s|ing|ed)?|attack(?:s|ed)?|hit|shelling|bomb(?:s|ed|ing)?|refinery|depot)\b/i;
 const BLAST = /\b(explosions?|blasts?|nuclear test|earthquake|tremor|seismic)\b/i;
 const NET = /\b(internet|blackout|connectivity|online|offline|telecoms?|telecommunications|communications?|mobile data|cut off|shutdown)\b/i;
 const PLA_STORY = /\b(PLA|People's Liberation Army|Chinese (?:military|warships?|navy|aircraft|jets?|fighters?|drones?|balloons?|coast guard)|warships?|fighter jets?|sorties|ADIZ|median line|drills?|exercises?|incursions?)\b/i;
+const NEAR_JAPAN = /\b(Japan|Japanese|Okinawa|Tsushima|Senkaku|Yonaguni|Hokkaido|Sea of Japan|East China Sea)\b/i;
+const FORCES = /\b(warships?|navy|naval|ships?|vessels?|destroyers?|frigates?|carriers?|bombers?|aircraft|jets?|fighters?|drones?|helicopters?|patrols?|military|sorties|scrambled?)\b/i;
+const ORDER_STORY = /\b(executive orders?|proclamations?|presidential memorand(?:um|a)|signs?|signed|signing)\b/i;
+const VOTE_STORY = /\b(votes?|voted|voting|motion|confidence|budget|House of Commons|MPs|third reading|royal assent|passe[sd])\b/i;
+// Words too common in titles to say two texts are about the same thing.
+const COMMON = new Set('about above after again against also among amend amending amendment amendments america american americans another because before being between certain concerning continuation country during executive federal from further government have house into national order orders other president presidential proclamation purposes regarding respect state states their there these this those through under united upon which with within would year years bill bills motion act acts vote votes canada canadian commons reading said says'.split(' '));
+const wordsOf = (t) => new Set((String(t).toLowerCase().match(/[a-z][a-z'-]{3,}/g) || []).map((w) => w.replace(/'s$/, '').replace(/(?<=[a-z]{4})s$/, '')).filter((w) => !COMMON.has(w)));
+const shared = (a, b) => { const B = wordsOf(b); return [...wordsOf(a)].filter((w) => B.has(w)).length; };
+const ottawaDay = (iso) => new Date(Date.parse(iso) - 5 * HOUR).toISOString().slice(0, 10);
+const clip = (t, n) => (t.length > n ? `${t.slice(0, n - 1).replace(/\s+\S*$/, '')}…` : t);
 const AIR = /\b(airspace|flights?|airports?|airlines?|planes?|aircraft|aviation|air traffic|Ben Gurion|NOTAMs?)\b/i;
 const fmtDay = (n) => (n >= 10 ? String(Math.round(n)) : String(Math.round(n * 10) / 10));
 const dayText = (d) => { const t = new Date(`${d}T00:00:00Z`); return Number.isFinite(t.getTime()) ? `${t.getUTCDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][t.getUTCMonth()]}` : d; };
@@ -951,6 +1111,50 @@ export function evidenceFor(story, events, gazetteer = []) {
     if (d) {
       const u = events.pla.usual;
       out.push({ kind: 'pla', at: `${d.date}T00:00:00+08:00`, text: `Taiwan's defence ministry counted ${d.aircraft} Chinese military aircraft and ${d.ships} navy ships around Taiwan in the 24 hours to 6 a.m. ${dayText(d.date)}${u ? ` (usual: ${fmtDay(u.aircraft)} aircraft, ${fmtDay(u.ships)} ships)` : ''}`, source: "Taiwan's Ministry of National Defense", url: 'https://www.mnd.gov.tw/en/news/plaactlist' });
+    }
+  }
+  // Chinese or Russian forces near Japan: Japan's Joint Staff reports on the story's day (Japan time) or the day before.
+  if (events.nearJapan?.reports?.length && NEAR_JAPAN.test(text) && FORCES.test(text)) {
+    const who = new Set([/\b(China|Chinese|PLA)\b/i.test(text) && 'China', /\b(Russia|Russian)\b/i.test(text) && 'Russia'].filter(Boolean));
+    const day = new Date(t0 + 9 * HOUR).toISOString().slice(0, 10);
+    const before = new Date(t0 + 9 * HOUR - DAY).toISOString().slice(0, 10);
+    const air = /\b(aircraft|jets?|fighters?|bombers?|drones?|helicopters?|sorties|scrambled?|planes?)\b/i.test(text);
+    const sea = /\b(warships?|navy|naval|ships?|vessels?|destroyers?|frigates?|carriers?)\b/i.test(text);
+    const fits = (r) => (air === sea) || (air ? r.what !== 'ships' : r.what === 'ships');
+    const hits = events.nearJapan.reports.filter((r) => who.has(r.who) && fits(r) && (r.date === day || r.date === before));
+    if (hits.length) {
+      const what = { ships: 'navy ships', aircraft: 'military aircraft', drones: 'military drones' };
+      const parts = [...new Set(hits.map((r) => `${r.who}|${r.what}`))].map((k) => {
+        const [w, x] = k.split('|');
+        const types = [...new Set(hits.filter((r) => r.who === w && r.what === x).flatMap((r) => r.types ? r.types.split(', ') : []))];
+        return `${w === 'China' ? 'Chinese' : 'Russian'} ${what[x]}${types.length ? ` (${types.join(', ')})` : ''}`;
+      });
+      const days = [...new Set(hits.map((r) => dayText(r.date)))].reverse().join(' and ');
+      out.push({ kind: 'japan', at: `${hits[0].date}T00:00:00+09:00`, text: `Japan's Joint Staff reported ${parts.join(' and ')} near Japan on ${days}`, source: "Japan's Ministry of Defense, Joint Staff", url: hits[0].url });
+    }
+  }
+  // A US presidential document whose title shares words with the story, signed within a few days of it.
+  if (events.presidential?.length && ORDER_STORY.test(text)) {
+    const best = events.presidential
+      .filter((d) => d.signed && t0 - Date.parse(`${d.signed}T17:00:00Z`) <= 4 * DAY && Date.parse(`${d.signed}T17:00:00Z`) - t0 <= 2 * DAY)
+      .map((d) => ({ d, n: shared(text, d.title) }))
+      .filter((x) => x.n >= 2)
+      .sort((a, b) => b.n - a.n)[0]?.d;
+    if (best) out.push({ kind: 'order', at: `${best.signed}T17:00:00Z`, text: `${best.kind}${best.eo ? ` ${best.eo}` : ''}: "${clip(best.title, 110)}", signed ${dayText(best.signed)}, published in the Federal Register`, source: 'Federal Register (National Archives)', url: best.url });
+  }
+  // The House of Commons: a recorded vote or a bill's latest stage the story names.
+  if (events.commons && (VOTE_STORY.test(text) || /\b[CS]-\d{1,3}\b/.test(text))) {
+    const near = (iso, back, ahead) => { const t = Date.parse(iso); return t >= t0 - back && t <= t0 + ahead; };
+    const codes = new Set([...text.matchAll(/\b([CS]-\d{1,3})\b/g)].map((m) => m[1]));
+    const votes = events.commons.votes || [];
+    const vote = votes.find((v) => v.bill && codes.has(v.bill) && near(v.at, DAY, 2 * DAY))
+      || (VOTE_STORY.test(text) && /\b(Commons|MPs|Ottawa|Parliament|Liberals?|Conservatives?|NDP|Bloc|Carney|Poilievre)\b/.test(text)
+        ? votes.filter((v) => near(v.at, DAY, 2 * DAY)).map((v) => ({ v, n: shared(text, v.subject) })).filter((x) => x.n >= 2).sort((a, b) => b.n - a.n)[0]?.v
+        : null);
+    if (vote) out.push({ kind: 'commons', at: vote.at, text: `House of Commons vote ${vote.n}${vote.bill ? ` on Bill ${vote.bill}` : ''}: ${String(vote.result || '').toLowerCase() || 'decided'}, ${vote.yeas} to ${vote.nays}, ${dayText(ottawaDay(vote.at))}`, source: 'House of Commons', url: vote.url });
+    else {
+      const bill = (events.commons.bills || []).find((b) => codes.has(b.code) && near(b.at, 3 * DAY, 2 * DAY));
+      if (bill) out.push({ kind: 'commons', at: bill.at, text: `Bill ${bill.code}${bill.title ? ` (${clip(bill.title, 70)})` : ''}: ${bill.stage || 'latest stage'}${bill.chamber ? ` in the ${bill.chamber}` : ''}, ${dayText(ottawaDay(bill.at))}`, source: 'LEGISinfo, Parliament of Canada', url: bill.url });
     }
   }
   if (events.transits) {
