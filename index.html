@@ -45,6 +45,7 @@
     --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --sea: #F1F3F7; --land: #FFFFFF; --border: #D4D8E3;
     --sea-deep: #D3D8E6; --land-dim: #FFFFFF; --focus-land: #E1E6FC;
+    --lean-left: #0E7680; --lean-right: #8A6A00;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -56,6 +57,7 @@
       --pill-red: #A50E25; --pill-hot: #9A3412;
       --sea: #161935; --land: #23274A; --border: #343A6A;
       --sea-deep: #0A0B1C; --land-dim: #23274A; --focus-land: #353E85;
+      --lean-left: #5FD0D6; --lean-right: #E8C547;
     }
   }
   * { box-sizing: border-box; }
@@ -636,7 +638,7 @@
   /* Shade fades in from the middle (4 Dec 2026: the solid panel from UI review P6 made the bottom of the daily clip too dark). */
   .loopshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 16, 38, .6) 0, rgba(14, 16, 38, 0) 22%, rgba(14, 16, 38, 0) 46%, rgba(14, 16, 38, .88) 78%); }
   /* While a story plays only country names stay on the map (UI review P6): no label shows through the caption. */
-  .pshell.looping .bubble .lbl, .pshell.looping .btag, .pshell.looping .ground, .pshell.looping .sigm, .pshell.looping .arclabel, .pshell.looping .quake text, .pshell.looping .spot text, .pshell.looping .advtag { display: none; }
+  .pshell.looping .bubble .lbl, .pshell.looping .btag, .pshell.looping .ground, .pshell.looping .sigm, .pshell.looping .arclabel, .pshell.looping .quake text, .pshell.looping .spot text, .pshell.looping .advtag, .pshell.looping .ldial { display: none; }
   .loopnav { position: absolute; inset: 0; pointer-events: auto; touch-action: none; }
   .loopbars { position: absolute; left: 12px; right: 12px; top: calc(10px + env(safe-area-inset-top, 0px)); display: flex; gap: 4px; }
   .loopbars i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .35); overflow: hidden; }
@@ -782,6 +784,38 @@
   .arrivewait p { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; color: var(--muted); margin: 0; }
   @media (prefers-reduced-motion: reduce) { .arc, .tourcap, .tourcap .bar2 i, .map.arrive .sculpt .sc, .map.arrive .portal .slabtop { animation: none; } .sculpt .sc, .portal .slabtop, .lift, .lift .lifttop, .lift .liftside, .lift .liftshadow, .lift .liftface { transition: none; } }
   .leantag { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; white-space: nowrap; }
+  .leantag::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--muted)); margin-right: 5px; vertical-align: 1px; }
+  /* Lean of US and Canadian outlets (15 Dec 2026): teal left, ochre right, never red or blue. */
+  .lstrip { max-width: 420px; margin: 2px 0 4px; }
+  .ltrack { position: relative; height: 40px; }
+  .ltrack::before { content: ''; position: absolute; left: 0; right: 0; top: 22px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--lean-left), var(--track) 38%, var(--track) 62%, var(--lean-right)); }
+  .ld { position: absolute; top: 17px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--c); border: 2px solid var(--raise); animation: ldin .35s cubic-bezier(.2,.9,.3,1.3) both; animation-delay: calc(var(--d) * 90ms); }
+  .ld.up { top: 3px; }
+  .ld.first { box-shadow: 0 0 0 2px var(--loop); }
+  @keyframes ldin { from { transform: scale(0); } to { transform: scale(1); } }
+  .lends { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .lside { font-weight: 650; }
+  .chip.l-left { background: color-mix(in srgb, var(--lean-left) 14%, transparent); color: var(--lean-left); }
+  .chip.l-right { background: color-mix(in srgb, var(--lean-right) 16%, transparent); color: var(--lean-right); }
+  .lwords { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; max-width: 460px; }
+  .lwords > div { border-radius: 10px; padding: 8px 10px; background: color-mix(in srgb, var(--c) 10%, transparent); }
+  .lwords b { display: block; font-size: 12px; font-weight: 650; color: var(--c); margin-bottom: 4px; }
+  .lwords .w { display: inline-block; background: var(--raise); border-radius: 6px; padding: 1px 7px; margin: 0 4px 4px 0; font-size: 13px; font-weight: 600; }
+  .lwords a, .lwords q { display: block; font-size: 13px; color: var(--ink); margin-top: 2px; }
+  .lwords small { color: var(--muted); }
+  .split3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 640px) { .split3 { grid-template-columns: minmax(0, 1fr); } }
+  .spcol { border-radius: 10px; padding: 8px; background: color-mix(in srgb, var(--c) 10%, transparent); display: flex; flex-direction: column; gap: 6px; }
+  .spcol > b { font-size: 12px; font-weight: 650; color: var(--c); }
+  .spcol a { display: block; background: var(--raise); border-radius: 8px; padding: 7px 8px; font-size: 13px; line-height: 1.3; color: var(--ink); text-decoration: none; }
+  .spcol a:hover { text-decoration: underline; }
+  .spcol small { display: block; color: var(--muted); margin-top: 3px; font-size: 12px; }
+  .ldial .bg { fill: var(--raise); stroke: var(--line); }
+  .ldial .tk { fill: none; stroke-linecap: round; }
+  .ldial .nd { stroke: var(--ink); stroke-linecap: round; }
+  .ldial .hub { fill: var(--ink); }
+  .lean-arc { fill: none; stroke-linecap: round; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .ld { animation: none; } }
   .flag { width: 16px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 20%, transparent); object-fit: cover; flex: none; }
 </style>
 </head>
@@ -793,7 +827,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=0517adb00b').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=0517adb00b');</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=812e3a0fe7').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=812e3a0fe7');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -921,7 +955,7 @@
     <ol class="wholist">${t.map((x) => `<li><i class="sq k-${esc(x.kind)}"></i><span>${esc(x.name)}${x.country ? stateTag(x.country) : ''}${x.kind === 'claim' ? ' <em>claims</em>' : x.kind === 'other' ? " <em>doesn't count</em>" : ''}</span><span class="t">${esc(ago(x.at))}</span></li>`).join('')}</ol>
     <p class="fine">One square per source, in the order they reported. Filled: an independent source, coloured like the map: green once confirmed, amber while reported once, purple when sources disagree. Dashed: a side's own claim, which never counts. Empty: analysts and outside state or partisan media, shown for reach.</p></details>`;
   // Coverage bars: one row per source, one tick per item, coloured by where its story stands.
-  const coverage = (rows = [], max = 24) => !rows.length ? '' : `<div class="cov">${rows.map((r) => `<span class="n">${esc(r.name)}${r.country ? stateTag(r.country) : ''}</span><span class="ticks" aria-hidden="true">${r.items.slice(0, max).map((s) => `<i class="tk s-${esc(s)}"></i>`).join('')}</span><span class="c">${r.items.length > max ? `+${r.items.length - max} · ` : ''}${plural(r.items.length, r.items.every((s) => s === 'claimed') ? 'claim' : 'item')}</span>`).join('')}</div>`;
+  const coverage = (rows = [], max = 24) => !rows.length ? '' : `<div class="cov">${rows.map((r) => `<span class="n">${esc(r.name)}${r.country ? stateTag(r.country) : ''}${NAT && r.lean ? leanTag(r.lean) : ''}</span><span class="ticks" aria-hidden="true">${r.items.slice(0, max).map((s) => `<i class="tk s-${esc(s)}"></i>`).join('')}</span><span class="c">${r.items.length > max ? `+${r.items.length - max} · ` : ''}${plural(r.items.length, r.items.every((s) => s === 'claimed') ? 'claim' : 'item')}</span>`).join('')}</div>`;
   // Facts rows: short label and value pairs (from the Inspora review).
   const factRows = (rows) => `<dl class="frows">${rows.filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const paceText = (a) => (a.pace == null ? '' : `${a.pace}× usual`);
@@ -1293,13 +1327,14 @@
       const st = a.count ? a.status : 'quiet';
       const c = COLOR[st] || COLOR.reported;
       const x = n.x.toFixed(1), y = n.y.toFixed(1);
-      const label = `${a.label}${a.region || a.topic ? ', zoom in' : ''}: ${plural(a.count, 'report')} in the last ${state.window}${paceWord(a) ? `, ${paceWord(a)}` : ''}, ${STATUS[st]}${a.topic ? `, ${plural(a.stories, 'story')}` : ''}${a.track ? `, stage: ${a.track.label}` : ''}${a.breaking ? ', breaking news' : a.hot ? ', hot story' : ''}`;
-      const ring = a.breaking || a.hot ? `<circle class="bring${a.breaking ? '' : ' hot'}" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}"/>` : isBusy(a) ? `<circle class="ring" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}" style="stroke:${c}"/>` : '';
+      const label = `${a.label}${a.region || a.topic ? ', zoom in' : ''}: ${plural(a.count, 'report')} in the last ${state.window}${paceWord(a) ? `, ${paceWord(a)}` : ''}, ${STATUS[st]}${a.topic ? `, ${plural(a.stories, 'story')}` : ''}${a.track ? `, stage: ${a.track.label}` : ''}${a.breaking ? ', breaking news' : a.hot ? ', hot story' : ''}${NAT && a.count && a.lean?.oneSide ? `, ${ONE_SIDE_WORDS[a.lean.oneSide].toLowerCase()}` : ''}`;
+      const ring = (a.breaking || a.hot ? `<circle class="bring${a.breaking ? '' : ' hot'}" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}"/>` : isBusy(a) ? `<circle class="ring" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}" style="stroke:${c}"/>` : '') + leanArc(a, x, y, n.r, n.r, k);
       const btag = a.breaking || a.hot ? `<text class="btag${a.breaking ? '' : ' hot'}" style="font-size:${12 * k}px" x="${x}" y="${(n.y - n.r - 6 * k).toFixed(1)}" text-anchor="middle">${a.breaking ? 'BREAKING' : 'HOT'}</text>` : '';
       const raised = mapId === 'world' && a.region ? adviceRaised(a.id) : [];
       // Travel advice raised for one of its countries in the last 48 hours: a small warning badge on the bubble's edge.
       const advtag = raised.length ? (() => { const bx = n.x + n.r * 0.72, by = n.y - n.r * 0.72, br = 9 * k; return `<g class="advtag"><title>${esc(raised.map((c) => c.text).join('; '))}</title><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(1)}"/><text x="${bx.toFixed(1)}" y="${(by + 4.5 * k).toFixed(1)}" text-anchor="middle" style="font-size:${11 * k}px">!</text></g>`; })() : '';
       const flash = state.flashes.has(a.id) ? `<circle class="flash" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}"/>` : '';
+      const dial = leanDial(a, n.x + n.r * 0.78, n.y + n.r * 0.62, k);
       const ly = n.y + n.r + 16 * k;
       const meta = a.count ? `<text class="meta" style="font-size:${13 * k}px" x="${x}" y="${(ly + 15 * k).toFixed(1)}" text-anchor="middle">${esc(metaText(a))}</text>` : '';
       // A broad topic says it opens up into stories.
@@ -1308,7 +1343,7 @@
       const trk = a.track ? `<text class="trk" style="font-size:${12 * k}px" x="${x}" y="${(ly + (a.count ? 30 : 15) * k).toFixed(1)}" text-anchor="middle"><tspan class="on">${'●'.repeat(a.track.at + 1)}</tspan><tspan class="off">${'●'.repeat(a.track.stages.length - a.track.at - 1)}</tspan> ${esc(a.track.label)}</text>` : '';
       return `<g class="bubble${a.count ? '' : ' quiet'}${state.area === a.id ? ' sel' : ''}" data-area="${esc(a.id)}" data-cx="${x}" data-cy="${y}" data-r="${n.r.toFixed(1)}" style="--i:${order.length - 1 - i}" tabindex="0" role="button" aria-label="${esc(label)}">
         ${ring}<circle class="disc" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}" style="${a.count ? `fill:color-mix(in srgb, ${c} ${st === 'claimed' ? 12 : 30}%, transparent);stroke:${c}${st === 'claimed' ? ';stroke-dasharray:4 3' : ''}` : `fill:color-mix(in srgb, ${c} 10%, transparent);stroke:color-mix(in srgb, ${c} 35%, transparent)`}"/>${flash}
-        <g class="lbl"><text class="name" style="font-size:${(a.count ? 15 : 13) * k}px" x="${x}" y="${ly.toFixed(1)}" text-anchor="middle">${esc(a.label)}</text>${meta}${more}${trk}</g>${btag}${advtag}
+        <g class="lbl"><text class="name" style="font-size:${(a.count ? 15 : 13) * k}px" x="${x}" y="${ly.toFixed(1)}" text-anchor="middle">${esc(a.label)}</text>${meta}${more}${trk}</g>${btag}${advtag}${dial}
       </g>`;
     }).join('');
     state.flashes.clear();
@@ -1327,9 +1362,9 @@
     const st = a.count ? a.status : 'quiet';
     const c = COLOR[st] || COLOR.reported;
     const x = n.x.toFixed(1), y = n.y.toFixed(1), rx = n.r, ry = n.r * 0.36;
-    const label = `${a.label}${a.region || a.topic ? ', zoom in' : ''}: ${plural(a.count, 'report')} in the last ${state.window}${paceWord(a) ? `, ${paceWord(a)}` : ''}, ${STATUS[st]}${a.topic ? `, ${plural(a.stories, 'story')}` : ''}${a.breaking ? ', breaking news' : a.hot ? ', hot story' : ''}`;
+    const label = `${a.label}${a.region || a.topic ? ', zoom in' : ''}: ${plural(a.count, 'report')} in the last ${state.window}${paceWord(a) ? `, ${paceWord(a)}` : ''}, ${STATUS[st]}${a.topic ? `, ${plural(a.stories, 'story')}` : ''}${a.breaking ? ', breaking news' : a.hot ? ', hot story' : ''}${NAT && a.count && a.lean?.oneSide ? `, ${ONE_SIDE_WORDS[a.lean.oneSide].toLowerCase()}` : ''}`;
     const ell = (cls, style = '') => `<ellipse class="${cls}" cx="${x}" cy="${y}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}"${style}/>`;
-    const ring = a.breaking ? ell('bring') : a.hot ? ell('bring hot') : isBusy(a) ? ell('ring', ` style="stroke:${c}"`) : '';
+    const ring = (a.breaking ? ell('bring') : a.hot ? ell('bring hot') : isBusy(a) ? ell('ring', ` style="stroke:${c}"`) : '') + leanArc(a, x, y, rx, ry, k);
     const flash = state.flashes.has(a.id) ? ell('flash') : '';
     const ly = n.y + ry + 16 * k;
     const meta = a.count ? `<text class="meta" style="font-size:${13 * k}px" x="${x}" y="${(ly + 15 * k).toFixed(1)}" text-anchor="middle">${esc(metaText(a))}</text>` : '';
@@ -1337,7 +1372,7 @@
     const btag = a.breaking || a.hot ? `<text class="btag${a.breaking ? '' : ' hot'}" style="font-size:${12 * k}px" x="${x}" y="${(n.y - n.up - 6 * k).toFixed(1)}" text-anchor="middle">${a.breaking ? 'BREAKING' : 'HOT'}</text>` : '';
     return `<g class="bubble sculpt${a.count ? '' : ' quiet'}${state.area === a.id ? ' sel' : ''}" data-area="${esc(a.id)}" data-cx="${x}" data-cy="${y}" data-r="${rx.toFixed(1)}" data-up="${n.up.toFixed(1)}" style="--i:${total - 1 - i}" tabindex="0" role="button" aria-label="${esc(label)}">
       ${ring}${ell('disc', ` style="fill:color-mix(in srgb, ${c} ${a.count ? 32 : 12}%, transparent);stroke:${c}${a.count ? '' : ';stroke-dasharray:3 3'}"`)}${flash}
-      ${sculpture(a.icon, n.x, n.y, n.size)}
+      ${sculpture(a.icon, n.x, n.y, n.size)}${leanDial(a, n.x + rx * 0.82, n.y + ry * 0.2, k)}
       <g class="lbl"><text class="name" style="font-size:${(a.count ? 15 : 13) * k}px" x="${x}" y="${ly.toFixed(1)}" text-anchor="middle">${esc(a.label)}</text>${meta}${more}</g>${btag}
     </g>`;
   }
@@ -1623,7 +1658,64 @@
     if (!state.tour) document.querySelector('.map')?.focus({ preventScroll: true });
   }
 
-  const leanTag = (l) => (l ? ` <span class="leantag" title="Where this source sits, left to right: our own first call">${esc(l)}</span>` : '');
+  // Lean of US and Canadian outlets (src/lean.js; 15 Dec 2026): teal for left, ochre for right.
+  const LEAN_AT = { left: 6, 'centre-left': 28, centre: 50, 'centre-right': 72, right: 94 };
+  const SIDE_OF = { left: 'left', 'centre-left': 'left', centre: 'centre', 'centre-right': 'right', right: 'right' };
+  const leanColour = (l) => (SIDE_OF[l] === 'left' ? 'var(--lean-left)' : SIDE_OF[l] === 'right' ? 'var(--lean-right)' : 'var(--muted)');
+  const leanTag = (l) => (l ? ` <span class="leantag" style="--c:${leanColour(l)}" title="Where this source sits, left to right: our own first call">${esc(l)}</span>` : '');
+  const ONE_SIDE_WORDS = { left: 'Mostly left-leaning outlets', right: 'Mostly right-leaning outlets' };
+  const oneSideChip = (l) => (l?.oneSide ? `<span class="chip l-${esc(l.oneSide)}">${ONE_SIDE_WORDS[l.oneSide]}</span>` : '');
+  // The spectrum strip: one dot per outlet that covered the story, left to right, popping in in the order they reported.
+  function leanStrip(l) {
+    if (!l?.spectrum?.length) return '';
+    const tot = {}, seen = {};
+    for (const x of l.spectrum) tot[x.lean] = (tot[x.lean] || 0) + 1;
+    const dots = l.spectrum.map((x, i) => {
+      const k = tot[x.lean], j = (seen[x.lean] = (seen[x.lean] ?? -1) + 1);
+      const up = k > 3 && j % 2 === 1;
+      const col = k > 3 ? Math.floor(j / 2) - (Math.ceil(k / 2) - 1) / 2 + (up ? 0.5 : 0) : j - (k - 1) / 2;
+      // keep the whole group inside the strip, so dots at the ends don't pile up on the edge
+      const half = ((k > 3 ? Math.ceil(k / 2) - 0.5 : k) - 1) / 2 * 4.6;
+      const mid = Math.max(3 + half, Math.min(97 - half, LEAN_AT[x.lean]));
+      const at = mid + col * 4.6;
+      return `<i class="ld${i === 0 ? ' first' : ''}${up ? ' up' : ''}" style="left:${at.toFixed(1)}%;--c:${leanColour(x.lean)};--d:${i}" title="${esc(`${x.name} · ${x.lean} · ${ago(x.at)}`)}"></i>`;
+    }).join('');
+    const c = l.counts;
+    const words = [c.left ? `${c.left} left-leaning` : '', c.centre ? `${c.centre} centre` : '', c.right ? `${c.right} right-leaning` : ''].filter(Boolean).join(', ');
+    const scale = SEG_KEY === 'ca' ? 'Canadian scale' : 'US scale';
+    return `<div class="lstrip" role="img" aria-label="${esc(`Outlets covering it, ${scale}: ${words}. First: ${l.spectrum[0].name}`)}"><div class="ltrack">${dots}</div><div class="lends" aria-hidden="true"><span>Left</span><span>Centre · ${scale}</span><span>Right</span></div></div>
+      <small>${esc(words)}${l.oneSide ? ` · <span class="lside" style="color:${leanColour(l.oneSide)}">${ONE_SIDE_WORDS[l.oneSide].toLowerCase()}</span>` : ''}. Ringed: first to report (${esc(l.spectrum[0].name)}).</small>`;
+  }
+  // Same story, different words (idea 3): what only one side's headlines say, and one headline from each side.
+  function leanWords(f) {
+    if (!f) return '';
+    const col = (side, label) => {
+      const x = f[side];
+      const h = x.headline ? `${x.headline.url ? `<a class="txt" href="${safeUrl(x.headline.url)}" target="_blank" rel="noopener">“${esc(oneLine(x.headline.text, 120))}”</a>` : `<q>${esc(oneLine(x.headline.text, 120))}</q>`}<small>${esc(x.headline.by)}</small>` : '';
+      return `<div style="--c:${leanColour(side)}"><b>${label}</b>${x.words.length ? x.words.map((w) => `<span class="w">${esc(w)}</span>`).join('') : '<small>No words of their own</small>'}${h}</div>`;
+    };
+    return `<div class="lwords">${col('left', 'Only left-leaning outlets say')}${col('right', 'Only right-leaning outlets say')}</div>${f.both?.length ? `<small>Both say: ${f.both.map((w) => `<b>${esc(w)}</b>`).join(', ')}</small>` : ''}`;
+  }
+  // Lean dial (idea 5, from the logo's dial): a small badge at a bubble's lower right whose needle
+  // leans toward the side covering the place most today, weighed against our mix (src/lean.js tiltOf).
+  function leanDial(a, cx, cy, k) {
+    const l = NAT && a.count ? a.lean : null;
+    if (!l || l.counts?.n < 2) return '';
+    const R = 16 * k, r = 10.5 * k, x = cx, y = cy + 3.5 * k;
+    const pt = (deg, rad = r) => [x + Math.sin(deg * Math.PI / 180) * rad, y - Math.cos(deg * Math.PI / 180) * rad].map((v) => v.toFixed(1)).join(' ');
+    const arc = (from, to, c) => `<path class="tk" d="M${pt(from)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${pt(to)}" style="stroke:${c};stroke-width:${(3.4 * k).toFixed(1)}px"/>`;
+    const t = Math.max(-1, Math.min(1, l.tilt || 0));
+    const words = t <= -0.34 ? 'leans left' : t >= 0.34 ? 'leans right' : 'covered across the spectrum';
+    return `<g class="ldial" aria-hidden="true"><title>${esc(`Outlets covering ${a.label} today: ${l.counts.left} left-leaning, ${l.counts.centre} centre, ${l.counts.right} right-leaning (${words})`)}</title><circle class="bg" cx="${x.toFixed(1)}" cy="${cy.toFixed(1)}" r="${R.toFixed(1)}" style="stroke-width:${(1 * k).toFixed(1)}px"/>${arc(-90, -35, 'var(--lean-left)')}${arc(-30, 30, 'var(--track)')}${arc(35, 90, 'var(--lean-right)')}<line class="nd" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${pt(t * 80, r * 0.95).split(' ')[0]}" y2="${pt(t * 80, r * 0.95).split(' ')[1]}" style="stroke-width:${(2.4 * k).toFixed(1)}px"/><circle class="hub" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.2 * k).toFixed(1)}"/></g>`;
+  }
+  // A place covered mostly from one side: an arc on that side of its bubble (or the model's base).
+  function leanArc(a, x, y, rx, ry, k) {
+    const side = NAT && a.count ? a.lean?.oneSide : null;
+    if (!side) return '';
+    const gx = rx + 5 * k, gy = ry + 5 * k, cy = Number(y);
+    const sweep = side === 'right' ? 1 : 0;
+    return `<path class="lean-arc" d="M${x} ${(cy - gy).toFixed(1)} A${gx.toFixed(1)} ${gy.toFixed(1)} 0 0 ${sweep} ${x} ${(cy + gy).toFixed(1)}" style="stroke:${leanColour(side)};stroke-width:${(5 * k).toFixed(1)}px"/>`;
+  }
 
   function cartouche() {
     if (state.view === 'world') {
@@ -1870,8 +1962,16 @@
       ])}
       <p class="muted" style="margin:6px 0 0;font-size:14px">From ${plural(s.posts - s.articles, 'post')} and ${plural(s.articles, 'article')} by ${plural(s.sources, 'source')}.</p>
       ${s.coverage?.length ? `<h3>Who's covering it</h3>${coverage(s.coverage)}<p class="fine">One tick per post or article, coloured by where its story stands. Dashed: a side's own claims.</p>` : ''}
+      ${NAT ? splitSection(s.split) : ''}
       ${more.length ? `<h3>Also big today</h3><ul class="plain">${more.map((x) => `<li><a class="txt" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.headline)}</a>${story(x)}</li>`).join('')}</ul>` : ''}
     </section>`;
+  }
+
+  // Today's split (outlet lean, idea 6): what mostly the left covers, what both sides cover, what mostly the right covers.
+  function splitSection(sp) {
+    if (!sp) return '';
+    const col = (pile, label, colour) => `<div class="spcol" style="--c:${colour}"><b>${label}</b>${sp[pile].length ? sp[pile].map((x) => `<a class="txt" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(oneLine(x.headline, 110))}<small>${x.place ? `${esc(x.place.label)} · ` : ''}${plural(x.counts.n, 'outlet')}${pile === 'both' ? '' : ` · ${x.counts[pile]} ${pile}-leaning`}</small></a>`).join('') : '<small>Nothing today</small>'}</div>`;
+    return `<h3>What each side is covering</h3><div class="split3">${col('left', 'Mostly left-leaning outlets', 'var(--lean-left)')}${col('both', 'Both sides', 'var(--muted)')}${col('right', 'Mostly right-leaning outlets', 'var(--lean-right)')}</div><p class="fine">${SEG_KEY === 'ca' ? 'Canadian' : 'US'} scale, last 24 hours. "Mostly" allows for the mix of outlets we follow.</p>`;
   }
 
   function regionList() {
@@ -1887,8 +1987,8 @@
     const st = a.count ? a.status : 'quiet';
     const stories = a.storylines.length
       ? `<ul class="plain">${a.storylines.map((s) => `<li>
-          <div class="row"><span class="chip c-${esc(s.status)}">${esc(storyStatus(s))}</span><span>${esc(ago(s.firstSeen))}</span><span>${plural(s.posts, 'item')}${s.articles ? ` (${s.articles} ${s.articles === 1 ? 'article' : 'articles'})` : ''}${s.sources.length ? ` · ${s.sources.slice(0, 3).map((n) => esc(n) + (s.flags?.[n] || ['partisan', 'unverified'].includes(s.creds?.[n]?.short) ? stateTag(s.flags?.[n], false, s.creds?.[n]) : '')).join(', ')}` : ''}</span></div>
-          <a class="txt" href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(oneLine(s.text, 220))}</a>${evidenceList(s)}
+          <div class="row"><span class="chip c-${esc(s.status)}">${esc(storyStatus(s))}</span>${NAT ? oneSideChip(s.lean) : ''}<span>${esc(ago(s.firstSeen))}</span><span>${plural(s.posts, 'item')}${s.articles ? ` (${s.articles} ${s.articles === 1 ? 'article' : 'articles'})` : ''}${s.sources.length ? ` · ${s.sources.slice(0, 3).map((n) => esc(n) + (s.flags?.[n] || ['partisan', 'unverified'].includes(s.creds?.[n]?.short) ? stateTag(s.flags?.[n], false, s.creds?.[n]) : '')).join(', ')}` : ''}</span></div>
+          <a class="txt" href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(oneLine(s.text, 220))}</a>${evidenceList(s)}${NAT && s.lean?.spectrum?.length > 2 ? leanStrip(s.lean) : ''}
         </li>`).join('')}</ul>`
       : `<p class="muted" style="margin:0">Nothing from tracked voices in the last ${esc(state.window)}.</p>`;
     return `<section class="panel" aria-labelledby="dh">
@@ -2042,7 +2142,7 @@
     return `<section class="spanel" role="dialog" aria-labelledby="sph" data-story="${esc(a.id)}">
       <div class="stop"><button class="ib" id="close" aria-label="Close ${esc(a.label)}">×</button>${nav}</div>
       <div class="sbody">
-        <div class="row">${alert ? `<span class="chip ${alert.kind === 'hot' ? 'c-hotchip' : 'c-brkchip'}">${alert.kind === 'hot' ? 'Hot' : 'Breaking'}</span>` : ''}<span class="chip c-${esc(lead ? lead.status : stored ? stored.status : st)}">${esc(lead ? storyStatus(lead) : stored ? storyStatus(stored) : STATUS[st])}</span></div>
+        <div class="row">${alert ? `<span class="chip ${alert.kind === 'hot' ? 'c-hotchip' : 'c-brkchip'}">${alert.kind === 'hot' ? 'Hot' : 'Breaking'}</span>` : ''}<span class="chip c-${esc(lead ? lead.status : stored ? stored.status : st)}">${esc(lead ? storyStatus(lead) : stored ? storyStatus(stored) : STATUS[st])}</span>${NAT ? oneSideChip(lead?.lean) : ''}</div>
         <p class="splace">${esc(where)}</p>
         <h2 id="sph" class="shead" tabindex="-1">${lead ? `<a class="txt" href="${safeUrl(lead.url)}" target="_blank" rel="noopener">${esc(title)}</a>` : esc(title)}</h2>
         ${!lead && stored ? `<p class="about">No new reports in the last ${esc(state.window)}; last one ${esc(ago(stored.lastSeen))}.</p>` : ''}
@@ -2054,7 +2154,9 @@
           ['Pace', a.pace == null ? '' : `${a.pace}×<small>its usual pace, ${plural(a.count, 'item')} here in ${esc(state.window)}</small>`],
           ['Sides', (lead || stored)?.claimedBy?.length ? `${esc(claimText(lead || stored))}${records.map((r) => `<span class="recnote">${esc(r)}</span>`).join('')}` : ''],
           ['Who reported', lead?.tally?.length ? whoReported(lead.tally, lead.status) : ''],
+          ['Who covers it', NAT ? leanStrip(lead?.lean) : ''],
         ])}
+        ${NAT && lead?.framing ? `<h3>How each side words it</h3>${leanWords(lead.framing)}` : ''}
         ${steps(a.track)}
         ${stored ? timeline(stored, key) : ''}
         ${updates ? `<h3>More from ${esc(a.label)}</h3>${updates}` : !lead && !stored ? `<p class="muted" style="margin:0">Nothing from tracked voices in the last ${esc(state.window)}.</p>` : ''}
@@ -2239,7 +2341,7 @@
       [ring('var(--breaking)'), 'Breaking: a new event, 2+ sources within 30 min'],
       [ring('var(--hot)'), 'Hot: 4+ sources in 6 hours'],
       ['<span class="ksize"><i></i><i></i><i></i></span>', 'Bubble size: posts and articles'],
-      ...(NAT ? [['<i class="sw" style="background:none;border-radius:0;height:0;border-top:3px dashed var(--loop)"></i>', 'Shared story'], ['<b style="color:var(--loop);font-size:10px">●●●</b>', 'Where a fight stands']] : []),
+      ...(NAT ? [['<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M2 12 A7 7 0 0 1 5 6" fill="none" stroke="var(--lean-left)" stroke-width="2.5" stroke-linecap="round"/><path d="M13 6 A7 7 0 0 1 16 12" fill="none" stroke="var(--lean-right)" stroke-width="2.5" stroke-linecap="round"/><line x1="9" y1="12" x2="12" y2="6" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/></svg>', 'Dial: which side\'s outlets cover it most today'], ['<i class="sw" style="background:none;border:3px solid transparent;border-right-color:var(--lean-right)"></i>', 'Arc on one side: covered mostly by outlets leaning that way'], ['<i class="sw" style="background:none;border-radius:0;height:0;border-top:3px dashed var(--loop)"></i>', 'Shared story'], ['<b style="color:var(--loop);font-size:10px">●●●</b>', 'Where a fight stands']] : []),
     ];
   }
   function mapKey() {

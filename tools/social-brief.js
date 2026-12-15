@@ -12,13 +12,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BskyClient } from '../src/bsky.js?v=0517adb00b';
-import { buildBrief } from '../src/brief.js?v=0517adb00b';
-import { makeHierarchy } from '../src/hierarchy.js?v=0517adb00b';
-import { newsPosts } from '../src/news.js?v=0517adb00b';
-import { makeVoice } from '../src/voices.js?v=0517adb00b';
-import { alertNews, regionSummary, regionsOf } from '../src/live.js?v=0517adb00b';
-import { alertUrl, storyOfItem, storyUrl } from '../src/story-links.js?v=0517adb00b';
+import { BskyClient } from '../src/bsky.js?v=812e3a0fe7';
+import { buildBrief } from '../src/brief.js?v=812e3a0fe7';
+import { makeHierarchy } from '../src/hierarchy.js?v=812e3a0fe7';
+import { newsPosts } from '../src/news.js?v=812e3a0fe7';
+import { makeVoice } from '../src/voices.js?v=812e3a0fe7';
+import { alertNews, regionSummary, regionsOf } from '../src/live.js?v=812e3a0fe7';
+import { alertUrl, storyOfItem, storyUrl } from '../src/story-links.js?v=812e3a0fe7';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const HOUR = 3_600_000;
