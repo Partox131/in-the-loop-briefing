@@ -6,13 +6,14 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=0517adb00b';
-import { KEEP_PER_VOICE } from './snapshot.js?v=0517adb00b';
-import { rankPosts } from './rank.js?v=0517adb00b';
-import { buildStorylines } from './storylines.js?v=0517adb00b';
-import { byDid, voicesFor } from './voices.js?v=0517adb00b';
-import { servedSegment, viewOf, windowKey } from './views.js?v=0517adb00b';
-import { conflictOfNode, roleOf } from './credibility.js?v=0517adb00b';
+import { buildBrief } from './brief.js?v=812e3a0fe7';
+import { KEEP_PER_VOICE } from './snapshot.js?v=812e3a0fe7';
+import { rankPosts } from './rank.js?v=812e3a0fe7';
+import { buildStorylines } from './storylines.js?v=812e3a0fe7';
+import { byDid, voicesFor } from './voices.js?v=812e3a0fe7';
+import { servedSegment, viewOf, windowKey } from './views.js?v=812e3a0fe7';
+import { conflictOfNode, roleOf } from './credibility.js?v=812e3a0fe7';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=812e3a0fe7';
 
 const HOUR = 3_600_000;
 
@@ -153,7 +154,7 @@ function postLine(p, h) {
  * it and how it stands. The live pill's alerts carry one too, so Open can show
  * the exact story an alert names even when it is not among a place's top 3.
  */
-function storyCard(s) {
+function storyCard(s, baseline = null) {
   return {
     status: s.status,
     text: s.lead.text,
@@ -176,13 +177,17 @@ function storyCard(s) {
     lastSeen: s.lastSeen,
     firstBy: ((p) => p?.voice?.affiliation || p?.voice?.name || null)([...s.posts].sort((x, y) => Date.parse(x.createdAt) - Date.parse(y.createdAt))[0]),
     tally: tallyOf(s),
+    // US and Canada only: where the outlets covering it lean, and the one-side flag (src/lean.js, 15 Dec 2026)
+    ...(baseline ? ((l) => (l ? { lean: l } : {}))(leanOf(s.posts, baseline)) : {}),
+    // and the words only one side's headlines use (idea 3)
+    ...(baseline ? ((f) => (f ? { framing: f } : {}))(framingOf(s.posts, headlineOf)) : {}),
   };
 }
 
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=0517adb00b').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=812e3a0fe7').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -216,6 +221,11 @@ export function liveView({ posts, hierarchy: h, node, now, windowHours = 1, look
     if (!storiesAt.has(at)) storiesAt.set(at, []);
     storiesAt.get(at).push(s);
   }
+
+  // US and Canada: who posts on each side of the spectrum today, so "one side only" compares with our own mix.
+  const seg = segmentOf(h, node);
+  const segScope = ['us', 'ca'].includes(seg) ? new Set([SEGMENTS[seg], ...h.descendants(SEGMENTS[seg])]) : null;
+  const baseline = segScope ? baselineOf(posts.filter((p) => segScope.has(p.topicId) && Date.parse(p.createdAt) >= lookStart)) : null;
 
   const places = mapChildren(h, node);
   const areas = places.map((id) => {
@@ -257,7 +267,9 @@ export function liveView({ posts, hierarchy: h, node, now, windowHours = 1, look
       track: stageTrack(n, all),
       // Who is covering it (the story panel's coverage rows).
       coverage: coverageOf(stories, { top: 5 }),
-      storylines: stories.slice(0, 3).map(storyCard),
+      storylines: stories.slice(0, 3).map((x) => storyCard(x, baseline)),
+      // The place as a whole: counts and one-side flag, no strip (keeps views.json small).
+      ...(baseline ? ((l) => (l ? { lean: { counts: l.counts, oneSide: l.oneSide, tilt: l.tilt } } : {}))(leanOf(stories.flatMap((x) => x.posts), baseline)) : {}),
     };
   });
 
@@ -468,7 +480,17 @@ export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6,
     return id ? { id, label: h.get(id).label, count: counts.get(id) } : null;
   };
   const ranked = [...stories].sort((a, b) => b.sources.length - a.sources.length || b.posts.length - a.posts.length || b.score - a.score);
+  // US and Canada: today's split (idea 6, 15 Dec 2026): what mostly one side covers, and what both sides cover.
+  const seg = segmentOf(h, node);
+  const segScope = ['us', 'ca'].includes(seg) ? new Set([SEGMENTS[seg], ...h.descendants(SEGMENTS[seg])]) : null;
+  const split = segScope ? todaysSplit(ranked, baselineOf(posts.filter((p) => segScope.has(p.topicId) && Date.parse(p.createdAt) >= lookStart)), (s) => ({
+    headline: storyHeadline(s),
+    url: s.lead.url,
+    uri: s.lead.uri,
+    place: placeLabel(s.posts, s.lead),
+  })) : null;
   return {
+    ...(split ? { split } : {}),
     hours: lookbackHours,
     recentHours,
     posts: day.length,
@@ -672,7 +694,7 @@ export function coverageOf(stories, { top = 6 } = {}) {
       if (!p.voice) continue;
       const name = p.voice.affiliation || p.voice.name;
       if (!name) continue;
-      const r = rows.get(name) || { name, items: [], ...(p.voice.stateAffiliated && p.voice.country ? { country: p.voice.country } : {}) };
+      const r = rows.get(name) || { name, items: [], ...(p.voice.stateAffiliated && p.voice.country ? { country: p.voice.country } : {}), ...(p.voice.lean ? { lean: p.voice.lean } : {}) };
       r.items.push(roleOf(p, s.conflict).claim ? 'claimed' : s.status);
       rows.set(name, r);
     }
@@ -858,9 +880,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=0517adb00b').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=0517adb00b').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=0517adb00b').Voice[]} o.voices
+ * @param {import('./bsky.js?v=812e3a0fe7').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=812e3a0fe7').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=812e3a0fe7').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null }) {

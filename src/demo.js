@@ -5,7 +5,7 @@
 // The data goes through the real pipeline (classify, rank, storylines), so
 // the demo also shows what the code does with it.
 
-import { makeVoice } from './voices.js?v=0517adb00b';
+import { makeVoice } from './voices.js?v=812e3a0fe7';
 
 const MIN = 60_000;
 
@@ -23,6 +23,13 @@ export const DEMO_VOICES = [
   { handle: 'left-mag.example.com', name: 'Left-leaning magazine', tier: 1, affiliation: 'Left Mag', region: 'US', lean: 'left', topics: ['us-politics'] },
   { handle: 'right-paper.example.com', name: 'Right-leaning paper', tier: 1, affiliation: 'Right Paper', region: 'US', lean: 'right', topics: ['us-politics'] },
   { handle: 'court-reporter.example.com', name: 'Courts reporter', tier: 2, affiliation: 'Legal newsletter', region: 'US', lean: 'centre-left', topics: ['courts'] },
+  // Three more right of centre, so one story shows the "mostly right-leaning outlets" flag (15 Dec 2026).
+  { handle: 'right-tv.example.com', name: 'Right-leaning TV', tier: 1, affiliation: 'Right TV', region: 'US', lean: 'right', topics: ['us-politics'] },
+  { handle: 'right-site.example.com', name: 'Right-leaning site', tier: 1, affiliation: 'Right Site', region: 'US', lean: 'right', topics: ['us-politics'] },
+  { handle: 'left-site.example.com', name: 'Left-leaning site', tier: 1, affiliation: 'Left Site', region: 'US', lean: 'centre-left', topics: ['us-politics'] },
+  { handle: 'left-paper.example.com', name: 'Left-leaning paper', tier: 1, affiliation: 'Left Paper', region: 'US', lean: 'left', topics: ['us-politics'] },
+  { handle: 'left-tv.example.com', name: 'Left-leaning TV', tier: 1, affiliation: 'Left TV', region: 'US', lean: 'centre-left', topics: ['us-politics'] },
+  { handle: 'cr-paper.example.com', name: 'Centre-right paper', tier: 1, affiliation: 'CR Paper', region: 'US', lean: 'centre-right', topics: ['us-politics'] },
   // Canadian politics: national papers left and right of centre, and a pollster.
   { handle: 'ca-paper.example.com', name: 'Canadian national paper', tier: 1, affiliation: 'CA Paper', region: 'Canada', lean: 'centre', topics: ['ca-politics'] },
   { handle: 'ca-left.example.com', name: 'Left-leaning Canadian outlet', tier: 1, affiliation: 'CA Left', region: 'Canada', lean: 'centre-left', topics: ['ca-politics'] },
@@ -55,6 +62,8 @@ function demoFeeds(now) {
   const tanker = 'https://wire-a.example.com/world/hormuz-tanker';
   const shutdown = 'https://us-wire.example.com/politics/stopgap-vote';
   const billC12 = 'https://ca-paper.example.com/politics/bill-c12-senate';
+  const hiring = 'https://right-paper.example.com/politics/hiring-order';
+  const detention = 'https://left-paper.example.com/politics/ice-detention-deaths';
   return {
     'us-wire.example.com': [
       pv('us-wire.example.com', 'u1', 95, 'Senate passes stopgap spending bill, sending it to the House two days before a government shutdown deadline.', { ...o, likes: 1300, reposts: 420, link: shutdown }),
@@ -63,14 +72,35 @@ function demoFeeds(now) {
       pv('us-wire.example.com', 'u4', 150, 'Justice Department sues Texas over its new congressional map, the latest redistricting fight before the midterms.', { ...o, likes: 520, reposts: 140 }),
     ],
     'left-mag.example.com': [
-      pv('left-mag.example.com', 'l1', 80, 'House Democrats say they will not back the stopgap spending bill without health care money; shutdown deadline is Friday.', { ...o, likes: 800, reposts: 210 }),
+      pv('left-mag.example.com', 'l1', 80, 'GOP shutdown looms: House Democrats will not back the stopgap spending bill without health care money.', { ...o, likes: 800, reposts: 210, link: shutdown }),
+      pv('left-mag.example.com', 'l4', 360, 'ICE detention deaths report: Democrats demand answers on immigration detention.', { ...o, likes: 260, reposts: 70, link: detention }),
       pv('left-mag.example.com', 'l3', 120, 'Texas Democrats say the Justice Department redistricting lawsuit came too late to stop the new map.', { ...o, likes: 300, reposts: 70 }),
       pv('left-mag.example.com', 'l2', 330, 'New poll: three Democrats lead early 2028 presidential primary field, none above 20%.', { ...o, likes: 500, reposts: 120 }),
     ],
     'right-paper.example.com': [
-      pv('right-paper.example.com', 'r1', 70, 'Speaker Johnson says the House will vote on the Senate stopgap spending bill Thursday to avoid a shutdown.', { ...o, likes: 700, reposts: 180, link: shutdown }),
+      pv('right-paper.example.com', 'r1', 70, 'Speaker Johnson says the House will vote Thursday on a clean stopgap spending bill to avoid a Schumer shutdown.', { ...o, likes: 700, reposts: 180, link: shutdown }),
       pv('right-paper.example.com', 'r3', 180, 'Senate confirms the president\'s nominee for Fed chair after a tense confirmation hearing.', { ...o, likes: 450, reposts: 95 }),
-      pv('right-paper.example.com', 'r2', 400, 'White House signs executive order on federal hiring, the third this week.', { ...o, likes: 350, reposts: 60 }),
+      pv('right-paper.example.com', 'r2', 400, 'White House signs executive order on federal hiring, the third this week.', { ...o, likes: 350, reposts: 60, link: hiring }),
+    ],
+    'right-tv.example.com': [
+      pv('right-tv.example.com', 't1', 380, 'White House executive order freezes federal hiring outside defence and border jobs.', { ...o, likes: 600, reposts: 140, link: hiring }),
+      pv('right-tv.example.com', 't2', 65, 'Schumer shutdown could be averted as the House votes Thursday on a clean stopgap spending bill.', { ...o, likes: 400, reposts: 90, link: shutdown }),
+    ],
+    'right-site.example.com': [
+      pv('right-site.example.com', 's1', 350, 'White House executive order on federal hiring tells departments to cut open positions by a fifth.', { ...o, likes: 300, reposts: 80, link: hiring }),
+    ],
+    'left-paper.example.com': [
+      pv('left-paper.example.com', 'w1', 420, 'Inspector general report finds ICE detention deaths rose sharply this year as immigration arrests climbed.', { ...o, likes: 500, reposts: 140, link: detention }),
+    ],
+    'left-tv.example.com': [
+      pv('left-tv.example.com', 'x1', 400, 'ICE detention deaths: watchdog report faults medical care in immigration detention centers.', { ...o, likes: 350, reposts: 90, link: detention }),
+    ],
+    'left-site.example.com': [
+      pv('left-site.example.com', 'v2', 380, 'Families of immigration detainees call for hearings after the ICE detention deaths report.', { ...o, likes: 200, reposts: 50, link: detention }),
+      pv('left-site.example.com', 'v1', 55, 'Health care money left out as the stopgap spending bill heads to the House; GOP shutdown threat grows.', { ...o, likes: 300, reposts: 60, link: shutdown }),
+    ],
+    'cr-paper.example.com': [
+      pv('cr-paper.example.com', 'p1', 320, 'White House signs executive order on federal hiring; unions say they will challenge it.', { ...o, likes: 250, reposts: 50, link: hiring }),
     ],
     'ca-paper.example.com': [
       pv('ca-paper.example.com', 'k1', 60, 'Senate passes Bill C-12 at third reading with two amendments, sending it back to the House of Commons.', { ...o, likes: 600, reposts: 150, link: billC12 }),
