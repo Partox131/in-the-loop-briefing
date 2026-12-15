@@ -2155,6 +2155,91 @@
         "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=privycouncil&sort=publishedDate&orderBy=desc&publishedDate%3E=2021-07-23&pick=50&format=atom&atomtitle=Privy%20Council%20Office"
       ],
       "note": "Added 7 Dec 2026 from the weekly source discovery (the editor picked it). Official federal news (canada.ca/en/news/web-feeds): National Defence, Global Affairs Canada and the Privy Council Office. Official, like the White House and Pentagon feeds; lean centre as for Elections Canada."
+    },
+    {
+      "domain": "euromaidanpress.com",
+      "name": "Euromaidan Press",
+      "affiliation": "Euromaidan Press",
+      "region": "Ukraine",
+      "topics": [
+        "eastern-europe"
+      ],
+      "feeds": [
+        "https://euromaidanpress.com/feed/"
+      ],
+      "note": "Added 15 Dec 2026 from the weekly source discovery (the editor picked it). Independent Ukrainian outlet in English; we followed its Bluesky account but not its articles."
+    },
+    {
+      "domain": "armyinform.com.ua",
+      "name": "ArmyInform",
+      "affiliation": "Ukrainian Ministry of Defence",
+      "region": "Ukraine",
+      "tier": 4,
+      "stateAffiliated": true,
+      "country": "UA",
+      "topics": [
+        "eastern-europe"
+      ],
+      "feeds": [
+        "https://armyinform.com.ua/sitemap-news-eng-xml/"
+      ],
+      "note": "Added 15 Dec 2026 from the weekly source discovery (the editor picked it). The Ukrainian Defence Ministry's own news agency, English edition, read from its news sitemap. Official: its claims show as Ukraine's, never confirming."
+    },
+    {
+      "domain": "nknews.org",
+      "name": "NK News",
+      "affiliation": "NK News",
+      "region": "South Korea (North Korea coverage)",
+      "topics": [
+        "east-asia"
+      ],
+      "feeds": [
+        "https://www.nknews.org/feed/"
+      ],
+      "note": "Added 15 Dec 2026 from the weekly source discovery (the editor picked it). Specialist North Korea newsroom (Seoul); some stories paywalled, headlines and links free."
+    },
+    {
+      "domain": "mainichi.jp",
+      "name": "Mainichi",
+      "affiliation": "Mainichi Shimbun",
+      "region": "Japan",
+      "topics": [
+        "east-asia"
+      ],
+      "feeds": [
+        "https://mainichi.jp/rss/etc/english_latest.rss"
+      ],
+      "note": "Added 15 Dec 2026 from the weekly source discovery (the editor picked it). English edition of the Mainichi Shimbun; Japanese politics beyond Japan Times."
+    },
+    {
+      "domain": "news.ontario.ca",
+      "name": "Government of Ontario",
+      "affiliation": "Government of Ontario",
+      "region": "Canada",
+      "tier": 4,
+      "lean": "centre",
+      "topics": [
+        "ca-politics"
+      ],
+      "feeds": [
+        "https://news.ontario.ca/newsroom/en/rss/allnews.rss"
+      ],
+      "note": "Added 15 Dec 2026 from the weekly source discovery (the editor picked it). Official provincial newsroom. Lean centre as an official source, but it speaks for the governing party of the day."
+    },
+    {
+      "domain": "news.gov.bc.ca",
+      "name": "Government of British Columbia",
+      "affiliation": "Government of British Columbia",
+      "region": "Canada",
+      "tier": 4,
+      "lean": "centre",
+      "topics": [
+        "ca-politics"
+      ],
+      "feeds": [
+        "https://news.gov.bc.ca/feed"
+      ],
+      "note": "Added 15 Dec 2026 from the weekly source discovery (the editor picked it). Official provincial newsroom. Lean centre as an official source, but it speaks for the governing party of the day."
     }
   ],
   "telegram": {
@@ -2582,6 +2667,19 @@
         ],
         "verified": false,
         "note": "Added 7 Dec 2026 from the weekly source discovery (the editor picked it). Independent Ukrainian news agency, English channel; fast strike and casualty reports. Telegram text never feeds AI."
+      },
+      {
+        "channel": "almayadeenenglish",
+        "name": "Al Mayadeen English",
+        "affiliation": "Al Mayadeen",
+        "region": "Lebanon",
+        "tier": 1,
+        "language": "English",
+        "topics": [
+          "middle-east"
+        ],
+        "verified": false,
+        "note": "Added 15 Dec 2026 from the weekly source discovery (the editor picked it). Lebanon-based TV channel close to Hezbollah and Iran: partisan, never confirms. Telegram text never feeds AI."
       }
     ]
   }
