@@ -15,7 +15,7 @@
 // Every function takes `deps` ({ fetch, sleep }) so tests can stand in for the
 // networks. No dependencies.
 
-import { tagLinks } from './utm.js?v=557c15254f';
+import { tagLinks } from './utm.js?v=f1ff9faede';
 
 export const LIMITS = { bluesky: 300, threads: 500, x: 280, instagram: 2200, igstory: 0, tiktok: 2200, youtubeTitle: 100, youtube: 5000 };
 export const CHANNELS = ['bluesky', 'threads', 'x', 'instagram', 'igstory', 'tiktok', 'youtube'];
@@ -73,6 +73,8 @@ export function itemsOf(post) {
     else if (name === 'youtube description') out.youtube = { ...(out.youtube || {}), text: p.text };
   }
   if (!post.video) { delete out.tiktok; delete out.instagram; delete out.youtube; }
+  // The weekly recap is a 4-minute 16:9 video: a regular YouTube video, not a Short (16 Dec 2026).
+  if (out.youtube && post.youtubeType === 'video') out.youtube.long = true;
   return out;
 }
 
@@ -420,8 +422,11 @@ export function bufferInput(channel, channelId, item, { videoUrl, imageUrl } = {
   if (channel === 'tiktok') { input.assets = [{ video: { url: videoUrl } }]; input.metadata = { tiktok: { isAiGenerated: true } }; }
   if (channel === 'youtube') {
     input.assets = [{ video: { url: videoUrl } }];
-    // 25 = News & Politics. Public Short, not for kids.
-    input.metadata = { youtube: { title: shortsTitle(item.title), categoryId: '25', privacy: 'public', type: 'short', madeForKids: false, notifySubscribers: true } };
+    // 25 = News & Politics. Public, not for kids. A Short, unless the draft asks for a regular video
+    // (the weekly recap, 16 Dec 2026; Buffer's help pages say Shorts only, its API lists regularVideo).
+    input.metadata = item.long
+      ? { youtube: { title: item.title, categoryId: '25', privacy: 'public', type: 'regularVideo', madeForKids: false, notifySubscribers: true, isAiGenerated: true } }
+      : { youtube: { title: shortsTitle(item.title), categoryId: '25', privacy: 'public', type: 'short', madeForKids: false, notifySubscribers: true } };
   }
   return input;
 }
