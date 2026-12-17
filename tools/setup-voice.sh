@@ -10,7 +10,9 @@ case "$engine" in
   kokoro)
     case "$name" in af_heart|af_bella|af_nicole|am_michael|am_fenrir|am_puck|bf_emma|bf_isabella|bm_george|bm_fable) ;; *) echo "Unknown Kokoro voice $name" >&2; exit 1 ;; esac
     if ! python3 -c 'import kokoro' 2>/dev/null; then
-      pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+      # Pinned (17 Dec 2026): newer PyTorch drops torch.jit.script, which Kokoro's English
+      # phonemizer (spaCy curated transformers) needs at import, so every Kokoro video failed.
+      pip install --quiet torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
       pip install --quiet kokoro==0.9.4 soundfile
     fi
     printf 'TTS=kokoro\nVOICE=%s\n' "$name" > "$dir/voice.env" ;;
