@@ -78,8 +78,13 @@ async function main() {
     // the voice: one file per part
     const vo = path.join(work, 'vo');
     fs.mkdirSync(vo, { recursive: true });
-    const tts = process.env.TTS_SCRIPT || path.join(__dirname, 'tts-kokoro.py');
-    execFileSync(process.env.PYTHON || 'python3', [tts, process.env.VOICE || 'af_heart', vo, process.env.SPEED || '1.08'], { input: JSON.stringify(spec.segs.map((s) => s.say)), stdio: ['pipe', 'ignore', 'inherit'] });
+    // Piper (the back-up voice, `voice: piper:ryan`) goes through voiceover.cjs; before 17 Dec 2026 it was
+    // handed to the Kokoro script, failed, and the video fell back to the old look.
+    if (process.env.TTS === 'piper' && !process.env.TTS_SCRIPT) require('./voiceover.cjs').synth(spec.segs.map((s) => s.say), vo);
+    else {
+      const tts = process.env.TTS_SCRIPT || path.join(__dirname, 'tts-kokoro.py');
+      execFileSync(process.env.PYTHON || 'python3', [tts, process.env.VOICE || 'af_heart', vo, process.env.SPEED || '1.08'], { input: JSON.stringify(spec.segs.map((s) => s.say)), stdio: ['pipe', 'ignore', 'inherit'] });
+    }
     const lens = spec.segs.map((_, i) => seconds(path.join(vo, `l${i}.wav`)));
     const segs = timing(spec.segs, lens).map((s) => (s.show ? { ...s, words: captionWords(s.show) } : s));
     const total = segs.at(-1).start + segs.at(-1).dur;
