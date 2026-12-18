@@ -52,6 +52,7 @@ jobs:
           python3 tools/make-music.py "$RUNNER_TEMP/music" tension
           mkdir -p out
           SPEED=1.08 node tools/story-video.cjs "$RUNNER_TEMP/spec.json" . "out/story-${{ steps.spec.outputs.id }}.mp4" "$RUNNER_TEMP/sfx" "$RUNNER_TEMP/music/tension.wav"
+          node tools/speed-video.cjs "out/story-${{ steps.spec.outputs.id }}.mp4"  # all social videos 20% faster (18 Dec 2026)
       - uses: actions/upload-artifact@v4
         with:
           name: story-${{ steps.spec.outputs.id }}
