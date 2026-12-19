@@ -59,6 +59,18 @@ async function storiesFrom(browser, url) {
   return out;
 }
 
+/** The server's events.json (travel advice), or null: a video never waits or fails on it. */
+async function eventsDoc() {
+  try {
+    if (process.env.EVENTS_FILE) return JSON.parse(fs.readFileSync(process.env.EVENTS_FILE, 'utf8'));
+    const r = await fetch(process.env.EVENTS_URL || 'https://api.inthelooplive.com/events.json', { signal: AbortSignal.timeout(15000) });
+    return r.ok ? await r.json() : null;
+  } catch (e) {
+    console.log(`events.json not read (${e.message}): no travel warnings`);
+    return null;
+  }
+}
+
 async function main() {
   const [url, out, site, sfx, music] = process.argv.slice(2);
   if (!url || !out || !site) throw new Error('usage: news-video.cjs <clip url> out.mp4 <site dir> [sfx dir] [music.wav]');
@@ -76,7 +88,9 @@ async function main() {
     const q = new URL(url).searchParams;
     const n = Math.min(8, Math.max(1, Number(q.get('n')) || 3));
     const slot = q.get('slot') === 'evening' ? 'evening' : 'morning';
-    const spec = newsVideoSpec(stories, { n, slot });
+    // travel warnings for "what this means for you" (19 Dec 2026); EVENTS_FILE=<file.json> offline, none if the server can't be reached
+    const events = await eventsDoc();
+    const spec = newsVideoSpec(stories, { n, slot, events });
     if (!spec) throw new Error(`No story fits the new look (of ${stories.length}).`);
     // credited Commons photos of the people the stories name (19 Dec 2026); NO_PHOTOS=1 leaves them out
     if (!process.env.NO_PHOTOS) {

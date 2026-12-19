@@ -15,9 +15,10 @@
 // task's plain-words rewrite of a non-Telegram headline); a story whose headline
 // comes from Telegram is left out; a story that isn't confirmed says so.
 
-import { sayable, plainHead, clock } from './story-video.js?v=27ae3e7303';
-import { independenceOf } from './credibility.js?v=27ae3e7303';
-import { personOf } from './video-photos.js?v=27ae3e7303';
+import { sayable, plainHead, clock } from './story-video.js?v=8966260aef';
+import { independenceOf } from './credibility.js?v=8966260aef';
+import { personOf } from './video-photos.js?v=8966260aef';
+import { adviceFor } from './travel-advice.js?v=8966260aef';
 
 /** Map country names (public/maps.json, Natural Earth) -> flag file (public/flags/<code>.svg). */
 export const MAP_FLAG = {
@@ -261,8 +262,10 @@ export function videoCaption(spec, { now = new Date(), limit = 2200, skip = [] }
   const tags = ['#geopolitics', '#news', ...[...new Set(told.flatMap((x) => x.countries || []))].slice(0, 3).map((c) => `#${c.toLowerCase().replace(/[^a-z]/g, '')}`)];
   const photos = [...new Set(told.map((x) => x.photo?.credit).filter(Boolean))];
   const lines = told.map((x) => `${flagEmoji(MAP_FLAG[x.countries?.[0]]) || '📍'} ${x.say}`);
+  // what this means for you (19 Dec 2026): each country's US and UK travel warning, once
+  const advice = [...new Set(told.map((x) => x.advice?.line).filter(Boolean))].slice(0, 3);
   const make = (ls) => [
-    `${spec.segs[0].say} 👇`, '', ...ls, '',
+    `${spec.segs[0].say} 👇`, '', ...ls, '', ...(advice.length ? ['✈️ What this means for you', ...advice, ''] : []),
     'Follow In the Loop. No opinions, just what the outlets report. Live map: link in bio.',
     `Sources: ${outlets.join(' · ')} · ${day(now)}`,
     `AI voice, real reports. Map: Natural Earth.${photos.length ? ` Photos (Wikimedia Commons): ${photos.join(' · ')}. File photos, not the events reported.` : ''}`, '', tags.join(' '),
@@ -272,15 +275,24 @@ export function videoCaption(spec, { now = new Date(), limit = 2200, skip = [] }
   return make(ls);
 }
 
+/** A story's travel warning ("what this means for you", src/travel-advice.js), unless the video already showed that country's. */
+function adviceOnce(countries, events, warned, now) {
+  const a = adviceFor(countries, events, { now });
+  if (!a || warned.has(a.country)) return null;
+  warned.add(a.country);
+  return { country: a.country, chip: a.chip, line: a.line };
+}
+
 /**
  * The video's script from the clip's stories (window.itlClipStories): the opening, up to
  * `n` stories and the closing line. Leaves out Telegram-led stories and any without a
  * place on a region map. Returns null when no story is left.
  */
-export function newsVideoSpec(stories, { n = 3, now = new Date(), segWord = 'in geopolitics', slot = 'morning' } = {}) {
+export function newsVideoSpec(stories, { n = 3, now = new Date(), segWord = 'in geopolitics', slot = 'morning', events = null } = {}) {
   const picked = (stories || []).filter((s) => s && s.headline && !fromTelegram(s) && s.lonlat && Number.isFinite(s.lonlat.lon) && Number.isFinite(s.lonlat.lat) && REGIONS.has(s.region)).slice(0, n);
   if (!picked.length) return null;
   const segs = [{ kind: 'hook', say: `${HOOKS[slot] || HOOKS.morning} ${segWord}.`, slot: HOOKS[slot] ? slot : 'morning', day: shortDay(now) }];
+  const warned = new Set(); // a country's travel warning shows once a video
   for (const s of picked) {
     const head = sayable(s.headline, 200).replace(/…$/, '');
     const plain = s.plain ? String(s.plain).replace(/\s+/g, ' ').trim() : capNames(sayable(plainHead(s.headline), 130).replace(/…$/, ''));
@@ -305,6 +317,7 @@ export function newsVideoSpec(stories, { n = 3, now = new Date(), segWord = 'in 
       lonlat: s.lonlat,
       place: s.place || '',
       countries: countriesIn(`${s.headline} ${words} ${s.place || ''}`).filter((c) => MAP_FLAG[c]),
+      advice: adviceOnce(countriesIn(`${s.headline} ${words} ${s.place || ''}`), events, warned, +now),
       card: { by: s.by || 'Top headline', date: day(s.at || s.firstSeen || now), text: head, marks: highlightOf(head, s.place) },
       evidence: { ...evidenceOf(s), first: s.firstSeen ? `first ${clock(s.firstSeen)} ET` : '', chips: [...(s.sources || []).slice(0, 4), ...(n2 > 4 ? [`+${n2 - 4} more`] : [])] },
     });
