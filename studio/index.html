@@ -408,6 +408,13 @@
     const items = (c.items || []).map((x) => `<div class="row"><span class="chip ${x.why.startsWith('Picked') ? 'sent' : 'off'}">${x.seg === 'ca' ? 'Canada' : 'US'}</span><span class="hl">${esc(x.headline)}</span><span class="muted">${esc(x.why)}</span></div>`).join('');
     return `<div class="waiting"><h3>Lean videos: last check at ${esc(when)}</h3>${c.blocked ? `<p class="muted" style="margin:0">${esc(c.blocked)}</p>` : ''}${items}</div>`;
   }
+  // The video checker's report (src/video-check.js, 19 Dec 2026): an error keeps the video waiting for Post now.
+  function checkHtml(a) {
+    const c = a.item.check;
+    if (!c || !['held', 'capped', 'sent', 'failed'].includes(a.status) || (!c.errors && !c.warnings)) return '';
+    const list = (c.top || []).map((x) => `<li><strong>${x.level === 'error' ? 'Error' : 'Warning'}</strong> at ${esc(x.from)} s: ${esc(x.msg)}</li>`).join('');
+    return `<section class="notes"><strong>Video check: ${esc(c.line)}</strong>${c.errors && a.status === 'held' ? '<div>It waits for you: press Post now if it looks fine.</div>' : ''}${list ? `<ul>${list}</ul>` : ''}</section>`;
+  }
   const STATUS = { making: ['held', 'Making the video'], held: ['held', 'Waiting'], sending: ['sending', 'Posting…'], sent: ['sent', 'Posted'], cancelled: ['off', 'Cancelled'], dropped: ['off', 'Dropped'], capped: ['off', 'Over the daily limit'], failed: ['failed', 'Failed'] };
   const ago = (t) => { const m = Math.round((Date.now() - Date.parse(t)) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.floor(m / 60)} h ${m % 60} min ago`; };
   function alertsHtml() {
@@ -418,10 +425,11 @@
       const left = Math.max(0, Math.ceil((Date.parse(a.dueAt) - Date.now()) / 60000));
       const chans = Object.entries(a.sends).map(([c, x]) => `${NAMES[c]} ${chip(x, true)}`).join(' ');
       return `<div class="al" data-alert="${esc(a.id)}">
-        <div class="row"><span class="chip ${cls}">${word}${a.status === 'held' ? ` · posts in ${left} min` : ''}</span><span class="when">${a.kind === 'video' ? 'Morning video · Instagram, TikTok and YouTube' : a.kind === 'brief' ? 'Morning brief · Bluesky, Threads and X' : a.kind === 'story' ? `Story video · ${esc(a.item.areaLabel || '')}` : a.kind === 'lean' ? `Lean video · ${esc(a.item.areaLabel || '')}` : a.kind === 'evening' ? 'Evening video · Instagram, TikTok and YouTube' : `${a.kind === 'hot' ? 'Hot' : 'Breaking'} · ${esc(a.item.areaLabel || '')}`} · ${ago(a.createdAt)}${a.item.score ? ` · <span class="score" title="${esc(a.item.score.why)}">score ${esc(a.item.score.score)}</span>` : ''}</span></div>
+        <div class="row"><span class="chip ${cls}">${word}${a.status === 'held' ? (a.item.check?.errors ? ' · until you post it' : ` · posts in ${left} min`) : ''}</span><span class="when">${a.kind === 'video' ? 'Morning video · Instagram, TikTok and YouTube' : a.kind === 'brief' ? 'Morning brief · Bluesky, Threads and X' : a.kind === 'story' ? `Story video · ${esc(a.item.areaLabel || '')}` : a.kind === 'lean' ? `Lean video · ${esc(a.item.areaLabel || '')}` : a.kind === 'evening' ? 'Evening video · Instagram, TikTok and YouTube' : `${a.kind === 'hot' ? 'Hot' : 'Breaking'} · ${esc(a.item.areaLabel || '')}`} · ${ago(a.createdAt)}${a.item.score ? ` · <span class="score" title="${esc(a.item.score.why)}">score ${esc(a.item.score.score)}</span>` : ''}</span></div>
         <div class="hl">${esc(a.item.headline)}</div>
         ${['story', 'lean', 'evening'].includes(a.kind) && a.status === 'held' && a.item.video ? `<div class="video"><a class="dl" href="${esc(a.item.video)}" target="_blank" rel="noopener">Watch the video</a></div>` : ''}
         ${a.item.score && a.status === 'held' ? `<div class="muted">Score ${esc(a.item.score.why)}</div>` : ''}
+        ${checkHtml(a)}
         ${a.preview && (a.status === 'held' || a.status === 'capped') ? `<pre>${esc(a.preview.bluesky.text)}</pre>` : ''}
         ${chans ? `<div class="row">${chans}</div>` : ''}
         ${a.note && !['held', 'capped'].includes(a.status) ? `<div class="muted">${esc(a.note)}</div>` : ''}
