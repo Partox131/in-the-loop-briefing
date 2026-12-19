@@ -43,7 +43,12 @@ export function freeLicence(short) {
 
 /** The author from Commons' Artist field (HTML): plain text, short. */
 export function cleanArtist(html) {
-  const t = String(html || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
+  let t = String(html || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
+  // the video's font draws Latin, Cyrillic and Greek; for another script use the author's own Latin spelling in brackets
+  if (/[^\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\p{P}\p{N}\p{Z}\p{S}]/u.test(t)) {
+    const latin = t.match(/\(([\p{Script=Latin}][^()]*)\)/u);
+    t = latin ? latin[1].replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim() : 'Wikimedia Commons';
+  }
   return t.length > 48 ? `${t.slice(0, 46).replace(/\s+\S*$/, '')}…` : t;
 }
 

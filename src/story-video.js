@@ -19,11 +19,11 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=33f2dafc0e';
-import { storyKey, storyMapUrl } from './story-links.js?v=33f2dafc0e';
-import { tagUrl } from './utm.js?v=33f2dafc0e';
-import { wordsOf } from './similar.js?v=33f2dafc0e';
-import { rank, explain } from './post-score.js?v=33f2dafc0e';
+import { lengthFor, LIMITS } from './social-publish.js?v=f2c0b4ba2b';
+import { storyKey, storyMapUrl } from './story-links.js?v=f2c0b4ba2b';
+import { tagUrl } from './utm.js?v=f2c0b4ba2b';
+import { wordsOf } from './similar.js?v=f2c0b4ba2b';
+import { rank, explain } from './post-score.js?v=f2c0b4ba2b';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -87,6 +87,8 @@ export function sayable(text, n = 130) {
   if (t.length > n) {
     t = t.slice(0, n);
     t = t.slice(0, Math.max(t.lastIndexOf(' '), 20)).replace(/[\s,;:–—-]+$/, '');
+    // not on a word that needs the next one ("... ambassador to Britain, according to…", 19 Dec 2026)
+    for (let k = 0; k < 4 && /\s(?:according to|to|of|the|a|an|as|and|or|in|on|at|for|with|by|from|that|its|his|her|their|says|said)$/i.test(t); k++) t = t.replace(/\s+\S+(?: to)?$/i, '').replace(/[\s,;:–—-]+$/, '');
     t += '…';
   }
   return t.replace(/[.]+$/, '');
@@ -121,6 +123,8 @@ export function plainHead(text) {
   let t = String(text || '').replace(/\s+/g, ' ').trim()
     .replace(/^(?:live|exclusive|analysis|explainer|watch|video|opinion)\s*[:|—–-]\s*/i, '')
     .replace(/\s+\|\s+[^|]{2,60}$/, '')
+    .replace(/,?\s+according to [^,.;—–]{2,60}(?:\s+[–—]\s+[^–—]{2,40})?$/i, '') // "..., according to Ukrainska Pravda — Meduza"
+    .replace(/\s+[–—]\s+(?:[A-Z][\w'’.&-]*\s?){1,4}$/, '') // "... — Meduza": an outlet's name after a dash
     .replace(/\s+[–—-]\s+(?:Reuters|AP|AP News|BBC News|CBC News|CNN|Al Jazeera|The Guardian|NPR|Politico|Axios|Bloomberg|Times of Israel|Kyiv Independent)$/i, '');
   // "Araghchi: Lasting end to war requires diplomacy" -> "Araghchi says lasting end to war requires diplomacy"
   const said = t.match(/^((?:[A-Z][\w'’-]+ ){0,2}[A-Z][\w'’-]+):\s+(.+)$/);

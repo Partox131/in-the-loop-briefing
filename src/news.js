@@ -11,8 +11,8 @@
 //
 // Browser-safe: no Node imports. No AI: parsing and matching are rules.
 
-import { canonicalUrl } from './storylines.js?v=33f2dafc0e';
-import { makeVoice } from './voices.js?v=33f2dafc0e';
+import { canonicalUrl } from './storylines.js?v=f2c0b4ba2b';
+import { makeVoice } from './voices.js?v=f2c0b4ba2b';
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
 
