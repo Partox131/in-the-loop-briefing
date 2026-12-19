@@ -10,7 +10,7 @@
 // The layout helpers (wrapLines, fitHeadline, mapCrop) are plain functions,
 // tested in Node with a fake text measure.
 
-import { agoText, isJustIn } from './just-in.js?v=33f2dafc0e';
+import { agoText, isJustIn } from './just-in.js?v=f2c0b4ba2b';
 
 export const CARD = { width: 1080, height: 1920 };
 const PAD = 84;
