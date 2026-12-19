@@ -62,7 +62,7 @@ async function storiesFrom(browser, url) {
 async function main() {
   const [url, out, site, sfx, music] = process.argv.slice(2);
   if (!url || !out || !site) throw new Error('usage: news-video.cjs <clip url> out.mp4 <site dir> [sfx dir] [music.wav]');
-  const { newsVideoSpec, captionWords, MAP_FLAG } = await import(path.join(__dirname, '..', 'src', 'news-video.js'));
+  const { newsVideoSpec, videoCaptions, captionWords, MAP_FLAG } = await import(path.join(__dirname, '..', 'src', 'news-video.js'));
   const { chromium } = require('playwright');
   const browser = await chromium.launch();
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'news-video-'));
@@ -72,9 +72,20 @@ async function main() {
     // not STORIES, which clip.yml already uses for how many stories to tell)
     const { stories, candidates } = process.env.STORIES_FILE ? { stories: JSON.parse(fs.readFileSync(process.env.STORIES_FILE, 'utf8')), candidates: [] } : await storiesFrom(browser, url);
     fs.writeFileSync(out.replace(/\.mp4$/, '') + '.stories.json', JSON.stringify(candidates, null, 2) + '\n');
-    const n = Math.min(5, Math.max(1, Number(new URL(url).searchParams.get('n')) || 3));
-    const spec = newsVideoSpec(stories, { n });
+    // up to 8 stories (19 Dec 2026: more news per video, like Fort's 6 to 9); &slot=evening for the evening video
+    const q = new URL(url).searchParams;
+    const n = Math.min(8, Math.max(1, Number(q.get('n')) || 3));
+    const slot = q.get('slot') === 'evening' ? 'evening' : 'morning';
+    const spec = newsVideoSpec(stories, { n, slot });
     if (!spec) throw new Error(`No story fits the new look (of ${stories.length}).`);
+    // credited Commons photos of the people the stories name (19 Dec 2026); NO_PHOTOS=1 leaves them out
+    if (!process.env.NO_PHOTOS) {
+      const lib = await import(path.join(__dirname, '..', 'src', 'video-photos.js'));
+      const told = spec.segs.filter((s) => s.kind === 'story' && s.person);
+      const photos = await require('./video-photos.cjs').fetchPhotos(told.map((s) => s.person), path.join(path.resolve(site), 'video-photos'), 'video-photos', lib);
+      const used = new Set();
+      for (const s of told) if (photos[s.person] && !used.has(s.person)) { s.photo = photos[s.person]; used.add(s.person); } // one person once a video
+    }
     // the voice: one file per part
     const vo = path.join(work, 'vo');
     fs.mkdirSync(vo, { recursive: true });
@@ -90,7 +101,7 @@ async function main() {
     const total = segs.at(-1).start + segs.at(-1).dur;
     const day = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Toronto', day: 'numeric', month: 'short' }).format(new Date());
     const dayLong = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date()).replace(/^(\w+), /, '$1 · ');
-    const plan = { segs, total, flags: MAP_FLAG, day, dayLong, hookWord: 'in geopolitics' };
+    const plan = { segs, total, flags: MAP_FLAG, day, dayLong, hookWord: 'in geopolitics', slot, speed: (() => { try { return require('./speed-video.cjs').speedOf(); } catch { return 1; } })() };
     server = await serve(path.resolve(site), path.join(__dirname, 'news-look.html'));
     const ctx = await browser.newContext({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5 });
     const p = await ctx.newPage();
@@ -125,12 +136,24 @@ async function main() {
     fx.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0:duration=longest,atrim=0:${total.toFixed(2)},alimiter=limit=0.89,loudnorm=I=-14:TP=-1.5:LRA=11[a]`);
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...ins, '-filter_complex', fx.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], { stdio: 'inherit' });
     fs.writeFileSync(out.replace(/\.mp4$/, '') + '.script.txt', spec.segs.map((s) => s.say).join('\n') + '\n');
+    // the whole script and its sources, per video channel (19 Dec 2026; Studio posts the evening video with them)
+    fs.writeFileSync(out.replace(/\.mp4$/, '') + '.captions.json', JSON.stringify(videoCaptions(spec, { skip: telegramNames() }), null, 2) + '\n');
     console.log(`Wrote ${out}: ${total.toFixed(1)} s, ${spec.stories} stories, ${count} frames`);
   } finally {
     await browser.close();
     server?.close();
     fs.rmSync(work, { recursive: true, force: true });
   }
+}
+
+/** Our Telegram channels' names (data/news.sources.json): kept out of the caption's sources (Telegram's terms: no AI on its content). */
+function telegramNames() {
+  // data/ in this repo; the public repo keeps the file at its root (build/build-site.js)
+  for (const f of ['../data/news.sources.json', '../news.sources.json']) {
+    try { return (require(f).telegram?.channels || []).map((c) => c.name).filter(Boolean); } catch { /* try the next */ }
+  }
+  console.log('warning: no news.sources.json, so Telegram names are not kept out of the caption');
+  return [];
 }
 
 module.exports = { timing };
