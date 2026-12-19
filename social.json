@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T15:48:33.877Z",
+  "generatedAt": "2026-12-19T16:04:56.203Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 462,
-      "posts": 780,
-      "confirmed": 34,
+      "stories": 457,
+      "posts": 776,
+      "confirmed": 35,
       "disputed": 0,
-      "newStories": 142,
+      "newStories": 138,
       "busiestPlace": "War in Iran",
       "top": [
         {
@@ -175,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 297,
-      "posts": 472,
+      "stories": 288,
+      "posts": 460,
       "confirmed": 33,
       "disputed": 0,
-      "newStories": 74,
+      "newStories": 72,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -258,7 +258,7 @@
         {
           "headline": "Russia loses 1,718 more soldiers in war against Ukraine.",
           "url": "https://kyivindependent.com/general-staff-russia-has-lost-1-694-757-troops-in-ukraine-since-feb-24-2022/",
-          "page": "https://inthelooplive.com/story/gimj19on/",
+          "page": "https://inthelooplive.com/story/ud9vmo38/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -271,22 +271,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-19T04:52:00.000Z",
           "lastSeen": "2026-12-19T08:23:39.000Z"
-        },
-        {
-          "headline": "Russian forces launched another attack on Zaporizhzhia, hitting the Voznesenivskyi district, sparking a fire, damaging a multistory apartment building, and injuring at least two p…",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n4yz7y4ccc2n",
-          "page": "https://inthelooplive.com/story/ijt7wmzi/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "Ukrainska Pravda",
-            "Ukrinform"
-          ],
-          "outletCount": 3,
-          "place": "Front line",
-          "firstSeen": "2026-12-18T19:05:00.000Z",
-          "lastSeen": "2026-12-19T12:28:00.000Z"
         },
         {
           "headline": "Russian forces struck an arts and culture college in central Dnipro on Friday evening, Dec. 18, wounding a 17-year-old boy and a 48-year-old man, regional officials said.",
@@ -303,6 +287,22 @@
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-18T19:39:00.000Z",
           "lastSeen": "2026-12-19T13:59:00.000Z"
+        },
+        {
+          "headline": "Russian forces launched another attack on Zaporizhzhia, hitting the Voznesenivskyi district, sparking a fire, damaging a multistory apartment building, and injuring at least two p…",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4yz7y4ccc2n",
+          "page": "https://inthelooplive.com/story/ijt7wmzi/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Ukrainska Pravda",
+            "Ukrinform"
+          ],
+          "outletCount": 3,
+          "place": "Front line",
+          "firstSeen": "2026-12-18T19:05:00.000Z",
+          "lastSeen": "2026-12-19T12:28:00.000Z"
         },
         {
           "headline": "Three ships hit by drones off Romania’s Black Sea coast",
@@ -342,28 +342,13 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 49,
-      "posts": 63,
-      "confirmed": 4,
+      "stories": 51,
+      "posts": 66,
+      "confirmed": 7,
       "disputed": 0,
-      "newStories": 8,
+      "newStories": 12,
       "busiestPlace": "Taiwan",
       "top": [
-        {
-          "headline": "⚡️ 🇺🇸 🇹🇼 🇨🇳 — President Donald Trump: Chips are made in Taiwan.",
-          "url": "https://t.me/Alsaa_plus_EN/36162",
-          "page": "https://inthelooplive.com/story/qbjnifms/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Alsaa Live News",
-            "Clash Report"
-          ],
-          "outletCount": 2,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-18T21:36:23.000Z",
-          "lastSeen": "2026-12-19T07:12:54.000Z"
-        },
         {
           "headline": "WarMonitor He's not one of us..",
           "url": "https://t.me/OSINTLive/604021",
@@ -425,6 +410,36 @@
           "lastSeen": "2026-12-18T18:00:29.264Z"
         },
         {
+          "headline": "⚡️ 🇺🇸 🇹🇼 🇨🇳 — President Donald Trump: Chips are made in Taiwan.",
+          "url": "https://t.me/Alsaa_plus_EN/36162",
+          "page": "https://inthelooplive.com/story/qbjnifms/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Alsaa Live News",
+            "Clash Report"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-18T21:37:13.000Z",
+          "lastSeen": "2026-12-19T07:12:54.000Z"
+        },
+        {
+          "headline": "⚡️ 🇺🇸 🇨🇳 🇹🇼 — President Donald Trump: Chips are made in China..",
+          "url": "https://t.me/Alsaa_plus_EN/36161",
+          "page": "https://inthelooplive.com/story/m9c9zb7h/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Alsaa Live News",
+            "Clash Report"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-18T21:36:23.000Z",
+          "lastSeen": "2026-12-19T07:11:03.000Z"
+        },
+        {
           "headline": "OSINTdefender Standing next to South Korean President Lee Jae Myung, President Trump says his relationship is “very good” with both North Korean Leader Kim Jong-un and China’s Xi …",
           "url": "https://t.me/OSINTLive/604001",
           "page": "https://inthelooplive.com/story/15e2nf1x/",
@@ -441,32 +456,18 @@
         },
         {
           "headline": "Original post on pbs.idv.tw",
-          "url": "https://bsky.app/profile/focus-taiwan-en.pbs.idv.tw.ap.brid.gy/post/3n4ypzqg6eil2",
-          "page": "https://inthelooplive.com/story/qi4g7hkx/",
+          "url": "https://bsky.app/profile/taipei-times.pbs.idv.tw.ap.brid.gy/post/3n4zv3utaaum2",
+          "page": "https://inthelooplive.com/story/ap4x9dgz/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Central News Agency",
-            "Taipei Times"
+            "Taipei Times",
+            "Central News Agency"
           ],
           "outletCount": 2,
           "place": "Taiwan",
-          "firstSeen": "2026-12-18T16:03:40.000Z",
-          "lastSeen": "2026-12-19T05:00:02.000Z"
-        },
-        {
-          "headline": "Chips, cables and drones: How Taiwan can help Europe reduce its reliance on China – European Council on Foreign Relations",
-          "url": "https://bsky.app/profile/ecfr.eu/post/3n4zh5wr2bu2s",
-          "page": "https://inthelooplive.com/?alert=gbfzkwuy&topic=taiwan",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "ECFR"
-          ],
-          "outletCount": 1,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-18T16:22:49.831Z",
-          "lastSeen": "2026-12-19T11:54:01.078Z"
+          "firstSeen": "2026-12-19T10:15:02.000Z",
+          "lastSeen": "2026-12-19T16:03:21.000Z"
         }
       ],
       "breaking": [],
@@ -481,7 +482,7 @@
       "posts": 120,
       "confirmed": 8,
       "disputed": 0,
-      "newStories": 16,
+      "newStories": 15,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -620,9 +621,9 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 295,
-      "posts": 492,
-      "confirmed": 57,
+      "stories": 281,
+      "posts": 473,
+      "confirmed": 51,
       "disputed": 0,
       "newStories": 49,
       "busiestPlace": "Congress",
@@ -636,15 +637,34 @@
           "outlets": [
             "Euronews",
             "Middle East Monitor",
+            "The Hill",
             "Anadolu Agency",
             "Gulf News",
-            "Quds News Network",
-            "The Cradle"
+            "The New Arab"
           ],
-          "outletCount": 18,
+          "outletCount": 20,
           "place": "White House",
           "firstSeen": "2026-12-19T00:58:50.000Z",
-          "lastSeen": "2026-12-19T15:22:56.922Z"
+          "lastSeen": "2026-12-19T15:45:56.000Z"
+        },
+        {
+          "headline": "Congress passed the farm bill, delaying some financial burdens the \"big, beautiful bill\" placed on states.",
+          "url": "https://bsky.app/profile/cnn.com/post/3n4z26coxwy2p",
+          "page": "https://inthelooplive.com/story/a2v0odmu/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNN",
+            "The New Republic",
+            "Wall Street Journal",
+            "Reuters",
+            "Anadolu Agency",
+            "Guardian"
+          ],
+          "outletCount": 13,
+          "place": "Congress",
+          "firstSeen": "2026-12-18T16:07:48.000Z",
+          "lastSeen": "2026-12-19T08:01:34.827Z"
         },
         {
           "headline": "Cory Mills referred to DOJ over alleged suspicious cash payments",
@@ -655,34 +675,15 @@
           "outlets": [
             "Politico",
             "NBC News",
-            "Washington Post",
             "NPR",
+            "Washington Post",
             "Talking Points Memo",
             "Washington Examiner"
           ],
-          "outletCount": 10,
+          "outletCount": 9,
           "place": "Justice Department and FBI",
-          "firstSeen": "2026-12-18T16:01:00.000Z",
+          "firstSeen": "2026-12-18T16:07:10.000Z",
           "lastSeen": "2026-12-18T23:47:40.000Z"
-        },
-        {
-          "headline": "Senate passes farm bill that delays some SNAP cuts, sending measure to Trump",
-          "url": "https://bsky.app/profile/nbcnews.com/post/3n4xduufkrs2d",
-          "page": "https://inthelooplive.com/story/a2v0odmu/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "NBC News",
-            "CNN",
-            "Wall Street Journal",
-            "Reuters",
-            "Anadolu Agency",
-            "Guardian"
-          ],
-          "outletCount": 10,
-          "place": "Bills and votes",
-          "firstSeen": "2026-12-18T15:48:34.000Z",
-          "lastSeen": "2026-12-19T08:01:34.827Z"
         },
         {
           "headline": "Trump and Marco Rubio kickstart deportations for thousands of Somali refugees: ‘Cruel and indefensible’.",
@@ -787,11 +788,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 73,
-      "posts": 90,
+      "stories": 74,
+      "posts": 89,
       "confirmed": 7,
       "disputed": 0,
-      "newStories": 9,
+      "newStories": 12,
       "busiestPlace": "British Columbia",
       "top": [
         {
@@ -874,14 +875,14 @@
           "lastSeen": "2026-12-19T15:14:02.000Z"
         },
         {
-          "headline": "Why BC Needs to Reverse Its Destructive Student Loan Changes | The Tyee",
-          "url": "https://bsky.app/profile/thetyee.ca/post/3n4xfvcugrk2x",
+          "headline": "CP NewsAlert: B.C. lifts student loan freeze for 185 institutions",
+          "url": "https://www.winnipegfreepress.com/canada/2026/12/18/cp-newsalert-b-c-lifts-student-loan-freeze-for-185-institutions",
           "page": "https://inthelooplive.com/story/xab83cjh/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "The Tyee",
-            "Winnipeg Free Press"
+            "Winnipeg Free Press",
+            "The Tyee"
           ],
           "outletCount": 2,
           "place": "British Columbia",
@@ -904,19 +905,18 @@
           "lastSeen": "2026-12-19T15:08:16.000Z"
         },
         {
-          "headline": "Trump’s ‘very bad day’ offers glimmer of hope for Canada on trade",
-          "url": "https://www.winnipegfreepress.com/opinion/columnists/2026/12/18/trumps-very-bad-day-offers-glimmer-of-hope-for-canada-on-trade",
-          "page": "https://inthelooplive.com/?segment=ca&alert=ghvjhox3&topic=canada-us",
+          "headline": "New Abacus Nova Scotia poll: Some stability in vote intention but considerable change beneath the surface.",
+          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n4yecc7rhs2a",
+          "page": "https://inthelooplive.com/?segment=ca&alert=lbebc5hm&topic=ca-elections",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "Winnipeg Free Press",
-            "iPolitics"
+            "Abacus Data"
           ],
-          "outletCount": 2,
-          "place": "Canada and the US",
-          "firstSeen": "2026-12-18T15:50:48.000Z",
-          "lastSeen": "2026-12-18T19:13:23.000Z"
+          "outletCount": 1,
+          "place": "Elections and polls",
+          "firstSeen": "2026-12-18T21:00:16.192Z",
+          "lastSeen": "2026-12-19T01:30:05.943Z"
         }
       ],
       "breaking": [],
