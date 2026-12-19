@@ -155,7 +155,7 @@ itl-alerts[hidden]{display:none}
 <fieldset><legend>Alert me about</legend>${TOPICS.map(box).join('')}</fieldset>
 <fieldset><legend>Which news</legend>
 ${kind('breaking', 'Breaking', 'A new event, reported by at least 2 independent sources within 30 minutes')}
-${kind('hot', 'Hot', 'A story widely covered right now, by 4 or more independent sources')}
+${kind('hot', 'Hot', 'A story still developing: something new in the last 2 hours, widely covered')}
 </fieldset>
 <fieldset><legend>When</legend>
 <label><input type="checkbox" name="quiet"${s.quiet ? ' checked' : ''}><span>Quiet at night<small>Nothing between 11 PM and 7 AM; one morning alert for what happened overnight</small></span></label>
