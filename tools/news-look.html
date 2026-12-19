@@ -29,6 +29,11 @@
   .pill { display: inline-block; background: #D9912B; font: 800 11px Inter, system-ui, sans-serif; padding: 5px 8px; border-radius: 4px; margin-top: 8px; opacity: 0; text-shadow: none; }
   .label { position: absolute; font: 800 8.5px/1.2 ui-monospace, "DejaVu Sans Mono", monospace; letter-spacing: .08em; text-transform: uppercase; background: rgba(10,12,20,.85); border: 1px solid rgba(255,255,255,.25); padding: 4px 6px; white-space: nowrap; opacity: 0; display: flex; gap: 6px; align-items: center; }
   .label img { width: 16px; height: 12px; border-radius: 1px; }
+  /* a credited Commons photo of the person the story names (19 Dec 2026), marked as a file photo */
+  .photo { position: absolute; bottom: 176px; width: 112px; opacity: 0; }
+  .photo .pic { width: 112px; height: 136px; border-radius: 10px; border: 2px solid rgba(255,255,255,.9); background: #222 center 20% / cover no-repeat; box-shadow: 0 8px 22px rgba(0,0,0,.55); }
+  .photo .nm { font: 800 11px/1.2 Inter, system-ui, sans-serif; margin-top: 6px; text-shadow: 0 1px 6px #000; }
+  .photo .cr { font: 600 6.5px/1.35 ui-monospace, "DejaVu Sans Mono", monospace; letter-spacing: .04em; color: #c9cdd9; margin-top: 2px; text-shadow: 0 1px 4px #000; }
   #chrome { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
   #chrome .prog { position: absolute; top: 94px; left: 44px; right: 64px; display: flex; gap: 4px; }
   #chrome .prog div { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.25); overflow: hidden; }
@@ -74,7 +79,7 @@ const unproj = (v, x, y) => [x / sxOf(v) + v.west, v.north - y * kOf(v) / sxOf(v
 const toScreen = (box, [x, y]) => { const s = Math.max(432 / box[2], 768 / box[3]); return [(x - box[0]) * s + (432 - box[2] * s) / 2, (y - box[1]) * s + (768 - box[3] * s) / 2]; };
 let uid = 0;
 /** Degrees of longitude a story's map shows: wide enough to see the region around the place. */
-const SPAN = { 'eastern-europe': 28, 'middle-east': 16, 'east-asia': 24 };
+const SPAN = { 'eastern-europe': 28, 'middle-east': 16, 'east-asia': 24, 'latin-america': 30 };
 
 /** A region map around a place: real terrain (public/relief/, tools/make-relief.py; else a
  * satellite-style texture), the story's countries in their flags blended into the land. */
@@ -282,9 +287,12 @@ function storyLayer(s, i) {
       <div class="mono">${escH(c.each > 1 ? `${c.label} · each = ${c.each}` : c.label)}</div></div></div>` : ''}
     <div class="mono src"></div>${note ? `<div class="pill">${escH(note)}</div>` : ''}</div>`);
   lay.appendChild(head);
+  // the photo card, on the side away from the story's place
+  const ph = s.photo ? html(`<div class="photo" style="${P[0] < 216 ? 'right:72px' : 'left:44px'}"><div class="pic" style="background-image:url('${escH(s.photo.src)}')"></div><div class="nm">${escH(s.photo.name)}</div><div class="cr">${escH(`Photo: ${s.photo.credit.replace(/^[^:]*:\s*/, '')} · file photo`)}</div></div>`) : null;
+  if (ph) lay.appendChild(ph);
   if (c) for (let k = 0; k < nIcons; k++) TICKS.push(+(s.start + 1.1 + k * 0.6 / nIcons).toFixed(3));
   return {
-    lay, m, P, s, scene, head, tag, ring,
+    lay, m, P, s, scene, head, tag, ring, ph,
     tp: [...head.querySelectorAll('.tp .w')], hl: head.querySelector('.hl'), big: head.querySelector('.big'), num: head.querySelector('.num'),
     icons: [...head.querySelectorAll('.grid span')], src: head.querySelector('.src'), pill: head.querySelector('.pill'),
   };
@@ -309,17 +317,18 @@ window.build = async (plan) => {
     const lay = html('<div class="layer"></div>'); f.appendChild(lay);
     if (s.kind === 'hook') {
       const g = globeLayer(lay, marks, false);
-      const h = html(`<div class="hook"><div class="mono" style="font-size:10px">${escH(plan.dayLong || plan.day)}</div><div class="t">The last<br>24 hours</div><div><span class="s">in ${Math.max(15, Math.round(plan.total / 5) * 5)} seconds</span></div><div class="mono" style="margin-top:12px">${escH(plan.hookWord)} · AI voice · real reports</div></div>`);
+      const h = html(`<div class="hook"><div class="mono" style="font-size:10px">${escH(plan.dayLong || plan.day)}</div><div class="t">${plan.slot === 'morning' ? 'This<br>morning' : 'The last<br>24 hours'}</div><div><span class="s">in ${Math.max(15, Math.round(plan.total / (plan.speed || 1) / 5) * 5)} seconds</span></div><div class="mono" style="margin-top:12px">${escH(plan.hookWord)} · AI voice · real reports</div></div>`);
       lay.appendChild(h);
       return { lay, s, g, h, first: stories[0] };
     }
     const g = globeLayer(lay, [], true);
-    const e = html(`<div class="end"><div class="lg"><i></i>In the Loop</div><div class="card"><div class="av"><i></i></div><div class="nm">In the Loop<div>World news, every morning</div></div><div class="fb">Follow</div></div><div class="mono" style="margin-top:16px">Live map · link in bio</div></div>`);
+    const e = html(`<div class="end"><div class="lg"><i></i>In the Loop</div><div class="card"><div class="av"><i></i></div><div class="nm">In the Loop<div>World news, morning and evening</div></div><div class="fb">Follow</div></div><div class="mono" style="margin-top:16px">Live map · link in bio</div></div>`);
     lay.appendChild(e);
     return { lay, s, g, e, fb: e.querySelector('.fb'), last: stories.at(-1) };
   });
   chrome = html(`<div id="chrome"><div class="prog">${stories.map(() => '<div><b></b></div>').join('')}</div><div class="top"><div class="b"><i></i>In the Loop</div><div class="chip"><s></s><span></span></div></div></div>`);
   f.appendChild(chrome);
+  for (const s of segs) if (s.photo) { const im = new Image(); im.src = s.photo.src; await new Promise((ok) => { im.onload = im.onerror = ok; }); }
   await Promise.all([...document.images].map((im) => im.complete ? 0 : new Promise((ok) => { im.onload = im.onerror = ok; })));
   await document.fonts.ready;
   await new Promise((ok) => setTimeout(ok, 400)); // the flags inside the maps' <image>
@@ -350,6 +359,7 @@ window.render = (t) => {
       const m = l.m, zin = 1.18 - 0.18 * ease((u + 0.25) / 0.7), push = 1 + 0.04 * clamp(u / s.dur);
       m.svg.style.transform = `scale(${(zin * push).toFixed(4)})`; m.flagG.style.opacity = rng(0.1, 0.6, u);
       const ph = (u * 1.1) % 1; l.ring.setAttribute('r', (m.W / 50 + m.W / 22 * ph).toFixed(2)); l.ring.setAttribute('stroke-opacity', (1 - ph).toFixed(2));
+      if (l.ph) { const e = rng(0.7, 1.1, u); l.ph.style.opacity = e; l.ph.style.transform = `translateY(${((1 - e) * 16).toFixed(1)}px) rotate(${(-2 * (1 - e)).toFixed(2)}deg)`; }
       if (l.tag) { const e = rng(1.6, 2, u); l.tag.style.opacity = e; l.tag.style.transform = `translateY(${(1 - e) * 8}px)`; }
       if (l.scene) l.scene.innerHTML = DEFS + SCENES[s.scene](l.P, u, t);
       l.tp.forEach((w, k) => { const e = rng(0.05 + k * 0.09, 0.2 + k * 0.09, vv); w.style.opacity = e; w.style.transform = `translateY(${(1 - e) * 6}px)`; });

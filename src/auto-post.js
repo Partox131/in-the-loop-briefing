@@ -15,11 +15,11 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=f1ff9faede';
-import { tagUrl } from './utm.js?v=f1ff9faede';
-import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=f1ff9faede';
-import { cleanLeanSettings, LEAN_DEFAULTS } from './lean-video.js?v=f1ff9faede';
-import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=f1ff9faede';
+import { lengthFor, LIMITS } from './social-publish.js?v=fd89e7d636';
+import { tagUrl } from './utm.js?v=fd89e7d636';
+import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=fd89e7d636';
+import { cleanLeanSettings, LEAN_DEFAULTS } from './lean-video.js?v=fd89e7d636';
+import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=fd89e7d636';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -51,6 +51,9 @@ export const DEFAULT_SETTINGS = {
   // The morning brief (the "Last 24 hours" text post in the drafts) goes to Bluesky, Threads and X
   // on its own at 8 AM Toronto, like the morning video (7 Dec 2026).
   brief: { bluesky: true, threads: true, x: true },
+  // The evening video ("The last 24 hours", up to 8 stories), made at 6 PM Toronto and posted to the
+  // video channels above after the same hold (19 Dec 2026, after the Fort Emergency review).
+  evening: { on: true },
   // Story videos made from the news and posted on their own (src/story-video.js; 5 Dec 2026).
   story: STORY_DEFAULTS,
   // US and Canadian lean videos, a pipeline of their own with their own cap (src/lean-video.js; 15 Dec 2026).
@@ -72,7 +75,7 @@ const bool = (v, d) => (typeof v === 'boolean' ? v : d);
 /** Settings from a file or a form, with every value in range and defaults filled in. */
 export function cleanSettings(o = {}) {
   const d = DEFAULT_SETTINGS;
-  const b = o.breaking || {}, h = o.hot || {}, c = o.channels || {}, v = o.video || {}, br = o.brief || {};
+  const b = o.breaking || {}, h = o.hot || {}, c = o.channels || {}, v = o.video || {}, br = o.brief || {}, ev = o.evening || {};
   return {
     autopost: bool(o.autopost, d.autopost),
     holdMinutes: int(o.holdMinutes, 0, 60, d.holdMinutes),
@@ -85,6 +88,7 @@ export function cleanSettings(o = {}) {
     channels: Object.fromEntries(ALERT_CHANNELS.map((ch) => [ch, ch === 'igstory' && !(o.v >= 2) ? true : bool(c[ch], d.channels[ch])])),
     video: Object.fromEntries(VIDEO_CHANNELS.map((ch) => [ch, bool(v[ch], d.video[ch])])),
     brief: Object.fromEntries(BRIEF_CHANNELS.map((ch) => [ch, bool(br[ch], d.brief[ch])])),
+    evening: { on: bool(ev.on, d.evening.on) },
     story: cleanStorySettings(o.story),
     lean: cleanLeanSettings(o.lean),
     balance: cleanBalance(o.balance),

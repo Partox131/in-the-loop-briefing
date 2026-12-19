@@ -15,7 +15,9 @@
 // task's plain-words rewrite of a non-Telegram headline); a story whose headline
 // comes from Telegram is left out; a story that isn't confirmed says so.
 
-import { sayable, plainHead, clock } from './story-video.js?v=f1ff9faede';
+import { sayable, plainHead, clock } from './story-video.js?v=fd89e7d636';
+import { independenceOf } from './credibility.js?v=fd89e7d636';
+import { personOf } from './video-photos.js?v=fd89e7d636';
 
 /** Map country names (public/maps.json, Natural Earth) -> flag file (public/flags/<code>.svg). */
 export const MAP_FLAG = {
@@ -31,6 +33,10 @@ export const MAP_FLAG = {
   Serbia: 'rs', Slovakia: 'sk', Slovenia: 'si', Somalia: 'so', 'South Korea': 'kr', Sudan: 'sd', Sweden: 'se',
   Switzerland: 'ch', Syria: 'sy', Taiwan: 'tw', Thailand: 'th', Turkey: 'tr', Turkmenistan: 'tm', Ukraine: 'ua',
   'United Arab Emirates': 'ae', Uzbekistan: 'uz', Vietnam: 'vn', Yemen: 'ye',
+  // the Latin America map (19 Dec 2026: Cuba and Venezuela stories were left out of the videos)
+  Venezuela: 've', Cuba: 'cu', Colombia: 'co', Mexico: 'mx', Brazil: 'br', Peru: 'pe', Ecuador: 'ec', Haiti: 'ht',
+  Panama: 'pa', Nicaragua: 'ni', Honduras: 'hn', Guatemala: 'gt', 'El Salvador': 'sv', 'Costa Rica': 'cr',
+  'Dominican Rep.': 'do', Jamaica: 'jm', Guyana: 'gy', Suriname: 'sr', Belize: 'bz',
 };
 
 /** Words in a headline that name a map country (its name, people, or capital). */
@@ -47,11 +53,16 @@ const NAMES = {
   China: ['China', 'Chinese', 'Beijing'], Taiwan: ['Taiwan', 'Taiwanese', 'Taipei'], Japan: ['Japan', 'Japanese', 'Tokyo'],
   'North Korea': ['North Korea', 'North Korean', 'Pyongyang'], 'South Korea': ['South Korea', 'South Korean', 'Seoul'],
   Philippines: ['Philippines', 'Philippine', 'Filipino', 'Manila'], Pakistan: ['Pakistan', 'Pakistani', 'Islamabad'], Afghanistan: ['Afghanistan', 'Afghan', 'Taliban'],
+  Venezuela: ['Venezuela', 'Venezuelan', 'Venezuelans', 'Caracas', 'Maduro'], Cuba: ['Cuba', 'Cuban', 'Cubans', 'Havana'],
+  Colombia: ['Colombia', 'Colombian', 'Bogotá', 'Bogota'], Mexico: ['Mexico', 'Mexican', 'Mexicans', 'Sheinbaum'], Brazil: ['Brazil', 'Brazilian', 'Lula'],
+  Haiti: ['Haiti', 'Haitian', 'Port-au-Prince'], Panama: ['Panama', 'Panamanian'], Nicaragua: ['Nicaragua', 'Nicaraguan', 'Managua'],
+  Ecuador: ['Ecuador', 'Ecuadorian', 'Quito'], Peru: ['Peru', 'Peruvian', 'Lima'],
 };
 /** Places a headline often names that aren't countries: a caption shows them in red. */
 const PLACES = ['Zaporizhzhia', 'Kharkiv', 'Odesa', 'Kherson', 'Donetsk', 'Luhansk', 'Pokrovsk', 'Kursk', 'Belgorod', 'Crimea', 'Sevastopol',
   'Black Sea', 'Gaza', 'West Bank', 'Golan', 'Rafah', 'Hormuz', 'Red Sea', 'Gulf of Aden', 'Bab el-Mandeb', 'Isfahan', 'Natanz', 'Fordow',
-  'Beirut', 'Damascus', 'Aleppo', 'Baghdad', 'Erbil', 'Sanaa', 'Hodeidah', 'Taiwan Strait', 'South China Sea', 'Kyiv', 'Moscow', 'Tehran', 'Jerusalem', 'Tel Aviv'];
+  'Beirut', 'Damascus', 'Aleppo', 'Baghdad', 'Erbil', 'Sanaa', 'Hodeidah', 'Taiwan Strait', 'South China Sea', 'Kyiv', 'Moscow', 'Tehran', 'Jerusalem', 'Tel Aviv',
+  'Caribbean', 'Havana', 'Caracas'];
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const wordRe = (w) => new RegExp(`(?<![\\w'’])${esc(w)}(?![\\w])`, 'i');
 
@@ -132,7 +143,7 @@ export function countOf(text, s = {}) {
     const icon = word && ICON_OF.find(([r]) => r.test(word))[1];
     if (icon && n > 0 && n < 1e6) {
       const w = word.toLowerCase();
-      const label = icon !== 'person' ? w : /injur|wound/.test(w) ? 'injured' : /casualt/.test(w) ? 'casualties' : /kill|dead/.test(w) || /\b(?:killed|dead|kills)\b/i.test(t) ? 'killed' : w;
+      const label = icon !== 'person' ? w : /injur|wound/.test(w) ? 'injured' : /casualt/.test(w) ? 'casualties' : /kill|dead/.test(w) || /\b(?:killed|dead|kills)\b/i.test(t) ? 'lives lost' : w;
       return { n, icon, each: n > 12 ? Math.ceil(n / 12) : 1, label };
     }
   }
@@ -186,7 +197,7 @@ const day = (iso) => new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Toron
 const shortDay = (iso) => new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Toronto', day: 'numeric', month: 'short' }).format(new Date(iso));
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const fromTelegram = (s) => s.telegram === true || /(^|\/\/|\.)t\.me\//i.test(String(s.url || ''));
-const REGIONS = new Set(['middle-east', 'eastern-europe', 'east-asia']);
+const REGIONS = new Set(['middle-east', 'eastern-europe', 'east-asia', 'latin-america']);
 /** Up to `n` characters, cut at a word, for the opening list. */
 const clip = (s, n) => (s.length <= n ? s : `${s.slice(0, n).replace(/\s+\S*$/, '')}…`);
 
@@ -212,21 +223,70 @@ export function evidenceOf(s) {
   return { tone: 'warn', label: `${n > 1 ? `${plural(n, 'outlet')} report it` : 'Reported once'} · not yet confirmed` };
 }
 
+const PERSONS = 'people|civilians|children|soldiers|troops|workers|journalists|migrants|police(?:men)?|officers|guards|fighters|militants|members|others|Palestinians|Israelis|Ukrainians|Russians|Iranians|Lebanese|Syrians';
+const COUNT = `\\*?(?:at least |about |nearly |more than |over |up to )?(?:\\d[\\d,]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozens|scores|hundreds|thousands)`;
+/**
+ * TikTok-safe words for deaths (19 Dec 2026, after the Fort Emergency videos: "lost their
+ * lives", never "killed" or "dead", so videos about violence aren't held back): "4 people
+ * killed" -> "4 people lost their lives", "kills 4" -> "takes 4 lives", "6 dead" -> "6 lives
+ * lost", "death toll" -> "toll". For the voice and the captions; the outlet's headline on
+ * its card stays as written.
+ */
+export function softWords(text) {
+  return String(text || '')
+    .replace(new RegExp(`\\b(${COUNT})(?: of)? (${PERSONS})(?: (?:were|are|have been|had been))? (?:killed|dead|die|died)\\b`, 'gi'), '$1 $2 lost their lives')
+    .replace(new RegExp(`\\b(kills|killing|killed) (${COUNT})(?: (?:${PERSONS}))?\\b`, 'gi'), (_, v, n) => `${{ kills: 'takes', killing: 'taking', killed: 'took' }[v.toLowerCase()]} ${n} lives`)
+    .replace(new RegExp(`\\b(${COUNT}) dead\\b`, 'gi'), '$1 lives lost')
+    .replace(/\b(d)eath toll\b/gi, (_, d) => (d === 'D' ? 'Toll' : 'toll'));
+}
+
+/** "ir" -> 🇮🇷 (a flag emoji from its two-letter code; Kosovo's "xk" has none). */
+export const flagEmoji = (code) => (/^[a-z]{2}$/.test(code || '') && code !== 'xk' ? String.fromCodePoint(...[...code.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0))) : '');
+
+/** The opening line, morning or evening (19 Dec 2026: an evening video as well, like Fort's two a day). */
+export const HOOKS = { morning: 'This morning', evening: 'The last 24 hours' };
+
+/**
+ * The post's caption (19 Dec 2026, from the Fort Emergency videos: the whole script in the
+ * caption, then every outlet behind it, so TikTok search can read it and viewers can check
+ * it): the opening, one line per story with its flag, the follow line, the sources and the
+ * day, then hashtags. `limit` cuts story lines from the end to fit (Instagram 2,200, TikTok 4,000).
+ */
+export function videoCaption(spec, { now = new Date(), limit = 2200, skip = [] } = {}) {
+  const told = spec.segs.filter((x) => x.kind === 'story');
+  // each story's headline outlet first, then its others; no Telegram channels (`skip`), partisan or anonymous accounts
+  const no = new Set(skip);
+  const fit = (n) => n && n !== 'Top headline' && !no.has(n) && !['partisan', 'unverified'].includes(independenceOf({ affiliation: n }));
+  const outlets = [...new Set([...told.map((x) => x.card?.by), ...told.flatMap((x) => (x.outlets || []).slice(0, 4))].filter(fit))].slice(0, 15);
+  const tags = ['#geopolitics', '#news', ...[...new Set(told.flatMap((x) => x.countries || []))].slice(0, 3).map((c) => `#${c.toLowerCase().replace(/[^a-z]/g, '')}`)];
+  const photos = [...new Set(told.map((x) => x.photo?.credit).filter(Boolean))];
+  const lines = told.map((x) => `${flagEmoji(MAP_FLAG[x.countries?.[0]]) || '📍'} ${x.say}`);
+  const make = (ls) => [
+    `${spec.segs[0].say} 👇`, '', ...ls, '',
+    'Follow In the Loop. No opinions, just what the outlets report. Live map: link in bio.',
+    `Sources: ${outlets.join(' · ')} · ${day(now)}`,
+    `AI voice, real reports. Map: Natural Earth.${photos.length ? ` Photos (Wikimedia Commons): ${photos.join(' · ')}. File photos, not the events reported.` : ''}`, '', tags.join(' '),
+  ].join('\n');
+  let ls = lines;
+  while (ls.length > 1 && make(ls).length > limit) ls = ls.slice(0, -1);
+  return make(ls);
+}
+
 /**
  * The video's script from the clip's stories (window.itlClipStories): the opening, up to
  * `n` stories and the closing line. Leaves out Telegram-led stories and any without a
  * place on a region map. Returns null when no story is left.
  */
-export function newsVideoSpec(stories, { n = 3, now = new Date(), segWord = 'in geopolitics' } = {}) {
+export function newsVideoSpec(stories, { n = 3, now = new Date(), segWord = 'in geopolitics', slot = 'morning' } = {}) {
   const picked = (stories || []).filter((s) => s && s.headline && !fromTelegram(s) && s.lonlat && Number.isFinite(s.lonlat.lon) && Number.isFinite(s.lonlat.lat) && REGIONS.has(s.region)).slice(0, n);
   if (!picked.length) return null;
-  const segs = [{ kind: 'hook', say: `The last 24 hours ${segWord}.`, day: shortDay(now) }];
+  const segs = [{ kind: 'hook', say: `${HOOKS[slot] || HOOKS.morning} ${segWord}.`, slot: HOOKS[slot] ? slot : 'morning', day: shortDay(now) }];
   for (const s of picked) {
     const head = sayable(s.headline, 200).replace(/…$/, '');
     const plain = s.plain ? String(s.plain).replace(/\s+/g, ' ').trim() : capNames(sayable(plainHead(s.headline), 130).replace(/…$/, ''));
-    const words = plain.replace(/\*/g, '');
+    const words = softWords(plain.replace(/\*/g, ''));
     const caveat = STATUS_LINE[s.status] || '';
-    const marked = markKeys(plain, keyPhrases(words, s.place));
+    const marked = markKeys(softWords(plain), keyPhrases(words, s.place));
     const n2 = (s.sources || []).length;
     const ok = s.status === 'corroborated' || s.status === 'official';
     segs.push({
@@ -240,6 +300,8 @@ export function newsVideoSpec(stories, { n = 3, now = new Date(), segWord = 'in 
       show: marked,
       list: clip(words, 44),
       region: s.region,
+      outlets: s.sources || [],
+      person: personOf(`${words} ${s.headline}`),
       lonlat: s.lonlat,
       place: s.place || '',
       countries: countriesIn(`${s.headline} ${words} ${s.place || ''}`).filter((c) => MAP_FLAG[c]),
@@ -251,4 +313,34 @@ export function newsVideoSpec(stories, { n = 3, now = new Date(), segWord = 'in 
   told.forEach((x, i) => { x.next = nextLabel(told[i + 1]); });
   segs.push({ kind: 'end', say: 'Follow In the Loop for the next 24 hours.' });
   return { segs, stories: picked.length };
+}
+
+/**
+ * Captions for the video channels from the script: the whole script and its sources
+ * (`videoCaption`), cut to fit each channel, and a YouTube title naming the first stories'
+ * topics. tools/news-video.cjs writes them beside the video as <name>.captions.json.
+ */
+export function videoCaptions(spec, opts = {}) {
+  const topics = spec.segs.filter((x) => x.kind === 'story').map((x) => x.topic.replace(/:$/, '')).filter(Boolean);
+  let title = `${spec.segs[0].say.replace(/\.$/, '')}: `;
+  for (const t of [...new Set(topics)]) if ((title + t).length <= 88) title += `${t}, `; else break;
+  return {
+    tiktok: { text: videoCaption(spec, { ...opts, limit: 4000 }) },
+    instagram: { text: videoCaption(spec, { ...opts, limit: 2200 }) },
+    youtube: { title: title.replace(/(, |: )$/, ''), text: videoCaption(spec, { ...opts, limit: 4800 }) },
+  };
+}
+
+/**
+ * The evening video's captions as Studio posts them (server/studio.js): the captions file's,
+ * checked, or a short stand-in when the file is missing or broken.
+ */
+export function eveningCaptions(j) {
+  const stand = 'The last 24 hours in geopolitics. 👇\n\nFollow In the Loop. Live map: link in bio.\n\n#geopolitics #news';
+  const t = (x, n) => (typeof x === 'string' && x.trim() ? x.trim().slice(0, n) : null);
+  return {
+    tiktok: { text: t(j?.tiktok?.text, 4000) || stand },
+    instagram: { text: t(j?.instagram?.text, 2200) || stand },
+    youtube: { title: t(j?.youtube?.title, 90) || 'The last 24 hours in geopolitics', text: t(j?.youtube?.text, 4800) || stand },
+  };
 }
