@@ -22,6 +22,9 @@
   .head .pb { margin-top: 3px; }
   .head .hl { background: #E5484D; padding: 1px 5px; border-radius: 2px; text-shadow: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   .head.warn .hl { background: #D9912B; }
+  /* the word being said lights up inside the red headline (Kokoro's word times, 19 Dec 2026) */
+  .hw.todo { opacity: .6; }
+  .hw.now { background: #FFD23F; color: #0b0d14; border-radius: 2px; box-shadow: 0 0 0 2px #FFD23F; }
   .big { font: 900 72px/1 Inter, system-ui, sans-serif; letter-spacing: -.04em; margin-top: 10px; display: flex; align-items: center; gap: 14px; opacity: 0; }
   .grid { display: grid; gap: 4px; line-height: 0; }
   .grid span { display: block; line-height: 0; opacity: 0; }
@@ -37,7 +40,7 @@
   .photo .pic { width: 112px; height: 136px; border-radius: 10px; border: 2px solid rgba(255,255,255,.9); background: #222 center 20% / cover no-repeat; box-shadow: 0 8px 22px rgba(0,0,0,.55); }
   .photo .nm { font: 800 11px/1.2 Inter, system-ui, sans-serif; margin-top: 6px; text-shadow: 0 1px 6px #000; }
   .photo .cr { font: 600 6.5px/1.35 ui-monospace, "DejaVu Sans Mono", monospace; letter-spacing: .04em; color: #c9cdd9; margin-top: 2px; text-shadow: 0 1px 4px #000; }
-  #chrome { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+  #chrome { position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 50; }
   #chrome .prog { position: absolute; top: 94px; left: 44px; right: 64px; display: flex; gap: 4px; }
   #chrome .prog div { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.25); overflow: hidden; }
   #chrome .prog b { display: block; height: 100%; width: 0; background: #fff; }
@@ -272,6 +275,9 @@ const NOT_OK = { reported: 'Not yet confirmed', claimed: '', disputed: 'Sources 
 function storyLayer(s, i) {
   const lay = html('<div class="layer"></div>'); f.appendChild(lay);
   const m = drawMap(lay, s.region, s.lonlat, s.countries || []);
+  // a pin that drops onto the place with weight, its shadow growing (givemotion ideas, 19 Dec 2026)
+  const pinS = m.W / 22, pin = el('g', { opacity: 0 }, m.fx), sh = el('ellipse', { cx: m.c[0], cy: m.c[1], rx: pinS * 0.42, ry: pinS * 0.13, fill: 'rgba(0,0,0,.55)', opacity: 0 }, m.fx);
+  pin.innerHTML = `<path d="M0 0 C0 0 -${pinS * 0.5} -${pinS * 0.62} -${pinS * 0.5} -${pinS * 0.95} A${pinS * 0.5} ${pinS * 0.5} 0 0 1 ${pinS * 0.5} -${pinS * 0.95} C${pinS * 0.5} -${pinS * 0.62} 0 0 0 0Z" fill="#FF4D5E" stroke="#fff" stroke-width="${pinS * 0.05}"/><circle cy="-${pinS * 0.95}" r="${pinS * 0.19}" fill="#fff"/>`;
   const ring = el('circle', { cx: m.c[0], cy: m.c[1], r: m.W / 30, fill: 'none', stroke: '#FF6B78', 'stroke-width': m.W / 400 }, m.fx);
   el('circle', { cx: m.c[0], cy: m.c[1], r: m.W / 50, fill: 'rgba(255,107,120,.25)', stroke: '#FF6B78', 'stroke-width': m.W / 300 }, m.fx);
   el('circle', { cx: m.c[0], cy: m.c[1], r: m.W / 140, fill: '#fff', stroke: '#FF6B78', 'stroke-width': m.W / 250 }, m.fx);
@@ -285,7 +291,7 @@ function storyLayer(s, i) {
   const nIcons = c ? Math.min(12, Math.ceil(c.n / c.each)) : 0;
   const tone = s.tone === 'ok' ? '' : 'warn';
   const note = s.tone === 'ok' ? '' : (s.evidence?.label || '').split(' · ')[0] || NOT_OK.reported;
-  const head = html(`<div class="safe head ${tone}"><div class="tp">${words(s.topic || '')}</div><div class="pb"><span class="hl">${escH(s.punch || '')}</span></div>
+  const head = html(`<div class="safe head ${tone}"><div class="tp">${words(s.topic || '')}</div><div class="pb"><span class="hl">${s.said ? (s.punch || '').split(' ').map((w) => `<span class="hw">${escH(w)}</span>`).join(' ') : escH(s.punch || '')}</span></div>
     ${c ? `<div class="big"><span class="num">0</span><div><div class="grid" style="grid-template-columns:repeat(${cols},auto)">${Array.from({ length: nIcons }, () => `<span>${ICONS[c.icon]('#fff')}</span>`).join('')}</div>
       <div class="mono">${escH(c.each > 1 ? `${c.label} · each = ${c.each}` : c.label)}</div></div></div>` : ''}
     <div class="mono src"></div>${s.advice?.chip ? `<div class="adv"><b>Travel</b><span>${escH(s.advice.chip)}</span></div>` : ''}${note ? `<div class="pill">${escH(note)}</div>` : ''}</div>`);
@@ -295,8 +301,8 @@ function storyLayer(s, i) {
   if (ph) lay.appendChild(ph);
   if (c) for (let k = 0; k < nIcons; k++) TICKS.push(+(s.start + 1.1 + k * 0.6 / nIcons).toFixed(3));
   return {
-    lay, m, P, s, scene, head, tag, ring, ph,
-    tp: [...head.querySelectorAll('.tp .w')], hl: head.querySelector('.hl'), big: head.querySelector('.big'), num: head.querySelector('.num'),
+    lay, m, P, s, scene, head, tag, ring, ph, pin, sh, pinS,
+    tp: [...head.querySelectorAll('.tp .w')], hl: head.querySelector('.hl'), hws: [...head.querySelectorAll('.hw')], big: head.querySelector('.big'), num: head.querySelector('.num'),
     icons: [...head.querySelectorAll('.grid span')], src: head.querySelector('.src'), pill: head.querySelector('.pill'), adv: head.querySelector('.adv'),
   };
 }
@@ -345,7 +351,20 @@ window.render = (t) => {
     const vis = u > -0.3 && t < next + 0.3;
     l.lay.style.display = vis ? 'block' : 'none'; if (!vis) return;
     if (u >= 0) cur = i;
-    l.lay.style.opacity = rng(-0.25, 0.2, u);
+    if (s.kind === 'story' || segs[i - 1]?.kind === 'story') {
+      // push-up hand-over: the new story slides in from below over the old one, which drifts up and
+      // dims (no cross-fade, so no ghosted text); timed with the whoosh (givemotion ideas, 19 Dec 2026)
+      const io = (q) => { q = clamp(q); return q < 0.5 ? 4 * q * q * q : 1 - (-2 * q + 2) ** 3 / 2; };
+      const inQ = i && segs[i - 1] ? io((u + 0.3) / 0.5) : 1, outQ = io((t - (next - 0.3)) / 0.5);
+      l.lay.style.opacity = 1; l.lay.style.zIndex = i;
+      l.lay.style.transform = `translate3d(0, ${((1 - inQ) * 100 - outQ * 30).toFixed(2)}%, 0)`;
+      if (l.head) { // its words stay put and fade while the map slides away, so they never pass under the top bar
+        l.head.style.opacity = (1 - clamp(outQ * 2)).toFixed(3); l.head.style.transform = outQ > 0 ? `translateY(${(outQ * 0.3 * 768).toFixed(1)}px)` : '';
+      }
+      l.lay.style.boxShadow = inQ < 1 ? '0 -18px 40px rgba(0,0,0,.6)' : ''; // the incoming story reads as a card on top
+      if (inQ < 1 || outQ > 0) l.lay.dataset.check = 'moving'; else delete l.lay.dataset.check; // the video check skips text in motion
+      l.lay.style.filter = outQ > 0 ? `brightness(${(1 - 0.55 * outQ).toFixed(3)})` : '';
+    } else { l.lay.style.opacity = rng(-0.25, 0.2, u); l.lay.style.transform = ''; }
     if (s.kind === 'hook') { // the globe turns, its stories light up, then it dives into the first
       const z0 = s.dur - 1.0, zq = clamp((u - z0) / 1.0), lo = l.first.lonlat.lon, la = l.first.lonlat.lat;
       l.g.draw(lerp(lo - 35, lo + 10, ease(u / z0)) + (lo - (lo + 10)) * ease(zq * 1.4), lerp(la - 20, la - 12, ease(u / z0)) + 12 * ease(zq * 1.4), t, Math.floor(clamp((u - 0.5) / 1.4) * (segs.length - 2 + 0.99)), 250 + 1500 * zq ** 3, lerp(500, 460, ease(zq)));
@@ -363,10 +382,19 @@ window.render = (t) => {
       m.svg.style.transform = `scale(${(zin * push).toFixed(4)})`; m.flagG.style.opacity = rng(0.1, 0.6, u);
       const ph = (u * 1.1) % 1; l.ring.setAttribute('r', (m.W / 50 + m.W / 22 * ph).toFixed(2)); l.ring.setAttribute('stroke-opacity', (1 - ph).toFixed(2));
       if (l.ph) { const e = rng(0.7, 1.1, u); l.ph.style.opacity = e; l.ph.style.transform = `translateY(${((1 - e) * 16).toFixed(1)}px) rotate(${(-2 * (1 - e)).toFixed(2)}deg)`; }
+      { const q = clamp((u - 0.35) / 0.6), drop = q < 0.55 ? (q / 0.55) ** 2 : 1, bounce = q < 0.55 ? 0 : Math.abs(Math.sin((q - 0.55) / 0.45 * Math.PI * 1.5)) * (1 - q) * 0.5;
+        const y = -l.pinS * 4 * (1 - drop) - l.pinS * bounce;
+        l.pin.setAttribute('transform', `translate(${l.m.c[0]} ${(l.m.c[1] + y).toFixed(2)})`); l.pin.setAttribute('opacity', u > 0.35 ? 1 : 0);
+        const g = 0.25 + 0.75 * drop; l.sh.setAttribute('rx', (l.pinS * 0.42 * g).toFixed(2)); l.sh.setAttribute('opacity', u > 0.35 ? (0.25 + 0.6 * g).toFixed(2) : 0); }
       if (l.tag) { const e = rng(1.6, 2, u); l.tag.style.opacity = e; l.tag.style.transform = `translateY(${(1 - e) * 8}px)`; }
       if (l.scene) l.scene.innerHTML = DEFS + SCENES[s.scene](l.P, u, t);
       l.tp.forEach((w, k) => { const e = rng(0.05 + k * 0.09, 0.2 + k * 0.09, vv); w.style.opacity = e; w.style.transform = `translateY(${(1 - e) * 6}px)`; });
       const a = Math.min(s.len * 0.3, 0.2 + l.tp.length * 0.09), e = rng(a, a + 0.4, vv); l.hl.parentElement.style.clipPath = `inset(-4px ${(100 * (1 - e)).toFixed(1)}% -4px -4px)`;
+      if (s.said && l.hws.length === s.said.length) {
+        let k = -1; s.said.forEach((w, j) => { if (vv >= w.start - 0.06) k = j; });
+        const done = vv > s.said.at(-1).end + 0.25;
+        l.hws.forEach((x, j) => { x.className = `hw ${done || j < k ? '' : j === k ? 'now' : 'todo'}`; });
+      }
       if (l.big) {
         const c = s.count; l.big.style.opacity = rng(0.9, 1.15, u); l.num.textContent = Math.round(c.n * ease((u - 1.0) / 0.6)).toLocaleString('en-US');
         l.icons.forEach((x, k) => { const q = clamp((u - 1.1 - k * 0.6 / l.icons.length) / 0.18); x.style.opacity = q; x.style.transform = `scale(${(0.3 + 0.7 * back(q)).toFixed(3)})`; });

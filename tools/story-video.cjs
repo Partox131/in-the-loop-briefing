@@ -191,6 +191,7 @@ function setup(css, html, plan) {
     const keyTok = new Set((s.keys || []).flatMap((k) => k.toLowerCase().split(/\s+/)));
     const bare = (w) => w.toLowerCase().replace(/^[^\w$]+|[^\w%]+$/g, '').replace(/['’]s$/, '');
     s.words = []; chunks.forEach((c, ci) => c.forEach((w) => { s.words.push({ w, ci, at: n / tot, k: keyTok.has(bare(w)) }); n += w.length + 1; }));
+    if (s.times && s.times.length === s.words.length) s.words.forEach((w, j) => { w.t = s.times[j].start; });
   }
   let curSeg = -1, curRun = -1, lastIdx = null;
   window.__renderAt = (vt) => {
@@ -236,7 +237,7 @@ function setup(css, html, plan) {
     if (plan.nomap) { const g = $('k-glow'); g.style.opacity = (0.6 + 0.4 * Math.sin(vt * 2.2)).toFixed(3); g.style.transform = `scale(${(1 + 0.08 * Math.sin(vt * 1.1)).toFixed(4)})`; }
     const p = capBox.firstChild, vl = vt - s.vo;
     if (s.end || vl < -0.05) p.innerHTML = '';
-    else { const f = clamp(vl / s.voLen); let on = 0; s.words.forEach((w, j) => { if (f >= w.at) on = j; }); const ci = s.words[on].ci; p.innerHTML = s.words.filter((w) => w.ci === ci).map((w) => `<span class="${[s.words.indexOf(w) > on ? 'off' : '', w === s.words[on] ? 'on' : '', w.k ? 'k' : ''].filter(Boolean).join(' ')}">${w.w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join(' '); }
+    else { const f = clamp(vl / s.voLen); let on = 0; s.words.forEach((w, j) => { if (w.t != null ? vl >= w.t - 0.06 : f >= w.at) on = j; }); const ci = s.words[on].ci; p.innerHTML = s.words.filter((w) => w.ci === ci).map((w) => `<span class="${[s.words.indexOf(w) > on ? 'off' : '', w === s.words[on] ? 'on' : '', w.k ? 'k' : ''].filter(Boolean).join(' ')}">${w.w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join(' '); }
   };
 }
 
@@ -258,6 +259,9 @@ async function main() {
   const unq = (h) => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
   for (const s of plan.segs) {
     s.keys = look.keyPhrases(s.show || '');
+    // when each caption word is said (Kokoro's word times); else the captions keep their estimate
+    const wf = path.join(vo, `l${s.i}.words.json`);
+    if (s.show && fs.existsSync(wf)) try { s.times = look.alignWords(s.show.split(' '), JSON.parse(fs.readFileSync(wf, 'utf8'))); } catch { s.times = null; }
     const quote = (String(s.panel || '').match(/<i>([\s\S]*?)<\/i>/) || [])[1];
     s.marks = quote ? look.highlightOf(unq(quote).replace(/^[“"]|[”"]$/g, '')) : [];
   }
