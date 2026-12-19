@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T16:04:56.203Z",
+  "generatedAt": "2026-12-19T16:21:52.490Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 457,
-      "posts": 776,
-      "confirmed": 35,
+      "stories": 458,
+      "posts": 780,
+      "confirmed": 34,
       "disputed": 0,
-      "newStories": 138,
+      "newStories": 139,
       "busiestPlace": "War in Iran",
       "top": [
         {
@@ -26,13 +26,32 @@
             "Shafaq News",
             "Al Jazeera",
             "The Cradle",
-            "Press TV",
-            "Iran International"
+            "Iran International",
+            "Middle East Eye"
           ],
           "outletCount": 11,
           "place": "Lebanon",
-          "firstSeen": "2026-12-18T18:51:32.000Z",
+          "firstSeen": "2026-12-18T17:07:45.000Z",
           "lastSeen": "2026-12-19T14:27:24.000Z"
+        },
+        {
+          "headline": "Iran says 2 oil tankers catch fire after hitting naval mines in Strait of Hormuz",
+          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n4zqzntphs2a",
+          "page": "https://inthelooplive.com/story/s0ubaazk/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Middle East Monitor",
+            "Press TV",
+            "TASS",
+            "Shafaq News",
+            "The Cradle",
+            "Al Mayadeen"
+          ],
+          "outletCount": 10,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-19T07:43:46.000Z",
+          "lastSeen": "2026-12-19T15:53:49.000Z"
         },
         {
           "headline": "Yemen's Houthis say they hit three power stations in Saudi Arabia's Jazan region, no Saudi confirmation",
@@ -48,10 +67,10 @@
             "The New Arab",
             "Japan Today"
           ],
-          "outletCount": 9,
+          "outletCount": 10,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-18T16:58:52.000Z",
-          "lastSeen": "2026-12-19T15:18:23.000Z"
+          "lastSeen": "2026-12-19T16:11:03.142Z"
         },
         {
           "headline": "Eisenkot says Israel won't leave Gaza for 'foreseeable future'.",
@@ -73,23 +92,23 @@
           "lastSeen": "2026-12-19T14:15:42.000Z"
         },
         {
-          "headline": "Two oil tankers hit mines in Strait of Hormuz — Iranian military.",
-          "url": "https://tass.com/world/2238309",
-          "page": "https://inthelooplive.com/story/s0ubaazk/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
+          "headline": "Syria, Nepal push for independent UN probe of Israeli fire that killed four peacekeepers",
+          "url": "https://bsky.app/profile/reuters.com/post/3n4znep4gcu2a",
+          "page": "https://inthelooplive.com/story/6t9n9zpz/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
-            "TASS",
-            "Press TV",
-            "Shafaq News",
+            "Reuters",
+            "CNN",
+            "Al-Monitor",
             "The Cradle",
-            "Al Mayadeen",
-            "Fotros Resistance"
+            "Anadolu Agency",
+            "Arab News"
           ],
-          "outletCount": 8,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-18T17:54:39.000Z",
-          "lastSeen": "2026-12-19T13:14:20.000Z"
+          "outletCount": 7,
+          "place": "Syria",
+          "firstSeen": "2026-12-19T11:45:40.000Z",
+          "lastSeen": "2026-12-19T16:07:11.294Z"
         },
         {
           "headline": "Hamas accuses Israel's Eisenkot of 'blatant disregard' for Gaza ceasefire",
@@ -130,25 +149,6 @@
           "lastSeen": "2026-12-19T07:30:22.000Z"
         },
         {
-          "headline": "Syria, Nepal push for independent UN probe of Israeli fire that killed four peacekeepers",
-          "url": "https://bsky.app/profile/reuters.com/post/3n4znep4gcu2a",
-          "page": "https://inthelooplive.com/story/6t9n9zpz/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Reuters",
-            "CNN",
-            "Al-Monitor",
-            "The Cradle",
-            "Anadolu Agency",
-            "Arab News"
-          ],
-          "outletCount": 6,
-          "place": "Syria",
-          "firstSeen": "2026-12-19T11:45:40.000Z",
-          "lastSeen": "2026-12-19T15:30:05.952Z"
-        },
-        {
           "headline": "Security Council says UNIFIL to continue missions during 2027 drawdown.",
           "url": "https://www.naharnet.com/stories/en/324555-security-council-says-unifil-to-continue-missions-during-2027-drawdown",
           "page": "https://inthelooplive.com/story/ghlvs4hu/",
@@ -175,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 288,
-      "posts": 460,
-      "confirmed": 33,
+      "stories": 287,
+      "posts": 455,
+      "confirmed": 32,
       "disputed": 0,
-      "newStories": 72,
+      "newStories": 71,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -209,8 +209,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Kyiv Independent",
-            "Ukrainska Pravda",
             "Kyiv Post",
+            "Ukrainska Pravda",
             "Interfax-Ukraine",
             "Anadolu Agency",
             "Ukrinform"
@@ -221,14 +221,14 @@
           "lastSeen": "2026-12-19T12:51:35.562Z"
         },
         {
-          "headline": "Ukraine's General Staff confirms strike on one of southern Russia's largest oil refineries",
-          "url": "https://bsky.app/profile/pravda.ua/post/3n4zqg4lzes24",
+          "headline": "Ukraine’s Defense Forces struck the Ilsky oil refinery in Russia’s Krasnodar Krai overnight into Dec. 19, sparking explosions and fires, the General Staff confirmed.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4zpnysru22n",
           "page": "https://inthelooplive.com/story/b0mkqgu8/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Ukrainska Pravda",
             "Kyiv Post",
+            "Ukrainska Pravda",
             "Kyiv Independent",
             "Ukrinform",
             "OSINT Live"
@@ -247,13 +247,14 @@
           "outlets": [
             "Kyiv Independent",
             "Kyiv Post",
+            "BBC",
             "Arab News",
             "RFE/RL"
           ],
-          "outletCount": 4,
+          "outletCount": 5,
           "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-18T18:00:14.000Z",
-          "lastSeen": "2026-12-19T14:59:50.000Z"
+          "firstSeen": "2026-12-19T10:07:00.000Z",
+          "lastSeen": "2026-12-19T15:59:59.000Z"
         },
         {
           "headline": "Russia loses 1,718 more soldiers in war against Ukraine.",
@@ -271,6 +272,23 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-19T04:52:00.000Z",
           "lastSeen": "2026-12-19T08:23:39.000Z"
+        },
+        {
+          "headline": "Romania searching for missing captain of cargo ship struck by a drone in the Black Sea",
+          "url": "https://bsky.app/profile/reuters.com/post/3n4xlgknhs72f",
+          "page": "https://inthelooplive.com/story/ssgg045u/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "Al-Monitor",
+            "Arab News",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Black Sea and Crimea",
+          "firstSeen": "2026-12-18T17:18:54.000Z",
+          "lastSeen": "2026-12-18T18:05:05.000Z"
         },
         {
           "headline": "Russian forces struck an arts and culture college in central Dnipro on Friday evening, Dec. 18, wounding a 17-year-old boy and a 48-year-old man, regional officials said.",
@@ -303,22 +321,6 @@
           "place": "Front line",
           "firstSeen": "2026-12-18T19:05:00.000Z",
           "lastSeen": "2026-12-19T12:28:00.000Z"
-        },
-        {
-          "headline": "Three ships hit by drones off Romania’s Black Sea coast",
-          "url": "https://bsky.app/profile/politico.eu/post/3n4zbupmgni2y",
-          "page": "https://inthelooplive.com/story/1xumwqcy/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "POLITICO Europe",
-            "Kyiv Independent",
-            "Ukrainska Pravda"
-          ],
-          "outletCount": 3,
-          "place": "Black Sea and Crimea",
-          "firstSeen": "2026-12-18T18:52:00.000Z",
-          "lastSeen": "2026-12-19T10:19:22.389Z"
         }
       ],
       "breaking": [],
@@ -333,7 +335,7 @@
             "Kyiv Post"
           ],
           "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-18T18:00:14.000Z"
+          "firstSeen": "2026-12-19T10:07:00.000Z"
         }
       ]
     },
@@ -346,7 +348,7 @@
       "posts": 66,
       "confirmed": 7,
       "disputed": 0,
-      "newStories": 12,
+      "newStories": 11,
       "busiestPlace": "Taiwan",
       "top": [
         {
@@ -478,11 +480,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 88,
+      "stories": 89,
       "posts": 120,
-      "confirmed": 8,
+      "confirmed": 7,
       "disputed": 0,
-      "newStories": 15,
+      "newStories": 17,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -621,11 +623,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 281,
-      "posts": 473,
+      "stories": 271,
+      "posts": 463,
       "confirmed": 51,
       "disputed": 0,
-      "newStories": 49,
+      "newStories": 47,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -637,15 +639,15 @@
           "outlets": [
             "Euronews",
             "Middle East Monitor",
+            "Guardian",
             "The Hill",
             "Anadolu Agency",
-            "Gulf News",
-            "The New Arab"
+            "Gulf News"
           ],
-          "outletCount": 20,
+          "outletCount": 23,
           "place": "White House",
           "firstSeen": "2026-12-19T00:58:50.000Z",
-          "lastSeen": "2026-12-19T15:45:56.000Z"
+          "lastSeen": "2026-12-19T15:55:16.000Z"
         },
         {
           "headline": "Congress passed the farm bill, delaying some financial burdens the \"big, beautiful bill\" placed on states.",
@@ -661,9 +663,9 @@
             "Anadolu Agency",
             "Guardian"
           ],
-          "outletCount": 13,
+          "outletCount": 10,
           "place": "Congress",
-          "firstSeen": "2026-12-18T16:07:48.000Z",
+          "firstSeen": "2026-12-18T16:42:17.000Z",
           "lastSeen": "2026-12-19T08:01:34.827Z"
         },
         {
@@ -675,14 +677,14 @@
           "outlets": [
             "Politico",
             "NBC News",
+            "CNN",
             "NPR",
             "Washington Post",
-            "Talking Points Memo",
-            "Washington Examiner"
+            "Talking Points Memo"
           ],
-          "outletCount": 9,
+          "outletCount": 8,
           "place": "Justice Department and FBI",
-          "firstSeen": "2026-12-18T16:07:10.000Z",
+          "firstSeen": "2026-12-18T16:22:25.821Z",
           "lastSeen": "2026-12-18T23:47:40.000Z"
         },
         {
@@ -788,9 +790,9 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 74,
-      "posts": 89,
-      "confirmed": 7,
+      "stories": 72,
+      "posts": 85,
+      "confirmed": 6,
       "disputed": 0,
       "newStories": 12,
       "busiestPlace": "British Columbia",
@@ -844,22 +846,6 @@
           "lastSeen": "2026-12-19T03:41:30.000Z"
         },
         {
-          "headline": "Indigenous Bar Association warns Bill C-39 could end up delaying major projects.",
-          "url": "https://www.ctvnews.ca/politics/article/indigenous-bar-association-warns-bill-c-39-could-end-up-delaying-major-projects/",
-          "page": "https://inthelooplive.com/story/xhvhaq18/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CTV News",
-            "Winnipeg Free Press",
-            "Toronto Star"
-          ],
-          "outletCount": 3,
-          "place": "Bills in Parliament",
-          "firstSeen": "2026-12-18T16:14:35.000Z",
-          "lastSeen": "2026-12-19T00:46:16.000Z"
-        },
-        {
           "headline": "As Canada works on industrial carbon pricing, it can draw lessons from other markets.",
           "url": "https://www.ctvnews.ca/politics/article/as-canada-works-on-industrial-carbon-pricing-it-can-draw-lessons-from-other-markets/",
           "page": "https://inthelooplive.com/story/f6wiae3g/",
@@ -875,14 +861,14 @@
           "lastSeen": "2026-12-19T15:14:02.000Z"
         },
         {
-          "headline": "CP NewsAlert: B.C. lifts student loan freeze for 185 institutions",
-          "url": "https://www.winnipegfreepress.com/canada/2026/12/18/cp-newsalert-b-c-lifts-student-loan-freeze-for-185-institutions",
+          "headline": "Why BC Needs to Reverse Its Destructive Student Loan Changes | The Tyee",
+          "url": "https://bsky.app/profile/thetyee.ca/post/3n4xfvcugrk2x",
           "page": "https://inthelooplive.com/story/xab83cjh/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Winnipeg Free Press",
-            "The Tyee"
+            "The Tyee",
+            "Winnipeg Free Press"
           ],
           "outletCount": 2,
           "place": "British Columbia",
@@ -917,6 +903,20 @@
           "place": "Elections and polls",
           "firstSeen": "2026-12-18T21:00:16.192Z",
           "lastSeen": "2026-12-19T01:30:05.943Z"
+        },
+        {
+          "headline": "Alberta’s government is sending its controversial electoral map to the province’s highest court",
+          "url": "https://bsky.app/profile/nationalobserver.com/post/3n4xtxpc4x22v",
+          "page": "https://inthelooplive.com/?segment=ca&alert=meynbnw1&topic=ca-elections",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "National Observer"
+          ],
+          "outletCount": 1,
+          "place": "Elections and polls",
+          "firstSeen": "2026-12-18T20:36:46.000Z",
+          "lastSeen": "2026-12-18T20:37:51.108Z"
         }
       ],
       "breaking": [],
