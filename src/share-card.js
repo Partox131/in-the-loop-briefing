@@ -10,6 +10,8 @@
 // The layout helpers (wrapLines, fitHeadline, mapCrop) are plain functions,
 // tested in Node with a fake text measure.
 
+import { agoText, isJustIn } from './just-in.js?v=33f2dafc0e';
+
 export const CARD = { width: 1080, height: 1920 };
 const PAD = 84;
 const INNER = CARD.width - 2 * PAD;
@@ -110,14 +112,8 @@ export function cardTime(at) {
   return `${day} · ${time} ET`;
 }
 
-/** "35 min ago" / "3h ago" against `now`. */
-export function agoText(at, now) {
-  const m = Math.round((+new Date(now) - Date.parse(at)) / 60000);
-  if (!(m >= 1)) return 'just now';
-  if (m < 60) return `${m} min ago`;
-  if (m < 1440) return `${Math.round(m / 60)}h ago`;
-  return `${Math.round(m / 1440)}d ago`;
-}
+/** "35 min ago" / "3h ago" against `now` (src/just-in.js). */
+export { agoText };
 
 const plural = (n, w) => `${n} ${n === 1 ? w : `${w}s`}`;
 
@@ -149,7 +145,8 @@ export function cardModel({ story, lead, alert = null, now = new Date(), statusT
     || placeHeadline(story.label, lead);
   const headline = clean(String(title).replace(/https?:\/\/\S+/g, ''));
   const chips = [];
-  if (alert?.kind === 'breaking') chips.push({ text: 'Breaking', tone: 'breaking', dot: true });
+  // "Just in" in its first 15 minutes, like the outlets (19 Dec 2026)
+  if (alert?.kind === 'breaking') chips.push({ text: isJustIn(alert.brokeAt, now) ? 'Just in' : 'Breaking', tone: 'breaking', dot: true });
   else if (alert?.kind === 'hot') chips.push({ text: 'Hot', tone: 'hot', dot: true });
   if (lead?.status) chips.push({ text: statusText(lead), tone: lead.status });
   const tally = (lead?.tally || []).slice(0, 12);

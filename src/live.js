@@ -6,14 +6,14 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=fd89e7d636';
-import { KEEP_PER_VOICE } from './snapshot.js?v=fd89e7d636';
-import { rankPosts } from './rank.js?v=fd89e7d636';
-import { buildStorylines } from './storylines.js?v=fd89e7d636';
-import { byDid, voicesFor } from './voices.js?v=fd89e7d636';
-import { servedSegment, viewOf, windowKey } from './views.js?v=fd89e7d636';
-import { conflictOfNode, roleOf } from './credibility.js?v=fd89e7d636';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=fd89e7d636';
+import { buildBrief } from './brief.js?v=33f2dafc0e';
+import { KEEP_PER_VOICE } from './snapshot.js?v=33f2dafc0e';
+import { rankPosts } from './rank.js?v=33f2dafc0e';
+import { buildStorylines } from './storylines.js?v=33f2dafc0e';
+import { byDid, voicesFor } from './voices.js?v=33f2dafc0e';
+import { servedSegment, viewOf, windowKey } from './views.js?v=33f2dafc0e';
+import { conflictOfNode, roleOf } from './credibility.js?v=33f2dafc0e';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=33f2dafc0e';
 
 const HOUR = 3_600_000;
 
@@ -187,7 +187,7 @@ function storyCard(s, baseline = null) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=fd89e7d636').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=33f2dafc0e').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -416,6 +416,75 @@ export function storyHeadlinePost(s) {
   return { text: lead, post: s.lead };
 }
 
+// Wire services write the shortest, plainest first word on a story.
+const WIRE_RE = /^(?:reuters|associated press|ap|afp|agence france-presse)$/i;
+// Names outlets add to the end of a headline (" | The Jerusalem Post", " — Meduza").
+const OUTLET_TAIL_RE = /\b(?:news|post|times|politics|meduza|reuters|ap|afp|cnn|bbc|nbc|cbs|abc|guardian|journal|press|network|herald|tribune|telegraph|independent|monitor|national|globe|star|daily|wire|today|online|tv|radio|magazine|kyiv|pravda|interfax|tass|xinhua|al jazeera|al-monitor)\s*$/i;
+
+/**
+ * A headline as an alert says it (19 Dec 2026, from AP's and Reuters' alerts):
+ * no "BREAKING:" or emoji in front, no outlet name or full stop at the end.
+ * `post` names its outlet, so " — Meduza" goes when Meduza wrote it.
+ */
+export function cleanHeadline(text, post = null) {
+  let t = String(text || '').replace(/\s+/g, ' ').trim();
+  t = t.replace(TAG_RE, '').replace(/^live(?: updates?)?\s*[:|\-–—]\s*/i, '');
+  t = t.replace(/^[^\p{L}\p{N}"'“‘(]+/u, '');
+  const names = [post?.voice?.affiliation, post?.voice?.name, post?.source === 'news' ? post?.outlet || post?.sourceName : null]
+    .filter(Boolean).map((n) => n.toLowerCase().replace(/^the\s+/, ''));
+  for (let i = 0; i < 3; i++) {
+    const before = t;
+    t = t.replace(/\s+\|\s+[^|]{1,60}$/, '');
+    const m = t.match(/\s+[-–—]\s+([^-–—]{2,40})$/);
+    if (m) {
+      const tail = m[1].trim().toLowerCase().replace(/^the\s+/, '');
+      if (names.some((n) => tail === n || tail.startsWith(n) || n.startsWith(tail)) || OUTLET_TAIL_RE.test(tail)) t = t.slice(0, m.index);
+    }
+    if (t === before) break;
+  }
+  t = t.replace(/[\s\p{Extended_Pictographic}\uFE0F]+$/u, '').replace(/(?<!\.\.)(?<![A-Z])\.$/, '').trim();
+  return t || String(text || '').trim();
+}
+
+/** Most longer words capitalized ("Judge Rules Trump Cannot Detain Migrants"). */
+function titleCased(t) {
+  const words = t.split(/\s+/).filter((w) => /^\p{L}{4,}/u.test(w));
+  return words.length >= 4 && words.filter((w) => /^\p{Lu}/u.test(w)).length / words.length >= 0.7;
+}
+
+/**
+ * The headline an alert shows (19 Dec 2026, the editor: "our breaking news doesn't
+ * sound like breaking news"): of the story's independent sources, the
+ * plainest headline that says what happened, the way AP and Reuters word an
+ * alert: wires first, then short and in sentence case, never cut off, never
+ * Telegram's text (its terms). Breaking takes only headlines that report the
+ * event. Falls back to the story's headline, cleaned. No AI: it picks, it
+ * doesn't rewrite.
+ */
+export function alertHeadline(s, { kind = 'breaking', now = new Date() } = {}) {
+  const conflict = s.conflict;
+  let best = null;
+  for (const p of s.posts || []) {
+    if (p.telegram || !witnessOf(p, conflict)) continue;
+    const raw = p.source === 'news' ? p.title || headlineOf(p) : headlineOf(p);
+    const h = cleanHeadline(raw, p);
+    if (!looksLikeHeadline(h) || /…$|\.\.\.$/.test(h) || h.length > 150) continue;
+    const event = isEventText(h, now);
+    if (kind === 'breaking' && !event) continue;
+    const words = h.split(/\s+/).length;
+    const score = (WIRE_RE.test(p.voice?.affiliation || '') ? 3 : 0)
+      + (event ? 1 : 0)
+      + (titleCased(h) ? -2 : 0)
+      - Math.max(0, words - 14) * 0.3
+      - Math.max(0, 6 - words) * 0.5;
+    const at = Date.parse(p.createdAt);
+    if (!best || score > best.score || (score === best.score && at < best.at)) best = { score, at, h };
+  }
+  return best ? best.h : cleanHeadline(storyHeadline(s), s.lead);
+}
+
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=33f2dafc0e';
+
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
  * null. Share cards can't carry Telegram text, so a Telegram-led story takes
@@ -442,9 +511,26 @@ export function plainHeadline(s) {
 export function headlineOf(p) {
   const raw = (p.source !== 'news' && p.linkTitle) || p.text || '';
   const t = stripLinks(raw);
-  const m = t.match(/^(.{20,180}?[.!?])(?=\s|$)/);
-  const out = m ? m[1] : t;
+  const out = firstSentence(t);
   return out.length > 180 ? `${out.slice(0, 179)}…` : out;
+}
+
+// Titles and short forms that end in a full stop but don't end a sentence
+// ("House Ethics Committee refers GOP Rep." was a push, 18 Dec 2026).
+const ABBREV_RE = /(?:^|[\s(])(?:Rep|Reps|Sen|Sens|Gov|Gen|Lt|Col|Sgt|Capt|Adm|Maj|Cpl|Pvt|Dr|Mr|Mrs|Ms|St|Jr|Sr|Prof|Rev|Hon|No|Nos|vs|Mt|Ft|approx|est|Inc|Corp|Co|Ltd|Jan|Feb|Mar|Apr|Aug|Sept|Sep|Oct|Nov|Dec|[A-Z]|(?:[A-Za-z]\.)+[A-Za-z])\.$/;
+
+/** The first sentence of `t` (20 to 180 characters), not cut at "Rep." or "U.S.". */
+export function firstSentence(t) {
+  const re = /[.!?](?=\s|$)/g;
+  let m;
+  while ((m = re.exec(t))) {
+    const end = m.index + 1;
+    if (end < 20) continue;
+    if (end > 180) break;
+    if (m[0] === '.' && ABBREV_RE.test(t.slice(Math.max(0, end - 12), end))) continue;
+    return t.slice(0, end);
+  }
+  return t;
 }
 
 /**
@@ -576,13 +662,29 @@ const EVENT_RE = new RegExp(
     'clos(?:e|es|ed) (?:the |its |two |all )?(?:border|airspace|strait|crossings?|embassy)', 'violat(?:es|ed) (?:\\w+ )?airspace',
     'deploy(?:s|ed)', 'mobiliz\\w*', 'declares?', 'released', 'freed',
     'passe[sd]', 'vetoe[sd]', 'signs?', 'signed', 'blocks?', 'blocked', 'struck down', 'ruled?', 'rules(?! committee)', 'verdict', 'convicted', 'sentenced',
+    'forbids?', 'forbade', 'bars', 'barred', 'bans?', 'banned', 'halt(?:s|ed)', 'suspend(?:s|ed)', 'step(?:s|ped) down', 'quits?',
+    'dismiss(?:es|ed)', 'approve[sd]?', 'reject(?:s|ed)', 'clears?', 'cleared', 'refers?', 'referred',
     'indicted', 'impeach(?:ed)?', 'upholds?', 'upheld', 'overturn(?:s|ed)', 'strikes down', 'elected', 'wins', 'won', 'confirmed as', 'shutdown begins',
   ].join('|') + ')\\b',
   'i',
 );
 // Plans and maybes before the event word ("plans to", "threatens to").
 // "may" as a maybe, not the month ("On May 12", "in May", "May 3"; project review C3).
-const MAYBE_RE = /\b(?:plans?|planning|threatens?|threatening|would|could|(?<!\b(?:on|in|since|of|by|until|early|late|mid)[\s-])may(?!\s+\d)|might|considering|weighs|mulls|proposes?|wants?|urges?|calls? for|vows?|warns?|if)\b/i;
+const MAYBE_RE = /\b(?:(?:set|expected|poised|ready|due|about|likely|seeks?|seeking|aims?|moves?|prepares?|preparing) to|to (?:vote|decide|consider)|discuss(?:es|ed|ing)?|talks? (?:on|about|with)|plans?|planning|threatens?|threatening|would|could|(?<!\b(?:on|in|since|of|by|until|early|late|mid)[\s-])may(?!\s+\d)|might|considering|weighs|mulls|proposes?|wants?|urges?|calls? for|vows?|warns?|if)\b/i;
+// Reactions and hopes before the event word: the event happened earlier, or
+// hasn't happened ("Nepalis demand Israel 'answer for the attack'",
+// "Ukraine hopes holiday ceasefire will also cover Black Sea"; 19 Dec 2026).
+const REACTION_RE = /\b(?:demands?|demanding|hopes?|hoping|hopeful|condemns?|condemned|mourns?|mourning|criticizes|criticises|criticized|slams|denounces|welcomes?|welcomed|reacts?|reaction|protests?|protesting|outrage|accountability|investigat\w+|probe|pays? tribute|remembers?|vigil|funeral|aftermath|after|following)\b/i;
+// Follow-ups and explainers: not the first word on anything.
+const FOLLOWUP_RE = /\b(?:what (?:to|we) know|what we don't know|what (?:the|it) \w+ shows?|explained|explainer|analysis|opinion|live updates?|q&a|timeline|in pictures|in photos|how \w+ (?:happened|unfolded)|what happens next|why it matters)\b|^\s*(?:why|how|what|who)\b/i;
+// The outlet's own "this is breaking" mark at the start of a post.
+const TAG_RE = /^[^\p{L}\p{N}]*(?:breaking(?: news)?|just in|flash|urgent|developing)\b\s*[:\-–—|]?\s*/iu;
+
+/** True when the post opens with the outlet's own BREAKING / JUST IN mark. */
+export function taggedBreaking(text) {
+  return TAG_RE.test(String(text || ''));
+}
+
 // Old news and anniversaries.
 const OLD_RE = /\b(?:last (?:week|month|year)|yesterday|earlier this (?:week|month|year)|years? ago|anniversary|posthumous\w*)\b/i;
 // "in 2024", "in March 2025": old news only when the year is past ("first
@@ -591,20 +693,28 @@ const YEAR_RE = /\bin (?:(?:january|february|march|april|may|june|july|august|se
 
 /** The headline-ish text of a post (an article's title, a link card's title, or the post itself). */
 function eventText(p) {
-  const t = p.source === 'news' ? p.title || p.text : `${p.linkTitle || ''} ${p.text || ''}`;
-  return stripLinks(t).slice(0, 300);
+  if (p.source === 'news') return stripLinks(p.title || p.text).slice(0, 300);
+  // Keep the outlet's own BREAKING / JUST IN mark in front, where isEventText looks for it.
+  const tag = String(p.text || '').match(TAG_RE)?.[0] || '';
+  return stripLinks(`${tag}${p.linkTitle || ''} ${String(p.text || '').slice(tag.length)}`).slice(0, 300);
 }
 
 /** Does this text report a concrete event that just happened? */
 export function isEventText(text, now = new Date()) {
-  const t = String(text || '');
-  if (OLD_RE.test(t)) return false;
+  const raw = String(text || '');
+  const tagged = TAG_RE.test(raw);
+  const t = raw.replace(TAG_RE, '');
+  if (OLD_RE.test(t) || FOLLOWUP_RE.test(t)) return false;
   if ([...t.matchAll(YEAR_RE)].some((m) => Number(m[1]) < now.getUTCFullYear())) return false;
   const m = EVENT_RE.exec(t);
-  if (!m) return false;
-  const maybe = MAYBE_RE.exec(t);
-  return !(maybe && maybe.index < m.index);
+  // The outlet itself says BREAKING or JUST IN (19 Dec 2026): that counts
+  // without an event word, unless all it reports is a statement, a plan or a reaction.
+  if (!m) return tagged && !SAYS_RE.test(t) && !MAYBE_RE.test(t) && !REACTION_RE.test(t);
+  const before = t.slice(0, m.index);
+  return !MAYBE_RE.test(before) && !REACTION_RE.test(before);
 }
+// Statements: "X says", "X told reporters".
+const SAYS_RE = /\b(?:says?|said|saying|tells?|told|according to|claims?|insists?|announces? plans?)\b/i;
 
 const timeOf = (p) => Date.parse(p.createdAt);
 
@@ -741,10 +851,11 @@ export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREA
     .sort((x, y) => Number(y.a.kind === 'breaking') - Number(x.a.kind === 'breaking') || y.a.outlets - x.a.outlets || Date.parse(y.s.firstSeen) - Date.parse(x.s.firstSeen))
     .map(({ s, a }) => {
       const topicId = mainTopic(s.posts);
+      const headline = alertHeadline(s, { kind: a.kind, now });
       return {
         id: s.lead.uri,
         kind: a.kind,
-        headline: storyHeadline(s),
+        headline,
         url: s.lead.url,
         outlets: a.outlets,
         // independent sources by name, for push notifications ("including Reuters and BBC")
@@ -758,7 +869,8 @@ export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREA
         topicLabel: h.get(topicId).label,
         trail: trail(h, topicId).map((x) => x.id),
         // the story itself, for the panel the alert's Open button leads to
-        story: storyCard(s),
+        // with the alert's headline, so the panel says what the pill said
+        story: { ...storyCard(s), headline },
       };
     });
 }
@@ -880,9 +992,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=fd89e7d636').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=fd89e7d636').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=fd89e7d636').Voice[]} o.voices
+ * @param {import('./bsky.js?v=33f2dafc0e').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=33f2dafc0e').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=33f2dafc0e').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null }) {

@@ -820,7 +820,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/latin-america/">Latin America and the Caribbean: Venezuela, Cuba, Haiti and Mexico</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=fd89e7d636').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=fd89e7d636');</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=33f2dafc0e').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=33f2dafc0e');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2178,7 +2178,7 @@
         || (uris.size && alerts.find((b) => b.uris?.some((u) => uris.has(u))))
         || (!given?.id && alerts.find((b) => b.topicId === id || b.trail?.includes(id)));
       const alert = found
-        || (given?.kind ? { kind: given.kind === 'hot' ? 'hot' : 'breaking', headline: given.headline, telegram: Boolean(given.telegram) } : null);
+        || (given?.kind ? { kind: given.kind === 'hot' ? 'hot' : 'breaking', headline: given.headline, brokeAt: given.brokeAt, telegram: Boolean(given.telegram) } : null);
       const lead = found?.story
         || (uris.size && a.storylines.find((x) => uris.has(x.uri)))
         || a.storylines[0];
@@ -2295,7 +2295,8 @@
   function livePill(d) {
     const list = [...(d.breaking || []), ...(d.hot || [])];
     if (!list.length || state.tour) return '';
-    const word = (b) => (b.kind === 'hot' ? 'Hot' : 'Breaking');
+    // "Just in" for a breaking story's first 15 minutes, then "Breaking" (19 Dec 2026, like the outlets)
+    const word = (b) => (b.kind === 'hot' ? 'Hot' : state.api?.live?.isJustIn?.(b.brokeAt) ? 'Just in' : 'Breaking');
     const meta = (b) => `${squares(b.tally, b.status)}<span>${esc(factsLine(b) || plural(b.outlets, 'source'))}</span><span>${esc(b.topicLabel)}</span><span>${esc(ago(b.brokeAt || b.firstSeen))}</span>`;
     if (state.pillOpen) {
       return `<div class="lcard" role="dialog" aria-label="Breaking and hot news"><div class="lhead"><span>Live now · ${esc(d.node.label)}</span><button data-lpill aria-label="Close">×</button></div>
@@ -2309,7 +2310,7 @@
     // words, then the headline on up to two lines. The squares stay in the
     // opened card, where they have a caption.
     const n = factsLine(top) || plural(top.outlets, 'source');
-    return `<div role="status"><button class="lpill${top.kind === 'hot' ? ' hot' : ''}" data-lpill aria-expanded="false" aria-label="${word(top)}, ${esc(n)}: ${esc(top.headline)}${rest ? `, and ${rest} more` : ''}. Show all"><span class="dot"></span><span class="tx"><span class="ln"><span class="k">${word(top)}</span> · ${esc(n)}${top.topicLabel ? ` · ${esc(top.topicLabel)}` : ''}</span><span class="h">${esc(top.headline)}</span></span>${moreText ? `<span class="more">${moreText}</span>` : ''}</button></div>`;
+    return `<div role="status"><button class="lpill${top.kind === 'hot' ? ' hot' : ''}" data-lpill aria-expanded="false" aria-label="${word(top)}, ${esc(n)}: ${esc(top.headline)}${rest ? `, and ${rest} more` : ''}. Show all"><span class="dot"></span><span class="tx"><span class="ln"><span class="k">${word(top)}</span>${top.kind !== 'hot' && top.brokeAt ? ` · ${esc(ago(top.brokeAt))}` : ''} · ${esc(n)}${top.topicLabel ? ` · ${esc(top.topicLabel)}` : ''}</span><span class="h">${esc(top.headline)}</span></span>${moreText ? `<span class="more">${moreText}</span>` : ''}</button></div>`;
   }
 
   // The map key (Inspora review, 2 Dec 2026, from its "fabric map"): a small
