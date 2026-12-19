@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T16:54:55.095Z",
+  "generatedAt": "2026-12-19T17:11:03.178Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 452,
-      "posts": 779,
-      "confirmed": 32,
+      "stories": 442,
+      "posts": 773,
+      "confirmed": 33,
       "disputed": 0,
-      "newStories": 141,
+      "newStories": 139,
       "busiestPlace": "War in Iran",
       "top": [
         {
@@ -27,31 +27,31 @@
             "Shafaq News",
             "Al Jazeera",
             "The Cradle",
-            "Iran International"
+            "Press TV"
           ],
-          "outletCount": 11,
+          "outletCount": 12,
           "place": "Lebanon",
-          "firstSeen": "2026-12-18T17:07:45.000Z",
+          "firstSeen": "2026-12-18T18:51:32.000Z",
           "lastSeen": "2026-12-19T14:27:24.000Z"
         },
         {
-          "headline": "Iran says 2 oil tankers catch fire after hitting naval mines in Strait of Hormuz",
-          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n4zqzntphs2a",
+          "headline": "📡 IRGC says two more violating vessels hit naval mines in Strait of Hormuz.",
+          "url": "https://t.me/Irna_en/43371",
           "page": "https://inthelooplive.com/story/s0ubaazk/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
-            "Middle East Monitor",
+            "IRNA",
             "Press TV",
             "TASS",
             "Shafaq News",
             "The Cradle",
-            "Al Mayadeen"
+            "Mehr News"
           ],
           "outletCount": 10,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-19T07:43:46.000Z",
-          "lastSeen": "2026-12-19T16:25:18.000Z"
+          "firstSeen": "2026-12-18T19:56:45.000Z",
+          "lastSeen": "2026-12-19T16:54:30.000Z"
         },
         {
           "headline": "Yemen's Houthis say they hit three power stations in Saudi Arabia's Jazan region, no Saudi confirmation",
@@ -65,11 +65,11 @@
             "Anadolu Agency",
             "Middle East Eye",
             "Gulf News",
-            "The New Arab"
+            "Arab News"
           ],
-          "outletCount": 10,
+          "outletCount": 9,
           "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-18T16:58:52.000Z",
+          "firstSeen": "2026-12-18T17:40:21.000Z",
           "lastSeen": "2026-12-19T16:11:03.142Z"
         },
         {
@@ -149,23 +149,22 @@
           "lastSeen": "2026-12-19T14:50:54.000Z"
         },
         {
-          "headline": "🔊 Second violating tanker catches fire in Strait of Hormuz: Iranian Navy.",
-          "url": "https://t.me/Irna_en/43354",
-          "page": "https://inthelooplive.com/story/s0ubaazk/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
+          "headline": "EXCLUSIVE: US Senate will probe how Trump took US to war in Iran, senior lawmaker says",
+          "url": "https://bsky.app/profile/reuters.com/post/3n4zephozvm2h",
+          "page": "https://inthelooplive.com/story/vzga2v7k/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
-            "IRNA",
-            "Press TV",
-            "Mehr News",
-            "Al Mayadeen",
-            "Anadolu Agency",
-            "WarFront Witness"
+            "Reuters",
+            "The New Arab",
+            "Arab News",
+            "Al-Monitor",
+            "Geopolitics Prime"
           ],
-          "outletCount": 6,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-18T19:56:45.000Z",
-          "lastSeen": "2026-12-19T07:30:22.000Z"
+          "outletCount": 5,
+          "place": "War in Iran",
+          "firstSeen": "2026-12-19T11:10:07.000Z",
+          "lastSeen": "2026-12-19T16:29:01.000Z"
         }
       ],
       "breaking": [],
@@ -176,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 288,
-      "posts": 454,
+      "stories": 286,
+      "posts": 451,
       "confirmed": 31,
       "disputed": 0,
-      "newStories": 76,
+      "newStories": 74,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -191,9 +190,9 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Meduza",
-            "Kyiv Post",
             "RFE/RL",
             "Ukrinform",
+            "Kyiv Post",
             "Anadolu Agency",
             "Kyiv Independent"
           ],
@@ -249,8 +248,8 @@
           "outlets": [
             "Kyiv Post",
             "Ukrainska Pravda",
-            "Kyiv Independent",
             "Ukrinform",
+            "Kyiv Independent",
             "OSINT Live"
           ],
           "outletCount": 5,
@@ -311,37 +310,24 @@
           "lastSeen": "2026-12-18T18:05:05.000Z"
         },
         {
-          "headline": "Russian forces struck an arts and culture college in central Dnipro on Friday evening, Dec. 18, wounding a 17-year-old boy and a 48-year-old man, regional officials said.",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n4yyyngguk2n",
-          "page": "https://inthelooplive.com/story/o5oxg54a/",
+          "headline": "Russian forces launched another attack on Zaporizhzhia, hitting the Voznesenivskyi district, sparking a fire, damaging a multistory apartment building, and injuring at least two p…",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4yz7y4ccc2n",
+          "page": "https://inthelooplive.com/story/ijt7wmzi/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Kyiv Post",
-            "Ukrinform",
-            "Ukrainska Pravda"
+            "Ukrainska Pravda",
+            "Ukrinform"
           ],
           "outletCount": 3,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-18T19:39:00.000Z",
-          "lastSeen": "2026-12-19T13:59:00.000Z"
+          "place": "Front line",
+          "firstSeen": "2026-12-18T19:05:00.000Z",
+          "lastSeen": "2026-12-19T12:28:00.000Z"
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "SBU formally identifies suspect behind Kyiv car bomb attack that killed 3 military servicemen",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4zdwmufjk2q",
-          "page": "https://inthelooplive.com/story/wi2fjlkl/",
-          "outlets": 4,
-          "names": [
-            "Kyiv Independent",
-            "Kyiv Post"
-          ],
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-19T10:07:00.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "east-asia",
@@ -484,11 +470,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 86,
-      "posts": 117,
+      "stories": 85,
+      "posts": 116,
       "confirmed": 7,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 13,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -627,11 +613,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 274,
-      "posts": 459,
-      "confirmed": 56,
+      "stories": 269,
+      "posts": 450,
+      "confirmed": 55,
       "disputed": 0,
-      "newStories": 49,
+      "newStories": 40,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -643,34 +629,15 @@
           "outlets": [
             "Euronews",
             "Middle East Monitor",
-            "Guardian",
             "The Hill",
             "Anadolu Agency",
-            "Gulf News"
+            "Gulf News",
+            "Quds News Network"
           ],
-          "outletCount": 23,
+          "outletCount": 19,
           "place": "White House",
           "firstSeen": "2026-12-19T00:58:50.000Z",
-          "lastSeen": "2026-12-19T15:55:16.000Z"
-        },
-        {
-          "headline": "House Ethics Committee refers Cory Mills for criminal investigation over receipt of $450K in cash",
-          "url": "https://bsky.app/profile/nbcnews.com/post/3n4y65nklib2a",
-          "page": "https://inthelooplive.com/story/2e7b50c7/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "NBC News",
-            "CNN",
-            "NPR",
-            "Talking Points Memo",
-            "Washington Post",
-            "Washington Examiner"
-          ],
-          "outletCount": 7,
-          "place": "Congress",
-          "firstSeen": "2026-12-18T17:05:05.379Z",
-          "lastSeen": "2026-12-18T23:47:40.000Z"
+          "lastSeen": "2026-12-19T15:45:56.000Z"
         },
         {
           "headline": "Trump and Marco Rubio kickstart deportations for thousands of Somali refugees: ‘Cruel and indefensible’.",
@@ -690,6 +657,44 @@
           "place": "Immigration enforcement",
           "firstSeen": "2026-12-18T23:31:11.000Z",
           "lastSeen": "2026-12-19T15:04:35.000Z"
+        },
+        {
+          "headline": "Release of new Epstein files faces long legal battle despite veto override.",
+          "url": "https://en.mercopress.com/2026/12/19/release-of-new-epstein-files-faces-long-legal-battle-despite-veto-override?utm_source=feed&utm_medium=rss&utm_content=main&utm_campaign=rss",
+          "page": "https://inthelooplive.com/?segment=us&alert=yitu6zs4&topic=congress",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "MercoPress",
+            "BBC",
+            "teleSUR English",
+            "Gulf News",
+            "Anadolu Agency",
+            "Japan Today"
+          ],
+          "outletCount": 7,
+          "place": "Congress",
+          "firstSeen": "2026-12-18T20:44:52.000Z",
+          "lastSeen": "2026-12-19T13:27:00.000Z"
+        },
+        {
+          "headline": "House Ethics Committee refers Cory Mills for criminal investigation over receipt of $450K in cash",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n4y65nklib2a",
+          "page": "https://inthelooplive.com/story/2e7b50c7/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "NBC News",
+            "NPR",
+            "Talking Points Memo",
+            "Washington Post",
+            "Washington Examiner",
+            "Mother Jones"
+          ],
+          "outletCount": 6,
+          "place": "Congress",
+          "firstSeen": "2026-12-18T17:12:00.000Z",
+          "lastSeen": "2026-12-18T23:47:40.000Z"
         },
         {
           "headline": "The Nvidia board this week described to Congress its decision to reinstate Jensen Huang as the company's CEO and identified some of the Trump administration officials it consulted…",
@@ -729,57 +734,40 @@
           "lastSeen": "2026-12-19T15:03:22.000Z"
         },
         {
-          "headline": "JUST IN: Judge Sooknanan has barred the Trump administration from using Guantanamo Bay as a detention facility for ICE detainees with removal orders.",
-          "url": "https://bsky.app/profile/kyledcheney.bsky.social/post/3n4xhwfpjqc2x",
-          "page": "https://inthelooplive.com/story/zdtke53c/",
+          "headline": "A federal judge in DC told the DOJ it was \"shameful\" to shift responsibility over its choice not to inform the court immediately when a grand jury refused to indict former FBI Dir…",
+          "url": "https://bsky.app/profile/cnn.com/post/3n4yedxdhbk2j",
+          "page": "https://inthelooplive.com/story/42rbvg85/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Politico",
+            "CNN",
+            "Washington Post",
+            "Reason",
+            "The Hill",
+            "USA Today"
+          ],
+          "outletCount": 5,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-18T22:28:42.000Z",
+          "lastSeen": "2026-12-19T17:00:13.000Z"
+        },
+        {
+          "headline": "Judge Rules Trump Cannot Detain Migrants at Guantánamo Bay.",
+          "url": "https://www.washingtonsun.com/legal/judge-rules-trump-cannot-detain-migrants-at-guantanamo-bay",
+          "page": "https://inthelooplive.com/story/ekmo7j9l/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
             "The Washington Sun",
             "The Hill",
+            "Politico",
             "Anadolu Agency",
             "OSINT Live"
           ],
           "outletCount": 5,
-          "place": "White House",
-          "firstSeen": "2026-12-18T17:02:22.605Z",
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-18T19:08:38.936Z",
           "lastSeen": "2026-12-18T23:20:28.000Z"
-        },
-        {
-          "headline": "Release of new Epstein files face uncertain path even with new law, legal experts say.",
-          "url": "https://www.bbc.co.uk/news/articles/cwx2e25pp62vo?at_medium=RSS&at_campaign=rss",
-          "page": "https://inthelooplive.com/?segment=us&alert=m6qhgz06&topic=white-house",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "BBC",
-            "Gulf News",
-            "Anadolu Agency",
-            "Japan Today",
-            "USA Today"
-          ],
-          "outletCount": 5,
-          "place": "White House",
-          "firstSeen": "2026-12-18T20:44:52.000Z",
-          "lastSeen": "2026-12-19T03:33:24.000Z"
-        },
-        {
-          "headline": "Judge Orders Trump Tariff Refunds in Class Action Opposed by US",
-          "url": "https://bsky.app/profile/bloomberg.com/post/3n4ywqrl2362h",
-          "page": "https://inthelooplive.com/?segment=us&alert=t07v4hzy&topic=supreme-court",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Bloomberg",
-            "Al Jazeera",
-            "Arab News",
-            "Reuters"
-          ],
-          "outletCount": 4,
-          "place": "Supreme Court",
-          "firstSeen": "2026-12-18T20:21:26.000Z",
-          "lastSeen": "2026-12-19T07:00:19.000Z"
         }
       ],
       "breaking": [],
@@ -790,11 +778,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 70,
-      "posts": 82,
+      "stories": 72,
+      "posts": 83,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 13,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -904,18 +892,18 @@
           "lastSeen": "2026-12-18T20:37:51.108Z"
         },
         {
-          "headline": "Paul Martin: Canada’s transformational finance minister.",
-          "url": "https://policyoptions.irpp.org/2026/12/paul-martin-fiscal-legacy/",
-          "page": "https://inthelooplive.com/?segment=ca&alert=p0wtv0j1&topic=ca-budget",
+          "headline": "Jason Kenney used the courts to defend Canadian oil.",
+          "url": "https://bsky.app/profile/thewalrus.ca/post/3n4zybj4dqp2l",
+          "page": "https://inthelooplive.com/?segment=ca&alert=jdqutycv&topic=ontario",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "IRPP"
+            "The Walrus"
           ],
           "outletCount": 1,
-          "place": "Budget and spending",
-          "firstSeen": "2026-12-18T17:01:00.000Z",
-          "lastSeen": "2026-12-18T21:06:00.000Z"
+          "place": "Ontario",
+          "firstSeen": "2026-12-19T17:00:14.583Z",
+          "lastSeen": "2026-12-19T17:00:14.583Z"
         }
       ],
       "breaking": [],
