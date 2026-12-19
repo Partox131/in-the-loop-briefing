@@ -6,14 +6,14 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=0b7f83cc8c';
-import { KEEP_PER_VOICE } from './snapshot.js?v=0b7f83cc8c';
-import { rankPosts } from './rank.js?v=0b7f83cc8c';
-import { buildStorylines } from './storylines.js?v=0b7f83cc8c';
-import { byDid, voicesFor } from './voices.js?v=0b7f83cc8c';
-import { servedSegment, viewOf, windowKey } from './views.js?v=0b7f83cc8c';
-import { conflictOfNode, roleOf } from './credibility.js?v=0b7f83cc8c';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=0b7f83cc8c';
+import { buildBrief } from './brief.js?v=27ae3e7303';
+import { KEEP_PER_VOICE } from './snapshot.js?v=27ae3e7303';
+import { rankPosts } from './rank.js?v=27ae3e7303';
+import { buildStorylines } from './storylines.js?v=27ae3e7303';
+import { byDid, voicesFor } from './voices.js?v=27ae3e7303';
+import { servedSegment, viewOf, windowKey } from './views.js?v=27ae3e7303';
+import { conflictOfNode, roleOf } from './credibility.js?v=27ae3e7303';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=27ae3e7303';
 
 const HOUR = 3_600_000;
 
@@ -187,7 +187,7 @@ function storyCard(s, baseline = null) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=0b7f83cc8c').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=27ae3e7303').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -483,7 +483,7 @@ export function alertHeadline(s, { kind = 'breaking', now = new Date() } = {}) {
   return best ? best.h : cleanHeadline(storyHeadline(s), s.lead);
 }
 
-export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=0b7f83cc8c';
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=27ae3e7303';
 
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
@@ -626,16 +626,18 @@ export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6,
 //             minutes of that first report. Statements ("X says", "X urges"),
 //             plans and old news ("last week") don't count. It lasts 1 hour
 //             from the moment the second source came in.
-//   Hot       widely covered right now: 4+ independent sources in the last 6
-//             hours, or 3+ while its topic runs at 2x its usual pace, and a
-//             report in the last 2 hours. Statements can be hot.
+//   Hot       still developing (19 Dec 2026): a new event reported by an
+//             independent source in the last 2 hours (statements, plans,
+//             reactions and explainers don't count), and covered by a fifth
+//             of the area's active independent sources in the last 6 hours,
+//             at least 4 (one fewer while its topic runs at 2x its pace).
 //
 // Independent sources are what can confirm a story (src/credibility.js roleOf):
 // outlets, reporters, OSINT and neutral officials. Analysts, partisan and
 // state-controlled outlets, and a side's own claims don't count; state media
 // from one country count once. Claimed and disputed storylines are neither.
 export const BREAKING = { lookbackHours: 24, withinMinutes: 30, witnesses: 2, lastsMinutes: 60 };
-export const HOT = { windowHours: 6, witnesses: 4, paceWitnesses: 3, pace: 2, paceHours: 2, paceMinPosts: 6, activeHours: 2 };
+export const HOT = { windowHours: 6, witnesses: 4, paceWitnesses: 3, pace: 2, paceHours: 2, paceMinPosts: 6, activeHours: 2, share: 0.2 };
 
 /** Outlets: one per affiliation, one per country for state media (for counting reach). */
 export function outletKey(p) {
@@ -746,24 +748,41 @@ export function breakingOf(s, now, rules = BREAKING) {
 }
 
 /**
- * Hot? Returns {witnesses} or null. `topicPace` is how fast the storyline's
- * topic runs against its usual (null when unknown).
+ * Hot? Returns {witnesses} or null. Hot means still developing (19 Dec 2026,
+ * the editor picked it from how outlets use "Developing"): an independent source
+ * reported a new event in the last 2 hours (the same event rules as
+ * Breaking: no statements, plans, reactions or explainers), and enough
+ * independent sources covered it in the last 6 hours. `need` is that bar for
+ * the story's area (hotBar: a share of the outlets active there, at least 4);
+ * at twice its topic's usual pace one fewer will do. `topicPace` is how fast
+ * the storyline's topic runs against its usual (null when unknown).
  */
-export function hotOf(s, now, { topicPace = null, rules = HOT } = {}) {
+export function hotOf(s, now, { topicPace = null, rules = HOT, need = rules.witnesses } = {}) {
   if (s.status === 'disputed' || s.status === 'claimed') return null;
   const t = now.getTime();
   const recent = s.posts.filter((p) => t - timeOf(p) < rules.windowHours * HOUR && timeOf(p) <= t + 5 * 60_000);
-  if (!recent.some((p) => t - timeOf(p) < rules.activeHours * HOUR)) return null;
+  const fresh = recent.filter((p) => t - timeOf(p) < rules.activeHours * HOUR);
+  if (!fresh.some((p) => witnessOf(p, s.conflict) && isEventText(eventText(p), now))) return null;
   const n = new Set(recent.map((p) => witnessOf(p, s.conflict)).filter(Boolean)).size;
-  if (n >= rules.witnesses || (n >= rules.paceWitnesses && topicPace != null && topicPace >= rules.pace)) return { witnesses: n };
+  const paceNeed = Math.max(rules.paceWitnesses, need - 1);
+  if (n >= need || (n >= paceNeed && topicPace != null && topicPace >= rules.pace)) return { witnesses: n };
   return null;
 }
 
+/**
+ * How many independent sources make a story Hot in an area: a share of the
+ * independent sources active there in the last 6 hours, at least 4 (19 Dec
+ * 2026: 4 was a lot for East Asia and very little for US politics).
+ */
+export function hotBar(active, rules = HOT) {
+  return Math.max(rules.witnesses, Math.round((active || 0) * rules.share));
+}
+
 /** 'breaking' | 'hot' | null, with the independent sources reporting it. */
-export function alertOf(s, now, { topicPace = null } = {}) {
+export function alertOf(s, now, { topicPace = null, need } = {}) {
   const b = breakingOf(s, now);
   if (b) return { kind: 'breaking', outlets: b.witnesses, at: b.at };
-  const hot = hotOf(s, now, { topicPace });
+  const hot = hotOf(s, now, { topicPace, need });
   return hot ? { kind: 'hot', outlets: hot.witnesses } : null;
 }
 
@@ -845,8 +864,21 @@ export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREA
   const t = now.getTime();
   const recent = posts.filter((p) => scope.has(p.topicId) && t - timeOf(p) < lookbackHours * HOUR && timeOf(p) <= t + 5 * 60_000);
   const paces = topicPaces(recent, h, now);
+  // The Hot bar per area: a region's own outlets (Middle East, US politics…), else the whole node's.
+  const regions = regionsOf(h, node);
+  const areaOf = (topicId) => regions.find((r) => r === topicId || h.descendants(r).includes(topicId)) || node;
+  const active = new Map();
+  for (const p of recent) {
+    if (t - timeOf(p) >= HOT.windowHours * HOUR) continue;
+    const w = witnessOf(p);
+    if (!w) continue;
+    const a = areaOf(p.topicId);
+    if (!active.has(a)) active.set(a, new Set());
+    active.get(a).add(w);
+  }
+  const needOf = (topicId) => hotBar(active.get(areaOf(topicId))?.size || 0);
   return buildStorylines(recent)
-    .map((s) => ({ s, a: alertOf(s, now, { topicPace: paces.get(mainTopic(s.posts)) ?? null }) }))
+    .map((s) => ({ s, a: alertOf(s, now, { topicPace: paces.get(mainTopic(s.posts)) ?? null, need: needOf(mainTopic(s.posts)) }) }))
     .filter((x) => x.a)
     .sort((x, y) => Number(y.a.kind === 'breaking') - Number(x.a.kind === 'breaking') || y.a.outlets - x.a.outlets || Date.parse(y.s.firstSeen) - Date.parse(x.s.firstSeen))
     .map(({ s, a }) => {
@@ -992,9 +1024,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=0b7f83cc8c').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=0b7f83cc8c').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=0b7f83cc8c').Voice[]} o.voices
+ * @param {import('./bsky.js?v=27ae3e7303').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=27ae3e7303').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=27ae3e7303').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null }) {

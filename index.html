@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://inthelooplive.com/og-image.png">
 <title>In the Loop: live map of world news, US and Canadian politics</title>
 <script>if (/[?&](node|since)=/.test(location.search)) location.replace('briefing.html' + location.search + location.hash);</script>
-<script src="/alerts.js?v=6af524739f" defer></script>
+<script src="/alerts.js?v=ed76817087" defer></script>
 <script src="analytics.js?v=dd1dbf84eb"></script>
 <script src="signup.js?v=6d39c52842" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -820,7 +820,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/latin-america/">Latin America and the Caribbean: Venezuela, Cuba, Haiti and Mexico</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=0b7f83cc8c').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=0b7f83cc8c');</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=27ae3e7303').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=27ae3e7303');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2288,7 +2288,7 @@
 
   // Breaking and hot news anywhere we follow (src/live.js alertNews;
   // 27 Nov 2026). Breaking: a new event, 2+ independent sources within 30
-  // minutes, for an hour. Hot: widely covered now, 4+ independent sources in
+  // minutes, for an hour. Hot (since 19 Dec 2026): still developing, a new event in 2 hours and a fifth of the area's sources (at least 4) in
   // 6 hours. Since 30 Nov 2026 (Inspora review) one pill on the map instead of
   // a strip each above it: the most urgent item and "+N more"; tapping it opens
   // a card with every item, its source tally and an Open button.
@@ -2326,7 +2326,7 @@
       ['<span><i class="sw" style="width:8px;height:8px;background:color-mix(in srgb, var(--muted) 30%, transparent)"></i></span>', 'Quiet'],
       [ring('color-mix(in srgb, var(--muted) 60%, transparent)'), 'Pulsing ring: at least 1.5× its usual pace'],
       [ring('var(--breaking)'), 'Breaking: a new event, 2+ sources within 30 min'],
-      [ring('var(--hot)'), 'Hot: 4+ sources in 6 hours'],
+      [ring('var(--hot)'), 'Hot: still developing, widely covered'],
       ['<span class="ksize"><i></i><i></i><i></i></span>', 'Bubble size: posts and articles'],
       ...(NAT ? [['<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M2 12 A7 7 0 0 1 5 6" fill="none" stroke="var(--lean-left)" stroke-width="2.5" stroke-linecap="round"/><path d="M13 6 A7 7 0 0 1 16 12" fill="none" stroke="var(--lean-right)" stroke-width="2.5" stroke-linecap="round"/><line x1="9" y1="12" x2="12" y2="6" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/></svg>', 'Dial: which side\'s outlets cover it most today'], ['<i class="sw" style="background:none;border:3px solid transparent;border-right-color:var(--lean-right)"></i>', 'Arc on one side: covered mostly by outlets leaning that way'], ['<i class="sw" style="background:none;border-radius:0;height:0;border-top:3px dashed var(--loop)"></i>', 'Shared story'], ['<b style="color:var(--loop);font-size:10px">●●●</b>', 'Where a fight stands']] : []),
     ];
