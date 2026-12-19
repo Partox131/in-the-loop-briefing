@@ -74,7 +74,7 @@ async function eventsDoc() {
 async function main() {
   const [url, out, site, sfx, music] = process.argv.slice(2);
   if (!url || !out || !site) throw new Error('usage: news-video.cjs <clip url> out.mp4 <site dir> [sfx dir] [music.wav]');
-  const { newsVideoSpec, videoCaptions, captionWords, MAP_FLAG } = await import(path.join(__dirname, '..', 'src', 'news-video.js'));
+  const { newsVideoSpec, videoCaptions, captionWords, alignWords, MAP_FLAG } = await import(path.join(__dirname, '..', 'src', 'news-video.js'));
   const { chromium } = require('playwright');
   const browser = await chromium.launch();
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'news-video-'));
@@ -112,6 +112,12 @@ async function main() {
     }
     const lens = spec.segs.map((_, i) => seconds(path.join(vo, `l${i}.wav`)));
     const segs = timing(spec.segs, lens).map((s) => (s.show ? { ...s, words: captionWords(s.show) } : s));
+    // when each word of the red headline is said (Kokoro's word times), so the look can light it up
+    segs.forEach((s, i) => {
+      const f = path.join(vo, `l${i}.words.json`);
+      if (!s.punch || !fs.existsSync(f)) return;
+      try { s.said = alignWords(s.punch.split(' '), JSON.parse(fs.readFileSync(f, 'utf8'))); } catch { /* no times: the headline just shows */ }
+    });
     const total = segs.at(-1).start + segs.at(-1).dur;
     const day = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Toronto', day: 'numeric', month: 'short' }).format(new Date());
     const dayLong = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date()).replace(/^(\w+), /, '$1 · ');

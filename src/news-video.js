@@ -15,10 +15,10 @@
 // task's plain-words rewrite of a non-Telegram headline); a story whose headline
 // comes from Telegram is left out; a story that isn't confirmed says so.
 
-import { sayable, plainHead, clock } from './story-video.js?v=8966260aef';
-import { independenceOf } from './credibility.js?v=8966260aef';
-import { personOf } from './video-photos.js?v=8966260aef';
-import { adviceFor } from './travel-advice.js?v=8966260aef';
+import { sayable, plainHead, clock } from './story-video.js?v=b45fbfcf8e';
+import { independenceOf } from './credibility.js?v=b45fbfcf8e';
+import { personOf } from './video-photos.js?v=b45fbfcf8e';
+import { adviceFor } from './travel-advice.js?v=b45fbfcf8e';
 
 /** Map country names (public/maps.json, Natural Earth) -> flag file (public/flags/<code>.svg). */
 export const MAP_FLAG = {
@@ -119,6 +119,42 @@ export function captionWords(marked) {
     const w = raw.replace(/\*/g, '');
     if (w) out.push({ w, k });
     if (raw.indexOf('*', open ? 1 : 0) >= 0) k = false; // "*Isfahan*," closes here
+  }
+  return out;
+}
+
+/**
+ * When each shown word is said: lines up the words on screen with the voice's own
+ * word times (Kokoro's, tools/tts-kokoro.py writes them: [{ word, start, end }]).
+ * Words match when their letters and digits do, one shown word may span several
+ * spoken ones ("al-Sharaa"), and a shown word the voice says differently ("$5bn")
+ * takes the time between its neighbours. Returns [{ start, end }] per shown word, or
+ * null when fewer than half the words match (then the video keeps its estimate).
+ */
+export function alignWords(shown, spoken) {
+  const norm = (w) => String(w || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  const sp = (spoken || []).map((t) => ({ n: norm(t.word), start: +t.start, end: +t.end })).filter((t) => t.n && Number.isFinite(t.start));
+  const out = [];
+  let j = 0, hits = 0;
+  for (const w of shown || []) {
+    const n = norm(w);
+    let hit = null;
+    // the first word may sit after a spoken topic ("Strait of Hormuz: ..."); later ones close by
+    for (let k = j; n && !hit && k < Math.min(sp.length, j + (hits ? 4 : 16)); k++) {
+      let acc = '', m = k;
+      while (m < sp.length && acc.length < n.length) acc += sp[m++].n;
+      if (acc === n) hit = { start: sp[k].start, end: sp[m - 1].end, next: m };
+    }
+    if (hit) { out.push({ start: hit.start, end: hit.end }); j = hit.next; hits++; } else out.push(null);
+  }
+  if (!out.length || hits * 2 < out.length) return null;
+  for (let i = 0; i < out.length; i++) {
+    if (out[i]) continue;
+    let b = i; while (b < out.length && !out[b]) b++;
+    const from = i ? out[i - 1].end : Math.max(0, out[b].start - 0.25 * (b - i));
+    const to = b < out.length ? out[b].start : from + 0.25 * (b - i);
+    const step = (to - from) / (b - i);
+    for (let x = i; x < b; x++) out[x] = { start: +(from + step * (x - i)).toFixed(3), end: +(from + step * (x - i + 1)).toFixed(3) };
   }
   return out;
 }

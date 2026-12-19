@@ -9,6 +9,7 @@
 //   unsafe     warning  text under the apps' bars and buttons (SAFE)
 //   too-fast   warning  text gone before it can be read (1 s + 0.25 s a word, 3+ words;
 //                       not inside data-check="quick", such as the opening title, meant as a flash)
+//                       Text in a layer marked data-check="moving" (a hand-over in progress) is not read.
 //   small      note     text under 9 page px (22 px in the 1080 px video)
 //   still      note     nothing on screen moves for 3 s or more (`freezes`, from ffmpeg)
 //
@@ -53,6 +54,7 @@ export function readText(rootSel) {
       const e = n.parentElement;
       if (!e || seen.has(e) || !n.textContent.trim()) continue;
       seen.add(e);
+      if (e.closest('[data-check~="moving"]')) continue; // a layer mid hand-over: text in motion, not read
       const o = opacity(e);
       if (o < 0.35) continue;
       const r = document.createRange();
