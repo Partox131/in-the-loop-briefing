@@ -5,6 +5,8 @@
 //   claim   Claim → Confirmed      a side's claim that independent outlets then confirmed
 //   first   Who said it first      a story many outlets carry: who had it first, and how fast it spread
 //   update  Update                 a story we made a video about changed: confirmed, disputed, or a new claim
+//   special What we know           a Hot or Breaking story on its own: what's reported so far, by whom, and
+//                                  what it means for you (travel warnings); 19 Dec 2026, Fort Emergency idea 3
 //
 // Studio (server/studio.js) reads stories.json every 10 minutes, picks at most one
 // new video with `pickStoryVideos`, writes its script with `storyVideoSpec`, and asks
@@ -19,23 +21,33 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=27ae3e7303';
-import { storyKey, storyMapUrl } from './story-links.js?v=27ae3e7303';
-import { tagUrl } from './utm.js?v=27ae3e7303';
-import { wordsOf } from './similar.js?v=27ae3e7303';
-import { rank, explain } from './post-score.js?v=27ae3e7303';
+import { lengthFor, LIMITS } from './social-publish.js?v=8966260aef';
+import { storyKey, storyMapUrl } from './story-links.js?v=8966260aef';
+import { tagUrl } from './utm.js?v=8966260aef';
+import { wordsOf } from './similar.js?v=8966260aef';
+import { rank, explain } from './post-score.js?v=8966260aef';
+import { adviceFor } from './travel-advice.js?v=8966260aef';
+import { COUNTRIES } from './events.js?v=8966260aef';
+
+/** Countries (src/events.js COUNTRIES) a text names, for travel advice. */
+const countriesIn = (text) => {
+  const t = ` ${String(text || '').toLowerCase()} `;
+  return COUNTRIES.filter((c) => c.terms.some((w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(t)));
+};
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
 
-export const FORMATS = { claim: 'Claim → Confirmed', first: 'Who said it first', update: 'Update' };
+export const FORMATS = { claim: 'Claim → Confirmed', first: 'Who said it first', update: 'Update', special: 'What we know' };
 /** Which video goes first when two are due: the editor's strongest format first. */
-const PRIORITY = { claim: 0, update: 1, first: 2 };
+const PRIORITY = { claim: 0, update: 1, first: 2, special: 3 };
 
 /** Defaults (5 Dec 2026); the editor tunes them in Studio's Settings. */
 export const STORY_DEFAULTS = {
   on: true,            // make and post story videos on their own
   claim: true, first: true, update: true,
+  special: true,       // What we know: a Hot or Breaking story on its own, in any geopolitics region (19 Dec 2026)
+  specialOutlets: 6,   // What we know: a story this many outlets carry
   maxPerDay: 3,        // videos in 24 hours
   gapMinutes: 120,     // at least this long between two
   minOutlets: 12,      // Who said it first: a story this many outlets carry
@@ -54,7 +66,8 @@ const bool = (v, d) => (typeof v === 'boolean' ? v : d);
 export function cleanStorySettings(o = {}) {
   const d = STORY_DEFAULTS;
   return {
-    on: bool(o.on, d.on), claim: bool(o.claim, d.claim), first: bool(o.first, d.first), update: bool(o.update, d.update),
+    on: bool(o.on, d.on), claim: bool(o.claim, d.claim), first: bool(o.first, d.first), update: bool(o.update, d.update), special: bool(o.special, d.special),
+    specialOutlets: int(o.specialOutlets, 3, 100, d.specialOutlets),
     maxPerDay: int(o.maxPerDay, 0, 10, d.maxPerDay), gapMinutes: int(o.gapMinutes, 0, 720, d.gapMinutes), minOutlets: int(o.minOutlets, 3, 100, d.minOutlets), claimOutlets: int(o.claimOutlets, 2, 100, d.claimOutlets),
     areas: Object.fromEntries(Object.keys(STORY_AREAS).map((a) => [a, bool(o.areas?.[a], d.areas[a])])),
   };
@@ -77,6 +90,7 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export function sayable(text, n = 130) {
   let t = String(text || '')
     .replace(/https?:\/\/\S+/g, '')
+    .replace(/(?:^|\s)(?:[\w-]+\.)+[a-z]{2,}\/\S*/gi, ' ') // bare short links ("reut.rs/3XSAeEw", 19 Dec 2026)
     .replace(/\p{Extended_Pictographic}|️/gu, '')
     .replace(/#(\w)/g, '$1')
     .replace(/^\W*(?:breaking|just in|update|developing|urgent)\s*(?:news)?\s*[:|—–-]\s*/i, '')
@@ -263,14 +277,21 @@ export function pickStoryVideo(storylines, past, settings, now, covered = [], ba
     if (!st?.id || !st.headline) continue;
     const isHot = !!hotOf(st);
     if (fromTelegram({ url: st.url })) { if (isHot) note(st, 'Led by a Telegram post: no AI voice or captions on Telegram text.'); continue; }
+    // What we know: a Hot or Breaking story in any geopolitics region, not only the regions switched on
+    // for the claim formats (it only reports what's known, so it fits everywhere but US and Canadian politics)
+    const hotNow = balance?.hot?.get(storyKey(st.id)) || null;
+    const special = s.special && hotNow && !GEO_OUT.has(st.region) && !done.has(`special|${st.id}`) && !told.has(st.id)
+      && outlets(st) >= s.specialOutlets && coveredBy(st, covered) === null && knownOf(st).length >= 2;
+    if (special) out.push({ format: 'special', story: st, at: hotNow.lastAt || Date.parse(st.lastSeen || st.firstSeen) });
     if (!videoArea(st, s)) {
+      if (special) { if (balance?.on && !isHot) note(st, `${FORMATS.special} fits.`, { format: 'special' }); continue; }
       if (isHot) note(st, `Story videos (who claimed it, who confirmed it, who had it first) are for ${areaNames(s)} stories only${['us-politics', 'ca-politics'].includes(st.region) ? ': US and Canadian news is usually confirmed' : ''}.`);
       continue;
     }
     const firstEv = ev(st, 'first')[0];
     const coverText = told.has(st.id) ? null : coveredBy(st, covered);
     const fresh = !told.has(st.id) && coverText === null;
-    const before = out.length;
+    const before = out.length - (special ? 1 : 0);
     // Claim → Confirmed: confirmed in the last 6 hours, at least 30 minutes after a claim of something that happened, 4+ outlets.
     if (s.claim && fresh && !done.has(`claim|${st.id}`) && st.status === 'corroborated' && outlets(st) >= s.claimOutlets) {
       const pair = claimPair(st);
@@ -288,6 +309,8 @@ export function pickStoryVideo(storylines, past, settings, now, covered = [], ba
       const change = changeSince(st, since);
       if (change) out.push({ format: 'update', story: st, at: Date.parse(change.at), since });
     }
+    // a story another format fits gets that one: What we know is for Hot stories nothing else tells
+    if (special && out.length > before + 1) out.splice(before, 1);
     if (out.length > before) {
       if (balance?.on && !isHot) for (const p of out.slice(before)) note(st, `${FORMATS[p.format]} fits; not Breaking or Hot in the last 12 hours, so it goes only when no Breaking or Hot story fits.`, { format: p.format });
     } else if (isHot) {
@@ -335,6 +358,31 @@ function whyNoFormat(st, s, now) {
   return parts.length ? `No video type fits: ${parts.join('; ')}.` : 'Claim → Confirmed and Who said it first are switched off.';
 }
 
+/** Regions a What we know video never covers: US and Canadian news only reports (8 Dec 2026 rule) and has its lean videos. */
+const GEO_OUT = new Set(['us-politics', 'ca-politics']);
+
+/**
+ * What's reported so far, for a What we know video: up to 3 moments with words, oldest first,
+ * one per outlet, never from Telegram. A side's claim is marked so the voice says "X claims".
+ */
+export function knownOf(st) {
+  const seen = new Set();
+  const out = [];
+  const moments = (st.events || []).filter((e) => ['first', 'witness', 'claim'].includes(e.kind) && e.text && e.by && !fromTelegram(e))
+    .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  // the first report, then independent reports before more claims, each in time order
+  const [head, ...rest] = moments;
+  const order = head ? [head, ...rest.filter((e) => e.kind !== 'claim'), ...rest.filter((e) => e.kind === 'claim')] : [];
+  for (const e of order) {
+    const key = sayable(e.text, 60).toLowerCase();
+    if (seen.has(e.by) || seen.has(key)) continue;
+    seen.add(e.by); seen.add(key);
+    out.push(e);
+    if (out.length >= 3) break;
+  }
+  return out.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+}
+
 /** What changed in a storyline after `since` (ms): confirmed, disputed, or a new side's claim. Never from Telegram. */
 export function changeSince(st, since) {
   const after = (st.events || []).filter((e) => Date.parse(e.at) > since && !fromTelegram(e));
@@ -354,9 +402,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const chip = (k, t) => `<span class="chip ${k}">${esc(t)}</span>`;
 const END = 'Live map: link in bio';
 /** How a caption or title opens, per format, in plain words. */
-const TITLE_LEAD = { claim: 'Confirmed:', first: 'Who had it first?', update: 'Update:' };
+const TITLE_LEAD = { claim: 'Confirmed:', first: 'Who had it first?', update: 'Update:', special: 'What we know:' };
 /** A question for the comments, per format (fix 3 of the video research). */
-const ASK = { claim: 'Would you have believed the first claim?', first: 'Who do you read first?', update: 'What do you think happens next?' };
+const ASK = { claim: 'Would you have believed the first claim?', first: 'Who do you read first?', update: 'What do you think happens next?', special: 'What do you want to know next?' };
 
 /** Which played map to draw on, and where: the topic's place on the Middle East or Ukraine map; no map elsewhere. */
 /** Outlet names that pop in one by one under a count (fix 6: something new on screen every second). */
@@ -379,10 +427,10 @@ export function sceneOf(st, topic) {
 /**
  * The video's script and captions.
  * @param {{format, story, since?}} pick  from pickStoryVideo
- * @param {object} o  { topic: hierarchy node ({label, place}), now: ms }
+ * @param {object} o  { topic: hierarchy node ({label, place}), now: ms, events: the server's events.json (travel advice, What we know only) }
  * @returns {{id, format, series, storyId, headline, slug, nomap, segs, captions, link}}
  */
-export function storyVideoSpec(pick, { topic = null, now = Date.now() } = {}) {
+export function storyVideoSpec(pick, { topic = null, now = Date.now(), events = null } = {}) {
   const st = pick.story;
   const { slug, nomap, scene } = sceneOf(st, topic);
   const n = outlets(st);
@@ -428,6 +476,25 @@ export function storyVideoSpec(pick, { topic = null, now = Date.now() } = {}) {
     segs.push({ say: `${n} outlets in ${took.say}. Who do you read first? Follow In the Loop to see who breaks the news.`, show: `${n} outlets in ${took.show}. Who do you read first? Follow In the Loop to see who breaks the news.`,
       big: `<em>${n}</em> in ${esc(took.show)}`, small: `since ${clock(first.at)}`, chip: chip('confirmed', 'Confirmed'),
       end: end('Who had it <em>first?</em>', 'Every story on our map shows who reported it first, and who followed.') });
+  } else if (pick.format === 'special') {
+    const known = knownOf(st);
+    const ok = st.status === 'corroborated';
+    const advice = adviceFor(countriesIn(`${st.headline} ${known.map((e) => e.text).join(' ')}`).map((c) => c.name), events, { now });
+    hook = `${n} outlets are reporting it. Here's what we know so far.`;
+    segs = [{ say: `${dot(spoken(head))} Here's what we know so far.`, show: `${dot(head)} Here's what we know so far.`,
+      big: `<em data-count="1,${n}" data-dur="1.6">1</em> outlets`, small: `on it · since ${clock(st.firstSeen || known[0].at)}`, chip: chip(ok ? 'confirmed' : 'reported', ok ? 'Confirmed' : 'Reported'), scene }];
+    known.forEach((e, i) => {
+      const claim = e.kind === 'claim' && !!e.side;
+      const side = sideName(e.side);
+      const who = claim ? `${e.by} reports ${side}${/s$/.test(side) ? "'" : "'s"} claim` : e.by;
+      segs.push({ say: `${i === 0 ? 'First' : 'Then'}, at ${clock(e.at)}. ${who}: ${spoken(sayable(e.text))}.`, show: `${clock(e.at)}. ${who}: ${sayable(e.text)}`,
+        big: `<em>${esc(clock(e.at))}</em>`, small: `${dayOf(e.at)} · ${e.by}`, chip: claim ? chip('claimed', `${cap(sideName(e.side))} claims`) : chip(ok ? 'confirmed' : 'reported', ok ? 'Confirmed' : 'Reported'), scene: 'same',
+        panel: `<div class="card${claim ? '' : ' ok'} pop" data-d=".3"><b>${i === 0 ? 'First report' : claim ? `${esc(cap(sideName(e.side)))} claims` : 'Also reported'}</b><span>${esc(e.by)}</span><i>“${esc(sayable(e.text))}”</i></div>` });
+    });
+    if (advice) segs.push({ say: advice.say, big: '<em>Travel</em>', small: `${advice.country} · US and UK advice`, scene: 'same',
+      panel: `<div class="card pop" data-d=".3"><b>What this means for you</b><span>${esc(advice.chip)}</span><i>${esc(advice.say.replace(/^If you're travelling: /, ''))}</i></div>` });
+    segs.push({ say: 'What do you want to know next? Follow In the Loop to see how it develops.',
+      end: end('What we <em>know.</em>', 'Every story on our map shows who reported what, and when.') });
   } else {
     const change = changeSince(st, pick.since);
     const first = ev(st, 'first')[0];
@@ -454,7 +521,8 @@ export function storyVideoSpec(pick, { topic = null, now = Date.now() } = {}) {
   const link = storyMapUrl(st);
   const id = `${pick.format}-${storyKey(st.id)}-${new Date(now).toISOString().slice(0, 10).replace(/-/g, '')}`;
   const series = FORMATS[pick.format];
-  return { id, format: pick.format, series, storyId: st.id, region: st.region || null, headline: head, slug, nomap, segs, link, captions: captionsOf({ format: pick.format, hook, head, link }) };
+  const extra = pick.format === 'special' ? adviceFor(countriesIn(st.headline).map((c) => c.name), events, { now })?.line || null : null;
+  return { id, format: pick.format, series, storyId: st.id, region: st.region || null, headline: head, slug, nomap, segs, link, captions: captionsOf({ format: pick.format, hook, head, link, extra }) };
 }
 
 /** Cut `s` at a word so it fits in `room` units of `channel`'s count. */
@@ -466,7 +534,7 @@ function fit(channel, s, room) {
 }
 
 /** Captions for every channel: links to the story on the map, tagged per channel. */
-export function captionsOf({ format, series, hook, head, link }) {
+export function captionsOf({ format, series, hook, head, link, extra = null }) {
   // Plain words, not our format names (video research, 6 Dec 2026: "Claim → Confirmed: …" means nothing to a scroller).
   const lead = TITLE_LEAD[format] ?? (series ? `${series}:` : '');
   const text = (ch) => {
@@ -475,7 +543,7 @@ export function captionsOf({ format, series, hook, head, link }) {
     const room = LIMITS[ch] - lengthFor(ch, `${top}\n\n${tail}`);
     return room > 20 ? `${top}\n\n${fit(ch, hook, room)}${tail}` : `${fit(ch, top, LIMITS[ch] - lengthFor(ch, tail))}${tail}`;
   };
-  const short = [`${lead} ${head}`.trim(), hook, ASK[format], END].filter(Boolean).join('\n');
+  const short = [`${lead} ${head}`.trim(), hook, extra, ASK[format], END].filter(Boolean).join('\n');
   const youtubeTitle = fit('youtubeTitle', `${lead} ${head}`.trim(), LIMITS.youtubeTitle - 9); // room for " #Shorts"
   return {
     bluesky: { text: text('bluesky') },
@@ -483,6 +551,6 @@ export function captionsOf({ format, series, hook, head, link }) {
     x: { text: text('x') },
     tiktok: { text: short },
     instagram: { text: short },
-    youtube: { title: youtubeTitle, text: `${hook}\n\nFollow the story live: ${tagUrl(link, 'youtube', { campaign: 'story-video' })}` },
+    youtube: { title: youtubeTitle, text: `${hook}${extra ? `\n\n${extra}` : ''}\n\nFollow the story live: ${tagUrl(link, 'youtube', { campaign: 'story-video' })}` },
   };
 }
