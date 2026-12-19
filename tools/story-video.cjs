@@ -245,6 +245,7 @@ async function main() {
   const [specFile, site, out, sfx, music] = process.argv.slice(2);
   const spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
   const work = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'story-video-'));
+  let check = null;
   // the voice: one file per segment
   const vo = path.join(work, 'vo');
   fs.mkdirSync(vo, { recursive: true });
@@ -284,8 +285,10 @@ async function main() {
     await p.evaluate(`(${setup.toString()})(${JSON.stringify(CSS)}, ${JSON.stringify(HTML)}, ${JSON.stringify(plan)})`);
     await p.waitForTimeout(400);
     const FPS = 30;
+    check = await require('./check-video.cjs').start(); // what a viewer would notice (src/video-check.js)
     for (let i = 0; i < Math.ceil(plan.total * FPS); i++) {
       await p.evaluate((v) => window.__renderAt(v), i / FPS);
+      if (check.due(i / FPS)) await check.read(p, '#stage [id^="k-"], #k-cap', i / FPS); // our own words, not the map's labels
       await p.screenshot({ path: path.join(frames, `f${String(n++).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 92 });
     }
   } finally { await b.close(); server.close(); }
@@ -304,6 +307,7 @@ async function main() {
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...ins, '-filter_complex', fx.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], { stdio: 'inherit' });
   fs.rmSync(work, { recursive: true, force: true });
   console.log(`wrote ${out}: ${plan.total.toFixed(1)} s, ${n} frames`);
+  check?.finish(out, plan.total);
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });

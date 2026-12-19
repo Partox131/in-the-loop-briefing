@@ -68,6 +68,8 @@ jobs:
             rm -rf "$RUNNER_TEMP/clips"
             git clone -q --depth 1 --branch clips "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$RUNNER_TEMP/clips"
             cp "out/$f" "$RUNNER_TEMP/clips/$f"
+            c="${f%.mp4}.check.json"  # the video checker's report (src/video-check.js), read by Studio
+            [ -f "out/$c" ] && cp "out/$c" "$RUNNER_TEMP/clips/$c" && git -C "$RUNNER_TEMP/clips" add "$c"
             git -C "$RUNNER_TEMP/clips" add "$f"
             git -C "$RUNNER_TEMP/clips" commit -q -m "Story video $f"
             git -C "$RUNNER_TEMP/clips" push -q origin clips && exit 0

@@ -112,8 +112,10 @@ async function main() {
     fs.mkdirSync(frames);
     const FPS = 30;
     const count = Math.ceil(total * FPS);
+    const check = await require('./check-video.cjs').start(); // what a viewer would notice (src/video-check.js)
     for (let i = 0; i < count; i++) {
       await p.evaluate((t) => window.render(t), i / FPS);
+      if (check.due(i / FPS)) await check.read(p, '#f', i / FPS);
       await p.locator('#f').screenshot({ path: path.join(frames, `f${String(i).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 90 });
     }
     // sound: the voice, a hit on the first frame, a whoosh into each part, the music bed
@@ -139,6 +141,7 @@ async function main() {
     // the whole script and its sources, per video channel (19 Dec 2026; Studio posts the evening video with them)
     fs.writeFileSync(out.replace(/\.mp4$/, '') + '.captions.json', JSON.stringify(videoCaptions(spec, { skip: telegramNames() }), null, 2) + '\n');
     console.log(`Wrote ${out}: ${total.toFixed(1)} s, ${spec.stories} stories, ${count} frames`);
+    check.finish(out, total);
   } finally {
     await browser.close();
     server?.close();

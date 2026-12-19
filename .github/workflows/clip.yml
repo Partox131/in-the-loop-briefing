@@ -159,7 +159,7 @@ jobs:
             for f in "$old"/story-*.mp4; do
               [ -f "$f" ] || continue
               b=$(basename "$f" .mp4); day="${b##*-}"
-              case "$keep" in *" $day "*) cp "$f" clips/ ;; esac
+              case "$keep" in *" $day "*) cp "$f" clips/; [ -f "${f%.mp4}.check.json" ] && cp "${f%.mp4}.check.json" clips/ ;; esac
             done
             # today's other round-up stays too (the evening run keeps the morning video, 19 Dec 2026)
             today=$(TZ=America/Toronto date +%F)
