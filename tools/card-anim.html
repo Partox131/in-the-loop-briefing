@@ -1,0 +1,77 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// The alert's share card, animated for an Instagram Reel (9:16, 19 Dec 2026; from the givemotion ideas).
+// It starts from the card the server already drew (src/share-card.js via src/card-render.js), so the
+// words and the map are exactly the Story card's. Each frame shows its parts in turn: the rows of
+// pixels that differ from the background, split at gaps, rise into place one after another; the map
+// (the tallest part) grows in and then pushes in slowly, with rings pulsing from the marker; the row
+// under the map (who reported it) wipes in from the left. tools/card-video.cjs draws each frame.
+(() => {
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const full = document.createElement('canvas'); full.width = 1080; full.height = 1920;
+const clamp = (x) => Math.max(0, Math.min(1, x)), out3 = (x) => 1 - (1 - clamp(x)) ** 3, back = (x) => { x = clamp(x); return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2; };
+let bands = [], mapB = null, marker = null, bg = '#FFFFFF', ring = '#3047D6';
+const hex = (r, g, b) => '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('');
+
+/** Load the card and find its parts. Returns what it found, for the log and the tests. */
+window.build = async (src) => {
+  const img = new Image(); img.src = src; await img.decode();
+  const f = full.getContext('2d'); f.drawImage(img, 0, 0, 1080, 1920);
+  const d = f.getImageData(0, 0, 1080, 1920).data;
+  const [r0, g0, b0] = [d[(20 * 1080 + 20) * 4], d[(20 * 1080 + 20) * 4 + 1], d[(20 * 1080 + 20) * 4 + 2]];
+  bg = hex(r0, g0, b0);
+  const dark = r0 + g0 + b0 < 300; ring = dark ? '#7C8FFF' : '#3047D6'; // THEMES.dark.loop / THEMES.light.loop
+  const off = (i) => Math.abs(d[i] - r0) + Math.abs(d[i + 1] - g0) + Math.abs(d[i + 2] - b0) > 40; // JPEG noise stays under it
+  const busy = [];
+  for (let y = 0; y < 1920; y++) { let n = 0; for (let x = 60; x < 1020; x += 3) if (off((y * 1080 + x) * 4)) n++; busy.push(n > 1); }
+  let s = null, gap = 0; bands = [];
+  for (let y = 0; y < 1920; y++) {
+    if (busy[y]) { if (s == null) s = y; gap = 0; } else if (s != null && ++gap > 18) { bands.push([s, y - gap + 1]); s = null; }
+  }
+  if (s != null) bands.push([s, 1920]);
+  bands = bands.filter(([a, b]) => b - a > 6);
+  if (!bands.length) throw new Error('the card looks empty');
+  mapB = bands.reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a));
+  // the marker: pixels of the loop blue inside the map
+  let sx = 0, sy = 0, k = 0;
+  const [mr, mg, mb] = dark ? [124, 143, 255] : [48, 71, 214];
+  for (let y = mapB[0]; y < mapB[1]; y += 2) for (let x = 60; x < 1020; x += 2) {
+    const i = (y * 1080 + x) * 4;
+    if (Math.abs(d[i] - mr) + Math.abs(d[i + 1] - mg) + Math.abs(d[i + 2] - mb) < 60) { sx += x; sy += y; k++; }
+  }
+  marker = k > 8 ? [sx / k, sy / k] : null;
+  return { bands, map: mapB, mapIndex: bands.indexOf(mapB), marker, bg };
+};
+
+/** When each part starts (seconds), and how long the clip is. */
+window.timing = () => ({ starts: bands.map((_, i) => 0.15 + i * 0.28), total: Math.max(6, 0.15 + bands.length * 0.28 + 3.5) });
+
+window.render = (t) => {
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, 1920);
+  const under = bands.findIndex(([a]) => a > mapB[1]); // the row under the map: who reported it
+  bands.forEach(([a, b], i) => {
+    const start = 0.15 + i * 0.28, q = out3((t - start) / 0.5);
+    if (q <= 0) return;
+    ctx.save(); ctx.globalAlpha = q;
+    if (a === mapB[0]) {
+      ctx.beginPath(); ctx.rect(0, a, 1080, b - a); ctx.clip();
+      const z = 1.12 - 0.12 * back((t - start) / 0.7) + 0.05 * clamp((t - start - 0.7) / 6);
+      const cx = marker ? marker[0] : 540, cy = marker ? marker[1] : (a + b) / 2;
+      ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
+      ctx.drawImage(full, 0, a, 1080, b - a, 0, a, 1080, b - a);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      if (marker && t > start + 0.5) for (const o of [0, 0.6]) {
+        const ph = ((t - start - 0.5 + o) % 1.2) / 1.2;
+        ctx.globalAlpha = (1 - ph) * 0.8; ctx.strokeStyle = ring; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(marker[0], marker[1], 30 + 110 * ph, 0, Math.PI * 2); ctx.stroke();
+      }
+    } else if (i === under && b - a < 140) {
+      ctx.beginPath(); ctx.rect(0, a, 1080 * out3((t - start) / 1.4), b - a); ctx.clip();
+      ctx.drawImage(full, 0, a, 1080, b - a, 0, a, 1080, b - a);
+    } else ctx.drawImage(full, 0, a, 1080, b - a, 0, a + (1 - q) * 40, 1080, b - a);
+    ctx.restore();
+  });
+};
+})();
+</script></body></html>

@@ -15,12 +15,12 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=b45fbfcf8e';
-import { isJustIn } from './just-in.js?v=b45fbfcf8e';
-import { tagUrl } from './utm.js?v=b45fbfcf8e';
-import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=b45fbfcf8e';
-import { cleanLeanSettings, LEAN_DEFAULTS } from './lean-video.js?v=b45fbfcf8e';
-import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=b45fbfcf8e';
+import { lengthFor, LIMITS } from './social-publish.js?v=344587ef1e';
+import { isJustIn } from './just-in.js?v=344587ef1e';
+import { tagUrl } from './utm.js?v=344587ef1e';
+import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=344587ef1e';
+import { cleanLeanSettings, LEAN_DEFAULTS } from './lean-video.js?v=344587ef1e';
+import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=344587ef1e';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -28,9 +28,10 @@ const HOUR = 60 * MIN;
 /**
  * The channels alerts may go to: text posts, plus the story's share card as an
  * Instagram Story (`igstory`, 3 Dec 2026), drawn on the server by
- * src/card-render.js. No Instagram feed, TikTok or YouTube (they need video).
+ * src/card-render.js, and that card animated as an Instagram Reel (`igreel`,
+ * 19 Dec 2026, made by the public repo's Card video workflow). No TikTok or YouTube.
  */
-export const ALERT_CHANNELS = ['bluesky', 'threads', 'x', 'igstory'];
+export const ALERT_CHANNELS = ['bluesky', 'threads', 'x', 'igstory', 'igreel'];
 
 /** Defaults (2 Dec 2026). The editor tunes them in Studio's Alerts section. */
 export const DEFAULT_SETTINGS = {
@@ -43,7 +44,9 @@ export const DEFAULT_SETTINGS = {
   hot: { push: true, post: true, maxPerDay: 6 },
   // igstory: the alert's share card as an Instagram Story. Off for the editor's test on 3 Dec 2026, on since
   // 4 Dec 2026 ("I want breaking news and hot news cards to be automatically be posted on instagram's stories").
-  channels: { bluesky: true, threads: true, x: true, igstory: true },
+  // igreel: the card animated as an Instagram Reel (19 Dec 2026). Built on, posting off: the same night the
+  // editor paused every video but the morning and evening ones ("for now").
+  channels: { bluesky: true, threads: true, x: true, igstory: true, igreel: false },
   // The morning video (the daily clip in the drafts) goes to Instagram (as a Reel),
   // TikTok and YouTube on its own after the same hold (2 Dec 2026: "tiktok and
   // youtube can be the morning one for now"; Instagram added 3 Dec 2026 once its
@@ -56,13 +59,17 @@ export const DEFAULT_SETTINGS = {
   // video channels above after the same hold (19 Dec 2026, after the Fort Emergency review).
   evening: { on: true },
   // Story videos made from the news and posted on their own (src/story-video.js; 5 Dec 2026).
-  story: STORY_DEFAULTS,
+  story: { ...STORY_DEFAULTS, on: false }, // paused 19 Dec 2026 (see v below)
   // US and Canadian lean videos, a pipeline of their own with their own cap (src/lean-video.js; 15 Dec 2026).
-  lean: LEAN_DEFAULTS,
+  lean: { ...LEAN_DEFAULTS, on: false },   // paused 19 Dec 2026 (see v below)
   // Which Hot card or story video goes next: a score for how big the story is, balanced across regions and
   // video types (src/post-score.js; 6 Dec 2026). Breaking never waits for it.
   balance: BALANCE_DEFAULTS,
-  v: 2,                    // settings version: files without it predate Instagram Stories being on
+  // Settings version: files before 2 predate Instagram Stories being on; files before 3 predate the
+  // video pause (19 Dec 2026, the editor: "only the morning video and the evening video... For the rest
+  // of the videos, let's pause them for now"), so story and lean videos turn off once. Studio's switches
+  // turn them back on, and a file saved since keeps that choice.
+  v: 3,
 };
 
 /** Video channels the morning clip may go to on its own. */
@@ -72,6 +79,9 @@ export const BRIEF_CHANNELS = ['bluesky', 'threads', 'x'];
 
 const int = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Math.round(Number(v)))) : d);
 const bool = (v, d) => (typeof v === 'boolean' ? v : d);
+
+/** Story and lean videos are off in a file saved before the 19 Dec 2026 video pause (version 3). */
+const paused = (x, o, key) => (o.v >= 3 && typeof o[key]?.on === 'boolean' ? x : { ...x, on: false });
 
 /** Settings from a file or a form, with every value in range and defaults filled in. */
 export function cleanSettings(o = {}) {
@@ -90,10 +100,10 @@ export function cleanSettings(o = {}) {
     video: Object.fromEntries(VIDEO_CHANNELS.map((ch) => [ch, bool(v[ch], d.video[ch])])),
     brief: Object.fromEntries(BRIEF_CHANNELS.map((ch) => [ch, bool(br[ch], d.brief[ch])])),
     evening: { on: bool(ev.on, d.evening.on) },
-    story: cleanStorySettings(o.story),
-    lean: cleanLeanSettings(o.lean),
+    story: paused(cleanStorySettings(o.story), o, 'story'),
+    lean: paused(cleanLeanSettings(o.lean), o, 'lean'),
     balance: cleanBalance(o.balance),
-    v: 2,
+    v: 3,
   };
 }
 
@@ -164,6 +174,10 @@ function fit(channel, s, n) {
  */
 export function composeAlert(item, channel, now = new Date()) {
   if (channel === 'igstory') return { text: '' }; // the card alone: Stories take no caption
+  if (channel === 'igreel') { // an Instagram caption: links don't work there, the bio link does
+    const by = reportedBy(item);
+    return { text: `${alertLabel(item, now)}\n\n${String(item.headline || '').trim()}${by ? `\n\n${by}` : ''}\n\nFull story: link in bio` };
+  }
   const head = alertLabel(item, now);
   const by = reportedBy(item);
   const link = alertLink(item, channel);
