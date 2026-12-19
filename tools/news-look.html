@@ -368,7 +368,8 @@ window.render = (t) => {
         const c = s.count; l.big.style.opacity = rng(0.9, 1.15, u); l.num.textContent = Math.round(c.n * ease((u - 1.0) / 0.6)).toLocaleString('en-US');
         l.icons.forEach((x, k) => { const q = clamp((u - 1.1 - k * 0.6 / l.icons.length) / 0.18); x.style.opacity = q; x.style.transform = `scale(${(0.3 + 0.7 * back(q)).toFixed(3)})`; });
       }
-      const txt = s.source || '', n = Math.floor(txt.length * clamp((u - 1.3) / 0.6)); // typed early enough to read (video check, 19 Dec 2026) l.src.textContent = txt.slice(0, n) + (n > 0 && n < txt.length ? '▌' : '');
+      const txt = s.source || '', n = Math.floor(txt.length * clamp((u - 1.3) / 0.6)); // typed early enough to read (video check, 19 Dec 2026)
+      l.src.textContent = txt.slice(0, n) + (n > 0 && n < txt.length ? '▌' : '');
       if (l.pill) { const q = clamp((u - 2.9) / 0.3); l.pill.style.opacity = q; l.pill.style.transform = `scale(${(0.5 + 0.5 * back(q)).toFixed(3)})`; }
     }
   });
