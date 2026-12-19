@@ -1,0 +1,916 @@
+{
+  "generatedAt": "2026-12-19T15:35:46.530Z",
+  "site": "https://inthelooplive.com/",
+  "hours": 24,
+  "areas": [
+    {
+      "id": "middle-east",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=middle-east",
+      "label": "Middle East",
+      "stories": 464,
+      "posts": 778,
+      "confirmed": 35,
+      "disputed": 0,
+      "newStories": 143,
+      "busiestPlace": "War in Iran",
+      "top": [
+        {
+          "headline": "Kataib Hezbollah downplays claims it has been brought under Iraqi state control.",
+          "url": "https://www.thenationalnews.com/news/mena/2026/12/19/iraq-militias-kataib-hezbollah/",
+          "page": "https://inthelooplive.com/story/zusevh8x/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The National",
+            "Shafaq News",
+            "Al Jazeera",
+            "The Cradle",
+            "Press TV",
+            "Iran International"
+          ],
+          "outletCount": 11,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-18T18:51:32.000Z",
+          "lastSeen": "2026-12-19T14:27:24.000Z"
+        },
+        {
+          "headline": "Yemen's Houthis say they hit three power stations in Saudi Arabia's Jazan region, no Saudi confirmation",
+          "url": "https://bsky.app/profile/reuters.com/post/3n4zlg2lf2p2s",
+          "page": "https://inthelooplive.com/story/tyjr0o86/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "Middle East Eye",
+            "Gulf News",
+            "The New Arab",
+            "Japan Today",
+            "Arab News"
+          ],
+          "outletCount": 9,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-18T16:58:52.000Z",
+          "lastSeen": "2026-12-19T14:03:07.000Z"
+        },
+        {
+          "headline": "Eisenkot says Israel won't leave Gaza for 'foreseeable future'.",
+          "url": "https://www.france24.com/en/eisenkot-says-israel-won-t-leave-gaza-for-foreseeable-future",
+          "page": "https://inthelooplive.com/story/boalt8nn/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "France 24",
+            "Japan Today",
+            "CNA",
+            "Al-Monitor",
+            "Al Jazeera",
+            "Quds News Network"
+          ],
+          "outletCount": 8,
+          "place": "Gaza",
+          "firstSeen": "2026-12-18T16:29:34.000Z",
+          "lastSeen": "2026-12-19T14:15:42.000Z"
+        },
+        {
+          "headline": "Two oil tankers hit mines in Strait of Hormuz — Iranian military.",
+          "url": "https://tass.com/world/2238309",
+          "page": "https://inthelooplive.com/story/s0ubaazk/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "TASS",
+            "Press TV",
+            "Shafaq News",
+            "The Cradle",
+            "Al Mayadeen",
+            "Fotros Resistance"
+          ],
+          "outletCount": 8,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-18T17:54:39.000Z",
+          "lastSeen": "2026-12-19T13:14:20.000Z"
+        },
+        {
+          "headline": "Hamas accuses Israel's Eisenkot of 'blatant disregard' for Gaza ceasefire",
+          "url": "https://bsky.app/profile/en.france24.com/post/3n4zpn4flfd2k",
+          "page": "https://inthelooplive.com/story/568g2jcs/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "France 24",
+            "The New Arab",
+            "Al-Monitor",
+            "CNA",
+            "Arab News",
+            "Middle East Eye"
+          ],
+          "outletCount": 6,
+          "place": "Gaza",
+          "firstSeen": "2026-12-19T11:11:43.000Z",
+          "lastSeen": "2026-12-19T14:50:54.000Z"
+        },
+        {
+          "headline": "🔊 Second violating tanker catches fire in Strait of Hormuz: Iranian Navy.",
+          "url": "https://t.me/Irna_en/43354",
+          "page": "https://inthelooplive.com/story/s0ubaazk/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "IRNA",
+            "Press TV",
+            "Mehr News",
+            "Al Mayadeen",
+            "Anadolu Agency",
+            "WarFront Witness"
+          ],
+          "outletCount": 6,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-18T19:56:45.000Z",
+          "lastSeen": "2026-12-19T07:30:22.000Z"
+        },
+        {
+          "headline": "Syria, Nepal push for independent UN probe of Israeli fire that killed four peacekeepers",
+          "url": "https://bsky.app/profile/reuters.com/post/3n4znep4gcu2a",
+          "page": "https://inthelooplive.com/story/6t9n9zpz/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "CNN",
+            "Al-Monitor",
+            "The Cradle",
+            "Anadolu Agency",
+            "Arab News"
+          ],
+          "outletCount": 6,
+          "place": "Syria",
+          "firstSeen": "2026-12-19T11:45:40.000Z",
+          "lastSeen": "2026-12-19T15:30:05.952Z"
+        },
+        {
+          "headline": "Security Council says UNIFIL to continue missions during 2027 drawdown.",
+          "url": "https://www.naharnet.com/stories/en/324555-security-council-says-unifil-to-continue-missions-during-2027-drawdown",
+          "page": "https://inthelooplive.com/story/ghlvs4hu/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Naharnet",
+            "The New Arab",
+            "CNA",
+            "Al-Monitor",
+            "Arab News"
+          ],
+          "outletCount": 5,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-18T17:41:48.000Z",
+          "lastSeen": "2026-12-18T21:48:17.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "eastern-europe",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=eastern-europe",
+      "label": "Eastern Europe",
+      "stories": 299,
+      "posts": 479,
+      "confirmed": 32,
+      "disputed": 0,
+      "newStories": 71,
+      "busiestPlace": "Ukraine–Russia war",
+      "top": [
+        {
+          "headline": "Valerii Zaluzhnyi, Ukraine’s former commander in chief, tenders his resignation as Ukraine’s ambassador to Britain, according to Ukrainska Pravda — Meduza",
+          "url": "https://bsky.app/profile/meduza.io/post/3n4xmevfk7k2r",
+          "page": "https://inthelooplive.com/story/gmvmv70t/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Meduza",
+            "RFE/RL",
+            "Kyiv Post",
+            "Ukrinform",
+            "Anadolu Agency",
+            "Kyiv Independent"
+          ],
+          "outletCount": 9,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-18T17:17:00.000Z",
+          "lastSeen": "2026-12-19T07:06:36.389Z"
+        },
+        {
+          "headline": "Japan pledges $3.5 billion World Bank 2027 budget support to Ukraine, Zelensky says",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4zjjzxjcs2v",
+          "page": "https://inthelooplive.com/story/27iyi6ic/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Ukrainska Pravda",
+            "Kyiv Post",
+            "Interfax-Ukraine",
+            "Anadolu Agency",
+            "Ukrinform"
+          ],
+          "outletCount": 6,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-19T10:03:00.000Z",
+          "lastSeen": "2026-12-19T12:51:35.562Z"
+        },
+        {
+          "headline": "Ukraine's General Staff confirms strike on one of southern Russia's largest oil refineries",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n4zqg4lzes24",
+          "page": "https://inthelooplive.com/story/b0mkqgu8/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrainska Pravda",
+            "Kyiv Post",
+            "Kyiv Independent",
+            "Ukrinform",
+            "OSINT Live"
+          ],
+          "outletCount": 5,
+          "place": "Strikes inside Russia",
+          "firstSeen": "2026-12-18T20:19:00.000Z",
+          "lastSeen": "2026-12-19T14:39:39.336Z"
+        },
+        {
+          "headline": "SBU formally identifies suspect behind Kyiv car bomb attack that killed 3 military servicemen",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4zdwmufjk2q",
+          "page": "https://inthelooplive.com/story/wi2fjlkl/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Kyiv Post",
+            "Arab News",
+            "RFE/RL"
+          ],
+          "outletCount": 4,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-18T18:00:14.000Z",
+          "lastSeen": "2026-12-19T14:59:50.000Z"
+        },
+        {
+          "headline": "Russia loses 1,718 more soldiers in war against Ukraine.",
+          "url": "https://kyivindependent.com/general-staff-russia-has-lost-1-694-757-troops-in-ukraine-since-feb-24-2022/",
+          "page": "https://inthelooplive.com/story/gimj19on/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Ukrinform",
+            "Ukrainska Pravda",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-19T04:52:00.000Z",
+          "lastSeen": "2026-12-19T08:23:39.000Z"
+        },
+        {
+          "headline": "Russian forces launched another attack on Zaporizhzhia, hitting the Voznesenivskyi district, sparking a fire, damaging a multistory apartment building, and injuring at least two p…",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4yz7y4ccc2n",
+          "page": "https://inthelooplive.com/story/ijt7wmzi/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Ukrainska Pravda",
+            "Ukrinform"
+          ],
+          "outletCount": 3,
+          "place": "Front line",
+          "firstSeen": "2026-12-18T19:05:00.000Z",
+          "lastSeen": "2026-12-19T12:28:00.000Z"
+        },
+        {
+          "headline": "Russian forces struck an arts and culture college in central Dnipro on Friday evening, Dec. 18, wounding a 17-year-old boy and a 48-year-old man, regional officials said.",
+          "url": "https://bsky.app/profile/kyivpost.com/post/3n4yyyngguk2n",
+          "page": "https://inthelooplive.com/story/o5oxg54a/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Ukrinform",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 3,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-18T19:39:00.000Z",
+          "lastSeen": "2026-12-19T13:59:00.000Z"
+        },
+        {
+          "headline": "Three ships hit by drones off Romania’s Black Sea coast",
+          "url": "https://bsky.app/profile/politico.eu/post/3n4zbupmgni2y",
+          "page": "https://inthelooplive.com/story/1xumwqcy/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "POLITICO Europe",
+            "Kyiv Independent",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 3,
+          "place": "Black Sea and Crimea",
+          "firstSeen": "2026-12-18T18:52:00.000Z",
+          "lastSeen": "2026-12-19T10:19:22.389Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "east-asia",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=east-asia",
+      "label": "East Asia",
+      "stories": 49,
+      "posts": 63,
+      "confirmed": 4,
+      "disputed": 0,
+      "newStories": 9,
+      "busiestPlace": "Taiwan",
+      "top": [
+        {
+          "headline": "⚡️ 🇺🇸 🇹🇼 🇨🇳 — President Donald Trump: Chips are made in Taiwan.",
+          "url": "https://t.me/Alsaa_plus_EN/36162",
+          "page": "https://inthelooplive.com/story/qbjnifms/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Alsaa Live News",
+            "Clash Report"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-18T21:36:23.000Z",
+          "lastSeen": "2026-12-19T07:12:54.000Z"
+        },
+        {
+          "headline": "WarMonitor He's not one of us..",
+          "url": "https://t.me/OSINTLive/604021",
+          "page": "https://inthelooplive.com/story/ipp92va0/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "OSINT Live",
+            "The Defender Dome"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-18T23:11:42.000Z",
+          "lastSeen": "2026-12-18T23:20:36.000Z"
+        },
+        {
+          "headline": "China calls Japan's updated security documents threat to regional peace.",
+          "url": "https://japantoday.com/category/politics/China-calls-Japan%27s-updated-security-documents-threat-to-regional-peace",
+          "page": "https://inthelooplive.com/?alert=j1cy42my&topic=us-china",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Japan Today",
+            "BBC"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-19T03:10:23.000Z",
+          "lastSeen": "2026-12-19T07:37:11.000Z"
+        },
+        {
+          "headline": "Trump labels Taiwan-made chips as ‘made in China’.",
+          "url": "https://www.japantimes.co.jp/business/2026/12/19/tech/trump-labels-taiwan-chips-china/",
+          "page": "https://inthelooplive.com/story/d5t4f5vd/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Japan Times",
+            "Hong Kong Free Press"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-19T00:42:09.000Z",
+          "lastSeen": "2026-12-19T02:37:00.000Z"
+        },
+        {
+          "headline": "There Is No Such Thing as ‘China’ in the AI Race",
+          "url": "https://bsky.app/profile/lawfaremedia.org/post/3n4xl6dxkxq2s",
+          "page": "https://inthelooplive.com/?alert=iaenpex3&topic=us-china",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Lawfare",
+            "Korea Times"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-18T16:23:00.000Z",
+          "lastSeen": "2026-12-18T18:00:29.264Z"
+        },
+        {
+          "headline": "OSINTdefender Standing next to South Korean President Lee Jae Myung, President Trump says his relationship is “very good” with both North Korean Leader Kim Jong-un and China’s Xi …",
+          "url": "https://t.me/OSINTLive/604001",
+          "page": "https://inthelooplive.com/story/15e2nf1x/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "OSINT Live",
+            "The Defender Dome"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-18T22:04:33.000Z",
+          "lastSeen": "2026-12-18T22:19:58.000Z"
+        },
+        {
+          "headline": "Original post on pbs.idv.tw",
+          "url": "https://bsky.app/profile/focus-taiwan-en.pbs.idv.tw.ap.brid.gy/post/3n4ypzqg6eil2",
+          "page": "https://inthelooplive.com/story/qi4g7hkx/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Central News Agency",
+            "Taipei Times"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-18T16:03:40.000Z",
+          "lastSeen": "2026-12-19T05:00:02.000Z"
+        },
+        {
+          "headline": "Chips, cables and drones: How Taiwan can help Europe reduce its reliance on China – European Council on Foreign Relations",
+          "url": "https://bsky.app/profile/ecfr.eu/post/3n4zh5wr2bu2s",
+          "page": "https://inthelooplive.com/?alert=gbfzkwuy&topic=taiwan",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "ECFR"
+          ],
+          "outletCount": 1,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-18T16:22:49.831Z",
+          "lastSeen": "2026-12-19T11:54:01.078Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "latin-america",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=latin-america",
+      "label": "Latin America",
+      "stories": 86,
+      "posts": 121,
+      "confirmed": 8,
+      "disputed": 0,
+      "newStories": 16,
+      "busiestPlace": "Cuba",
+      "top": [
+        {
+          "headline": "Colombia Turns to Ukraine for Help in Creating Anti-Drone Shield.",
+          "url": "https://militarnyi.com/en/news/colombia-turns-to-ukraine-for-help-in-creating-anti-drone-shield/",
+          "page": "https://inthelooplive.com/story/igkipdbv/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Militarnyi",
+            "Arab News",
+            "Interfax-Ukraine",
+            "WarFront Witness",
+            "Liveuamap"
+          ],
+          "outletCount": 5,
+          "place": "Colombia",
+          "firstSeen": "2026-12-18T17:16:40.000Z",
+          "lastSeen": "2026-12-19T08:49:09.000Z"
+        },
+        {
+          "headline": "High-level military planning is underway for a potential US operation in Cuba, according to three current US officials and one former official familiar with the discussions, but t…",
+          "url": "https://bsky.app/profile/cnn.com/post/3n4ynlkgb2t2s",
+          "page": "https://inthelooplive.com/?alert=cpqei7po&topic=cuba",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNN",
+            "Anadolu Agency",
+            "Independent",
+            "Tehran Times",
+            "WarFront Witness"
+          ],
+          "outletCount": 5,
+          "place": "Cuba",
+          "firstSeen": "2026-12-18T15:37:17.000Z",
+          "lastSeen": "2026-12-19T07:44:54.000Z"
+        },
+        {
+          "headline": "Disinformation in Haiti spirals in wake of Salvadoran deployment.",
+          "url": "https://www.arabnews.com/world/disinformation-in-haiti-spirals-in-wake-of-salvadoran-deployment-3017021",
+          "page": "https://inthelooplive.com/?alert=0kf92dns&topic=haiti",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "The Haitian Times",
+            "France 24",
+            "The Economist"
+          ],
+          "outletCount": 4,
+          "place": "Haiti",
+          "firstSeen": "2026-12-18T15:40:08.000Z",
+          "lastSeen": "2026-12-18T20:48:59.000Z"
+        },
+        {
+          "headline": "OSINTdefender A charter flight operated by Omni Air bearing a call sign associated with flights charted by U.S. Transportation Command landed at Naval Station Guantanamo Bay, Cuba…",
+          "url": "https://t.me/OSINTLive/604050",
+          "page": "https://inthelooplive.com/story/4bmi8bq2/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "OSINT Live",
+            "The Defender Dome",
+            "WarFront Witness"
+          ],
+          "outletCount": 3,
+          "place": "US strikes at sea",
+          "firstSeen": "2026-12-19T01:42:28.000Z",
+          "lastSeen": "2026-12-19T04:22:09.000Z"
+        },
+        {
+          "headline": "Judge strikes down Trump policy to hold ICE detainees in Guantanamo | CNN Politics",
+          "url": "https://bsky.app/profile/cnn.com/post/3n4xvcwxy3z2k",
+          "page": "https://inthelooplive.com/story/zdtke53c/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNN",
+            "Washington Examiner",
+            "CBS News"
+          ],
+          "outletCount": 3,
+          "place": "Cuba",
+          "firstSeen": "2026-12-18T18:35:36.000Z",
+          "lastSeen": "2026-12-18T21:52:09.000Z"
+        },
+        {
+          "headline": "Soldier who bet on Maduro’s capture is found guilty of wire fraud, acquitted of other charges",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n4y3abir2g2d",
+          "page": "https://inthelooplive.com/?alert=fuq9hl2f&topic=venezuela",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "NBC News",
+            "CBS News"
+          ],
+          "outletCount": 2,
+          "place": "Venezuela",
+          "firstSeen": "2026-12-18T22:43:27.000Z",
+          "lastSeen": "2026-12-19T00:01:55.728Z"
+        },
+        {
+          "headline": "⚡ 🇺🇸 🇨🇺 Donald Trump said he expected serious changes to take place in Cuba within the next two years, which, in his opinion, will be favorable for Washington..",
+          "url": "https://t.me/Alsaa_plus_EN/36182",
+          "page": "https://inthelooplive.com/?alert=wu2kkdiy&topic=cuba",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Alsaa Live News",
+            "WarFront Witness"
+          ],
+          "outletCount": 2,
+          "place": "Cuba",
+          "firstSeen": "2026-12-18T22:15:29.000Z",
+          "lastSeen": "2026-12-19T15:07:43.000Z"
+        },
+        {
+          "headline": "US soldier convicted of wire fraud over Polymarket bets on Maduro's ouster",
+          "url": "https://bsky.app/profile/reuters.com/post/3n4yd6r36xr2a",
+          "page": "https://inthelooplive.com/story/y2edjdfd/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "Associated Press"
+          ],
+          "outletCount": 2,
+          "place": "Venezuela",
+          "firstSeen": "2026-12-18T22:55:47.000Z",
+          "lastSeen": "2026-12-19T01:10:13.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "us-politics",
+      "segment": "US politics",
+      "link": "https://inthelooplive.com/?segment=us",
+      "label": "US politics",
+      "stories": 300,
+      "posts": 500,
+      "confirmed": 57,
+      "disputed": 0,
+      "newStories": 48,
+      "busiestPlace": "Congress",
+      "top": [
+        {
+          "headline": "Trump administration advances nearly $7B in arms sales to Israel ➡️",
+          "url": "https://bsky.app/profile/euronews.com/post/3n4zeweck7r2c",
+          "page": "https://inthelooplive.com/?segment=us&alert=lm3z6pjw&topic=white-house",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Euronews",
+            "Anadolu Agency",
+            "Gulf News",
+            "The New Arab",
+            "Quds News Network",
+            "The National"
+          ],
+          "outletCount": 18,
+          "place": "White House",
+          "firstSeen": "2026-12-19T00:58:50.000Z",
+          "lastSeen": "2026-12-19T11:56:35.000Z"
+        },
+        {
+          "headline": "Cory Mills referred to DOJ over alleged suspicious cash payments",
+          "url": "https://bsky.app/profile/politico.com/post/3n4xfp3ewli2d",
+          "page": "https://inthelooplive.com/story/2e7b50c7/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Politico",
+            "NBC News",
+            "Washington Post",
+            "NPR",
+            "Talking Points Memo",
+            "Washington Examiner"
+          ],
+          "outletCount": 10,
+          "place": "Justice Department and FBI",
+          "firstSeen": "2026-12-18T16:01:00.000Z",
+          "lastSeen": "2026-12-18T23:47:40.000Z"
+        },
+        {
+          "headline": "Senate passes farm bill that delays some SNAP cuts, sending measure to Trump",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n4xduufkrs2d",
+          "page": "https://inthelooplive.com/story/a2v0odmu/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "NBC News",
+            "CNN",
+            "New York Post",
+            "NPR",
+            "Wall Street Journal",
+            "The Hill"
+          ],
+          "outletCount": 7,
+          "place": "Bills and votes",
+          "firstSeen": "2026-12-18T15:48:14.000Z",
+          "lastSeen": "2026-12-19T08:01:34.827Z"
+        },
+        {
+          "headline": "Trump and Marco Rubio kickstart deportations for thousands of Somali refugees: ‘Cruel and indefensible’.",
+          "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-somalia-refugees-marco-rubio-deport-b3105700.html",
+          "page": "https://inthelooplive.com/story/rrihyuag/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Independent",
+            "Washington Post",
+            "The Hill",
+            "The New Arab",
+            "Al Jazeera",
+            "Middle East Eye"
+          ],
+          "outletCount": 7,
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-18T23:31:11.000Z",
+          "lastSeen": "2026-12-19T15:04:35.000Z"
+        },
+        {
+          "headline": "Howard Lutnick's attempt to deflect blame for the Nvidia scandal during his Senate hearing infuriated Scott Bessent, prompting him to complain to GOP lawmakers and allies that Lut…",
+          "url": "https://bsky.app/profile/cnn.com/post/3n4yayo5rbe2t",
+          "page": "https://inthelooplive.com/story/rn5pou26/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNN",
+            "NPR",
+            "New York Times",
+            "Washington Examiner",
+            "Fox News",
+            "Guardian"
+          ],
+          "outletCount": 7,
+          "place": "Hearings and investigations",
+          "firstSeen": "2026-12-18T16:42:14.000Z",
+          "lastSeen": "2026-12-19T12:37:34.000Z"
+        },
+        {
+          "headline": "The Nvidia board this week described to Congress its decision to reinstate Jensen Huang as the company's CEO and identified some of the Trump administration officials it consulted…",
+          "url": "https://bsky.app/profile/cnn.com/post/3n4yl2jqrma22",
+          "page": "https://inthelooplive.com/story/ufx831tp/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNN",
+            "New York Times",
+            "CBS News",
+            "NBC News",
+            "Independent",
+            "The Diplomat"
+          ],
+          "outletCount": 6,
+          "place": "Congress",
+          "firstSeen": "2026-12-18T21:33:37.000Z",
+          "lastSeen": "2026-12-19T11:29:01.788Z"
+        },
+        {
+          "headline": "The Senate passed a new farm bill, sending the pivotal agriculture package to President Trump’s desk.",
+          "url": "https://bsky.app/profile/wsj.com/post/3n4xl6cx4el2v",
+          "page": "https://inthelooplive.com/story/a2v0odmu/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Wall Street Journal",
+            "Reuters",
+            "Anadolu Agency",
+            "Guardian",
+            "Independent",
+            "CBS News"
+          ],
+          "outletCount": 6,
+          "place": "Congress",
+          "firstSeen": "2026-12-18T15:46:58.000Z",
+          "lastSeen": "2026-12-18T19:30:34.000Z"
+        },
+        {
+          "headline": "Judge orders Trump administration to reinstate grants in blue states",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n4ydns66vb2b",
+          "page": "https://inthelooplive.com/story/4vlsqbcs/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "NBC News",
+            "Washington Examiner",
+            "New York Times",
+            "The Hill",
+            "OSINT Live"
+          ],
+          "outletCount": 5,
+          "place": "White House",
+          "firstSeen": "2026-12-18T19:57:49.000Z",
+          "lastSeen": "2026-12-19T15:03:22.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "ca-politics",
+      "segment": "Canadian politics",
+      "link": "https://inthelooplive.com/?segment=ca",
+      "label": "Canadian politics",
+      "stories": 73,
+      "posts": 89,
+      "confirmed": 5,
+      "disputed": 0,
+      "newStories": 8,
+      "busiestPlace": "British Columbia",
+      "top": [
+        {
+          "headline": "Canada's top court rules random police stops are racial profiling and violate rights",
+          "url": "https://bsky.app/profile/reuters.com/post/3n4xokmftf32f",
+          "page": "https://inthelooplive.com/?segment=ca&alert=qv3fl1j3&topic=ca-courts",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "Japan Today",
+            "Guardian"
+          ],
+          "outletCount": 3,
+          "place": "Courts",
+          "firstSeen": "2026-12-18T17:18:16.000Z",
+          "lastSeen": "2026-12-18T20:45:36.000Z"
+        },
+        {
+          "headline": "Creation of new centrist coalition has caused 'a rift,' says senator.",
+          "url": "https://www.ctvnews.ca/politics/article/creation-of-new-centrist-coalition-has-caused-a-rift-says-senator/",
+          "page": "https://inthelooplive.com/story/0qp7uzf4/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CTV News",
+            "Toronto Star",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 3,
+          "place": "Senate",
+          "firstSeen": "2026-12-18T18:21:33.000Z",
+          "lastSeen": "2026-12-19T03:41:30.000Z"
+        },
+        {
+          "headline": "Indigenous Bar Association warns Bill C-39 could end up delaying major projects.",
+          "url": "https://www.ctvnews.ca/politics/article/indigenous-bar-association-warns-bill-c-39-could-end-up-delaying-major-projects/",
+          "page": "https://inthelooplive.com/story/xhvhaq18/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CTV News",
+            "Winnipeg Free Press",
+            "Toronto Star"
+          ],
+          "outletCount": 3,
+          "place": "Bills in Parliament",
+          "firstSeen": "2026-12-18T16:14:35.000Z",
+          "lastSeen": "2026-12-19T00:46:16.000Z"
+        },
+        {
+          "headline": "As Canada works on industrial carbon pricing, it can draw lessons from other markets.",
+          "url": "https://www.ctvnews.ca/politics/article/as-canada-works-on-industrial-carbon-pricing-it-can-draw-lessons-from-other-markets/",
+          "page": "https://inthelooplive.com/story/f6wiae3g/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "CTV News",
+            "Toronto Star"
+          ],
+          "outletCount": 2,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-19T11:00:07.000Z",
+          "lastSeen": "2026-12-19T15:14:02.000Z"
+        },
+        {
+          "headline": "Why BC Needs to Reverse Its Destructive Student Loan Changes | The Tyee",
+          "url": "https://bsky.app/profile/thetyee.ca/post/3n4xfvcugrk2x",
+          "page": "https://inthelooplive.com/story/xab83cjh/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Tyee",
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 2,
+          "place": "British Columbia",
+          "firstSeen": "2026-12-18T16:25:58.583Z",
+          "lastSeen": "2026-12-19T00:11:15.000Z"
+        },
+        {
+          "headline": "Flush with cash, Canada's military spent 2026 in 'construction mode': defence chief.",
+          "url": "https://www.thestar.com/politics/federal/flush-with-cash-canada-s-military-spent-2026-in-construction-mode-defence-chief/article_65ace0cf-5dfe-5202-889e-b466395cd88c.html",
+          "page": "https://inthelooplive.com/story/sjji3479/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Toronto Star",
+            "Government of Canada"
+          ],
+          "outletCount": 2,
+          "place": "Defence and foreign policy",
+          "firstSeen": "2026-12-18T18:09:22.000Z",
+          "lastSeen": "2026-12-19T11:00:10.000Z"
+        },
+        {
+          "headline": "Canada imposes extra 25% duty on products containing Russian steel, aluminum.",
+          "url": "https://tass.com/economy/2238215",
+          "page": "https://inthelooplive.com/story/j7dt4c5i/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "TASS",
+            "Alsaa Live News"
+          ],
+          "outletCount": 2,
+          "place": "Tariffs",
+          "firstSeen": "2026-12-19T01:57:00.000Z",
+          "lastSeen": "2026-12-19T15:08:16.000Z"
+        },
+        {
+          "headline": "Trump’s ‘very bad day’ offers glimmer of hope for Canada on trade",
+          "url": "https://www.winnipegfreepress.com/opinion/columnists/2026/12/18/trumps-very-bad-day-offers-glimmer-of-hope-for-canada-on-trade",
+          "page": "https://inthelooplive.com/?segment=ca&alert=ghvjhox3&topic=canada-us",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Winnipeg Free Press",
+            "iPolitics"
+          ],
+          "outletCount": 2,
+          "place": "Canada and the US",
+          "firstSeen": "2026-12-18T15:50:48.000Z",
+          "lastSeen": "2026-12-18T19:13:23.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    }
+  ],
+  "errors": 0
+}
