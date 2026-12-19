@@ -1,0 +1,368 @@
+{
+ "video": "loop-geo-2026-12-19.mp4",
+ "seconds": 48.3,
+ "checkedAt": "2026-12-19T11:51:35.577Z",
+ "errors": 0,
+ "warnings": 0,
+ "notes": 28,
+ "issues": [
+  {
+   "level": "note",
+   "code": "small",
+   "from": 0.7,
+   "to": 2.5,
+   "msg": "\"in geopolitics · AI voice · real reports\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 92,
+    "y": 315,
+    "w": 239,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 3.4,
+   "to": 22.8,
+   "msg": "\"NEXT\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 219,
+    "y": 106,
+    "w": 24,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 3.4,
+   "to": 22.8,
+   "msg": "\"NEXT › VENEZUELA\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 219,
+    "y": 106,
+    "w": 149,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 4.3,
+   "to": 9,
+   "msg": "\"outlets confirm\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 304,
+    "w": 90,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 4.6,
+   "to": 9,
+   "msg": "\"Reuters · confirmed by 10 outlets · first 9:37 AM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 328,
+    "w": 18,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 5,
+   "to": 9,
+   "msg": "\"Yemen and Red Sea\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 434,
+    "w": 121,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 10.2,
+   "to": 16.1,
+   "msg": "\"Photo: Збройні сили України, CC BY 4.0 · file photo\" is 16 px tall in the video, small on a phone",
+   "box": {
+    "x": 45,
+    "y": 569,
+    "w": 104,
+    "h": 26
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 10.3,
+   "to": 16.1,
+   "msg": "\"outlets confirm\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 331,
+    "w": 90,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 10.7,
+   "to": 16.1,
+   "msg": "\"Kyiv Post · confirmed by 10 outlets · first 12:17 PM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 354,
+    "w": 30,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 11.1,
+   "to": 16.1,
+   "msg": "\"Ukraine–Russia war\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 434,
+    "w": 126,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 17.3,
+   "to": 22.5,
+   "msg": "\"Photo: Yahav Trudler - Yahav Studio, CC BY-SA 3.0 · file …\" is 16 px tall in the video, small on a phone",
+   "box": {
+    "x": 45,
+    "y": 569,
+    "w": 109,
+    "h": 26
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 17.4,
+   "to": 22.5,
+   "msg": "\"outlets confirm · each = 2\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 304,
+    "w": 155,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 17.8,
+   "to": 22.5,
+   "msg": "\"Japan Today · confirmed by 15 outlets · first 7:28 AM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 328,
+    "w": 30,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 18.2,
+   "to": 22.5,
+   "msg": "\"Gaza\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 434,
+    "w": 45,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 23,
+   "to": 37.3,
+   "msg": "\"NEXT\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 284,
+    "y": 106,
+    "w": 24,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 23,
+   "to": 43.7,
+   "msg": "\"CRIMEA\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 284,
+    "y": 106,
+    "w": 84,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 23.7,
+   "to": 30.3,
+   "msg": "\"Photo: Public domain · file photo\" is 16 px tall in the video, small on a phone",
+   "box": {
+    "x": 249,
+    "y": 581,
+    "w": 92,
+    "h": 18
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 23.9,
+   "to": 30.3,
+   "msg": "\"outlets confirm · each = 2\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 357,
+    "w": 155,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 24.3,
+   "to": 30.3,
+   "msg": "\"France 24 · confirmed by 20 outlets · first 5:43 PM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 380,
+    "w": 60,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 24.6,
+   "to": 30.3,
+   "msg": "\"Venezuela\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 435,
+    "w": 74,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 31.6,
+   "to": 37,
+   "msg": "\"outlets confirm\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 331,
+    "w": 90,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 32,
+   "to": 37,
+   "msg": "\"France 24 · confirmed by 12 outlets · first 12:32 PM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 354,
+    "w": 30,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 32.4,
+   "to": 37,
+   "msg": "\"Lebanon\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 434,
+    "w": 63,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 38.3,
+   "to": 43.4,
+   "msg": "\"outlets confirm\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 331,
+    "w": 90,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 38.7,
+   "to": 43.4,
+   "msg": "\"TASS · confirmed by 10 outlets · first 6:54 AM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 354,
+    "w": 42,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 39,
+   "to": 43.4,
+   "msg": "\"Black Sea and Crimea\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 436,
+    "w": 116,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 45.2,
+   "to": 48.2,
+   "msg": "\"Live map · link in bio\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 150,
+    "y": 444,
+    "w": 131,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "still",
+   "from": 44.9,
+   "to": 48.3,
+   "msg": "nothing moves from 44.9 s to 48.3 s"
+  }
+ ]
+}

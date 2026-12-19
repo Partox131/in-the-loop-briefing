@@ -1,0 +1,98 @@
+[
+  {
+    "headline": "US soldier who helped capture Maduro convicted for betting on ex-Venezuelan leader’s ouster",
+    "place": "Venezuela",
+    "status": "corroborated",
+    "outlets": 20,
+    "firstSeen": "2026-12-18T22:43:27.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Eisenkot says Israel won't leave Gaza for 'foreseeable future'.",
+    "place": "Gaza",
+    "status": "corroborated",
+    "outlets": 15,
+    "firstSeen": "2026-12-18T12:28:50.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "United Nations Security Council backs phased UNIFIL exit from Lebanon.",
+    "place": "Lebanon",
+    "status": "corroborated",
+    "outlets": 12,
+    "firstSeen": "2026-12-18T17:32:56.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Yemen's Houthis say they targeted energy facilities across Saudi Arabia",
+    "place": "Yemen and Red Sea",
+    "status": "corroborated",
+    "outlets": 10,
+    "firstSeen": "2026-12-18T14:37:31.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Ukraine's Ambassador to the UK and former top general Valerii Zaluzhnyi has written a resignation letter without prior talks with President Volodymyr Zelensky, a diplomatic source…",
+    "place": "Ukraine–Russia war",
+    "status": "corroborated",
+    "outlets": 10,
+    "firstSeen": "2026-12-18T17:17:00.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Crimean Bridge restoration after Ukrainian attack proceeding on schedule — Deputy PM.",
+    "place": "Black Sea and Crimea",
+    "status": "corroborated",
+    "outlets": 10,
+    "firstSeen": "2026-12-18T11:54:00.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Two more trespassing oil tankers hit naval mines in Strait of Hormuz, go up in flames: IRGC Navy.",
+    "place": "Strait of Hormuz",
+    "status": "claimed",
+    "outlets": 8,
+    "firstSeen": "2026-12-18T12:38:51.000Z",
+    "telegram": true
+  },
+  {
+    "headline": "Israeli occupation forces shut down the metal gate erected at the main western entrance to Nablus, north of the occupied West Bank, disrupting Palestinian traffic in both directio…",
+    "place": "West Bank",
+    "status": "corroborated",
+    "outlets": 5,
+    "firstSeen": "2026-12-19T06:02:46.000Z",
+    "telegram": true
+  },
+  {
+    "headline": "Sweden pledges additional $68 million in military aid to Ukraine",
+    "place": "Nordics",
+    "status": "corroborated",
+    "outlets": 5,
+    "firstSeen": "2026-12-18T12:03:06.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Ukraine Hits Shahed Launch Airfield in Russia, Troops in Occupied Luhansk.",
+    "place": "Strikes inside Russia",
+    "status": "corroborated",
+    "outlets": 4,
+    "firstSeen": "2026-12-18T13:56:00.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Colombian president, Zelenskyy discuss progress on establishing anti-drone shield, countering illegal recruitment.",
+    "place": "Colombia",
+    "status": "corroborated",
+    "outlets": 4,
+    "firstSeen": "2026-12-18T15:14:22.000Z",
+    "telegram": true
+  },
+  {
+    "headline": "High-level military planning is underway for a potential US operation in Cuba, according to three current US officials and one former official familiar with the discussions, but t…",
+    "place": "Cuba",
+    "status": "corroborated",
+    "outlets": 4,
+    "firstSeen": "2026-12-18T15:32:10.471Z",
+    "telegram": false
+  }
+]
