@@ -148,7 +148,7 @@ jobs:
           retention-days: 14
       - name: Keep the latest clips on the clips branch
         # Only from main: a test run from another branch must not replace the day's clips.
-        # Story videos (story-<format>-<id>-<yyyymmdd>.mp4) of the last 3 days stay: one may be
+        # Story videos (story-<format>-<id>-<yyyymmdd>.mp4) and alert card videos (card-<id>-<yyyymmdd>.mp4) of the last 3 days stay: one may be
         # waiting in Studio's hold, or Buffer may still be fetching it. Everything else is replaced, as before.
         if: github.ref == 'refs/heads/main' && steps.gate.outputs.skip != '1'
         continue-on-error: true
@@ -156,7 +156,7 @@ jobs:
           old="$RUNNER_TEMP/old-clips"
           keep=" $(for d in 0 1 2 3; do TZ=America/Toronto date -d "-$d day" +%Y%m%d; done | tr '\n' ' ')"
           if git clone -q --depth 1 --branch clips "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$old"; then
-            for f in "$old"/story-*.mp4; do
+            for f in "$old"/story-*.mp4 "$old"/card-*.mp4; do  # alert card Reels (card-<id>-<yyyymmdd>.mp4) too
               [ -f "$f" ] || continue
               b=$(basename "$f" .mp4); day="${b##*-}"
               case "$keep" in *" $day "*) cp "$f" clips/; [ -f "${f%.mp4}.check.json" ] && cp "${f%.mp4}.check.json" clips/ ;; esac

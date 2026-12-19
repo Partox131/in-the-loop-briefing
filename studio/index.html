@@ -147,7 +147,7 @@
   const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   const API = ((LOCAL && new URLSearchParams(location.search).get('api')) || 'https://api.inthelooplive.com').replace(/\/$/, '');
   const KEY = 'itl-studio-token';
-  const NAMES = { bluesky: 'Bluesky', threads: 'Threads', x: 'X', instagram: 'Instagram Reels', igstory: 'Instagram Story', tiktok: 'TikTok', youtube: 'YouTube Shorts' };
+  const NAMES = { bluesky: 'Bluesky', threads: 'Threads', x: 'X', instagram: 'Instagram Reels', igstory: 'Instagram Story', igreel: 'Instagram Reel (animated card)', tiktok: 'TikTok', youtube: 'YouTube Shorts' };
   const LIMIT = { bluesky: 300, threads: 500, x: 280, instagram: 2200, igstory: 0, tiktok: 2200, youtube: 5000 };
   const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('en', { granularity: 'grapheme' }) : null;
   const XL = [[0, 4351], [8192, 8205], [8208, 8223], [8242, 8247]];
@@ -292,6 +292,7 @@
   function chip(send, ready) {
     if (send?.status === 'sent') return `<span class="chip sent">Posted${send.url ? ` · <a href="${esc(send.url)}" target="_blank" rel="noopener">view</a>` : ''}</span>`;
     if (send?.status === 'sending') return '<span class="chip sending">Posting…</span>';
+    if (send?.status === 'making') return '<span class="chip sending">Making the video…</span>';
     if (send?.status === 'failed') return `<span class="chip failed"${send.error ? ` title="${esc(send.error)}"` : ''}>Failed</span>`;
     if (send?.status === 'skipped') return /^Daily limit/.test(send.error || '') ? `<span class="chip off" title="${esc(send.error)}">Daily limit</span>` : '<span class="chip off">Skipped</span>';
     if (!ready) return '<span class="chip off">Not connected</span>';
@@ -386,7 +387,7 @@
   }
 
   // ---- Breaking news: what pushes and what posts on its own (2 Dec 2026) ----
-  const ALERT_CH = ['bluesky', 'threads', 'x', 'igstory'];
+  const ALERT_CH = ['bluesky', 'threads', 'x', 'igstory', 'igreel'];
   const VIDEO_CH = ['instagram', 'tiktok', 'youtube'];
   const BRIEF_CH = ['bluesky', 'threads', 'x'];
   const folds = {}; // which autopost folds the editor opened or closed (kept across redraws)
@@ -508,7 +509,7 @@
     const shown = st.days.slice(0, 7);
     const used = Object.keys(NAMES).filter((c) => st.days.some((d) => d.channels[c]?.sent));
     const cols = used.length ? used : ['bluesky', 'threads', 'x'];
-    const short = { bluesky: 'Bluesky', threads: 'Threads', x: 'X', instagram: 'Instagram', igstory: 'IG Story', tiktok: 'TikTok', youtube: 'YouTube' };
+    const short = { bluesky: 'Bluesky', threads: 'Threads', x: 'X', instagram: 'Instagram', igstory: 'IG Story', igreel: 'IG Reel', tiktok: 'TikTok', youtube: 'YouTube' };
     const day = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' });
     const cell = (v) => v.sent ? `<td>${v.sent}${v.auto ? `<small>${v.auto} auto</small>` : ''}</td>` : '<td class="zero">0</td>';
     const auto7 = shown.reduce((a, d) => a + d.auto, 0), failed7 = shown.reduce((a, d) => a + d.failed, 0);
