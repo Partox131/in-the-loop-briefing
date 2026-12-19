@@ -108,7 +108,7 @@ jobs:
             if [ "$seg" = geo ]; then
               m=""; [ "$music" != none ] && m="$RUNNER_TEMP/music/$music.wav"
               if node tools/news-video.cjs "$url" "clips/loop-$seg-$day.mp4" . "$RUNNER_TEMP/sfx" $m; then
-                node tools/speed-video.cjs "clips/loop-$seg-$day.mp4"  # all social videos 20% faster (18 Dec 2026)
+                node tools/speed-video.cjs "clips/loop-$seg-$day.mp4"  # all social videos 10% faster (19 Dec 2026)
                 continue
               fi
               echo "The new look failed; recording the map the old way."
