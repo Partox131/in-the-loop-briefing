@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T16:38:28.922Z",
+  "generatedAt": "2026-12-19T16:54:55.095Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 456,
-      "posts": 775,
-      "confirmed": 33,
+      "stories": 452,
+      "posts": 779,
+      "confirmed": 32,
       "disputed": 0,
-      "newStories": 140,
+      "newStories": 141,
       "busiestPlace": "War in Iran",
       "top": [
         {
@@ -35,6 +35,25 @@
           "lastSeen": "2026-12-19T14:27:24.000Z"
         },
         {
+          "headline": "Iran says 2 oil tankers catch fire after hitting naval mines in Strait of Hormuz",
+          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n4zqzntphs2a",
+          "page": "https://inthelooplive.com/story/s0ubaazk/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Middle East Monitor",
+            "Press TV",
+            "TASS",
+            "Shafaq News",
+            "The Cradle",
+            "Al Mayadeen"
+          ],
+          "outletCount": 10,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-19T07:43:46.000Z",
+          "lastSeen": "2026-12-19T16:25:18.000Z"
+        },
+        {
           "headline": "Yemen's Houthis say they hit three power stations in Saudi Arabia's Jazan region, no Saudi confirmation",
           "url": "https://bsky.app/profile/reuters.com/post/3n4zlg2lf2p2s",
           "page": "https://inthelooplive.com/story/tyjr0o86/",
@@ -52,25 +71,6 @@
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-18T16:58:52.000Z",
           "lastSeen": "2026-12-19T16:11:03.142Z"
-        },
-        {
-          "headline": "Iran says 2 oil tankers catch fire after hitting naval mines in Strait of Hormuz",
-          "url": "https://bsky.app/profile/middleeastmonitor.bsky.social/post/3n4zqzntphs2a",
-          "page": "https://inthelooplive.com/story/s0ubaazk/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Middle East Monitor",
-            "Press TV",
-            "Shafaq News",
-            "The Cradle",
-            "Al Mayadeen",
-            "Mehr News"
-          ],
-          "outletCount": 9,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-19T07:43:46.000Z",
-          "lastSeen": "2026-12-19T15:53:49.000Z"
         },
         {
           "headline": "UN approves UNIFIL withdrawal from Lebanon after nearly 50 years.",
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 284,
-      "posts": 449,
-      "confirmed": 32,
+      "stories": 288,
+      "posts": 454,
+      "confirmed": 31,
       "disputed": 0,
-      "newStories": 71,
+      "newStories": 76,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -191,8 +191,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Meduza",
-            "RFE/RL",
             "Kyiv Post",
+            "RFE/RL",
             "Ukrinform",
             "Anadolu Agency",
             "Kyiv Independent"
@@ -220,6 +220,25 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-19T10:03:00.000Z",
           "lastSeen": "2026-12-19T12:51:35.562Z"
+        },
+        {
+          "headline": "Romanian president says Russia to blame for Black Sea drone attack after three ships struck.",
+          "url": "https://www.independent.co.uk/news/world/europe/russia-black-sea-drone-strikes-romania-ships-ukraine-war-b3105727.html",
+          "page": "https://inthelooplive.com/story/gklbp8jv/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Independent",
+            "Al-Monitor",
+            "Militarnyi",
+            "Interfax-Ukraine",
+            "Ukrainska Pravda",
+            "Ukrinform"
+          ],
+          "outletCount": 6,
+          "place": "Black Sea and Crimea",
+          "firstSeen": "2026-12-19T09:16:00.000Z",
+          "lastSeen": "2026-12-19T16:26:26.000Z"
         },
         {
           "headline": "Ukraine’s Defense Forces struck the Ilsky oil refinery in Russia’s Krasnodar Krai overnight into Dec. 19, sparking explosions and fires, the General Staff confirmed.",
@@ -306,22 +325,6 @@
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-18T19:39:00.000Z",
           "lastSeen": "2026-12-19T13:59:00.000Z"
-        },
-        {
-          "headline": "Russian forces launched another attack on Zaporizhzhia, hitting the Voznesenivskyi district, sparking a fire, damaging a multistory apartment building, and injuring at least two p…",
-          "url": "https://bsky.app/profile/kyivpost.com/post/3n4yz7y4ccc2n",
-          "page": "https://inthelooplive.com/story/ijt7wmzi/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Post",
-            "Ukrainska Pravda",
-            "Ukrinform"
-          ],
-          "outletCount": 3,
-          "place": "Front line",
-          "firstSeen": "2026-12-18T19:05:00.000Z",
-          "lastSeen": "2026-12-19T12:28:00.000Z"
         }
       ],
       "breaking": [],
@@ -349,7 +352,7 @@
       "posts": 64,
       "confirmed": 6,
       "disputed": 0,
-      "newStories": 10,
+      "newStories": 9,
       "busiestPlace": "Taiwan",
       "top": [
         {
@@ -485,7 +488,7 @@
       "posts": 117,
       "confirmed": 7,
       "disputed": 0,
-      "newStories": 15,
+      "newStories": 14,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -624,11 +627,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 270,
-      "posts": 462,
-      "confirmed": 53,
+      "stories": 274,
+      "posts": 459,
+      "confirmed": 56,
       "disputed": 0,
-      "newStories": 47,
+      "newStories": 49,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -649,25 +652,6 @@
           "place": "White House",
           "firstSeen": "2026-12-19T00:58:50.000Z",
           "lastSeen": "2026-12-19T15:55:16.000Z"
-        },
-        {
-          "headline": "Congress passed the farm bill, delaying some financial burdens the \"big, beautiful bill\" placed on states.",
-          "url": "https://bsky.app/profile/cnn.com/post/3n4z26coxwy2p",
-          "page": "https://inthelooplive.com/story/a2v0odmu/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CNN",
-            "The New Republic",
-            "Wall Street Journal",
-            "Reuters",
-            "Anadolu Agency",
-            "Guardian"
-          ],
-          "outletCount": 10,
-          "place": "Congress",
-          "firstSeen": "2026-12-18T16:42:17.000Z",
-          "lastSeen": "2026-12-19T08:01:34.827Z"
         },
         {
           "headline": "House Ethics Committee refers Cory Mills for criminal investigation over receipt of $450K in cash",
@@ -706,25 +690,6 @@
           "place": "Immigration enforcement",
           "firstSeen": "2026-12-18T23:31:11.000Z",
           "lastSeen": "2026-12-19T15:04:35.000Z"
-        },
-        {
-          "headline": "Howard Lutnick's attempt to deflect blame for the Nvidia scandal during his Senate hearing infuriated Scott Bessent, prompting him to complain to GOP lawmakers and allies that Lut…",
-          "url": "https://bsky.app/profile/cnn.com/post/3n4yayo5rbe2t",
-          "page": "https://inthelooplive.com/story/rn5pou26/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CNN",
-            "NPR",
-            "New York Times",
-            "Washington Examiner",
-            "Fox News",
-            "Guardian"
-          ],
-          "outletCount": 7,
-          "place": "Hearings and investigations",
-          "firstSeen": "2026-12-18T16:42:14.000Z",
-          "lastSeen": "2026-12-19T12:37:34.000Z"
         },
         {
           "headline": "The Nvidia board this week described to Congress its decision to reinstate Jensen Huang as the company's CEO and identified some of the Trump administration officials it consulted…",
@@ -780,6 +745,41 @@
           "place": "White House",
           "firstSeen": "2026-12-18T17:02:22.605Z",
           "lastSeen": "2026-12-18T23:20:28.000Z"
+        },
+        {
+          "headline": "Release of new Epstein files face uncertain path even with new law, legal experts say.",
+          "url": "https://www.bbc.co.uk/news/articles/cwx2e25pp62vo?at_medium=RSS&at_campaign=rss",
+          "page": "https://inthelooplive.com/?segment=us&alert=m6qhgz06&topic=white-house",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "BBC",
+            "Gulf News",
+            "Anadolu Agency",
+            "Japan Today",
+            "USA Today"
+          ],
+          "outletCount": 5,
+          "place": "White House",
+          "firstSeen": "2026-12-18T20:44:52.000Z",
+          "lastSeen": "2026-12-19T03:33:24.000Z"
+        },
+        {
+          "headline": "Judge Orders Trump Tariff Refunds in Class Action Opposed by US",
+          "url": "https://bsky.app/profile/bloomberg.com/post/3n4ywqrl2362h",
+          "page": "https://inthelooplive.com/?segment=us&alert=t07v4hzy&topic=supreme-court",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Bloomberg",
+            "Al Jazeera",
+            "Arab News",
+            "Reuters"
+          ],
+          "outletCount": 4,
+          "place": "Supreme Court",
+          "firstSeen": "2026-12-18T20:21:26.000Z",
+          "lastSeen": "2026-12-19T07:00:19.000Z"
         }
       ],
       "breaking": [],
@@ -790,8 +790,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 72,
-      "posts": 84,
+      "stories": 70,
+      "posts": 82,
       "confirmed": 5,
       "disputed": 0,
       "newStories": 14,
