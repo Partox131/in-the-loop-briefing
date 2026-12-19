@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T15:35:46.530Z",
+  "generatedAt": "2026-12-19T15:48:33.877Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 464,
-      "posts": 778,
-      "confirmed": 35,
+      "stories": 462,
+      "posts": 780,
+      "confirmed": 34,
       "disputed": 0,
-      "newStories": 143,
+      "newStories": 142,
       "busiestPlace": "War in Iran",
       "top": [
         {
@@ -42,16 +42,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Reuters",
+            "Anadolu Agency",
             "Middle East Eye",
             "Gulf News",
             "The New Arab",
-            "Japan Today",
-            "Arab News"
+            "Japan Today"
           ],
           "outletCount": 9,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-18T16:58:52.000Z",
-          "lastSeen": "2026-12-19T14:03:07.000Z"
+          "lastSeen": "2026-12-19T15:18:23.000Z"
         },
         {
           "headline": "Eisenkot says Israel won't leave Gaza for 'foreseeable future'.",
@@ -175,11 +175,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 299,
-      "posts": 479,
-      "confirmed": 32,
+      "stories": 297,
+      "posts": 472,
+      "confirmed": 33,
       "disputed": 0,
-      "newStories": 71,
+      "newStories": 74,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -322,7 +322,20 @@
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "SBU formally identifies suspect behind Kyiv car bomb attack that killed 3 military servicemen",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n4zdwmufjk2q",
+          "page": "https://inthelooplive.com/story/wi2fjlkl/",
+          "outlets": 4,
+          "names": [
+            "Kyiv Independent",
+            "Kyiv Post"
+          ],
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-18T18:00:14.000Z"
+        }
+      ]
     },
     {
       "id": "east-asia",
@@ -333,7 +346,7 @@
       "posts": 63,
       "confirmed": 4,
       "disputed": 0,
-      "newStories": 9,
+      "newStories": 8,
       "busiestPlace": "Taiwan",
       "top": [
         {
@@ -464,8 +477,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 86,
-      "posts": 121,
+      "stories": 88,
+      "posts": 120,
       "confirmed": 8,
       "disputed": 0,
       "newStories": 16,
@@ -499,30 +512,12 @@
             "CNN",
             "Anadolu Agency",
             "Independent",
-            "Tehran Times",
             "WarFront Witness"
           ],
-          "outletCount": 5,
-          "place": "Cuba",
-          "firstSeen": "2026-12-18T15:37:17.000Z",
-          "lastSeen": "2026-12-19T07:44:54.000Z"
-        },
-        {
-          "headline": "Disinformation in Haiti spirals in wake of Salvadoran deployment.",
-          "url": "https://www.arabnews.com/world/disinformation-in-haiti-spirals-in-wake-of-salvadoran-deployment-3017021",
-          "page": "https://inthelooplive.com/?alert=0kf92dns&topic=haiti",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Arab News",
-            "The Haitian Times",
-            "France 24",
-            "The Economist"
-          ],
           "outletCount": 4,
-          "place": "Haiti",
-          "firstSeen": "2026-12-18T15:40:08.000Z",
-          "lastSeen": "2026-12-18T20:48:59.000Z"
+          "place": "Cuba",
+          "firstSeen": "2026-12-18T21:04:44.000Z",
+          "lastSeen": "2026-12-19T07:44:54.000Z"
         },
         {
           "headline": "OSINTdefender A charter flight operated by Omni Air bearing a call sign associated with flights charted by U.S. Transportation Command landed at Naval Station Guantanamo Bay, Cuba…",
@@ -600,6 +595,21 @@
           "place": "Venezuela",
           "firstSeen": "2026-12-18T22:55:47.000Z",
           "lastSeen": "2026-12-19T01:10:13.000Z"
+        },
+        {
+          "headline": "More than 250 people have been killed by US boat strikes in the Caribbean and Eastern Pacific.",
+          "url": "https://bsky.app/profile/motherjones.com/post/3n4xubq67322h",
+          "page": "https://inthelooplive.com/?alert=wlxg3a25&topic=caribbean-strikes",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Mother Jones",
+            "The Hill"
+          ],
+          "outletCount": 2,
+          "place": "US strikes at sea",
+          "firstSeen": "2026-12-18T20:43:27.572Z",
+          "lastSeen": "2026-12-18T20:45:06.000Z"
         }
       ],
       "breaking": [],
@@ -610,11 +620,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 300,
-      "posts": 500,
+      "stories": 295,
+      "posts": 492,
       "confirmed": 57,
       "disputed": 0,
-      "newStories": 48,
+      "newStories": 49,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -625,16 +635,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Euronews",
+            "Middle East Monitor",
             "Anadolu Agency",
             "Gulf News",
-            "The New Arab",
             "Quds News Network",
-            "The National"
+            "The Cradle"
           ],
           "outletCount": 18,
           "place": "White House",
           "firstSeen": "2026-12-19T00:58:50.000Z",
-          "lastSeen": "2026-12-19T11:56:35.000Z"
+          "lastSeen": "2026-12-19T15:22:56.922Z"
         },
         {
           "headline": "Cory Mills referred to DOJ over alleged suspicious cash payments",
@@ -664,14 +674,14 @@
           "outlets": [
             "NBC News",
             "CNN",
-            "New York Post",
-            "NPR",
             "Wall Street Journal",
-            "The Hill"
+            "Reuters",
+            "Anadolu Agency",
+            "Guardian"
           ],
-          "outletCount": 7,
+          "outletCount": 10,
           "place": "Bills and votes",
-          "firstSeen": "2026-12-18T15:48:14.000Z",
+          "firstSeen": "2026-12-18T15:48:34.000Z",
           "lastSeen": "2026-12-19T08:01:34.827Z"
         },
         {
@@ -732,23 +742,23 @@
           "lastSeen": "2026-12-19T11:29:01.788Z"
         },
         {
-          "headline": "The Senate passed a new farm bill, sending the pivotal agriculture package to President Trump’s desk.",
-          "url": "https://bsky.app/profile/wsj.com/post/3n4xl6cx4el2v",
-          "page": "https://inthelooplive.com/story/a2v0odmu/",
+          "headline": "Release of new Epstein files face uncertain path even with new law, legal experts say.",
+          "url": "https://www.bbc.co.uk/news/articles/cwx2e25pp62vo?at_medium=RSS&at_campaign=rss",
+          "page": "https://inthelooplive.com/?segment=us&alert=m6qhgz06&topic=white-house",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Wall Street Journal",
-            "Reuters",
+            "BBC",
+            "teleSUR English",
+            "Gulf News",
             "Anadolu Agency",
-            "Guardian",
-            "Independent",
-            "CBS News"
+            "Japan Today",
+            "USA Today"
           ],
           "outletCount": 6,
-          "place": "Congress",
-          "firstSeen": "2026-12-18T15:46:58.000Z",
-          "lastSeen": "2026-12-18T19:30:34.000Z"
+          "place": "White House",
+          "firstSeen": "2026-12-18T20:44:52.000Z",
+          "lastSeen": "2026-12-19T03:33:24.000Z"
         },
         {
           "headline": "Judge orders Trump administration to reinstate grants in blue states",
@@ -778,12 +788,28 @@
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
       "stories": 73,
-      "posts": 89,
-      "confirmed": 5,
+      "posts": 90,
+      "confirmed": 7,
       "disputed": 0,
-      "newStories": 8,
+      "newStories": 9,
       "busiestPlace": "British Columbia",
       "top": [
+        {
+          "headline": "Flush with cash, Canada's military spent 2026 in 'construction mode': defence chief.",
+          "url": "https://www.ctvnews.ca/politics/article/flush-with-cash-canadas-military-spent-2026-in-construction-mode-defence-chief/",
+          "page": "https://inthelooplive.com/story/sjji3479/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CTV News",
+            "Global News",
+            "Toronto Star"
+          ],
+          "outletCount": 3,
+          "place": "Defence and foreign policy",
+          "firstSeen": "2026-12-19T11:00:10.000Z",
+          "lastSeen": "2026-12-19T15:30:07.000Z"
+        },
         {
           "headline": "Canada's top court rules random police stops are racial profiling and violate rights",
           "url": "https://bsky.app/profile/reuters.com/post/3n4xokmftf32f",
@@ -861,21 +887,6 @@
           "place": "British Columbia",
           "firstSeen": "2026-12-18T16:25:58.583Z",
           "lastSeen": "2026-12-19T00:11:15.000Z"
-        },
-        {
-          "headline": "Flush with cash, Canada's military spent 2026 in 'construction mode': defence chief.",
-          "url": "https://www.thestar.com/politics/federal/flush-with-cash-canada-s-military-spent-2026-in-construction-mode-defence-chief/article_65ace0cf-5dfe-5202-889e-b466395cd88c.html",
-          "page": "https://inthelooplive.com/story/sjji3479/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Toronto Star",
-            "Government of Canada"
-          ],
-          "outletCount": 2,
-          "place": "Defence and foreign policy",
-          "firstSeen": "2026-12-18T18:09:22.000Z",
-          "lastSeen": "2026-12-19T11:00:10.000Z"
         },
         {
           "headline": "Canada imposes extra 25% duty on products containing Russian steel, aluminum.",
