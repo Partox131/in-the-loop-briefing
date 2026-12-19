@@ -14,7 +14,7 @@
 // outlet's feed, Bluesky account and Telegram channel count as one source.
 // Anything not listed is independent (tier 4 accounts are official).
 
-import { copyKeyOf, wireOf } from './copies.js?v=fd89e7d636';
+import { copyKeyOf, wireOf } from './copies.js?v=33f2dafc0e';
 
 /** Independence classes, most independent first. `short` is the label next to the source. */
 export const CLASSES = {

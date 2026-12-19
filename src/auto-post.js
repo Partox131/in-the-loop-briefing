@@ -15,11 +15,12 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=fd89e7d636';
-import { tagUrl } from './utm.js?v=fd89e7d636';
-import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=fd89e7d636';
-import { cleanLeanSettings, LEAN_DEFAULTS } from './lean-video.js?v=fd89e7d636';
-import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=fd89e7d636';
+import { lengthFor, LIMITS } from './social-publish.js?v=33f2dafc0e';
+import { isJustIn } from './just-in.js?v=33f2dafc0e';
+import { tagUrl } from './utm.js?v=33f2dafc0e';
+import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=33f2dafc0e';
+import { cleanLeanSettings, LEAN_DEFAULTS } from './lean-video.js?v=33f2dafc0e';
+import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=33f2dafc0e';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -142,8 +143,12 @@ export function reportedBy(item) {
   return `Reported by ${names.slice(0, -1).join(', ')} and ${names.at(-1)}.`;
 }
 
-/** The label on top: "BREAKING · Middle East" or "Developing · Middle East". */
-export const alertLabel = (item) => `${item.kind === 'hot' ? 'Developing' : 'BREAKING'} · ${item.areaLabel || item.topicLabel || 'World'}`;
+/**
+ * The label on top: "JUST IN · Middle East" in a breaking story's first 15
+ * minutes, then "BREAKING · Middle East" (19 Dec 2026, like the outlets), or
+ * "Developing · Middle East" for Hot.
+ */
+export const alertLabel = (item, now = new Date()) => `${item.kind === 'hot' ? 'Developing' : isJustIn(item.brokeAt, now) ? 'JUST IN' : 'BREAKING'} · ${item.areaLabel || item.topicLabel || 'World'}`;
 
 /** Cut `s` at a word so it fits in `n` units of `channel`'s count, with an ellipsis. */
 function fit(channel, s, n) {
@@ -157,9 +162,9 @@ function fit(channel, s, n) {
  * The post for one channel: {text} for Bluesky and Threads (link in the text, so
  * Bluesky shows a card), {text, reply} for X (link in the reply: X buries links).
  */
-export function composeAlert(item, channel) {
+export function composeAlert(item, channel, now = new Date()) {
   if (channel === 'igstory') return { text: '' }; // the card alone: Stories take no caption
-  const head = alertLabel(item);
+  const head = alertLabel(item, now);
   const by = reportedBy(item);
   const link = alertLink(item, channel);
   const tail = channel === 'x' ? (by ? `\n\n${by}` : '') : `${by ? `\n\n${by}` : ''}\nLive map: ${link}`;
