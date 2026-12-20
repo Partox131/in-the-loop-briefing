@@ -461,9 +461,16 @@
   .sculpt.armed .sc { transform: translateY(-6px) scale(1.04); filter: drop-shadow(0 6px 5px rgba(10, 11, 28, .28)); }
   .portal.armed .poutline { fill: color-mix(in srgb, var(--pc) 8%, transparent); }
   .portal.armed .psign { fill: color-mix(in srgb, var(--pc) 70%, #1D2147); }
-  .taphint { position: absolute; z-index: 20; transform: translate(-50%, calc(-100% - 8px)); background: var(--ink); color: var(--bg); border-radius: 12px; padding: 8px 12px; font-size: 13px; line-height: 1.3; max-width: min(240px, calc(100% - 16px)); width: max-content; pointer-events: none; box-shadow: 0 8px 18px -8px rgba(10, 11, 28, .5); animation: fadein .2s ease-out both; }
-  .taphint strong { display: block; font: 600 15px/1.2 var(--display); }
-  .taphint em { font-style: normal; opacity: .75; }
+  .taphint, .maptip { position: absolute; z-index: 20; transform: translate(-50%, calc(-100% - 8px)); background: var(--ink); color: var(--bg); border-radius: 12px; padding: 8px 12px; font-size: 13px; line-height: 1.3; max-width: min(240px, calc(100% - 16px)); width: max-content; pointer-events: none; box-shadow: 0 8px 18px -8px rgba(10, 11, 28, .5); animation: fadein .2s ease-out both; }
+  .taphint strong, .maptip strong { display: block; font: 600 15px/1.2 var(--display); }
+  .taphint em, .maptip em { font-style: normal; opacity: .75; }
+  /* Hover card for the small live signals on a region's map (quakes, ships, outages, advice), 20 Dec 2026. */
+  .maptip { z-index: 30; }
+  [data-tip] { cursor: help; outline: none; }
+  a[data-tip] { cursor: pointer; }
+  .quake circle, .sigm circle { pointer-events: all; }
+  .quake:hover circle:first-child, .quake:focus-visible circle:first-child { stroke-width: calc(2.6px * var(--s, 1)); opacity: 1; }
+  .ship:hover path, .ship:focus-visible path, .advtag:focus-visible circle { stroke-width: calc(2px * var(--s, 1)); }
   /* ---- Phones: the map app (see phoneShell in the script). ---- */
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   html.phone, html.phone body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -899,6 +906,9 @@
   };
   const tagged = (x) => x && (x.stateAffiliated || ['partisan', 'unverified'].includes(x.cred?.short));
   const safeUrl = (u) => (/^https?:\/\//.test(u || '') ? esc(u) : '#');
+  // A small live signal on the map (quake, ship, outage...) carries its hover
+  // card in data-tip-*: heading, what happened, where it comes from (20 Dec 2026).
+  const tipAttrs = (head, body, foot = '', link = false) => ` data-tip="${esc(head)}" data-tip-body="${esc(body)}" data-tip-foot="${esc(foot)}"${link ? '' : ' role="img" tabindex="0"'} aria-label="${esc([head, body, foot].filter(Boolean).join('. '))}"`;
   // A live post wears its "Live" tag for 10 minutes.
   const FRESH_MS = 10 * 60_000;
   const isFresh = (uri) => Date.now() - (state.fresh.get(uri) ?? -Infinity) < FRESH_MS;
@@ -1265,13 +1275,14 @@
       const [x, y] = state.api.project(m, q.lon, q.lat);
       const r = (4 + (q.mag - 4) * 4) * s;
       const what = /explosion|blast/i.test(q.type) ? q.type : 'earthquake';
-      return `<g class="quake"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 1.8).toFixed(1)}" style="opacity:.35"/><text x="${(x + r * 1.8 + 3 * s).toFixed(1)}" y="${(y + 4 * s).toFixed(1)}" style="font-size:${10 * k}px">M${esc(q.mag)}</text><title>${esc(`USGS: magnitude ${q.mag} ${what}, ${q.place}, ${ago(q.at)}. Not a conflict event.`)}</title></g>`;
+      const head = `Magnitude ${q.mag} ${what}`;
+      return `<g class="quake"${tipAttrs(head, `${q.place}, ${ago(q.at)}.`, 'From USGS. Not a conflict event.')}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 1.8).toFixed(1)}" style="opacity:.35"/><text x="${(x + r * 1.8 + 3 * s).toFixed(1)}" y="${(y + 4 * s).toFixed(1)}" style="font-size:${10 * k}px">M${esc(q.mag)}</text></g>`;
     }).join('') : '';
     // Shipping incidents (UKMTO) of the last week on a region's map: a small diamond, red for attacks and hijacks.
     const ships = mapId !== 'world' && !m.city && rid ? (evDoc()?.shipping || []).filter((x) => x.region === rid && Date.now() - Date.parse(x.at) < 7 * 86_400_000).slice(0, 12).map((x) => {
       const [px, py] = state.api.project(m, x.lon, x.lat);
       const r = 5 * s;
-      return `<g class="ship${x.act ? ' act' : ''}"><path d="M${px.toFixed(1)} ${(py - r).toFixed(1)}L${(px + r).toFixed(1)} ${py.toFixed(1)}L${px.toFixed(1)} ${(py + r).toFixed(1)}L${(px - r).toFixed(1)} ${py.toFixed(1)}Z"/><title>${esc(`UKMTO: ${x.type}${x.vessel ? `, ${x.vessel.toLowerCase()}` : ''}${x.place ? `, ${x.place}` : ''}, ${ago(x.at)}. UKMTO, Open Government Licence v3.0`)}</title></g>`;
+      return `<g class="ship${x.act ? ' act' : ''}"${tipAttrs(`Shipping incident: ${x.type}`, `${x.vessel ? `${x.vessel[0]}${x.vessel.slice(1).toLowerCase()}` : 'A vessel'}${x.place ? `, ${x.place}` : ''}, ${ago(x.at)}.`, 'From UKMTO, Open Government Licence v3.0')}><path d="M${px.toFixed(1)} ${(py - r).toFixed(1)}L${(px + r).toFixed(1)} ${py.toFixed(1)}L${px.toFixed(1)} ${(py + r).toFixed(1)}L${(px - r).toFixed(1)} ${py.toFixed(1)}Z"/></g>`;
     }).join('') : '';
     // Live signals (2 Dec 2026): an internet outage at the capital, an emptied
     // sky, and a strait whose traffic is far from a year earlier. Only what is
@@ -1280,17 +1291,19 @@
       const ev = evDoc();
       if (!ev) return '';
       // Labels sit right of the point, or left (`left`) where a bubble usually sits to the right.
-      const mark = (cls, lon, lat, text, title, href, left = false) => {
+      // tip = [heading, what happened, source]: shown as a hover card (tipAttrs).
+      const mark = (cls, lon, lat, text, tip, href, left = false) => {
         if (!Number.isFinite(lon) || !Number.isFinite(lat)) return '';
         const [x, y] = state.api.project(m, lon, lat);
         const r = 7 * k;
         const tx = left ? x - r - 3 * k : x + r + 3 * k;
-        const body = `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/><text x="${tx.toFixed(1)}" y="${(y + 4 * k).toFixed(1)}"${left ? ' text-anchor="end"' : ''} style="font-size:${12 * k}px">${esc(text)}</text><title>${esc(title)}</title>`;
-        return href ? `<a class="sigm ${cls}" href="${safeUrl(href)}" target="_blank" rel="noopener" aria-label="${esc(title)}">${body}</a>` : `<g class="sigm ${cls}">${body}</g>`;
+        const body = `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/><text x="${tx.toFixed(1)}" y="${(y + 4 * k).toFixed(1)}"${left ? ' text-anchor="end"' : ''} style="font-size:${12 * k}px">${esc(text)}</text>`;
+        const attrs = tipAttrs(...tip, !!href);
+        return href ? `<a class="sigm ${cls}" href="${safeUrl(href)}" target="_blank" rel="noopener"${attrs}>${body}</a>` : `<g class="sigm ${cls}"${attrs}>${body}</g>`;
       };
-      const net = (ev.outages || []).filter((o) => !o.end && o.region === rid).map((o) => mark('net', o.lon, o.lat, phone ? `🌐 −${o.pct}%` : `🌐 Internet −${o.pct}%`, `IODA: ${o.country}'s internet is ${o.pct}% below its usual level since ${hhmm(o.start)}. Opens IODA.`, `https://ioda.inetintel.cc.gatech.edu/country/${o.iso}`, true));
-      const air = (ev.airspace || []).filter((o) => !o.end && o.region === rid).map((o) => mark('air', o.lon, o.lat, phone ? `✈ ${o.n}/${Math.round(o.usual)}` : `✈ ${o.n} planes (usual ${Math.round(o.usual)})`, `adsb.lol: ${o.n} planes seen over ${o.country}, against a usual ${Math.round(o.usual)} at this hour, since ${hhmm(o.start)}.`));
-      const straits = Object.values(ev.transits || {}).filter((x) => x.region === rid && x.change != null && Math.abs(x.change) >= 25 && x.yearAgo >= 5).map((x) => mark('strait', x.lon, x.lat, phone ? `🚢 ${Math.round(x.perDay)}/day` : `🚢 ${Math.round(x.perDay)} ships/day (${Math.round(x.yearAgo)} a year ago)`, `IMF PortWatch: ${Math.round(x.perDay)} ships a day through the ${x.name} in the week to ${dateText(x.latest)}, against ${Math.round(x.yearAgo)} a year earlier.`, 'https://portwatch.imf.org/'));
+      const net = (ev.outages || []).filter((o) => !o.end && o.region === rid).map((o) => mark('net', o.lon, o.lat, phone ? `🌐 −${o.pct}%` : `🌐 Internet −${o.pct}%`, ['Internet outage', `${o.country}'s internet is ${o.pct}% below its usual level since ${hhmm(o.start)}.`, 'From IODA. Click to open it.'], `https://ioda.inetintel.cc.gatech.edu/country/${o.iso}`, true));
+      const air = (ev.airspace || []).filter((o) => !o.end && o.region === rid).map((o) => mark('air', o.lon, o.lat, phone ? `✈ ${o.n}/${Math.round(o.usual)}` : `✈ ${o.n} planes (usual ${Math.round(o.usual)})`, ['Fewer planes than usual', `${o.n} planes seen over ${o.country}, against a usual ${Math.round(o.usual)} at this hour, since ${hhmm(o.start)}.`, 'From adsb.lol']));
+      const straits = Object.values(ev.transits || {}).filter((x) => x.region === rid && x.change != null && Math.abs(x.change) >= 25 && x.yearAgo >= 5).map((x) => mark('strait', x.lon, x.lat, phone ? `🚢 ${Math.round(x.perDay)}/day` : `🚢 ${Math.round(x.perDay)} ships/day (${Math.round(x.yearAgo)} a year ago)`, [x.change < 0 ? 'Fewer ships than usual' : 'More ships than usual', `${Math.round(x.perDay)} ships a day through the ${x.name} in the week to ${dateText(x.latest)}, against ${Math.round(x.yearAgo)} a year earlier.`, 'From IMF PortWatch. Click to open it.'], 'https://portwatch.imf.org/'));
       return [...net, ...air, ...straits].join('');
     })() : '';
     // The night side of the world map, where the sun has set (moves as you watch).
@@ -1325,7 +1338,7 @@
       const btag = a.breaking || a.hot ? `<text class="btag${a.breaking ? '' : ' hot'}" style="font-size:${12 * k}px" x="${x}" y="${(n.y - n.r - 6 * k).toFixed(1)}" text-anchor="middle">${a.breaking ? 'BREAKING' : 'HOT'}</text>` : '';
       const raised = mapId === 'world' && a.region ? adviceRaised(a.id) : [];
       // Travel advice raised for one of its countries in the last 48 hours: a small warning badge on the bubble's edge.
-      const advtag = raised.length ? (() => { const bx = n.x + n.r * 0.72, by = n.y - n.r * 0.72, br = 9 * k; return `<g class="advtag"><title>${esc(raised.map((c) => c.text).join('; '))}</title><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(1)}"/><text x="${bx.toFixed(1)}" y="${(by + 4.5 * k).toFixed(1)}" text-anchor="middle" style="font-size:${11 * k}px">!</text></g>`; })() : '';
+      const advtag = raised.length ? (() => { const bx = n.x + n.r * 0.72, by = n.y - n.r * 0.72, br = 9 * k; return `<g class="advtag"${tipAttrs('Travel advice raised', raised.map((c) => c.text).join('; '), 'In the last 48 hours')}><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(1)}"/><text x="${bx.toFixed(1)}" y="${(by + 4.5 * k).toFixed(1)}" text-anchor="middle" style="font-size:${11 * k}px">!</text></g>`; })() : '';
       const flash = state.flashes.has(a.id) ? `<circle class="flash" cx="${x}" cy="${y}" r="${n.r.toFixed(1)}"/>` : '';
       const dial = leanDial(a, n.x + n.r * 0.78, n.y + n.r * 0.62, k);
       const ly = n.y + n.r + 16 * k;
@@ -2482,6 +2495,34 @@
   let lastPointer = 'mouse';
   document.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; }, true);
   document.addEventListener('keydown', () => { lastPointer = 'key'; }, true);
+  // Hover card for the live signals (data-tip): on mouse hover, keyboard focus or a tap.
+  let tipEl = null;
+  const hideTip = () => { document.querySelector('.maptip')?.remove(); tipEl = null; };
+  const showTip = (el) => {
+    if (el === tipEl && document.querySelector('.maptip')) return;
+    hideTip();
+    tipEl = el;
+    const tip = document.createElement('div');
+    tip.className = 'maptip';
+    tip.setAttribute('role', 'tooltip');
+    tip.innerHTML = `<strong>${esc(el.dataset.tip)}</strong>${esc(el.dataset.tipBody || '')}${el.dataset.tipFoot ? `<br><em>${esc(el.dataset.tipFoot)}</em>` : ''}`;
+    document.body.append(tip);
+    const r = (el.querySelector('circle, path') || el).getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    const x = Math.min(vw - w / 2 - 8, Math.max(w / 2 + 8, r.left + r.width / 2));
+    const above = r.top > h + 12;
+    tip.style.left = `${x + window.scrollX}px`;
+    tip.style.top = `${(above ? r.top : r.bottom + 8) + window.scrollY}px`;
+    if (!above) tip.style.transform = 'translate(-50%, 0)';
+  };
+  const tipOf = (t) => t?.closest?.('.map [data-tip]');
+  document.addEventListener('pointerover', (e) => { const el = tipOf(e.target); if (el) showTip(el); else if (e.pointerType === 'mouse') hideTip(); });
+  document.addEventListener('pointerout', (e) => { if (e.pointerType === 'mouse' && tipEl && tipOf(e.target) === tipEl && tipOf(e.relatedTarget) !== tipEl) hideTip(); });
+  document.addEventListener('pointerdown', (e) => { if (tipEl && !tipOf(e.target)) hideTip(); }, true);
+  document.addEventListener('focusin', (e) => { const el = tipOf(e.target); if (el) showTip(el); else if (tipEl) hideTip(); });
+  document.addEventListener('focusout', (e) => { if (tipOf(e.target) === tipEl && !tipOf(e.relatedTarget)) hideTip(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tipEl) hideTip(); });
+  window.addEventListener('scroll', () => { if (tipEl) hideTip(); }, { passive: true });
   document.addEventListener('click', (e) => { if (state.armed && !e.target.closest?.('.armed, .armcard')) { state.armed = null; showArmed(); } }, true);
   function armFirst(id) {
     if (lastPointer !== 'touch' || state.armed === id) { if (state.armed) { state.armed = null; showArmed(); } return false; }
@@ -2956,6 +2997,7 @@
   }
 
   function render() {
+    if (tipEl) hideTip(); // the map is redrawn, so the card would point at nothing
     state.ptopHtml = null; // the sheet is drawn afresh
     if (state.flying || state.switching) return;
     // A story link's storyline stays the panel's lead only while its place is open.
