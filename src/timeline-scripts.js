@@ -138,13 +138,13 @@ const SCENES = [
       { type: 'arc', from: [52.2, 28.6], to: MANAMA, side: B, icon: 'drone', t: 5, d: 1.8, bend: .25, hit: { label: 'Bahrain', lp: 'l' } },
       { type: 'arc', from: [50.6, 30.2], to: [47.9, 29.3], side: B, icon: 'drone', t: 5.6, d: 1.6, bend: -.3, hit: { label: 'Kuwait', lp: 'l' } },
     ] },
-  { day: 283, date: '7 Dec 2026', eye: 'Day 283', title: 'There is no ceasefire',
-    text: 'Fighting is at a lower level than in the spring, but ships are still being hit, seven tankers in four days in early December, and only a trickle gets through. Qatari mediators were in Tehran on 20 November.',
-    nums: [['2.3 a day', 'ships through Hormuz (was 68)'], ['$92.94', 'a barrel of oil (was $71.32)'], ['3,636', 'killed in Iran in five weeks (HRANA)'], ['23 · 71', 'US troops · people in Israel killed']],
+  { day: 293, date: '17 Dec 2026', eye: 'Day 293', title: 'There is no ceasefire',
+    text: 'Fighting is at a lower level than in the spring, but ships are still being hit, at least six tankers in two days in mid-December after Iran said it would break the US blockade, and only a trickle gets through. Qatari mediators were in Tehran on 20 November.',
+    nums: [['3.7 a day', 'ships through Hormuz (was 68)'], ['$83.33', 'a barrel of oil (was $71.32)'], ['3,636', 'killed in Iran in five weeks (HRANA)'], ['25 · 71', 'US troops · people in Israel killed']],
     src: 'In the Loop background notes, each figure with its own source and date there.',
     cam: [33, 13, 64, 40], dur: 9, last: true, acts: [...blockade(0), ...parked(0), { type: 'zone', pts: CLOSED, side: B, t: 0 }] },
 ];
-const LAST_DAY = 283;
+const LAST_DAY = 293;
 const ORDER = [10, 20, 30, 60, 70, 120, 150, 160, 180, 200];
 SCENES.forEach((sc, i) => { sc.o = ORDER[i]; sc.key = true; });
 const HORMUZ_SHUT = [...parked(0), { type: 'zone', pts: CLOSED, side: B, t: 0 }];
@@ -241,6 +241,17 @@ const MORE = [
       { type: 'mark', icon: 'tanker', at: [56.4, 26.3], t: 1.2, size: .9 },
       { type: 'hit', at: [56.4, 26.3], side: B, t: 2.2, label: 'Umm Slal', sub: 'Qatari gas tanker on fire', tag: 'position approximate', lp: 'r', big: true },
       { type: 'note', at: [56.25, 26.18], t: 3, label: 'Khasab, Oman', lp: 'l' },
+    ] },
+  { o: 198, day: 292, date: '16 to 17 Dec 2026', eye: 'Days 292 and 293', title: 'Iran says it will break the blockade',
+    text: 'Iran\'s top security official, Mohsen Rezaei, says the armed forces have been given "the first order to break the blockade". Over the next two days at least six tankers are hit in and around the Strait of Hormuz, and the Revolutionary Guards announce "a new phase" of controlling shipping there.',
+    chips: [['claim', 'Iran says', 'The tankers hit mines on "fake and unauthorised routes" (Revolutionary Guards navy).'], ['claim', 'US says', '"The threats to break the blockade are hollow and not new" (CENTCOM).'], ['note', 'Note', 'Two more tankers were hit by drones near Iraq\'s Basra oil terminal. Oil rose about 4% on 17 December.']],
+    src: 'UKMTO notices, via Euronews; ABC News; Reuters via The Nation.',
+    cam: [53.5, 23, 60.5, 28], dur: 8, acts: [
+      ...blockade(0, undefined, true), ...parked(0),
+      { type: 'note', at: [57.9, 26.9], t: 1.1, label: '"First order to break the blockade"', lp: 'c', big: true },
+      ...[[56.5, 26.4], [56.8, 26.05], [56.55, 25.2], [56.7, 25.05], [56.45, 24.95]].map((at, i) => ({ type: 'hit', at, side: B, t: 2.4 + i * .5 })),
+      { type: 'note', at: [56.2, 25.1], t: 3.4, label: 'Off Fujairah', lp: 'l' },
+      { type: 'note', at: [57.2, 26.3], t: 4.2, label: 'At least six tankers hit', sub: 'in two days', tag: 'positions illustrative', lp: 'r' },
     ] },
 ];
 const ALL = [...SCENES, ...MORE].sort((a, b) => a.o - b.o);
@@ -637,8 +648,17 @@ function levant() {
         held(YELLOW),
         town(JERUSALEM, 'Jerusalem', { sub: 'Eisenkot sworn in', lp: 'r', big: true, t: 1.2 }),
       ] },
-    { o: 200, ch: 4, key: true, last: true, day: dn('2026-12-10'), date: '10 Dec 2026', eye: dayOf('2026-12-10'), title: 'Two ceasefires, both fragile',
-      text: "Israel has a new prime minister, Gadi Eisenkot, since 10 December. In Gaza people are still killed most weeks and aid is limited. In Lebanon Israeli air strikes continue, Israeli troops still hold parts of the south, and Hezbollah's supporters are protesting against the government. The UN peacekeeping force's mandate there ends on 31 December.",
+    { o: 197, ch: 4, key: true, day: dn('2026-12-16'), date: '16 Dec 2026', eye: dayOf('2026-12-16'), title: 'Israeli fire kills four UN peacekeepers',
+      text: "An Israeli artillery shell hits a UN position near Mount Hermon, in the Golan buffer zone, and kills four Nepalese peacekeepers; 11 more are hurt. Israel's army calls it a mistake, and its chief limits artillery fire on all fronts to confirmed enemy targets.",
+      chips: [['claim', 'Israel says', 'A reserve battery\'s shell "veered off course"; Prime Minister Eisenkot orders an investigation.'], ['claim', 'Nepal says', '"A heinous attack"; it wants a prompt and thorough investigation.'], ['note', 'Note', 'The UN first said two peacekeepers were killed, then four.']],
+      src: 'Al Jazeera; Reuters via TimesLIVE; Enab Baladi; The Times of Israel.', cam: [35.0, 32.6, 36.6, 33.75], dur: 8, acts: [
+        held(ZONE_JUL),
+        { type: 'mark', icon: 'launcher', at: [35.62, 33.12], t: 1.1, side: I, size: .8, tag: 'position illustrative' },
+        { type: 'arc', from: [35.62, 33.12], to: [35.85, 33.33], side: I, icon: 'missile', t: 1.8, d: 1.4, bend: -.3, hit: { label: 'UN position, Golan buffer zone', sub: 'four Nepalese peacekeepers killed', tag: 'position approximate', lp: 'r', big: true } },
+        { type: 'note', at: [35.95, 33.42], t: 3.4, label: 'Mount Hermon', lp: 'r' },
+      ] },
+    { o: 200, ch: 4, key: true, last: true, day: dn('2026-12-16'), date: '16 Dec 2026', eye: dayOf('2026-12-16'), title: 'Two ceasefires, both fragile',
+      text: "Israel has a new prime minister, Gadi Eisenkot, since 10 December; he says troops will stay in Gaza until Hamas is disarmed. In Gaza people are still killed most weeks and aid is limited. In Lebanon Israeli air strikes continue, Israeli troops still hold parts of the south, and Hezbollah's supporters are protesting against the government. The UN peacekeeping force's mandate there ends on 31 December.",
       nums: [['74,695', 'Palestinians killed in Gaza (Gaza Health Ministry)'], ['1,806', 'Israelis killed (Israeli figures)'], ['4,390', 'killed in Lebanon, civilians and fighters not separated (Lebanese Health Ministry)'], ['1 million+', 'people displaced in Lebanon']],
       chips: [['note', 'Note', 'How much of Gaza Israel holds: sources say from about 60% to about two-thirds; Israel\'s defence minister said "nearly 70%" on 6 Dec.']],
       src: NOTES + ', each figure with its own source and date there; NBC News; Euronews.', cam: ALL_CAM, camPhone: [34.0, 31.0, 36.2, 34.1], dur: 10, acts: [
@@ -649,7 +669,7 @@ function levant() {
       ] },
   ];
   return {
-    ALL, LAST_DAY: dn('2026-12-10'), CHAPTERS: [['7 October'], ['Gaza'], ['Lebanon'], ['Ceasefires'], ['2026']],
+    ALL, LAST_DAY: dn('2026-12-16'), CHAPTERS: [['7 October'], ['Gaza'], ['Lebanon'], ['Ceasefires'], ['2026']],
     scars: false, soft: .2, phoneNote: 'Shaded land is drawn roughly; routes are illustrative.', focus: [], tint: ['Palestine', 'Lebanon'], clip: ['Palestine', 'Lebanon'],
     labels: [['ISRAEL', [34.95, 30.95]], ['LEBANON', [35.9, 34.0]], ['SYRIA', [36.45, 33.3]], ['JORDAN', [36.2, 31.3]], ['EGYPT', [33.95, 30.75]], ['WEST BANK', [35.27, 32.1]], ['GAZA', [34.2, 31.56]], ['MEDITERRANEAN SEA', [34.3, 32.9]]],
     legend: ['Hamas and Hezbollah', 'Israel', 'Shaded: land Israel holds, drawn roughly. Routes are illustrative.'], crumb: 'Timelines · Israel, Gaza and Lebanon', dayZero: 'Before', cta: '/?view=middle-east',
