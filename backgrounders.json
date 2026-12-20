@@ -32,10 +32,10 @@
           ],
           "figures": [
             { "value": "3,636", "label": "killed in Iran in the first five weeks, 1,701 of them civilians", "source": "HRANA (rights group), via The Boston Report", "asOf": "2026-04-07", "url": "https://thebostonreport.com/warfare/iran-war-tracker/" },
-            { "value": "23", "label": "US service members killed, 866 wounded", "source": "Pentagon, via The Boston Report", "asOf": "2026-11-04", "url": "https://thebostonreport.com/warfare/iran-war-tracker/" },
+            { "value": "25", "label": "US service members killed, 886 wounded (includes two soldiers who died in a vehicle accident in Jordan on 3 December)", "source": "Pentagon DCAS, via The Boston Report and ABC News", "asOf": "2026-12-08", "url": "https://thebostonreport.com/warfare/iran-war-tracker/" },
             { "value": "71", "label": "killed in Israel (31 civilians, 40 soldiers)", "source": "Israeli figures, via Wikipedia", "asOf": "2026-09", "url": "https://en.wikipedia.org/wiki/2026_Iran_war" },
-            { "value": "2.3 a day", "label": "ships through Hormuz (68 a day before the war)", "source": "IMF PortWatch, via The Boston Report", "asOf": "2026-11-15", "url": "https://thebostonreport.com/warfare/iran-war-tracker/" },
-            { "value": "$92.94", "label": "Brent oil per barrel ($71.32 the day before the war; above $138 in early April)", "source": "US EIA, via The Boston Report", "asOf": "2026-11-17", "url": "https://thebostonreport.com/warfare/iran-war-tracker/" }
+            { "value": "3.7 a day", "label": "ships through Hormuz, 7-day average (68 a day before the war)", "source": "IMF PortWatch, via The Boston Report", "asOf": "2026-12-13", "url": "https://thebostonreport.com/warfare/iran-war-tracker/" },
+            { "value": "$83.33", "label": "Brent oil per barrel ($71.32 the day before the war; above $138 in early April)", "source": "US EIA, via The Boston Report", "asOf": "2026-12-15", "url": "https://thebostonreport.com/warfare/iran-war-tracker/" }
           ],
           "timeline": [
             { "date": "2026-02-28", "text": "US and Israeli strikes begin; Ali Khamenei is killed. Iran fires back across the region." },
@@ -45,9 +45,10 @@
             { "date": "2026-07-07", "text": "After attacks on ships in Hormuz, Trump says the truce is over. The US blockade returns on 14 July." },
             { "date": "2026-11-17", "text": "US jets strike an Iranian missile site on Qeshm Island; Iranian drones keep hitting Bahrain and Kuwait." },
             { "date": "2026-12-04", "text": "A US F-16 goes down near the Strait of Hormuz; the pilot is rescued by a drone boat. On 6 December CENTCOM says a first look found \"incorrect targeting by another US aircraft\"; Iran had said another US F-16 hit it by mistake." },
-            { "date": "2026-12-07", "text": "A projectile sets the Qatari gas tanker Umm Slal on fire as it leaves Hormuz, the seventh tanker reported attacked in four days (UKMTO); Qatar blames Iran." }
+            { "date": "2026-12-07", "text": "A projectile sets the Qatari gas tanker Umm Slal on fire as it leaves Hormuz, the seventh tanker reported attacked in four days (UKMTO); Qatar blames Iran." },
+            { "date": "2026-12-16", "text": "After Iran's security chief Mohsen Rezaei says the armed forces have \"the first order to break the blockade\", at least six tankers are hit in and around Hormuz in two days (UKMTO); the Revolutionary Guards announce \"a new phase\" of controlling shipping." }
           ],
-          "now": "There is no ceasefire. Fighting is at a lower level than in the spring, but ships in and around Hormuz are still being hit (about 31 attacks in October, the most of the war, per UKMTO, and seven tankers in four days in early December, including a Qatari gas tanker) and only a trickle of tankers gets through, which keeps oil prices high. Qatari mediators visited Tehran on 20 November.",
+          "now": "There is no ceasefire. Fighting is at a lower level than in the spring, but ships in and around Hormuz are still being hit (about 31 attacks in October, the most of the war, per UKMTO, and seven tankers in four days in early December, including a Qatari gas tanker, and at least six in two days in mid-December after Iran said it would break the US blockade) and only a trickle of tankers gets through, which keeps oil above its pre-war price. Qatari mediators visited Tehran on 20 November.",
           "places": ["iran-war", "hormuz", "iraq", "red-sea"]
         },
         {
@@ -84,9 +85,10 @@
             { "date": "2026-11-18", "text": "Israel's first ground operation beyond the Yellow Line since the Gaza ceasefire; Hamas calls it a flagrant violation." },
             { "date": "2026-12-01", "text": "Hezbollah supporters start days of road blockades in Beirut after the government sends an explosives-smuggling case to its top security court; more than 80 soldiers and police are hurt." },
             { "date": "2026-12-06", "text": "Israel says it killed Nafez Sabih, head of Hamas's military wing, in a strike on Gaza City." },
-            { "date": "2026-12-10", "text": "Gadi Eisenkot, a former army chief, becomes prime minister after his minority government wins a 58 to 50 confidence vote, ending Benjamin Netanyahu's time in office." }
+            { "date": "2026-12-10", "text": "Gadi Eisenkot, a former army chief, becomes prime minister after his minority government wins a 58 to 50 confidence vote, ending Benjamin Netanyahu's time in office." },
+            { "date": "2026-12-16", "text": "An Israeli artillery shell hits a UN position near Mount Hermon in the Golan buffer zone and kills four Nepalese peacekeepers; Israel calls it a mistake and limits artillery fire on all fronts." }
           ],
-          "now": "Israel has a new prime minister: Gadi Eisenkot's minority government took office on 10 December, replacing Benjamin Netanyahu's. In Gaza the ceasefire is fragile. People are still killed most weeks, aid is limited (about 1,000 trucks a week in mid-November), Israel's 18 November raid beyond the Yellow Line raised fears the deal could collapse, and on 6 December Israel said it had killed the head of Hamas's military wing. In Lebanon a temporary ceasefire holds on paper, but Israeli air strikes continue and Israeli troops still hold parts of the south; since 1 December Hezbollah supporters have blocked roads in Beirut in protest at the government. The UN peacekeeping force's mandate there ends on 31 December 2026.",
+          "now": "Israel has a new prime minister: Gadi Eisenkot's minority government took office on 10 December, replacing Benjamin Netanyahu's; Eisenkot says troops will stay in Gaza until Hamas is disarmed. In Gaza the ceasefire is fragile. People are still killed most weeks, aid is limited (about 1,000 trucks a week in mid-November), Israel's 18 November raid beyond the Yellow Line raised fears the deal could collapse, and on 6 December Israel said it had killed the head of Hamas's military wing. In Lebanon a temporary ceasefire holds on paper, but Israeli air strikes continue and Israeli troops still hold parts of the south; since 1 December Hezbollah supporters have blocked roads in Beirut in protest at the government. On 16 December Israeli artillery killed four UN peacekeepers in the Golan buffer zone, in Syria. The UN peacekeeping force's mandate there ends on 31 December 2026.",
           "places": ["gaza", "west-bank", "lebanon", "syria"]
         }
       ]
