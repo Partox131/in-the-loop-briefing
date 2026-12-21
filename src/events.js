@@ -51,6 +51,10 @@
 //   Commons votes   The House of Commons' open data (ourcommons.ca votes XML,
 //   and bills       parl.ca LEGISinfo bills JSON): recorded votes and each
 //                   bill's latest stage (15 Dec 2026).
+//   Senate votes    The US Senate's roll-call vote lists (senate.gov LIS XML,
+//                   US government work, public domain): each recorded vote
+//                   with its bill or nomination, result and tally
+//                   (21 Dec 2026, weekly source discovery).
 //   Air raid        alerts.in.ua (volunteer-run, official sources; free token,
 //   alerts          our server proxies it): when each Ukrainian oblast had an
 //                   air raid alert. Read every 3 minutes by the worker.
@@ -949,6 +953,59 @@ export function parseBills(json, { now = Date.now(), days = 30 } = {}) {
   return out.sort((a, b) => b.at.localeCompare(a.at));
 }
 
+// ------------------------------------------------------------- US Senate votes
+
+/** The Congress and session sitting in a year, and its roll-call vote list (senate.gov LIS XML). */
+export function senateVoteList(now = Date.now()) {
+  const y = new Date(now).getUTCFullYear();
+  const congress = Math.floor((y - 1789) / 2) + 1;
+  const session = y % 2 ? 1 : 2;
+  return { congress, session, url: `https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_${congress}_${session}.xml` };
+}
+
+const SENATE_MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+
+/**
+ * The Senate's roll-call vote list (vote_menu_<congress>_<session>.xml):
+ * <vote_summary> with congress, session, congress_year, then <votes><vote>
+ * with vote_number, vote_date ("20-Dec", no year or time), issue, question,
+ * result, vote_tally (yeas, nays) and title. En bloc votes carry their
+ * matters in <en_bloc> instead of a vote-level issue, question and result.
+ * The time is the vote's day at noon in Washington (the list has no time).
+ */
+export function parseSenateVotes(xml) {
+  const doc = String(xml || '');
+  const top = (n) => unTag(doc.match(new RegExp(`<${n}>([\\s\\S]*?)</${n}>`))?.[1]);
+  const congress = Number(top('congress')), session = Number(top('session')), year = Number(top('congress_year'));
+  if (!congress || !session || !year) return [];
+  const out = [];
+  for (const [, b] of doc.matchAll(/<vote>([\s\S]*?)<\/vote>/gi)) {
+    const bloc = b.match(/<en_bloc>([\s\S]*?)<\/en_bloc>/i)?.[1] || '';
+    const own = b.replace(/<en_bloc>[\s\S]*?<\/en_bloc>/i, '');
+    const get = (n, from = own) => unTag(from.match(new RegExp(`<${n}>([\\s\\S]*?)</${n}>`))?.[1]);
+    const n = Number(get('vote_number'));
+    const d = get('vote_date').match(/^(\d{1,2})-([A-Za-z]{3})/);
+    const m = d && SENATE_MONTHS[d[2].toLowerCase()];
+    if (!n || !m) continue;
+    const at = `${year}-${String(m).padStart(2, '0')}-${d[1].padStart(2, '0')}T17:00:00Z`;
+    const num = String(n).padStart(5, '0');
+    out.push({
+      id: `${congress}-${session}-${n}`,
+      n,
+      at,
+      issue: get('issue') || get('issue', bloc),
+      question: get('question') || get('question', bloc),
+      result: get('result') || get('result', bloc),
+      yeas: Number(get('yeas')) || 0,
+      nays: Number(get('nays')) || 0,
+      title: get('title'),
+      enBloc: Boolean(bloc),
+      url: `https://www.senate.gov/legislative/LIS/roll_call_votes/vote${congress}${session}/vote_${congress}_${session}_${num}.htm`,
+    });
+  }
+  return out;
+}
+
 // --------------------------------------------------------------- story matching
 
 const STRIKE = /\b(strikes?|struck|drones?|missiles?|explosions?|blasts?|fires?|ablaze|burn(?:s|ing|ed)?|attack(?:s|ed)?|hit|shelling|bomb(?:s|ed|ing)?|refinery|depot)\b/i;
@@ -959,8 +1016,13 @@ const NEAR_JAPAN = /\b(Japan|Japanese|Okinawa|Tsushima|Senkaku|Yonaguni|Hokkaido
 const FORCES = /\b(warships?|navy|naval|ships?|vessels?|destroyers?|frigates?|carriers?|bombers?|aircraft|jets?|fighters?|drones?|helicopters?|patrols?|military|sorties|scrambled?)\b/i;
 const ORDER_STORY = /\b(executive orders?|proclamations?|presidential memorand(?:um|a)|signs?|signed|signing)\b/i;
 const VOTE_STORY = /\b(votes?|voted|voting|motion|confidence|budget|House of Commons|MPs|third reading|royal assent|passe[sd])\b/i;
+const SENATE_STORY = /\b(votes?|voted|voting|cloture|filibuster|confirm(?:s|ed|ation)?|passe[sd]|reject(?:s|ed)?|advances?|advanced|blocks?|blocked|fails?|failed)\b/i;
+// A bill or resolution number as stories write it ("S. 4784", "H.R. 1", "HR 1").
+const billKey = (t) => String(t || '').toUpperCase().replace(/\s+/g, '').replace(/\.$/, '');
+const BILL_RE = /(?<![.\w])(S|H\.\s?R|HR|S\.\s?J\.\s?Res|H\.\s?J\.\s?Res|S\.\s?Res|S\.\s?Con\.\s?Res)\.?\s?(\d{1,5})\b/gi;
+const billsIn = (t) => new Set([...String(t).matchAll(BILL_RE)].map((m) => billKey(`${m[1].replace(/\./g, '')}${m[2]}`)));
 // Words too common in titles to say two texts are about the same thing.
-const COMMON = new Set('about above after again against also among amend amending amendment amendments america american americans another because before being between certain concerning continuation country during executive federal from further government have house into national order orders other president presidential proclamation purposes regarding respect state states their there these this those through under united upon which with within would year years bill bills motion act acts vote votes canada canadian commons reading said says'.split(' '));
+const COMMON = new Set('about above after again against also among amend amending amendment amendments america american americans another because before being between certain concerning continuation country during executive federal from further government have house into national order orders other president presidential proclamation purposes regarding respect state states their there these this those through under united upon which with within would year years bill bills motion act acts vote votes canada canadian commons reading said says senate senator senators cloture proceed confirmation nomination nominations concur invoke reconsideration upon'.split(' '));
 const wordsOf = (t) => new Set((String(t).toLowerCase().match(/[a-z][a-z'-]{3,}/g) || []).map((w) => w.replace(/'s$/, '').replace(/(?<=[a-z]{4})s$/, '')).filter((w) => !COMMON.has(w)));
 const shared = (a, b) => { const B = wordsOf(b); return [...wordsOf(a)].filter((w) => B.has(w)).length; };
 const ottawaDay = (iso) => new Date(Date.parse(iso) - 5 * HOUR).toISOString().slice(0, 10);
@@ -1163,6 +1225,19 @@ export function evidenceFor(story, events, gazetteer = []) {
     else {
       const bill = (events.commons.bills || []).find((b) => codes.has(b.code) && near(b.at, 3 * DAY, 2 * DAY));
       if (bill) out.push({ kind: 'commons', at: bill.at, text: `Bill ${bill.code}${bill.title ? ` (${clip(bill.title, 70)})` : ''}: ${bill.stage || 'latest stage'}${bill.chamber ? ` in the ${bill.chamber}` : ''}, ${dayText(ottawaDay(bill.at))}`, source: 'LEGISinfo, Parliament of Canada', url: bill.url });
+    }
+  }
+  // The US Senate: a roll-call vote on the bill the story names, or whose title shares words with it, in the last day or two.
+  if (events.senate?.votes?.length && /\b(Senate|senators?)\b/.test(text) && SENATE_STORY.test(text)) {
+    const near = (iso) => { const t = Date.parse(iso); return t >= t0 - 2 * DAY && t <= t0 + DAY; };
+    const codes = billsIn(text);
+    const recent = events.senate.votes.filter((v) => near(v.at));
+    const keyOf = (issue) => billKey(String(issue).replace(/\./g, ''));
+    const vote = recent.find((v) => v.issue && codes.has(keyOf(v.issue)))
+      || recent.map((v) => ({ v, n: shared(text, v.title) })).filter((x) => x.n >= 2).sort((a, b) => b.n - a.n)[0]?.v;
+    if (vote) {
+      const what = /^PN\d/i.test(vote.issue) || vote.enBloc ? clip(vote.title.replace(/^Confirmation:\s*/i, 'confirming '), 90) : vote.issue ? `on ${vote.issue}` : clip(vote.title, 90);
+      out.push({ kind: 'senate', at: vote.at, text: `Senate vote ${vote.n} ${/^on /.test(what) ? what : `(${what})`}: ${String(vote.result || 'decided').toLowerCase()}, ${vote.yeas} to ${vote.nays}, ${dayText(vote.at.slice(0, 10))}`, source: 'US Senate', url: vote.url });
     }
   }
   if (events.transits) {

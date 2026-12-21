@@ -295,12 +295,9 @@
         "middle-east"
       ],
       "feeds": [
-        "https://www.timesofisrael.com/feed/"
+        "https://www.timesofisrael.com/news-sitemap.xml"
       ],
-      "parked": {
-        "since": "2026-12-02",
-        "reason": "feed gave no articles to the server or GitHub (project review B2)"
-      }
+      "note": "21 Dec 2026 (weekly source discovery, the editor picked it): unparked; its RSS gave nothing to the server, so we read its news sitemap instead (parseFeed reads news sitemaps)."
     },
     {
       "domain": "haaretz.com",
@@ -549,10 +546,9 @@
       "feeds": [
         "https://www.rferl.org/api/zviipl-vomx-tpeugmm",
         "https://www.rferl.org/api/zpiirl-vomx-tpe_gmr",
-        "https://www.rferl.org/api/z-oiil-vomx-tpergmp",
-        "https://www.rferl.org/api/zigkmtl-vomx-tpemm-mr"
+        "https://www.rferl.org/api/z-oiil-vomx-tpergmp"
       ],
-      "note": "Feed added 7 Dec 2026 from the weekly source discovery (the editor picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov). Feeds: Ukraine, Russia, Iran, Middle East (rferl.org/rssfeeds)."
+      "note": "Feed added 7 Dec 2026 from the weekly source discovery (the editor picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov). Feeds: Ukraine, Russia, Iran, Middle East (rferl.org/rssfeeds). 21 Dec 2026: the Middle East feed (zigkmtl-vomx-tpemm-mr) gave no items and was dropped."
     },
     {
       "domain": "notesfrompoland.com",
@@ -1087,7 +1083,11 @@
       "feeds": [
         "https://torontosun.com/category/news/national/feed"
       ],
-      "lean": "right"
+      "lean": "right",
+      "parked": {
+        "since": "2026-12-21",
+        "reason": "feed answers but gives no articles (Postmedia, like the other Postmedia papers); parked from the weekly source discovery, the editor OK 21 Dec 2026"
+      }
     },
     {
       "domain": "thestar.com",
@@ -1699,7 +1699,11 @@
       ],
       "feeds": [
         "https://jamestown.org/feed/"
-      ]
+      ],
+      "parked": {
+        "since": "2026-12-21",
+        "reason": "feed refuses our server (HTTP 403); parked from the weekly source discovery, the editor OK 21 Dec 2026"
+      }
     },
     {
       "domain": "foreignaffairs.com",
@@ -2199,6 +2203,19 @@
       "note": "Added 15 Dec 2026 from the weekly source discovery (the editor picked it). Specialist North Korea newsroom (Seoul); some stories paywalled, headlines and links free."
     },
     {
+      "domain": "mb.com.ph",
+      "name": "Manila Bulletin",
+      "affiliation": "Manila Bulletin",
+      "region": "Philippines",
+      "topics": [
+        "east-asia"
+      ],
+      "feeds": [
+        "https://mb.com.ph/rss/articles"
+      ],
+      "note": "Added 21 Dec 2026 from the weekly source discovery (the editor picked it). Privately owned Manila daily; our first Philippine outlet, for the South China Sea."
+    },
+    {
       "domain": "mainichi.jp",
       "name": "Mainichi",
       "affiliation": "Mainichi Shimbun",
@@ -2330,7 +2347,11 @@
       "feeds": [
         "https://ticotimes.net/feed"
       ],
-      "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day."
+      "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day.",
+      "parked": {
+        "since": "2026-12-21",
+        "reason": "feed refuses our server (HTTP 403); parked from the weekly source discovery, the editor OK 21 Dec 2026"
+      }
     },
     {
       "domain": "latinamericareports.com",
@@ -2371,7 +2392,11 @@
       "feeds": [
         "https://dialogo-americas.com/feed/"
       ],
-      "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day. Published by US Southern Command, so it is labelled as state media."
+      "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day. Published by US Southern Command, so it is labelled as state media.",
+      "parked": {
+        "since": "2026-12-21",
+        "reason": "feed refuses our server (HTTP 403); parked from the weekly source discovery, the editor OK 21 Dec 2026"
+      }
     },
     {
       "domain": "telesurenglish.net",
@@ -2827,6 +2852,19 @@
         ],
         "verified": false,
         "note": "Added 15 Dec 2026 from the weekly source discovery (the editor picked it). Lebanon-based TV channel close to Hezbollah and Iran: partisan, never confirms. Telegram text never feeds AI."
+      },
+      {
+        "channel": "ILTVNews",
+        "name": "ILTV Israel News",
+        "affiliation": "ILTV",
+        "region": "Israel",
+        "tier": 1,
+        "language": "English",
+        "topics": [
+          "middle-east"
+        ],
+        "verified": false,
+        "note": "Added 21 Dec 2026 from the weekly source discovery (the editor picked it). Privately owned Israeli English-language TV news (Israeli viewpoint). Telegram text never feeds AI."
       }
     ]
   }
