@@ -827,7 +827,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/latin-america/">Latin America and the Caribbean: Venezuela, Cuba, Haiti and Mexico</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=cc7f9890a0').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=cc7f9890a0');</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=2323b74953').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=2323b74953');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -1868,7 +1868,7 @@
       <p class="fine" style="margin-bottom:12px">Measurements, not news: they show that something changed, not why. ${esc(credits.join('. '))}.</p>`;
   }
   // A short list of what the event data says about one story.
-  const EV_ICON = { fire: '🛰', quake: '〰', ship: '⚓', advice: '⚠', internet: '🌐', air: '✈', transit: '🚢', alert: '🚨', pla: '✈', japan: '⚓', order: '🖋', commons: '🏛' };
+  const EV_ICON = { fire: '🛰', quake: '〰', ship: '⚓', advice: '⚠', internet: '🌐', air: '✈', transit: '🚢', alert: '🚨', pla: '✈', japan: '⚓', order: '🖋', commons: '🏛', senate: '🏛' };
   const evidenceList = (s) => (s.evidence?.length ? `<div class="ev">${s.evidence.map((e) => `<a class="k-${esc(e.kind)}" href="${safeUrl(e.url)}" target="_blank" rel="noopener">${EV_ICON[e.kind] || '⚠'} ${esc(e.text)} <small>· ${esc(e.source)}</small></a>`).join('')}</div>` : '');
 
   // The way into Timelines (docs/design/timelines.md, mock-up 7; 4 Dec 2026):
