@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T18:06:21.422Z",
+  "generatedAt": "2026-12-26T18:22:47.482Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 321,
-      "posts": 610,
+      "stories": 333,
+      "posts": 624,
       "confirmed": 38,
       "disputed": 0,
-      "newStories": 142,
+      "newStories": 155,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -111,6 +111,25 @@
           "lastSeen": "2026-12-26T09:51:00.000Z"
         },
         {
+          "headline": "Multiple Palestinians were reportedly wounded in an Israeli settler attack on Abu Falah village in the occupied West Bank.",
+          "url": "https://t.me/QudsNen/249600",
+          "page": "https://inthelooplive.com/story/ewuw40de/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Quds News Network",
+            "The Cradle",
+            "Daily Sabah",
+            "Anadolu Agency",
+            "Press TV",
+            "Middle East Eye"
+          ],
+          "outletCount": 7,
+          "place": "West Bank",
+          "firstSeen": "2026-12-25T18:31:14.000Z",
+          "lastSeen": "2026-12-26T15:32:08.000Z"
+        },
+        {
           "headline": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
           "url": "https://bsky.app/profile/theguardian.com/post/3n5lk4r42352l",
           "page": "https://inthelooplive.com/story/kddk6nb4/",
@@ -118,9 +137,9 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Guardian",
+            "Reuters",
             "Anadolu Agency",
             "The New Arab",
-            "Reuters",
             "Middle East Eye",
             "South China Morning Post"
           ],
@@ -147,25 +166,6 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-26T12:40:52.000Z",
           "lastSeen": "2026-12-26T16:40:53.000Z"
-        },
-        {
-          "headline": "❗️ Iraq puts armed forces on maximum alert after Kataib Hezbollah warns US Embassy.",
-          "url": "https://t.me/thecradlemedia/72844",
-          "page": "https://inthelooplive.com/story/d6qftp8n/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The Cradle",
-            "Shafaq News",
-            "Rerum Novarum",
-            "Liveuamap",
-            "Alsaa Live News",
-            "OSINT Live"
-          ],
-          "outletCount": 7,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-26T13:38:24.000Z",
-          "lastSeen": "2026-12-26T14:50:50.000Z"
         }
       ],
       "breaking": [],
@@ -203,8 +203,8 @@
           "outlets": 6,
           "names": [
             "Guardian",
-            "The New Arab",
-            "Reuters"
+            "Reuters",
+            "The New Arab"
           ],
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T13:25:06.000Z"
@@ -216,11 +216,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 217,
-      "posts": 355,
-      "confirmed": 24,
+      "stories": 221,
+      "posts": 364,
+      "confirmed": 25,
       "disputed": 1,
-      "newStories": 65,
+      "newStories": 68,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -243,23 +243,23 @@
           "lastSeen": "2026-12-26T15:17:41.764Z"
         },
         {
-          "headline": "Russia hits Kyiv with missiles after Christmas truce ends",
-          "url": "https://bsky.app/profile/npr.org/post/3n5krrg3jkp23",
-          "page": "https://inthelooplive.com/story/fknk4zo2/",
+          "headline": "Russia hits Kyiv with missiles after Christmas truce ends, killing 1",
+          "url": "https://bsky.app/profile/politico.com/post/3n5lpolm2rf27",
+          "page": "https://inthelooplive.com/?alert=t4f64ap6&topic=ukraine-cities",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Politico",
             "NPR",
             "Al Jazeera",
             "POLITICO Europe",
             "The New Arab",
-            "Manila Bulletin",
-            "Arab News"
+            "Manila Bulletin"
           ],
-          "outletCount": 10,
+          "outletCount": 11,
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-25T23:21:18.000Z",
-          "lastSeen": "2026-12-26T12:57:14.000Z"
+          "lastSeen": "2026-12-26T18:14:20.725Z"
         },
         {
           "headline": "Finland says downed object was probably a Russian cruise missile",
@@ -503,18 +503,18 @@
           "lastSeen": "2026-12-26T13:47:00.000Z"
         },
         {
-          "headline": "China still doesn’t know what to do about Taiwan",
-          "url": "https://bsky.app/profile/economist.com/post/3n5jy4oe2xv2b",
-          "page": "https://inthelooplive.com/?alert=0tio5snv&topic=taiwan",
+          "headline": "China reportedly buys Russian Il-78MK-90A flying tankers as PLA Air Force expands range.",
+          "url": "https://www.scmp.com/news/china/military/article/3379408/china-reportedly-buys-russian-il-78mk-90a-flying-tankers-pla-air-force-expands-range",
+          "page": "https://inthelooplive.com/?alert=mhxnx6t7&topic=us-china",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "The Economist"
+            "South China Morning Post"
           ],
           "outletCount": 1,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-26T01:40:07.000Z",
-          "lastSeen": "2026-12-26T01:40:07.000Z"
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-26T12:53:10.000Z",
+          "lastSeen": "2026-12-26T12:53:10.000Z"
         }
       ],
       "breaking": [],
@@ -525,11 +525,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 77,
-      "posts": 136,
+      "stories": 79,
+      "posts": 138,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 27,
+      "newStories": 28,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -552,18 +552,18 @@
           "lastSeen": "2026-12-26T17:36:44.000Z"
         },
         {
-          "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
-          "url": "https://bsky.app/profile/politico.com/post/3n5jrg7f53t2k",
-          "page": "https://inthelooplive.com/?alert=tgrvchrq&topic=cuba",
+          "headline": "Trinidad and Tobago pulls diplomats from Cuba as fears of a US military intervention heighten.",
+          "url": "https://mb.com.ph/article/10949870/world/trinidad-and-tobago-pulls-diplomats-from-cuba-as-fears-of-a-us-military-intervention-heighten",
+          "page": "https://inthelooplive.com/story/1vvad8sn/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Politico",
             "Manila Bulletin",
             "PBS",
             "CBS News",
             "Arab News",
-            "Associated Press"
+            "Associated Press",
+            "Politico"
           ],
           "outletCount": 9,
           "place": "Cuba",
@@ -688,28 +688,12 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 95,
-      "posts": 108,
+      "posts": 107,
       "confirmed": 2,
       "disputed": 0,
       "newStories": 28,
       "busiestPlace": "Congress",
       "top": [
-        {
-          "headline": "President Trump focuses on crime, midterm losses in Christmas message",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n5jdhfuecx2m",
-          "page": "https://inthelooplive.com/story/rul1572f/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "USA Today",
-            "NBC News",
-            "The Hill"
-          ],
-          "outletCount": 3,
-          "place": "Midterm results",
-          "firstSeen": "2026-12-25T18:11:20.000Z",
-          "lastSeen": "2026-12-25T19:30:19.000Z"
-        },
         {
           "headline": "Sarah Huckabee Sanders argues Republicans should return to traditional conservative principles rather than embrace economic populism as the party looks toward 2028",
           "url": "https://bsky.app/profile/wsj.com/post/3n5kubc47gu2f",
@@ -739,6 +723,21 @@
           "place": "Midterm results",
           "firstSeen": "2026-12-26T01:13:59.000Z",
           "lastSeen": "2026-12-26T06:38:46.000Z"
+        },
+        {
+          "headline": "President Trump focuses on crime, midterm losses in Christmas message",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n5jdhfuecx2m",
+          "page": "https://inthelooplive.com/story/rul1572f/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "USA Today",
+            "NBC News"
+          ],
+          "outletCount": 2,
+          "place": "Midterm results",
+          "firstSeen": "2026-12-25T18:31:56.000Z",
+          "lastSeen": "2026-12-25T19:30:19.000Z"
         },
         {
           "headline": "Trump administration accused of ‘cover-up’ over remaining Epstein files",
@@ -819,11 +818,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 24,
-      "posts": 25,
+      "stories": 25,
+      "posts": 26,
       "confirmed": 0,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 15,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -883,6 +882,20 @@
           "lastSeen": "2026-12-26T14:04:14.036Z"
         },
         {
+          "headline": "Thousands without power, ferries cancelled as wind whips B.C. coast",
+          "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/26/thousands-without-power-ferries-cancelled-as-wind-whips-b-c-coast",
+          "page": "https://inthelooplive.com/?segment=ca&alert=aptcnkbp&topic=bc",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 1,
+          "place": "British Columbia",
+          "firstSeen": "2026-12-26T17:51:22.000Z",
+          "lastSeen": "2026-12-26T17:51:22.000Z"
+        },
+        {
           "headline": "Canada child benefit costs projected to hit $33 billion by 2030.",
           "url": "https://www.westernstandard.news/news/canada-child-benefit-costs-projected-to-hit-33-billion-by-2030/79697",
           "page": "https://inthelooplive.com/?segment=ca&alert=3ado3gah&topic=ca-agencies",
@@ -923,20 +936,6 @@
           "place": "Alberta",
           "firstSeen": "2026-12-26T15:00:00.000Z",
           "lastSeen": "2026-12-26T15:00:00.000Z"
-        },
-        {
-          "headline": "VASSEUR: If Smith is going to show love to Edmonton sports, then give Calgary some too.",
-          "url": "https://www.westernstandard.news/opinion/vasseur-if-smith-is-going-to-show-love-to-edmonton-sports-then-give-calgary-some-too/79801",
-          "page": "https://inthelooplive.com/?segment=ca&alert=r3bjslgy&topic=alberta",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Western Standard"
-          ],
-          "outletCount": 1,
-          "place": "Alberta",
-          "firstSeen": "2026-12-26T14:30:00.000Z",
-          "lastSeen": "2026-12-26T14:30:00.000Z"
         }
       ],
       "breaking": [],
