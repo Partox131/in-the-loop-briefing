@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T20:57:44.424Z",
+  "generatedAt": "2026-12-26T21:14:22.672Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 431,
-      "posts": 785,
+      "stories": 430,
+      "posts": 793,
       "confirmed": 41,
       "disputed": 0,
-      "newStories": 181,
+      "newStories": 173,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -29,7 +29,7 @@
             "Gulf News",
             "The New Arab"
           ],
-          "outletCount": 18,
+          "outletCount": 19,
           "place": "Lebanon",
           "firstSeen": "2026-12-26T07:22:36.000Z",
           "lastSeen": "2026-12-26T20:38:01.000Z"
@@ -80,16 +80,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Jerusalem Post",
+            "Ynet News",
             "Shafaq News",
             "Press TV",
             "Quds News Network",
-            "Ynet News",
             "Israel Defense Forces"
           ],
           "outletCount": 13,
           "place": "Lebanon",
           "firstSeen": "2026-12-26T19:28:08.000Z",
-          "lastSeen": "2026-12-26T20:48:26.000Z"
+          "lastSeen": "2026-12-26T20:52:55.000Z"
         },
         {
           "headline": "In Pope Leo XIV’s Christmas address, he pointed out civilian deaths in Ukraine, insufficient aid in Gaza and war and hunger in Sudan, as well as homelessness, loneliness and “the …",
@@ -111,25 +111,6 @@
           "lastSeen": "2026-12-26T12:14:48.106Z"
         },
         {
-          "headline": "Israeli military says it struck senior Hezbollah member",
-          "url": "https://bsky.app/profile/reuters.com/post/3n5luhtsk572o",
-          "page": "https://inthelooplive.com/story/d0zdz1q5/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Reuters",
-            "CNA",
-            "Arab News",
-            "Middle East Eye",
-            "Times of Israel",
-            "Ynet News"
-          ],
-          "outletCount": 9,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-26T19:27:58.000Z",
-          "lastSeen": "2026-12-26T20:43:34.000Z"
-        },
-        {
           "headline": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
           "url": "https://bsky.app/profile/theguardian.com/post/3n5lk4r42352l",
           "page": "https://inthelooplive.com/story/kddk6nb4/",
@@ -147,6 +128,25 @@
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T13:25:06.000Z",
           "lastSeen": "2026-12-26T18:43:21.000Z"
+        },
+        {
+          "headline": "Israeli military says it struck senior Hezbollah member",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5luhtsk572o",
+          "page": "https://inthelooplive.com/story/d0zdz1q5/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Reuters",
+            "CNA",
+            "Arab News",
+            "Middle East Eye",
+            "Times of Israel",
+            "Ynet News"
+          ],
+          "outletCount": 8,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T19:27:58.000Z",
+          "lastSeen": "2026-12-26T20:43:34.000Z"
         },
         {
           "headline": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
@@ -168,27 +168,13 @@
           "lastSeen": "2026-12-26T20:38:17.000Z"
         }
       ],
-      "breaking": [
-        {
-          "headline": "IDF targets Hezbollah chief of staff in rare strike near Beirut",
-          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n5lx6pcwmu27",
-          "page": "https://inthelooplive.com/story/y3brxnir/",
-          "outlets": 3,
-          "names": [
-            "Jerusalem Post",
-            "Shafaq News",
-            "Ynet News"
-          ],
-          "place": "Lebanon",
-          "firstSeen": "2026-12-26T19:28:08.000Z"
-        }
-      ],
+      "breaking": [],
       "hot": [
         {
           "headline": "Saudi-led coalition intercepts Houthi cruise missile targeting Riyadh region",
           "url": "https://bsky.app/profile/cnn.com/post/3n5lsj52l372d",
           "page": "https://inthelooplive.com/story/gbbv928r/",
-          "outlets": 7,
+          "outlets": 6,
           "names": [
             "Al-Monitor",
             "The New Arab",
@@ -204,11 +190,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 229,
-      "posts": 387,
-      "confirmed": 25,
+      "stories": 226,
+      "posts": 383,
+      "confirmed": 26,
       "disputed": 1,
-      "newStories": 68,
+      "newStories": 63,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -225,9 +211,9 @@
             "Guardian",
             "Japan Times"
           ],
-          "outletCount": 16,
+          "outletCount": 14,
           "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-25T21:00:31.000Z",
+          "firstSeen": "2026-12-25T21:15:56.000Z",
           "lastSeen": "2026-12-26T15:17:41.764Z"
         },
         {
@@ -257,9 +243,9 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "The Hill",
+            "Guardian",
             "Ynet News",
             "The Moscow Times",
-            "Guardian",
             "Independent",
             "Washington Examiner"
           ],
@@ -372,7 +358,7 @@
       "posts": 41,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 6,
+      "newStories": 5,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -500,9 +486,9 @@
       "label": "Latin America",
       "stories": 92,
       "posts": 159,
-      "confirmed": 4,
+      "confirmed": 5,
       "disputed": 0,
-      "newStories": 33,
+      "newStories": 29,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -515,9 +501,9 @@
             "Reuters",
             "France 24",
             "Independent",
-            "Al Jazeera",
             "South China Morning Post",
-            "Defense News"
+            "Defense News",
+            "Military Times"
           ],
           "outletCount": 18,
           "place": "Cuba",
@@ -533,15 +519,33 @@
           "outlets": [
             "Manila Bulletin",
             "PBS",
-            "CBS News",
             "Associated Press",
-            "Arab News",
-            "Politico"
+            "CBS News",
+            "Politico",
+            "Rerum Novarum"
           ],
-          "outletCount": 7,
+          "outletCount": 6,
           "place": "Cuba",
-          "firstSeen": "2026-12-25T21:08:18.000Z",
+          "firstSeen": "2026-12-25T23:00:22.000Z",
           "lastSeen": "2026-12-26T01:31:00.000Z"
+        },
+        {
+          "headline": "🎙 Foreign Minister: Iran’s nuclear policy remains intact.",
+          "url": "https://t.me/Irna_en/43625",
+          "page": "https://inthelooplive.com/story/q0eage4q/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "IRNA",
+            "Press TV",
+            "WarFront Witness",
+            "Rerum Novarum",
+            "Geopolitics Watch"
+          ],
+          "outletCount": 5,
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T14:55:14.000Z",
+          "lastSeen": "2026-12-26T20:57:38.000Z"
         },
         {
           "headline": "🇨🇺 ⚡️ 🇺🇸 Cuba’s Ambassador to France on a possible U.S. invasion: I can confirm that we will defend ourselves militarily, that we have the weapons to defend ourselves..",
@@ -622,22 +626,6 @@
           "place": "Cuba",
           "firstSeen": "2026-12-25T22:15:58.000Z",
           "lastSeen": "2026-12-26T11:05:25.000Z"
-        },
-        {
-          "headline": "US Air Force tankers land in Florida as tensions rise over Cuba.",
-          "url": "https://www.aa.com.tr/en/americas/us-air-force-tankers-land-in-florida-as-tensions-rise-over-cuba/4172064",
-          "page": "https://inthelooplive.com/story/jlcnmtv0/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Anadolu Agency",
-            "OSINT Live",
-            "Clash Report"
-          ],
-          "outletCount": 3,
-          "place": "Cuba",
-          "firstSeen": "2026-12-26T04:52:48.000Z",
-          "lastSeen": "2026-12-26T19:50:57.000Z"
         }
       ],
       "breaking": [],
@@ -662,8 +650,8 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 92,
-      "posts": 103,
+      "stories": 94,
+      "posts": 107,
       "confirmed": 2,
       "disputed": 0,
       "newStories": 28,
@@ -715,6 +703,34 @@
           "lastSeen": "2026-12-26T06:38:46.000Z"
         },
         {
+          "headline": "Mexico announces seizure of 1.2 tonnes of cocaine off Pacific coast",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n5lywri4hu2g",
+          "page": "https://inthelooplive.com/?segment=us&alert=n5l8dwrv&topic=white-house",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Al Jazeera"
+          ],
+          "outletCount": 1,
+          "place": "White House",
+          "firstSeen": "2026-12-26T20:47:28.000Z",
+          "lastSeen": "2026-12-26T21:00:03.193Z"
+        },
+        {
+          "headline": "The unrelenting horror of being trans in ICE detention",
+          "url": "https://bsky.app/profile/motherjones.com/post/3n5lywxl56z2q",
+          "page": "https://inthelooplive.com/?segment=us&alert=fp6e0qya&topic=immigration",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Mother Jones"
+          ],
+          "outletCount": 1,
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-26T00:00:29.709Z",
+          "lastSeen": "2026-12-26T21:00:08.764Z"
+        },
+        {
           "headline": "G.O.P. Arrives at an Economic Crossroads as Vance Makes a Populist Push",
           "url": "https://bsky.app/profile/nytimes.com/post/3n5lt2z6ss52l",
           "page": "https://inthelooplive.com/?segment=us&alert=e7yh0neu&topic=white-house",
@@ -755,34 +771,6 @@
           "place": "The 2028 race",
           "firstSeen": "2026-12-26T17:33:15.000Z",
           "lastSeen": "2026-12-26T17:36:34.000Z"
-        },
-        {
-          "headline": "Sara Duterte questions Sotto's 'delicadeza' in accepting vice presidency.",
-          "url": "https://mb.com.ph/article/10949922/philippines/national/sara-duterte-questions-sottos-delicadeza-in-accepting-vice-presidency",
-          "page": "https://inthelooplive.com/?segment=us&alert=bmaqs2fq&topic=oversight",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Manila Bulletin"
-          ],
-          "outletCount": 1,
-          "place": "Hearings and investigations",
-          "firstSeen": "2026-12-26T06:51:00.000Z",
-          "lastSeen": "2026-12-26T14:35:00.000Z"
-        },
-        {
-          "headline": "🖥 Araghchi hopes ‘common sense will prevail’ in White House.",
-          "url": "https://t.me/Irna_en/43596",
-          "page": "https://inthelooplive.com/?segment=us&alert=ph9qwz4m&topic=white-house",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "IRNA"
-          ],
-          "outletCount": 1,
-          "place": "White House",
-          "firstSeen": "2026-12-26T09:00:46.000Z",
-          "lastSeen": "2026-12-26T09:03:43.000Z"
         }
       ],
       "breaking": [],
@@ -793,11 +781,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 28,
-      "posts": 28,
+      "stories": 29,
+      "posts": 29,
       "confirmed": 0,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 11,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -841,6 +829,20 @@
           "place": "Senate",
           "firstSeen": "2026-12-26T17:15:40.294Z",
           "lastSeen": "2026-12-26T17:15:40.294Z"
+        },
+        {
+          "headline": "Saskatchewan Party, NDP neck and neck as half of residents say it’s time for a change - Abacus Data",
+          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n5ld5fpc4v2w",
+          "page": "https://inthelooplive.com/?segment=ca&alert=51t69kvz&topic=prairies",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Abacus Data"
+          ],
+          "outletCount": 1,
+          "place": "Manitoba and Saskatchewan",
+          "firstSeen": "2026-12-26T14:30:03.460Z",
+          "lastSeen": "2026-12-26T14:30:03.460Z"
         },
         {
           "headline": "IHIT investigating after man dies in Surrey, B.C., on Christmas Day",
@@ -897,20 +899,6 @@
           "place": "British Columbia",
           "firstSeen": "2026-12-26T17:51:22.000Z",
           "lastSeen": "2026-12-26T17:51:22.000Z"
-        },
-        {
-          "headline": "Canada child benefit costs projected to hit $33 billion by 2030.",
-          "url": "https://www.westernstandard.news/news/canada-child-benefit-costs-projected-to-hit-33-billion-by-2030/79697",
-          "page": "https://inthelooplive.com/?segment=ca&alert=3ado3gah&topic=ca-agencies",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Western Standard"
-          ],
-          "outletCount": 1,
-          "place": "Agencies and the Bank",
-          "firstSeen": "2026-12-26T16:00:00.000Z",
-          "lastSeen": "2026-12-26T16:00:00.000Z"
         }
       ],
       "breaking": [],
