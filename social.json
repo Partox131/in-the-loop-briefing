@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T19:11:10.623Z",
+  "generatedAt": "2026-12-26T19:27:46.923Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,17 +8,17 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 338,
-      "posts": 652,
-      "confirmed": 40,
+      "stories": 344,
+      "posts": 660,
+      "confirmed": 39,
       "disputed": 0,
-      "newStories": 143,
+      "newStories": 144,
       "busiestPlace": "Lebanon",
       "top": [
         {
           "headline": "Iraq’s Resistance vows reckoning for al-Zaidi, retaliates against US base in Kuwait.",
           "url": "https://www.tehrantimes.com/news/533500/Iraq-s-Resistance-vows-reckoning-for-al-Zaidi-retaliates-against",
-          "page": "https://inthelooplive.com/story/kaa0ppin/",
+          "page": "https://inthelooplive.com/story/zrizo2py/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -29,7 +29,7 @@
             "Arab News",
             "Khaleej Times"
           ],
-          "outletCount": 22,
+          "outletCount": 21,
           "place": "Lebanon",
           "firstSeen": "2026-12-25T19:39:13.000Z",
           "lastSeen": "2026-12-26T16:32:33.000Z"
@@ -37,7 +37,7 @@
         {
           "headline": "Two women were killed in Riyadh and 24 other people wounded from fallen debris after Saudi Arabia intercepted a Houthi missile, Saudi authorities said on Saturday.",
           "url": "https://bsky.app/profile/cnn.com/post/3n5lsj52l372d",
-          "page": "https://inthelooplive.com/?alert=vxjp9tgz&topic=red-sea",
+          "page": "https://inthelooplive.com/story/gbbv928r/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -182,19 +182,6 @@
           ],
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T10:32:42.000Z"
-        },
-        {
-          "headline": "Israeli forces kill four in Gaza: civil defense",
-          "url": "https://www.al-monitor.com/originals/2026/12/israeli-forces-kill-11-including-child-gaza-civil-defence",
-          "page": "https://inthelooplive.com/story/cwb4n90l/",
-          "outlets": 4,
-          "names": [
-            "Al-Monitor",
-            "Gulf News",
-            "Middle East Eye"
-          ],
-          "place": "Gaza",
-          "firstSeen": "2026-12-26T13:19:31.000Z"
         }
       ]
     },
@@ -203,7 +190,7 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 221,
+      "stories": 220,
       "posts": 367,
       "confirmed": 26,
       "disputed": 1,
@@ -238,8 +225,8 @@
           "outlets": [
             "Politico",
             "NPR",
-            "The New Arab",
             "POLITICO Europe",
+            "The New Arab",
             "Manila Bulletin",
             "Arab News"
           ],
@@ -256,21 +243,21 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Ukrinform",
-            "Financial Times",
             "ERR News",
             "CNA",
             "Times of Israel",
-            "Japan Today"
+            "Japan Today",
+            "OSINTdefender"
           ],
-          "outletCount": 10,
+          "outletCount": 9,
           "place": "Poland",
-          "firstSeen": "2026-12-25T19:13:12.913Z",
+          "firstSeen": "2026-12-25T19:29:30.000Z",
           "lastSeen": "2026-12-26T15:03:00.000Z"
         },
         {
           "headline": "Zelenskyy warns of Russia strikes before New Year as thousands without heating in Kyiv.",
           "url": "https://www.channelnewsasia.com/world/zelenksyy-warn-russia-strike-new-year-6737736",
-          "page": "https://inthelooplive.com/story/vs378jnq/",
+          "page": "https://inthelooplive.com/story/z9egcgpu/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -368,28 +355,13 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 35,
+      "stories": 36,
       "posts": 40,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 11,
+      "newStories": 12,
       "busiestPlace": "Beijing and US–China",
       "top": [
-        {
-          "headline": "US Chip Export Bill China: 331-0 Vote Sparks Chaos Warning.",
-          "url": "https://www.telesurenglish.net/us-chip-export-bill-china/",
-          "page": "https://inthelooplive.com/?alert=ym69t97j&topic=us-china",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "teleSUR English",
-            "Nikkei"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-26T02:01:47.848Z",
-          "lastSeen": "2026-12-26T14:09:36.000Z"
-        },
         {
           "headline": "China conducts 2nd 'special maritime traffic law enforcement operation' in waters east of Taiwan.",
           "url": "https://www.aa.com.tr/en/asia-pacific/china-conducts-2nd-special-maritime-traffic-law-enforcement-operation-in-waters-east-of-taiwan/4171791",
@@ -433,6 +405,20 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-26T14:19:48.000Z",
           "lastSeen": "2026-12-26T14:19:48.000Z"
+        },
+        {
+          "headline": "US Chip Export Bill China: 331-0 Vote Sparks Chaos Warning.",
+          "url": "https://www.telesurenglish.net/us-chip-export-bill-china/",
+          "page": "https://inthelooplive.com/?alert=ym69t97j&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "teleSUR English"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-26T14:09:36.000Z",
+          "lastSeen": "2026-12-26T14:09:36.000Z"
         },
         {
           "headline": "In the final two years of Xi-Trump, what can they do for each other?.",
@@ -500,7 +486,7 @@
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
       "stories": 83,
-      "posts": 143,
+      "posts": 146,
       "confirmed": 3,
       "disputed": 0,
       "newStories": 27,
@@ -516,14 +502,14 @@
             "Reuters",
             "France 24",
             "Al Jazeera",
-            "Independent",
-            "NBC News",
-            "Tehran Times"
+            "Defense News",
+            "Military Times",
+            "Independent"
           ],
-          "outletCount": 15,
+          "outletCount": 17,
           "place": "Cuba",
           "firstSeen": "2026-12-26T00:38:09.000Z",
-          "lastSeen": "2026-12-26T17:36:44.000Z"
+          "lastSeen": "2026-12-26T18:58:15.000Z"
         },
         {
           "headline": "Trinidad and Tobago pulls diplomats from Cuba as fears of a US military intervention heighten.",
@@ -645,11 +631,11 @@
           "headline": "US warship spotted off Cuba as fears of military strike mount",
           "url": "https://bsky.app/profile/reuters.com/post/3n5jwyydrba2g",
           "page": "https://inthelooplive.com/story/ah9y7fo9/",
-          "outlets": 4,
+          "outlets": 5,
           "names": [
             "Reuters",
-            "Independent",
-            "NBC News"
+            "Defense News",
+            "Military Times"
           ],
           "place": "Cuba",
           "firstSeen": "2026-12-26T00:38:09.000Z"
@@ -661,8 +647,8 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 93,
-      "posts": 104,
+      "stories": 92,
+      "posts": 103,
       "confirmed": 1,
       "disputed": 0,
       "newStories": 23,
@@ -697,6 +683,20 @@
           "place": "Midterm results",
           "firstSeen": "2026-12-26T01:13:59.000Z",
           "lastSeen": "2026-12-26T06:38:46.000Z"
+        },
+        {
+          "headline": "G.O.P. Arrives at an Economic Crossroads as Vance Makes a Populist Push",
+          "url": "https://bsky.app/profile/nytimes.com/post/3n5lt2z6ss52l",
+          "page": "https://inthelooplive.com/?segment=us&alert=e7yh0neu&topic=white-house",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "New York Times"
+          ],
+          "outletCount": 1,
+          "place": "White House",
+          "firstSeen": "2026-12-26T10:01:28.000Z",
+          "lastSeen": "2026-12-26T19:15:02.970Z"
         },
         {
           "headline": "Trump administration accused of ‘cover-up’ over remaining Epstein files",
@@ -767,20 +767,6 @@
           "place": "White House",
           "firstSeen": "2026-12-26T09:00:46.000Z",
           "lastSeen": "2026-12-26T09:03:43.000Z"
-        },
-        {
-          "headline": "Trump says ‘MERRY CHRISTMAS’ while railing against criminals, immigration.",
-          "url": "https://www.aljazeera.com/economy/2026/12/25/trump-says-merry-christmas-while-railing-against-criminals-immigration?traffic_source=rss",
-          "page": "https://inthelooplive.com/?segment=us&alert=ey65qbu4&topic=immigration",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Al Jazeera"
-          ],
-          "outletCount": 1,
-          "place": "Immigration enforcement",
-          "firstSeen": "2026-12-25T19:12:43.000Z",
-          "lastSeen": "2026-12-25T20:00:04.211Z"
         }
       ],
       "breaking": [],
