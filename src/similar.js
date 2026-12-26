@@ -472,3 +472,10 @@ function merge(groups, opts) {
   }
   return alive.map((s) => ({ parts: s.parts.map((it) => it.g), matched: s.matched }));
 }
+
+/** Two headlines about one story: at least 3 content words in common, half of the shorter one's. */
+export function sameHeadline(a, b) {
+  const wa = new Set(wordsOf(a || '')), wb = new Set(wordsOf(b || ''));
+  const common = [...wa].filter((w) => wb.has(w)).length;
+  return common >= 3 && common / Math.min(wa.size, wb.size) >= 0.5;
+}

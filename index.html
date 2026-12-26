@@ -624,6 +624,7 @@
   .lcard .h { grid-column: 1; font-weight: 600; font-size: 15px; line-height: 1.3; }
   .lcard .m { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: color-mix(in srgb, var(--bg) 72%, transparent); }
   .lcard .go { grid-column: 2; grid-row: 1 / span 3; border: 0; border-radius: 999px; background: var(--bg); color: var(--ink); font-weight: 700; font-size: 14px; min-height: 40px; padding: 0 14px; white-space: nowrap; }
+  .lcard a.go { display: inline-flex; align-items: center; text-decoration: none; }
   .lpill:focus-visible, .lcard button:focus-visible { outline: 3px solid var(--loop); outline-offset: 2px; }
   .map:has(.lpill) > .cartouche { max-width: calc(100% - min(46%, 440px) - 42px); }
   .pshell .lpill { left: 50%; right: auto; top: 10px; bottom: auto; transform: translateX(-50%); max-width: calc(100% - 24px); }
@@ -827,7 +828,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/latin-america/">Latin America and the Caribbean: Venezuela, Cuba, Haiti and Mexico</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=0fcc12a097').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=0fcc12a097');</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=0c685a34bb').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=0c685a34bb');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2311,9 +2312,13 @@
     // "Just in" for a breaking story's first 15 minutes, then "Breaking" (19 Dec 2026, like the outlets)
     const word = (b) => (b.kind === 'hot' ? 'Hot' : state.api?.live?.isJustIn?.(b.brokeAt) ? 'Just in' : 'Breaking');
     const meta = (b) => `${squares(b.tally, b.status)}<span>${esc(factsLine(b) || plural(b.outlets, 'source'))}</span><span>${esc(b.topicLabel)}</span><span>${esc(ago(b.brokeAt || b.firstSeen))}</span>`;
+    // A story outside our topics (src/world-news.js, 26 Dec 2026) has no place on the map: it opens the main report.
+    const openBtn = (b) => (b.world && b.topicId === 'world-news'
+      ? `<a class="go" href="${safeUrl(b.url)}" target="_blank" rel="noopener" aria-label="Read ${esc(b.headline)}">Read ›</a>`
+      : `<button class="go" data-alert="${esc(b.id)}" aria-label="Open ${esc(b.headline)}">Open ›</button>`);
     if (state.pillOpen) {
       return `<div class="lcard" role="dialog" aria-label="Breaking and hot news"><div class="lhead"><span>Live now · ${esc(d.node.label)}</span><button data-lpill aria-label="Close">×</button></div>
-        <ul>${list.slice(0, 8).map((b) => `<li class="${b.kind === 'hot' ? 'hot' : 'brk'}"><span class="k">● ${word(b)}</span><span class="h">${esc(b.headline)}</span><span class="m">${meta(b)}</span><button class="go" data-alert="${esc(b.id)}" aria-label="Open ${esc(b.headline)}">Open ›</button></li>`).join('')}</ul></div>`;
+        <ul>${list.slice(0, 8).map((b) => `<li class="${b.kind === 'hot' ? 'hot' : 'brk'}"><span class="k">● ${word(b)}</span><span class="h">${esc(b.headline)}</span><span class="m">${meta(b)}</span>${openBtn(b)}</li>`).join('')}</ul></div>`;
     }
     const [top] = list;
     const rest = list.length - 1;
@@ -3221,6 +3226,7 @@
   }
   // Open a stored storyline's panel, on its own segment's map.
   function openStored(st, key) {
+    if (st.region === 'world-news') return void location.replace(`/story/${encodeURIComponent(key)}/`); // not on the map: its own page
     // Kept under another segment (US or Canadian politics, or Geopolitics): go there first.
     const seg = state.api.links?.SEGMENT_OF_REGION?.[st.region] || null;
     if (seg !== SEG_KEY) return state.switching ? undefined : switchSeg(seg, { push: false }).then(() => { if (SEG_KEY === seg) openStored(st, key); });
@@ -3254,6 +3260,7 @@
     const b = [...(d?.breaking || []), ...(d?.hot || [])].find((x) => x.id === alertId);
     state.pillOpen = false;
     if (!b) return refresh();
+    if (b.topicId === 'world-news') { state.pillOpen = true; return refresh(); } // no place of its own: show it in the card
     const path = state.api.live.trail(b.topicId);
     if (!path.length) return refresh();
     window.itlTrack?.('alert_open', { story: b.topicId, kind: b.kind });

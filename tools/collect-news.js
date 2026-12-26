@@ -16,8 +16,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makeHierarchy } from '../src/hierarchy.js?v=0fcc12a097';
-import { makeOutlets, mergeArticles, parseFeed, parseTelegram, telegramOutlets } from '../src/news.js?v=0fcc12a097';
+import { makeHierarchy } from '../src/hierarchy.js?v=0c685a34bb';
+import { makeOutlets, mergeArticles, parseFeed, parseTelegram, telegramOutlets } from '../src/news.js?v=0c685a34bb';
+import { BIG } from '../src/world-news.js?v=0c685a34bb';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'InTheLoopNewsCollector/0.1 (+https://inthelooplive.com/)';
@@ -117,7 +118,13 @@ export async function collectNews({ spec, hierarchy, node = 'politics', previous
     // A feed item without a date: first seen now (kept stable by the merge with previous runs).
     .map((a) => ({ ...a, published: a.published || now.toISOString() }))
     .filter((a) => Date.parse(a.published) <= now.getTime() + 10 * 60_000)
-    .filter((a) => hierarchy.classify({ text: `${a.title}. ${a.summary || ''}`, tags: [], langs: ['en'] }, node, outlets.forUrl(a.url)).length > 0);
+    .filter((a) => {
+      const o = outlets.forUrl(a.url);
+      if (hierarchy.classify({ text: `${a.title}. ${a.summary || ''}`, tags: [], langs: ['en'] }, node, o).length > 0) return true;
+      // The big outlets' other news too, for a day: what they all carry is
+      // Breaking or Hot whatever its topic (src/world-news.js, 26 Dec 2026).
+      return !o.telegram && BIG.has(o.affiliation || o.name) && Date.parse(a.published) >= now.getTime() - 25 * 3_600_000;
+    });
   const kept = mergeArticles(previous?.articles || [], fresh)
     .filter((a) => outlets.forUrl(a.url) && Date.parse(a.published) >= cutoff)
     .sort((a, b) => Date.parse(b.published) - Date.parse(a.published))

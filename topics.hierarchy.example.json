@@ -12,6 +12,10 @@
       "humanitarian": ["civilians", "killed", "injured", "wounded", "evacuation", "refugees", "hospital", "aid"]
     }
   },
+  "world-news": {
+    "label": "World news",
+    "parent": "geopolitics"
+  },
   "middle-east": {
     "label": "Middle East",
     "parent": "geopolitics",

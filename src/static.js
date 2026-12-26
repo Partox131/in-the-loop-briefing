@@ -10,23 +10,23 @@
 // as the fallback (src/snapshot.js). Add ?direct=1 to the URL to skip the
 // server, or ?snapshot=<url> to try another one.
 
-import { BskyClient } from './bsky.js?v=0fcc12a097';
-import { buildBrief } from './brief.js?v=0fcc12a097';
-import { evidenceFor, gazetteerFrom } from './events.js?v=0fcc12a097';
-import { project } from './geo.js?v=0fcc12a097';
-import { makeHierarchy } from './hierarchy.js?v=0fcc12a097';
-import { subscribePosts } from './jetstream.js?v=0fcc12a097';
-import { makeLive } from './live.js?v=0fcc12a097';
-import { newsPosts } from './news.js?v=0fcc12a097';
-import * as shareCard from './share-card.js?v=0fcc12a097';
-import * as storyLinks from './story-links.js?v=0fcc12a097';
-import { SnapshotClient } from './snapshot.js?v=0fcc12a097';
-import { makeVoice } from './voices.js?v=0fcc12a097';
-import { briefView } from './view.js?v=0fcc12a097';
+import { BskyClient } from './bsky.js?v=0c685a34bb';
+import { buildBrief } from './brief.js?v=0c685a34bb';
+import { evidenceFor, gazetteerFrom } from './events.js?v=0c685a34bb';
+import { project } from './geo.js?v=0c685a34bb';
+import { makeHierarchy } from './hierarchy.js?v=0c685a34bb';
+import { subscribePosts } from './jetstream.js?v=0c685a34bb';
+import { makeLive } from './live.js?v=0c685a34bb';
+import { newsPosts } from './news.js?v=0c685a34bb';
+import * as shareCard from './share-card.js?v=0c685a34bb';
+import * as storyLinks from './story-links.js?v=0c685a34bb';
+import { SnapshotClient } from './snapshot.js?v=0c685a34bb';
+import { makeVoice } from './voices.js?v=0c685a34bb';
+import { briefView } from './view.js?v=0c685a34bb';
 
 // Sample data (?demo=1) is only fetched when asked for, not by every visitor
 // (project review B9).
-const demoData = () => import('./demo.js?v=0fcc12a097');
+const demoData = () => import('./demo.js?v=0c685a34bb');
 
 const SINCE_HOURS = { '6h': 6, '12h': 12, '24h': 24, '48h': 48, '7d': 168 };
 const CACHE_MS = 120_000;
