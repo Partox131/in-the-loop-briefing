@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T17:18:27.025Z",
+  "generatedAt": "2026-12-26T17:34:27.272Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,50 +8,50 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 311,
-      "posts": 594,
-      "confirmed": 35,
+      "stories": 323,
+      "posts": 599,
+      "confirmed": 37,
       "disputed": 0,
       "newStories": 139,
       "busiestPlace": "Lebanon",
       "top": [
         {
-          "headline": "Beirut airport road blocked by Hezbollah protesters as airline cancels flight.",
-          "url": "https://www.thenationalnews.com/news/mena/2026/12/26/beirut-airport-road-blocked-by-hezbollah-protesters-as-airline-cancels-flight/",
-          "page": "https://inthelooplive.com/story/pkrl62iw/",
+          "headline": "Hezbollah supporters block Beirut airport roads as protests resume",
+          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/hezbollah-supporters-block-beirut-airport-roads-protests-resume",
+          "page": "https://inthelooplive.com/story/er279ey7/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Middle East Eye",
             "The National",
             "Gulf News",
             "The New Arab",
             "Al Jazeera",
-            "Times of Israel",
-            "Naharnet"
+            "Times of Israel"
           ],
-          "outletCount": 16,
+          "outletCount": 17,
           "place": "Lebanon",
           "firstSeen": "2026-12-25T22:19:53.000Z",
-          "lastSeen": "2026-12-26T16:50:11.000Z"
+          "lastSeen": "2026-12-26T17:08:47.000Z"
         },
         {
-          "headline": "Two more oil tankers suffer explosions after hitting naval mines in Strait of Hormuz: IRGC Navy.",
-          "url": "https://t.me/presstv/220540",
+          "headline": "Iran says oil tanker ablaze after sea mine collision in Hormuz.",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss",
           "page": "https://inthelooplive.com/story/s0ubaazk/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Al Jazeera",
             "Press TV",
             "TASS",
             "The Cradle",
-            "IRNA",
             "Mehr News",
-            "Shafaq News"
+            "IRNA"
           ],
-          "outletCount": 13,
+          "outletCount": 14,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-25T19:59:02.000Z",
-          "lastSeen": "2026-12-26T14:40:16.000Z"
+          "lastSeen": "2026-12-26T16:55:29.000Z"
         },
         {
           "headline": "Two women killed by shrapnel from intercepted Houthi missile in Riyadh region, Saudi authorities say",
@@ -61,16 +61,35 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Reuters",
+            "Shafaq News",
             "The National",
             "Tehran Times",
             "Times of Israel",
-            "TASS",
-            "Anadolu Agency"
+            "TASS"
           ],
-          "outletCount": 12,
+          "outletCount": 13,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T10:32:42.000Z",
-          "lastSeen": "2026-12-26T16:50:20.000Z"
+          "lastSeen": "2026-12-26T17:12:42.000Z"
+        },
+        {
+          "headline": "Iraq’s Resistance vows reckoning for al-Zaidi, retaliates against US base in Kuwait.",
+          "url": "https://www.tehrantimes.com/news/533500/Iraq-s-Resistance-vows-reckoning-for-al-Zaidi-retaliates-against",
+          "page": "https://inthelooplive.com/story/ls4u2w3g/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Tehran Times",
+            "The New Arab",
+            "The Cradle",
+            "Times of Israel",
+            "Press TV",
+            "Al-Monitor"
+          ],
+          "outletCount": 13,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-25T18:00:15.000Z",
+          "lastSeen": "2026-12-26T16:32:33.000Z"
         },
         {
           "headline": "In Pope Leo XIV’s Christmas address, he pointed out civilian deaths in Ukraine, insufficient aid in Gaza and war and hunger in Sudan, as well as homelessness, loneliness and “the …",
@@ -92,63 +111,6 @@
           "lastSeen": "2026-12-26T09:51:00.000Z"
         },
         {
-          "headline": "Iraq's Kataib Hezbollah claims Thursday attack on Kuwait.",
-          "url": "https://www.newarab.com/news/iraqs-kataib-hezbollah-claims-thursday-attack-kuwait-0",
-          "page": "https://inthelooplive.com/story/zrizo2py/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The New Arab",
-            "The Cradle",
-            "Arab News",
-            "Times of Israel",
-            "Al-Monitor",
-            "Shafaq News"
-          ],
-          "outletCount": 11,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-25T17:21:11.000Z",
-          "lastSeen": "2026-12-26T11:24:07.000Z"
-        },
-        {
-          "headline": "VIDEO | According to Anadolu Agency cameraman Hisham Abu Shaqra, violent clashes erupted moments ago after Israeli settlers attacked the town of Abu Falah, north of Ramallah in th…",
-          "url": "https://t.me/thecradlemedia/72850",
-          "page": "https://inthelooplive.com/story/krrr1vir/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Cradle",
-            "Quds News Network",
-            "Daily Sabah",
-            "Anadolu Agency",
-            "Press TV",
-            "Middle East Eye"
-          ],
-          "outletCount": 8,
-          "place": "West Bank",
-          "firstSeen": "2026-12-25T17:31:01.000Z",
-          "lastSeen": "2026-12-26T15:36:09.000Z"
-        },
-        {
-          "headline": "Iraq’s Resistance vows reckoning for al-Zaidi, retaliates against US base in Kuwait.",
-          "url": "https://www.tehrantimes.com/news/533500/Iraq-s-Resistance-vows-reckoning-for-al-Zaidi-retaliates-against",
-          "page": "https://inthelooplive.com/story/ls4u2w3g/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Tehran Times",
-            "Press TV",
-            "Mehr News",
-            "Al Mayadeen",
-            "Fotros Resistance",
-            "Abu Ali Express"
-          ],
-          "outletCount": 8,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-25T20:23:46.000Z",
-          "lastSeen": "2026-12-26T16:32:33.000Z"
-        },
-        {
           "headline": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
           "url": "https://bsky.app/profile/theguardian.com/post/3n5lk4r42352l",
           "page": "https://inthelooplive.com/story/kddk6nb4/",
@@ -156,29 +118,67 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Guardian",
-            "Reuters",
+            "Anadolu Agency",
             "The New Arab",
             "Middle East Eye",
             "South China Morning Post",
-            "Anadolu Agency"
+            "Reuters"
           ],
           "outletCount": 7,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T13:25:06.000Z",
-          "lastSeen": "2026-12-26T16:51:55.000Z"
+          "lastSeen": "2026-12-26T17:16:39.000Z"
+        },
+        {
+          "headline": "❗️ Iraq puts armed forces on maximum alert after Kataib Hezbollah warns US Embassy.",
+          "url": "https://t.me/thecradlemedia/72844",
+          "page": "https://inthelooplive.com/story/d6qftp8n/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Cradle",
+            "Shafaq News",
+            "Rerum Novarum",
+            "Liveuamap",
+            "Alsaa Live News",
+            "OSINT Live"
+          ],
+          "outletCount": 7,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T13:38:24.000Z",
+          "lastSeen": "2026-12-26T14:50:50.000Z"
+        },
+        {
+          "headline": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5lbzs4a5m2f",
+          "page": "https://inthelooplive.com/story/sfgkfx51/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "CNA",
+            "Al-Monitor",
+            "Anadolu Agency",
+            "The New Arab",
+            "Khaleej Times"
+          ],
+          "outletCount": 6,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T12:46:26.000Z",
+          "lastSeen": "2026-12-26T16:40:53.000Z"
         }
       ],
       "breaking": [],
       "hot": [
         {
           "headline": "Hezbollah supporters block Beirut airport road as protests resume",
-          "url": "https://www.thenationalnews.com/news/mena/2026/12/26/beirut-airport-road-blocked-by-hezbollah-protesters-as-airline-cancels-flight/",
-          "page": "https://inthelooplive.com/story/pkrl62iw/",
-          "outlets": 10,
+          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/hezbollah-supporters-block-beirut-airport-roads-protests-resume",
+          "page": "https://inthelooplive.com/story/er279ey7/",
+          "outlets": 11,
           "names": [
+            "Middle East Eye",
             "Gulf News",
-            "The New Arab",
-            "Times of Israel"
+            "The New Arab"
           ],
           "place": "Lebanon",
           "firstSeen": "2026-12-25T22:19:53.000Z"
@@ -187,14 +187,27 @@
           "headline": "Seven killed in strike on school in Yemen's Taiz, medical sources say",
           "url": "https://bsky.app/profile/theguardian.com/post/3n5lk4r42352l",
           "page": "https://inthelooplive.com/story/kddk6nb4/",
-          "outlets": 5,
+          "outlets": 6,
           "names": [
             "Guardian",
-            "Reuters",
-            "The New Arab"
+            "The New Arab",
+            "Middle East Eye"
           ],
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T13:25:06.000Z"
+        },
+        {
+          "headline": "Saudi-led coalition intercepts Houthi cruise missile targeting Riyadh region",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5lf44wse42s",
+          "page": "https://inthelooplive.com/story/gbbv928r/",
+          "outlets": 5,
+          "names": [
+            "Shafaq News",
+            "Times of Israel",
+            "Gulf News"
+          ],
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-26T10:32:42.000Z"
         }
       ]
     },
@@ -204,10 +217,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 219,
-      "posts": 357,
+      "posts": 358,
       "confirmed": 26,
       "disputed": 1,
-      "newStories": 73,
+      "newStories": 69,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -230,25 +243,6 @@
           "lastSeen": "2026-12-26T15:17:41.764Z"
         },
         {
-          "headline": "Finland says downed object was probably a Russian cruise missile",
-          "url": "https://bsky.app/profile/financialtimes.com/post/3n5jcitlppn2t",
-          "page": "https://inthelooplive.com/story/p0m3ltmf/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Financial Times",
-            "ERR News",
-            "CNA",
-            "Times of Israel",
-            "Japan Today",
-            "New York Times"
-          ],
-          "outletCount": 11,
-          "place": "Nordics",
-          "firstSeen": "2026-12-25T17:29:20.000Z",
-          "lastSeen": "2026-12-26T08:21:00.000Z"
-        },
-        {
           "headline": "Russia hits Kyiv with missiles after Christmas truce ends",
           "url": "https://bsky.app/profile/npr.org/post/3n5krrg3jkp23",
           "page": "https://inthelooplive.com/story/fknk4zo2/",
@@ -266,6 +260,25 @@
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-25T23:21:18.000Z",
           "lastSeen": "2026-12-26T12:57:14.000Z"
+        },
+        {
+          "headline": "Finland says downed object was probably a Russian cruise missile",
+          "url": "https://bsky.app/profile/financialtimes.com/post/3n5jcitlppn2t",
+          "page": "https://inthelooplive.com/story/p0m3ltmf/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Financial Times",
+            "ERR News",
+            "CNA",
+            "Times of Israel",
+            "Japan Today",
+            "New York Times"
+          ],
+          "outletCount": 10,
+          "place": "Nordics",
+          "firstSeen": "2026-12-25T17:47:16.000Z",
+          "lastSeen": "2026-12-26T08:21:00.000Z"
         },
         {
           "headline": "Kyiv mayor says city was struck by Russia minutes after Christmas ceasefire ended.",
@@ -323,6 +336,23 @@
           "lastSeen": "2026-12-26T09:40:46.000Z"
         },
         {
+          "headline": "Polish fighter jets intercept Russian aircraft over Baltic Sea",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n5llvucktc2n",
+          "page": "https://inthelooplive.com/story/fx71044q/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Ukrainska Pravda",
+            "Anadolu Agency",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-26T13:40:35.000Z",
+          "lastSeen": "2026-12-26T17:07:26.000Z"
+        },
+        {
           "headline": "Zelenskyy urges Ukrainians to warn friends and acquaintances that Russia is preparing a new attack.",
           "url": "https://www.pravda.com.ua/eng/news/2026/12/26/8069531/",
           "page": "https://inthelooplive.com/story/vs378jnq/",
@@ -338,23 +368,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-26T13:08:00.000Z",
           "lastSeen": "2026-12-26T14:45:00.000Z"
-        },
-        {
-          "headline": "Polish fighter jets intercept Russian aircraft over Baltic Sea",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n5llvucktc2n",
-          "page": "https://inthelooplive.com/story/fx71044q/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Independent",
-            "Ukrainska Pravda",
-            "Anadolu Agency",
-            "OSINT Live"
-          ],
-          "outletCount": 4,
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-26T13:40:35.000Z",
-          "lastSeen": "2026-12-26T17:06:54.085Z"
         }
       ],
       "breaking": [],
@@ -496,8 +509,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 72,
-      "posts": 127,
+      "stories": 74,
+      "posts": 129,
       "confirmed": 3,
       "disputed": 0,
       "newStories": 24,
@@ -513,14 +526,14 @@
             "Al Jazeera",
             "France 24",
             "Reuters",
+            "Tehran Times",
             "Washington Examiner",
-            "Daily Sabah",
-            "Times of Israel"
+            "Daily Sabah"
           ],
-          "outletCount": 12,
+          "outletCount": 13,
           "place": "Cuba",
           "firstSeen": "2026-12-26T00:38:09.000Z",
-          "lastSeen": "2026-12-26T14:31:25.000Z"
+          "lastSeen": "2026-12-26T17:27:55.035Z"
         },
         {
           "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
@@ -540,22 +553,6 @@
           "place": "Cuba",
           "firstSeen": "2026-12-25T20:46:34.000Z",
           "lastSeen": "2026-12-26T01:41:00.646Z"
-        },
-        {
-          "headline": "US warship spotted off the coast of Cuba.",
-          "url": "https://www.tehrantimes.com/news/533496/US-warship-spotted-off-the-coast-of-Cuba",
-          "page": "https://inthelooplive.com/?alert=b1ini9xw&topic=cuba",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Tehran Times",
-            "TASS",
-            "Jerusalem Post"
-          ],
-          "outletCount": 3,
-          "place": "Cuba",
-          "firstSeen": "2026-12-26T01:34:32.728Z",
-          "lastSeen": "2026-12-26T14:53:10.000Z"
         },
         {
           "headline": "Cuba's UN ambassador casts doubt on US military operation as Pentagon weighs options.",
@@ -632,6 +629,21 @@
           "place": "Cuba",
           "firstSeen": "2026-12-26T15:25:28.000Z",
           "lastSeen": "2026-12-26T16:14:11.000Z"
+        },
+        {
+          "headline": "US warship seen near Cuba as tensions mount: Report.",
+          "url": "https://t.me/presstv/220489",
+          "page": "https://inthelooplive.com/story/e3veskwe/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Press TV",
+            "Anadolu Agency"
+          ],
+          "outletCount": 2,
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T04:05:26.000Z",
+          "lastSeen": "2026-12-26T08:40:08.000Z"
         }
       ],
       "breaking": [],
@@ -646,7 +658,7 @@
       "posts": 103,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 24,
+      "newStories": 25,
       "busiestPlace": "Congress",
       "top": [
         {
