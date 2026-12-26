@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T22:19:59.054Z",
+  "generatedAt": "2026-12-26T22:35:54.218Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 471,
-      "posts": 887,
-      "confirmed": 44,
+      "stories": 474,
+      "posts": 889,
+      "confirmed": 42,
       "disputed": 1,
-      "newStories": 195,
+      "newStories": 197,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -54,25 +54,6 @@
           "lastSeen": "2026-12-26T20:43:50.000Z"
         },
         {
-          "headline": "IDF strikes Hezbollah chief of staff near Beirut, fate unclear | The Jerusalem Post",
-          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n5lx6pcwmu27",
-          "page": "https://inthelooplive.com/story/jixz3r5p/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Jerusalem Post",
-            "Independent",
-            "Al Jazeera",
-            "Ynet News",
-            "Shafaq News",
-            "Quds News Network"
-          ],
-          "outletCount": 16,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-26T19:28:08.000Z",
-          "lastSeen": "2026-12-26T21:56:17.197Z"
-        },
-        {
           "headline": "Iran reports more tanker fires after mine strikes in Strait of Hormuz.",
           "url": "https://www.tehrantimes.com/news/533509/Iran-reports-more-tanker-fires-after-mine-strikes-in-Strait-of",
           "page": "https://inthelooplive.com/story/s0ubaazk/",
@@ -88,8 +69,27 @@
           ],
           "outletCount": 15,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-25T22:26:26.000Z",
+          "firstSeen": "2026-12-25T22:37:46.000Z",
           "lastSeen": "2026-12-26T18:32:09.000Z"
+        },
+        {
+          "headline": "Israel says it has ‘struck and eliminated’ Hezbollah’s chief of staff",
+          "url": "https://bsky.app/profile/the-independent.com/post/3n5lzvxs4j22r",
+          "page": "https://inthelooplive.com/story/sxffrfnl/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Independent",
+            "Al Jazeera",
+            "Ynet News",
+            "Shafaq News",
+            "Abu Ali Express",
+            "Resistance Trench"
+          ],
+          "outletCount": 12,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T19:43:46.000Z",
+          "lastSeen": "2026-12-26T21:37:24.000Z"
         },
         {
           "headline": "In Pope Leo XIV’s Christmas address, he pointed out civilian deaths in Ukraine, insufficient aid in Gaza and war and hunger in Sudan, as well as homelessness, loneliness and “the …",
@@ -149,91 +149,58 @@
           "lastSeen": "2026-12-26T18:43:21.000Z"
         },
         {
-          "headline": "Israeli military says it struck senior Hezbollah member",
-          "url": "https://bsky.app/profile/reuters.com/post/3n5luhtsk572o",
-          "page": "https://inthelooplive.com/story/d0zdz1q5/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
+          "headline": "Israeli settler militias assault a Palestinian bus driver near the illegal Israeli Modi'in settlement, in the occupied West Bank.",
+          "url": "https://t.me/QudsNen/249628",
+          "page": "https://inthelooplive.com/story/kp0dqalk/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Reuters",
-            "CNA",
+            "Quds News Network",
             "Arab News",
-            "Middle East Eye",
-            "Times of Israel",
-            "Ynet News"
+            "The Cradle",
+            "Daily Sabah",
+            "Anadolu Agency",
+            "Press TV"
           ],
-          "outletCount": 8,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-26T19:27:58.000Z",
-          "lastSeen": "2026-12-26T20:43:34.000Z"
+          "outletCount": 7,
+          "place": "West Bank",
+          "firstSeen": "2026-12-26T03:15:06.000Z",
+          "lastSeen": "2026-12-26T21:48:41.000Z"
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "Saudi-led coalition intercepts Houthi cruise missile targeting Riyadh region",
-          "url": "https://bsky.app/profile/cnn.com/post/3n5lsj52l372d",
-          "page": "https://inthelooplive.com/story/gbbv928r/",
-          "outlets": 5,
-          "names": [
-            "Al-Monitor",
-            "The New Arab",
-            "Shafaq News"
-          ],
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-26T11:32:42.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "eastern-europe",
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 229,
-      "posts": 385,
-      "confirmed": 26,
+      "stories": 227,
+      "posts": 382,
+      "confirmed": 25,
       "disputed": 1,
-      "newStories": 62,
+      "newStories": 60,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
-          "headline": "Russia hits Kyiv with missiles after Christmas truce ends, killing 1",
-          "url": "https://bsky.app/profile/politico.com/post/3n5lpolm2rf27",
-          "page": "https://inthelooplive.com/?alert=t4f64ap6&topic=ukraine-cities",
+          "headline": "Russian strikes on Kyiv kill 1, wound 13 after Christmas ceasefire ends",
+          "url": "https://bsky.app/profile/en.france24.com/post/3n5m2bcsh5m2v",
+          "page": "https://inthelooplive.com/?alert=qe7gijdg&topic=ukraine-cities",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "France 24",
             "Politico",
             "NPR",
             "Japan Today",
-            "POLITICO Europe",
-            "The New Arab",
-            "Manila Bulletin"
+            "Meduza",
+            "Guardian"
           ],
-          "outletCount": 12,
+          "outletCount": 22,
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-25T23:21:18.000Z",
-          "lastSeen": "2026-12-26T20:43:06.000Z"
-        },
-        {
-          "headline": "Russia attacks Kyiv immediately after first Christmas ceasefire ends — Meduza",
-          "url": "https://bsky.app/profile/meduza.io/post/3n5kuay5ves24",
-          "page": "https://inthelooplive.com/story/we7d6qhw/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Meduza",
-            "Guardian",
-            "The Hill",
-            "The Moscow Times",
-            "Independent",
-            "Washington Examiner"
-          ],
-          "outletCount": 11,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-26T01:06:09.114Z",
-          "lastSeen": "2026-12-26T13:58:34.000Z"
+          "lastSeen": "2026-12-26T21:23:50.000Z"
         },
         {
           "headline": "Finland investigates suspected Russian airspace violation on Christmas evening, minister says",
@@ -244,12 +211,12 @@
           "outlets": [
             "Kyiv Independent",
             "Euronews",
-            "BBC",
             "France 24",
             "Guardian",
-            "Japan Times"
+            "Japan Times",
+            "RFE/RL"
           ],
-          "outletCount": 9,
+          "outletCount": 8,
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-25T23:07:13.000Z",
           "lastSeen": "2026-12-26T15:17:41.764Z"
@@ -329,6 +296,23 @@
           "lastSeen": "2026-12-26T09:40:46.000Z"
         },
         {
+          "headline": "Poland says Russian drone crashed on its territory",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5lzitngko2l",
+          "page": "https://inthelooplive.com/story/cb1wu5y8/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "South China Morning Post",
+            "The Moscow Times",
+            "Arab News"
+          ],
+          "outletCount": 4,
+          "place": "Poland",
+          "firstSeen": "2026-12-26T20:23:16.000Z",
+          "lastSeen": "2026-12-26T22:15:27.000Z"
+        },
+        {
           "headline": "Russia attacks three Ukrainian Railways substations and railway bridges",
           "url": "https://bsky.app/profile/pravda.ua/post/3n5lkhi23522q",
           "page": "https://inthelooplive.com/story/y3k66ywk/",
@@ -346,7 +330,34 @@
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "Poland says Russian drone crashed on its territory",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5lzitngko2l",
+          "page": "https://inthelooplive.com/story/cb1wu5y8/",
+          "outlets": 4,
+          "names": [
+            "Reuters",
+            "South China Morning Post",
+            "The Moscow Times"
+          ],
+          "place": "Poland",
+          "firstSeen": "2026-12-26T20:23:16.000Z"
+        },
+        {
+          "headline": "Russian missile attack hits Kyiv after Christmas truce ends, says mayor",
+          "url": "https://bsky.app/profile/en.france24.com/post/3n5m2bcsh5m2v",
+          "page": "https://inthelooplive.com/story/fknk4zo2/",
+          "outlets": 4,
+          "names": [
+            "Politico",
+            "NPR",
+            "Japan Today"
+          ],
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-25T23:21:18.000Z"
+        }
+      ]
     },
     {
       "id": "east-asia",
@@ -354,10 +365,10 @@
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
       "stories": 36,
-      "posts": 41,
+      "posts": 42,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 4,
+      "newStories": 1,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -483,11 +494,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 96,
-      "posts": 162,
+      "stories": 98,
+      "posts": 164,
       "confirmed": 6,
       "disputed": 0,
-      "newStories": 30,
+      "newStories": 29,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -547,6 +558,23 @@
           "lastSeen": "2026-12-26T18:58:15.000Z"
         },
         {
+          "headline": "China says US must ‘stop threatening Cuba’.",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/china-says-us-must-stop-threatening?traffic_source=rss",
+          "page": "https://inthelooplive.com/story/pgk9deg7/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Al Jazeera",
+            "Rerum Novarum",
+            "OSINT Live",
+            "DD Geopolitics"
+          ],
+          "outletCount": 4,
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T02:25:57.000Z",
+          "lastSeen": "2026-12-26T22:04:16.000Z"
+        },
+        {
           "headline": "US Air Force tankers land in Florida as tensions rise over Cuba.",
           "url": "https://www.aa.com.tr/en/americas/us-air-force-tankers-land-in-florida-as-tensions-rise-over-cuba/4172064",
           "page": "https://inthelooplive.com/story/jlcnmtv0/",
@@ -580,20 +608,20 @@
           "lastSeen": "2026-12-26T17:25:22.000Z"
         },
         {
-          "headline": "China says US must ‘stop threatening Cuba’.",
-          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/china-says-us-must-stop-threatening?traffic_source=rss",
-          "page": "https://inthelooplive.com/story/pgk9deg7/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
+          "headline": "Lawmakers warn Trump administration against preemptive strike on Cuba",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n5m5xqbldt2n",
+          "page": "https://inthelooplive.com/?alert=npiy82l6&topic=cuba",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Washington Post",
             "Al Jazeera",
-            "OSINT Live",
-            "DD Geopolitics"
+            "USA Today"
           ],
           "outletCount": 3,
           "place": "Cuba",
-          "firstSeen": "2026-12-26T02:25:57.000Z",
-          "lastSeen": "2026-12-26T20:34:05.000Z"
+          "firstSeen": "2026-12-26T16:39:26.000Z",
+          "lastSeen": "2026-12-26T22:30:04.242Z"
         },
         {
           "headline": "White House warns Cuba’s communist regime ‘falling apart’ — as US Navy warship spotted off nation’s coast.",
@@ -610,22 +638,6 @@
           "place": "Cuba",
           "firstSeen": "2026-12-26T15:25:28.000Z",
           "lastSeen": "2026-12-26T17:27:55.035Z"
-        },
-        {
-          "headline": "🔴 Iranian Foreign Minister Araghchi: 🔺 Iran’s nuclear policy has not changed..",
-          "url": "https://t.me/presstv/220558",
-          "page": "https://inthelooplive.com/story/q0eage4q/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Press TV",
-            "WarFront Witness",
-            "Rerum Novarum"
-          ],
-          "outletCount": 3,
-          "place": "Cuba",
-          "firstSeen": "2026-12-26T14:55:14.000Z",
-          "lastSeen": "2026-12-26T20:57:38.000Z"
         }
       ],
       "breaking": [],
@@ -640,7 +652,7 @@
       "posts": 118,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 34,
+      "newStories": 33,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -769,12 +781,27 @@
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
       "stories": 30,
-      "posts": 30,
-      "confirmed": 0,
+      "posts": 31,
+      "confirmed": 1,
       "disputed": 0,
       "newStories": 9,
       "busiestPlace": "PM and cabinet",
       "top": [
+        {
+          "headline": "A wave of local moratoriums is testing Ontario’s AI data centre push",
+          "url": "https://www.winnipegfreepress.com/arts-and-life/life/greenpage/2026/12/26/a-wave-of-local-moratoriums-is-testing-ontarios-ai-data-centre-push",
+          "page": "https://inthelooplive.com/story/ehk40s86/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "Toronto Star"
+          ],
+          "outletCount": 2,
+          "place": "Ontario",
+          "firstSeen": "2026-12-26T11:00:00.000Z",
+          "lastSeen": "2026-12-26T11:00:07.000Z"
+        },
         {
           "headline": "Feds, Crown corps paid over $1-million to social media influencers since 2020.",
           "url": "https://bsky.app/profile/hilltimes.com/post/3n5lf3xcijn2j",
@@ -804,20 +831,6 @@
           "lastSeen": "2026-12-26T19:03:10.982Z"
         },
         {
-          "headline": "CSG Senator Colin Deacon questions how the government can reconcile the new lawful access regime with its legislative efforts to strengthen privacy and cybersecurity protections.",
-          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lmfkccfp2v",
-          "page": "https://inthelooplive.com/?segment=ca&alert=rvyypk07&topic=ca-senate",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The Hill Times"
-          ],
-          "outletCount": 1,
-          "place": "Senate",
-          "firstSeen": "2026-12-26T17:15:40.294Z",
-          "lastSeen": "2026-12-26T17:15:40.294Z"
-        },
-        {
           "headline": "IHIT investigating after man dies in Surrey, B.C., on Christmas Day",
           "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/26/ihit-investigating-after-man-dies-in-surrey-b-c-on-christmas-day",
           "page": "https://inthelooplive.com/?segment=ca&alert=vhuihaf7&topic=bc",
@@ -830,6 +843,20 @@
           "place": "British Columbia",
           "firstSeen": "2026-12-26T20:31:58.000Z",
           "lastSeen": "2026-12-26T20:31:58.000Z"
+        },
+        {
+          "headline": "CSG Senator Colin Deacon questions how the government can reconcile the new lawful access regime with its legislative efforts to strengthen privacy and cybersecurity protections.",
+          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lmfkccfp2v",
+          "page": "https://inthelooplive.com/?segment=ca&alert=rvyypk07&topic=ca-senate",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Hill Times"
+          ],
+          "outletCount": 1,
+          "place": "Senate",
+          "firstSeen": "2026-12-26T17:15:40.294Z",
+          "lastSeen": "2026-12-26T17:15:40.294Z"
         },
         {
           "headline": "Rogers data breach may have exposed personal information of internet and TV customers in three provinces.",
@@ -872,20 +899,6 @@
           "place": "British Columbia",
           "firstSeen": "2026-12-26T17:51:22.000Z",
           "lastSeen": "2026-12-26T17:51:22.000Z"
-        },
-        {
-          "headline": "Saskatchewan Party, NDP neck and neck as half of residents say it’s time for a change - Abacus Data",
-          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n5ld5fpc4v2w",
-          "page": "https://inthelooplive.com/?segment=ca&alert=51t69kvz&topic=prairies",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Abacus Data"
-          ],
-          "outletCount": 1,
-          "place": "Manitoba and Saskatchewan",
-          "firstSeen": "2026-12-26T14:30:03.460Z",
-          "lastSeen": "2026-12-26T14:30:03.460Z"
         }
       ],
       "breaking": [],
