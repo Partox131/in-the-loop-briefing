@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T16:46:23.573Z",
+  "generatedAt": "2026-12-26T17:02:32.132Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,49 +8,30 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 319,
-      "posts": 578,
-      "confirmed": 34,
+      "stories": 312,
+      "posts": 585,
+      "confirmed": 35,
       "disputed": 0,
-      "newStories": 136,
+      "newStories": 137,
       "busiestPlace": "Lebanon",
       "top": [
         {
-          "headline": "Hezbollah blocks Beirut airport roads as protests resume.",
-          "url": "https://www.newarab.com/news/hezbollah-blocks-beirut-airport-roads-protests-resume",
-          "page": "https://inthelooplive.com/story/er279ey7/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The New Arab",
-            "Al Jazeera",
-            "Times of Israel",
-            "Naharnet",
-            "Shafaq News",
-            "Arab News"
-          ],
-          "outletCount": 17,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-25T22:19:53.000Z",
-          "lastSeen": "2026-12-26T16:43:09.958Z"
-        },
-        {
           "headline": "Iraq's Kataib Hezbollah claims Thursday attack on Kuwait.",
           "url": "https://www.newarab.com/news/iraqs-kataib-hezbollah-claims-thursday-attack-kuwait-0",
-          "page": "https://inthelooplive.com/story/g2bjzo2h/",
+          "page": "https://inthelooplive.com/story/zrizo2py/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "The New Arab",
             "The Cradle",
-            "Khaleej Times",
+            "Arab News",
             "Times of Israel",
             "Press TV",
             "Al-Monitor"
           ],
-          "outletCount": 13,
+          "outletCount": 14,
           "place": "Lebanon",
-          "firstSeen": "2026-12-25T18:00:15.000Z",
+          "firstSeen": "2026-12-25T17:21:11.000Z",
           "lastSeen": "2026-12-26T14:45:50.000Z"
         },
         {
@@ -64,13 +45,32 @@
             "TASS",
             "The Cradle",
             "IRNA",
-            "Times of Israel",
-            "Mehr News"
+            "Mehr News",
+            "Shafaq News"
           ],
-          "outletCount": 12,
+          "outletCount": 13,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-25T19:59:02.000Z",
           "lastSeen": "2026-12-26T14:40:16.000Z"
+        },
+        {
+          "headline": "Hezbollah supporters block Beirut airport roads as anti-govt protests resume",
+          "url": "https://gulfnews.com/world/mena/hezbollah-supporters-block-beirut-airport-roads-as-anti-govt-protests-resume-1.500796891",
+          "page": "https://inthelooplive.com/story/er279ey7/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Gulf News",
+            "The New Arab",
+            "Al Jazeera",
+            "Times of Israel",
+            "Naharnet",
+            "Shafaq News"
+          ],
+          "outletCount": 12,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-25T22:19:53.000Z",
+          "lastSeen": "2026-12-26T16:21:05.000Z"
         },
         {
           "headline": "In Pope Leo XIV’s Christmas address, he pointed out civilian deaths in Ukraine, insufficient aid in Gaza and war and hunger in Sudan, as well as homelessness, loneliness and “the …",
@@ -111,6 +111,25 @@
           "lastSeen": "2026-12-26T16:09:20.000Z"
         },
         {
+          "headline": "VIDEO | According to Anadolu Agency cameraman Hisham Abu Shaqra, violent clashes erupted moments ago after Israeli settlers attacked the town of Abu Falah, north of Ramallah in th…",
+          "url": "https://t.me/thecradlemedia/72850",
+          "page": "https://inthelooplive.com/?alert=w2gahjfv&topic=west-bank",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Cradle",
+            "Quds News Network",
+            "Daily Sabah",
+            "Anadolu Agency",
+            "Press TV",
+            "Middle East Eye"
+          ],
+          "outletCount": 8,
+          "place": "West Bank",
+          "firstSeen": "2026-12-25T17:31:01.000Z",
+          "lastSeen": "2026-12-26T15:36:09.000Z"
+        },
+        {
           "headline": "❗️ Iraq puts armed forces on maximum alert after Kataib Hezbollah warns US Embassy.",
           "url": "https://t.me/thecradlemedia/72844",
           "page": "https://inthelooplive.com/story/d6qftp8n/",
@@ -130,55 +149,36 @@
           "lastSeen": "2026-12-26T14:50:50.000Z"
         },
         {
-          "headline": "Iraq's Kataib Hezbollah warns residents near US embassy to move away",
-          "url": "https://bsky.app/profile/reuters.com/post/3n5l45xkzgt2s",
-          "page": "https://inthelooplive.com/story/ryisatw8/",
+          "headline": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5lbzs4a5m2f",
+          "page": "https://inthelooplive.com/story/sfgkfx51/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Reuters",
-            "The New Arab",
+            "CNA",
             "Al-Monitor",
-            "Arab News",
-            "Ynet News",
-            "Jerusalem Post"
+            "Anadolu Agency",
+            "The New Arab",
+            "Khaleej Times"
           ],
           "outletCount": 6,
           "place": "Lebanon",
-          "firstSeen": "2026-12-26T11:02:46.000Z",
-          "lastSeen": "2026-12-26T13:37:23.000Z"
-        },
-        {
-          "headline": "Gulf, Arab states condemn drone attacks on Kuwait.",
-          "url": "https://www.arabnews.com/saudi-arabia/gulf-arab-states-condemn-drone-attacks-on-kuwait-3017800",
-          "page": "https://inthelooplive.com/story/zrizo2py/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Arab News",
-            "Shafaq News",
-            "TASS",
-            "Anadolu Agency",
-            "Ynet News",
-            "Reuters"
-          ],
-          "outletCount": 6,
-          "place": "Iraq",
-          "firstSeen": "2026-12-25T16:56:01.000Z",
-          "lastSeen": "2026-12-26T04:00:11.000Z"
+          "firstSeen": "2026-12-26T12:46:26.000Z",
+          "lastSeen": "2026-12-26T16:40:53.000Z"
         }
       ],
       "breaking": [],
       "hot": [
         {
           "headline": "Hezbollah supporters block Beirut airport road as protests resume",
-          "url": "https://www.newarab.com/news/hezbollah-blocks-beirut-airport-roads-protests-resume",
+          "url": "https://gulfnews.com/world/mena/hezbollah-supporters-block-beirut-airport-roads-as-anti-govt-protests-resume-1.500796891",
           "page": "https://inthelooplive.com/story/er279ey7/",
           "outlets": 9,
           "names": [
+            "Gulf News",
             "The New Arab",
-            "Times of Israel",
-            "Naharnet"
+            "Times of Israel"
           ],
           "place": "Lebanon",
           "firstSeen": "2026-12-25T22:19:53.000Z"
@@ -203,8 +203,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 210,
-      "posts": 346,
+      "stories": 211,
+      "posts": 348,
       "confirmed": 25,
       "disputed": 1,
       "newStories": 64,
@@ -365,13 +365,29 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 38,
+      "stories": 36,
       "posts": 40,
-      "confirmed": 1,
+      "confirmed": 2,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 13,
       "busiestPlace": "Taiwan",
       "top": [
+        {
+          "headline": "US Chip Export Bill China: 331-0 Vote Sparks Chaos Warning.",
+          "url": "https://www.telesurenglish.net/us-chip-export-bill-china/",
+          "page": "https://inthelooplive.com/?alert=ym69t97j&topic=us-china",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "teleSUR English",
+            "Euronews",
+            "Nikkei"
+          ],
+          "outletCount": 3,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-25T17:53:45.000Z",
+          "lastSeen": "2026-12-26T14:09:36.000Z"
+        },
         {
           "headline": "Original post on pbs.idv.tw",
           "url": "https://bsky.app/profile/taipei-times.pbs.idv.tw.ap.brid.gy/post/3n5lji76rwz22",
@@ -414,20 +430,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-26T14:19:48.000Z",
           "lastSeen": "2026-12-26T14:19:48.000Z"
-        },
-        {
-          "headline": "US Chip Export Bill China: 331-0 Vote Sparks Chaos Warning.",
-          "url": "https://www.telesurenglish.net/us-chip-export-bill-china/",
-          "page": "https://inthelooplive.com/?alert=ym69t97j&topic=us-china",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "teleSUR English"
-          ],
-          "outletCount": 1,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-26T14:09:36.000Z",
-          "lastSeen": "2026-12-26T14:09:36.000Z"
         },
         {
           "headline": "In the final two years of Xi-Trump, what can they do for each other?.",
@@ -494,11 +496,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 70,
-      "posts": 124,
-      "confirmed": 3,
+      "stories": 71,
+      "posts": 126,
+      "confirmed": 4,
       "disputed": 0,
-      "newStories": 26,
+      "newStories": 23,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -601,6 +603,21 @@
           "lastSeen": "2026-12-26T04:59:22.000Z"
         },
         {
+          "headline": "US lawmakers increasingly warn Trump against taking military action in Cuba",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n5lljpjitt2g",
+          "page": "https://inthelooplive.com/?alert=wz3xm688&topic=cuba",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Washington Examiner"
+          ],
+          "outletCount": 2,
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T16:34:19.000Z",
+          "lastSeen": "2026-12-26T17:00:06.150Z"
+        },
+        {
           "headline": "Waltz says Cuba's regime is 'losing its footing, it's shaky'.",
           "url": "https://thehill.com/homenews/administration/6302649-waltz-criticized-cuba-regime/",
           "page": "https://inthelooplive.com/story/x5wr4if6/",
@@ -614,21 +631,6 @@
           "place": "Cuba",
           "firstSeen": "2026-12-26T15:25:28.000Z",
           "lastSeen": "2026-12-26T16:14:11.000Z"
-        },
-        {
-          "headline": "US warship seen near Cuba as tensions mount: Report.",
-          "url": "https://t.me/presstv/220489",
-          "page": "https://inthelooplive.com/story/e3veskwe/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Press TV",
-            "Anadolu Agency"
-          ],
-          "outletCount": 2,
-          "place": "Cuba",
-          "firstSeen": "2026-12-26T04:05:26.000Z",
-          "lastSeen": "2026-12-26T08:40:08.000Z"
         }
       ],
       "breaking": [],
@@ -639,11 +641,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 92,
-      "posts": 104,
+      "stories": 91,
+      "posts": 103,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 29,
+      "newStories": 22,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -771,11 +773,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 26,
-      "posts": 26,
+      "stories": 25,
+      "posts": 25,
       "confirmed": 0,
       "disputed": 0,
-      "newStories": 16,
+      "newStories": 14,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
