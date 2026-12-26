@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T22:04:07.833Z",
+  "generatedAt": "2026-12-26T22:19:59.054Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,9 +8,9 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 469,
-      "posts": 879,
-      "confirmed": 43,
+      "stories": 471,
+      "posts": 887,
+      "confirmed": 44,
       "disputed": 1,
       "newStories": 195,
       "busiestPlace": "Lebanon",
@@ -62,7 +62,7 @@
           "outlets": [
             "Jerusalem Post",
             "Independent",
-            "Times of Israel",
+            "Al Jazeera",
             "Ynet News",
             "Shafaq News",
             "Quds News Network"
@@ -111,25 +111,6 @@
           "lastSeen": "2026-12-26T12:14:48.106Z"
         },
         {
-          "headline": "Israeli military says it struck senior Hezbollah member",
-          "url": "https://bsky.app/profile/reuters.com/post/3n5luhtsk572o",
-          "page": "https://inthelooplive.com/story/d0zdz1q5/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Reuters",
-            "CNA",
-            "Arab News",
-            "Middle East Eye",
-            "Times of Israel",
-            "Ynet News"
-          ],
-          "outletCount": 9,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-26T19:27:58.000Z",
-          "lastSeen": "2026-12-26T20:43:34.000Z"
-        },
-        {
           "headline": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
           "url": "https://bsky.app/profile/reuters.com/post/3n5lbzs4a5m2f",
           "page": "https://inthelooplive.com/story/sfgkfx51/",
@@ -166,6 +147,25 @@
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T13:25:06.000Z",
           "lastSeen": "2026-12-26T18:43:21.000Z"
+        },
+        {
+          "headline": "Israeli military says it struck senior Hezbollah member",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5luhtsk572o",
+          "page": "https://inthelooplive.com/story/d0zdz1q5/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Reuters",
+            "CNA",
+            "Arab News",
+            "Middle East Eye",
+            "Times of Israel",
+            "Ynet News"
+          ],
+          "outletCount": 8,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T19:27:58.000Z",
+          "lastSeen": "2026-12-26T20:43:34.000Z"
         }
       ],
       "breaking": [],
@@ -174,7 +174,7 @@
           "headline": "Saudi-led coalition intercepts Houthi cruise missile targeting Riyadh region",
           "url": "https://bsky.app/profile/cnn.com/post/3n5lsj52l372d",
           "page": "https://inthelooplive.com/story/gbbv928r/",
-          "outlets": 6,
+          "outlets": 5,
           "names": [
             "Al-Monitor",
             "The New Arab",
@@ -190,11 +190,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 230,
-      "posts": 387,
-      "confirmed": 27,
+      "stories": 229,
+      "posts": 385,
+      "confirmed": 26,
       "disputed": 1,
-      "newStories": 63,
+      "newStories": 62,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -217,20 +217,20 @@
           "lastSeen": "2026-12-26T20:43:06.000Z"
         },
         {
-          "headline": "Kyiv hit with missiles shortly after Christmas ceasefire ends, says mayor",
-          "url": "https://bsky.app/profile/theguardian.com/post/3n5kdziil4l2g",
-          "page": "https://inthelooplive.com/story/0p5o8e9e/",
+          "headline": "Russia attacks Kyiv immediately after first Christmas ceasefire ends — Meduza",
+          "url": "https://bsky.app/profile/meduza.io/post/3n5kuay5ves24",
+          "page": "https://inthelooplive.com/story/we7d6qhw/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Meduza",
             "Guardian",
             "The Hill",
             "The Moscow Times",
             "Independent",
-            "Washington Examiner",
-            "Al Jazeera"
+            "Washington Examiner"
           ],
-          "outletCount": 10,
+          "outletCount": 11,
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-26T01:06:09.114Z",
           "lastSeen": "2026-12-26T13:58:34.000Z"
@@ -483,11 +483,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 95,
+      "stories": 96,
       "posts": 162,
       "confirmed": 6,
       "disputed": 0,
-      "newStories": 32,
+      "newStories": 30,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -500,8 +500,8 @@
             "France 24",
             "Reuters",
             "Independent",
-            "South China Morning Post",
             "Al Jazeera",
+            "South China Morning Post",
             "NBC News"
           ],
           "outletCount": 14,
@@ -510,14 +510,14 @@
           "lastSeen": "2026-12-26T20:18:40.306Z"
         },
         {
-          "headline": "Trinidad and Tobago pulls diplomats from Cuba as fears of a US military intervention heighten.",
-          "url": "https://mb.com.ph/article/10949870/world/trinidad-and-tobago-pulls-diplomats-from-cuba-as-fears-of-a-us-military-intervention-heighten",
+          "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of a US military intervention",
+          "url": "https://bsky.app/profile/apnews.com/post/3n5jp6z7ujv26",
           "page": "https://inthelooplive.com/story/1vvad8sn/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Manila Bulletin",
             "Associated Press",
+            "Manila Bulletin",
             "PBS",
             "CBS News",
             "Politico",
@@ -612,20 +612,20 @@
           "lastSeen": "2026-12-26T17:27:55.035Z"
         },
         {
-          "headline": "U.S. military repositions key aircraft near Cuba.",
-          "url": "https://japantoday.com/category/world/us-military-repositions-key-aircraft-near-cuba-afp-analysis",
-          "page": "https://inthelooplive.com/story/xpg9yeew/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "headline": "🔴 Iranian Foreign Minister Araghchi: 🔺 Iran’s nuclear policy has not changed..",
+          "url": "https://t.me/presstv/220558",
+          "page": "https://inthelooplive.com/story/q0eage4q/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
           "outlets": [
-            "Japan Today",
-            "Arab News",
-            "Gulf News"
+            "Press TV",
+            "WarFront Witness",
+            "Rerum Novarum"
           ],
           "outletCount": 3,
           "place": "Cuba",
-          "firstSeen": "2026-12-26T19:28:54.000Z",
-          "lastSeen": "2026-12-26T20:38:06.000Z"
+          "firstSeen": "2026-12-26T14:55:14.000Z",
+          "lastSeen": "2026-12-26T20:57:38.000Z"
         }
       ],
       "breaking": [],
@@ -636,11 +636,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 100,
-      "posts": 117,
+      "stories": 101,
+      "posts": 118,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 33,
+      "newStories": 34,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -659,14 +659,14 @@
           "lastSeen": "2026-12-26T16:01:09.000Z"
         },
         {
-          "headline": "Minneapolis lives with the scars of Trump’s Operation Metro Surge ICE raids a year later",
-          "url": "https://bsky.app/profile/nbcnews.com/post/3n5li6tee6z2s",
-          "page": "https://inthelooplive.com/?segment=us&alert=81vhrkdx&topic=immigration",
+          "headline": "One Year Later, the Devastation Dealt by ICE’s Operation Metro Surge Remains “Incalculable”",
+          "url": "https://bsky.app/profile/propublica.org/post/3n5m4di23cl27",
+          "page": "https://inthelooplive.com/story/81vhrkdx/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "NBC News",
-            "ProPublica"
+            "ProPublica",
+            "NBC News"
           ],
           "outletCount": 2,
           "place": "Immigration enforcement",
@@ -772,7 +772,7 @@
       "posts": 30,
       "confirmed": 0,
       "disputed": 0,
-      "newStories": 10,
+      "newStories": 9,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
