@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T21:30:45.710Z",
+  "generatedAt": "2026-12-26T21:46:22.496Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 438,
-      "posts": 809,
+      "stories": 443,
+      "posts": 820,
       "confirmed": 41,
       "disputed": 0,
-      "newStories": 177,
+      "newStories": 182,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -29,7 +29,7 @@
             "Gulf News",
             "The New Arab"
           ],
-          "outletCount": 19,
+          "outletCount": 18,
           "place": "Lebanon",
           "firstSeen": "2026-12-26T07:22:36.000Z",
           "lastSeen": "2026-12-26T20:38:01.000Z"
@@ -42,9 +42,9 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "CNN",
-            "Reuters",
             "Arab News",
             "Al-Monitor",
+            "Reuters",
             "CNA",
             "The New Arab"
           ],
@@ -62,12 +62,12 @@
           "outlets": [
             "Jerusalem Post",
             "Independent",
+            "Times of Israel",
             "Ynet News",
             "Shafaq News",
-            "Quds News Network",
-            "Israel Defense Forces"
+            "Quds News Network"
           ],
-          "outletCount": 15,
+          "outletCount": 16,
           "place": "Lebanon",
           "firstSeen": "2026-12-26T19:28:08.000Z",
           "lastSeen": "2026-12-26T21:17:29.935Z"
@@ -190,32 +190,13 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 225,
+      "stories": 230,
       "posts": 387,
       "confirmed": 28,
       "disputed": 1,
-      "newStories": 60,
+      "newStories": 63,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
-        {
-          "headline": "Poland and Finland report new Russian military airspace violations",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n5m2mi6rof24",
-          "page": "https://inthelooplive.com/?alert=dpmz41e6&topic=poland",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Kyiv Independent",
-            "Euronews",
-            "BBC",
-            "Militarnyi",
-            "France 24"
-          ],
-          "outletCount": 16,
-          "place": "Poland",
-          "firstSeen": "2026-12-25T21:33:00.000Z",
-          "lastSeen": "2026-12-26T21:30:05.404Z"
-        },
         {
           "headline": "Russia hits Kyiv with missiles after Christmas truce ends, killing 1",
           "url": "https://bsky.app/profile/politico.com/post/3n5lpolm2rf27",
@@ -236,14 +217,33 @@
           "lastSeen": "2026-12-26T20:43:06.000Z"
         },
         {
-          "headline": "Kyiv mayor says city was struck by Russia minutes after Christmas ceasefire ended.",
-          "url": "https://thehill.com/policy/international/6302582-russia-attacks-ukraine-capital/",
+          "headline": "Poland and Finland report new Russian military airspace violations",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n5m2mi6rof24",
+          "page": "https://inthelooplive.com/?alert=dpmz41e6&topic=poland",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "Kyiv Independent",
+            "Euronews",
+            "BBC",
+            "France 24",
+            "Guardian"
+          ],
+          "outletCount": 10,
+          "place": "Poland",
+          "firstSeen": "2026-12-25T23:07:13.000Z",
+          "lastSeen": "2026-12-26T21:30:05.404Z"
+        },
+        {
+          "headline": "Kyiv hit with missiles shortly after Christmas ceasefire ends, says mayor",
+          "url": "https://bsky.app/profile/theguardian.com/post/3n5kdziil4l2g",
           "page": "https://inthelooplive.com/story/0p5o8e9e/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "The Hill",
             "Guardian",
+            "The Hill",
             "Ynet News",
             "The Moscow Times",
             "Independent",
@@ -329,22 +329,21 @@
           "lastSeen": "2026-12-26T09:40:46.000Z"
         },
         {
-          "headline": "Estonian leaders support Finland after suspected Russian missile shot down.",
-          "url": "https://news.err.ee/1610233942/estonian-leaders-support-finland-after-suspected-russian-missile-shot-down",
-          "page": "https://inthelooplive.com/?alert=e8jl26n0&topic=baltic",
+          "headline": "Finland Launches Investigation Into Possible Airspace Violation by Russian Aircraft.",
+          "url": "https://militarnyi.com/en/news/finland-launches-investigation-into-possible-airspace-violation-by-russian-aircraft/",
+          "page": "https://inthelooplive.com/story/hwb3futp/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "ERR News",
-            "CNA",
-            "OSINTdefender",
-            "OSINT Live",
-            "Jerusalem Post"
+            "Militarnyi",
+            "Independent",
+            "Ukrainska Pravda",
+            "WarFront Witness"
           ],
-          "outletCount": 5,
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-25T21:36:00.000Z",
-          "lastSeen": "2026-12-26T08:21:00.000Z"
+          "outletCount": 4,
+          "place": "Nordics",
+          "firstSeen": "2026-12-25T21:55:00.000Z",
+          "lastSeen": "2026-12-26T10:36:27.000Z"
         }
       ],
       "breaking": [],
@@ -485,7 +484,7 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 95,
+      "stories": 94,
       "posts": 161,
       "confirmed": 5,
       "disputed": 0,
@@ -529,6 +528,23 @@
           "place": "Cuba",
           "firstSeen": "2026-12-25T23:00:22.000Z",
           "lastSeen": "2026-12-26T01:31:00.000Z"
+        },
+        {
+          "headline": "US Air Force tankers land in Florida as tensions rise over Cuba.",
+          "url": "https://www.aa.com.tr/en/americas/us-air-force-tankers-land-in-florida-as-tensions-rise-over-cuba/4172064",
+          "page": "https://inthelooplive.com/story/jlcnmtv0/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Anadolu Agency",
+            "OSINT Live",
+            "Clash Report",
+            "Geopolitics Prime"
+          ],
+          "outletCount": 4,
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T03:59:02.000Z",
+          "lastSeen": "2026-12-26T19:50:57.000Z"
         },
         {
           "headline": "🇨🇺 ⚡️ 🇺🇸 Cuba’s Ambassador to France on a possible U.S. invasion: I can confirm that we will defend ourselves militarily, that we have the weapons to defend ourselves..",
@@ -609,22 +625,6 @@
           "place": "Cuba",
           "firstSeen": "2026-12-25T22:15:58.000Z",
           "lastSeen": "2026-12-26T11:05:25.000Z"
-        },
-        {
-          "headline": "US Air Force tankers land in Florida as tensions rise over Cuba.",
-          "url": "https://www.aa.com.tr/en/americas/us-air-force-tankers-land-in-florida-as-tensions-rise-over-cuba/4172064",
-          "page": "https://inthelooplive.com/story/jlcnmtv0/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Anadolu Agency",
-            "OSINT Live",
-            "Clash Report"
-          ],
-          "outletCount": 3,
-          "place": "Cuba",
-          "firstSeen": "2026-12-26T04:52:48.000Z",
-          "lastSeen": "2026-12-26T19:50:57.000Z"
         }
       ],
       "breaking": [],
@@ -649,11 +649,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 97,
-      "posts": 111,
+      "stories": 100,
+      "posts": 114,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 31,
+      "newStories": 34,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -702,6 +702,20 @@
           "lastSeen": "2026-12-26T06:38:46.000Z"
         },
         {
+          "headline": "DOJ asks for new judge in legal dispute with D.C. over Trump’s projects",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n5m2mhbzpg2g",
+          "page": "https://inthelooplive.com/?segment=us&alert=89pm7dtp&topic=doj-fbi",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Washington Post"
+          ],
+          "outletCount": 1,
+          "place": "Justice Department and FBI",
+          "firstSeen": "2026-12-26T21:00:01.000Z",
+          "lastSeen": "2026-12-26T21:30:04.494Z"
+        },
+        {
           "headline": "Mexico announces seizure of 1.2 tonnes of cocaine off Pacific coast",
           "url": "https://bsky.app/profile/aljazeera.com/post/3n5lywri4hu2g",
           "page": "https://inthelooplive.com/?segment=us&alert=n5l8dwrv&topic=white-house",
@@ -742,20 +756,6 @@
           "place": "White House",
           "firstSeen": "2026-12-26T10:01:28.000Z",
           "lastSeen": "2026-12-26T19:15:02.970Z"
-        },
-        {
-          "headline": "DOJ asks for new judge in legal dispute with D.C. over Trump’s projects.",
-          "url": "https://www.washingtonpost.com/politics/2026/12/26/doj-asks-new-judge-legal-dispute-with-dc-over-trumps-projects/",
-          "page": "https://inthelooplive.com/?segment=us&alert=4tnpsfh6&topic=lower-courts",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Washington Post"
-          ],
-          "outletCount": 1,
-          "place": "Rulings on the administration",
-          "firstSeen": "2026-12-26T21:00:01.000Z",
-          "lastSeen": "2026-12-26T21:30:04.494Z"
         },
         {
           "headline": "Ahead of 2028, Vance navigates the VP trap",
@@ -844,20 +844,6 @@
           "lastSeen": "2026-12-26T20:31:58.000Z"
         },
         {
-          "headline": "Saskatchewan Party, NDP neck and neck as half of residents say it’s time for a change - Abacus Data",
-          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n5ld5fpc4v2w",
-          "page": "https://inthelooplive.com/?segment=ca&alert=51t69kvz&topic=prairies",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Abacus Data"
-          ],
-          "outletCount": 1,
-          "place": "Manitoba and Saskatchewan",
-          "firstSeen": "2026-12-26T14:30:03.460Z",
-          "lastSeen": "2026-12-26T14:30:03.460Z"
-        },
-        {
           "headline": "Rogers data breach may have exposed personal information of internet and TV customers in three provinces.",
           "url": "https://www.westernstandard.news/news/rogers-data-breach-may-have-exposed-personal-information-of-internet-and-tv-customers-in-three-provinces/79819",
           "page": "https://inthelooplive.com/?segment=ca&alert=nzlycgpu&topic=provinces",
@@ -870,6 +856,20 @@
           "place": "Provinces",
           "firstSeen": "2026-12-26T19:44:55.000Z",
           "lastSeen": "2026-12-26T19:44:55.000Z"
+        },
+        {
+          "headline": "Saskatchewan Party, NDP neck and neck as half of residents say it’s time for a change - Abacus Data",
+          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n5ld5fpc4v2w",
+          "page": "https://inthelooplive.com/?segment=ca&alert=51t69kvz&topic=prairies",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Abacus Data"
+          ],
+          "outletCount": 1,
+          "place": "Manitoba and Saskatchewan",
+          "firstSeen": "2026-12-26T14:30:03.460Z",
+          "lastSeen": "2026-12-26T14:30:03.460Z"
         },
         {
           "headline": "Appeal court reduces sentence for Toronto police officer who stole from dead people.",
