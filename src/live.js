@@ -6,14 +6,15 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=0fcc12a097';
-import { KEEP_PER_VOICE } from './snapshot.js?v=0fcc12a097';
-import { rankPosts } from './rank.js?v=0fcc12a097';
-import { buildStorylines } from './storylines.js?v=0fcc12a097';
-import { byDid, voicesFor } from './voices.js?v=0fcc12a097';
-import { servedSegment, viewOf, windowKey } from './views.js?v=0fcc12a097';
-import { conflictOfNode, roleOf } from './credibility.js?v=0fcc12a097';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=0fcc12a097';
+import { buildBrief } from './brief.js?v=0c685a34bb';
+import { KEEP_PER_VOICE } from './snapshot.js?v=0c685a34bb';
+import { rankPosts } from './rank.js?v=0c685a34bb';
+import { sameHeadline } from './similar.js?v=0c685a34bb';
+import { buildStorylines } from './storylines.js?v=0c685a34bb';
+import { byDid, voicesFor } from './voices.js?v=0c685a34bb';
+import { servedSegment, viewOf, windowKey } from './views.js?v=0c685a34bb';
+import { conflictOfNode, roleOf } from './credibility.js?v=0c685a34bb';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=0c685a34bb';
 
 const HOUR = 3_600_000;
 
@@ -154,7 +155,7 @@ function postLine(p, h) {
  * it and how it stands. The live pill's alerts carry one too, so Open can show
  * the exact story an alert names even when it is not among a place's top 3.
  */
-function storyCard(s, baseline = null) {
+export function storyCard(s, baseline = null) {
   return {
     status: s.status,
     text: s.lead.text,
@@ -187,7 +188,7 @@ function storyCard(s, baseline = null) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=0fcc12a097').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=0c685a34bb').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -483,7 +484,7 @@ export function alertHeadline(s, { kind = 'breaking', now = new Date() } = {}) {
   return best ? best.h : cleanHeadline(storyHeadline(s), s.lead);
 }
 
-export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=0fcc12a097';
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=0c685a34bb';
 
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
@@ -910,6 +911,19 @@ export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREA
 
 
 /**
+ * A segment's alerts plus the world's (src/world-news.js, 26 Dec 2026): those
+ * filed under this segment that it doesn't already list, Breaking first.
+ */
+export function mergeAlerts(list, more, h, node) {
+  if (!more.length) return list;
+  const scope = new Set([node, ...h.descendants(node)]);
+  const have = new Set(list.flatMap((b) => b.uris));
+  const add = more.filter((b) => scope.has(b.topicId) && !b.uris.some((u) => have.has(u)) && !list.some((x) => sameHeadline(x.headline, b.headline)));
+  return [...list, ...add.map(({ s: _s, ...b }) => b)]
+    .sort((x, y) => Number(y.kind === 'breaking') - Number(x.kind === 'breaking') || y.outlets - x.outlets);
+}
+
+/**
  * A story's status and counts, said one way everywhere (UI review S1): the
  * alert pill, the summary, the story panel, Today's loop, the resting sheet
  * and the share card. Independent sources come from the story's source tally
@@ -1024,12 +1038,12 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=0fcc12a097').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=0fcc12a097').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=0fcc12a097').Voice[]} o.voices
+ * @param {import('./bsky.js?v=0c685a34bb').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=0c685a34bb').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=0c685a34bb').Voice[]} o.voices
  * @param {string} o.node
  */
-export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null }) {
+export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null, moreAlerts = [] }) {
   let posts = [];
   let voiceIndex = new Map();
   let meta = { voices: 0, articles: 0, outlets: 0, newsUpdatedAt: null, missingVoices: [], errors: [] };
@@ -1188,7 +1202,7 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
       // Breaking and hot news anywhere we follow (the live pill), and which bubbles
       // they sit under. Worked out over the last day, so kept for a minute.
       const key = `${posts.length}|${posts.at(-1)?.uri}|${Math.floor(now.getTime() / 60_000)}`;
-      if (alertCache.key !== key) alertCache = { key, list: alertNews({ posts, hierarchy: h, node, now }) };
+      if (alertCache.key !== key) alertCache = { key, list: mergeAlerts(alertNews({ posts, hierarchy: h, node, now }), moreAlerts, h, node) };
       // On the world map the pill lists everything; inside a region or topic
       // only what sits under it (30 Nov 2026).
       const here = (b) => world || b.trail.includes(region);

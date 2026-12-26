@@ -81,11 +81,11 @@ export const HOME_HOURS = 25;
  * would have kept itself). News articles are already on topic (the collector
  * keeps only those); they are cut to the same time.
  */
-export function buildHome(snap, { keep = () => true, hours = HOME_HOURS } = {}) {
+export function buildHome(snap, { keep = () => true, keepArticle = () => true, hours = HOME_HOURS } = {}) {
   const cutoff = Date.parse(snap.generatedAt) - hours * 3_600_000;
   const recent = (t) => Date.parse(t) >= cutoff;
   const posts = snap.posts.filter((p) => recent(p.createdAt) && keep(p));
-  const news = snap.news ? { ...snap.news, articles: (snap.news.articles || []).filter((a) => a.published && recent(a.published)) } : null;
+  const news = snap.news ? { ...snap.news, articles: (snap.news.articles || []).filter((a) => a.published && recent(a.published) && keepArticle(a)) } : null;
   return {
     ...snap,
     about: `${snap.about} This is the live map's copy: the last ${hours} hours, on-topic posts only; snapshot.json has everything.`,
