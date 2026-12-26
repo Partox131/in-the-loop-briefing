@@ -9,9 +9,9 @@
 // server's snapshot and rewrites them with the last 24 hours. No AI: the
 // summary is counts and the lead headlines of the biggest stories, as on the map.
 
-import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=0c685a34bb';
-import { TIMELINES, timelinesOn } from '../src/timelines.js?v=0c685a34bb';
-import { SEGMENT_OF_REGION } from '../src/story-links.js?v=0c685a34bb';
+import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=88bbd5cff0';
+import { TIMELINES, timelinesOn } from '../src/timelines.js?v=88bbd5cff0';
+import { SEGMENT_OF_REGION } from '../src/story-links.js?v=88bbd5cff0';
 
 export const SITE = 'https://inthelooplive.com/';
 
@@ -122,7 +122,7 @@ ${analytics}<link rel="preconnect" href="https://fonts.googleapis.com">
     }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
   a { color: var(--loop); }
   :focus-visible { outline: 3px solid var(--loop); outline-offset: 2px; border-radius: 4px; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 64px; }
@@ -130,13 +130,13 @@ ${analytics}<link rel="preconnect" href="https://fonts.googleapis.com">
   .brand { display: flex; align-items: center; gap: 9px; font: 800 22px/1 var(--wordmark); color: inherit; text-decoration: none; }
   .brand:hover { color: var(--loop); }
   .brand .dial { color: var(--ink); flex: none; }
-  nav.crumbs { color: var(--muted); font-size: 15px; }
+  nav.crumbs { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 15px; }
   nav.crumbs a { color: inherit; }
   h1 { font: 650 clamp(30px, 6vw, 44px)/1.1 var(--display); letter-spacing: -0.02em; margin: 16px 0 8px; }
-  h2 { font: 600 24px/1.2 var(--display); margin: 40px 0 12px; }
-  h3 { font: 600 19px/1.3 var(--display); margin: 28px 0 8px; }
+  h2 { font: 600 22px/1.2 var(--display); margin: 40px 0 12px; }
+  h3 { font: 600 18px/1.3 var(--display); margin: 28px 0 8px; }
   .kicker { color: var(--muted); font-weight: 600; margin: 0; }
-  .lede { font-size: 19px; }
+  .lede { font-size: 18px; }
   form.forget { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
   form.forget input { flex: 1 1 220px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--raise); color: inherit; font: inherit; }
   form.forget button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
@@ -162,6 +162,7 @@ ${analytics}<link rel="preconnect" href="https://fonts.googleapis.com">
   ul.topics { padding-left: 20px; }
   footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
   footer a { color: inherit; }
+  footer p:first-child { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   .wrap.wide { max-width: 1240px; }
 ${css}</style>
 </head>
@@ -169,14 +170,14 @@ ${css}</style>
 <div class="wrap${wide ? ' wide' : ''}">
 <header class="top">
   <a class="brand" href="/" title="Go to the home page"><svg class="dial" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width="9"/><path d="M32 12A20 20 0 1 1 12 32" fill="none" stroke="var(--loop)" stroke-width="9" stroke-linecap="round"/><circle cx="32" cy="32" r="7" fill="currentColor"/></svg>in the loop</a>
-  <nav class="crumbs" aria-label="Sections">${PAGES.map((p) => `<a href="/${p.slug}/">${esc(shortLabel(p))}</a>`).join(' · ')}${timelinesOn() ? ` · <a href="/timelines/"${path.startsWith('timelines/') ? ' aria-current="page"' : ''}>Timelines</a>` : ''}</nav>
+  <nav class="crumbs" aria-label="Sections">${PAGES.map((p) => `<a href="/${p.slug}/">${esc(shortLabel(p))}</a>`).join(' ')}${timelinesOn() ? ` <a href="/timelines/"${path.startsWith('timelines/') ? ' aria-current="page"' : ''}>Timelines</a>` : ''}</nav>
 </header>
 <main>
 ${body}
 ${signup ? '<itl-signup source="page"></itl-signup>' : ''}
 </main>
 <footer>
-  <p>${PAGES.map((p) => `<a href="/${p.slug}/">${esc(shortLabel(p))}</a>`).join(' · ')} ${timelinesOn() ? '· <a href="/timelines/">Timelines</a> ' : ''}· <a href="/">Live map</a> · <a href="/briefing.html">Briefing</a> · <a href="/about/">About and how it works</a> · <a href="/privacy/">Privacy</a></p>
+  <p>${PAGES.map((p) => `<a href="/${p.slug}/">${esc(shortLabel(p))}</a>`).join(' ')} ${timelinesOn() ? '<a href="/timelines/">Timelines</a> ' : ''}<a href="/">Live map</a> <a href="/briefing.html">Briefing</a> <a href="/about/">About and how it works</a> <a href="/privacy/">Privacy</a></p>
   <p>In the Loop gathers what credible outlets and reporters publish and shows where each story stands. Headlines belong to the outlets that wrote them; follow the links to read them.</p>
 </footer>
 </div>
