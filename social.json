@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T17:50:23.514Z",
+  "generatedAt": "2026-12-26T18:06:21.422Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,13 +8,32 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 322,
-      "posts": 609,
-      "confirmed": 36,
+      "stories": 321,
+      "posts": 610,
+      "confirmed": 38,
       "disputed": 0,
-      "newStories": 140,
+      "newStories": 142,
       "busiestPlace": "Lebanon",
       "top": [
+        {
+          "headline": "Iraq’s Resistance vows reckoning for al-Zaidi, retaliates against US base in Kuwait.",
+          "url": "https://www.tehrantimes.com/news/533500/Iraq-s-Resistance-vows-reckoning-for-al-Zaidi-retaliates-against",
+          "page": "https://inthelooplive.com/story/ls4u2w3g/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Tehran Times",
+            "The New Arab",
+            "The Cradle",
+            "Khaleej Times",
+            "CGTN",
+            "Times of Israel"
+          ],
+          "outletCount": 20,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-25T19:39:13.000Z",
+          "lastSeen": "2026-12-26T16:32:33.000Z"
+        },
         {
           "headline": "Hezbollah supporters block Beirut airport roads as protests resume",
           "url": "https://www.middleeasteye.net/live-blog/live-blog-update/hezbollah-supporters-block-beirut-airport-roads-protests-resume",
@@ -35,25 +54,6 @@
           "lastSeen": "2026-12-26T17:08:47.000Z"
         },
         {
-          "headline": "Iraq’s Resistance vows reckoning for al-Zaidi, retaliates against US base in Kuwait.",
-          "url": "https://www.tehrantimes.com/news/533500/Iraq-s-Resistance-vows-reckoning-for-al-Zaidi-retaliates-against",
-          "page": "https://inthelooplive.com/story/ls4u2w3g/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Tehran Times",
-            "The New Arab",
-            "The Cradle",
-            "Arab News",
-            "Times of Israel",
-            "Press TV"
-          ],
-          "outletCount": 15,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-25T18:00:15.000Z",
-          "lastSeen": "2026-12-26T16:32:33.000Z"
-        },
-        {
           "headline": "Two women killed by shrapnel from intercepted Houthi missile in Riyadh region, Saudi authorities say",
           "url": "https://bsky.app/profile/reuters.com/post/3n5lf44wse42s",
           "page": "https://inthelooplive.com/story/gbbv928r/",
@@ -61,16 +61,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Reuters",
+            "Al-Monitor",
             "The New Arab",
             "Shafaq News",
             "The National",
-            "Tehran Times",
-            "Times of Israel"
+            "Tehran Times"
           ],
-          "outletCount": 14,
+          "outletCount": 15,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T10:32:42.000Z",
-          "lastSeen": "2026-12-26T17:16:46.000Z"
+          "lastSeen": "2026-12-26T17:46:30.000Z"
         },
         {
           "headline": "Iran says oil tanker ablaze after sea mine collision in Hormuz.",
@@ -111,23 +111,23 @@
           "lastSeen": "2026-12-26T09:51:00.000Z"
         },
         {
-          "headline": "VIDEO | According to Anadolu Agency cameraman Hisham Abu Shaqra, violent clashes erupted moments ago after Israeli settlers attacked the town of Abu Falah, north of Ramallah in th…",
-          "url": "https://t.me/thecradlemedia/72850",
-          "page": "https://inthelooplive.com/story/krrr1vir/",
+          "headline": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
+          "url": "https://bsky.app/profile/theguardian.com/post/3n5lk4r42352l",
+          "page": "https://inthelooplive.com/story/kddk6nb4/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "The Cradle",
-            "Quds News Network",
-            "Daily Sabah",
+            "Guardian",
             "Anadolu Agency",
-            "Press TV",
-            "Middle East Eye"
+            "The New Arab",
+            "Reuters",
+            "Middle East Eye",
+            "South China Morning Post"
           ],
           "outletCount": 7,
-          "place": "West Bank",
-          "firstSeen": "2026-12-25T18:13:12.000Z",
-          "lastSeen": "2026-12-26T15:36:09.000Z"
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-26T13:25:06.000Z",
+          "lastSeen": "2026-12-26T17:16:39.000Z"
         },
         {
           "headline": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
@@ -149,23 +149,23 @@
           "lastSeen": "2026-12-26T16:40:53.000Z"
         },
         {
-          "headline": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
-          "url": "https://bsky.app/profile/theguardian.com/post/3n5lk4r42352l",
-          "page": "https://inthelooplive.com/story/kddk6nb4/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "headline": "❗️ Iraq puts armed forces on maximum alert after Kataib Hezbollah warns US Embassy.",
+          "url": "https://t.me/thecradlemedia/72844",
+          "page": "https://inthelooplive.com/story/d6qftp8n/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "Guardian",
-            "Anadolu Agency",
-            "The New Arab",
-            "Middle East Eye",
-            "South China Morning Post",
-            "Reuters"
+            "The Cradle",
+            "Shafaq News",
+            "Rerum Novarum",
+            "Liveuamap",
+            "Alsaa Live News",
+            "OSINT Live"
           ],
           "outletCount": 7,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-26T13:25:06.000Z",
-          "lastSeen": "2026-12-26T17:16:39.000Z"
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T13:38:24.000Z",
+          "lastSeen": "2026-12-26T14:50:50.000Z"
         }
       ],
       "breaking": [],
@@ -184,6 +184,19 @@
           "firstSeen": "2026-12-25T22:19:53.000Z"
         },
         {
+          "headline": "Saudi-led coalition intercepts Houthi cruise missile targeting Riyadh region",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5lf44wse42s",
+          "page": "https://inthelooplive.com/story/gbbv928r/",
+          "outlets": 7,
+          "names": [
+            "Al-Monitor",
+            "The New Arab",
+            "Shafaq News"
+          ],
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-26T10:32:42.000Z"
+        },
+        {
           "headline": "Seven killed in strike on school in Yemen's Taiz, medical sources say",
           "url": "https://bsky.app/profile/theguardian.com/post/3n5lk4r42352l",
           "page": "https://inthelooplive.com/story/kddk6nb4/",
@@ -191,23 +204,10 @@
           "names": [
             "Guardian",
             "The New Arab",
-            "Middle East Eye"
+            "Reuters"
           ],
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T13:25:06.000Z"
-        },
-        {
-          "headline": "Saudi-led coalition intercepts Houthi cruise missile targeting Riyadh region",
-          "url": "https://bsky.app/profile/reuters.com/post/3n5lf44wse42s",
-          "page": "https://inthelooplive.com/story/gbbv928r/",
-          "outlets": 6,
-          "names": [
-            "The New Arab",
-            "Shafaq News",
-            "Times of Israel"
-          ],
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-26T10:32:42.000Z"
         }
       ]
     },
@@ -216,11 +216,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 220,
-      "posts": 357,
+      "stories": 217,
+      "posts": 355,
       "confirmed": 24,
       "disputed": 1,
-      "newStories": 69,
+      "newStories": 65,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -279,6 +279,25 @@
           "place": "Nordics",
           "firstSeen": "2026-12-25T19:13:12.913Z",
           "lastSeen": "2026-12-26T08:21:00.000Z"
+        },
+        {
+          "headline": "Zelenskyy warns of Russia strikes before New Year as thousands without heating in Kyiv.",
+          "url": "https://www.channelnewsasia.com/world/zelenksyy-warn-russia-strike-new-year-6737736",
+          "page": "https://inthelooplive.com/story/qavtxswf/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNA",
+            "Ukrainska Pravda",
+            "Kyiv Post",
+            "Interfax-Ukraine",
+            "Daily Sabah",
+            "Ukrinform"
+          ],
+          "outletCount": 7,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-26T13:08:00.000Z",
+          "lastSeen": "2026-12-26T17:40:57.000Z"
         },
         {
           "headline": "Kyiv mayor says city was struck by Russia minutes after Christmas ceasefire ended.",
@@ -352,23 +371,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-26T04:40:00.000Z",
           "lastSeen": "2026-12-26T09:40:46.000Z"
-        },
-        {
-          "headline": "Zelenskyy urges Ukrainians to warn friends and acquaintances that Russia is preparing a new attack.",
-          "url": "https://www.pravda.com.ua/eng/news/2026/12/26/8069531/",
-          "page": "https://inthelooplive.com/story/vs378jnq/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Ukrainska Pravda",
-            "Interfax-Ukraine",
-            "Ukrinform",
-            "OSINT Live"
-          ],
-          "outletCount": 4,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-26T13:08:00.000Z",
-          "lastSeen": "2026-12-26T14:45:00.000Z"
         }
       ],
       "breaking": [],
@@ -392,28 +394,42 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 37,
-      "posts": 42,
+      "stories": 35,
+      "posts": 40,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 13,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
           "headline": "US Chip Export Bill China: 331-0 Vote Sparks Chaos Warning.",
           "url": "https://www.telesurenglish.net/us-chip-export-bill-china/",
           "page": "https://inthelooplive.com/?alert=ym69t97j&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "teleSUR English",
+            "Nikkei"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-26T02:01:47.848Z",
+          "lastSeen": "2026-12-26T14:09:36.000Z"
+        },
+        {
+          "headline": "China conducts 2nd 'special maritime traffic law enforcement operation' in waters east of Taiwan.",
+          "url": "https://www.aa.com.tr/en/asia-pacific/china-conducts-2nd-special-maritime-traffic-law-enforcement-operation-in-waters-east-of-taiwan/4171791",
+          "page": "https://inthelooplive.com/?alert=05zvora6&topic=taiwan",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "teleSUR English",
-            "Euronews",
-            "Nikkei"
+            "Anadolu Agency",
+            "Taipei Times"
           ],
-          "outletCount": 3,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-25T17:53:45.000Z",
-          "lastSeen": "2026-12-26T14:09:36.000Z"
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-26T12:58:40.000Z",
+          "lastSeen": "2026-12-26T16:23:44.000Z"
         },
         {
           "headline": "Original post on pbs.idv.tw",
@@ -431,20 +447,6 @@
           "lastSeen": "2026-12-26T16:23:27.000Z"
         },
         {
-          "headline": "China’s ‘Upward Balance’ Leaves Asia’s Manufacturers Footing the Bill",
-          "url": "https://bsky.app/profile/thediplomat.com/post/3n5lgjqz7lk2s",
-          "page": "https://inthelooplive.com/?alert=gy1e8rhy&topic=us-china",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The Diplomat"
-          ],
-          "outletCount": 1,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-26T15:30:38.988Z",
-          "lastSeen": "2026-12-26T15:30:38.988Z"
-        },
-        {
           "headline": "❗️ China calls for stronger military ties with Saudi Arabia during Beijing talks.",
           "url": "https://t.me/thecradlemedia/72842",
           "page": "https://inthelooplive.com/?alert=s0w0mke4&topic=us-china",
@@ -457,20 +459,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-26T14:19:48.000Z",
           "lastSeen": "2026-12-26T14:19:48.000Z"
-        },
-        {
-          "headline": "China still doesn’t know what to do about Taiwan",
-          "url": "https://bsky.app/profile/economist.com/post/3n5jy4oe2xv2b",
-          "page": "https://inthelooplive.com/?alert=0tio5snv&topic=taiwan",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The Economist"
-          ],
-          "outletCount": 1,
-          "place": "Taiwan",
-          "firstSeen": "2026-12-26T01:40:07.000Z",
-          "lastSeen": "2026-12-26T01:40:07.000Z"
         },
         {
           "headline": "In the final two years of Xi-Trump, what can they do for each other?.",
@@ -513,6 +501,20 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-26T13:47:00.000Z",
           "lastSeen": "2026-12-26T13:47:00.000Z"
+        },
+        {
+          "headline": "China still doesn’t know what to do about Taiwan",
+          "url": "https://bsky.app/profile/economist.com/post/3n5jy4oe2xv2b",
+          "page": "https://inthelooplive.com/?alert=0tio5snv&topic=taiwan",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Economist"
+          ],
+          "outletCount": 1,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-26T01:40:07.000Z",
+          "lastSeen": "2026-12-26T01:40:07.000Z"
         }
       ],
       "breaking": [],
@@ -523,11 +525,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 78,
+      "stories": 77,
       "posts": 136,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 28,
+      "newStories": 27,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -540,14 +542,14 @@
             "Al Jazeera",
             "France 24",
             "Reuters",
+            "Independent",
             "Tehran Times",
-            "Washington Examiner",
-            "Daily Sabah"
+            "Washington Examiner"
           ],
-          "outletCount": 13,
+          "outletCount": 15,
           "place": "Cuba",
           "firstSeen": "2026-12-26T00:38:09.000Z",
-          "lastSeen": "2026-12-26T14:53:10.000Z"
+          "lastSeen": "2026-12-26T17:36:44.000Z"
         },
         {
           "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
@@ -664,15 +666,29 @@
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "US warship spotted off Cuba as fears of military strike mount",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n5k4lmkvjw2n",
+          "page": "https://inthelooplive.com/story/ah9y7fo9/",
+          "outlets": 3,
+          "names": [
+            "Reuters",
+            "Independent",
+            "Washington Examiner"
+          ],
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T00:38:09.000Z"
+        }
+      ]
     },
     {
       "id": "us-politics",
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 94,
-      "posts": 106,
+      "stories": 95,
+      "posts": 108,
       "confirmed": 2,
       "disputed": 0,
       "newStories": 28,
@@ -753,6 +769,20 @@
           "lastSeen": "2026-12-26T10:24:40.789Z"
         },
         {
+          "headline": "💬 Aref: Enemies humiliated by Iran’s flag at 2028 LA Olympics.",
+          "url": "https://t.me/Irna_en/43623",
+          "page": "https://inthelooplive.com/?segment=us&alert=jmx6lam3&topic=race-2028",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "IRNA"
+          ],
+          "outletCount": 1,
+          "place": "The 2028 race",
+          "firstSeen": "2026-12-26T17:33:15.000Z",
+          "lastSeen": "2026-12-26T17:36:34.000Z"
+        },
+        {
           "headline": "Sara Duterte questions Sotto's 'delicadeza' in accepting vice presidency.",
           "url": "https://mb.com.ph/article/10949922/philippines/national/sara-duterte-questions-sottos-delicadeza-in-accepting-vice-presidency",
           "page": "https://inthelooplive.com/?segment=us&alert=bmaqs2fq&topic=oversight",
@@ -779,20 +809,6 @@
           "place": "White House",
           "firstSeen": "2026-12-26T09:00:46.000Z",
           "lastSeen": "2026-12-26T09:03:43.000Z"
-        },
-        {
-          "headline": "Trump says ‘MERRY CHRISTMAS’ while railing against criminals, immigration.",
-          "url": "https://www.aljazeera.com/economy/2026/12/25/trump-says-merry-christmas-while-railing-against-criminals-immigration?traffic_source=rss",
-          "page": "https://inthelooplive.com/?segment=us&alert=ey65qbu4&topic=immigration",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Al Jazeera"
-          ],
-          "outletCount": 1,
-          "place": "Immigration enforcement",
-          "firstSeen": "2026-12-25T19:12:43.000Z",
-          "lastSeen": "2026-12-25T20:00:04.211Z"
         }
       ],
       "breaking": [],
@@ -803,13 +819,27 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 26,
-      "posts": 26,
+      "stories": 24,
+      "posts": 25,
       "confirmed": 0,
       "disputed": 0,
-      "newStories": 15,
+      "newStories": 14,
       "busiestPlace": "PM and cabinet",
       "top": [
+        {
+          "headline": "Canadian PM Mark Carney: We're in a transformation that is making the U.S. relationship, which is incredibly important, less important, making Canada more independent..",
+          "url": "https://t.me/ClashReport/111851",
+          "page": "https://inthelooplive.com/?segment=ca&alert=vkkztgz3&topic=pm-cabinet",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Clash Report"
+          ],
+          "outletCount": 1,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-26T06:51:13.000Z",
+          "lastSeen": "2026-12-26T06:54:48.000Z"
+        },
         {
           "headline": "Feds, Crown corps paid over $1-million to social media influencers since 2020.",
           "url": "https://bsky.app/profile/hilltimes.com/post/3n5lf3xcijn2j",
@@ -907,20 +937,6 @@
           "place": "Alberta",
           "firstSeen": "2026-12-26T14:30:00.000Z",
           "lastSeen": "2026-12-26T14:30:00.000Z"
-        },
-        {
-          "headline": "Ottawa rejects veterans’ appeal for tougher stolen valour penalties.",
-          "url": "https://www.westernstandard.news/news/ottawa-rejects-veterans-appeal-for-tougher-stolen-valour-penalties/79700",
-          "page": "https://inthelooplive.com/?segment=ca&alert=n3j2pzof&topic=ca-foreign",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Western Standard"
-          ],
-          "outletCount": 1,
-          "place": "Defence and foreign policy",
-          "firstSeen": "2026-12-26T14:00:00.000Z",
-          "lastSeen": "2026-12-26T14:00:00.000Z"
         }
       ],
       "breaking": [],
