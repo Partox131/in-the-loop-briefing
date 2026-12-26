@@ -1,0 +1,899 @@
+{
+  "generatedAt": "2026-12-26T16:38:18.995Z",
+  "site": "https://inthelooplive.com/",
+  "hours": 24,
+  "areas": [
+    {
+      "id": "middle-east",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=middle-east",
+      "label": "Middle East",
+      "stories": 325,
+      "posts": 578,
+      "confirmed": 32,
+      "disputed": 0,
+      "newStories": 139,
+      "busiestPlace": "Lebanon",
+      "top": [
+        {
+          "headline": "Hezbollah blocks Beirut airport roads as protests resume.",
+          "url": "https://www.newarab.com/news/hezbollah-blocks-beirut-airport-roads-protests-resume",
+          "page": "https://inthelooplive.com/story/er279ey7/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The New Arab",
+            "Al Jazeera",
+            "Times of Israel",
+            "Naharnet",
+            "Shafaq News",
+            "Arab News"
+          ],
+          "outletCount": 15,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-25T22:19:53.000Z",
+          "lastSeen": "2026-12-26T16:16:20.000Z"
+        },
+        {
+          "headline": "Two more oil tankers suffer explosions after hitting naval mines in Strait of Hormuz: IRGC Navy.",
+          "url": "https://t.me/presstv/220540",
+          "page": "https://inthelooplive.com/story/s0ubaazk/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Press TV",
+            "TASS",
+            "The Cradle",
+            "IRNA",
+            "Times of Israel",
+            "Mehr News"
+          ],
+          "outletCount": 12,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-25T19:59:02.000Z",
+          "lastSeen": "2026-12-26T14:40:16.000Z"
+        },
+        {
+          "headline": "Iraq's Kataib Hezbollah claims Thursday attack on Kuwait.",
+          "url": "https://www.newarab.com/news/iraqs-kataib-hezbollah-claims-thursday-attack-kuwait-0",
+          "page": "https://inthelooplive.com/story/g2bjzo2h/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The New Arab",
+            "The Cradle",
+            "Khaleej Times",
+            "Times of Israel",
+            "Press TV",
+            "Al-Monitor"
+          ],
+          "outletCount": 12,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-25T18:00:15.000Z",
+          "lastSeen": "2026-12-26T14:45:50.000Z"
+        },
+        {
+          "headline": "In Pope Leo XIV’s Christmas address, he pointed out civilian deaths in Ukraine, insufficient aid in Gaza and war and hunger in Sudan, as well as homelessness, loneliness and “the …",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n5jxkmx4nf2r",
+          "page": "https://inthelooplive.com/story/34aeu9xw/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "Euronews",
+            "Daily Sabah",
+            "Palestine News Network",
+            "South China Morning Post",
+            "Korea Times"
+          ],
+          "outletCount": 12,
+          "place": "Gaza",
+          "firstSeen": "2026-12-25T17:45:02.454Z",
+          "lastSeen": "2026-12-26T09:51:00.000Z"
+        },
+        {
+          "headline": "Two women killed by shrapnel from intercepted Houthi missile in Riyadh region, Saudi authorities say",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5lf44wse42s",
+          "page": "https://inthelooplive.com/story/mhdcx5tz/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "Tehran Times",
+            "Times of Israel",
+            "TASS",
+            "Anadolu Agency",
+            "Gulf News"
+          ],
+          "outletCount": 9,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-26T14:28:58.000Z",
+          "lastSeen": "2026-12-26T16:09:20.000Z"
+        },
+        {
+          "headline": "❗️ Iraq puts armed forces on maximum alert after Kataib Hezbollah warns US Embassy.",
+          "url": "https://t.me/thecradlemedia/72844",
+          "page": "https://inthelooplive.com/story/d6qftp8n/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Cradle",
+            "Shafaq News",
+            "Rerum Novarum",
+            "Liveuamap",
+            "Alsaa Live News",
+            "OSINT Live"
+          ],
+          "outletCount": 7,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T13:38:24.000Z",
+          "lastSeen": "2026-12-26T14:50:50.000Z"
+        },
+        {
+          "headline": "Iraq's Kataib Hezbollah warns residents near US embassy to move away",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5l45xkzgt2s",
+          "page": "https://inthelooplive.com/story/ryisatw8/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "The New Arab",
+            "Al-Monitor",
+            "Arab News",
+            "Ynet News",
+            "Jerusalem Post"
+          ],
+          "outletCount": 6,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T11:02:46.000Z",
+          "lastSeen": "2026-12-26T13:37:23.000Z"
+        },
+        {
+          "headline": "Gulf, Arab states condemn drone attacks on Kuwait.",
+          "url": "https://www.arabnews.com/saudi-arabia/gulf-arab-states-condemn-drone-attacks-on-kuwait-3017800",
+          "page": "https://inthelooplive.com/story/zrizo2py/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "Shafaq News",
+            "TASS",
+            "Anadolu Agency",
+            "Ynet News",
+            "Reuters"
+          ],
+          "outletCount": 6,
+          "place": "Iraq",
+          "firstSeen": "2026-12-25T16:56:01.000Z",
+          "lastSeen": "2026-12-26T04:00:11.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": [
+        {
+          "headline": "Hezbollah supporters block Beirut airport road as protests resume",
+          "url": "https://www.newarab.com/news/hezbollah-blocks-beirut-airport-roads-protests-resume",
+          "page": "https://inthelooplive.com/story/er279ey7/",
+          "outlets": 8,
+          "names": [
+            "The New Arab",
+            "Times of Israel",
+            "Naharnet"
+          ],
+          "place": "Lebanon",
+          "firstSeen": "2026-12-25T22:19:53.000Z"
+        },
+        {
+          "headline": "Seven killed in strike on school in Yemen's Taiz, medical sources say",
+          "url": "https://bsky.app/profile/theguardian.com/post/3n5lk4r42352l",
+          "page": "https://inthelooplive.com/story/kddk6nb4/",
+          "outlets": 5,
+          "names": [
+            "Guardian",
+            "Reuters",
+            "Middle East Eye"
+          ],
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-26T13:25:06.000Z"
+        }
+      ]
+    },
+    {
+      "id": "eastern-europe",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=eastern-europe",
+      "label": "Eastern Europe",
+      "stories": 213,
+      "posts": 347,
+      "confirmed": 27,
+      "disputed": 1,
+      "newStories": 66,
+      "busiestPlace": "Ukraine–Russia war",
+      "top": [
+        {
+          "headline": "Finland investigates suspected Russian airspace violation on Christmas evening, minister says",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n5lfsljiwc26",
+          "page": "https://inthelooplive.com/?alert=1s5bq5jw&topic=baltic",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Euronews",
+            "Militarnyi",
+            "France 24",
+            "Guardian",
+            "Japan Times"
+          ],
+          "outletCount": 17,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-25T20:54:08.000Z",
+          "lastSeen": "2026-12-26T15:17:41.764Z"
+        },
+        {
+          "headline": "Russia hits Kyiv with missiles after Christmas truce ends",
+          "url": "https://bsky.app/profile/npr.org/post/3n5krrg3jkp23",
+          "page": "https://inthelooplive.com/story/fknk4zo2/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "NPR",
+            "Al Jazeera",
+            "POLITICO Europe",
+            "The New Arab",
+            "France 24",
+            "Manila Bulletin"
+          ],
+          "outletCount": 10,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-25T23:21:18.000Z",
+          "lastSeen": "2026-12-26T12:57:14.000Z"
+        },
+        {
+          "headline": "Finland says downed object was probably a Russian cruise missile",
+          "url": "https://bsky.app/profile/financialtimes.com/post/3n5jcitlppn2t",
+          "page": "https://inthelooplive.com/story/p0m3ltmf/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Financial Times",
+            "CNA",
+            "Times of Israel",
+            "Japan Today",
+            "New York Times",
+            "The New Arab"
+          ],
+          "outletCount": 8,
+          "place": "Nordics",
+          "firstSeen": "2026-12-25T17:29:20.000Z",
+          "lastSeen": "2026-12-26T01:25:26.000Z"
+        },
+        {
+          "headline": "Kyiv hit with missiles shortly after Christmas ceasefire ends, says mayor",
+          "url": "https://bsky.app/profile/theguardian.com/post/3n5kdziil4l2g",
+          "page": "https://inthelooplive.com/story/0p5o8e9e/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Guardian",
+            "The Hill",
+            "The Moscow Times",
+            "Al Jazeera",
+            "South China Morning Post",
+            "Reuters"
+          ],
+          "outletCount": 6,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-26T01:30:24.000Z",
+          "lastSeen": "2026-12-26T13:58:34.000Z"
+        },
+        {
+          "headline": "Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village",
+          "url": "https://bsky.app/profile/apnews.com/post/3n5li6pl7hb2r",
+          "page": "https://inthelooplive.com/story/o7nblp1j/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Associated Press",
+            "Independent",
+            "South China Morning Post",
+            "Manila Bulletin",
+            "Korea Times"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-26T05:24:00.000Z",
+          "lastSeen": "2026-12-26T16:00:16.000Z"
+        },
+        {
+          "headline": "Russia violates ceasefire 7,383 times in 48 hours – General Staff.",
+          "url": "https://t.me/interfaxuk_eng/52152",
+          "page": "https://inthelooplive.com/story/ghernrg5/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Interfax-Ukraine",
+            "Kyiv Post",
+            "Ukrinform",
+            "Ukrainska Pravda",
+            "Liveuamap"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-26T04:40:00.000Z",
+          "lastSeen": "2026-12-26T09:40:46.000Z"
+        },
+        {
+          "headline": "Zelenskyy urges Ukrainians to warn friends and acquaintances that Russia is preparing a new attack.",
+          "url": "https://www.pravda.com.ua/eng/news/2026/12/26/8069531/",
+          "page": "https://inthelooplive.com/story/vs378jnq/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Ukrainska Pravda",
+            "Interfax-Ukraine",
+            "Ukrinform",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-26T13:08:00.000Z",
+          "lastSeen": "2026-12-26T14:45:00.000Z"
+        },
+        {
+          "headline": "US European Command Reports No Major Long-Range Strikes During Christmas Truce.",
+          "url": "https://www.kyivpost.com/post/93982",
+          "page": "https://inthelooplive.com/story/xi6jomkq/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Post",
+            "Arab News",
+            "Ukrinform",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-25T17:23:00.000Z",
+          "lastSeen": "2026-12-25T18:50:32.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "east-asia",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=east-asia",
+      "label": "East Asia",
+      "stories": 38,
+      "posts": 40,
+      "confirmed": 1,
+      "disputed": 0,
+      "newStories": 14,
+      "busiestPlace": "Taiwan",
+      "top": [
+        {
+          "headline": "Original post on pbs.idv.tw",
+          "url": "https://bsky.app/profile/taipei-times.pbs.idv.tw.ap.brid.gy/post/3n5lji76rwz22",
+          "page": "https://inthelooplive.com/story/0cup771d/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Taipei Times",
+            "Central News Agency"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-26T08:00:02.000Z",
+          "lastSeen": "2026-12-26T16:23:27.000Z"
+        },
+        {
+          "headline": "China still doesn’t know what to do about Taiwan",
+          "url": "https://bsky.app/profile/economist.com/post/3n5jy4oe2xv2b",
+          "page": "https://inthelooplive.com/?alert=0tio5snv&topic=taiwan",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Economist"
+          ],
+          "outletCount": 1,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-26T01:40:07.000Z",
+          "lastSeen": "2026-12-26T01:40:07.000Z"
+        },
+        {
+          "headline": "❗️ China calls for stronger military ties with Saudi Arabia during Beijing talks.",
+          "url": "https://t.me/thecradlemedia/72842",
+          "page": "https://inthelooplive.com/?alert=s0w0mke4&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Cradle"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-26T14:19:48.000Z",
+          "lastSeen": "2026-12-26T14:19:48.000Z"
+        },
+        {
+          "headline": "US Chip Export Bill China: 331-0 Vote Sparks Chaos Warning.",
+          "url": "https://www.telesurenglish.net/us-chip-export-bill-china/",
+          "page": "https://inthelooplive.com/?alert=ym69t97j&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "teleSUR English"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-26T14:09:36.000Z",
+          "lastSeen": "2026-12-26T14:09:36.000Z"
+        },
+        {
+          "headline": "In the final two years of Xi-Trump, what can they do for each other?.",
+          "url": "https://www.scmp.com/news/china/diplomacy/article/3379392/final-two-years-xi-trump-what-can-they-do-each-other",
+          "page": "https://inthelooplive.com/?alert=97hz0mde&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "South China Morning Post"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-26T14:00:08.000Z",
+          "lastSeen": "2026-12-26T14:00:08.000Z"
+        },
+        {
+          "headline": "‘Hamilton’ Says It’s Not Being Allowed to Tour China.",
+          "url": "https://www.nytimes.com/2026/12/26/theater/hamilton-china-miranda-seller.html",
+          "page": "https://inthelooplive.com/?alert=pox689xy&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "New York Times"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-26T14:00:06.000Z",
+          "lastSeen": "2026-12-26T14:00:06.000Z"
+        },
+        {
+          "headline": "North Korea's Kim opens ski resort in tourism drive.",
+          "url": "https://www.dw.com/en/north-korea-s-kim-opens-ski-resort-in-tourism-drive/a-80297900?maca=en-rss-en-world-4025-rdf",
+          "page": "https://inthelooplive.com/?alert=h3o6b4bh&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "DW"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-26T13:47:00.000Z",
+          "lastSeen": "2026-12-26T13:47:00.000Z"
+        },
+        {
+          "headline": "China conducts 2nd 'special maritime traffic law enforcement operation' in waters east of Taiwan.",
+          "url": "https://www.aa.com.tr/en/asia-pacific/china-conducts-2nd-special-maritime-traffic-law-enforcement-operation-in-waters-east-of-taiwan/4171791",
+          "page": "https://inthelooplive.com/?alert=05zvora6&topic=taiwan",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Anadolu Agency"
+          ],
+          "outletCount": 1,
+          "place": "Taiwan",
+          "firstSeen": "2026-12-26T12:58:40.000Z",
+          "lastSeen": "2026-12-26T12:58:40.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "latin-america",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=latin-america",
+      "label": "Latin America",
+      "stories": 72,
+      "posts": 125,
+      "confirmed": 3,
+      "disputed": 0,
+      "newStories": 28,
+      "busiestPlace": "Cuba",
+      "top": [
+        {
+          "headline": "US warship spotted off Cuban coast as fears of strike grow",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n5k4lmkvjw2n",
+          "page": "https://inthelooplive.com/?alert=7xkx03jq&topic=cuba",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "France 24",
+            "Reuters",
+            "Tehran Times",
+            "Washington Examiner",
+            "Daily Sabah"
+          ],
+          "outletCount": 14,
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T00:38:09.000Z",
+          "lastSeen": "2026-12-26T14:53:10.000Z"
+        },
+        {
+          "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
+          "url": "https://bsky.app/profile/politico.com/post/3n5jrg7f53t2k",
+          "page": "https://inthelooplive.com/?alert=tgrvchrq&topic=cuba",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Politico",
+            "Manila Bulletin",
+            "PBS",
+            "CBS News",
+            "Arab News",
+            "Associated Press"
+          ],
+          "outletCount": 9,
+          "place": "Cuba",
+          "firstSeen": "2026-12-25T20:46:34.000Z",
+          "lastSeen": "2026-12-26T01:41:00.646Z"
+        },
+        {
+          "headline": "Cuba's UN ambassador casts doubt on US military operation as Pentagon weighs options.",
+          "url": "https://thehill.com/policy/international/6302438-cuba-ambassador-warns-us-invasion/",
+          "page": "https://inthelooplive.com/?alert=8dbowbei&topic=cuba",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Hill",
+            "teleSUR English",
+            "Clash Report"
+          ],
+          "outletCount": 3,
+          "place": "Cuba",
+          "firstSeen": "2026-12-25T22:15:58.000Z",
+          "lastSeen": "2026-12-26T11:05:25.000Z"
+        },
+        {
+          "headline": "🇨🇺 ⚡️ 🇺🇸 Cuba’s Ambassador to France on a possible U.S. invasion: I can confirm that we will defend ourselves militarily, that we have the weapons to defend ourselves..",
+          "url": "https://t.me/RezistanceTrench1/73613",
+          "page": "https://inthelooplive.com/story/x6bohszz/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Resistance Trench",
+            "Clash Report"
+          ],
+          "outletCount": 2,
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T15:00:00.000Z",
+          "lastSeen": "2026-12-26T16:25:31.000Z"
+        },
+        {
+          "headline": "⚡️ 🇫🇷 🇻🇪 — French Presidential Candidate Jean-Luc Mélenchon: Every time we talk about Venezuela, few people understand that Venezuela is a Caribbean state..",
+          "url": "https://t.me/Alsaa_plus_EN/36407",
+          "page": "https://inthelooplive.com/story/jim83k6x/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Alsaa Live News",
+            "Clash Report"
+          ],
+          "outletCount": 2,
+          "place": "Venezuela",
+          "firstSeen": "2026-12-26T12:00:38.000Z",
+          "lastSeen": "2026-12-26T12:37:21.000Z"
+        },
+        {
+          "headline": "⚡️ 🇨🇺 🇺🇸 WSJ: Air-raid sirens are sounding in the Cuban city of Guantánamo, where elementary school students are practicing taking cover under their desks amid preparations fo…",
+          "url": "https://t.me/wfwitness/126393",
+          "page": "https://inthelooplive.com/story/xrs8p5vn/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "WarFront Witness",
+            "Clash Report"
+          ],
+          "outletCount": 2,
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T01:31:50.000Z",
+          "lastSeen": "2026-12-26T04:59:22.000Z"
+        },
+        {
+          "headline": "Waltz says Cuba's regime is 'losing its footing, it's shaky'.",
+          "url": "https://thehill.com/homenews/administration/6302649-waltz-criticized-cuba-regime/",
+          "page": "https://inthelooplive.com/story/x5wr4if6/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Hill",
+            "Fox News"
+          ],
+          "outletCount": 2,
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T15:25:28.000Z",
+          "lastSeen": "2026-12-26T16:14:11.000Z"
+        },
+        {
+          "headline": "US warship seen near Cuba as tensions mount: Report.",
+          "url": "https://t.me/presstv/220489",
+          "page": "https://inthelooplive.com/story/e3veskwe/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Press TV",
+            "Anadolu Agency"
+          ],
+          "outletCount": 2,
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T04:05:26.000Z",
+          "lastSeen": "2026-12-26T08:40:08.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "us-politics",
+      "segment": "US politics",
+      "link": "https://inthelooplive.com/?segment=us",
+      "label": "US politics",
+      "stories": 92,
+      "posts": 103,
+      "confirmed": 2,
+      "disputed": 0,
+      "newStories": 29,
+      "busiestPlace": "Congress",
+      "top": [
+        {
+          "headline": "President Trump focuses on crime, midterm losses in Christmas message",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n5jdhfuecx2m",
+          "page": "https://inthelooplive.com/story/rul1572f/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "USA Today",
+            "NBC News",
+            "The Hill"
+          ],
+          "outletCount": 3,
+          "place": "Midterm results",
+          "firstSeen": "2026-12-25T18:11:20.000Z",
+          "lastSeen": "2026-12-25T19:30:19.000Z"
+        },
+        {
+          "headline": "Sarah Huckabee Sanders argues Republicans should return to traditional conservative principles rather than embrace economic populism as the party looks toward 2028",
+          "url": "https://bsky.app/profile/wsj.com/post/3n5kubc47gu2f",
+          "page": "https://inthelooplive.com/story/ucavuwrs/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Wall Street Journal",
+            "The Hill"
+          ],
+          "outletCount": 2,
+          "place": "The 2028 race",
+          "firstSeen": "2026-12-26T10:00:00.000Z",
+          "lastSeen": "2026-12-26T16:01:09.000Z"
+        },
+        {
+          "headline": "Iran’s Araghchi: No serious ceasefire talks with US.",
+          "url": "https://shafaq.com/en/Middle-East/Iran-s-Araghchi-No-serious-ceasefire-talks-with-US",
+          "page": "https://inthelooplive.com/story/b6kc2ce4/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Shafaq News",
+            "TASS"
+          ],
+          "outletCount": 2,
+          "place": "Midterm results",
+          "firstSeen": "2026-12-26T01:13:59.000Z",
+          "lastSeen": "2026-12-26T06:38:46.000Z"
+        },
+        {
+          "headline": "Ahead of 2028, Vance navigates the VP trap",
+          "url": "https://bsky.app/profile/npr.org/post/3n5kvgn6j2f2l",
+          "page": "https://inthelooplive.com/?segment=us&alert=o2zra1vc&topic=race-2028",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "NPR"
+          ],
+          "outletCount": 1,
+          "place": "The 2028 race",
+          "firstSeen": "2026-12-26T10:00:00.000Z",
+          "lastSeen": "2026-12-26T10:24:40.789Z"
+        },
+        {
+          "headline": "Sara Duterte questions Sotto's 'delicadeza' in accepting vice presidency.",
+          "url": "https://mb.com.ph/article/10949922/philippines/national/sara-duterte-questions-sottos-delicadeza-in-accepting-vice-presidency",
+          "page": "https://inthelooplive.com/?segment=us&alert=bmaqs2fq&topic=oversight",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Manila Bulletin"
+          ],
+          "outletCount": 1,
+          "place": "Hearings and investigations",
+          "firstSeen": "2026-12-26T06:51:00.000Z",
+          "lastSeen": "2026-12-26T14:35:00.000Z"
+        },
+        {
+          "headline": "🖥 Araghchi hopes ‘common sense will prevail’ in White House.",
+          "url": "https://t.me/Irna_en/43596",
+          "page": "https://inthelooplive.com/?segment=us&alert=ph9qwz4m&topic=white-house",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "IRNA"
+          ],
+          "outletCount": 1,
+          "place": "White House",
+          "firstSeen": "2026-12-26T09:00:46.000Z",
+          "lastSeen": "2026-12-26T09:03:43.000Z"
+        },
+        {
+          "headline": "Trump says ‘MERRY CHRISTMAS’ while railing against criminals, immigration.",
+          "url": "https://www.aljazeera.com/economy/2026/12/25/trump-says-merry-christmas-while-railing-against-criminals-immigration?traffic_source=rss",
+          "page": "https://inthelooplive.com/?segment=us&alert=ey65qbu4&topic=immigration",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Al Jazeera"
+          ],
+          "outletCount": 1,
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-25T19:12:43.000Z",
+          "lastSeen": "2026-12-25T20:00:04.211Z"
+        },
+        {
+          "headline": "DOJ rebuffs incoming Dem oversight chairman’s ‘performative’ Epstein files request in pointed response.",
+          "url": "https://nypost.com/2026/12/25/us-news/doj-rebuffs-incoming-dem-oversight-chairmans-performative-epstein-files-request-in-pointed-response/",
+          "page": "https://inthelooplive.com/?segment=us&alert=57t06qss&topic=doj-fbi",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "New York Post"
+          ],
+          "outletCount": 1,
+          "place": "Justice Department and FBI",
+          "firstSeen": "2026-12-26T00:52:35.000Z",
+          "lastSeen": "2026-12-26T00:53:41.475Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "ca-politics",
+      "segment": "Canadian politics",
+      "link": "https://inthelooplive.com/?segment=ca",
+      "label": "Canadian politics",
+      "stories": 26,
+      "posts": 26,
+      "confirmed": 0,
+      "disputed": 0,
+      "newStories": 16,
+      "busiestPlace": "PM and cabinet",
+      "top": [
+        {
+          "headline": "Feds, Crown corps paid over $1-million to social media influencers since 2020.",
+          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lf3xcijn2j",
+          "page": "https://inthelooplive.com/?segment=ca&alert=76x6w9xq&topic=ca-agencies",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Hill Times"
+          ],
+          "outletCount": 1,
+          "place": "Agencies and the Bank",
+          "firstSeen": "2026-12-26T15:05:01.262Z",
+          "lastSeen": "2026-12-26T15:05:01.262Z"
+        },
+        {
+          "headline": "",
+          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lbpasfei26",
+          "page": "https://inthelooplive.com/?segment=ca&alert=2egtbiw5&topic=pm-cabinet",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Hill Times"
+          ],
+          "outletCount": 1,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-26T14:04:14.036Z",
+          "lastSeen": "2026-12-26T14:04:14.036Z"
+        },
+        {
+          "headline": "Canada child benefit costs projected to hit $33 billion by 2030.",
+          "url": "https://www.westernstandard.news/news/canada-child-benefit-costs-projected-to-hit-33-billion-by-2030/79697",
+          "page": "https://inthelooplive.com/?segment=ca&alert=3ado3gah&topic=ca-agencies",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Western Standard"
+          ],
+          "outletCount": 1,
+          "place": "Agencies and the Bank",
+          "firstSeen": "2026-12-26T16:00:00.000Z",
+          "lastSeen": "2026-12-26T16:00:00.000Z"
+        },
+        {
+          "headline": "Quebec police watchdog investigates fatal police shooting",
+          "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/26/quebec-police-watchdog-investigates-fatal-police-shooting",
+          "page": "https://inthelooplive.com/?segment=ca&alert=o1dcrdad&topic=quebec",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 1,
+          "place": "Quebec",
+          "firstSeen": "2026-12-26T15:59:03.000Z",
+          "lastSeen": "2026-12-26T15:59:03.000Z"
+        },
+        {
+          "headline": "Alberta judge faults Canada Post over late delivery of disciplinary notice to employee.",
+          "url": "https://www.westernstandard.news/news/alberta-judge-faults-canada-post-over-late-delivery-of-disciplinary-notice-to-employee/79699",
+          "page": "https://inthelooplive.com/?segment=ca&alert=xpbgzrld&topic=alberta",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Western Standard"
+          ],
+          "outletCount": 1,
+          "place": "Alberta",
+          "firstSeen": "2026-12-26T15:00:00.000Z",
+          "lastSeen": "2026-12-26T15:00:00.000Z"
+        },
+        {
+          "headline": "VASSEUR: If Smith is going to show love to Edmonton sports, then give Calgary some too.",
+          "url": "https://www.westernstandard.news/opinion/vasseur-if-smith-is-going-to-show-love-to-edmonton-sports-then-give-calgary-some-too/79801",
+          "page": "https://inthelooplive.com/?segment=ca&alert=r3bjslgy&topic=alberta",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Western Standard"
+          ],
+          "outletCount": 1,
+          "place": "Alberta",
+          "firstSeen": "2026-12-26T14:30:00.000Z",
+          "lastSeen": "2026-12-26T14:30:00.000Z"
+        },
+        {
+          "headline": "Ottawa rejects veterans’ appeal for tougher stolen valour penalties.",
+          "url": "https://www.westernstandard.news/news/ottawa-rejects-veterans-appeal-for-tougher-stolen-valour-penalties/79700",
+          "page": "https://inthelooplive.com/?segment=ca&alert=n3j2pzof&topic=ca-foreign",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Western Standard"
+          ],
+          "outletCount": 1,
+          "place": "Defence and foreign policy",
+          "firstSeen": "2026-12-26T14:00:00.000Z",
+          "lastSeen": "2026-12-26T14:00:00.000Z"
+        },
+        {
+          "headline": "Rising mortgage rates force 12% of homeowners to rethink grocery and clothing budgets.",
+          "url": "https://www.westernstandard.news/news/rising-mortgage-rates-force-12-of-homeowners-to-rethink-grocery-and-clothing-budgets/79790",
+          "page": "https://inthelooplive.com/?segment=ca&alert=wyzv6f00&topic=boc-rates",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Western Standard"
+          ],
+          "outletCount": 1,
+          "place": "Interest rates",
+          "firstSeen": "2026-12-26T13:00:00.000Z",
+          "lastSeen": "2026-12-26T13:00:00.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    }
+  ],
+  "errors": 0
+}
