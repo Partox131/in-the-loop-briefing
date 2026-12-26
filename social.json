@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T21:47:20.847Z",
+  "generatedAt": "2026-12-26T22:04:07.833Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 454,
-      "posts": 835,
-      "confirmed": 42,
-      "disputed": 0,
-      "newStories": 186,
+      "stories": 469,
+      "posts": 879,
+      "confirmed": 43,
+      "disputed": 1,
+      "newStories": 195,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -56,7 +56,7 @@
         {
           "headline": "IDF strikes Hezbollah chief of staff near Beirut, fate unclear | The Jerusalem Post",
           "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n5lx6pcwmu27",
-          "page": "https://inthelooplive.com/story/y3brxnir/",
+          "page": "https://inthelooplive.com/story/jixz3r5p/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -70,7 +70,7 @@
           "outletCount": 16,
           "place": "Lebanon",
           "firstSeen": "2026-12-26T19:28:08.000Z",
-          "lastSeen": "2026-12-26T21:17:29.935Z"
+          "lastSeen": "2026-12-26T21:56:17.197Z"
         },
         {
           "headline": "Iran reports more tanker fires after mine strikes in Strait of Hormuz.",
@@ -111,6 +111,44 @@
           "lastSeen": "2026-12-26T12:14:48.106Z"
         },
         {
+          "headline": "Israeli military says it struck senior Hezbollah member",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5luhtsk572o",
+          "page": "https://inthelooplive.com/story/d0zdz1q5/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Reuters",
+            "CNA",
+            "Arab News",
+            "Middle East Eye",
+            "Times of Israel",
+            "Ynet News"
+          ],
+          "outletCount": 9,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T19:27:58.000Z",
+          "lastSeen": "2026-12-26T20:43:34.000Z"
+        },
+        {
+          "headline": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5lbzs4a5m2f",
+          "page": "https://inthelooplive.com/story/sfgkfx51/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "Japan Today",
+            "CNA",
+            "Al-Monitor",
+            "Anadolu Agency",
+            "The New Arab"
+          ],
+          "outletCount": 8,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T12:40:52.000Z",
+          "lastSeen": "2026-12-26T20:38:17.000Z"
+        },
+        {
           "headline": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
           "url": "https://bsky.app/profile/theguardian.com/post/3n5lk4r42352l",
           "page": "https://inthelooplive.com/story/kddk6nb4/",
@@ -128,44 +166,6 @@
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T13:25:06.000Z",
           "lastSeen": "2026-12-26T18:43:21.000Z"
-        },
-        {
-          "headline": "Israeli military says it struck senior Hezbollah member",
-          "url": "https://bsky.app/profile/reuters.com/post/3n5luhtsk572o",
-          "page": "https://inthelooplive.com/story/d0zdz1q5/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Reuters",
-            "CNA",
-            "Arab News",
-            "Middle East Eye",
-            "Times of Israel",
-            "Ynet News"
-          ],
-          "outletCount": 8,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-26T19:27:58.000Z",
-          "lastSeen": "2026-12-26T20:43:34.000Z"
-        },
-        {
-          "headline": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
-          "url": "https://bsky.app/profile/reuters.com/post/3n5lbzs4a5m2f",
-          "page": "https://inthelooplive.com/story/sfgkfx51/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Reuters",
-            "Japan Today",
-            "CNA",
-            "Al-Monitor",
-            "Anadolu Agency",
-            "Khaleej Times"
-          ],
-          "outletCount": 7,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-26T12:40:52.000Z",
-          "lastSeen": "2026-12-26T20:38:17.000Z"
         }
       ],
       "breaking": [],
@@ -190,9 +190,9 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 231,
+      "stories": 230,
       "posts": 387,
-      "confirmed": 28,
+      "confirmed": 27,
       "disputed": 1,
       "newStories": 63,
       "busiestPlace": "Ukraine–Russia war",
@@ -217,25 +217,6 @@
           "lastSeen": "2026-12-26T20:43:06.000Z"
         },
         {
-          "headline": "Poland and Finland report new Russian military airspace violations",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n5m2mi6rof24",
-          "page": "https://inthelooplive.com/?alert=dpmz41e6&topic=poland",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Kyiv Independent",
-            "Euronews",
-            "BBC",
-            "France 24",
-            "Guardian"
-          ],
-          "outletCount": 10,
-          "place": "Poland",
-          "firstSeen": "2026-12-25T23:07:13.000Z",
-          "lastSeen": "2026-12-26T21:30:05.404Z"
-        },
-        {
           "headline": "Kyiv hit with missiles shortly after Christmas ceasefire ends, says mayor",
           "url": "https://bsky.app/profile/theguardian.com/post/3n5kdziil4l2g",
           "page": "https://inthelooplive.com/story/0p5o8e9e/",
@@ -253,6 +234,25 @@
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-26T01:06:09.114Z",
           "lastSeen": "2026-12-26T13:58:34.000Z"
+        },
+        {
+          "headline": "Finland investigates suspected Russian airspace violation on Christmas evening, minister says",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n5lfsljiwc26",
+          "page": "https://inthelooplive.com/?alert=1s5bq5jw&topic=baltic",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Euronews",
+            "BBC",
+            "France 24",
+            "Guardian",
+            "Japan Times"
+          ],
+          "outletCount": 9,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-25T23:07:13.000Z",
+          "lastSeen": "2026-12-26T15:17:41.764Z"
         },
         {
           "headline": "Zelenskyy warns of Russia strikes before New Year as thousands without heating in Kyiv.",
@@ -329,21 +329,20 @@
           "lastSeen": "2026-12-26T09:40:46.000Z"
         },
         {
-          "headline": "Finland Launches Investigation Into Possible Airspace Violation by Russian Aircraft.",
-          "url": "https://militarnyi.com/en/news/finland-launches-investigation-into-possible-airspace-violation-by-russian-aircraft/",
-          "page": "https://inthelooplive.com/story/hwb3futp/",
+          "headline": "Russia attacks three Ukrainian Railways substations and railway bridges",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n5lkhi23522q",
+          "page": "https://inthelooplive.com/story/y3k66ywk/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Militarnyi",
-            "Independent",
             "Ukrainska Pravda",
-            "WarFront Witness"
+            "Kyiv Post",
+            "Ukrinform"
           ],
-          "outletCount": 4,
-          "place": "Nordics",
-          "firstSeen": "2026-12-25T21:55:00.000Z",
-          "lastSeen": "2026-12-26T10:36:27.000Z"
+          "outletCount": 3,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-26T11:34:00.000Z",
+          "lastSeen": "2026-12-26T16:40:57.725Z"
         }
       ],
       "breaking": [],
@@ -484,28 +483,28 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 94,
-      "posts": 161,
-      "confirmed": 5,
+      "stories": 95,
+      "posts": 162,
+      "confirmed": 6,
       "disputed": 0,
       "newStories": 32,
       "busiestPlace": "Cuba",
       "top": [
         {
-          "headline": "US warship spotted off Cuba as fears of military strike mount",
-          "url": "https://bsky.app/profile/reuters.com/post/3n5jwyydrba2g",
-          "page": "https://inthelooplive.com/story/ah9y7fo9/",
+          "headline": "US warship spotted off the coast of Cuba amid mounting tensions",
+          "url": "https://bsky.app/profile/en.france24.com/post/3n5kyly6rb42o",
+          "page": "https://inthelooplive.com/?alert=487rxp7j&topic=cuba",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Reuters",
             "France 24",
+            "Reuters",
             "Independent",
             "South China Morning Post",
-            "Defense News",
-            "Military Times"
+            "Al Jazeera",
+            "NBC News"
           ],
-          "outletCount": 18,
+          "outletCount": 14,
           "place": "Cuba",
           "firstSeen": "2026-12-26T00:38:09.000Z",
           "lastSeen": "2026-12-26T20:18:40.306Z"
@@ -528,6 +527,24 @@
           "place": "Cuba",
           "firstSeen": "2026-12-25T23:00:22.000Z",
           "lastSeen": "2026-12-26T01:31:00.000Z"
+        },
+        {
+          "headline": "US Navy ship spotted off Cuba as fears of military strike mount.",
+          "url": "https://www.defensenews.com/news/2026/12/26/us-navy-ship-spotted-off-cuba-as-fears-of-military-strike-mount/",
+          "page": "https://inthelooplive.com/story/ajspe0b4/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Defense News",
+            "Military Times",
+            "Tehran Times",
+            "TASS",
+            "Jerusalem Post"
+          ],
+          "outletCount": 5,
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T01:34:32.728Z",
+          "lastSeen": "2026-12-26T18:58:15.000Z"
         },
         {
           "headline": "US Air Force tankers land in Florida as tensions rise over Cuba.",
@@ -609,40 +626,10 @@
           "place": "Cuba",
           "firstSeen": "2026-12-26T19:28:54.000Z",
           "lastSeen": "2026-12-26T20:38:06.000Z"
-        },
-        {
-          "headline": "Cuba's UN ambassador casts doubt on US military operation as Pentagon weighs options.",
-          "url": "https://thehill.com/policy/international/6302438-cuba-ambassador-warns-us-invasion/",
-          "page": "https://inthelooplive.com/?alert=8dbowbei&topic=cuba",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The Hill",
-            "teleSUR English",
-            "Clash Report"
-          ],
-          "outletCount": 3,
-          "place": "Cuba",
-          "firstSeen": "2026-12-25T22:15:58.000Z",
-          "lastSeen": "2026-12-26T11:05:25.000Z"
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "US warship spotted off Cuba as fears of military strike mount",
-          "url": "https://bsky.app/profile/reuters.com/post/3n5jwyydrba2g",
-          "page": "https://inthelooplive.com/story/ah9y7fo9/",
-          "outlets": 4,
-          "names": [
-            "Reuters",
-            "Independent",
-            "South China Morning Post"
-          ],
-          "place": "Cuba",
-          "firstSeen": "2026-12-26T00:38:09.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "us-politics",
@@ -650,10 +637,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 100,
-      "posts": 114,
-      "confirmed": 2,
+      "posts": 117,
+      "confirmed": 3,
       "disputed": 0,
-      "newStories": 34,
+      "newStories": 33,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -670,6 +657,21 @@
           "place": "The 2028 race",
           "firstSeen": "2026-12-26T10:00:00.000Z",
           "lastSeen": "2026-12-26T16:01:09.000Z"
+        },
+        {
+          "headline": "Minneapolis lives with the scars of Trump’s Operation Metro Surge ICE raids a year later",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n5li6tee6z2s",
+          "page": "https://inthelooplive.com/?segment=us&alert=81vhrkdx&topic=immigration",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "NBC News",
+            "ProPublica"
+          ],
+          "outletCount": 2,
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-26T16:00:20.000Z",
+          "lastSeen": "2026-12-26T22:00:49.828Z"
         },
         {
           "headline": "Texas wins $75 million settlement from Roblox after child safety lawsuit.",
@@ -744,32 +746,18 @@
           "lastSeen": "2026-12-26T21:00:08.764Z"
         },
         {
-          "headline": "Ahead of 2028, Vance navigates the VP trap",
-          "url": "https://bsky.app/profile/npr.org/post/3n5kvgn6j2f2l",
-          "page": "https://inthelooplive.com/?segment=us&alert=o2zra1vc&topic=race-2028",
+          "headline": "40 percent of Americans would prefer a presidential candidate who doesn't use AI: Poll.",
+          "url": "https://thehill.com/homenews/campaign/6302781-americans-prefer-non-ai-presidential-candidates/",
+          "page": "https://inthelooplive.com/?segment=us&alert=cygloh9i&topic=race-2028",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "NPR"
+            "The Hill"
           ],
           "outletCount": 1,
           "place": "The 2028 race",
-          "firstSeen": "2026-12-26T10:00:00.000Z",
-          "lastSeen": "2026-12-26T10:24:40.789Z"
-        },
-        {
-          "headline": "💬 Aref: Enemies humiliated by Iran’s flag at 2028 LA Olympics.",
-          "url": "https://t.me/Irna_en/43623",
-          "page": "https://inthelooplive.com/?segment=us&alert=jmx6lam3&topic=race-2028",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "IRNA"
-          ],
-          "outletCount": 1,
-          "place": "The 2028 race",
-          "firstSeen": "2026-12-26T17:33:15.000Z",
-          "lastSeen": "2026-12-26T17:36:34.000Z"
+          "firstSeen": "2026-12-26T21:24:14.000Z",
+          "lastSeen": "2026-12-26T21:24:14.000Z"
         }
       ],
       "breaking": [],
@@ -780,11 +768,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 29,
-      "posts": 29,
+      "stories": 30,
+      "posts": 30,
       "confirmed": 0,
       "disputed": 0,
-      "newStories": 11,
+      "newStories": 10,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -858,20 +846,6 @@
           "lastSeen": "2026-12-26T19:44:55.000Z"
         },
         {
-          "headline": "Saskatchewan Party, NDP neck and neck as half of residents say it’s time for a change - Abacus Data",
-          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n5ld5fpc4v2w",
-          "page": "https://inthelooplive.com/?segment=ca&alert=51t69kvz&topic=prairies",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Abacus Data"
-          ],
-          "outletCount": 1,
-          "place": "Manitoba and Saskatchewan",
-          "firstSeen": "2026-12-26T14:30:03.460Z",
-          "lastSeen": "2026-12-26T14:30:03.460Z"
-        },
-        {
           "headline": "Appeal court reduces sentence for Toronto police officer who stole from dead people.",
           "url": "https://www.thestar.com/news/appeal-court-reduces-sentence-for-toronto-police-officer-who-stole-from-dead-people/article_de632712-5d5f-4633-a8fc-dbee8e0da7dd.html",
           "page": "https://inthelooplive.com/?segment=ca&alert=i9zc4ulu&topic=ontario",
@@ -898,6 +872,20 @@
           "place": "British Columbia",
           "firstSeen": "2026-12-26T17:51:22.000Z",
           "lastSeen": "2026-12-26T17:51:22.000Z"
+        },
+        {
+          "headline": "Saskatchewan Party, NDP neck and neck as half of residents say it’s time for a change - Abacus Data",
+          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n5ld5fpc4v2w",
+          "page": "https://inthelooplive.com/?segment=ca&alert=51t69kvz&topic=prairies",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Abacus Data"
+          ],
+          "outletCount": 1,
+          "place": "Manitoba and Saskatchewan",
+          "firstSeen": "2026-12-26T14:30:03.460Z",
+          "lastSeen": "2026-12-26T14:30:03.460Z"
         }
       ],
       "breaking": [],
