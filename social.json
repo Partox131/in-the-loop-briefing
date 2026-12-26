@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T23:08:07.145Z",
+  "generatedAt": "2026-12-26T23:24:32.260Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 477,
-      "posts": 916,
-      "confirmed": 47,
+      "stories": 479,
+      "posts": 924,
+      "confirmed": 48,
       "disputed": 1,
-      "newStories": 197,
+      "newStories": 195,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -61,16 +61,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Jerusalem Post",
+            "CBS News",
             "Independent",
             "South China Morning Post",
             "Ynet News",
-            "CBS News",
             "Al Jazeera"
           ],
           "outletCount": 16,
           "place": "Lebanon",
           "firstSeen": "2026-12-26T19:44:32.000Z",
-          "lastSeen": "2026-12-26T22:40:34.000Z"
+          "lastSeen": "2026-12-26T23:17:32.660Z"
         },
         {
           "headline": "Iran reports more tanker fires after mine strikes in Strait of Hormuz.",
@@ -113,7 +113,7 @@
         {
           "headline": "Thousands of right-wing protesters joined an antigovernment rally in Tel Aviv on Saturday called by Benjamin Netanyahu, the former Israeli prime minister, with huge crowds blockin…",
           "url": "https://bsky.app/profile/nytimes.com/post/3n5m7k6qwqc2h",
-          "page": "https://inthelooplive.com/?alert=timuelv4&topic=israel-politics",
+          "page": "https://inthelooplive.com/story/wae8j8ex/",
           "status": "disputed",
           "statusWords": "disputed",
           "outlets": [
@@ -127,7 +127,7 @@
           "outletCount": 9,
           "place": "Israeli politics",
           "firstSeen": "2026-12-26T01:33:35.000Z",
-          "lastSeen": "2026-12-26T22:58:17.228Z"
+          "lastSeen": "2026-12-26T22:58:36.000Z"
         },
         {
           "headline": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 231,
-      "posts": 381,
+      "stories": 230,
+      "posts": 382,
       "confirmed": 25,
       "disputed": 1,
-      "newStories": 60,
+      "newStories": 57,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -191,15 +191,15 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "France 24",
-            "Politico",
             "NPR",
+            "Politico",
             "Japan Today",
             "Meduza",
             "Washington Post"
           ],
           "outletCount": 22,
           "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-25T23:21:18.000Z",
+          "firstSeen": "2026-12-25T23:34:00.000Z",
           "lastSeen": "2026-12-26T21:23:50.000Z"
         },
         {
@@ -260,6 +260,24 @@
           "lastSeen": "2026-12-26T15:17:41.764Z"
         },
         {
+          "headline": "Russian drone violates Polish airspace before crashing, officials say",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n5lx2xh2gk2j",
+          "page": "https://inthelooplive.com/story/t2bw2xt0/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Washington Examiner",
+            "Anadolu Agency",
+            "WarFront Witness",
+            "Middle East Spectator"
+          ],
+          "outletCount": 5,
+          "place": "Poland",
+          "firstSeen": "2026-12-26T18:41:57.000Z",
+          "lastSeen": "2026-12-26T23:06:33.000Z"
+        },
+        {
           "headline": "Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village",
           "url": "https://bsky.app/profile/apnews.com/post/3n5li6pl7hb2r",
           "page": "https://inthelooplive.com/story/o7nblp1j/",
@@ -311,22 +329,6 @@
           "place": "Poland",
           "firstSeen": "2026-12-26T20:23:16.000Z",
           "lastSeen": "2026-12-26T22:15:27.000Z"
-        },
-        {
-          "headline": "Russia attacks three Ukrainian Railways substations and railway bridges",
-          "url": "https://bsky.app/profile/pravda.ua/post/3n5lkhi23522q",
-          "page": "https://inthelooplive.com/story/y3k66ywk/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Ukrainska Pravda",
-            "Kyiv Post",
-            "Ukrinform"
-          ],
-          "outletCount": 3,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2026-12-26T11:34:00.000Z",
-          "lastSeen": "2026-12-26T16:40:57.725Z"
         }
       ],
       "breaking": [],
@@ -343,19 +345,6 @@
           ],
           "place": "Poland",
           "firstSeen": "2026-12-26T20:23:16.000Z"
-        },
-        {
-          "headline": "Russian missile attack hits Kyiv after Christmas truce ends, says mayor",
-          "url": "https://bsky.app/profile/en.france24.com/post/3n5m2bcsh5m2v",
-          "page": "https://inthelooplive.com/story/fknk4zo2/",
-          "outlets": 4,
-          "names": [
-            "Politico",
-            "NPR",
-            "Japan Today"
-          ],
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-25T23:21:18.000Z"
         }
       ]
     },
@@ -494,11 +483,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 102,
-      "posts": 169,
-      "confirmed": 7,
+      "stories": 101,
+      "posts": 172,
+      "confirmed": 8,
       "disputed": 0,
-      "newStories": 32,
+      "newStories": 29,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -521,40 +510,41 @@
           "lastSeen": "2026-12-26T20:18:40.306Z"
         },
         {
-          "headline": "US Navy ship spotted off Cuba as fears of military strike mount.",
-          "url": "https://www.defensenews.com/news/2026/12/26/us-navy-ship-spotted-off-cuba-as-fears-of-military-strike-mount/",
+          "headline": "US Warship Spotted Off Cuba As Fears Of Military Strike Mount.",
+          "url": "https://gcaptain.com/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount/",
           "page": "https://inthelooplive.com/story/ajspe0b4/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "gCaptain",
             "Defense News",
             "Military Times",
             "Tehran Times",
             "TASS",
             "Jerusalem Post"
           ],
-          "outletCount": 5,
+          "outletCount": 6,
           "place": "Cuba",
           "firstSeen": "2026-12-26T01:34:32.728Z",
-          "lastSeen": "2026-12-26T18:58:15.000Z"
+          "lastSeen": "2026-12-26T21:44:30.000Z"
         },
         {
-          "headline": "Trinidad and Tobago pulls diplomats from Cuba as fears of a US military intervention heighten.",
-          "url": "https://mb.com.ph/article/10949870/world/trinidad-and-tobago-pulls-diplomats-from-cuba-as-fears-of-a-us-military-intervention-heighten",
-          "page": "https://inthelooplive.com/story/1vvad8sn/",
+          "headline": "Lawmakers warn Trump administration against military intervention in Cuba",
+          "url": "https://bsky.app/profile/politico.com/post/3n5majrqnew2g",
+          "page": "https://inthelooplive.com/story/8fx1h5gj/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Manila Bulletin",
-            "PBS",
-            "CBS News",
             "Politico",
-            "Rerum Novarum"
+            "Washington Post",
+            "Al Jazeera",
+            "USA Today",
+            "OSINT Live"
           ],
           "outletCount": 5,
           "place": "Cuba",
-          "firstSeen": "2026-12-25T23:17:09.000Z",
-          "lastSeen": "2026-12-26T01:31:00.000Z"
+          "firstSeen": "2026-12-26T16:39:26.000Z",
+          "lastSeen": "2026-12-26T23:15:51.740Z"
         },
         {
           "headline": "China says US must ‘stop threatening Cuba’.",
@@ -574,21 +564,21 @@
           "lastSeen": "2026-12-26T22:04:16.000Z"
         },
         {
-          "headline": "US Air Force tankers land in Florida as tensions rise over Cuba.",
-          "url": "https://www.aa.com.tr/en/americas/us-air-force-tankers-land-in-florida-as-tensions-rise-over-cuba/4172064",
-          "page": "https://inthelooplive.com/story/jlcnmtv0/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
+          "headline": "Trinidad and Tobago pulls diplomats from Cuba as fears of a US military intervention heighten.",
+          "url": "https://mb.com.ph/article/10949870/world/trinidad-and-tobago-pulls-diplomats-from-cuba-as-fears-of-a-us-military-intervention-heighten",
+          "page": "https://inthelooplive.com/story/1vvad8sn/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Anadolu Agency",
-            "OSINT Live",
-            "Clash Report",
-            "Geopolitics Prime"
+            "Manila Bulletin",
+            "PBS",
+            "Politico",
+            "Rerum Novarum"
           ],
           "outletCount": 4,
           "place": "Cuba",
-          "firstSeen": "2026-12-26T03:59:02.000Z",
-          "lastSeen": "2026-12-26T19:50:57.000Z"
+          "firstSeen": "2026-12-25T23:40:07.562Z",
+          "lastSeen": "2026-12-26T01:31:00.000Z"
         },
         {
           "headline": "🇨🇺 ⚡️ 🇺🇸 Cuba’s Ambassador to France on a possible U.S. invasion: I can confirm that we will defend ourselves militarily, that we have the weapons to defend ourselves..",
@@ -607,22 +597,6 @@
           "lastSeen": "2026-12-26T17:25:22.000Z"
         },
         {
-          "headline": "Lawmakers warn Trump administration against preemptive strike on Cuba",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n5m5xqbldt2n",
-          "page": "https://inthelooplive.com/story/ecztb875/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Washington Post",
-            "Al Jazeera",
-            "USA Today"
-          ],
-          "outletCount": 3,
-          "place": "Cuba",
-          "firstSeen": "2026-12-26T16:39:26.000Z",
-          "lastSeen": "2026-12-26T22:30:04.242Z"
-        },
-        {
           "headline": "White House warns Cuba’s communist regime ‘falling apart’ — as US Navy warship spotted off nation’s coast.",
           "url": "https://nypost.com/2026/12/26/us-news/cubas-communist-regime-falling-apart-white-house/",
           "page": "https://inthelooplive.com/?alert=hdiappkn&topic=cuba",
@@ -637,6 +611,22 @@
           "place": "Cuba",
           "firstSeen": "2026-12-26T15:25:28.000Z",
           "lastSeen": "2026-12-26T17:27:55.035Z"
+        },
+        {
+          "headline": "🔴 Iranian Foreign Minister Araghchi: 🔺 Iran’s nuclear policy has not changed..",
+          "url": "https://t.me/presstv/220558",
+          "page": "https://inthelooplive.com/story/q0eage4q/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Press TV",
+            "WarFront Witness",
+            "Rerum Novarum"
+          ],
+          "outletCount": 3,
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T14:55:14.000Z",
+          "lastSeen": "2026-12-26T20:57:38.000Z"
         }
       ],
       "breaking": [],
@@ -651,7 +641,7 @@
       "posts": 121,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 35,
+      "newStories": 32,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -783,13 +773,13 @@
       "posts": 33,
       "confirmed": 1,
       "disputed": 0,
-      "newStories": 9,
+      "newStories": 8,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
           "headline": "New Abacus poll: Concern about Trump is declining, while concern about artificial intelligence is growing.",
           "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n5m7ndlnai2v",
-          "page": "https://inthelooplive.com/?segment=ca&alert=v2acwka6&topic=ca-elections",
+          "page": "https://inthelooplive.com/story/rn2l8dd2/",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
@@ -845,20 +835,6 @@
           "lastSeen": "2026-12-26T21:51:00.000Z"
         },
         {
-          "headline": "",
-          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lsft72zp2h",
-          "page": "https://inthelooplive.com/?segment=ca&alert=d1kwfnpd&topic=pm-cabinet",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The Hill Times"
-          ],
-          "outletCount": 1,
-          "place": "PM and cabinet",
-          "firstSeen": "2026-12-26T19:03:10.982Z",
-          "lastSeen": "2026-12-26T19:03:10.982Z"
-        },
-        {
           "headline": "IHIT investigating after man dies in Surrey, B.C., on Christmas Day",
           "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/26/ihit-investigating-after-man-dies-in-surrey-b-c-on-christmas-day",
           "page": "https://inthelooplive.com/?segment=ca&alert=vhuihaf7&topic=bc",
@@ -899,6 +875,20 @@
           "place": "Ontario",
           "firstSeen": "2026-12-26T18:45:00.000Z",
           "lastSeen": "2026-12-26T18:45:00.000Z"
+        },
+        {
+          "headline": "",
+          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lsft72zp2h",
+          "page": "https://inthelooplive.com/?segment=ca&alert=d1kwfnpd&topic=pm-cabinet",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Hill Times"
+          ],
+          "outletCount": 1,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-26T19:03:10.982Z",
+          "lastSeen": "2026-12-26T19:03:10.982Z"
         }
       ],
       "breaking": [],
