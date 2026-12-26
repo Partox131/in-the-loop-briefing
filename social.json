@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T21:14:22.672Z",
+  "generatedAt": "2026-12-26T21:30:45.710Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 430,
-      "posts": 793,
+      "stories": 438,
+      "posts": 809,
       "confirmed": 41,
       "disputed": 0,
-      "newStories": 173,
+      "newStories": 177,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -54,6 +54,25 @@
           "lastSeen": "2026-12-26T20:43:50.000Z"
         },
         {
+          "headline": "IDF strikes Hezbollah chief of staff near Beirut, fate unclear | The Jerusalem Post",
+          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n5lx6pcwmu27",
+          "page": "https://inthelooplive.com/story/y3brxnir/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Jerusalem Post",
+            "Independent",
+            "Ynet News",
+            "Shafaq News",
+            "Quds News Network",
+            "Israel Defense Forces"
+          ],
+          "outletCount": 15,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T19:28:08.000Z",
+          "lastSeen": "2026-12-26T21:17:29.935Z"
+        },
+        {
           "headline": "Iran reports more tanker fires after mine strikes in Strait of Hormuz.",
           "url": "https://www.tehrantimes.com/news/533509/Iran-reports-more-tanker-fires-after-mine-strikes-in-Strait-of",
           "page": "https://inthelooplive.com/story/s0ubaazk/",
@@ -71,25 +90,6 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-25T22:26:26.000Z",
           "lastSeen": "2026-12-26T18:32:09.000Z"
-        },
-        {
-          "headline": "IDF strikes Hezbollah chief of staff near Beirut, fate unclear | The Jerusalem Post",
-          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n5lx6pcwmu27",
-          "page": "https://inthelooplive.com/story/y3brxnir/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Jerusalem Post",
-            "Ynet News",
-            "Shafaq News",
-            "Press TV",
-            "Quds News Network",
-            "Israel Defense Forces"
-          ],
-          "outletCount": 13,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-26T19:28:08.000Z",
-          "lastSeen": "2026-12-26T20:52:55.000Z"
         },
         {
           "headline": "In Pope Leo XIV’s Christmas address, he pointed out civilian deaths in Ukraine, insufficient aid in Gaza and war and hunger in Sudan, as well as homelessness, loneliness and “the …",
@@ -190,31 +190,31 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 226,
-      "posts": 383,
-      "confirmed": 26,
+      "stories": 225,
+      "posts": 387,
+      "confirmed": 28,
       "disputed": 1,
-      "newStories": 63,
+      "newStories": 60,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
-          "headline": "Finland investigates suspected Russian airspace violation on Christmas evening, minister says",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n5lfsljiwc26",
-          "page": "https://inthelooplive.com/?alert=1s5bq5jw&topic=baltic",
+          "headline": "Poland and Finland report new Russian military airspace violations",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n5m2mi6rof24",
+          "page": "https://inthelooplive.com/?alert=dpmz41e6&topic=poland",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Al Jazeera",
             "Kyiv Independent",
             "Euronews",
+            "BBC",
             "Militarnyi",
-            "France 24",
-            "Guardian",
-            "Japan Times"
+            "France 24"
           ],
-          "outletCount": 14,
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-25T21:15:56.000Z",
-          "lastSeen": "2026-12-26T15:17:41.764Z"
+          "outletCount": 16,
+          "place": "Poland",
+          "firstSeen": "2026-12-25T21:33:00.000Z",
+          "lastSeen": "2026-12-26T21:30:05.404Z"
         },
         {
           "headline": "Russia hits Kyiv with missiles after Christmas truce ends, killing 1",
@@ -329,21 +329,22 @@
           "lastSeen": "2026-12-26T09:40:46.000Z"
         },
         {
-          "headline": "Poland calls for stronger NATO eastern flank defense following incident in Finland.",
-          "url": "https://www.ukrinform.net/rubric-polytics/4199155-poland-calls-for-stronger-nato-eastern-flank-defense-following-incident-in-finland.html",
-          "page": "https://inthelooplive.com/?alert=ymdaxg6b&topic=poland",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
+          "headline": "Estonian leaders support Finland after suspected Russian missile shot down.",
+          "url": "https://news.err.ee/1610233942/estonian-leaders-support-finland-after-suspected-russian-missile-shot-down",
+          "page": "https://inthelooplive.com/?alert=e8jl26n0&topic=baltic",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Ukrinform",
             "ERR News",
+            "CNA",
             "OSINTdefender",
-            "OSINT Live"
+            "OSINT Live",
+            "Jerusalem Post"
           ],
-          "outletCount": 4,
-          "place": "Poland",
-          "firstSeen": "2026-12-26T02:56:13.000Z",
-          "lastSeen": "2026-12-26T15:03:00.000Z"
+          "outletCount": 5,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-25T21:36:00.000Z",
+          "lastSeen": "2026-12-26T08:21:00.000Z"
         }
       ],
       "breaking": [],
@@ -358,7 +359,7 @@
       "posts": 41,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 5,
+      "newStories": 4,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -484,11 +485,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 92,
-      "posts": 159,
+      "stories": 95,
+      "posts": 161,
       "confirmed": 5,
       "disputed": 0,
-      "newStories": 29,
+      "newStories": 32,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -518,8 +519,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Manila Bulletin",
-            "PBS",
             "Associated Press",
+            "PBS",
             "CBS News",
             "Politico",
             "Rerum Novarum"
@@ -528,24 +529,6 @@
           "place": "Cuba",
           "firstSeen": "2026-12-25T23:00:22.000Z",
           "lastSeen": "2026-12-26T01:31:00.000Z"
-        },
-        {
-          "headline": "🎙 Foreign Minister: Iran’s nuclear policy remains intact.",
-          "url": "https://t.me/Irna_en/43625",
-          "page": "https://inthelooplive.com/story/q0eage4q/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "IRNA",
-            "Press TV",
-            "WarFront Witness",
-            "Rerum Novarum",
-            "Geopolitics Watch"
-          ],
-          "outletCount": 5,
-          "place": "Cuba",
-          "firstSeen": "2026-12-26T14:55:14.000Z",
-          "lastSeen": "2026-12-26T20:57:38.000Z"
         },
         {
           "headline": "🇨🇺 ⚡️ 🇺🇸 Cuba’s Ambassador to France on a possible U.S. invasion: I can confirm that we will defend ourselves militarily, that we have the weapons to defend ourselves..",
@@ -626,6 +609,22 @@
           "place": "Cuba",
           "firstSeen": "2026-12-25T22:15:58.000Z",
           "lastSeen": "2026-12-26T11:05:25.000Z"
+        },
+        {
+          "headline": "US Air Force tankers land in Florida as tensions rise over Cuba.",
+          "url": "https://www.aa.com.tr/en/americas/us-air-force-tankers-land-in-florida-as-tensions-rise-over-cuba/4172064",
+          "page": "https://inthelooplive.com/story/jlcnmtv0/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Anadolu Agency",
+            "OSINT Live",
+            "Clash Report"
+          ],
+          "outletCount": 3,
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T04:52:48.000Z",
+          "lastSeen": "2026-12-26T19:50:57.000Z"
         }
       ],
       "breaking": [],
@@ -650,11 +649,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 94,
-      "posts": 107,
+      "stories": 97,
+      "posts": 111,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 28,
+      "newStories": 31,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -745,6 +744,20 @@
           "lastSeen": "2026-12-26T19:15:02.970Z"
         },
         {
+          "headline": "DOJ asks for new judge in legal dispute with D.C. over Trump’s projects.",
+          "url": "https://www.washingtonpost.com/politics/2026/12/26/doj-asks-new-judge-legal-dispute-with-dc-over-trumps-projects/",
+          "page": "https://inthelooplive.com/?segment=us&alert=4tnpsfh6&topic=lower-courts",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Washington Post"
+          ],
+          "outletCount": 1,
+          "place": "Rulings on the administration",
+          "firstSeen": "2026-12-26T21:00:01.000Z",
+          "lastSeen": "2026-12-26T21:30:04.494Z"
+        },
+        {
           "headline": "Ahead of 2028, Vance navigates the VP trap",
           "url": "https://bsky.app/profile/npr.org/post/3n5kvgn6j2f2l",
           "page": "https://inthelooplive.com/?segment=us&alert=o2zra1vc&topic=race-2028",
@@ -757,20 +770,6 @@
           "place": "The 2028 race",
           "firstSeen": "2026-12-26T10:00:00.000Z",
           "lastSeen": "2026-12-26T10:24:40.789Z"
-        },
-        {
-          "headline": "💬 Aref: Enemies humiliated by Iran’s flag at 2028 LA Olympics.",
-          "url": "https://t.me/Irna_en/43623",
-          "page": "https://inthelooplive.com/?segment=us&alert=jmx6lam3&topic=race-2028",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "IRNA"
-          ],
-          "outletCount": 1,
-          "place": "The 2028 race",
-          "firstSeen": "2026-12-26T17:33:15.000Z",
-          "lastSeen": "2026-12-26T17:36:34.000Z"
         }
       ],
       "breaking": [],
@@ -831,20 +830,6 @@
           "lastSeen": "2026-12-26T17:15:40.294Z"
         },
         {
-          "headline": "Saskatchewan Party, NDP neck and neck as half of residents say it’s time for a change - Abacus Data",
-          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n5ld5fpc4v2w",
-          "page": "https://inthelooplive.com/?segment=ca&alert=51t69kvz&topic=prairies",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Abacus Data"
-          ],
-          "outletCount": 1,
-          "place": "Manitoba and Saskatchewan",
-          "firstSeen": "2026-12-26T14:30:03.460Z",
-          "lastSeen": "2026-12-26T14:30:03.460Z"
-        },
-        {
           "headline": "IHIT investigating after man dies in Surrey, B.C., on Christmas Day",
           "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/26/ihit-investigating-after-man-dies-in-surrey-b-c-on-christmas-day",
           "page": "https://inthelooplive.com/?segment=ca&alert=vhuihaf7&topic=bc",
@@ -857,6 +842,20 @@
           "place": "British Columbia",
           "firstSeen": "2026-12-26T20:31:58.000Z",
           "lastSeen": "2026-12-26T20:31:58.000Z"
+        },
+        {
+          "headline": "Saskatchewan Party, NDP neck and neck as half of residents say it’s time for a change - Abacus Data",
+          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n5ld5fpc4v2w",
+          "page": "https://inthelooplive.com/?segment=ca&alert=51t69kvz&topic=prairies",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Abacus Data"
+          ],
+          "outletCount": 1,
+          "place": "Manitoba and Saskatchewan",
+          "firstSeen": "2026-12-26T14:30:03.460Z",
+          "lastSeen": "2026-12-26T14:30:03.460Z"
         },
         {
           "headline": "Rogers data breach may have exposed personal information of internet and TV customers in three provinces.",
