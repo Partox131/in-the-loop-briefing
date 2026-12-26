@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T22:35:54.218Z",
+  "generatedAt": "2026-12-26T22:52:09.730Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,10 +9,10 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 474,
-      "posts": 889,
-      "confirmed": 42,
+      "posts": 903,
+      "confirmed": 46,
       "disputed": 1,
-      "newStories": 197,
+      "newStories": 198,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -63,19 +63,19 @@
             "Tehran Times",
             "Al Jazeera",
             "Press TV",
+            "TASS",
             "The Cradle",
-            "IRNA",
             "Mehr News"
           ],
-          "outletCount": 15,
+          "outletCount": 14,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-25T22:37:46.000Z",
+          "firstSeen": "2026-12-26T01:59:00.000Z",
           "lastSeen": "2026-12-26T18:32:09.000Z"
         },
         {
           "headline": "Israel says it has ‘struck and eliminated’ Hezbollah’s chief of staff",
           "url": "https://bsky.app/profile/the-independent.com/post/3n5lzvxs4j22r",
-          "page": "https://inthelooplive.com/story/sxffrfnl/",
+          "page": "https://inthelooplive.com/story/jixz3r5p/",
           "status": "claimed",
           "statusWords": "one side's claim",
           "outlets": [
@@ -109,6 +109,25 @@
           "place": "Gaza",
           "firstSeen": "2026-12-25T23:53:11.374Z",
           "lastSeen": "2026-12-26T12:14:48.106Z"
+        },
+        {
+          "headline": "Israel targets senior Hezbollah commander in strike on Beirut suburb.",
+          "url": "https://www.washingtonpost.com/world/2026/12/26/israel-targets-senior-hezbollah-commander-strike-beirut-suburb/",
+          "page": "https://inthelooplive.com/story/d0zdz1q5/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "Press TV",
+            "Times of Israel",
+            "Ynet News",
+            "Israel Defense Forces",
+            "Abu Ali Express"
+          ],
+          "outletCount": 10,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T19:27:58.000Z",
+          "lastSeen": "2026-12-26T22:24:46.000Z"
         },
         {
           "headline": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
@@ -147,25 +166,6 @@
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T13:25:06.000Z",
           "lastSeen": "2026-12-26T18:43:21.000Z"
-        },
-        {
-          "headline": "Israeli settler militias assault a Palestinian bus driver near the illegal Israeli Modi'in settlement, in the occupied West Bank.",
-          "url": "https://t.me/QudsNen/249628",
-          "page": "https://inthelooplive.com/story/kp0dqalk/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Quds News Network",
-            "Arab News",
-            "The Cradle",
-            "Daily Sabah",
-            "Anadolu Agency",
-            "Press TV"
-          ],
-          "outletCount": 7,
-          "place": "West Bank",
-          "firstSeen": "2026-12-26T03:15:06.000Z",
-          "lastSeen": "2026-12-26T21:48:41.000Z"
         }
       ],
       "breaking": [],
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 227,
-      "posts": 382,
+      "stories": 232,
+      "posts": 383,
       "confirmed": 25,
       "disputed": 1,
-      "newStories": 60,
+      "newStories": 62,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -194,8 +194,8 @@
             "Politico",
             "NPR",
             "Japan Today",
-            "Meduza",
-            "Guardian"
+            "Guardian",
+            "Meduza"
           ],
           "outletCount": 22,
           "place": "Strikes on Ukrainian cities",
@@ -494,11 +494,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 98,
-      "posts": 164,
+      "stories": 100,
+      "posts": 166,
       "confirmed": 6,
       "disputed": 0,
-      "newStories": 29,
+      "newStories": 30,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -610,7 +610,7 @@
         {
           "headline": "Lawmakers warn Trump administration against preemptive strike on Cuba",
           "url": "https://bsky.app/profile/washingtonpost.com/post/3n5m5xqbldt2n",
-          "page": "https://inthelooplive.com/?alert=npiy82l6&topic=cuba",
+          "page": "https://inthelooplive.com/story/ecztb875/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -648,11 +648,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 101,
-      "posts": 118,
+      "stories": 100,
+      "posts": 117,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 33,
+      "newStories": 34,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -780,11 +780,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 30,
-      "posts": 31,
+      "stories": 31,
+      "posts": 32,
       "confirmed": 1,
       "disputed": 0,
-      "newStories": 9,
+      "newStories": 10,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -831,6 +831,20 @@
           "lastSeen": "2026-12-26T19:03:10.982Z"
         },
         {
+          "headline": "Canucks prospects: Novotny and Czechs use late surge to defeat Aaram-Olsen and Norway to start World Juniors.",
+          "url": "https://theprovince.com/sports/hockey/vancouver-canucks/canucks-prospects-novotny-world-juniors/",
+          "page": "https://inthelooplive.com/?segment=ca&alert=oxfdfeyl&topic=alberta",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Province"
+          ],
+          "outletCount": 1,
+          "place": "Alberta",
+          "firstSeen": "2026-12-26T21:51:00.000Z",
+          "lastSeen": "2026-12-26T21:51:00.000Z"
+        },
+        {
           "headline": "IHIT investigating after man dies in Surrey, B.C., on Christmas Day",
           "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/26/ihit-investigating-after-man-dies-in-surrey-b-c-on-christmas-day",
           "page": "https://inthelooplive.com/?segment=ca&alert=vhuihaf7&topic=bc",
@@ -843,20 +857,6 @@
           "place": "British Columbia",
           "firstSeen": "2026-12-26T20:31:58.000Z",
           "lastSeen": "2026-12-26T20:31:58.000Z"
-        },
-        {
-          "headline": "CSG Senator Colin Deacon questions how the government can reconcile the new lawful access regime with its legislative efforts to strengthen privacy and cybersecurity protections.",
-          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lmfkccfp2v",
-          "page": "https://inthelooplive.com/?segment=ca&alert=rvyypk07&topic=ca-senate",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The Hill Times"
-          ],
-          "outletCount": 1,
-          "place": "Senate",
-          "firstSeen": "2026-12-26T17:15:40.294Z",
-          "lastSeen": "2026-12-26T17:15:40.294Z"
         },
         {
           "headline": "Rogers data breach may have exposed personal information of internet and TV customers in three provinces.",
@@ -887,18 +887,18 @@
           "lastSeen": "2026-12-26T18:45:00.000Z"
         },
         {
-          "headline": "Thousands without power, ferries cancelled as wind whips B.C. coast",
-          "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/26/thousands-without-power-ferries-cancelled-as-wind-whips-b-c-coast",
-          "page": "https://inthelooplive.com/?segment=ca&alert=aptcnkbp&topic=bc",
+          "headline": "CSG Senator Colin Deacon questions how the government can reconcile the new lawful access regime with its legislative efforts to strengthen privacy and cybersecurity protections.",
+          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lmfkccfp2v",
+          "page": "https://inthelooplive.com/?segment=ca&alert=rvyypk07&topic=ca-senate",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "Winnipeg Free Press"
+            "The Hill Times"
           ],
           "outletCount": 1,
-          "place": "British Columbia",
-          "firstSeen": "2026-12-26T17:51:22.000Z",
-          "lastSeen": "2026-12-26T17:51:22.000Z"
+          "place": "Senate",
+          "firstSeen": "2026-12-26T17:15:40.294Z",
+          "lastSeen": "2026-12-26T17:15:40.294Z"
         }
       ],
       "breaking": [],
