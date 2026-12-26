@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T18:22:47.482Z",
+  "generatedAt": "2026-12-26T18:39:09.734Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 333,
-      "posts": 624,
-      "confirmed": 38,
+      "stories": 329,
+      "posts": 628,
+      "confirmed": 39,
       "disputed": 0,
-      "newStories": 155,
+      "newStories": 154,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -81,12 +81,12 @@
           "outlets": [
             "Al Jazeera",
             "Press TV",
+            "TASS",
             "The Cradle",
             "IRNA",
-            "Mehr News",
-            "Shafaq News"
+            "Mehr News"
           ],
-          "outletCount": 13,
+          "outletCount": 14,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-25T19:59:02.000Z",
           "lastSeen": "2026-12-26T16:55:29.000Z"
@@ -122,12 +122,31 @@
             "Daily Sabah",
             "Anadolu Agency",
             "Press TV",
-            "Middle East Eye"
+            "teleSUR English"
           ],
-          "outletCount": 7,
+          "outletCount": 8,
           "place": "West Bank",
-          "firstSeen": "2026-12-25T18:31:14.000Z",
+          "firstSeen": "2026-12-25T19:30:00.000Z",
           "lastSeen": "2026-12-26T15:32:08.000Z"
+        },
+        {
+          "headline": "Iraq raises alert to highest level amid rising tensions with Kataib Hezbollah | The Jerusalem Post",
+          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n5lc76htra2u",
+          "page": "https://inthelooplive.com/story/d6qftp8n/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Jerusalem Post",
+            "The Cradle",
+            "Shafaq News",
+            "Rerum Novarum",
+            "Liveuamap",
+            "Alsaa Live News"
+          ],
+          "outletCount": 8,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T13:38:24.000Z",
+          "lastSeen": "2026-12-26T14:50:50.000Z"
         },
         {
           "headline": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
@@ -147,25 +166,6 @@
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T13:25:06.000Z",
           "lastSeen": "2026-12-26T17:16:39.000Z"
-        },
-        {
-          "headline": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
-          "url": "https://bsky.app/profile/reuters.com/post/3n5lbzs4a5m2f",
-          "page": "https://inthelooplive.com/story/sfgkfx51/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Reuters",
-            "CNA",
-            "Al-Monitor",
-            "Anadolu Agency",
-            "The New Arab",
-            "Khaleej Times"
-          ],
-          "outletCount": 7,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-26T12:40:52.000Z",
-          "lastSeen": "2026-12-26T16:40:53.000Z"
         }
       ],
       "breaking": [],
@@ -174,7 +174,7 @@
           "headline": "Hezbollah supporters block Beirut airport road as protests resume",
           "url": "https://www.middleeasteye.net/live-blog/live-blog-update/hezbollah-supporters-block-beirut-airport-roads-protests-resume",
           "page": "https://inthelooplive.com/story/er279ey7/",
-          "outlets": 11,
+          "outlets": 10,
           "names": [
             "Middle East Eye",
             "Gulf News",
@@ -216,11 +216,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 221,
-      "posts": 364,
-      "confirmed": 25,
+      "stories": 220,
+      "posts": 366,
+      "confirmed": 26,
       "disputed": 1,
-      "newStories": 68,
+      "newStories": 69,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -262,42 +262,42 @@
           "lastSeen": "2026-12-26T18:14:20.725Z"
         },
         {
-          "headline": "Finland says downed object was probably a Russian cruise missile",
-          "url": "https://bsky.app/profile/financialtimes.com/post/3n5jcitlppn2t",
-          "page": "https://inthelooplive.com/story/p0m3ltmf/",
+          "headline": "Poland calls for stronger NATO eastern flank defense following incident in Finland.",
+          "url": "https://www.ukrinform.net/rubric-polytics/4199155-poland-calls-for-stronger-nato-eastern-flank-defense-following-incident-in-finland.html",
+          "page": "https://inthelooplive.com/?alert=ymdaxg6b&topic=poland",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Ukrinform",
             "Financial Times",
             "ERR News",
             "CNA",
             "Times of Israel",
-            "Japan Today",
-            "OSINTdefender"
+            "Japan Today"
           ],
-          "outletCount": 9,
-          "place": "Nordics",
+          "outletCount": 10,
+          "place": "Poland",
           "firstSeen": "2026-12-25T19:13:12.913Z",
-          "lastSeen": "2026-12-26T08:21:00.000Z"
+          "lastSeen": "2026-12-26T15:03:00.000Z"
         },
         {
-          "headline": "Zelenskyy warns of Russia strikes before New Year as thousands without heating in Kyiv.",
-          "url": "https://www.channelnewsasia.com/world/zelenksyy-warn-russia-strike-new-year-6737736",
-          "page": "https://inthelooplive.com/story/qavtxswf/",
+          "headline": "Zelenskyy: Russia is trying to undermine US diplomatic efforts with its strikes.",
+          "url": "https://www.pravda.com.ua/eng/news/2026/12/26/8069551/",
+          "page": "https://inthelooplive.com/story/vs378jnq/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "CNA",
             "Ukrainska Pravda",
+            "CNA",
             "Kyiv Post",
             "Interfax-Ukraine",
             "Daily Sabah",
-            "Ukrinform"
+            "OSINT Live"
           ],
-          "outletCount": 7,
-          "place": "Strikes on Ukrainian cities",
+          "outletCount": 6,
+          "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-26T13:08:00.000Z",
-          "lastSeen": "2026-12-26T17:40:57.000Z"
+          "lastSeen": "2026-12-26T18:21:00.000Z"
         },
         {
           "headline": "Kyiv mayor says city was struck by Russia minutes after Christmas ceasefire ended.",
@@ -374,48 +374,20 @@
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "Poland says jets intercepted Russian reconnaissance aircraft over Baltic Sea",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n5llvucktc2n",
-          "page": "https://inthelooplive.com/story/fx71044q/",
-          "outlets": 3,
-          "names": [
-            "Kyiv Independent",
-            "Ukrainska Pravda"
-          ],
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-26T13:40:35.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "east-asia",
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 35,
+      "stories": 36,
       "posts": 40,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 13,
+      "newStories": 14,
       "busiestPlace": "Beijing and US–China",
       "top": [
-        {
-          "headline": "US Chip Export Bill China: 331-0 Vote Sparks Chaos Warning.",
-          "url": "https://www.telesurenglish.net/us-chip-export-bill-china/",
-          "page": "https://inthelooplive.com/?alert=ym69t97j&topic=us-china",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "teleSUR English",
-            "Nikkei"
-          ],
-          "outletCount": 2,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-26T02:01:47.848Z",
-          "lastSeen": "2026-12-26T14:09:36.000Z"
-        },
         {
           "headline": "China conducts 2nd 'special maritime traffic law enforcement operation' in waters east of Taiwan.",
           "url": "https://www.aa.com.tr/en/asia-pacific/china-conducts-2nd-special-maritime-traffic-law-enforcement-operation-in-waters-east-of-taiwan/4171791",
@@ -459,6 +431,20 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-26T14:19:48.000Z",
           "lastSeen": "2026-12-26T14:19:48.000Z"
+        },
+        {
+          "headline": "US Chip Export Bill China: 331-0 Vote Sparks Chaos Warning.",
+          "url": "https://www.telesurenglish.net/us-chip-export-bill-china/",
+          "page": "https://inthelooplive.com/?alert=ym69t97j&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "teleSUR English"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-26T14:09:36.000Z",
+          "lastSeen": "2026-12-26T14:09:36.000Z"
         },
         {
           "headline": "In the final two years of Xi-Trump, what can they do for each other?.",
@@ -525,11 +511,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 79,
-      "posts": 138,
+      "stories": 80,
+      "posts": 140,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 28,
+      "newStories": 26,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -546,7 +532,7 @@
             "Tehran Times",
             "Washington Examiner"
           ],
-          "outletCount": 15,
+          "outletCount": 14,
           "place": "Cuba",
           "firstSeen": "2026-12-26T00:38:09.000Z",
           "lastSeen": "2026-12-26T17:36:44.000Z"
@@ -666,32 +652,18 @@
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "US warship spotted off Cuba as fears of military strike mount",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n5k4lmkvjw2n",
-          "page": "https://inthelooplive.com/story/ah9y7fo9/",
-          "outlets": 3,
-          "names": [
-            "Reuters",
-            "Independent",
-            "Washington Examiner"
-          ],
-          "place": "Cuba",
-          "firstSeen": "2026-12-26T00:38:09.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "us-politics",
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 95,
-      "posts": 107,
-      "confirmed": 2,
+      "stories": 97,
+      "posts": 108,
+      "confirmed": 1,
       "disputed": 0,
-      "newStories": 28,
+      "newStories": 26,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -723,21 +695,6 @@
           "place": "Midterm results",
           "firstSeen": "2026-12-26T01:13:59.000Z",
           "lastSeen": "2026-12-26T06:38:46.000Z"
-        },
-        {
-          "headline": "President Trump focuses on crime, midterm losses in Christmas message",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n5jdhfuecx2m",
-          "page": "https://inthelooplive.com/story/rul1572f/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "USA Today",
-            "NBC News"
-          ],
-          "outletCount": 2,
-          "place": "Midterm results",
-          "firstSeen": "2026-12-25T18:31:56.000Z",
-          "lastSeen": "2026-12-25T19:30:19.000Z"
         },
         {
           "headline": "Trump administration accused of ‘cover-up’ over remaining Epstein files",
@@ -808,6 +765,20 @@
           "place": "White House",
           "firstSeen": "2026-12-26T09:00:46.000Z",
           "lastSeen": "2026-12-26T09:03:43.000Z"
+        },
+        {
+          "headline": "Trump says ‘MERRY CHRISTMAS’ while railing against criminals, immigration.",
+          "url": "https://www.aljazeera.com/economy/2026/12/25/trump-says-merry-christmas-while-railing-against-criminals-immigration?traffic_source=rss",
+          "page": "https://inthelooplive.com/?segment=us&alert=ey65qbu4&topic=immigration",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Al Jazeera"
+          ],
+          "outletCount": 1,
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-25T19:12:43.000Z",
+          "lastSeen": "2026-12-25T20:00:04.211Z"
         }
       ],
       "breaking": [],
@@ -818,11 +789,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 25,
-      "posts": 26,
+      "stories": 24,
+      "posts": 25,
       "confirmed": 0,
       "disputed": 0,
-      "newStories": 15,
+      "newStories": 14,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
