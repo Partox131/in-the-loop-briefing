@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T22:52:09.730Z",
+  "generatedAt": "2026-12-26T23:08:07.145Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 474,
-      "posts": 903,
-      "confirmed": 46,
+      "stories": 477,
+      "posts": 916,
+      "confirmed": 47,
       "disputed": 1,
-      "newStories": 198,
+      "newStories": 197,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -44,14 +44,33 @@
             "CNN",
             "Arab News",
             "Al-Monitor",
-            "Reuters",
             "CNA",
-            "The New Arab"
+            "The New Arab",
+            "Shafaq News"
           ],
           "outletCount": 17,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T11:32:42.000Z",
           "lastSeen": "2026-12-26T20:43:50.000Z"
+        },
+        {
+          "headline": "IDF strikes Hezbollah chief of staff near Beirut, fate unclear | The Jerusalem Post",
+          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n5lx6pcwmu27",
+          "page": "https://inthelooplive.com/story/jixz3r5p/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Jerusalem Post",
+            "Independent",
+            "South China Morning Post",
+            "Ynet News",
+            "CBS News",
+            "Al Jazeera"
+          ],
+          "outletCount": 16,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T19:44:32.000Z",
+          "lastSeen": "2026-12-26T22:40:34.000Z"
         },
         {
           "headline": "Iran reports more tanker fires after mine strikes in Strait of Hormuz.",
@@ -73,37 +92,18 @@
           "lastSeen": "2026-12-26T18:32:09.000Z"
         },
         {
-          "headline": "Israel says it has ‘struck and eliminated’ Hezbollah’s chief of staff",
-          "url": "https://bsky.app/profile/the-independent.com/post/3n5lzvxs4j22r",
-          "page": "https://inthelooplive.com/story/jixz3r5p/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Independent",
-            "Al Jazeera",
-            "Ynet News",
-            "Shafaq News",
-            "Abu Ali Express",
-            "Resistance Trench"
-          ],
-          "outletCount": 12,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-26T19:43:46.000Z",
-          "lastSeen": "2026-12-26T21:37:24.000Z"
-        },
-        {
-          "headline": "In Pope Leo XIV’s Christmas address, he pointed out civilian deaths in Ukraine, insufficient aid in Gaza and war and hunger in Sudan, as well as homelessness, loneliness and “the …",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n5jxkmx4nf2r",
+          "headline": "Pope Leo XIV prayed for victims in Gaza, Sudan, Ukraine and conflicts around the world in his traditional Christmas blessing on Friday, calling for an end to the \"darkness of huma…",
+          "url": "https://bsky.app/profile/euronews.com/post/3n5js6eogmc2g",
           "page": "https://inthelooplive.com/story/34aeu9xw/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Washington Post",
             "Euronews",
             "Ukrainska Pravda",
             "Daily Sabah",
             "Palestine News Network",
-            "South China Morning Post"
+            "South China Morning Post",
+            "Korea Times"
           ],
           "outletCount": 12,
           "place": "Gaza",
@@ -111,23 +111,23 @@
           "lastSeen": "2026-12-26T12:14:48.106Z"
         },
         {
-          "headline": "Israel targets senior Hezbollah commander in strike on Beirut suburb.",
-          "url": "https://www.washingtonpost.com/world/2026/12/26/israel-targets-senior-hezbollah-commander-strike-beirut-suburb/",
-          "page": "https://inthelooplive.com/story/d0zdz1q5/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "headline": "Thousands of right-wing protesters joined an antigovernment rally in Tel Aviv on Saturday called by Benjamin Netanyahu, the former Israeli prime minister, with huge crowds blockin…",
+          "url": "https://bsky.app/profile/nytimes.com/post/3n5m7k6qwqc2h",
+          "page": "https://inthelooplive.com/?alert=timuelv4&topic=israel-politics",
+          "status": "disputed",
+          "statusWords": "disputed",
           "outlets": [
-            "Washington Post",
-            "Press TV",
-            "Times of Israel",
+            "New York Times",
             "Ynet News",
-            "Israel Defense Forces",
-            "Abu Ali Express"
+            "Al-Monitor",
+            "Press TV",
+            "CNA",
+            "Arab News"
           ],
-          "outletCount": 10,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-26T19:27:58.000Z",
-          "lastSeen": "2026-12-26T22:24:46.000Z"
+          "outletCount": 9,
+          "place": "Israeli politics",
+          "firstSeen": "2026-12-26T01:33:35.000Z",
+          "lastSeen": "2026-12-26T22:58:17.228Z"
         },
         {
           "headline": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
@@ -149,16 +149,16 @@
           "lastSeen": "2026-12-26T20:38:17.000Z"
         },
         {
-          "headline": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
-          "url": "https://bsky.app/profile/theguardian.com/post/3n5lk4r42352l",
+          "headline": "Seven killed in strike on school in Yemen's Taiz, medical sources say",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5l7jb5kej24",
           "page": "https://inthelooplive.com/story/kddk6nb4/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Guardian",
             "Reuters",
             "Anadolu Agency",
             "The New Arab",
+            "Guardian",
             "Middle East Eye",
             "South China Morning Post"
           ],
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 232,
-      "posts": 383,
+      "stories": 231,
+      "posts": 381,
       "confirmed": 25,
       "disputed": 1,
-      "newStories": 62,
+      "newStories": 60,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -194,32 +194,13 @@
             "Politico",
             "NPR",
             "Japan Today",
-            "Guardian",
-            "Meduza"
+            "Meduza",
+            "Washington Post"
           ],
           "outletCount": 22,
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-25T23:21:18.000Z",
           "lastSeen": "2026-12-26T21:23:50.000Z"
-        },
-        {
-          "headline": "Finland investigates suspected Russian airspace violation on Christmas evening, minister says",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n5lfsljiwc26",
-          "page": "https://inthelooplive.com/?alert=1s5bq5jw&topic=baltic",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Independent",
-            "Euronews",
-            "France 24",
-            "Guardian",
-            "Japan Times",
-            "RFE/RL"
-          ],
-          "outletCount": 8,
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-25T23:07:13.000Z",
-          "lastSeen": "2026-12-26T15:17:41.764Z"
         },
         {
           "headline": "Zelenskyy warns of Russia strikes before New Year as thousands without heating in Kyiv.",
@@ -258,6 +239,25 @@
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-26T13:40:35.000Z",
           "lastSeen": "2026-12-26T20:09:56.000Z"
+        },
+        {
+          "headline": "Finland investigates suspected Russian airspace violation on Christmas evening, minister says",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n5lfsljiwc26",
+          "page": "https://inthelooplive.com/?alert=1s5bq5jw&topic=baltic",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Euronews",
+            "France 24",
+            "Guardian",
+            "Japan Times",
+            "OSINT Live"
+          ],
+          "outletCount": 6,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-26T00:31:00.000Z",
+          "lastSeen": "2026-12-26T15:17:41.764Z"
         },
         {
           "headline": "Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village",
@@ -494,11 +494,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 100,
-      "posts": 166,
-      "confirmed": 6,
+      "stories": 102,
+      "posts": 169,
+      "confirmed": 7,
       "disputed": 0,
-      "newStories": 30,
+      "newStories": 32,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -521,25 +521,6 @@
           "lastSeen": "2026-12-26T20:18:40.306Z"
         },
         {
-          "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of a US military intervention",
-          "url": "https://bsky.app/profile/apnews.com/post/3n5jp6z7ujv26",
-          "page": "https://inthelooplive.com/story/1vvad8sn/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Associated Press",
-            "Manila Bulletin",
-            "PBS",
-            "CBS News",
-            "Politico",
-            "Rerum Novarum"
-          ],
-          "outletCount": 6,
-          "place": "Cuba",
-          "firstSeen": "2026-12-25T23:00:22.000Z",
-          "lastSeen": "2026-12-26T01:31:00.000Z"
-        },
-        {
           "headline": "US Navy ship spotted off Cuba as fears of military strike mount.",
           "url": "https://www.defensenews.com/news/2026/12/26/us-navy-ship-spotted-off-cuba-as-fears-of-military-strike-mount/",
           "page": "https://inthelooplive.com/story/ajspe0b4/",
@@ -556,6 +537,24 @@
           "place": "Cuba",
           "firstSeen": "2026-12-26T01:34:32.728Z",
           "lastSeen": "2026-12-26T18:58:15.000Z"
+        },
+        {
+          "headline": "Trinidad and Tobago pulls diplomats from Cuba as fears of a US military intervention heighten.",
+          "url": "https://mb.com.ph/article/10949870/world/trinidad-and-tobago-pulls-diplomats-from-cuba-as-fears-of-a-us-military-intervention-heighten",
+          "page": "https://inthelooplive.com/story/1vvad8sn/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Manila Bulletin",
+            "PBS",
+            "CBS News",
+            "Politico",
+            "Rerum Novarum"
+          ],
+          "outletCount": 5,
+          "place": "Cuba",
+          "firstSeen": "2026-12-25T23:17:09.000Z",
+          "lastSeen": "2026-12-26T01:31:00.000Z"
         },
         {
           "headline": "China says US must ‘stop threatening Cuba’.",
@@ -648,11 +647,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 100,
-      "posts": 117,
+      "stories": 103,
+      "posts": 121,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 34,
+      "newStories": 35,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -716,18 +715,18 @@
           "lastSeen": "2026-12-26T06:38:46.000Z"
         },
         {
-          "headline": "DOJ asks for new judge in legal dispute with D.C. over Trump’s projects",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n5m2mhbzpg2g",
-          "page": "https://inthelooplive.com/?segment=us&alert=89pm7dtp&topic=doj-fbi",
+          "headline": "A mass shooting survivor is set to assume statewide office in Nevada",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n5m7nhjdl72k",
+          "page": "https://inthelooplive.com/?segment=us&alert=208x9csr&topic=states",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
             "Washington Post"
           ],
           "outletCount": 1,
-          "place": "Justice Department and FBI",
-          "firstSeen": "2026-12-26T21:00:01.000Z",
-          "lastSeen": "2026-12-26T21:30:04.494Z"
+          "place": "States",
+          "firstSeen": "2026-12-26T11:00:00.000Z",
+          "lastSeen": "2026-12-26T23:00:06.995Z"
         },
         {
           "headline": "Mexico announces seizure of 1.2 tonnes of cocaine off Pacific coast",
@@ -744,6 +743,20 @@
           "lastSeen": "2026-12-26T21:00:03.193Z"
         },
         {
+          "headline": "DOJ asks for new judge in legal dispute with D.C. over Trump’s projects",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n5m2mhbzpg2g",
+          "page": "https://inthelooplive.com/?segment=us&alert=89pm7dtp&topic=doj-fbi",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Washington Post"
+          ],
+          "outletCount": 1,
+          "place": "Justice Department and FBI",
+          "firstSeen": "2026-12-26T21:00:01.000Z",
+          "lastSeen": "2026-12-26T21:30:04.494Z"
+        },
+        {
           "headline": "The unrelenting horror of being trans in ICE detention",
           "url": "https://bsky.app/profile/motherjones.com/post/3n5lywxl56z2q",
           "page": "https://inthelooplive.com/?segment=us&alert=fp6e0qya&topic=immigration",
@@ -756,20 +769,6 @@
           "place": "Immigration enforcement",
           "firstSeen": "2026-12-26T00:00:29.709Z",
           "lastSeen": "2026-12-26T21:00:08.764Z"
-        },
-        {
-          "headline": "40 percent of Americans would prefer a presidential candidate who doesn't use AI: Poll.",
-          "url": "https://thehill.com/homenews/campaign/6302781-americans-prefer-non-ai-presidential-candidates/",
-          "page": "https://inthelooplive.com/?segment=us&alert=cygloh9i&topic=race-2028",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The Hill"
-          ],
-          "outletCount": 1,
-          "place": "The 2028 race",
-          "firstSeen": "2026-12-26T21:24:14.000Z",
-          "lastSeen": "2026-12-26T21:24:14.000Z"
         }
       ],
       "breaking": [],
@@ -780,13 +779,28 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 31,
-      "posts": 32,
+      "stories": 30,
+      "posts": 33,
       "confirmed": 1,
       "disputed": 0,
-      "newStories": 10,
+      "newStories": 9,
       "busiestPlace": "PM and cabinet",
       "top": [
+        {
+          "headline": "New Abacus poll: Concern about Trump is declining, while concern about artificial intelligence is growing.",
+          "url": "https://bsky.app/profile/davidcoletto.bsky.social/post/3n5m7ndlnai2v",
+          "page": "https://inthelooplive.com/?segment=ca&alert=v2acwka6&topic=ca-elections",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Abacus Data",
+            "Global News"
+          ],
+          "outletCount": 2,
+          "place": "Elections and polls",
+          "firstSeen": "2026-12-26T11:00:05.000Z",
+          "lastSeen": "2026-12-26T23:00:02.887Z"
+        },
         {
           "headline": "A wave of local moratoriums is testing Ontario’s AI data centre push",
           "url": "https://www.winnipegfreepress.com/arts-and-life/life/greenpage/2026/12/26/a-wave-of-local-moratoriums-is-testing-ontarios-ai-data-centre-push",
@@ -817,20 +831,6 @@
           "lastSeen": "2026-12-26T15:05:01.262Z"
         },
         {
-          "headline": "",
-          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lsft72zp2h",
-          "page": "https://inthelooplive.com/?segment=ca&alert=d1kwfnpd&topic=pm-cabinet",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The Hill Times"
-          ],
-          "outletCount": 1,
-          "place": "PM and cabinet",
-          "firstSeen": "2026-12-26T19:03:10.982Z",
-          "lastSeen": "2026-12-26T19:03:10.982Z"
-        },
-        {
           "headline": "Canucks prospects: Novotny and Czechs use late surge to defeat Aaram-Olsen and Norway to start World Juniors.",
           "url": "https://theprovince.com/sports/hockey/vancouver-canucks/canucks-prospects-novotny-world-juniors/",
           "page": "https://inthelooplive.com/?segment=ca&alert=oxfdfeyl&topic=alberta",
@@ -843,6 +843,20 @@
           "place": "Alberta",
           "firstSeen": "2026-12-26T21:51:00.000Z",
           "lastSeen": "2026-12-26T21:51:00.000Z"
+        },
+        {
+          "headline": "",
+          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lsft72zp2h",
+          "page": "https://inthelooplive.com/?segment=ca&alert=d1kwfnpd&topic=pm-cabinet",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Hill Times"
+          ],
+          "outletCount": 1,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-26T19:03:10.982Z",
+          "lastSeen": "2026-12-26T19:03:10.982Z"
         },
         {
           "headline": "IHIT investigating after man dies in Surrey, B.C., on Christmas Day",
@@ -885,20 +899,6 @@
           "place": "Ontario",
           "firstSeen": "2026-12-26T18:45:00.000Z",
           "lastSeen": "2026-12-26T18:45:00.000Z"
-        },
-        {
-          "headline": "CSG Senator Colin Deacon questions how the government can reconcile the new lawful access regime with its legislative efforts to strengthen privacy and cybersecurity protections.",
-          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lmfkccfp2v",
-          "page": "https://inthelooplive.com/?segment=ca&alert=rvyypk07&topic=ca-senate",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The Hill Times"
-          ],
-          "outletCount": 1,
-          "place": "Senate",
-          "firstSeen": "2026-12-26T17:15:40.294Z",
-          "lastSeen": "2026-12-26T17:15:40.294Z"
         }
       ],
       "breaking": [],
