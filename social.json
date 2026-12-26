@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T19:27:46.923Z",
+  "generatedAt": "2026-12-26T19:43:44.238Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,31 +9,12 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 344,
-      "posts": 660,
-      "confirmed": 39,
+      "posts": 661,
+      "confirmed": 38,
       "disputed": 0,
-      "newStories": 144,
+      "newStories": 136,
       "busiestPlace": "Lebanon",
       "top": [
-        {
-          "headline": "Iraq’s Resistance vows reckoning for al-Zaidi, retaliates against US base in Kuwait.",
-          "url": "https://www.tehrantimes.com/news/533500/Iraq-s-Resistance-vows-reckoning-for-al-Zaidi-retaliates-against",
-          "page": "https://inthelooplive.com/story/zrizo2py/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Tehran Times",
-            "The New Arab",
-            "The Cradle",
-            "Gulf News",
-            "Arab News",
-            "Khaleej Times"
-          ],
-          "outletCount": 21,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-25T19:39:13.000Z",
-          "lastSeen": "2026-12-26T16:32:33.000Z"
-        },
         {
           "headline": "Two women were killed in Riyadh and 24 other people wounded from fallen debris after Saudi Arabia intercepted a Houthi missile, Saudi authorities said on Saturday.",
           "url": "https://bsky.app/profile/cnn.com/post/3n5lsj52l372d",
@@ -70,12 +51,31 @@
           "outletCount": 16,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-25T19:59:02.000Z",
-          "lastSeen": "2026-12-26T18:32:09.000Z"
+          "lastSeen": "2026-12-26T18:26:33.000Z"
+        },
+        {
+          "headline": "Iraq’s Resistance vows reckoning for al-Zaidi, retaliates against US base in Kuwait.",
+          "url": "https://www.tehrantimes.com/news/533500/Iraq-s-Resistance-vows-reckoning-for-al-Zaidi-retaliates-against",
+          "page": "https://inthelooplive.com/story/zrizo2py/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Tehran Times",
+            "The New Arab",
+            "The Cradle",
+            "Gulf News",
+            "Arab News",
+            "Khaleej Times"
+          ],
+          "outletCount": 16,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-25T19:44:26.000Z",
+          "lastSeen": "2026-12-26T16:32:33.000Z"
         },
         {
           "headline": "Lebanon’s Middle East Airlines cancels Doha flight amid Hezbollah supporters’ protests.",
           "url": "https://www.aa.com.tr/en/middle-east/lebanon-s-middle-east-airlines-cancels-doha-flight-amid-hezbollah-supporters-protests/4172025",
-          "page": "https://inthelooplive.com/?alert=mv9a1b6z&topic=lebanon",
+          "page": "https://inthelooplive.com/story/er279ey7/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -90,6 +90,25 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-25T22:19:53.000Z",
           "lastSeen": "2026-12-26T18:44:03.000Z"
+        },
+        {
+          "headline": "IDF targets Hamas terrorist freed in Shalit deal who directed West Bank attacks | The Jerusalem Post",
+          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n5lszoqryr27",
+          "page": "https://inthelooplive.com/story/2vwfp6fv/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Jerusalem Post",
+            "Quds News Network",
+            "Times of Israel",
+            "Ynet News",
+            "The Cradle",
+            "Daily Sabah"
+          ],
+          "outletCount": 12,
+          "place": "Gaza",
+          "firstSeen": "2026-12-25T19:50:28.000Z",
+          "lastSeen": "2026-12-26T19:14:17.441Z"
         },
         {
           "headline": "In Pope Leo XIV’s Christmas address, he pointed out civilian deaths in Ukraine, insufficient aid in Gaza and war and hunger in Sudan, as well as homelessness, loneliness and “the …",
@@ -147,25 +166,6 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-26T13:38:24.000Z",
           "lastSeen": "2026-12-26T14:50:50.000Z"
-        },
-        {
-          "headline": "Israeli occupation forces detain Palestinians in the town of Kafr Dan, west of Jenin, occupied West Bank.",
-          "url": "https://t.me/QudsNen/249612",
-          "page": "https://inthelooplive.com/story/0fhzbzf5/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Quds News Network",
-            "The Cradle",
-            "Daily Sabah",
-            "Anadolu Agency",
-            "Press TV",
-            "Middle East Eye"
-          ],
-          "outletCount": 7,
-          "place": "West Bank",
-          "firstSeen": "2026-12-25T19:30:00.000Z",
-          "lastSeen": "2026-12-26T18:30:06.000Z"
         }
       ],
       "breaking": [],
@@ -182,6 +182,19 @@
           ],
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T10:32:42.000Z"
+        },
+        {
+          "headline": "Israeli forces kill four in Gaza: civil defense",
+          "url": "https://bsky.app/profile/en.france24.com/post/3n5luccp3bq27",
+          "page": "https://inthelooplive.com/story/cwb4n90l/",
+          "outlets": 5,
+          "names": [
+            "The New Arab",
+            "Al-Monitor",
+            "Gulf News"
+          ],
+          "place": "Gaza",
+          "firstSeen": "2026-12-26T13:19:31.000Z"
         }
       ]
     },
@@ -191,10 +204,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 220,
-      "posts": 367,
+      "posts": 368,
       "confirmed": 26,
       "disputed": 1,
-      "newStories": 66,
+      "newStories": 62,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -234,25 +247,6 @@
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-25T23:21:18.000Z",
           "lastSeen": "2026-12-26T18:14:20.725Z"
-        },
-        {
-          "headline": "Poland calls for stronger NATO eastern flank defense following incident in Finland.",
-          "url": "https://www.ukrinform.net/rubric-polytics/4199155-poland-calls-for-stronger-nato-eastern-flank-defense-following-incident-in-finland.html",
-          "page": "https://inthelooplive.com/?alert=ymdaxg6b&topic=poland",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Ukrinform",
-            "ERR News",
-            "CNA",
-            "Times of Israel",
-            "Japan Today",
-            "OSINTdefender"
-          ],
-          "outletCount": 9,
-          "place": "Poland",
-          "firstSeen": "2026-12-25T19:29:30.000Z",
-          "lastSeen": "2026-12-26T15:03:00.000Z"
         },
         {
           "headline": "Zelenskyy warns of Russia strikes before New Year as thousands without heating in Kyiv.",
@@ -345,6 +339,24 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-26T04:40:00.000Z",
           "lastSeen": "2026-12-26T09:40:46.000Z"
+        },
+        {
+          "headline": "Finland says object it shot down was 'highly likely' Russian cruise missile, reports new airspace violation.",
+          "url": "https://www.channelnewsasia.com/world/finland-russian-cruise-missile-airspace-violation-6736951",
+          "page": "https://inthelooplive.com/?alert=safay5uw&topic=nordics",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNA",
+            "Times of Israel",
+            "Japan Today",
+            "OSINT Live",
+            "Jerusalem Post"
+          ],
+          "outletCount": 5,
+          "place": "Nordics",
+          "firstSeen": "2026-12-25T20:36:09.000Z",
+          "lastSeen": "2026-12-26T01:25:26.000Z"
         }
       ],
       "breaking": [],
@@ -355,13 +367,28 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 36,
+      "stories": 35,
       "posts": 40,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 12,
+      "newStories": 11,
       "busiestPlace": "Beijing and US–China",
       "top": [
+        {
+          "headline": "US Chip Export Bill China: 331-0 Vote Sparks Chaos Warning.",
+          "url": "https://www.telesurenglish.net/us-chip-export-bill-china/",
+          "page": "https://inthelooplive.com/?alert=ym69t97j&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "teleSUR English",
+            "Nikkei"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-26T02:01:47.848Z",
+          "lastSeen": "2026-12-26T14:09:36.000Z"
+        },
         {
           "headline": "China conducts 2nd 'special maritime traffic law enforcement operation' in waters east of Taiwan.",
           "url": "https://www.aa.com.tr/en/asia-pacific/china-conducts-2nd-special-maritime-traffic-law-enforcement-operation-in-waters-east-of-taiwan/4171791",
@@ -405,20 +432,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-26T14:19:48.000Z",
           "lastSeen": "2026-12-26T14:19:48.000Z"
-        },
-        {
-          "headline": "US Chip Export Bill China: 331-0 Vote Sparks Chaos Warning.",
-          "url": "https://www.telesurenglish.net/us-chip-export-bill-china/",
-          "page": "https://inthelooplive.com/?alert=ym69t97j&topic=us-china",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "teleSUR English"
-          ],
-          "outletCount": 1,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-26T14:09:36.000Z",
-          "lastSeen": "2026-12-26T14:09:36.000Z"
         },
         {
           "headline": "In the final two years of Xi-Trump, what can they do for each other?.",
@@ -485,11 +498,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 83,
-      "posts": 146,
+      "stories": 84,
+      "posts": 148,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 27,
+      "newStories": 28,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -500,16 +513,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Reuters",
-            "France 24",
             "Al Jazeera",
+            "France 24",
+            "South China Morning Post",
             "Defense News",
-            "Military Times",
-            "Independent"
+            "Military Times"
           ],
-          "outletCount": 17,
+          "outletCount": 18,
           "place": "Cuba",
           "firstSeen": "2026-12-26T00:38:09.000Z",
-          "lastSeen": "2026-12-26T18:58:15.000Z"
+          "lastSeen": "2026-12-26T19:13:34.000Z"
         },
         {
           "headline": "Trinidad and Tobago pulls diplomats from Cuba as fears of a US military intervention heighten.",
@@ -631,11 +644,11 @@
           "headline": "US warship spotted off Cuba as fears of military strike mount",
           "url": "https://bsky.app/profile/reuters.com/post/3n5jwyydrba2g",
           "page": "https://inthelooplive.com/story/ah9y7fo9/",
-          "outlets": 5,
+          "outlets": 6,
           "names": [
             "Reuters",
-            "Defense News",
-            "Military Times"
+            "South China Morning Post",
+            "Defense News"
           ],
           "place": "Cuba",
           "firstSeen": "2026-12-26T00:38:09.000Z"
@@ -651,7 +664,7 @@
       "posts": 103,
       "confirmed": 1,
       "disputed": 0,
-      "newStories": 23,
+      "newStories": 24,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -813,20 +826,6 @@
           "lastSeen": "2026-12-26T19:03:10.982Z"
         },
         {
-          "headline": "CSG Senator Colin Deacon questions how the government can reconcile the new lawful access regime with its legislative efforts to strengthen privacy and cybersecurity protections.",
-          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lmfkccfp2v",
-          "page": "https://inthelooplive.com/?segment=ca&alert=rvyypk07&topic=ca-senate",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The Hill Times"
-          ],
-          "outletCount": 1,
-          "place": "Senate",
-          "firstSeen": "2026-12-26T17:15:40.294Z",
-          "lastSeen": "2026-12-26T17:15:40.294Z"
-        },
-        {
           "headline": "",
           "url": "https://bsky.app/profile/hilltimes.com/post/3n5lbpasfei26",
           "page": "https://inthelooplive.com/?segment=ca&alert=2egtbiw5&topic=pm-cabinet",
@@ -839,6 +838,20 @@
           "place": "PM and cabinet",
           "firstSeen": "2026-12-26T14:04:14.036Z",
           "lastSeen": "2026-12-26T14:04:14.036Z"
+        },
+        {
+          "headline": "CSG Senator Colin Deacon questions how the government can reconcile the new lawful access regime with its legislative efforts to strengthen privacy and cybersecurity protections.",
+          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lmfkccfp2v",
+          "page": "https://inthelooplive.com/?segment=ca&alert=rvyypk07&topic=ca-senate",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Hill Times"
+          ],
+          "outletCount": 1,
+          "place": "Senate",
+          "firstSeen": "2026-12-26T17:15:40.294Z",
+          "lastSeen": "2026-12-26T17:15:40.294Z"
         },
         {
           "headline": "Thousands without power, ferries cancelled as wind whips B.C. coast",
