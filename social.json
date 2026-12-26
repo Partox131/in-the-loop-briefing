@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T20:49:13.211Z",
+  "generatedAt": "2026-12-26T20:57:44.424Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,22 +8,22 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 424,
-      "posts": 770,
-      "confirmed": 39,
+      "stories": 431,
+      "posts": 785,
+      "confirmed": 41,
       "disputed": 0,
-      "newStories": 180,
+      "newStories": 181,
       "busiestPlace": "Lebanon",
       "top": [
         {
-          "headline": "Hezbollah supporters keep up Beirut airport roads blockade in fresh anti-govt protests.",
-          "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-keep-beirut-airport-roads-blockade-fresh-anti-govt-protests",
+          "headline": "Hezbollah supporters keep up Beirut airport roads blockade in fresh protests.",
+          "url": "https://t.me/France24_en/19921",
           "page": "https://inthelooplive.com/story/er279ey7/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Al-Monitor",
             "France 24",
+            "Al-Monitor",
             "Middle East Eye",
             "The National",
             "Gulf News",
@@ -32,7 +32,7 @@
           "outletCount": 18,
           "place": "Lebanon",
           "firstSeen": "2026-12-26T07:22:36.000Z",
-          "lastSeen": "2026-12-26T20:30:23.000Z"
+          "lastSeen": "2026-12-26T20:38:01.000Z"
         },
         {
           "headline": "Two women were killed in Riyadh and 24 other people wounded from fallen debris after Saudi Arabia intercepted a Houthi missile, Saudi authorities said on Saturday.",
@@ -43,15 +43,15 @@
           "outlets": [
             "CNN",
             "Reuters",
+            "Arab News",
             "Al-Monitor",
             "CNA",
-            "The New Arab",
-            "Shafaq News"
+            "The New Arab"
           ],
           "outletCount": 17,
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T11:32:42.000Z",
-          "lastSeen": "2026-12-26T20:30:23.000Z"
+          "lastSeen": "2026-12-26T20:43:50.000Z"
         },
         {
           "headline": "Iran reports more tanker fires after mine strikes in Strait of Hormuz.",
@@ -63,14 +63,33 @@
             "Tehran Times",
             "Al Jazeera",
             "Press TV",
-            "TASS",
             "The Cradle",
+            "IRNA",
             "Mehr News"
           ],
           "outletCount": 15,
           "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-25T20:50:12.000Z",
+          "firstSeen": "2026-12-25T22:26:26.000Z",
           "lastSeen": "2026-12-26T18:32:09.000Z"
+        },
+        {
+          "headline": "IDF strikes Hezbollah chief of staff near Beirut, fate unclear | The Jerusalem Post",
+          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n5lx6pcwmu27",
+          "page": "https://inthelooplive.com/story/y3brxnir/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Jerusalem Post",
+            "Shafaq News",
+            "Press TV",
+            "Quds News Network",
+            "Ynet News",
+            "Israel Defense Forces"
+          ],
+          "outletCount": 13,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T19:28:08.000Z",
+          "lastSeen": "2026-12-26T20:48:26.000Z"
         },
         {
           "headline": "In Pope Leo XIV’s Christmas address, he pointed out civilian deaths in Ukraine, insufficient aid in Gaza and war and hunger in Sudan, as well as homelessness, loneliness and “the …",
@@ -92,23 +111,23 @@
           "lastSeen": "2026-12-26T12:14:48.106Z"
         },
         {
-          "headline": "IDF strikes Hezbollah chief of staff near Beirut, fate unclear | The Jerusalem Post",
-          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n5lx6pcwmu27",
-          "page": "https://inthelooplive.com/story/y3brxnir/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "headline": "Israeli military says it struck senior Hezbollah member",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5luhtsk572o",
+          "page": "https://inthelooplive.com/story/d0zdz1q5/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
           "outlets": [
-            "Jerusalem Post",
-            "Shafaq News",
-            "Ynet News",
-            "Resistance Trench",
-            "Abu Ali Express",
-            "Geopolitics Watch"
+            "Reuters",
+            "CNA",
+            "Arab News",
+            "Middle East Eye",
+            "Times of Israel",
+            "Ynet News"
           ],
-          "outletCount": 8,
+          "outletCount": 9,
           "place": "Lebanon",
-          "firstSeen": "2026-12-26T17:52:55.000Z",
-          "lastSeen": "2026-12-26T20:28:41.093Z"
+          "firstSeen": "2026-12-26T19:27:58.000Z",
+          "lastSeen": "2026-12-26T20:43:34.000Z"
         },
         {
           "headline": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
@@ -130,51 +149,46 @@
           "lastSeen": "2026-12-26T18:43:21.000Z"
         },
         {
-          "headline": "High-level Iraqi delegation visits Tehran for talks on regional security and bilateral ties.",
-          "url": "https://www.tehrantimes.com/news/533505/High-level-Iraqi-delegation-visits-Tehran-for-talks-on-regional",
-          "page": "https://inthelooplive.com/story/t19lkpxm/",
+          "headline": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5lbzs4a5m2f",
+          "page": "https://inthelooplive.com/story/sfgkfx51/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Tehran Times",
-            "IRNA",
-            "RFE/RL",
-            "Anadolu Agency",
-            "The Cradle",
-            "Press TV"
-          ],
-          "outletCount": 7,
-          "place": "Iraq",
-          "firstSeen": "2026-12-26T08:15:01.000Z",
-          "lastSeen": "2026-12-26T18:31:38.000Z"
-        },
-        {
-          "headline": "Israeli military says it struck senior Hezbollah member",
-          "url": "https://bsky.app/profile/reuters.com/post/3n5luhtsk572o",
-          "page": "https://inthelooplive.com/story/d0zdz1q5/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
             "Reuters",
-            "Arab News",
-            "Middle East Eye",
-            "Times of Israel",
-            "Ynet News",
-            "Liveuamap"
+            "Japan Today",
+            "CNA",
+            "Al-Monitor",
+            "Anadolu Agency",
+            "Khaleej Times"
           ],
           "outletCount": 7,
           "place": "Lebanon",
-          "firstSeen": "2026-12-26T19:27:58.000Z",
-          "lastSeen": "2026-12-26T19:57:59.000Z"
+          "firstSeen": "2026-12-26T12:40:52.000Z",
+          "lastSeen": "2026-12-26T20:38:17.000Z"
         }
       ],
-      "breaking": [],
+      "breaking": [
+        {
+          "headline": "IDF targets Hezbollah chief of staff in rare strike near Beirut",
+          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n5lx6pcwmu27",
+          "page": "https://inthelooplive.com/story/y3brxnir/",
+          "outlets": 3,
+          "names": [
+            "Jerusalem Post",
+            "Shafaq News",
+            "Ynet News"
+          ],
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T19:28:08.000Z"
+        }
+      ],
       "hot": [
         {
           "headline": "Saudi-led coalition intercepts Houthi cruise missile targeting Riyadh region",
           "url": "https://bsky.app/profile/cnn.com/post/3n5lsj52l372d",
           "page": "https://inthelooplive.com/story/gbbv928r/",
-          "outlets": 8,
+          "outlets": 7,
           "names": [
             "Al-Monitor",
             "The New Arab",
@@ -190,11 +204,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 225,
-      "posts": 384,
+      "stories": 229,
+      "posts": 387,
       "confirmed": 25,
       "disputed": 1,
-      "newStories": 63,
+      "newStories": 68,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -211,9 +225,9 @@
             "Guardian",
             "Japan Times"
           ],
-          "outletCount": 17,
+          "outletCount": 16,
           "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-25T20:54:08.000Z",
+          "firstSeen": "2026-12-25T21:00:31.000Z",
           "lastSeen": "2026-12-26T15:17:41.764Z"
         },
         {
@@ -225,15 +239,15 @@
           "outlets": [
             "Politico",
             "NPR",
+            "Japan Today",
             "POLITICO Europe",
             "The New Arab",
-            "Manila Bulletin",
-            "Arab News"
+            "Manila Bulletin"
           ],
-          "outletCount": 11,
+          "outletCount": 12,
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-25T23:21:18.000Z",
-          "lastSeen": "2026-12-26T18:14:20.725Z"
+          "lastSeen": "2026-12-26T20:43:06.000Z"
         },
         {
           "headline": "Kyiv mayor says city was struck by Russia minutes after Christmas ceasefire ended.",
@@ -355,7 +369,7 @@
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
       "stories": 36,
-      "posts": 40,
+      "posts": 41,
       "confirmed": 2,
       "disputed": 0,
       "newStories": 6,
@@ -485,10 +499,10 @@
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
       "stories": 92,
-      "posts": 156,
+      "posts": 159,
       "confirmed": 4,
       "disputed": 0,
-      "newStories": 34,
+      "newStories": 33,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -499,8 +513,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Reuters",
-            "Independent",
             "France 24",
+            "Independent",
             "Al Jazeera",
             "South China Morning Post",
             "Defense News"
@@ -546,6 +560,22 @@
           "lastSeen": "2026-12-26T17:25:22.000Z"
         },
         {
+          "headline": "China says US must ‘stop threatening Cuba’.",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/china-says-us-must-stop-threatening?traffic_source=rss",
+          "page": "https://inthelooplive.com/story/pgk9deg7/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Al Jazeera",
+            "OSINT Live",
+            "DD Geopolitics"
+          ],
+          "outletCount": 3,
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T02:25:57.000Z",
+          "lastSeen": "2026-12-26T20:34:05.000Z"
+        },
+        {
           "headline": "White House warns Cuba’s communist regime ‘falling apart’ — as US Navy warship spotted off nation’s coast.",
           "url": "https://nypost.com/2026/12/26/us-news/cubas-communist-regime-falling-apart-white-house/",
           "page": "https://inthelooplive.com/?alert=hdiappkn&topic=cuba",
@@ -562,20 +592,20 @@
           "lastSeen": "2026-12-26T17:27:55.035Z"
         },
         {
-          "headline": "China says US must ‘stop threatening Cuba’.",
-          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/china-says-us-must-stop-threatening?traffic_source=rss",
-          "page": "https://inthelooplive.com/story/pgk9deg7/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
+          "headline": "U.S. military repositions key aircraft near Cuba.",
+          "url": "https://japantoday.com/category/world/us-military-repositions-key-aircraft-near-cuba-afp-analysis",
+          "page": "https://inthelooplive.com/story/xpg9yeew/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Al Jazeera",
-            "OSINT Live",
-            "DD Geopolitics"
+            "Japan Today",
+            "Arab News",
+            "Gulf News"
           ],
           "outletCount": 3,
           "place": "Cuba",
-          "firstSeen": "2026-12-26T02:25:57.000Z",
-          "lastSeen": "2026-12-26T20:02:42.000Z"
+          "firstSeen": "2026-12-26T19:28:54.000Z",
+          "lastSeen": "2026-12-26T20:38:06.000Z"
         },
         {
           "headline": "Cuba's UN ambassador casts doubt on US military operation as Pentagon weighs options.",
@@ -608,21 +638,6 @@
           "place": "Cuba",
           "firstSeen": "2026-12-26T04:52:48.000Z",
           "lastSeen": "2026-12-26T19:50:57.000Z"
-        },
-        {
-          "headline": "⚡️ 🇫🇷 🇻🇪 — French Presidential Candidate Jean-Luc Mélenchon: Every time we talk about Venezuela, few people understand that Venezuela is a Caribbean state..",
-          "url": "https://t.me/Alsaa_plus_EN/36407",
-          "page": "https://inthelooplive.com/story/jim83k6x/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Alsaa Live News",
-            "Clash Report"
-          ],
-          "outletCount": 2,
-          "place": "Venezuela",
-          "firstSeen": "2026-12-26T12:00:38.000Z",
-          "lastSeen": "2026-12-26T12:37:21.000Z"
         }
       ],
       "breaking": [],
@@ -651,7 +666,7 @@
       "posts": 103,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 27,
+      "newStories": 28,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -782,7 +797,7 @@
       "posts": 28,
       "confirmed": 0,
       "disputed": 0,
-      "newStories": 13,
+      "newStories": 14,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
@@ -828,6 +843,20 @@
           "lastSeen": "2026-12-26T17:15:40.294Z"
         },
         {
+          "headline": "IHIT investigating after man dies in Surrey, B.C., on Christmas Day",
+          "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/26/ihit-investigating-after-man-dies-in-surrey-b-c-on-christmas-day",
+          "page": "https://inthelooplive.com/?segment=ca&alert=vhuihaf7&topic=bc",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 1,
+          "place": "British Columbia",
+          "firstSeen": "2026-12-26T20:31:58.000Z",
+          "lastSeen": "2026-12-26T20:31:58.000Z"
+        },
+        {
           "headline": "Rogers data breach may have exposed personal information of internet and TV customers in three provinces.",
           "url": "https://www.westernstandard.news/news/rogers-data-breach-may-have-exposed-personal-information-of-internet-and-tv-customers-in-three-provinces/79819",
           "page": "https://inthelooplive.com/?segment=ca&alert=nzlycgpu&topic=provinces",
@@ -868,20 +897,6 @@
           "place": "British Columbia",
           "firstSeen": "2026-12-26T17:51:22.000Z",
           "lastSeen": "2026-12-26T17:51:22.000Z"
-        },
-        {
-          "headline": "",
-          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lbpasfei26",
-          "page": "https://inthelooplive.com/?segment=ca&alert=2egtbiw5&topic=pm-cabinet",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "The Hill Times"
-          ],
-          "outletCount": 1,
-          "place": "PM and cabinet",
-          "firstSeen": "2026-12-26T14:04:14.036Z",
-          "lastSeen": "2026-12-26T14:04:14.036Z"
         },
         {
           "headline": "Canada child benefit costs projected to hit $33 billion by 2030.",
