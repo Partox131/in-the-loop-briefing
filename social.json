@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T21:46:22.496Z",
+  "generatedAt": "2026-12-26T21:47:20.847Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 443,
-      "posts": 820,
-      "confirmed": 41,
+      "stories": 454,
+      "posts": 835,
+      "confirmed": 42,
       "disputed": 0,
-      "newStories": 182,
+      "newStories": 186,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -190,7 +190,7 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 230,
+      "stories": 231,
       "posts": 387,
       "confirmed": 28,
       "disputed": 1,
@@ -244,14 +244,14 @@
           "outlets": [
             "Guardian",
             "The Hill",
-            "Ynet News",
             "The Moscow Times",
             "Independent",
-            "Washington Examiner"
+            "Washington Examiner",
+            "Al Jazeera"
           ],
           "outletCount": 10,
           "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-25T22:02:55.000Z",
+          "firstSeen": "2026-12-26T01:06:09.114Z",
           "lastSeen": "2026-12-26T13:58:34.000Z"
         },
         {
@@ -744,20 +744,6 @@
           "lastSeen": "2026-12-26T21:00:08.764Z"
         },
         {
-          "headline": "G.O.P. Arrives at an Economic Crossroads as Vance Makes a Populist Push",
-          "url": "https://bsky.app/profile/nytimes.com/post/3n5lt2z6ss52l",
-          "page": "https://inthelooplive.com/?segment=us&alert=e7yh0neu&topic=white-house",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "New York Times"
-          ],
-          "outletCount": 1,
-          "place": "White House",
-          "firstSeen": "2026-12-26T10:01:28.000Z",
-          "lastSeen": "2026-12-26T19:15:02.970Z"
-        },
-        {
           "headline": "Ahead of 2028, Vance navigates the VP trap",
           "url": "https://bsky.app/profile/npr.org/post/3n5kvgn6j2f2l",
           "page": "https://inthelooplive.com/?segment=us&alert=o2zra1vc&topic=race-2028",
@@ -770,6 +756,20 @@
           "place": "The 2028 race",
           "firstSeen": "2026-12-26T10:00:00.000Z",
           "lastSeen": "2026-12-26T10:24:40.789Z"
+        },
+        {
+          "headline": "💬 Aref: Enemies humiliated by Iran’s flag at 2028 LA Olympics.",
+          "url": "https://t.me/Irna_en/43623",
+          "page": "https://inthelooplive.com/?segment=us&alert=jmx6lam3&topic=race-2028",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "IRNA"
+          ],
+          "outletCount": 1,
+          "place": "The 2028 race",
+          "firstSeen": "2026-12-26T17:33:15.000Z",
+          "lastSeen": "2026-12-26T17:36:34.000Z"
         }
       ],
       "breaking": [],
