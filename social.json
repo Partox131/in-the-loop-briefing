@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T23:24:32.260Z",
+  "generatedAt": "2026-12-26T23:29:37.725Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,31 +8,31 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 479,
-      "posts": 924,
-      "confirmed": 48,
+      "stories": 485,
+      "posts": 930,
+      "confirmed": 47,
       "disputed": 1,
-      "newStories": 195,
+      "newStories": 199,
       "busiestPlace": "Lebanon",
       "top": [
         {
-          "headline": "Hezbollah supporters keep up Beirut airport roads blockade in fresh protests.",
-          "url": "https://t.me/France24_en/19921",
+          "headline": "Hezbollah supporters block Beirut airport road as protests resume after Christmas pause.",
+          "url": "https://t.me/presstv/220604",
           "page": "https://inthelooplive.com/story/er279ey7/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Press TV",
             "France 24",
             "Al-Monitor",
             "Middle East Eye",
             "The National",
-            "Gulf News",
-            "The New Arab"
+            "Gulf News"
           ],
           "outletCount": 18,
           "place": "Lebanon",
           "firstSeen": "2026-12-26T07:22:36.000Z",
-          "lastSeen": "2026-12-26T20:38:01.000Z"
+          "lastSeen": "2026-12-26T23:21:11.000Z"
         },
         {
           "headline": "Two women were killed in Riyadh and 24 other people wounded from fallen debris after Saudi Arabia intercepted a Houthi missile, Saudi authorities said on Saturday.",
@@ -111,25 +111,6 @@
           "lastSeen": "2026-12-26T12:14:48.106Z"
         },
         {
-          "headline": "Thousands of right-wing protesters joined an antigovernment rally in Tel Aviv on Saturday called by Benjamin Netanyahu, the former Israeli prime minister, with huge crowds blockin…",
-          "url": "https://bsky.app/profile/nytimes.com/post/3n5m7k6qwqc2h",
-          "page": "https://inthelooplive.com/story/wae8j8ex/",
-          "status": "disputed",
-          "statusWords": "disputed",
-          "outlets": [
-            "New York Times",
-            "Ynet News",
-            "Al-Monitor",
-            "Press TV",
-            "CNA",
-            "Arab News"
-          ],
-          "outletCount": 9,
-          "place": "Israeli politics",
-          "firstSeen": "2026-12-26T01:33:35.000Z",
-          "lastSeen": "2026-12-26T22:58:36.000Z"
-        },
-        {
           "headline": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
           "url": "https://bsky.app/profile/reuters.com/post/3n5lbzs4a5m2f",
           "page": "https://inthelooplive.com/story/sfgkfx51/",
@@ -147,6 +128,25 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-26T12:40:52.000Z",
           "lastSeen": "2026-12-26T20:38:17.000Z"
+        },
+        {
+          "headline": "Iraq’s Resistance vows reckoning for al-Zaidi, retaliates against US base in Kuwait.",
+          "url": "https://www.tehrantimes.com/news/533500/Iraq-s-Resistance-vows-reckoning-for-al-Zaidi-retaliates-against",
+          "page": "https://inthelooplive.com/story/zrizo2py/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Tehran Times",
+            "The New Arab",
+            "Gulf News",
+            "Khaleej Times",
+            "CGTN",
+            "Times of Israel"
+          ],
+          "outletCount": 8,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-25T23:46:51.000Z",
+          "lastSeen": "2026-12-26T16:32:33.000Z"
         },
         {
           "headline": "Seven killed in strike on school in Yemen's Taiz, medical sources say",
@@ -177,7 +177,7 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 230,
-      "posts": 382,
+      "posts": 383,
       "confirmed": 25,
       "disputed": 1,
       "newStories": 57,
@@ -357,7 +357,7 @@
       "posts": 42,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 1,
+      "newStories": 0,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -487,7 +487,7 @@
       "posts": 172,
       "confirmed": 8,
       "disputed": 0,
-      "newStories": 29,
+      "newStories": 28,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -637,11 +637,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 103,
-      "posts": 121,
+      "stories": 104,
+      "posts": 123,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 32,
+      "newStories": 30,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -705,6 +705,21 @@
           "lastSeen": "2026-12-26T06:38:46.000Z"
         },
         {
+          "headline": "How Trump Found a U.N. Partner for His Deportation Campaign.",
+          "url": "https://www.nytimes.com/2026/12/24/world/africa/un-deportations.html",
+          "page": "https://inthelooplive.com/?segment=us&alert=erfb3ywl&topic=immigration",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "New York Times",
+            "OSINT Live"
+          ],
+          "outletCount": 2,
+          "place": "Immigration enforcement",
+          "firstSeen": "2026-12-26T15:36:06.000Z",
+          "lastSeen": "2026-12-26T20:02:47.000Z"
+        },
+        {
           "headline": "A mass shooting survivor is set to assume statewide office in Nevada",
           "url": "https://bsky.app/profile/washingtonpost.com/post/3n5m7nhjdl72k",
           "page": "https://inthelooplive.com/?segment=us&alert=208x9csr&topic=states",
@@ -745,20 +760,6 @@
           "place": "Justice Department and FBI",
           "firstSeen": "2026-12-26T21:00:01.000Z",
           "lastSeen": "2026-12-26T21:30:04.494Z"
-        },
-        {
-          "headline": "The unrelenting horror of being trans in ICE detention",
-          "url": "https://bsky.app/profile/motherjones.com/post/3n5lywxl56z2q",
-          "page": "https://inthelooplive.com/?segment=us&alert=fp6e0qya&topic=immigration",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Mother Jones"
-          ],
-          "outletCount": 1,
-          "place": "Immigration enforcement",
-          "firstSeen": "2026-12-26T00:00:29.709Z",
-          "lastSeen": "2026-12-26T21:00:08.764Z"
         }
       ],
       "breaking": [],
@@ -877,18 +878,18 @@
           "lastSeen": "2026-12-26T18:45:00.000Z"
         },
         {
-          "headline": "",
-          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lsft72zp2h",
-          "page": "https://inthelooplive.com/?segment=ca&alert=d1kwfnpd&topic=pm-cabinet",
+          "headline": "Thousands without power, ferries cancelled as wind whips B.C. coast",
+          "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/26/thousands-without-power-ferries-cancelled-as-wind-whips-b-c-coast",
+          "page": "https://inthelooplive.com/?segment=ca&alert=aptcnkbp&topic=bc",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "The Hill Times"
+            "Winnipeg Free Press"
           ],
           "outletCount": 1,
-          "place": "PM and cabinet",
-          "firstSeen": "2026-12-26T19:03:10.982Z",
-          "lastSeen": "2026-12-26T19:03:10.982Z"
+          "place": "British Columbia",
+          "firstSeen": "2026-12-26T17:51:22.000Z",
+          "lastSeen": "2026-12-26T17:51:22.000Z"
         }
       ],
       "breaking": [],
