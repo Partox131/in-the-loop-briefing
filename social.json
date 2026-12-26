@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T18:39:09.734Z",
+  "generatedAt": "2026-12-26T18:55:04.489Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,50 +8,69 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 329,
-      "posts": 628,
-      "confirmed": 39,
+      "stories": 338,
+      "posts": 644,
+      "confirmed": 40,
       "disputed": 0,
-      "newStories": 154,
+      "newStories": 156,
       "busiestPlace": "Lebanon",
       "top": [
         {
           "headline": "Iraq’s Resistance vows reckoning for al-Zaidi, retaliates against US base in Kuwait.",
           "url": "https://www.tehrantimes.com/news/533500/Iraq-s-Resistance-vows-reckoning-for-al-Zaidi-retaliates-against",
-          "page": "https://inthelooplive.com/story/ls4u2w3g/",
+          "page": "https://inthelooplive.com/story/zrizo2py/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Tehran Times",
             "The New Arab",
             "The Cradle",
-            "Khaleej Times",
-            "CGTN",
-            "Times of Israel"
+            "Gulf News",
+            "Arab News",
+            "Khaleej Times"
           ],
-          "outletCount": 20,
+          "outletCount": 21,
           "place": "Lebanon",
           "firstSeen": "2026-12-25T19:39:13.000Z",
           "lastSeen": "2026-12-26T16:32:33.000Z"
         },
         {
-          "headline": "Hezbollah supporters block Beirut airport roads as protests resume",
-          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/hezbollah-supporters-block-beirut-airport-roads-protests-resume",
-          "page": "https://inthelooplive.com/story/er279ey7/",
+          "headline": "Iran reports more tanker fires after mine strikes in Strait of Hormuz.",
+          "url": "https://www.tehrantimes.com/news/533509/Iran-reports-more-tanker-fires-after-mine-strikes-in-Strait-of",
+          "page": "https://inthelooplive.com/story/s0ubaazk/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Tehran Times",
+            "Al Jazeera",
+            "Press TV",
+            "The Cradle",
+            "IRNA",
+            "Mehr News"
+          ],
+          "outletCount": 15,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-25T19:59:02.000Z",
+          "lastSeen": "2026-12-26T18:32:09.000Z"
+        },
+        {
+          "headline": "Lebanon’s Middle East Airlines cancels Doha flight amid Hezbollah supporters’ protests.",
+          "url": "https://www.aa.com.tr/en/middle-east/lebanon-s-middle-east-airlines-cancels-doha-flight-amid-hezbollah-supporters-protests/4172025",
+          "page": "https://inthelooplive.com/?alert=mv9a1b6z&topic=lebanon",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Anadolu Agency",
             "Middle East Eye",
-            "The National",
             "Gulf News",
             "The New Arab",
             "Al Jazeera",
             "Times of Israel"
           ],
-          "outletCount": 17,
+          "outletCount": 15,
           "place": "Lebanon",
           "firstSeen": "2026-12-25T22:19:53.000Z",
-          "lastSeen": "2026-12-26T17:08:47.000Z"
+          "lastSeen": "2026-12-26T18:37:01.000Z"
         },
         {
           "headline": "Two women killed by shrapnel from intercepted Houthi missile in Riyadh region, Saudi authorities say",
@@ -61,35 +80,16 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Reuters",
+            "CNA",
             "Al-Monitor",
             "The New Arab",
             "Shafaq News",
-            "The National",
-            "Tehran Times"
-          ],
-          "outletCount": 15,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-26T10:32:42.000Z",
-          "lastSeen": "2026-12-26T17:46:30.000Z"
-        },
-        {
-          "headline": "Iran says oil tanker ablaze after sea mine collision in Hormuz.",
-          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss",
-          "page": "https://inthelooplive.com/story/s0ubaazk/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Press TV",
-            "TASS",
-            "The Cradle",
-            "IRNA",
-            "Mehr News"
+            "The National"
           ],
           "outletCount": 14,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-25T19:59:02.000Z",
-          "lastSeen": "2026-12-26T16:55:29.000Z"
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-26T14:28:58.000Z",
+          "lastSeen": "2026-12-26T18:17:35.000Z"
         },
         {
           "headline": "In Pope Leo XIV’s Christmas address, he pointed out civilian deaths in Ukraine, insufficient aid in Gaza and war and hunger in Sudan, as well as homelessness, loneliness and “the …",
@@ -111,25 +111,6 @@
           "lastSeen": "2026-12-26T09:51:00.000Z"
         },
         {
-          "headline": "Multiple Palestinians were reportedly wounded in an Israeli settler attack on Abu Falah village in the occupied West Bank.",
-          "url": "https://t.me/QudsNen/249600",
-          "page": "https://inthelooplive.com/story/ewuw40de/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Quds News Network",
-            "The Cradle",
-            "Daily Sabah",
-            "Anadolu Agency",
-            "Press TV",
-            "teleSUR English"
-          ],
-          "outletCount": 8,
-          "place": "West Bank",
-          "firstSeen": "2026-12-25T19:30:00.000Z",
-          "lastSeen": "2026-12-26T15:32:08.000Z"
-        },
-        {
           "headline": "Iraq raises alert to highest level amid rising tensions with Kataib Hezbollah | The Jerusalem Post",
           "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n5lc76htra2u",
           "page": "https://inthelooplive.com/story/d6qftp8n/",
@@ -147,6 +128,25 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-26T13:38:24.000Z",
           "lastSeen": "2026-12-26T14:50:50.000Z"
+        },
+        {
+          "headline": "Israeli occupation forces detain Palestinians in the town of Kafr Dan, west of Jenin, occupied West Bank.",
+          "url": "https://t.me/QudsNen/249612",
+          "page": "https://inthelooplive.com/story/0fhzbzf5/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Quds News Network",
+            "The Cradle",
+            "Daily Sabah",
+            "Anadolu Agency",
+            "Press TV",
+            "Middle East Eye"
+          ],
+          "outletCount": 7,
+          "place": "West Bank",
+          "firstSeen": "2026-12-25T19:30:00.000Z",
+          "lastSeen": "2026-12-26T18:30:06.000Z"
         },
         {
           "headline": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
@@ -172,7 +172,7 @@
       "hot": [
         {
           "headline": "Hezbollah supporters block Beirut airport road as protests resume",
-          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/hezbollah-supporters-block-beirut-airport-roads-protests-resume",
+          "url": "https://www.aa.com.tr/en/middle-east/lebanon-s-middle-east-airlines-cancels-doha-flight-amid-hezbollah-supporters-protests/4172025",
           "page": "https://inthelooplive.com/story/er279ey7/",
           "outlets": 10,
           "names": [
@@ -184,30 +184,30 @@
           "firstSeen": "2026-12-25T22:19:53.000Z"
         },
         {
-          "headline": "Saudi-led coalition intercepts Houthi cruise missile targeting Riyadh region",
+          "headline": "Two women killed, 24 injured by debris from intercepted Houthi missile in Riyadh",
           "url": "https://bsky.app/profile/reuters.com/post/3n5lf44wse42s",
           "page": "https://inthelooplive.com/story/gbbv928r/",
-          "outlets": 7,
+          "outlets": 8,
           "names": [
             "Al-Monitor",
             "The New Arab",
             "Shafaq News"
           ],
           "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-26T10:32:42.000Z"
+          "firstSeen": "2026-12-26T14:28:58.000Z"
         },
         {
-          "headline": "Seven killed in strike on school in Yemen's Taiz, medical sources say",
-          "url": "https://bsky.app/profile/theguardian.com/post/3n5lk4r42352l",
-          "page": "https://inthelooplive.com/story/kddk6nb4/",
-          "outlets": 6,
+          "headline": "Israeli forces kill four in Gaza: civil defense",
+          "url": "https://www.al-monitor.com/originals/2026/12/israeli-forces-kill-11-including-child-gaza-civil-defence",
+          "page": "https://inthelooplive.com/story/cwb4n90l/",
+          "outlets": 4,
           "names": [
-            "Guardian",
-            "Reuters",
-            "The New Arab"
+            "Al-Monitor",
+            "Gulf News",
+            "Middle East Eye"
           ],
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-26T13:25:06.000Z"
+          "place": "Gaza",
+          "firstSeen": "2026-12-26T13:19:31.000Z"
         }
       ]
     },
@@ -216,11 +216,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 220,
+      "stories": 221,
       "posts": 366,
       "confirmed": 26,
       "disputed": 1,
-      "newStories": 69,
+      "newStories": 71,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -381,13 +381,28 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 36,
+      "stories": 35,
       "posts": 40,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 12,
       "busiestPlace": "Beijing and US–China",
       "top": [
+        {
+          "headline": "US Chip Export Bill China: 331-0 Vote Sparks Chaos Warning.",
+          "url": "https://www.telesurenglish.net/us-chip-export-bill-china/",
+          "page": "https://inthelooplive.com/?alert=ym69t97j&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "teleSUR English",
+            "Nikkei"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2026-12-26T02:01:47.848Z",
+          "lastSeen": "2026-12-26T14:09:36.000Z"
+        },
         {
           "headline": "China conducts 2nd 'special maritime traffic law enforcement operation' in waters east of Taiwan.",
           "url": "https://www.aa.com.tr/en/asia-pacific/china-conducts-2nd-special-maritime-traffic-law-enforcement-operation-in-waters-east-of-taiwan/4171791",
@@ -431,20 +446,6 @@
           "place": "Beijing and US–China",
           "firstSeen": "2026-12-26T14:19:48.000Z",
           "lastSeen": "2026-12-26T14:19:48.000Z"
-        },
-        {
-          "headline": "US Chip Export Bill China: 331-0 Vote Sparks Chaos Warning.",
-          "url": "https://www.telesurenglish.net/us-chip-export-bill-china/",
-          "page": "https://inthelooplive.com/?alert=ym69t97j&topic=us-china",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "teleSUR English"
-          ],
-          "outletCount": 1,
-          "place": "Beijing and US–China",
-          "firstSeen": "2026-12-26T14:09:36.000Z",
-          "lastSeen": "2026-12-26T14:09:36.000Z"
         },
         {
           "headline": "In the final two years of Xi-Trump, what can they do for each other?.",
@@ -511,11 +512,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 80,
+      "stories": 81,
       "posts": 140,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 26,
+      "newStories": 27,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -526,8 +527,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Al Jazeera",
-            "France 24",
             "Reuters",
+            "France 24",
             "Independent",
             "Tehran Times",
             "Washington Examiner"
@@ -659,8 +660,8 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 97,
-      "posts": 108,
+      "stories": 95,
+      "posts": 106,
       "confirmed": 1,
       "disputed": 0,
       "newStories": 26,
