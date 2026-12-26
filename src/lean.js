@@ -15,7 +15,7 @@
 //   of the outlets posting in the segment that day (the baseline).
 // No AI: counting only. Runs in the browser and in Node.
 
-import { LEANS } from './voices.js?v=e22c590166';
+import { LEANS } from './voices.js?v=b2a5350d53';
 
 /** The three sides a 5-step lean folds into. */
 export const SIDE = { left: 'left', 'centre-left': 'left', centre: 'centre', 'centre-right': 'right', right: 'right' };
