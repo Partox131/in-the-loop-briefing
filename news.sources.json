@@ -333,7 +333,8 @@
         "https://www.ynet.co.il/3rdparty/mobile/rss/ynetnews/3082/",
         "https://www.ynet.co.il/3rdparty/mobile/rss/ynetnews/3089/"
       ],
-      "note": "Feed added 7 Dec 2026 from the weekly source discovery (the editor picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov). Ynet serves its English feeds from ynet.co.il; items link to ynetnews.com."
+      "timeZone": "Asia/Jerusalem",
+      "note": "Its feed writes +03:00 in winter too, when Israel is at +02:00, so its times are read in `timeZone` (26 Dec 2026). Feed added 7 Dec 2026 from the weekly source discovery (the editor picked it); listed since November with no feed (it was meant to come through GDELT, switched off 23 Nov). Ynet serves its English feeds from ynet.co.il; items link to ynetnews.com."
     },
     {
       "domain": "972mag.com",
