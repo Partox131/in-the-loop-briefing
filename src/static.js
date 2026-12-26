@@ -10,23 +10,23 @@
 // as the fallback (src/snapshot.js). Add ?direct=1 to the URL to skip the
 // server, or ?snapshot=<url> to try another one.
 
-import { BskyClient } from './bsky.js?v=0c685a34bb';
-import { buildBrief } from './brief.js?v=0c685a34bb';
-import { evidenceFor, gazetteerFrom } from './events.js?v=0c685a34bb';
-import { project } from './geo.js?v=0c685a34bb';
-import { makeHierarchy } from './hierarchy.js?v=0c685a34bb';
-import { subscribePosts } from './jetstream.js?v=0c685a34bb';
-import { makeLive } from './live.js?v=0c685a34bb';
-import { newsPosts } from './news.js?v=0c685a34bb';
-import * as shareCard from './share-card.js?v=0c685a34bb';
-import * as storyLinks from './story-links.js?v=0c685a34bb';
-import { SnapshotClient } from './snapshot.js?v=0c685a34bb';
-import { makeVoice } from './voices.js?v=0c685a34bb';
-import { briefView } from './view.js?v=0c685a34bb';
+import { BskyClient } from './bsky.js?v=88bbd5cff0';
+import { buildBrief } from './brief.js?v=88bbd5cff0';
+import { evidenceFor, gazetteerFrom } from './events.js?v=88bbd5cff0';
+import { project } from './geo.js?v=88bbd5cff0';
+import { makeHierarchy } from './hierarchy.js?v=88bbd5cff0';
+import { subscribePosts } from './jetstream.js?v=88bbd5cff0';
+import { makeLive, SEGMENTS, segmentOf } from './live.js?v=88bbd5cff0';
+import { newsPosts } from './news.js?v=88bbd5cff0';
+import * as shareCard from './share-card.js?v=88bbd5cff0';
+import * as storyLinks from './story-links.js?v=88bbd5cff0';
+import { SnapshotClient } from './snapshot.js?v=88bbd5cff0';
+import { makeVoice } from './voices.js?v=88bbd5cff0';
+import { briefView } from './view.js?v=88bbd5cff0';
 
 // Sample data (?demo=1) is only fetched when asked for, not by every visitor
 // (project review B9).
-const demoData = () => import('./demo.js?v=0c685a34bb');
+const demoData = () => import('./demo.js?v=88bbd5cff0');
 
 const SINCE_HOURS = { '6h': 6, '12h': 12, '24h': 24, '48h': 48, '7d': 168 };
 const CACHE_MS = 120_000;
@@ -202,6 +202,7 @@ export async function init({ base = '.', defaultNode = 'iran-war', search } = {}
       client: useDemo ? demo : live,
       hierarchy,
       node: id,
+      group: SEGMENTS[segmentOf(hierarchy, id)] || null,
       voices: useDemo ? sample.DEMO_VOICES : voices,
       now,
       since: new Date(now - hours * 3_600_000),

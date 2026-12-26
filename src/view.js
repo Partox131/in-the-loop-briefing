@@ -1,8 +1,8 @@
 // Turn a brief (see brief.js) into the JSON the briefing web page renders.
 // Kept separate from the server so it's easy to test and to reuse.
 
-import { alertOf, headlineOf, isTopic, storyHeadline, segmentOf, stageTrack, trail } from './live.js?v=0c685a34bb';
-import { TIER_NAME } from './voices.js?v=0c685a34bb';
+import { alertOf, headlineOf, isTopic, storyFacts, storyHeadline, segmentOf, stageTrack, tallyOf, trail } from './live.js?v=88bbd5cff0';
+import { TIER_NAME } from './voices.js?v=88bbd5cff0';
 
 const HOUR = 3_600_000;
 // Story statuses that make the Key developments list.
@@ -120,8 +120,8 @@ export function outlets(posts, { top = 8 } = {}) {
 }
 
 /**
- * @param {Awaited<ReturnType<import('./brief.js?v=0c685a34bb').buildBrief>>} brief
- * @param {ReturnType<import('./hierarchy.js?v=0c685a34bb').makeHierarchy>} h
+ * @param {Awaited<ReturnType<import('./brief.js?v=88bbd5cff0').buildBrief>>} brief
+ * @param {ReturnType<import('./hierarchy.js?v=88bbd5cff0').makeHierarchy>} h
  */
 export function briefView(brief, h, { now = new Date() } = {}) {
   const id = brief.node.id;
@@ -158,6 +158,8 @@ export function briefView(brief, h, { now = new Date() } = {}) {
     uris: s.posts.slice(0, 200).map((p) => p.uri),
     articleCount: s.posts.filter((p) => p.source === 'news').length,
     voiceCount: s.voices.length,
+    // who reported it, in the map's words ("Confirmed by 4 independent sources")
+    facts: storyFacts({ status: s.status, tally: tallyOf(s) }).line,
     disagreements: s.disagreements.map(disagreementView),
     related: s.posts.slice(1, 4).map(postView),
   }));
@@ -188,7 +190,7 @@ export function briefView(brief, h, { now = new Date() } = {}) {
       disputed: stories.filter((s) => s.status === 'disputed').length,
       sources: new Set(stories.flatMap((s) => s.sources.map((x) => x.affiliation))).size,
       latest: stories.length ? stories.map((s) => s.lastSeen).sort().at(-1) : null,
-      top: [...stories].sort((a, b) => b.sources.length - a.sources.length || b.postCount - a.postCount)[0]?.lead.text || null,
+      top: [...stories].sort((a, b) => b.sources.length - a.sources.length || b.postCount - a.postCount)[0]?.headline || null,
     },
     crumbs,
     parent: crumbs.length > 1 ? crumbs.at(-2) : null,

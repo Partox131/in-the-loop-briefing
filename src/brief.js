@@ -12,20 +12,21 @@
 //                                                      ▼
 //                     breadth quota (fewer items per child higher up)
 
-import { ago, bold, cyan, dim, formatPost, green, magenta, yellow } from './format.js?v=0c685a34bb';
-import { applyQuota, rankPosts } from './rank.js?v=0c685a34bb';
-import { searchTopic } from './search.js?v=0c685a34bb';
-import { KEEP_PER_VOICE } from './snapshot.js?v=0c685a34bb';
-import { buildStorylines } from './storylines.js?v=0c685a34bb';
-import { byDid, resolveVoices, TIER_NAME, voicesFor } from './voices.js?v=0c685a34bb';
-import { conflictOfNode } from './credibility.js?v=0c685a34bb';
+import { ago, bold, cyan, dim, formatPost, green, magenta, yellow } from './format.js?v=88bbd5cff0';
+import { applyQuota, rankPosts } from './rank.js?v=88bbd5cff0';
+import { searchTopic } from './search.js?v=88bbd5cff0';
+import { KEEP_PER_VOICE } from './snapshot.js?v=88bbd5cff0';
+import { buildStorylines } from './storylines.js?v=88bbd5cff0';
+import { byDid, resolveVoices, TIER_NAME, voicesFor } from './voices.js?v=88bbd5cff0';
+import { topicIn } from './live.js?v=88bbd5cff0';
+import { conflictOfNode } from './credibility.js?v=88bbd5cff0';
 
 /**
  * @param {object} o
- * @param {import('./bsky.js?v=0c685a34bb').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=0c685a34bb').makeHierarchy>} o.hierarchy
+ * @param {import('./bsky.js?v=88bbd5cff0').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=88bbd5cff0').makeHierarchy>} o.hierarchy
  * @param {string} o.node
- * @param {import('./voices.js?v=0c685a34bb').Voice[]} o.voices   the whole registry
+ * @param {import('./voices.js?v=88bbd5cff0').Voice[]} o.voices   the whole registry
  * @param {Date} o.since
  * @param {Date} [o.now]
  * @param {boolean} [o.search]   also pull the open conversation via search (default true)
@@ -36,15 +37,19 @@ import { conflictOfNode } from './credibility.js?v=0c685a34bb';
  * @param {boolean} [o.storylines]   group into storylines (default true);
  *   the live map groups its own, so it skips this and gets `stories: []`
  *   Only for the same `node` and voices.
+ * @param {string} [o.group]   group storylines over this wider node (the
+ *   segment, as the live map does) and keep the ones that sit under `node`, so
+ *   a story has the same reports, status and count here and on the map
  * @param {() => Promise<void>} [o.pause]   awaited every so often while
  *   matching, so a browser can draw and take clicks in between
  */
-export async function buildBrief({ client, hierarchy: h, node, voices, since, now = new Date(), search = true, perVoice = KEEP_PER_VOICE, perTerm = 100, news, quota = true, cache = null, pause = null, storylines = true }) {
+export async function buildBrief({ client, hierarchy: h, node, voices, since, now = new Date(), search = true, perVoice = KEEP_PER_VOICE, perTerm = 100, news, quota = true, cache = null, pause = null, storylines = true, group = null }) {
   const breadth = h.breadth(node);
   const scope = new Set([node, ...h.descendants(node)]);
+  const wide = group && group !== node && h.nodes.has(group) ? group : node;
   const errors = [];
 
-  const { voices: active, missing, errors: lookupErrors } = await resolveVoices(client, voicesFor(voices, h, node));
+  const { voices: active, missing, errors: lookupErrors } = await resolveVoices(client, voicesFor(voices, h, wide));
   errors.push(...lookupErrors);
   const voiceIndex = byDid(active);
   // News outlets count as voices too (tier 1), keyed by "news:<domain>".
@@ -83,7 +88,7 @@ export async function buildBrief({ client, hierarchy: h, node, voices, since, no
 
   // What a post's topic matches add to it, or null when it is off topic.
   const match = (p) => {
-    const hits = h.classify(p, node, voiceIndex.get(p.did));
+    const hits = h.classify(p, wide, voiceIndex.get(p.did));
     if (!hits.length) return null; // e.g. a correspondent posting about something else
     const deepest = hits[0].id;
     return {
@@ -115,21 +120,25 @@ export async function buildBrief({ client, hierarchy: h, node, voices, since, no
   }
 
   const ranked = rankPosts(onTopic, { voices: voiceIndex, now, halfLifeHours: breadth.halfLifeHours });
-  const all = storylines ? buildStorylines(ranked) : [];
+  let all = storylines ? buildStorylines(ranked) : [];
+  if (wide !== node) all = all.filter((s) => topicIn(s, scope));
   // quota: false keeps every storyline (the server's storyline tracker, server/stories.js)
   const stories = quota ? applyQuota(all, { ...breadth, childOf: (s) => s.lead.node }) : all;
+  // The most widely reported story is always on the page, whatever the quota says.
+  const top = [...all].sort((a, b) => b.voices.length - a.voices.length)[0];
+  if (quota && top && !stories.includes(top)) stories.splice(-1, 1, top);
 
   return {
     node: h.get(node),
     path: h.path(node),
     breadth,
     since: since.toISOString(),
-    voices: active,
+    voices: wide === node ? active : ((own) => active.filter((v) => own.has(v.handle)))(new Set(voicesFor(voices, h, node).map((v) => v.handle))),
     missingVoices: missing,
     scanned: collected.size,
     articles,
     newsUpdatedAt: news?.generatedAt || null,
-    posts: ranked,
+    posts: wide === node ? ranked : ranked.filter((p) => scope.has(p.topicId)),
     stories,
     errors,
   };

@@ -61,11 +61,11 @@
   .brand { display: flex; align-items: center; gap: 9px; font: 800 22px/1 var(--wordmark); letter-spacing: -0.01em; color: inherit; text-decoration: none; border-radius: 6px; }
   .brand:hover { color: var(--loop); }
   .brand .dial { color: var(--ink); flex: none; }
-  nav.crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 15px; }
+  nav.crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; }
   nav.crumbs a { color: var(--muted); text-decoration: none; }
   nav.crumbs a:hover { color: var(--ink); text-decoration: underline; }
   nav.crumbs .here { color: var(--ink); font-weight: 600; }
-  .backlink { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .backlink { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
   .backlink:hover { border-color: var(--loop); }
   .seg { display: flex; gap: 2px; }
   .seg button { border: 0; background: none; color: var(--muted); padding: 10px 12px; min-height: 44px; border-radius: 999px; }
@@ -85,29 +85,29 @@
   .mini figcaption a { color: var(--loop); font-weight: 600; text-decoration: none; white-space: nowrap; }
   .mini figcaption a:hover { text-decoration: underline; }
   h1 { margin: 0; font: 600 clamp(40px, 6vw, 64px)/1.05 var(--display); letter-spacing: -0.025em; }
-  .sub { margin: 14px 0 0; color: var(--muted); font-size: 17px; max-width: 60ch; }
-  .breakingtag { display: inline-block; margin-bottom: 8px; padding: 2px 10px; border-radius: 999px; background: var(--breaking); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+  .sub { margin: 14px 0 0; color: var(--muted); font-size: 16px; max-width: 60ch; }
+  .breakingtag { display: inline-block; margin-bottom: 8px; padding: 2px 10px; border-radius: 999px; background: var(--breaking); color: var(--on-loop); font-size: 14px; font-weight: 700; letter-spacing: .04em; }
   .breakingtag.hot { background: var(--hot); }
   /* Where an ongoing fight stands (a court case, a bill): its steps. */
   .steps { margin: 12px 0 4px; max-width: 560px; }
   .steps ol { list-style: none; display: flex; margin: 6px 0 4px; padding: 0; }
-  .steps li { flex: 1; position: relative; padding-top: 18px; font-size: 13px; line-height: 1.25; color: var(--muted); text-align: center; }
+  .steps li { flex: 1; position: relative; padding-top: 18px; font-size: 14px; line-height: 1.25; color: var(--muted); text-align: center; }
   .steps li::before { content: ''; position: absolute; z-index: 1; top: 3px; left: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translateX(-50%); background: var(--bg); border: 2px solid var(--line); box-sizing: border-box; }
   .steps li + li::after { content: ''; position: absolute; top: 8px; right: 50%; width: 100%; height: 2px; background: var(--line); }
   .steps li.done::before, .steps li.cur::before { background: var(--loop); border-color: var(--loop); }
   .steps li.done + li::after, .steps li.cur::after { background: var(--loop); }
   .steps li.cur { color: var(--ink); font-weight: 700; }
-  .steps p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-  .kind { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--loop); }
-  .about { margin: 12px 0 0; font-size: 19px; max-width: 56ch; color: var(--ink); }
-  .recap { margin: 12px 0 0; font-size: 16px; max-width: 64ch; padding: 10px 14px; border-left: 3px solid var(--loop); background: color-mix(in srgb, var(--loop) 6%, transparent); border-radius: 0 10px 10px 0; }
+  .steps p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+  .stepshead { font-size: 16px; font-weight: 650; }
+  .about { margin: 12px 0 0; font-size: 18px; max-width: 56ch; color: var(--ink); }
+  .recap { margin: 12px 0 0; font-size: 16px; max-width: 64ch; color: var(--ink); }
   .sub a { color: inherit; }
   .actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; }
   .btn { border: 0; background: var(--loop); color: var(--on-loop); border-radius: 999px; padding: 11px 20px; font-weight: 600; min-height: 44px; }
   .btn.quiet { background: var(--track); color: var(--ink); }
 
   .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--muted); flex: none; }
-  .sides { margin: 10px 0; padding: 8px 12px; border-left: 2px dashed var(--reported-dot); font-size: 14px; } .sides ul { margin: 4px 0 0; padding-left: 18px; } .sideshead { margin: 0; font-weight: 600; } .firstnote { margin: 6px 0 0; color: var(--ink); }
+  .sides { margin: 10px 0; padding: 12px 16px; background: var(--raise); border: 1px solid var(--line); border-radius: 10px; max-width: 68ch; font-size: 14px; } .sides ul { margin: 4px 0 0; padding-left: 18px; } .sideshead { margin: 0; font-weight: 600; } .firstnote { margin: 6px 0 0; color: var(--ink); }
   .dot.new { background: var(--new); } .dot.reported { background: var(--reported-dot); } .dot.claimed { background: transparent; border: 1.5px dashed var(--reported-dot); box-sizing: border-box; }
   .dot.corroborated, .dot.official { background: var(--confirmed); } .dot.disputed { background: var(--disputed); }
 
@@ -115,9 +115,9 @@
   .col { flex: 999 1 600px; min-width: 0; }
   aside { flex: 1 1 300px; display: flex; flex-direction: column; gap: 36px; padding-top: 8px; }
   .listhead { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 26px; }
-  .listhead h2 { margin: 0; font: 600 30px/1.1 var(--display); }
+  .listhead h2 { margin: 0; font: 600 22px/1.2 var(--display); }
   .lenses { display: flex; flex-wrap: wrap; gap: 8px; }
-  .lenses button { border: 0; background: var(--track); color: var(--ink); border-radius: 999px; padding: 10px 16px; min-height: 44px; font-size: 15px; }
+  .lenses button { border: 0; background: var(--track); color: var(--ink); border-radius: 999px; padding: 10px 16px; min-height: 44px; font-size: 14px; }
   .lenses button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 600; }
 
   article.story { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px 32px; padding: 28px 0; border-bottom: 1px solid var(--line); }
@@ -128,25 +128,26 @@
   ol.rail li { display: flex; gap: 10px; align-items: center; position: relative; }
   ol.rail li + li { margin-top: 18px; }
   ol.rail li + li::before { content: ''; position: absolute; left: 5px; top: -16px; width: 2px; height: 14px; background: var(--line); }
-  .newtag { margin-top: 10px; display: inline-block; font-size: 13px; font-weight: 700; color: var(--new); }
-  .story h3 { margin: 0; font: 600 25px/1.22 var(--display); letter-spacing: -0.01em; }
+  .newtag { margin-top: 10px; display: inline-block; font-size: 14px; font-weight: 700; color: var(--new); }
+  .story h3 { margin: 0; font: 600 20px/1.3 var(--display); letter-spacing: -0.01em; }
   .story h3 a { color: inherit; text-decoration: none; }
   .story h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-  .by { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+  .excerpt { margin: 8px 0 0; font-size: 16px; max-width: 68ch; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .by { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
   .numbers { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 2px; background: var(--line); border: 2px solid var(--line); border-radius: 8px; overflow: hidden; max-width: 640px; }
   .numbers > div { background: var(--raise); padding: 14px 18px; }
-  .numbers .num { font: 650 44px/1 var(--display); }
-  .numbers .who { margin-top: 6px; font-size: 15px; }
+  .numbers .num { font: 650 32px/1 var(--display); }
+  .numbers .who { margin-top: 6px; font-size: 14px; }
   .numbers a { font-size: 14px; }
   .numcap { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
   .numcap + .numbers { margin-top: 8px; }
   blockquote.push { margin: 18px 0 0; max-width: 640px; padding: 14px 18px; background: var(--raise); border-radius: 8px; font-size: 16px; }
   .sources { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
   details { margin-top: 12px; }
-  details summary { cursor: pointer; color: var(--loop); font-weight: 600; font-size: 15px; min-height: 32px; display: flex; align-items: center; }
-  details .rel { margin-top: 10px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; max-width: 68ch; }
+  details summary { cursor: pointer; color: var(--loop); font-weight: 600; font-size: 14px; min-height: 32px; display: flex; align-items: center; }
+  details .rel { margin-top: 10px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; max-width: 68ch; }
 
-  aside h2 { margin: 0 0 14px; font: 600 20px/1.2 var(--display); }
+  aside h2 { margin: 0 0 14px; font: 600 18px/1.2 var(--display); }
   .stack { display: flex; height: 16px; border-radius: 4px; overflow: hidden; background: var(--track); }
   .legend { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
   .legend li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
@@ -155,17 +156,18 @@
   .legend.outlets .rest { color: var(--muted); }
   .notes { font-size: 14px; color: var(--muted); }
   .warn { color: var(--warn); }
-  ol.dev { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 15px; }
+  ol.dev { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
   ol.dev li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; }
   ol.dev a { color: inherit; text-decoration: none; } ol.dev a:hover { text-decoration: underline; }
   .muted { color: var(--muted); }
   .banner { background: var(--banner-bg); color: var(--reported); padding: 10px 56px; font-size: 14px; }
+  .sitefoot a + a { margin-left: 20px; }
   .sitefoot { max-width: 1360px; margin: 0 auto; padding: 0 56px 40px; font-size: 14px; color: var(--muted); }
   .footnote { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch; }
   .loading { padding: 64px 32px; text-align: center; color: var(--muted); }
   /* Loading: the Live dial "catching up" (the editor picked it, 26 Nov 2026). The arc closes the loop, then reopens a turn further on. */
   /* First-load screen fills the window with a big dial (27 Nov 2026); anything after it (the crawler text on the map page) sits below the fold. */
-  .loading:has(.loopspin) { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 32px; box-sizing: border-box; font-size: 17px; }
+  .loading:has(.loopspin) { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 32px; box-sizing: border-box; font-size: 16px; }
   .loopspin { width: 64px; height: 64px; flex: none; overflow: visible; }
   .loading > .loopspin { width: clamp(120px, 30vmin, 200px); height: auto; aspect-ratio: 1; }
   .loopspin .t { fill: none; stroke: var(--ink); stroke-opacity: .2; stroke-width: 9; }
@@ -198,7 +200,7 @@
   details.tl li.s-disputed::before { background: var(--disputed); border-color: var(--disputed); }
   details.tl li.k-claim::before { border-style: dashed; }
   details.tl li.new time { font-weight: 600; color: var(--ink); }
-  details.tl li.new time::after { content: ' · new'; }
+  details.tl li.new time::after { content: ', new'; }
   details.tl time { color: var(--muted); font-variant-numeric: tabular-nums; }
   @media (max-width: 640px) { details.tl li { grid-template-columns: 1fr; gap: 0; } }
   .statetag { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
@@ -207,7 +209,7 @@
 </head>
 <body>
 <div id="app"><div class="loading" role="status"><svg class="loopspin" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="20"/><circle class="a" cx="32" cy="32" r="20"/><circle class="d" cx="32" cy="32" r="7"/></svg><span>Loading the latest…</span></div></div>
-<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=0c685a34bb').then((m) => m.init({ search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=88bbd5cff0').then((m) => m.init({ search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -218,6 +220,9 @@
   const state = { node: params.get('node') || '', since, lens: 'all', data: null, baseline: null, demo: params.has('demo') };
   const href = (node) => `?node=${encodeURIComponent(node)}&since=${encodeURIComponent(state.since)}${state.demo ? '&demo=1' : ''}`;
   const LENSES = [['all', 'Everything'], ['military', 'Military'], ['diplomacy', 'Diplomacy'], ['economy', 'Economy and energy'], ['humanitarian', 'Humanitarian']];
+
+  // The filter is kept in the address, so a refresh or a shared link shows the same list.
+  if (LENSES.some(([k]) => k === params.get('lens'))) state.lens = params.get('lens');
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // State-affiliated and partisan sources: the state's flag (src/flags.js) and
@@ -259,8 +264,7 @@
     return Date.now() - d < 86400000 ? d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString([], { weekday: 'short' });
   };
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-  const oneLine = (t, n = 220) => { const s = String(t || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
-  const title = (t) => oneLine(String(t || '').split(/(?<=[.!?])\s/)[0], 140);
+  const oneLine = (t, n = 220) => { const s = String(t || '').replace(/\bhttps?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 
   // What this browser saw on its last visit (marks new storylines on the cards).
   const storeKey = (node) => `itl:seen:${node}`;
@@ -398,23 +402,33 @@
     if (!s.evidence?.length) return '';
     const icon = { fire: '🛰', quake: '〰', ship: '⚓', advice: '⚠', internet: '🌐', air: '✈', transit: '🚢', alert: '🚨', pla: '✈', japan: '⚓', order: '🖋', commons: '🏛', senate: '🏛' };
     const lifted = s.statusBefore === 'claimed' ? `<p class="muted" style="margin:4px 0 0">${s.evidence.some((e) => e.kind === 'fire') ? 'Shown as reported, not confirmed: a satellite saw a fire there, but a fire can have other causes.' : 'Shown as reported, not confirmed: UKMTO recorded an incident there, but not who caused it.'}</p>` : '';
-    return `<div class="sides evidence"><p class="sideshead">What the data shows</p><ul>${s.evidence.map((e) => `<li>${icon[e.kind] || ''} <a href="${safeUrl(e.url)}" target="_blank" rel="noopener">${esc(e.text)}</a> <span class="muted">· ${esc(e.source)}</span></li>`).join('')}</ul>${lifted}</div>`;
+    return `<div class="sides evidence"><p class="sideshead">What the data shows</p><ul>${s.evidence.map((e) => `<li>${icon[e.kind] || ''} <a href="${safeUrl(e.url)}" target="_blank" rel="noopener">${esc(e.text)}</a> <span class="muted">(${esc(e.source)})</span></li>`).join('')}</ul>${lifted}</div>`;
+  }
+
+  // A headline is one readable line: a long first sentence is cut at a word, never mid-word.
+  const headline = (t, n = 140) => { const s = oneLine(t, 1000); return s.length > n ? `${s.slice(0, n).replace(/[\s,;:“"(]+\S*$/, '')}…` : s; };
+  // The rest of the lead report under its headline, when it says clearly more.
+  function excerpt(s) {
+    const full = oneLine(s.lead.text, 400), head = headline(s.headline).replace(/…$/, '');
+    const rest = head && full.startsWith(head) ? `${head.length < oneLine(s.headline, 1000).length ? '…' : ''}${full.slice(head.length).replace(/^[\s:,.;–—-]+/, '')}` : full;
+    return rest.length > 40 && rest !== head ? `<p class="excerpt">${esc(rest)}</p>` : '';
   }
 
   function story(s, isNew) {
     const voice = s.lead.voice;
     const who = (voice ? `${esc(voice.name)}${tagged(voice) ? stateTag(voice.country, true, voice.cred, voice.affiliation) : ''}` : `@${esc(s.lead.handle)}`) + (s.lead.telegram ? ' (Telegram)' : s.lead.news ? ' (news article)' : '');
-    const lift = s.lead.why?.amplifiedBy ? `, shared by ${plural(s.lead.why.amplifiedBy, 'other voice')}` : '';
+    const lift = s.lead.why?.amplifiedBy ? `, shared by ${plural(s.lead.why.amplifiedBy, 'other source')}` : '';
     const topic = s.topicId !== state.data.node.id ? ` In ${esc(s.topicLabel)}.` : '';
     const sources = s.sources.length ? `<p class="sources">Sources: ${s.sources.map((x) => `${esc(x.affiliation)}${tagged(x) ? stateTag(x.country, false, x.cred, x.affiliation) : ''}`).join(', ')}</p>` : '';
     const related = s.related.length
       ? `<details><summary>${s.postCount - 1 > s.related.length ? `Top ${s.related.length} of ${s.postCount - 1} related posts` : plural(s.postCount - 1, 'related post')}</summary><div class="rel">${s.related.map((p) => `<div><strong>${esc(p.voice ? p.voice.name : '@' + p.handle)}</strong>${tagged(p.voice) ? stateTag(p.voice.country, false, p.voice.cred, p.voice.affiliation) : ''} <span class="muted">${esc(ago(p.createdAt))}</span><br>${esc(oneLine(p.text))} <a href="${safeUrl(p.url)}" target="_blank" rel="noopener">${p.telegram ? 'View on Telegram' : p.news ? 'Read article' : 'View post'}</a></div>`).join('')}</div></details>`
       : '';
     return `<article class="story">
-      <div>${s.breaking ? `<span class="breakingtag" title="A new event: ${s.breaking} independent sources, the first two within 30 minutes">Breaking · ${plural(s.breaking, 'source')}</span>` : s.hot ? `<span class="breakingtag hot" title="Widely covered right now by ${s.hot} independent sources">Hot · ${plural(s.hot, 'source')}</span>` : ''}<div class="state ${s.status}"><span class="dot ${s.status}"></span>${s.status === 'claimed' ? esc(claimText(s)) : STATE_LABEL[s.status]}</div>${rail(s)}${isNew ? '<span class="newtag">New to you</span>' : ''}</div>
+      <div>${s.breaking ? `<span class="breakingtag" title="A new event: ${s.breaking} independent sources, the first two within 30 minutes">Breaking, ${plural(s.breaking, 'source')}</span>` : s.hot ? `<span class="breakingtag hot" title="Widely covered right now by ${s.hot} independent sources">Hot, ${plural(s.hot, 'source')}</span>` : ''}<div class="state ${s.status}"><span class="dot ${s.status}"></span>${s.status === 'claimed' ? esc(claimText(s)) : STATE_LABEL[s.status]}</div>${rail(s)}${isNew ? '<span class="newtag">New to you</span>' : ''}</div>
       <div>
-        <h3><a href="${safeUrl(s.lead.url)}" target="_blank" rel="noopener">${esc(oneLine(s.lead.text, 280))}</a></h3>
-        <p class="by">Led by ${who}, ${esc(ago(s.lead.createdAt))}${lift}. ${[s.postCount - s.articleCount ? plural(s.postCount - s.articleCount, 'post') : '', s.articleCount ? plural(s.articleCount, 'news article') : ''].filter(Boolean).join(' and ')} from ${plural(s.voiceCount, 'source')}.${topic}${s.history && Date.now() - Date.parse(s.history.firstSeen) > DAY ? ` Followed since ${esc(new Date(s.history.firstSeen).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' }))}.` : ''}</p>
+        <h3><a href="${safeUrl(s.lead.url)}" target="_blank" rel="noopener">${esc(headline(s.headline || s.lead.text))}</a></h3>
+        ${excerpt(s)}
+        <p class="by">Led by ${who}, ${esc(ago(s.lead.createdAt))}${lift}. ${[s.postCount - s.articleCount ? plural(s.postCount - s.articleCount, 'post') : '', s.articleCount ? plural(s.articleCount, 'news article') : ''].filter(Boolean).join(' and ')}${s.facts ? `. ${esc(s.facts)}.` : ` from ${plural(s.voiceCount, 'source')}.`}${topic}${s.history && Date.now() - Date.parse(s.history.firstSeen) > DAY ? ` Followed since ${esc(new Date(s.history.firstSeen).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' }))}.` : ''}</p>
         ${s.disagreements.map(disagreement).join('')}
         ${sidesBlock(s)}
         ${evidenceBlock(s)}
@@ -435,15 +449,15 @@
     const cov = o?.rows.length
       ? `<div class="stack" role="img" aria-label="Share of posts by outlet">${o.rows.map((r, i) => `<div style="width:${(r.share * 100).toFixed(1)}%;background:${col(i)}"></div>`).join('')}${o.rest ? `<div style="width:${(o.rest.share * 100).toFixed(1)}%;background:var(--track)"></div>` : ''}</div>
          <ul class="legend outlets">${o.rows.map((r, i) => `<li><span class="sw" style="background:${col(i)}"></span><span>${esc(r.name)}${tagged(r) ? stateTag(r.country, false, r.cred, r.name) : ''}${r.region && r.region !== 'unknown' ? ` <span class="from">${esc(r.region)}</span>` : ''}</span><span class="muted">${pct(r.share)}</span></li>`).join('')}${o.rest ? `<li class="rest"><span class="sw" style="background:var(--track)"></span><span>${plural(o.rest.outlets, 'other outlet')}</span><span class="muted">${pct(o.rest.share)}</span></li>` : ''}</ul>
-         <p class="muted" style="margin:10px 0 0;font-size:13px">${plural(o.count, 'outlet')} from ${plural(o.places, 'place')}, by share of posts and articles.</p>`
-      : '<p class="muted" style="margin:0">No tracked voices yet.</p>';
+         <p class="muted" style="margin:10px 0 0;font-size:14px">${plural(o.count, 'outlet')} from ${plural(o.places, 'place')}, by share of posts and articles.</p>`
+      : '<p class="muted" style="margin:0">No reports from our sources yet.</p>';
     // One short caveat, only when a single place supplies most of it.
     const lead = d.coverage[0];
     const thin = lead && lead.share > 0.5 && d.coverage.length > 1
       ? `${Math.round(lead.share * 100)}% of this comes from one place (${lead.region}). Treat early claims with care.`
       : '';
     const dev = d.developments.length
-      ? `<ol class="dev">${d.developments.map((x) => `<li><span class="muted">${esc(clock(x.at))}</span><a href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(title(x.text))}</a></li>`).join('')}</ol>`
+      ? `<ol class="dev">${d.developments.map((x) => `<li><span class="muted">${esc(clock(x.at))}</span><a href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(headline(x.text))}</a></li>`).join('')}</ol>`
       : '<p class="muted" style="margin:0">Nothing confirmed yet: a story needs two independent sources, or an official one.</p>';
     return `<aside>
       <section><h2>Who you're hearing from</h2>${cov}${thin ? `<p class="notes warn" style="margin:12px 0 0">${esc(thin)}</p>` : ''}</section>
@@ -472,7 +486,7 @@
     if (r.confirmed) parts.push(`${r.confirmed} confirmed by 2+ sources`);
     if (r.disputed) parts.push(`${r.disputed} disputed`);
     if (r.latest) parts.push(`latest ${esc(ago(r.latest))}`);
-    return `<p class="recap">${parts.join(', ')}.${r.top ? ` Most covered: “${esc(oneLine(r.top, 160))}”` : ''}</p>`;
+    return `<p class="recap">${parts.join(', ')}.${r.top ? ` Most covered: ${esc(headline(r.top).replace(/([^….])$/, '$1.'))}` : ''}</p>`;
   }
 
   function spikeLine(d) {
@@ -502,41 +516,46 @@
       <section class="hero${d.mini ? '' : ' one'}" aria-label="${esc(d.node.label)}">
         ${d.mini ? miniMap(d) : ''}
         <div>
-          ${d.node.kind ? `<p class="kind">${d.node.kind === 'story' ? `Story · ${esc(d.crumbs.at(-2)?.label || '')}` : d.node.kind === 'topic' ? 'Topic' : 'Region'}</p>` : ''}
           <h1>${esc(d.node.label)}</h1>
           ${d.node.about ? `<p class="about">${esc(d.node.about)}</p>` : ''}
-          ${d.track ? `<div class="steps" aria-label="Where it stands: ${esc(d.track.label)}, step ${d.track.at + 1} of ${d.track.stages.length}"><span class="kind">Where it stands</span><ol>${d.track.stages.map((x, i) => `<li class="${i < d.track.at ? 'done' : i === d.track.at ? 'cur' : ''}">${esc(x)}</li>`).join('')}</ol><p>Based on what these reports say, not an official record.</p></div>` : ''}
+          ${d.track ? `<div class="steps" aria-label="Where it stands: ${esc(d.track.label)}, step ${d.track.at + 1} of ${d.track.stages.length}"><span class="stepshead">Where it stands</span><ol>${d.track.stages.map((x, i) => `<li class="${i < d.track.at ? 'done' : i === d.track.at ? 'cur' : ''}">${esc(x)}</li>`).join('')}</ol><p>Based on what these reports say, not an official record.</p></div>` : ''}
           ${recapLine(d)}
-          <p class="sub">${spikeLine(d)} Following ${plural(d.stats.voices, 'Bluesky voice')}${d.stats.articles ? ` and ${plural(d.stats.articles, 'news article')} from ${plural(d.stats.outlets, 'outlet')}` : ''}, updated ${esc(ago(d.generatedAt))}.${broader}${narrower}</p>
+          <p class="sub">${spikeLine(d)} Following ${plural(d.stats.voices, 'Bluesky account')}${d.stats.articles ? ` and ${plural(d.stats.articles, 'news article')} from ${plural(d.stats.outlets, 'outlet')}` : ''}, updated ${esc(ago(d.generatedAt))}.${broader}${narrower}</p>
         </div>
       </section>
       <main>
         <div class="col">
-          <div class="listhead"><h2>${d.node.kind === 'story' ? 'Updates in this story' : 'Storylines'}</h2><div class="lenses" role="group" aria-label="Lens">${LENSES.map(([k, l]) => `<button data-lens="${k}" aria-pressed="${k === state.lens}">${l}</button>`).join('')}</div></div>
-          ${visible.length ? visible.map((s) => story(s, !seen || !seen.status[s.id])).join('') : '<p class="muted" style="padding:28px 0">No storylines for this lens in this window.</p>'}
+          <div class="listhead"><h2>${d.node.kind === 'story' ? 'Updates in this story' : 'Storylines'}</h2><div class="lenses" role="group" aria-label="Filter stories by subject">${LENSES.map(([k, l]) => `<button data-lens="${k}" aria-pressed="${k === state.lens}">${l}</button>`).join('')}</div></div>
+          ${visible.length ? visible.map((s) => story(s, !seen || !seen.status[s.id])).join('') : '<p class="muted" style="padding:28px 0">${d.stories.length ? `No ${esc(LENSES.find(([k]) => k === state.lens)[1].toLowerCase())} stories in the last ${esc(state.since)}. Choose Everything to see all ${d.stories.length}.` : `No stories in the last ${esc(state.since)}. Try a longer time window.`}</p>'}
           <div class="endmark" aria-hidden="true"></div>
-          ${d.missingVoices.length ? `<p class="notes">Voices not found on Bluesky: ${esc(d.missingVoices.join(', '))}</p>` : ''}
+          ${d.missingVoices.length ? `<p class="notes">Accounts not found on Bluesky: ${esc(d.missingVoices.join(', '))}</p>` : ''}
           ${d.errors.length ? `<details class="notes"><summary>${plural(d.errors.length, 'warning')}</summary><ul>${d.errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></details>` : ''}
         </div>
         ${side(d)}
       </main>
-      <footer class="sitefoot"><a href="/about/">About In the Loop and how it works</a> · <a href="/privacy/">Privacy</a></footer>`;
+      <footer class="sitefoot"><a href="/about/">About In the Loop and how it works</a> <a href="/privacy/">Privacy</a></footer>`;
     // Reaching the end of the storylines is a moment to offer the brief by email (public/signup.js).
     const end = app.querySelector('.endmark');
     if (end && window.IntersectionObserver && window.itlSignup) {
       const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); window.itlSignup.ask('briefing'); } });
       io.observe(end);
     }
-    app.querySelectorAll('[data-lens]').forEach((b) => b.addEventListener('click', () => { window.itlTrack?.('briefing_filter', { filter: 'lens', value: b.dataset.lens, node: d.node.id }); state.lens = b.dataset.lens; render(); }));
+    app.querySelectorAll('[data-lens]').forEach((b) => b.addEventListener('click', () => { window.itlTrack?.('briefing_filter', { filter: 'lens', value: b.dataset.lens, node: d.node.id }); state.lens = b.dataset.lens; keepAddress(); render(); app.querySelector(`[data-lens="${state.lens}"]`)?.focus(); }));
     app.querySelectorAll('[data-since]').forEach((b) => b.addEventListener('click', () => { window.itlTrack?.('briefing_filter', { filter: 'since', value: b.dataset.since, node: d.node.id }); state.since = b.dataset.since; load(); }));
     if (d.mini) fillMini(d);
+  }
+
+  function keepAddress(q = new URLSearchParams(location.search)) {
+    const a = new URLSearchParams(q);
+    if (state.lens === 'all') a.delete('lens'); else a.set('lens', state.lens);
+    history.replaceState(null, '', `?${a}`);
   }
 
   async function load() {
     const q = new URLSearchParams({ since: state.since });
     if (state.node) q.set('node', state.node);
     if (state.demo) q.set('demo', '1');
-    history.replaceState(null, '', `?${q}`);
+    keepAddress(q);
     try {
       let body;
       if (window.itlStatic) {

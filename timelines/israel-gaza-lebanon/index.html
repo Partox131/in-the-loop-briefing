@@ -43,7 +43,7 @@
     }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
   a { color: var(--loop); }
   :focus-visible { outline: 3px solid var(--loop); outline-offset: 2px; border-radius: 4px; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 64px; }
@@ -51,13 +51,13 @@
   .brand { display: flex; align-items: center; gap: 9px; font: 800 22px/1 var(--wordmark); color: inherit; text-decoration: none; }
   .brand:hover { color: var(--loop); }
   .brand .dial { color: var(--ink); flex: none; }
-  nav.crumbs { color: var(--muted); font-size: 15px; }
+  nav.crumbs { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 15px; }
   nav.crumbs a { color: inherit; }
   h1 { font: 650 clamp(30px, 6vw, 44px)/1.1 var(--display); letter-spacing: -0.02em; margin: 16px 0 8px; }
-  h2 { font: 600 24px/1.2 var(--display); margin: 40px 0 12px; }
-  h3 { font: 600 19px/1.3 var(--display); margin: 28px 0 8px; }
+  h2 { font: 600 22px/1.2 var(--display); margin: 40px 0 12px; }
+  h3 { font: 600 18px/1.3 var(--display); margin: 28px 0 8px; }
   .kicker { color: var(--muted); font-weight: 600; margin: 0; }
-  .lede { font-size: 19px; }
+  .lede { font-size: 18px; }
   form.forget { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
   form.forget input { flex: 1 1 220px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--raise); color: inherit; font: inherit; }
   form.forget button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
@@ -83,6 +83,7 @@
   ul.topics { padding-left: 20px; }
   footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
   footer a { color: inherit; }
+  footer p:first-child { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   .wrap.wide { max-width: 1240px; }
 
   .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--loop); margin: 0; }
@@ -94,30 +95,31 @@
   .chiprow a[aria-current] { background: var(--ink); color: var(--bg); }
   /* The section: one card per story, grouped by region */
   .rhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 34px 0 10px; }
-  .rhead h2 { margin: 0; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+  .rhead h2 { margin: 0; font-size: 20px; }
   .rhead h2 small { color: var(--muted); font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 14px; margin-left: 6px; }
   .rhead a { font-size: 15px; font-weight: 700; text-decoration: none; }
   .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   .tcard { border: 1px solid var(--line); background: var(--raise); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
-  .tcard .day { font-weight: 800; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--loop); }
-  .tcard h3 { margin: 0; font-size: 21px; line-height: 1.2; letter-spacing: -.01em; }
+  .tcard .day { font-weight: 600; font-size: 13px; color: var(--muted); }
+  .tcard h3 { margin: 0; font-size: 18px; line-height: 1.2; letter-spacing: -.01em; }
   .tcard h3 a { color: inherit; text-decoration: none; }
   .tcard h3 a:hover { color: var(--loop); }
   .tcard .last { display: flex; gap: 10px; font-size: 15px; line-height: 1.45; }
   .tcard .last b { flex: none; min-width: 64px; color: var(--muted); font-weight: 600; }
   .tcard .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 8px; font-size: 14px; color: var(--muted); }
   .tcard .foot .acts { display: flex; gap: 6px; align-items: center; }
-  .pill { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--loop); color: var(--on-loop); font-weight: 700; font-size: 14.5px; text-decoration: none; white-space: nowrap; }
-  .readl { display: inline-flex; align-items: center; min-height: 40px; padding: 0 8px; font-weight: 700; font-size: 14.5px; text-decoration: none; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--loop); color: var(--on-loop); font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap; }
+  .readl { display: inline-flex; align-items: center; min-height: 40px; padding: 0 8px; font-weight: 700; font-size: 14px; text-decoration: none; }
   /* Every story on one clock (desktop) */
   .clock { display: none; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 10px; margin: 22px 0 0; }
   .clock .cap { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 8px; }
+  .clock .cap .ch { margin: 0; font-size: 16px; }
   .clock .cap span { font-size: 13px; color: var(--muted); }
   .clock .ax, .clock .row { display: grid; grid-template-columns: 250px 1fr; align-items: center; }
-  .clock .ax div { position: relative; height: 20px; font-size: 12.5px; color: var(--muted); }
+  .clock .ax div { position: relative; height: 20px; font-size: 12px; color: var(--muted); }
   .clock .ax span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-  .clock .ax span.today { color: var(--loop); font-weight: 700; }
-  .clock .gh { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--loop); border-top: 1px solid var(--line); padding: 6px 0 2px; }
+  .clock .ax span.today { color: var(--loop); font-weight: 700; transform: translateX(-100%); }
+  .clock .gh { font-size: 13px; font-weight: 600; color: var(--muted); border-top: 1px solid var(--line); padding: 6px 0 2px; }
   .clock .row { height: 34px; border-top: 1px solid var(--line); }
   .clock .row a { font-weight: 650; font-size: 15px; color: var(--ink); text-decoration: none; }
   .clock .tr { position: relative; height: 100%; }
@@ -130,7 +132,7 @@
   .story > * { min-width: 0; }
   .story .main { max-width: 780px; }
   .story h1 { margin-top: 6px; }
-  .dayline { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin: 8px 0 0; font-size: 17px; }
+  .dayline { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin: 8px 0 0; font-size: 16px; }
   .dayline b { font-weight: 800; }
   .rail { position: sticky; top: 0; z-index: 2; display: flex; margin: 18px -16px 0; padding: 8px 16px; background: var(--bg); border-bottom: 1px solid var(--line); gap: 6px; overflow-x: auto; }
   .rail a { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 10px; border-radius: 999px; background: var(--panel); color: var(--ink); font-size: 14px; font-weight: 650; text-decoration: none; white-space: nowrap; }
@@ -158,13 +160,13 @@
   ol.moments time { display: block; font-size: 14px; font-weight: 700; color: var(--muted); }
   ol.moments h4 { margin: 2px 0 0; font-size: 18px; line-height: 1.3; }
   ol.moments p { margin: 4px 0 0; font-size: 16px; line-height: 1.5; }
-  ol.moments .src { margin-top: 6px; font-size: 13.5px; }
-  ol.moments .gap { padding: 0 0 14px; font-size: 13.5px; font-style: italic; color: var(--muted); }
+  ol.moments .src { margin-top: 6px; font-size: 13px; }
+  ol.moments .gap { padding: 0 0 14px; font-size: 13px; font-style: italic; color: var(--muted); }
   ol.moments .gap::before { display: none; }
-  .mchip { display: flex; gap: 8px; align-items: baseline; margin: 6px 0 0; font-size: 14.5px; line-height: 1.4; }
-  .mchip b { flex: none; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 6px; padding: 1px 6px; color: var(--reported); }
+  .mchip { display: flex; gap: 8px; align-items: baseline; margin: 6px 0 0; font-size: 14px; line-height: 1.4; }
+  .mchip b { flex: none; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 6px; padding: 1px 6px; color: var(--reported); }
   .mchip.disputed b { color: var(--disputed); }
-  .seeit { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 4px; font-size: 14.5px; font-weight: 700; text-decoration: none; }
+  .seeit { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 4px; font-size: 14px; font-weight: 700; text-decoration: none; }
   .nums { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 14px 0 0; }
   .num { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
   .num strong { display: block; font-size: 24px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
@@ -195,14 +197,14 @@
 <div class="wrap wide">
 <header class="top">
   <a class="brand" href="/" title="Go to the home page"><svg class="dial" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width="9"/><path d="M32 12A20 20 0 1 1 12 32" fill="none" stroke="var(--loop)" stroke-width="9" stroke-linecap="round"/><circle cx="32" cy="32" r="7" fill="currentColor"/></svg>in the loop</a>
-  <nav class="crumbs" aria-label="Sections"><a href="/middle-east/">Middle East</a> · <a href="/eastern-europe/">Ukraine and NATO east</a> · <a href="/east-asia/">China and Taiwan</a> · <a href="/latin-america/">Latin America</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="/timelines/" aria-current="page">Timelines</a></nav>
+  <nav class="crumbs" aria-label="Sections"><a href="/middle-east/">Middle East</a> <a href="/eastern-europe/">Ukraine and NATO east</a> <a href="/east-asia/">China and Taiwan</a> <a href="/latin-america/">Latin America</a> <a href="/us-politics/">US politics</a> <a href="/canadian-politics/">Canadian politics</a> <a href="/timelines/" aria-current="page">Timelines</a></nav>
 </header>
 <main>
 <div class="story played">
 <header>
 <p class="eyebrow">Middle East · Timeline</p>
 <h1>Israel, Gaza and Lebanon</h1>
-<p class="dayline"><b><span data-since="2023-10-07">Day 1,177</span></b><span class="meta">since 7 Oct 2023</span></p>
+<p class="dayline"><b><span data-since="2023-10-07">Day 1,177</span>, since 7 Oct 2023</b><span class="meta">since 7 Oct 2023</span></p>
 <div class="btns"><a class="btn pri" href="play/"><svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/></svg>Play the story · 3 min</a><button type="button" class="btn" data-share>Share</button></div>
 <nav class="rail" aria-label="Chapters"><a href="#started" aria-current="true"><b>1</b>How it started</a><a href="#turns"><b>2</b>Turning points</a><a href="#now"><b>3</b>Where it stands</a></nav>
 </header>
@@ -283,7 +285,7 @@
 <itl-signup source="page"></itl-signup>
 </main>
 <footer>
-  <p><a href="/middle-east/">Middle East</a> · <a href="/eastern-europe/">Ukraine and NATO east</a> · <a href="/east-asia/">China and Taiwan</a> · <a href="/latin-america/">Latin America</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="/timelines/">Timelines</a> · <a href="/">Live map</a> · <a href="/briefing.html">Briefing</a> · <a href="/about/">About and how it works</a> · <a href="/privacy/">Privacy</a></p>
+  <p><a href="/middle-east/">Middle East</a> <a href="/eastern-europe/">Ukraine and NATO east</a> <a href="/east-asia/">China and Taiwan</a> <a href="/latin-america/">Latin America</a> <a href="/us-politics/">US politics</a> <a href="/canadian-politics/">Canadian politics</a> <a href="/timelines/">Timelines</a> <a href="/">Live map</a> <a href="/briefing.html">Briefing</a> <a href="/about/">About and how it works</a> <a href="/privacy/">Privacy</a></p>
   <p>In the Loop gathers what credible outlets and reporters publish and shows where each story stands. Headlines belong to the outlets that wrote them; follow the links to read them.</p>
 </footer>
 </div>

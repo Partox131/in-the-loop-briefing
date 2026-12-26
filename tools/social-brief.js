@@ -12,13 +12,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BskyClient } from '../src/bsky.js?v=0c685a34bb';
-import { buildBrief } from '../src/brief.js?v=0c685a34bb';
-import { makeHierarchy } from '../src/hierarchy.js?v=0c685a34bb';
-import { newsPosts } from '../src/news.js?v=0c685a34bb';
-import { makeVoice } from '../src/voices.js?v=0c685a34bb';
-import { alertNews, regionSummary, regionsOf } from '../src/live.js?v=0c685a34bb';
-import { alertUrl, storyOfItem, storyUrl } from '../src/story-links.js?v=0c685a34bb';
+import { BskyClient } from '../src/bsky.js?v=88bbd5cff0';
+import { buildBrief } from '../src/brief.js?v=88bbd5cff0';
+import { makeHierarchy } from '../src/hierarchy.js?v=88bbd5cff0';
+import { newsPosts } from '../src/news.js?v=88bbd5cff0';
+import { makeVoice } from '../src/voices.js?v=88bbd5cff0';
+import { SEGMENTS, alertNews, dayStories, regionSummary, regionsOf, segmentOf } from '../src/live.js?v=88bbd5cff0';
+import { alertUrl, storyOfItem, storyUrl } from '../src/story-links.js?v=88bbd5cff0';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const HOUR = 3_600_000;
@@ -97,9 +97,17 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const stories = await readJson(o.stories || 'https://api.inthelooplive.com/stories.json').catch(() => null);
   const now = new Date();
   const brief = await buildBrief({ client: new BskyClient(), hierarchy, node: 'politics', voices, now, since: new Date(now - 24 * HOUR), search: false, news: newsPosts(newsDoc), perVoice: 150 });
-  const areas = areasOf(hierarchy).map((a) => socialArea(a,
-    regionSummary({ posts: brief.posts, hierarchy, node: a.id, now, topN: 8 }),
-    alertNews({ posts: brief.posts, hierarchy, node: a.id, now }), stories));
+  // Grouped once per segment, like the site, so a draft's counts match the map's.
+  const grouped = new Map();
+  const groupedFor = (id) => {
+    const node = SEGMENTS[segmentOf(hierarchy, id)] || id;
+    if (!grouped.has(node)) grouped.set(node, dayStories({ posts: brief.posts, hierarchy, node, now }));
+    return grouped.get(node);
+  };
+  const areas = areasOf(hierarchy).map((a) => {
+    const args = { posts: brief.posts, hierarchy, node: a.id, now, stories: groupedFor(a.id) };
+    return socialArea(a, regionSummary({ ...args, topN: 8 }), alertNews(args), stories);
+  });
   const doc = { generatedAt: now.toISOString(), site: SITE, hours: 24, areas, errors: brief.errors.length };
   mkdirSync(o.out, { recursive: true });
   writeFileSync(join(o.out, 'social.json'), JSON.stringify(doc, null, 2) + '\n');

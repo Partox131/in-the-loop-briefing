@@ -12,6 +12,10 @@
 //   big         5+ of the big general outlets (BIG) carry it within 6 hours,
 //               one of them in the last 2: Hot. Sport, show business, royals and
 //               holiday stories don't count.
+//   grave       3+ of them within 12 hours are enough when people were killed or a disaster
+//               struck, and no topic of ours covers it (a bombing in Pakistan
+//               that killed 27 stayed at 3 on 24 Dec 2026, and outlets
+//               reach far-off disasters hours apart): Hot.
 //
 // A story our topics do cover is filed under its topic. The rest go under the
 // 'world-news' node, which has no words of its own and no place on the map;
@@ -20,17 +24,17 @@
 // Rules only, no AI, no Telegram. Runs in Node (the push service, the map's
 // views, the storyline tracker).
 
-import { independenceOf } from './credibility.js?v=0c685a34bb';
-import { cleanHeadline, headlineOf, isEventText, looksLikeHeadline, storyCard, taggedBreaking, tallyOf, trail, witnessOf } from './live.js?v=0c685a34bb';
-import { USA, WORLD } from './places.js?v=0c685a34bb';
-import { wordsOf } from './similar.js?v=0c685a34bb';
-import { buildStorylines, isOpinion } from './storylines.js?v=0c685a34bb';
+import { independenceOf } from './credibility.js?v=88bbd5cff0';
+import { cleanHeadline, headlineOf, isEventText, looksLikeHeadline, storyCard, taggedBreaking, tallyOf, trail, witnessOf } from './live.js?v=88bbd5cff0';
+import { USA, WORLD } from './places.js?v=88bbd5cff0';
+import { wordsOf } from './similar.js?v=88bbd5cff0';
+import { buildStorylines, isOpinion } from './storylines.js?v=88bbd5cff0';
 
 const HOUR = 3_600_000;
 export const WORLD_NODE = 'world-news';
 export const WORLD_RULES = {
   lookbackHours: 24, withinMinutes: 30, witnesses: 2, lastsMinutes: 60, // leadership: as BREAKING in live.js
-  big: 5, windowHours: 6, activeHours: 2,
+  big: 5, grave: 3, graveHours: 12, windowHours: 6, activeHours: 2,
   threshold: 0.18, // a looser wording match than the map's: a split story would never reach the bar
 };
 
@@ -112,6 +116,22 @@ export function isLeadershipChange(text) {
 }
 
 const SOFT_RE = /\b(?:christmas|xmas|santa|new year'?s|easter|thanksgiving|halloween|holiday (?:shopping|season)|stores? (?:are )?open|supermoon|pope(?:'s)? (?:christmas|easter)|lottery|powerball|royals?|royal family|king charles|queen camilla|prince(?:ss)? (?:harry|william|kate|andrew)|duchess|meghan|movie|film|box office|album|concert|actor|actress|singer|rapper|celebrity|oscars?|grammys?|emmys?|golden globes?|netflix|hbo|tv series|season finale|review|recipe|horoscope|nfl|nba|nhl|mlb|fifa|world cup|super bowl|premier league|champions league|olympics?|playoffs?|quarterback|touchdown|striker|goalkeeper|grand slam|wimbledon|formula 1|f1|grand prix|ufc|boxing|chess)\b/i;
+
+// Three or more dead or missing, or a disaster by name. One death is left to the 5-outlet bar.
+const MANY = "(?:(?!(?:19|20)\\d\\d\\b)(?:[3-9]|\\d{2,3}|\\d{1,3},\\d{3})|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:a )?dozens?|scores|hundreds|thousands|several|multiple)";
+const GRAVE_RES = [
+  new RegExp(`\\b${MANY}\\b[^.;:]{0,30}\\b(?:killed|dead|die|dies|died|deaths|missing|drown(?:ed)?)\\b`, 'iu'),
+  new RegExp(`\\b(?:kills?|killed|killing|death toll)\\b[^.;:]{0,35}\\b${MANY}\\b(?!\\s*(?:years?|months?|weeks?|days?|hours?|-year))`, 'iu'),
+  /\b(?:earthquake|tsunami|massacre|mass shooting|suicide bomb\w*|(?:plane|train|ferry|helicopter|bus) (?:crash(?:es)?|derails?|sinks?|capsizes?)|dam (?:collapses?|bursts?)|volcano erupts)\b/iu,
+];
+// The court case, the inquiry or the anniversary, not the event.
+const AFTER_RE = /\b(?:trial|court|judge|jury|sentenc\w*|convict\w*|charged|pleads?|lawsuit|sues?|inquiry|report finds|study|anniversary|remember\w*|decades?|years? (?:ago|after|since|later)|could|may|might|would|drill|film|book)\b/iu;
+
+/** Does this headline report many deaths or a disaster? */
+export function isGrave(text) {
+  const t = String(text || '');
+  return !NOT_NEWS_RE.test(t) && !AFTER_RE.test(t) && GRAVE_RES.some((re) => re.test(t));
+}
 
 /** An outlet whose own report counts towards a leadership change: independent or public. */
 const isWitness = (v) => ['independent', 'public'].includes(v.independence || independenceOf(v));
@@ -201,7 +221,7 @@ function coreOf(s, now, rules) {
 }
 
 /** 'breaking' | 'hot' | null for one story. */
-export function worldAlertOf(s, now, { rules = WORLD_RULES, onTopic = false } = {}) {
+export function worldAlertOf(s, now, { rules = WORLD_RULES, onTopic } = {}) {
   const t = +now;
   if (s.status === 'disputed' || s.status === 'claimed') return null; // as in live.js
   const upTo = s.posts.filter((p) => timeOf(p) <= t + 5 * 60_000).sort((a, b) => timeOf(a) - timeOf(b));
@@ -219,10 +239,14 @@ export function worldAlertOf(s, now, { rules = WORLD_RULES, onTopic = false } = 
     }
   }
   const big = new Set(recent.map(outletOf).filter((o) => BIG.has(o)));
-  if (big.size < rules.big || !recent.some((p) => BIG.has(outletOf(p)) && t - timeOf(p) < rules.activeHours * HOUR)) return null;
+  // onTopic undefined: not worked out yet, so nothing is ruled out on it.
+  const lately = upTo.filter((p) => t - timeOf(p) < rules.graveHours * HOUR);
+  const grave = onTopic !== true && new Set(lately.filter((p) => isGrave(headOf(p))).map(outletOf)).size >= 2
+    && new Set(lately.map(outletOf).filter((o) => BIG.has(o))).size >= rules.grave;
+  if ((!grave && big.size < rules.big) || !recent.some((p) => BIG.has(outletOf(p)) && t - timeOf(p) < rules.activeHours * HOUR)) return null;
   // "Christmas ceasefire collapses" is news on a topic of ours; "Pope's Christmas message" isn't, even if it names Gaza.
   const events = new Set(recent.filter((p) => isEventText(headOf(p))).map(outletOf)).size;
-  if (!change.length && !(onTopic && events >= 2) && shareOf(recent, (x) => SOFT_RE.test(x)) >= 0.5) return null;
+  if (!grave && !change.length && !(onTopic !== false && events >= 2) && shareOf(recent, (x) => SOFT_RE.test(x)) >= 0.5) return null;
   return { kind: 'hot', leadership: change.length >= 2 };
 }
 
@@ -240,9 +264,9 @@ export function worldAlerts({ posts, hierarchy: h, now, rules = WORLD_RULES }) {
   if (!h.nodes.has(WORLD_NODE)) return [];
   const recent = posts.filter((p) => t - timeOf(p) < rules.lookbackHours * HOUR && timeOf(p) <= t + 5 * 60_000 && countsForWorld(p));
   return buildStorylines(recent, { textMatch: { threshold: rules.threshold } })
-    .filter((s) => worldAlertOf(s, now, { rules, onTopic: true })) // before the slower steps
+    .filter((s) => worldAlertOf(s, now, { rules })) // before the slower steps
     .map((s) => coreOf(s, now, rules))
-    .filter((s) => s && worldAlertOf(s, now, { rules, onTopic: true }))
+    .filter((s) => s && worldAlertOf(s, now, { rules }))
     .map((s) => {
       const region = regionOfStory(s.posts);
       const topicId = topicOf(s.posts, h, region) || WORLD_NODE;
@@ -296,16 +320,17 @@ export function bigStories({ posts, hierarchy: h, now, atLeast = 3, rules = WORL
     if (!big.length) continue;
     if (inWindow.size < atLeast && !tagged.length) continue;
     const region = regionOfStory(s.posts);
+    const topic = topicOf(s.posts, h, region);
     out.push({
       headline: s.headline,
       url: s.lead.url,
       big: [...inWindow],
       peak: inWindow.size,
       tagged,
-      topic: topicOf(s.posts, h, region),
+      topic,
       region,
       leadership: s.posts.some((p) => isLeadershipChange(headOf(p))),
-      soft: shareOf(s.posts, (x) => SOFT_RE.test(x)) >= 0.5,
+      soft: !topic && shareOf(s.posts, (x) => SOFT_RE.test(x)) >= 0.5,
       firstSeen: new Date(Math.min(...big.map(timeOf))).toISOString(),
       lastSeen: s.lastSeen,
       uris: s.posts.map((p) => p.uri),

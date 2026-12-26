@@ -91,14 +91,14 @@
   .tlpanel { background: var(--panel); border-radius: 16px; padding: 16px 18px 14px; margin-bottom: 18px; }
   .tlpanel .tlhead h2 { font-size: 20px; }
   .tlsheet { margin-top: 14px; }
-  .tlsheet .tlhead h2 { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--loop); }
+  .tlsheet .tlhead h2 { font-size: 16px; font-weight: 650; }
   .tlall { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--raise); color: var(--ink); text-decoration: none; }
-  .tlall span { font-size: 13.5px; color: var(--muted); }
+  .tlall span { font-size: 14px; color: var(--muted); }
   .aboutlink:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .brieflink .beta { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--track); border-radius: 999px; padding: 2px 8px; }
   .status { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
   .pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
-  .status.on .pulse-dot { background: #D92D3A; animation: blink 1.6s ease-in-out infinite; }
+  .status.on .pulse-dot { background: var(--loop); animation: blink 1.6s ease-in-out infinite; }
   @keyframes blink { 50% { opacity: .3; } }
 
   .bar { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between; padding: 8px 0 16px; }
@@ -167,12 +167,15 @@
   .clabel { font-family: var(--body); font-weight: 700; letter-spacing: .24em; fill: var(--muted); opacity: .5; pointer-events: none; }
   .zoomed .bubble text { stroke: var(--focus-land); }
   .cartouche { position: absolute; top: 14px; left: 14px; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 28px); background: color-mix(in srgb, var(--raise) 88%, transparent); backdrop-filter: blur(6px); border: 1px solid var(--line); border-radius: 14px; padding: 8px 14px 8px 8px; box-shadow: 0 6px 24px -12px rgba(20, 24, 60, .35); }
+  .cartouche .back .bk { white-space: pre; }
   .cartouche .back { border: 0; background: var(--ink); color: var(--bg); border-radius: 999px; min-height: 40px; padding: 0 14px; font-weight: 600; font-size: 14px; white-space: nowrap; }
   .cartouche .kick { display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--loop); }
   .cartouche strong { display: block; font: 650 20px/1.1 var(--display); }
   .cartouche small { display: block; color: var(--muted); font-size: 13px; max-width: 46ch; }
   .cartouche .playtour { margin-top: 6px; border: 1px solid var(--loop); background: var(--loop); color: var(--on-loop); border-radius: 999px; min-height: 32px; padding: 0 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
   .cartouche .playtour:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .cartouche .one { display: flex; align-items: center; gap: 14px; }
+  .cartouche .one .playtour { margin-top: 0; min-height: 40px; white-space: nowrap; }
   .pshell .cartouche .playtour { display: none; }
   .spot circle { fill-opacity: .55; stroke-width: calc(1.2px * var(--s, 1)); }
   .spot .tie { stroke-width: calc(1px * var(--s, 1)); stroke-dasharray: calc(2px * var(--s, 1)) calc(3px * var(--s, 1)); opacity: .55; }
@@ -184,7 +187,7 @@
   .town.big text { font-weight: 650; fill: color-mix(in srgb, var(--ink) 75%, var(--muted)); }
   .map.leaving .town { opacity: 0; transition: opacity .2s; }
   .bring { fill: none; stroke: var(--breaking); stroke-width: calc(3px * var(--s, 1)); transform-box: fill-box; transform-origin: center; animation: ring 1.4s ease-out infinite; }
-  .bubble .btag { font-size: 11px; font-weight: 700; letter-spacing: .1em; fill: var(--breaking); }
+  .bubble .btag { font-size: 12px; font-weight: 700; letter-spacing: .1em; fill: var(--breaking); }
   /* Hot: widely covered right now (orange), next to Breaking (red) */
   .bring.hot { stroke: var(--hot); }
   .bubble .btag.hot { fill: var(--hot); }
@@ -201,11 +204,11 @@
   /* Backgrounders: the broad story of each region, for newcomers. */
   .sum { margin-top: 22px; padding: 22px 26px; }
   .sumlead { margin: 10px 0 0; display: flex; flex-direction: column; gap: 6px; }
-  .sumlead a { font: 600 21px/1.3 var(--display); color: var(--ink); text-decoration: none; max-width: 70ch; }
+  .sumlead a { font: 600 20px/1.3 var(--display); color: var(--ink); text-decoration: none; max-width: 70ch; }
   .sumlead a:hover { text-decoration: underline; }
   .sumstats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 16px 0 4px; }
   .sumstats div { background: var(--bg); border-radius: 10px; padding: 9px 11px; font-size: 13px; color: var(--muted); }
-  .sumstats strong { display: block; font: 650 24px/1.1 var(--display); color: var(--ink); }
+  .sumstats strong { display: block; font: 650 22px/1.1 var(--display); color: var(--ink); }
   /* Facts rows, source tally, coverage bars (Inspora review, 30 Nov 2026). */
   .frows { margin: 12px 0 4px; border-top: 1px solid var(--line); max-width: 640px; }
   .frows > div { display: grid; grid-template-columns: minmax(96px, 8.5em) minmax(0, 1fr); gap: 4px 14px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
@@ -231,13 +234,17 @@
   .wholist .t { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .who .fine { margin: 4px 0 0; max-width: 460px; }
   .cov { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr) auto; gap: 7px 12px; align-items: center; font-size: 14px; max-width: 640px; margin-top: 8px; }
-  .cov .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 14em; }
+  /* A long outlet name shortens; its flag and lean label never do. */
+  .cov .n { display: flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; max-width: 20em; }
+  .cov .n .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .cov .n > :not(.nm) { flex: none; }
+  @media (max-width: 640px) { .cov .n { max-width: 14em; } }
   .cov .c { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .ticks { display: flex; flex-wrap: wrap; gap: 3px; }
   .tk { display: block; width: 7px; height: 16px; border-radius: 2px; background: var(--reported-dot); box-sizing: border-box; }
   .tk.s-corroborated, .tk.s-official { background: var(--confirmed); } .tk.s-disputed { background: var(--disputed); }
   .tk.s-claimed { background: none; border: 1.5px dashed var(--muted); }
-  .sum h3 { margin: 16px 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .sum h3 { margin: 20px 0 4px; font-size: 15px; font-weight: 650; color: var(--ink); }
   .mapcol .bg { margin-top: 22px; padding: 22px 26px; }
   .mapcol .bg p, .mapcol .bg dl, .mapcol .bg ol.tl { max-width: 78ch; }
   .bg { border-color: color-mix(in srgb, var(--loop) 30%, var(--line)); }
@@ -250,7 +257,7 @@
   details.conflict[open] summary::after { content: '−'; }
   .ctitle { font: 600 18px/1.25 var(--display); }
   .since { font-size: 13px; color: var(--muted); }
-  details.conflict h3 { margin: 14px 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  details.conflict h3 { margin: 20px 0 4px; font-size: 15px; font-weight: 650; color: var(--ink); }
   details.conflict p { margin: 0 0 6px; font-size: 15px; line-height: 1.5; }
   dl.sides { margin: 0; font-size: 15px; }
   dl.sides dt { font-weight: 700; margin-top: 8px; }
@@ -258,7 +265,7 @@
   dl.sides dd { margin: 2px 0 0; line-height: 1.5; }
   /* Free event data (events.json): travel advice, UCDP deaths, quakes, satellite fires */
   .facts { margin: 4px 0 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 14px; }
-  .facts h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .facts h3 { margin: 0 0 8px; font-size: 15px; font-weight: 650; color: var(--ink); }
   .facts table { width: 100%; border-collapse: collapse; font-size: 14px; }
   .facts th, .facts td { text-align: left; padding: 4px 6px 4px 0; vertical-align: top; border-top: 1px solid var(--line); }
   .facts th { font-weight: 600; color: var(--muted); font-size: 12px; border-top: 0; }
@@ -311,11 +318,11 @@
   /* The card a ground-report ring opens (4 Dec 2026), in the key's corner. */
   .gcard { width: min(360px, calc(100% - 28px)); font-size: 14px; line-height: 1.45; }
   .gcard .khead b { display: grid; gap: 2px; font: 650 18px/1.2 var(--display); }
-  .gcard .gkick { font: 700 11px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: #b45309; }
+  .gcard .gkick { font: 700 12px/1.2 var(--body); color: #b45309; }
   .gcard p { margin: 8px 0 0; color: var(--muted); }
   .gcard p strong { color: var(--ink); }
   .gcard .gcount { color: var(--ink); font-weight: 600; }
-  .gcard h3 { margin: 12px 0 4px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .gcard h3 { margin: 12px 0 4px; font-size: 15px; font-weight: 650; color: var(--ink); }
   .gcard ul.glist { gap: 2px; font-size: 14px; }
   .gcard .glist li { display: block; }
   .gcard .glist li > :first-child { width: auto; display: grid; }
@@ -348,7 +355,7 @@
   .regionlist { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .regionlist button { width: 100%; height: 100%; justify-content: flex-start; text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
   .regionlist button:hover { border-color: var(--loop); }
-  .regionlist strong { font: 600 17px/1.2 var(--display); }
+  .regionlist strong { font: 600 16px/1.2 var(--display); }
   .regionlist span { font-size: 14px; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) {
     .ring, .bring, .flash, .status.on .pulse-dot, .map.arrive .bubble, .map.arrive .country, .map.arrive .grat, .map.arrive .clabel, .map.arrive .cartouche { animation: none; }
@@ -375,7 +382,7 @@
   .close { border: 0; background: var(--track); border-radius: 999px; min-width: 40px; min-height: 40px; font-size: 18px; }
   .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
   .stats div { background: var(--bg); border-radius: 10px; padding: 8px 10px; font-size: 13px; color: var(--muted); }
-  .stats strong { display: block; font: 650 24px/1.1 var(--display); color: var(--ink); }
+  .stats strong { display: block; font: 650 22px/1.1 var(--display); color: var(--ink); }
   ul.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   ul.plain li { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 5px; }
   ul.plain li:first-child { border-top: 0; }
@@ -436,7 +443,7 @@
        swipeable row, then the map, the preview and "Just in", and the
        longer reading (summary, backgrounder) after them. */
     header.top { gap: 8px 12px; padding: 12px 0 6px; }
-    .brand { font-size: 19px; }
+    .brand { font-size: 18px; }
     nav.crumbs, .bar .sub { display: none; }
     .brieflink { min-height: 34px; font-size: 14px; padding: 0 10px; }
     .status { font-size: 13px; }
@@ -481,16 +488,20 @@
   .pshell .prow .aboutlink { margin-left: auto; min-height: 40px; padding: 0 6px; font-size: 14px; }
   .pshell .prow .aboutlink + itl-alerts { margin-left: 0; }
   .pshell .prow { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px)); }
-  .pshell .brand { font-size: 19px; flex: none; }
+  .pshell .brand { font-size: 18px; flex: none; }
   .pshell .cartouche { position: static; flex: 1; min-width: 0; margin: 0; padding: 0; gap: 10px; border: 0; background: none; box-shadow: none; backdrop-filter: none; max-width: none; animation: none; }
   .pshell .cartouche strong { font: 650 18px/1.1 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
   .pshell .cartouche small, .pshell .cartouche .kick { display: none; }
   .pshell .cartouche > div { min-width: 0; }
   .pshell .cartouche .back { min-height: 44px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
+  /* The arrow alone (its label is read out), so the place's name fits. */
+  .pshell .cartouche .back { min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .pshell .cartouche .back .bk { display: none; }
   .pshell .controls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px; margin: 0; padding: 0 12px; width: 100%; max-width: none; }
   .pshell .controls::-webkit-scrollbar { display: none; }
   .pshell .seg { flex: none; overflow: visible; }
   .pshell .seg button, .pshell .segswitch a { min-height: 44px; padding: 5px 12px; font-size: 14px; }
+  @media (max-width: 374px) { .pshell .prow { gap: 7px; } .pshell .seg button, .pshell .segswitch a { padding: 5px 10px; } }
   .pshell .map { position: absolute; left: 0; right: 0; top: var(--hdr, 104px); bottom: var(--peek, 196px); margin: 0; border: 0; border-radius: 0; transition: none; }
   .pshell .map > svg { width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }
   .pshell .tourcap { position: absolute; z-index: 4; left: 8px; right: 8px; bottom: calc(var(--peek, 196px) + 8px); margin: 0; }
@@ -518,7 +529,7 @@
   .pshell .rest .sd { grid-row: 1 / span 2; width: 9px; height: 9px; margin-top: 6px; border-radius: 50%; background: var(--c, var(--muted)); box-sizing: border-box; }
   .pshell .rest .sd.c-claimed { background: none; border: 1.5px dashed var(--muted); }
   .pshell .rest .h { font-weight: 600; font-size: 15px; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-  .pshell .rest .m { grid-column: 2; font-size: 13px; color: var(--muted); }
+  .pshell .rest .m { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 13px; color: var(--muted); }
   .pshell .pabout { margin: 0; font-size: 14px; }
   .pshell .armcard { display: grid; gap: 6px; margin-bottom: 10px; }
   .pshell .armcard strong { font: 650 20px/1.15 var(--display); }
@@ -539,7 +550,7 @@
   .sdots i.on { background: var(--ink); }
   .spanel .sbody { flex: 1; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 18px 22px 28px; padding-bottom: max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
   .spanel h2 { margin: 2px 0 0; font: 650 26px/1.15 var(--display); }
-  .spanel h3 { margin: 14px 0 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .spanel h3 { margin: 20px 0 0; font-size: 15px; font-weight: 650; color: var(--ink); }
   .spanel .about { margin: 0; color: var(--muted); }
   /* The story panel leads with the news (UI review S2, 3 Dec 2026): place line, then the headline. */
   .spanel .splace { margin: 2px 0 -4px; font-size: 14px; font-weight: 600; color: var(--muted); }
@@ -551,13 +562,13 @@
   .tl2 li { padding: 0 0 0 12px; border-left: 3px solid var(--track); font-size: 14px; }
   .tl2 li.new { border-left-color: var(--loop); }
   .tl2 time { display: block; font-weight: 600; font-size: 13px; color: var(--muted); }
-  .tl2 li.new time::after { content: ' · new'; color: var(--loop); }
+  .tl2 li.new time::after { content: ' new'; color: var(--loop); }
   .tlnote { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
   .tlnote b { color: var(--loop); }
   .recnote { display: block; font-size: 13px; color: var(--muted); }
   .spanel .frows { margin: 4px 0 0; }
   .spanel .btn { align-self: flex-start; margin-top: 12px; }
-  .chip.c-brkchip { background: var(--breaking); color: #fff; } .chip.c-hotchip { background: var(--hot); color: #fff; }
+  .chip.c-brkchip { background: var(--breaking); color: var(--on-loop); } .chip.c-hotchip { background: var(--hot); color: var(--on-loop); }
   .spanel .sacts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .btn.ghost { background: transparent; color: var(--loop); border: 1px solid var(--line); }
   /* Share card viewer */
@@ -581,7 +592,7 @@
   .lpill { display: flex; align-items: center; gap: 10px; width: max-content; min-width: 0; max-width: min(46%, 440px); border: 0; border-radius: 18px; padding: 8px 14px 9px 12px; min-height: 44px; font-size: 14px; font-weight: 600; text-align: left; }
   .lpill .tx { display: grid; gap: 1px; min-width: 0; }
   .lpill .ln { font-size: 12px; font-weight: 500; line-height: 1.3; color: color-mix(in srgb, var(--bg) 72%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lpill .ln .k { font-size: 12px; }
+  .lpill .ln > span + span { margin-left: 5px; }
   .lpill .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--pill-red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pill-red) 30%, transparent); animation: lpulse 1.6s ease-in-out infinite; }
   .lpill.hot .dot { background: var(--pill-hot); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pill-hot) 30%, transparent); }
   /* With the story panel open on desktop, the pill moves under the map card so the panel never hides it. */
@@ -604,10 +615,10 @@
   .mscale .sb { display: grid; gap: 4px; }
   .mscale .sl { display: flex; justify-content: space-between; color: var(--muted); font-weight: 500; white-space: nowrap; }
   .mscale .sr { height: 7px; border: 1.5px solid var(--ink); border-radius: 2px; background: linear-gradient(90deg, var(--ink) 50%, var(--raise) 50%); }
-  .mscale .sn { display: grid; justify-items: center; gap: 1px; font-size: 10px; letter-spacing: .06em; }
+  .mscale .sn { display: grid; justify-items: center; gap: 1px; font-size: 11px; letter-spacing: .06em; }
   .map:not(.zoomed) .mscale { display: none; }
   @keyframes lpulse { 50% { box-shadow: 0 0 0 7px transparent; } }
-  .lpill .k, .lcard .k { flex: none; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pill-red); }
+  .lpill .k, .lcard .k { flex: none; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pill-red); }
   .lpill.hot .k, .lcard .hot .k { color: var(--pill-hot); }
   .lpill .h { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; line-height: 1.3; overflow-wrap: anywhere; }
   .lpill .more { flex: none; color: color-mix(in srgb, var(--bg) 70%, transparent); font-weight: 500; padding-left: 9px; border-left: 1px solid color-mix(in srgb, var(--bg) 25%, transparent); white-space: nowrap; }
@@ -768,11 +779,9 @@
   .steps li.cur::before { box-shadow: 0 0 0 4px color-mix(in srgb, var(--loop) 25%, transparent); }
   .steps p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
   /* "Today in Washington": a short guided tour of the day's top stories. */
-  .tourbtn { border: 1px solid var(--line); background: var(--raise); color: var(--ink); border-radius: 999px; min-height: 40px; padding: 0 16px; font-weight: 600; font-size: 15px; white-space: nowrap; }
-  .tourbtn:hover { border-color: var(--loop); color: var(--loop); }
   .tourcap { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: color-mix(in srgb, var(--raise) 94%, transparent); backdrop-filter: blur(6px); border: 1px solid color-mix(in srgb, var(--loop) 40%, var(--line)); border-radius: 14px; padding: 12px 14px; box-shadow: 0 10px 30px -14px rgba(20, 24, 60, .45); animation: slidein .4s ease-out both; }
   .tourcap .tcap { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--loop); }
-  .tourcap .th { flex: 1 1 320px; min-width: 0; font: 600 17px/1.3 var(--display); color: var(--ink); text-decoration: none; }
+  .tourcap .th { flex: 1 1 320px; min-width: 0; font: 600 16px/1.3 var(--display); color: var(--ink); text-decoration: none; }
   .tourcap .th:hover { text-decoration: underline; }
   .tourcap .tm { font-size: 13px; color: var(--muted); flex-basis: 100%; order: 3; }
   .tourcap .tb { display: flex; gap: 6px; margin-left: auto; }
@@ -828,7 +837,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/latin-america/">Latin America and the Caribbean: Venezuela, Cuba, Haiti and Mexico</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=0c685a34bb').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=0c685a34bb');</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=88bbd5cff0').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=88bbd5cff0');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -841,15 +850,13 @@
       node: 'us-politics', home: 'usa', homeLabel: 'United States', label: 'US politics', short: 'US', country: 'United States of America',
       capital: 'Washington', model: 'capitol', modelAt: [-98, 38.2],
       blurb: "Its own map: Washington's arenas on their real buildings, the elections and the states.",
-      homeSmall: 'Washington, the elections and the states. Pick a bubble to zoom in.',
-      homeSub: 'Washington, the elections and the states, from tracked voices and outlets across the spectrum. Bubble size is posts and articles; colour is where its top story stands; a moving line joins two places that share a story. Zoom into Washington to see each arena on its real building.',
+      homeSub: 'Washington, the elections and the states, from our sources across the spectrum. Bubble size is posts and articles; colour is where its top story stands; a moving line joins two places that share a story. Zoom into Washington to see each arena on its real building.',
     },
     ca: {
       node: 'ca-politics', home: 'canada', homeLabel: 'Canada', label: 'Canadian politics', short: 'Canada', country: 'Canada',
       capital: 'Ottawa', model: 'peace-tower', modelAt: [-97, 61],
       blurb: 'Its own map: Ottawa\'s arenas along Wellington Street, the provinces, the polls, and Canada and the US.',
-      homeSmall: 'Ottawa, the provinces, the polls, and Canada and the US. Pick a bubble to zoom in.',
-      homeSub: 'Ottawa, the provinces, the polls, and Canada and the US, from tracked voices and outlets across the spectrum, in English for now. Bubble size is posts and articles; colour is where its top story stands; a moving line joins two places that share a story. Zoom into Ottawa to see each arena on its real building.',
+      homeSub: 'Ottawa, the provinces, the polls, and Canada and the US, from our sources across the spectrum, in English for now. Bubble size is posts and articles; colour is where its top story stands; a moving line joins two places that share a story. Zoom into Ottawa to see each arena on its real building.',
     },
   };
   // The segment on screen. The page switches segments in place (no reload),
@@ -928,7 +935,8 @@
     }
     return cut > 0 ? s.slice(0, cut).replace(/[\s,;:–—-]+$/, '') : oneLine(s, 96);
   }
-  const oneLine = (t, n = 200) => { const s = String(t || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/[\s,;:–-]+\S*$/, '') + '…' : s; };
+  // One line of a report's text, without the web address it often ends on ("reut.rs/4BQWoWe").
+  const oneLine = (t, n = 200) => { const s = String(t || '').replace(/(?:https?:\/\/|\bwww\.)\S+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,6}\/\S+/gi, '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/[\s,;:–-]+\S*$/, '') + '…' : s; };
   const ago = (iso) => {
     const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
     if (m < 1) return 'just now';
@@ -954,19 +962,19 @@
   const tallyCounts = (t = []) => ({ sources: t.filter((x) => x.kind === 'source').length, claims: t.filter((x) => x.kind === 'claim').length, other: t.filter((x) => x.kind === 'other').length });
   // Counting squares take the story's status colour, like the map Key (4 Dec 2026).
   const squares = (t = [], st = '') => `<span class="tally${st ? ` st-${esc(st)}` : ''}" aria-hidden="true">${t.map((x) => `<i class="sq k-${esc(x.kind)}"></i>`).join('')}</span>`;
-  const tallyText = (t) => { const c = tallyCounts(t); return [plural(c.sources, 'independent source'), c.claims ? plural(c.claims, "side's claim") : '', c.other ? `${c.other} more that don't count` : ''].filter(Boolean).join(' · '); };
+  const tallyText = (t) => { const c = tallyCounts(t); return [plural(c.sources, 'independent source'), c.claims ? `${c.claims} ${c.claims === 1 ? "side's claim" : "sides' claims"}` : '', c.other ? `${c.other} more that ${c.other === 1 ? "doesn't" : "don't"} count` : ''].filter(Boolean).join(', '); };
   const whoReported = (t = [], st = '') => !t.length ? '' : `<details class="who${st ? ` st-${esc(st)}` : ''}"><summary>${squares(t)}<span>${esc(tallyText(t))}</span></summary>
     <ol class="wholist">${t.map((x) => `<li><i class="sq k-${esc(x.kind)}"></i><span>${esc(x.name)}${x.country ? stateTag(x.country) : ''}${x.kind === 'claim' ? ' <em>claims</em>' : x.kind === 'other' ? " <em>doesn't count</em>" : ''}</span><span class="t">${esc(ago(x.at))}</span></li>`).join('')}</ol>
     <p class="fine">One square per source, in the order they reported. Filled: an independent source, coloured like the map: green once confirmed, amber while reported once, purple when sources disagree. Dashed: a side's own claim, which never counts. Empty: analysts and outside state or partisan media, shown for reach.</p></details>`;
   // Coverage bars: one row per source, one tick per item, coloured by where its story stands.
-  const coverage = (rows = [], max = 24) => !rows.length ? '' : `<div class="cov">${rows.map((r) => `<span class="n">${esc(r.name)}${r.country ? stateTag(r.country) : ''}${NAT && r.lean ? leanTag(r.lean) : ''}</span><span class="ticks" aria-hidden="true">${r.items.slice(0, max).map((s) => `<i class="tk s-${esc(s)}"></i>`).join('')}</span><span class="c">${r.items.length > max ? `+${r.items.length - max} · ` : ''}${plural(r.items.length, r.items.every((s) => s === 'claimed') ? 'claim' : 'item')}</span>`).join('')}</div>`;
+  const coverage = (rows = [], max = 24) => !rows.length ? '' : `<div class="cov">${rows.map((r) => `<span class="n"><span class="nm">${esc(r.name)}</span>${r.country ? stateTag(r.country) : ''}${NAT && r.lean ? leanTag(r.lean) : ''}</span><span class="ticks" aria-hidden="true">${r.items.slice(0, max).map((s) => `<i class="tk s-${esc(s)}"></i>`).join('')}</span><span class="c">${plural(r.items.length, r.items.every((s) => s === 'claimed') ? 'claim' : 'report')}</span>`).join('')}</div>`;
   // Facts rows: short label and value pairs (from the Inspora review).
   const factRows = (rows) => `<dl class="frows">${rows.filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
-  const paceText = (a) => (a.pace == null ? '' : `${a.pace}× usual`);
+  const paceText = (a) => (a.pace == null ? '' : a.pace >= 1.5 ? 'Busier than usual' : a.pace < 0.5 ? 'Quieter than usual' : 'About as busy as usual');
   // Words on the map (UI review S4): "28 reports", and how busy only when it
   // is unusual: "busier than usual" at 1.5× or more, "quiet" at under half.
   const paceWord = (a) => (a.pace == null || a.count < 3 ? '' : a.pace >= 1.5 ? 'busier than usual' : a.pace < 0.5 ? 'quieter than usual' : '');
-  const metaText = (a) => `${plural(a.count, 'report')}${paceWord(a) ? ` · ${paceWord(a)}` : ''}`;
+  const metaText = (a) => `${plural(a.count, 'report')}${paceWord(a) ? `, ${paceWord(a)}` : ''}`;
   // Needs history to compare with: the 24h window has none, so nothing pulses there.
   const isBusy = (a) => a.count >= 3 && a.pace != null && a.pace >= 1.5;
 
@@ -1415,7 +1423,7 @@
       const cx = (p.x + q.x) / 2 - side * (dy / dist) * bend, cy = (p.y + q.y) / 2 + side * (dx / dist) * bend;
       const d = `M${p.x.toFixed(1)} ${p.y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`;
       const w = (2 + 4 * Math.sqrt(l.posts / max)) * s;
-      const label = `${l.headline} (links ${nodeLabel(l.from) || l.from} and ${nodeLabel(l.to) || l.to}, ${plural(l.posts, 'item')})`;
+      const label = `${l.headline} (links ${nodeLabel(l.from) || l.from} and ${nodeLabel(l.to) || l.to}, ${plural(l.posts, 'report')})`;
       // the curve's middle, for the count
       const mx = 0.25 * p.x + 0.5 * cx + 0.25 * q.x, my = 0.25 * p.y + 0.5 * cy + 0.25 * q.y;
       const pulse = reduceMotion() ? '' : `<circle class="arcpulse" r="${(w * 0.9 + 1.5 * s).toFixed(1)}"><animateMotion dur="${(2.2 + i * 0.3).toFixed(1)}s" repeatCount="indefinite" path="${d}"/></circle>`;
@@ -1719,20 +1727,21 @@
 
   function cartouche() {
     if (state.view === 'world') {
-      // A country's politics has a way back out to the world map.
-      return NAT ? `<div class="cartouche"><a class="back" href="index.html${state.demo ? '?demo=1' : ''}" data-goseg="" style="display:inline-flex;align-items:center;text-decoration:none" aria-label="Back to the world map (Geopolitics)">← World</a><div><span class="kick">${esc(SEG.label)}</span><strong>${esc(SEG.homeLabel)}</strong><small>${esc(SEG.homeSmall)}</small>${!state.tour && state.api?.live?.tour({ now: new Date(), n: 3 }).length ? `<button class="playtour" data-tour>▶ Play today in ${esc(SEG.capital)}</button>` : ''}</div></div>` : '';
+      // A country's politics has a way back out to the world map. One row (26 Dec
+      // 2026): the tall card hid the States and Provinces bubbles behind it.
+      return NAT ? `<div class="cartouche"><a class="back" href="index.html${state.demo ? '?demo=1' : ''}" data-goseg="" style="display:inline-flex;align-items:center;text-decoration:none" aria-label="Back to the world map (Geopolitics)">←<span class="bk"> World</span></a><div class="one"><strong>${esc(SEG.homeLabel)}</strong>${!state.tour && state.api?.live?.tour({ now: new Date(), n: 3 }).length ? `<button class="playtour" data-tour>▶ Play today in ${esc(SEG.capital)}</button>` : ''}</div></div>` : '';
     }
     const r = regionOf(state.view);
     const t = topicOf(state.view);
     if (t) {
       const up = r || { id: 'world', label: HOME_LABEL };
-      return `<div class="cartouche"><button class="back" data-view="${esc(up.id)}" aria-label="Zoom out to ${esc(up.label)}">← ${esc(up.label)}</button><div><span class="kick">Topic · ${plural(t.stories.length, 'story')}</span><strong>${esc(t.label)}</strong>${state.data?.node?.about ? `<small>${esc(state.data.node.about)}</small>` : ''}</div></div>`;
+      return `<div class="cartouche"><button class="back" data-view="${esc(up.id)}" aria-label="Zoom out to ${esc(up.label)}">←<span class="bk"> ${esc(up.label)}</span></button><div><span class="kick">${plural(t.stories.length, 'story')}</span><strong>${esc(t.label)}</strong>${state.data?.node?.about ? `<small>${esc(state.data.node.about)}</small>` : ''}</div></div>`;
     }
     // Desktop region views have the tabs (UI review W2); phones keep it as their back button.
     if (!PHONE()) return '';
     const bg = state.bg?.regions?.[state.view];
     const kicker = bg?.kicker || (NAT ? state.data?.node?.about : '');
-    return `<div class="cartouche"><button class="back" data-view="world" aria-label="Zoom out to the ${NAT ? esc(SEG.short) : 'world'} map">← ${HOME_LABEL}</button><div><span class="kick">Zoomed in</span><strong>${esc(r?.label || '')}</strong>${kicker ? `<small>${esc(kicker)}</small>` : ''}</div></div>`;
+    return `<div class="cartouche"><button class="back" data-view="world" aria-label="Zoom out to the ${NAT ? esc(SEG.short) : 'world'} map">←<span class="bk"> ${HOME_LABEL}</span></button><div><strong>${esc(r?.label || '')}</strong>${kicker ? `<small>${esc(kicker)}</small>` : ''}</div></div>`;
   }
 
   const dateText = (iso) => {
@@ -1809,7 +1818,7 @@
         <div><span class="big">${last.best.toLocaleString()}</span> in ${esc(dateText(last.month))} <span class="muted">(range ${last.low.toLocaleString()} to ${last.high.toLocaleString()}${trend ? `, ${esc(trend)}` : ''})</span></div>
         <div class="bars" role="img" aria-label="Deaths per month: ${esc(months.map((m) => `${mon(m)} ${m.best}`).join(', '))}">${months.map((m, i) => `<i class="${i === months.length - 1 ? 'last' : ''}" style="height:${Math.max(3, (m.best / max) * 100).toFixed(0)}%" title="${esc(dateText(m.month))}: ${m.best.toLocaleString()}"></i>`).join('')}</div>
         <div class="months">${months.map((m) => `<span>${esc(mon(m).slice(0, 1))}</span>`).join('')}</div>
-        ${top.length ? `<p class="muted" style="margin:6px 0 0">${top.map(([n, b]) => `${esc(n)} ${b.toLocaleString()}`).join(' · ')}</p>` : ''}
+        ${top.length ? `<p class="muted" style="margin:6px 0 0">${top.map(([n, b]) => `${esc(n)} ${b.toLocaleString()}`).join(', ')}</p>` : ''}
         <p class="fine">Best estimates from news and NGO reports, coded by researchers, about a month behind; not live, and not the same count as the figures below. ${esc(ev.credits?.ucdp || '')}.</p>`;
     }
     const signals = liveSignals(regionId, names, ev);
@@ -1823,25 +1832,25 @@
     const down = (ev.outages || []).filter((o) => !o.end && names.includes(o.country));
     const watched = names.filter((n) => ev.internet?.[n]).length;
     if (watched) {
-      rows.push(['Internet', down.length ? down.map((o) => `<a class="down" href="https://ioda.inetintel.cc.gatech.edu/country/${esc(o.iso)}" target="_blank" rel="noopener">${esc(o.country)} −${o.pct}%</a> since ${esc(hhmm(o.start))}`).join(' · ') : `Normal in all ${watched} countries we watch`]);
+      rows.push(['Internet', down.length ? down.map((o) => `<a class="down" href="https://ioda.inetintel.cc.gatech.edu/country/${esc(o.iso)}" target="_blank" rel="noopener">${esc(o.country)} −${o.pct}%</a> since ${esc(hhmm(o.start))}`).join(', ') : `Normal in all ${watched} countries we watch`]);
       credits.push('Internet: IODA, Georgia Tech, networks answering pings against their last week');
     }
     const pts = Object.entries(ev.air?.points || {}).filter(([c]) => names.includes(c));
     if (pts.length) {
       const empty = new Set((ev.airspace || []).filter((o) => !o.end).map((o) => o.country));
-      rows.push(['Planes overhead', pts.map(([c, p]) => `<span${empty.has(c) ? ' class="down"' : ''}>${esc(c)} ${p.n}${p.usual != null ? ` <span class="muted">(usual ${Math.round(p.usual)})</span>` : ''}</span>`).join(' · ') + ` <span class="muted">· ${esc(ago(ev.air.at))}</span>`]);
+      rows.push(['Planes overhead', pts.map(([c, p]) => `<span${empty.has(c) ? ' class="down"' : ''}>${esc(c)} ${p.n}${p.usual != null ? ` <span class="muted">(usual ${Math.round(p.usual)})</span>` : ''}</span>`).join(', ') + ` <span class="muted">${esc(ago(ev.air.at))}</span>`]);
       credits.push('Planes: adsb.lol (ODbL), only where its receivers reach; none over Iran, Iraq or Russia');
     }
     const mil = ev.military?.regions?.[regionId];
     if (mil != null) rows.push(['Military aircraft', `${mil} broadcasting their position <span class="muted">(most fly without)</span>`]);
     const straits = Object.entries(ev.transits || {}).filter(([, x]) => x.region === regionId);
     if (straits.length) {
-      rows.push(['Ships a day', straits.map(([, x]) => `<span${x.change != null && x.change <= -25 ? ' class="down"' : ''}>${esc(x.short)} ${esc(String(Math.round(x.perDay)))}${x.yearAgo != null ? ` <span class="muted">(${esc(String(Math.round(x.yearAgo)))} a year ago)</span>` : ''}</span>`).join(' · ') + ` <span class="muted">· week to ${esc(dateText(straits[0][1].latest))}</span>`]);
+      rows.push(['Ships a day', straits.map(([, x]) => `<span${x.change != null && x.change <= -25 ? ' class="down"' : ''}>${esc(x.short)} ${esc(String(Math.round(x.perDay)))}${x.yearAgo != null ? ` <span class="muted">(${esc(String(Math.round(x.yearAgo)))} a year ago)</span>` : ''}</span>`).join(', ') + ` <span class="muted">· week to ${esc(dateText(straits[0][1].latest))}</span>`]);
       credits.push('Ships: Source: International Monetary Fund, PortWatch, about 3 days behind');
     }
     const warned = names.filter((n) => ev.airspaceWarnings?.[n]);
     if (ev.airspaceWarnings) {
-      rows.push(['EU airspace warnings', warned.length ? warned.map((n) => `<a href="${safeUrl(ev.airspaceWarnings[n])}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ') : 'None for this region']);
+      rows.push(['EU airspace warnings', warned.length ? warned.map((n) => `<a href="${safeUrl(ev.airspaceWarnings[n])}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ') : 'None for this region']);
       credits.push('Airspace: EASA conflict zone bulletins, warnings to European airlines');
     }
     if (regionId === 'east-asia' && ev.pla?.latest) {
@@ -1855,7 +1864,7 @@
       // Japan's Joint Staff reports, last 7 days (15 Dec 2026, weekly source discovery).
       const w = ev.nearJapan.week;
       const part = (n, what) => `${n} ${what}`;
-      rows.push(['Near Japan, last 7 days', `<a href="https://www.mod.go.jp/js/press/index-en.html" target="_blank" rel="noopener">China: ${part(w.chinaShips, 'ship reports')}, ${part(w.chinaAircraft, 'aircraft reports')} · Russia: ${part(w.russiaShips, 'ship reports')}, ${part(w.russiaAircraft, 'aircraft reports')}</a>`]);
+      rows.push(['Near Japan, last 7 days', `<a href="https://www.mod.go.jp/js/press/index-en.html" target="_blank" rel="noopener">China: ${part(w.chinaShips, 'ship reports')}, ${part(w.chinaAircraft, 'aircraft reports')}; Russia: ${part(w.russiaShips, 'ship reports')}, ${part(w.russiaAircraft, 'aircraft reports')}</a>`]);
       credits.push("Near Japan: Japan's Joint Staff press releases, one report per sighting");
     }
     if (regionId === 'eastern-europe' && ev.uaAlerts?.at) {
@@ -1890,9 +1899,9 @@
     const list = timelinesHere();
     if (!list.length) return '';
     const region = regionOf(state.view);
-    const item = (x) => `<li><a class="tlrow" href="/timelines/${esc(x.slug)}/${x.play ? 'play/' : ''}"><span><strong>${esc(x.title)}</strong><small>${esc(tlDay(x))}${x.last ? ` · last turn ${esc(dateText(x.last.date))}` : ''}</small></span>${x.play ? `<span class="tlplay" aria-label="Play">${PLAY_SVG}</span>` : '<span class="tlread">Read ›</span>'}</a></li>`;
-    if (!region) return `<a class="tlall ${cls}" href="/timelines/"><strong>Timelines</strong><span>How each story on the map started and where it stands · ${list.length} stories ›</span></a>`;
-    return `<section class="tlway ${cls}" aria-labelledby="tlh-${cls}"><div class="tlhead"><h2 id="tlh-${cls}">Timelines${cls === 'tlsheet' ? ` · ${esc(region.label)}` : ''}</h2><a href="/timelines/">All timelines ›</a></div>${cls === 'tlpanel' ? '<p class="fine" style="margin:0 0 4px">How each story in this region started and where it stands.</p>' : ''}<ul>${list.map(item).join('')}</ul></section>`;
+    const item = (x) => `<li><a class="tlrow" href="/timelines/${esc(x.slug)}/${x.play ? 'play/' : ''}"><span><strong>${esc(x.title)}</strong><small>${esc(tlDay(x))}${x.last ? `, last change ${esc(dateText(x.last.date))}` : ''}</small></span>${x.play ? `<span class="tlplay" aria-label="Play">${PLAY_SVG}</span>` : '<span class="tlread">Read ›</span>'}</a></li>`;
+    if (!region) return `<a class="tlall ${cls}" href="/timelines/"><strong>Timelines</strong><span>How each story on the map started and where it stands</span></a>`;
+    return `<section class="tlway ${cls}" aria-labelledby="tlh-${cls}"><div class="tlhead"><h2 id="tlh-${cls}">Timelines</h2><a href="/timelines/">All timelines ›</a></div>${cls === 'tlpanel' ? '<p class="fine" style="margin:0 0 4px">How each story in this region started and where it stands.</p>' : ''}<ul>${list.map(item).join('')}</ul></section>`;
   }
 
   function background() {
@@ -1904,7 +1913,7 @@
     const hits = (c) => (t ? (c.places || []).filter((p) => p === t.id || t.stories.includes(p)).length : 0);
     const best = t ? bg.conflicts.reduce((b, c, i) => (hits(c) > hits(bg.conflicts[b]) ? i : b), 0) : 0;
     const conflicts = bg.conflicts.map((c, i) => `<details class="conflict"${i === best ? ' open' : ''}>
-        <summary><span class="ctitle">${esc(c.title)}</span><span class="since">${c.since ? `Since ${esc(dateText(c.since))} · ${esc(howLong(c.since))}` : esc(c.sinceText || '')}</span></summary>
+        <summary><span class="ctitle">${esc(c.title)}</span><span class="since">${c.since ? `Since ${esc(dateText(c.since))}, ${esc(howLong(c.since))}` : esc(c.sinceText || '')}</span></summary>
         <h3>How it started</h3>${c.started.map((t) => `<p>${esc(t)}</p>`).join('')}
         <h3>What each side wants</h3><dl class="sides">${c.goals.map((g) => `<dt>${esc(g.side)}</dt><dd>${esc(g.text)}</dd>`).join('')}</dl>
         ${c.figures.length ? `<h3>By the numbers</h3><div class="figs">${c.figures.map((f) => `<div class="fig"><strong>${esc(f.value)}</strong><span>${esc(f.label)}</span><a href="${safeUrl(f.url)}" target="_blank" rel="noopener">${esc(f.source)}, ${esc(dateText(f.asOf))}</a></div>`).join('')}</div>` : ''}
@@ -1913,12 +1922,11 @@
         ${c.places?.some(label) ? `<div class="chips" aria-label="Places on the map">${c.places.filter(label).map((p) => `<button data-pick="${esc(p)}">${esc(label(p))}</button>`).join('')}</div>` : ''}
       </details>`).join('');
     return `<section class="panel bg" aria-labelledby="bgh">
-      <p class="eyebrow">Background · start here</p>
       <h2 id="bgh">${esc(bg.title)}</h2>
       <p class="lede">${esc(bg.lede)}</p>
       ${factsBlock(regionOf(state.view).id, bg)}
       ${conflicts}
-      <p class="fine"><a href="/${esc(regionOf(state.view).id)}/">Read the background as a page you can share</a> · <a href="/about/">How In the Loop works</a></p>
+      <p class="fine"><a href="/${esc(regionOf(state.view).id)}/">Read the background as a page you can share</a> <a style="margin-left:12px" href="/about/">How In the Loop works</a></p>
       <p class="fine">Written by In the Loop on ${esc(dateText(state.bg.reviewed))} from the sources linked, and updated by hand. Figures are the latest we found that day, not live. Death tolls in wars are hard to verify and sources count differently, so we name who counted.</p>
     </section>`;
   }
@@ -1929,8 +1937,8 @@
   function summaryPanel(d) {
     const s = d.summary;
     if (!s) return '';
-    const head = `<p class="eyebrow">Last ${s.hours} hours · updates live</p><h2 id="sumh">${d.node.topic ? `What happened: ${esc(d.node.label)}` : `What happened in ${d.node.id === 'middle-east' ? 'the ' : ''}${esc(d.node.label)}`}</h2>${NAT && state.view === 'world' && s.top.some((x) => x.topicId) ? `<button class="tourbtn" data-tour style="margin-top:10px">▶ Take the tour: today in ${esc(SEG.capital)}</button>` : ''}`;
-    if (!s.posts) return `<section class="panel sum" aria-labelledby="sumh">${head}<p class="muted">Nothing from tracked voices or outlets in the last ${s.hours} hours.</p></section>`;
+    const head = `<p class="eyebrow">Last ${s.hours} hours</p><h2 id="sumh">${d.node.topic ? `What happened: ${esc(d.node.label)}` : `What happened in ${d.node.id === 'middle-east' ? 'the ' : ''}${esc(d.node.label)}`}</h2>`;
+    if (!s.posts) return `<section class="panel sum" aria-labelledby="sumh">${head}<p class="muted">Nothing from our sources in the last ${s.hours} hours.</p></section>`;
     const by = (x) => {
       const n = x.sources.length;
       if (factsLine(x)) return esc(factsLine(x));
@@ -1942,7 +1950,7 @@
     const [top, ...more] = s.top;
     // Facts rows (30 Nov 2026, from the Inspora review): label and value
     // pairs instead of number tiles, quicker to scan.
-    const statusCell = `<span class="fstat c-${esc(top.status)}">${esc(storyStatus(top))}</span><small>${by(top)}</small>`;
+    const statusCell = `<span class="fstat c-${esc(top.status)}">${esc(storyStatus(top))}</span>${top.tally?.length ? '' : `<small>${by(top)}</small>`}`;
     return `<section class="panel sum" aria-labelledby="sumh">${head}
       <div class="sumlead"><span class="muted" style="font-size:14px">Busiest story</span><a href="${safeUrl(top.url)}" target="_blank" rel="noopener">${esc(top.headline)}</a></div>
       ${factRows([
@@ -1953,12 +1961,12 @@
         ['Sides', top.claimedBy?.length ? esc(claimText(top)) : ''],
         ['Who reported', whoReported(top.tally, top.status)],
       ])}
-      <h3>Across the region</h3>
+      <h3>${NAT && state.view === 'world' ? `Across ${esc(SEG.label)}` : `Across ${d.node.id === 'middle-east' ? 'the ' : ''}${esc(d.node.label)}`}</h3>
       ${factRows([
         ['Stories', `${s.stories}<small>${s.confirmed} confirmed by 2+ sources${s.disputed ? `, ${s.disputed} disputed` : ''}</small>`],
         [`New in ${s.recentHours}h`, String(s.newStories)],
-        ['Pace', s.pace == null ? '<small>no earlier posts to compare</small>' : `${s.pace}×<small>the pace earlier in the day</small>`],
-        ['Busiest place', s.busiestPlace ? `${esc(s.busiestPlace.label)}<small>${plural(s.busiestPlace.count, 'item')}</small>` : ''],
+        ['Pace', s.pace == null ? '<small>no earlier posts to compare</small>' : `${s.pace >= 1.5 ? 'Busier' : s.pace < 0.67 ? 'Quieter' : 'About the same'}<small>${s.pace >= 1.5 || s.pace < 0.67 ? 'than' : 'as'} earlier in the day</small>`],
+        ['Busiest place', s.busiestPlace ? `${esc(s.busiestPlace.label)}<small>${plural(s.busiestPlace.count, 'report')}</small>` : ''],
       ])}
       <p class="muted" style="margin:6px 0 0;font-size:14px">From ${plural(s.posts - s.articles, 'post')} and ${plural(s.articles, 'article')} by ${plural(s.sources, 'source')}.</p>
       ${s.coverage?.length ? `<h3>Who's covering it</h3>${coverage(s.coverage)}<p class="fine">One tick per post or article, coloured by where its story stands. Dashed: a side's own claims.</p>` : ''}
@@ -1970,14 +1978,14 @@
   // Today's split (outlet lean, idea 6): what mostly the left covers, what both sides cover, what mostly the right covers.
   function splitSection(sp) {
     if (!sp) return '';
-    const col = (pile, label, colour) => `<div class="spcol" style="--c:${colour}"><b>${label}</b>${sp[pile].length ? sp[pile].map((x) => `<a class="txt" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(oneLine(x.headline, 110))}<small>${x.place ? `${esc(x.place.label)} · ` : ''}${plural(x.counts.n, 'outlet')}${pile === 'both' ? '' : ` · ${x.counts[pile]} ${pile}-leaning`}</small></a>`).join('') : '<small>Nothing today</small>'}</div>`;
+    const col = (pile, label, colour) => `<div class="spcol" style="--c:${colour}"><b>${label}</b>${sp[pile].length ? sp[pile].map((x) => `<a class="txt" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(oneLine(x.headline, 110))}<small>${x.place ? `${esc(x.place.label)}, ` : ''}${plural(x.counts.n, 'outlet')}${pile === 'both' ? '' : `, ${x.counts[pile]} ${pile}-leaning`}</small></a>`).join('') : '<small>Nothing today</small>'}</div>`;
     return `<h3>What each side is covering</h3><div class="split3">${col('left', 'Mostly left-leaning outlets', 'var(--lean-left)')}${col('both', 'Both sides', 'var(--muted)')}${col('right', 'Mostly right-leaning outlets', 'var(--lean-right)')}</div><p class="fine">${SEG_KEY === 'ca' ? 'Canadian' : 'US'} scale, last 24 hours. "Mostly" allows for the mix of outlets we follow.</p>`;
   }
 
   function regionList() {
     if (!state.bg || NAT) return '';
     const items = regions().filter((r) => state.bg.regions[r.id]).map((r) => `<li><button data-view="${esc(r.id)}"><strong>${esc(r.label)}</strong><span>${esc(state.bg.regions[r.id].teaser)}</span></button></li>`).join('');
-    const segItems = Object.entries(SEGS).filter(([, g]) => state.api.maps[g.home]).map(([k, g]) => `<li><button data-seg="${k}"><strong>${esc(g.homeLabel)} · ${esc(g.label)}</strong><span>${esc(g.blurb)}</span></button></li>`).join('');
+    const segItems = Object.entries(SEGS).filter(([, g]) => state.api.maps[g.home]).map(([k, g]) => `<li><button data-seg="${k}"><strong>${esc(g.label)}</strong><span>${esc(g.blurb)}</span></button></li>`).join('');
     return `<section class="panel regions" aria-labelledby="rh"><h2 id="rh">The regions we follow</h2><ul class="regionlist">${items}${segItems}</ul><p class="fine">Pick one to zoom in and read how it started, what each side wants and why it's on the map now.</p></section>`;
   }
 
@@ -1987,16 +1995,16 @@
     const st = a.count ? a.status : 'quiet';
     const stories = a.storylines.length
       ? `<ul class="plain">${a.storylines.map((s) => `<li>
-          <div class="row"><span class="chip c-${esc(s.status)}">${esc(storyStatus(s))}</span>${NAT ? oneSideChip(s.lean) : ''}<span>${esc(ago(s.firstSeen))}</span><span>${plural(s.posts, 'item')}${s.articles ? ` (${s.articles} ${s.articles === 1 ? 'article' : 'articles'})` : ''}${s.sources.length ? ` · ${s.sources.slice(0, 3).map((n) => esc(n) + (s.flags?.[n] || ['partisan', 'unverified'].includes(s.creds?.[n]?.short) ? stateTag(s.flags?.[n], false, s.creds?.[n]) : '')).join(', ')}` : ''}</span></div>
+          <div class="row"><span class="chip c-${esc(s.status)}">${esc(storyStatus(s))}</span>${NAT ? oneSideChip(s.lean) : ''}<span>${esc(ago(s.firstSeen))}</span><span>${plural(s.posts, 'report')}</span><span>${s.sources.length ? `${s.sources.slice(0, 3).map((n) => esc(n) + (s.flags?.[n] || ['partisan', 'unverified'].includes(s.creds?.[n]?.short) ? stateTag(s.flags?.[n], false, s.creds?.[n]) : '')).join(', ')}` : ''}</span></div>
           <a class="txt" href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(oneLine(s.text, 220))}</a>${evidenceList(s)}${NAT && s.lean?.spectrum?.length > 2 ? leanStrip(s.lean) : ''}
         </li>`).join('')}</ul>`
-      : `<p class="muted" style="margin:0">Nothing from tracked voices in the last ${esc(state.window)}.</p>`;
+      : `<p class="muted" style="margin:0">Nothing from our sources in the last ${esc(state.window)}.</p>`;
     return `<section class="panel" aria-labelledby="dh">
       <div class="phead"><h2 id="dh">${esc(a.label)}</h2><button class="close" id="close" aria-label="Close ${esc(a.label)}">×</button></div>
       ${a.about ? `<p class="about">${esc(a.about)}</p>` : ''}
       <div class="stats">
-        <div><strong>${a.count}</strong>posts and articles in ${esc(state.window)}</div>
-        <div><strong>${a.pace == null ? '–' : `${a.pace}×`}</strong>${a.pace == null ? 'no earlier posts' : 'its usual pace'}</div>
+        <div><strong>${a.count}</strong>${a.count === 1 ? 'report' : 'reports'} in ${esc(state.window)}</div>
+        ${a.pace == null ? '' : `<div><strong>${paceText(a).split(' ')[0]}</strong>${paceText(a).split(' ').slice(1).join(' ')}</div>`}
         <div><strong>${a.voices}</strong>${a.voices === 1 ? 'outlet' : 'outlets'}</div>
       </div>
       <div class="row" style="margin-bottom:8px"><span class="chip c-${st}">${esc(STATUS[st])}</span><span>its top story</span></div>
@@ -2058,7 +2066,7 @@
     const when = (iso) => new Date(iso).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' });
     const shown = ev.length > 8 ? [...ev.slice(0, 2), ...ev.slice(-6)] : ev;
     return `<h3>How it developed</h3>
-      <p class="tlnote">${plural(ev.length, 'moment')} since ${esc(when(st.firstSeen))}${since ? (fresh ? ` · <b>${fresh} new since you last looked</b>` : ' · nothing new since you last looked') : ''}</p>
+      <p class="tlnote">${plural(ev.length, 'moment')} since ${esc(when(st.firstSeen))}${since ? (fresh ? `, <b>${fresh} new since you last looked</b>` : ', nothing new since you last looked') : ''}</p>
       <ol class="tl2">${shown.map((e, k) => `${ev.length > 8 && k === 2 ? `<li><time>…</time>${ev.length - 8} more moments on the story's page</li>` : ''}<li class="${since && Date.parse(e.at) > since ? 'new' : ''}"><time datetime="${esc(e.at)}">${esc(when(e.at))}</time>${momentText(e, claimed)}</li>`).join('')}</ol>`;
   }
   // A claiming source's track record (stories.json records, 30 days): what
@@ -2118,7 +2126,12 @@
     const i = seq.indexOf(a.id);
     const lead = leadOf(a);
     const st = a.count ? a.status : 'quiet';
-    const alert = [...(d.breaking || []), ...(d.hot || [])].find((b) => b.topicId === a.id || b.trail?.includes(a.id));
+    // Breaking or Hot belongs to a story, not its place: only the storyline the
+    // alert is about wears the chip (26 Dec 2026), here and in "More from".
+    const alertChip = (x) => {
+      const b = x?.uri && [...(d.breaking || []), ...(d.hot || [])].find((y) => y.id === x.uri || y.uris?.includes(x.uri));
+      return b ? `<span class="chip ${b.kind === 'hot' ? 'c-hotchip' : 'c-brkchip'}">${b.kind === 'hot' ? 'Hot' : 'Breaking'}</span>` : '';
+    };
     const parent = state.api.live.trail(a.id).at(-2);
     const stored = storedOf(a, lead);
     const key = stored ? state.api.links.storyKey(stored.id) : null;
@@ -2130,28 +2143,29 @@
     const others = a.storylines.filter((x) => x !== lead && !same.has(x.uri));
     const updates = others.length
       ? `<ul class="plain">${others.map((x) => `<li>
-          <div class="row"><span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span><span>${esc(ago(x.firstSeen))}</span><span>${plural(x.posts, 'item')}${x.sources.length ? ` · ${x.sources.slice(0, 3).map((n) => esc(n) + (x.flags?.[n] || ['partisan', 'unverified'].includes(x.creds?.[n]?.short) ? stateTag(x.flags?.[n], false, x.creds?.[n]) : '')).join(', ')}` : ''}</span></div>
+          <div class="row">${alertChip(x)}<span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span><span>${esc(ago(x.firstSeen))}</span><span>${plural(x.posts, 'report')}</span><span>${x.sources.length ? `${x.sources.slice(0, 3).map((n) => esc(n) + (x.flags?.[n] || ['partisan', 'unverified'].includes(x.creds?.[n]?.short) ? stateTag(x.flags?.[n], false, x.creds?.[n]) : '')).join(', ')}` : ''}</span></div>
           <a class="txt" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(oneLine(x.text, 220))}</a>${evidenceList(x)}
         </li>`).join('')}</ul>`
       : '';
     const records = (stored?.sides || []).map((x) => recordLine(x.by)).filter(Boolean);
     const nav = seq.length > 1 ? `<div class="spos"><b>${i + 1} of ${seq.length}</b> today<span class="sdots" aria-hidden="true">${seq.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</span></div>
         <button class="ib" data-step="-1" aria-label="Previous story"${i <= 0 ? ' disabled' : ''}>←</button><button class="ib" data-step="1" aria-label="Next story"${i >= seq.length - 1 ? ' disabled' : ''}>→</button>` : '<div class="spos"></div>';
-    const where = `${a.label}${parent && parent.id !== SEG_NODE ? ` · ${parent.label}` : ''}`;
+    const where = `${a.label}${parent && parent.id !== SEG_NODE ? `, in ${parent.label}` : ''}`;
     const full = key ? `story/${key}/` : `briefing.html?node=${encodeURIComponent(a.id)}&since=24h${state.demo ? '&demo=1' : ''}`;
     return `<section class="spanel" role="dialog" aria-labelledby="sph" data-story="${esc(a.id)}">
       <div class="stop"><button class="ib" id="close" aria-label="Close ${esc(a.label)}">×</button>${nav}</div>
       <div class="sbody">
-        <div class="row">${alert ? `<span class="chip ${alert.kind === 'hot' ? 'c-hotchip' : 'c-brkchip'}">${alert.kind === 'hot' ? 'Hot' : 'Breaking'}</span>` : ''}<span class="chip c-${esc(lead ? lead.status : stored ? stored.status : st)}">${esc(lead ? storyStatus(lead) : stored ? storyStatus(stored) : STATUS[st])}</span>${NAT ? oneSideChip(lead?.lean) : ''}</div>
+        <div class="row">${alertChip(lead)}<span class="chip c-${esc(lead ? lead.status : stored ? stored.status : st)}">${esc(lead ? storyStatus(lead) : stored ? storyStatus(stored) : STATUS[st])}</span>${NAT ? oneSideChip(lead?.lean) : ''}</div>
         <p class="splace">${esc(where)}</p>
         <h2 id="sph" class="shead" tabindex="-1">${lead ? `<a class="txt" href="${safeUrl(lead.url)}" target="_blank" rel="noopener">${esc(title)}</a>` : esc(title)}</h2>
         ${!lead && stored ? `<p class="about">No new reports in the last ${esc(state.window)}; last one ${esc(ago(stored.lastSeen))}.</p>` : ''}
         ${lead ? evidenceList(lead) : ''}
         ${factRows([
-          ['Status', lead ? `<span class="fstat c-${esc(lead.status)}">${esc(storyStatus(lead))}</span><small>${esc(factsLine(lead) || plural(lead.sources.length, 'source'))}</small>` : stored ? `<span class="fstat c-${esc(stored.status)}">${esc(storyStatus(stored))}</span><small>${plural(stored.sources?.length || 0, 'source')}</small>` : esc(STATUS[st])],
+          // The chip above says the status and "Who reported" the sources, so this row only fills in when there is no tally.
+          ['Status', lead ? (lead.tally?.length ? '' : `<span class="fstat c-${esc(lead.status)}">${esc(storyStatus(lead))}</span><small>${plural(lead.sources.length, 'source')}</small>`) : stored ? `<span class="fstat c-${esc(stored.status)}">${esc(storyStatus(stored))}</span><small>${plural(stored.sources?.length || 0, 'source')}</small>` : esc(STATUS[st])],
           ['First reported', lead ? `${esc(ago(lead.firstSeen))}${lead.firstBy ? `<small>by ${esc(lead.firstBy)}</small>` : ''}` : stored ? esc(ago(stored.firstSeen)) : ''],
           ['Latest update', lead ? esc(ago(lead.lastSeen || a.latest)) : a.latest ? esc(ago(a.latest)) : ''],
-          ['Pace', a.pace == null ? '' : `${a.pace}×<small>its usual pace, ${plural(a.count, 'item')} here in ${esc(state.window)}</small>`],
+          ['Pace', a.pace == null ? '' : `${paceText(a)}<small>${plural(a.count, 'report')} from ${esc(a.label)} in the last ${esc(state.window)}</small>`],
           ['Sides', (lead || stored)?.claimedBy?.length ? `${esc(claimText(lead || stored))}${records.map((r) => `<span class="recnote">${esc(r)}</span>`).join('')}` : ''],
           ['Who reported', lead?.tally?.length ? whoReported(lead.tally, lead.status) : ''],
           ['Who covers it', NAT ? leanStrip(lead?.lean) : ''],
@@ -2159,7 +2173,7 @@
         ${NAT && lead?.framing ? `<h3>How each side words it</h3>${leanWords(lead.framing)}` : ''}
         ${steps(a.track)}
         ${stored ? timeline(stored, key) : ''}
-        ${updates ? `<h3>More from ${esc(a.label)}</h3>${updates}` : !lead && !stored ? `<p class="muted" style="margin:0">Nothing from tracked voices in the last ${esc(state.window)}.</p>` : ''}
+        ${updates ? `<h3>More from ${esc(a.label)}</h3>${updates}` : !lead && !stored ? `<p class="muted" style="margin:0">Nothing from our sources in the last ${esc(state.window)}.</p>` : ''}
         ${a.coverage?.length ? `<h3>Who's covering it</h3>${coverage(a.coverage)}` : ''}
         ${a.about ? `<h3>About this place</h3><p class="about">${esc(a.about)}</p>` : ''}
         <div class="sacts"><a class="btn" href="${full}"${key ? ` data-storypage="${esc(key)}"` : ''}>Open the full story ›</a><button class="btn ghost" data-card="${esc(a.id)}">Share card</button>${window.itlSignup?.on ? `<button class="btn ghost" data-follow="${esc(a.id)}" data-label="${esc(a.label)}">Follow</button>` : ''}</div>
@@ -2282,7 +2296,7 @@
   // Nothing picked: what you can click on this map, so the next step is obvious.
   function topicList(d) {
     const t = topicOf(state.view);
-    const items = d.areas.map((a) => `<li><button data-${a.topic || a.region ? 'view' : 'pick'}="${esc(a.id)}"><strong>${esc(a.label)}${a.topic ? ` · ${plural(a.stories, 'story')} ›` : a.region ? ` · ${plural(a.stories, NAT ? 'arena' : 'topic')} ›` : ''}${a.track ? ` · ${esc(a.track.label)}` : ''}</strong>${a.about ? `<span>${esc(a.about)}</span>` : ''}<span>${a.count ? `${plural(a.count, 'item')} in ${esc(state.window)}` : `Quiet in the last ${esc(state.window)}`}</span></button></li>`).join('');
+    const items = d.areas.map((a) => `<li><button data-${a.topic || a.region ? 'view' : 'pick'}="${esc(a.id)}"><strong>${esc(a.label)}${a.topic || a.region ? ' ›' : ''}</strong>${a.track ? `<span>${esc(a.track.label)}</span>` : ''}${a.about ? `<span>${esc(a.about)}</span>` : ''}<span>${a.topic ? `${plural(a.stories, 'story')}, ` : a.region ? `${plural(a.stories, NAT ? 'arena' : 'topic')}, ` : ''}${a.count ? `${plural(a.count, 'report')} in ${esc(state.window)}` : `quiet in the last ${esc(state.window)}`}</span></button></li>`).join('');
     return `<section class="panel" aria-labelledby="th">
       <h2 id="th">${t ? 'Stories in this topic' : NAT ? (state.view === 'world' ? `On the ${esc(SEG.short)} map` : `Arenas in ${esc(SEG.capital)}`) : 'Topics in this region'}</h2>
       <ul class="topiclist">${items}</ul>
@@ -2296,7 +2310,7 @@
       ${items.length ? `<ul class="plain feedlist" id="feedlist" tabindex="0" aria-label="Newest posts and articles" style="margin-top:8px">${items.map((p) => `<li class="${isFresh(p.uri) ? 'fresh' : ''}">
         <div class="row"><strong style="color:var(--ink)">${esc(ago(p.at))}</strong><span class="area-tag">${esc(p.topicLabel)}</span><span>${esc(p.who)}${tagged(p) ? stateTag(p.country, false, p.cred) : ''}${NAT ? leanTag(p.lean) : ''}</span>${p.telegram ? '<span class="area-tag news-tag">Telegram</span>' : p.news ? '<span class="area-tag news-tag">Article</span>' : ''}${isFresh(p.uri) ? '<strong style="color:var(--loop)">Live</strong>' : ''}</div>
         <a class="txt" href="${safeUrl(p.url)}" target="_blank" rel="noopener">${esc(oneLine(p.text))}</a>
-      </li>`).join('')}</ul>` : '<p class="muted" style="margin:8px 0 0">Nothing from tracked voices in the last day.</p>'}
+      </li>`).join('')}</ul>` : '<p class="muted" style="margin:8px 0 0">Nothing from our sources in the last day.</p>'}
     </section>`;
   }
 
@@ -2317,7 +2331,7 @@
       ? `<a class="go" href="${safeUrl(b.url)}" target="_blank" rel="noopener" aria-label="Read ${esc(b.headline)}">Read ›</a>`
       : `<button class="go" data-alert="${esc(b.id)}" aria-label="Open ${esc(b.headline)}">Open ›</button>`);
     if (state.pillOpen) {
-      return `<div class="lcard" role="dialog" aria-label="Breaking and hot news"><div class="lhead"><span>Live now · ${esc(d.node.label)}</span><button data-lpill aria-label="Close">×</button></div>
+      return `<div class="lcard" role="dialog" aria-label="Breaking and hot news"><div class="lhead"><span>Live now in ${esc(d.node.label)}</span><button data-lpill aria-label="Close">×</button></div>
         <ul>${list.slice(0, 8).map((b) => `<li class="${b.kind === 'hot' ? 'hot' : 'brk'}"><span class="k">● ${word(b)}</span><span class="h">${esc(b.headline)}</span><span class="m">${meta(b)}</span>${openBtn(b)}</li>`).join('')}</ul></div>`;
     }
     const [top] = list;
@@ -2328,7 +2342,7 @@
     // words, then the headline on up to two lines. The squares stay in the
     // opened card, where they have a caption.
     const n = factsLine(top) || plural(top.outlets, 'source');
-    return `<div role="status"><button class="lpill${top.kind === 'hot' ? ' hot' : ''}" data-lpill aria-expanded="false" aria-label="${word(top)}, ${esc(n)}: ${esc(top.headline)}${rest ? `, and ${rest} more` : ''}. Show all"><span class="dot"></span><span class="tx"><span class="ln"><span class="k">${word(top)}</span>${top.kind !== 'hot' && top.brokeAt ? ` · ${esc(ago(top.brokeAt))}` : ''} · ${esc(n)}${top.topicLabel ? ` · ${esc(top.topicLabel)}` : ''}</span><span class="h">${esc(top.headline)}</span></span>${moreText ? `<span class="more">${moreText}</span>` : ''}</button></div>`;
+    return `<div role="status"><button class="lpill${top.kind === 'hot' ? ' hot' : ''}" data-lpill aria-expanded="false" aria-label="${word(top)}, ${esc(n)}: ${esc(top.headline)}${rest ? `, and ${rest} more` : ''}. Show all"><span class="dot"></span><span class="tx"><span class="ln"><span class="k">${word(top)}</span>${top.kind !== 'hot' && top.brokeAt ? ` <span>${esc(ago(top.brokeAt))}</span>` : ''} <span>${esc(PHONE() ? n.replace(/^Confirmed by | independent/g, '') : n.replace(' independent', ''))}</span>${top.topicLabel ? ` <span>${esc(top.topicLabel)}</span>` : ''}</span><span class="h">${esc(top.headline)}</span></span>${moreText ? `<span class="more">${moreText}</span>` : ''}</button></div>`;
   }
 
   // The map key (Inspora review, 2 Dec 2026, from its "fabric map"): a small
@@ -2342,7 +2356,7 @@
       ['<i class="sw c-disputed"></i>', 'Top story: sources disagree'],
       ['<i class="sw" style="background:none;border:2px dashed var(--muted)"></i>', 'Top story: one side\'s claim'],
       ['<span><i class="sw" style="width:8px;height:8px;background:color-mix(in srgb, var(--muted) 30%, transparent)"></i></span>', 'Quiet'],
-      [ring('color-mix(in srgb, var(--muted) 60%, transparent)'), 'Pulsing ring: at least 1.5× its usual pace'],
+      [ring('color-mix(in srgb, var(--muted) 60%, transparent)'), 'Pulsing ring: busier than usual'],
       [ring('var(--breaking)'), 'Breaking: a new event, 2+ sources within 30 min'],
       [ring('var(--hot)'), 'Hot: still developing, widely covered'],
       ['<span class="ksize"><i></i><i></i><i></i></span>', 'Bubble size: posts and articles'],
@@ -2364,7 +2378,7 @@
     const name = g.place.replace(/ Province$/, '');
     const recent = (g.recent || [g.latest]).filter(Boolean);
     const site = (() => { try { return new URL(recent[0]?.url).origin; } catch { return 'https://sh1n.org'; } })();
-    return `<div class="kcard gcard" role="dialog" aria-labelledby="gh"><div class="khead"><b id="gh"><span class="gkick">Ground reports · unverified</span>${esc(name)}</b><button class="ib" data-ground-close aria-label="Close">×</button></div>
+    return `<div class="kcard gcard" role="dialog" aria-labelledby="gh"><div class="khead"><b id="gh"><span class="gkick">Unverified ground reports</span>${esc(name)}</b><button class="ib" data-ground-close aria-label="Close">×</button></div>
       <p class="gcount">${plural(g.count, 'report')} from here in the last 12 hours, the latest ${esc(ago(g.latest.at))}.</p>
       <p>These come from <strong>FromIran</strong>, a network run by Shin (@hey_itsmyturn on X). Anonymous people inside Iran send in what they see and hear: missile launches, air defence fire, blasts, internet cuts.</p>
       <p>No one can check them yet, so we mark them <strong>unverified</strong>. They show on the map, but never confirm a story or make a place look busier.</p>
@@ -2486,8 +2500,8 @@
   }
 
   function connText(d) {
-    if (state.demo) return 'Demo · no live feed';
-    if (state.conn === 'open') return `<strong style="color:var(--ink)">Live</strong> · following ${plural(d.voices, 'voice')}`;
+    if (state.demo) return 'Demo, no live feed';
+    if (state.conn === 'open') return `<strong style="color:var(--ink)">Live</strong><span>following ${plural(d.voices, 'source')}</span>`;
     if (state.conn === 'reconnecting') return 'Reconnecting…';
     return 'Connecting…';
   }
@@ -2558,11 +2572,11 @@
       state.ptopHtml ??= top.innerHTML;
       const bits = seg ? [`Its own map of ${SEGS[seg]?.homeLabel}`] : a ? [`${plural(a.count, 'report')} in the last ${state.window}`, paceWord(a), a.stories ? plural(a.stories, a.region ? (NAT ? 'arena' : 'topic') : 'story') : ''] : [];
       const lead = a?.storylines?.[0]?.headline || (a?.region && state.api.live.tour({ now: new Date(), n: 12 }).find((x) => state.api.live.trail(x.topicId).some((t) => t.id === a.id))?.headline);
-      top.innerHTML = `<div class="armcard" role="status"><strong>${esc(name || '')}</strong><span class="m">${esc(bits.filter(Boolean).join(' · '))}</span>${lead ? `<span class="top">${esc(lead)}</span>` : ''}<button class="open" data-armopen>Open ${esc(name || '')}</button></div>`;
+      top.innerHTML = `<div class="armcard" role="status"><strong>${esc(name || '')}</strong><span class="m">${esc(bits.filter(Boolean).join(', '))}</span>${lead ? `<span class="top">${esc(lead)}</span>` : ''}<button class="open" data-armopen>Open ${esc(name || '')}</button></div>`;
       top.querySelector('[data-armopen]').addEventListener('click', (e) => { e.stopPropagation(); el.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
       return;
     }
-    const meta = seg ? `Its own map of ${SEGS[seg]?.homeLabel}` : a ? `${plural(a.count, 'item')} in the last ${state.window}${a.count ? ` · ${STATUS[a.status] || ''}` : ''}` : '';
+    const meta = seg ? `Its own map of ${SEGS[seg]?.homeLabel}` : a ? `${plural(a.count, 'report')} in the last ${state.window}${a.count && STATUS[a.status] ? `. Top story: ${STATUS[a.status].toLowerCase()}` : ''}` : '';
     const hint = document.createElement('div');
     hint.className = 'taphint';
     hint.setAttribute('role', 'status');
@@ -2680,8 +2694,8 @@
     const row = (x) => {
       const f = factsLine(x);
       const st = STATUS[x.status] || '';
-      const what = /^Confirmed/.test(f) ? f : [st, f].filter(Boolean).join(' · ');
-      return `<li><button data-pick="${esc(x.topicId)}"><i class="sd c-${esc(x.status || 'reported')}" aria-hidden="true"></i><span class="h">${esc(x.headline)}</span><span class="m">${esc([what, x.place?.label || nodeLabel(x.topicId), ago(x.lastSeen || x.firstSeen)].filter(Boolean).join(' · '))}</span></button></li>`;
+      const what = /^Confirmed/.test(f) ? f : [st, f].filter(Boolean).join(', ');
+      return `<li><button data-pick="${esc(x.topicId)}"><i class="sd c-${esc(x.status || 'reported')}" aria-hidden="true"></i><span class="h">${esc(x.headline)}</span><span class="m">${[what, x.place?.label || nodeLabel(x.topicId), ago(x.lastSeen || x.firstSeen)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join(' ')}</span></button></li>`;
     };
     return `<ul class="rest" aria-label="Top stories">${list.map(row).join('')}</ul>`;
   }
@@ -3031,8 +3045,8 @@
     const sub = topic && (active.length || d.other)
       ? `${plural(byCount.reduce((s, a) => s + a.count, 0) + (d.other || 0), 'report')} in the last ${state.window}: ${[...byCount.slice(0, 4).map((a) => `${a.count} on ${esc(a.label)}`), ...(byCount.length > 4 ? [`${byCount.slice(4).reduce((s, a) => s + a.count, 0)} on ${plural(byCount.length - 4, 'other story')}`] : []), ...(d.other ? [`${d.other} general`] : [])].join(', ')}.${hot.length ? ` Busier than usual: ${esc(hot.join(', '))}.` : ''}`
       : active.length
-      ? `${plural(active.reduce((s, a) => s + a.count, 0), 'item')} from tracked voices and outlets in the last ${state.window} across ${plural(active.length, world ? 'region' : topic ? 'story' : 'topic')}.${hot.length ? ` Busier than usual: ${esc(hot.join(', '))}.` : ''}`
-      : `No posts or articles from tracked voices in the last ${state.window}.`;
+      ? `${plural(active.reduce((s, a) => s + a.count, 0), 'report')} from our sources in the last ${state.window} across ${plural(active.length, world ? 'region' : topic ? 'story' : 'topic')}.${hot.length ? ` Busier than usual: ${esc(hot.join(', '))}.` : ''}`
+      : `No reports from our sources in the last ${state.window}.`;
     const how = topic ? 'Click a story to preview it, then open its page.' : 'Click a topic to see its stories.';
     const crumbs = [['world', HOME_LABEL], ...(region ? [[region.id, region.label]] : []), ...(topic ? [[topic.id, topic.label]] : [])];
     const here = region?.id || (topic ? topic.id : 'world');
@@ -3459,7 +3473,7 @@
     if (!t || t.i < 0) return '';
     const x = t.list[t.i];
     const who = esc(factsLine(x)) || (x.sources.length === 1 ? `by ${esc(x.sources[0])}` : `${plural(x.sources.length, 'source')}`);
-    return `<div class="tourcap" role="status" style="--dur:${STOP_MS}ms"><span class="tcap">Today in ${esc(SEG?.capital || '')} · ${t.i + 1} of ${t.list.length}</span><a class="th" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.headline)}</a><span class="tb"><button class="stop">Stop</button><button class="next">${t.i + 1 < t.list.length ? 'Next ›' : 'Finish'}</button></span><span class="tm"><span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span> ${who} · ${plural(x.posts, 'item')} · ${esc(x.place?.label || nodeLabel(x.topicId) || '')} · latest ${esc(ago(x.lastSeen))}</span><span class="bar2"><i></i></span></div>`;
+    return `<div class="tourcap" role="status" style="--dur:${STOP_MS}ms"><span class="tcap">Today in ${esc(SEG?.capital || '')}, ${t.i + 1} of ${t.list.length}</span><a class="th" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.headline)}</a><span class="tb"><button class="stop">Stop</button><button class="next">${t.i + 1 < t.list.length ? 'Next ›' : 'Finish'}</button></span><span class="tm"><span class="chip c-${esc(x.status)}">${esc(storyStatus(x))}</span> ${who} · ${plural(x.posts, 'item')} · ${esc(x.place?.label || nodeLabel(x.topicId) || '')} · latest ${esc(ago(x.lastSeen))}</span><span class="bar2"><i></i></span></div>`;
   }
 
   // `v`: a view just worked out for the screen as it is, so it isn't done twice.
@@ -3491,7 +3505,7 @@
 
   function maybeTour() {
     // Today's loop is never offered on its own (4 Dec 2026): phones start it
-    // with the "▶ Today's loop" button, desktop with "Take the tour" (no autoplay,
+    // with the "▶ Today's loop" button, desktop with "Play today in …" on the map (no autoplay,
     // 1 Dec 2026). Only ?clip=1 (recording the daily clip) plays it by itself.
     if (CLIP && PHONE()) setTimeout(startTour, 1500);
   }

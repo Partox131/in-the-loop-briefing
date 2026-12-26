@@ -6,15 +6,15 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=0c685a34bb';
-import { KEEP_PER_VOICE } from './snapshot.js?v=0c685a34bb';
-import { rankPosts } from './rank.js?v=0c685a34bb';
-import { sameHeadline } from './similar.js?v=0c685a34bb';
-import { buildStorylines } from './storylines.js?v=0c685a34bb';
-import { byDid, voicesFor } from './voices.js?v=0c685a34bb';
-import { servedSegment, viewOf, windowKey } from './views.js?v=0c685a34bb';
-import { conflictOfNode, roleOf } from './credibility.js?v=0c685a34bb';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=0c685a34bb';
+import { buildBrief } from './brief.js?v=88bbd5cff0';
+import { KEEP_PER_VOICE } from './snapshot.js?v=88bbd5cff0';
+import { rankPosts } from './rank.js?v=88bbd5cff0';
+import { sameHeadline } from './similar.js?v=88bbd5cff0';
+import { buildStorylines } from './storylines.js?v=88bbd5cff0';
+import { byDid, voicesFor } from './voices.js?v=88bbd5cff0';
+import { servedSegment, viewOf, windowKey } from './views.js?v=88bbd5cff0';
+import { conflictOfNode, roleOf } from './credibility.js?v=88bbd5cff0';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=88bbd5cff0';
 
 const HOUR = 3_600_000;
 
@@ -186,15 +186,43 @@ export function storyCard(s, baseline = null) {
 }
 
 /**
+ * The day's storylines under a node, grouped once (26 Dec 2026). A segment's
+ * map, its regions, topics, alerts and Today's loop all pick from this one
+ * list: each used to group its own posts, and since matching depends on which
+ * posts are in the pile, one story could say 8 sources in the alert and 5 in
+ * its panel.
+ */
+export function dayStories({ posts, hierarchy: h, node, now, lookbackHours = 24 }) {
+  const scope = new Set([node, ...h.descendants(node)]);
+  const t = now.getTime();
+  return buildStorylines(posts.filter((p) => {
+    const at = Date.parse(p.createdAt);
+    return scope.has(p.topicId) && at >= t - lookbackHours * HOUR && at <= t + 5 * 60_000;
+  }));
+}
+
+/**
+ * The topic a storyline sits under in a view (`scope`: the view's node and
+ * everything below it): its lead report's topic, else the one most of its
+ * reports are about. Null when the story belongs somewhere else.
+ */
+export function topicIn(s, scope) {
+  if (scope.has(s.lead.topicId)) return s.lead.topicId;
+  const main = mainTopic(s.posts);
+  return scope.has(main) ? main : null;
+}
+
+/**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=0c685a34bb').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=88bbd5cff0').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
  * @param {number} [o.lookbackHours] what "usual" is measured over (default 24)
+ * @param {Array} [o.stories]    the segment's storylines (dayStories); grouped here when missing
  */
-export function liveView({ posts, hierarchy: h, node, now, windowHours = 1, lookbackHours = 24 }) {
+export function liveView({ posts, hierarchy: h, node, now, windowHours = 1, lookbackHours = 24, stories: grouped = dayStories({ posts, hierarchy: h, node, now, lookbackHours }) }) {
   const scope = new Set([node, ...h.descendants(node)]);
   const t = now.getTime();
   const winStart = t - windowHours * HOUR;
@@ -217,8 +245,10 @@ export function liveView({ posts, hierarchy: h, node, now, windowHours = 1, look
   // so the panel said "Reported once · 1 source" while the alert and the
   // summary counted 8 sources for the same story.
   const storiesAt = new Map();
-  for (const s of buildStorylines([...byPlace.values()].flat())) {
-    const at = childOf(h, s.lead.topicId, node) || 'other';
+  for (const s of grouped) {
+    const topic = topicIn(s, scope);
+    if (!topic) continue;
+    const at = childOf(h, topic, node) || 'other';
     if (!storiesAt.has(at)) storiesAt.set(at, []);
     storiesAt.get(at).push(s);
   }
@@ -484,7 +514,7 @@ export function alertHeadline(s, { kind = 'breaking', now = new Date() } = {}) {
   return best ? best.h : cleanHeadline(storyHeadline(s), s.lead);
 }
 
-export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=0c685a34bb';
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=88bbd5cff0';
 
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
@@ -540,7 +570,7 @@ export function firstSentence(t) {
  * the most sources are covering. Storylines come from buildStorylines, which
  * joins posts and articles about the same event by links, quotes and wording.
  */
-export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6, lookbackHours = 24, topN = 3 }) {
+export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6, lookbackHours = 24, topN = 3, stories: grouped = dayStories({ posts, hierarchy: h, node, now, lookbackHours }) }) {
   const under = new Set(h.descendants(node));
   const scope = new Set([node, ...under]);
   const t = now.getTime();
@@ -550,7 +580,7 @@ export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6,
     const at = Date.parse(p.createdAt);
     return scope.has(p.topicId) && at >= lookStart && at <= t + 5 * 60_000;
   });
-  const stories = buildStorylines(day);
+  const stories = grouped.filter((s) => topicIn(s, scope));
   const recent = day.filter((p) => Date.parse(p.createdAt) >= recentStart).length;
   const earlier = day.length - recent;
   // The place most of the posts are about. For a story, the place of the
@@ -860,7 +890,7 @@ function topicPaces(posts, h, now, rules = HOT, lookbackHours = BREAKING.lookbac
  * Each has `kind` ('breaking' | 'hot') and names the node its posts are mostly
  * about (a story, else a topic or region) so the map can point at it.
  */
-export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREAKING.lookbackHours }) {
+export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREAKING.lookbackHours, stories = dayStories({ posts, hierarchy: h, node, now, lookbackHours }) }) {
   const scope = new Set([node, ...h.descendants(node)]);
   const t = now.getTime();
   const recent = posts.filter((p) => scope.has(p.topicId) && t - timeOf(p) < lookbackHours * HOUR && timeOf(p) <= t + 5 * 60_000);
@@ -878,7 +908,8 @@ export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREA
     active.get(a).add(w);
   }
   const needOf = (topicId) => hotBar(active.get(areaOf(topicId))?.size || 0);
-  return buildStorylines(recent)
+  return stories
+    .filter((s) => topicIn(s, scope))
     .map((s) => ({ s, a: alertOf(s, now, { topicPace: paces.get(mainTopic(s.posts)) ?? null, need: needOf(mainTopic(s.posts)) }) }))
     .filter((x) => x.a)
     .sort((x, y) => Number(y.a.kind === 'breaking') - Number(x.a.kind === 'breaking') || y.a.outlets - x.a.outlets || Date.parse(y.s.firstSeen) - Date.parse(x.s.firstSeen))
@@ -929,7 +960,8 @@ export function mergeAlerts(list, more, h, node) {
  * and the share card. Independent sources come from the story's source tally
  * (`tallyOf`); a side's own claims and outside voices are counted apart and
  * never as confirmation. `line` is the words: "Confirmed by 8 independent
- * sources", "2 independent sources", "1 side's claim".
+ * sources", "2 independent sources", "1 side's claim". A story confirmed by a
+ * side's claim plus one witness says exactly that, never "Confirmed by 1".
  */
 export function storyFacts(x) {
   const t = x?.tally || [];
@@ -938,7 +970,12 @@ export function storyFacts(x) {
   const other = t.filter((k) => k.kind === 'other').length;
   const n = `${independent} independent source${independent === 1 ? '' : 's'}`;
   const confirmed = x?.status === 'corroborated' || x?.status === 'official';
-  const line = independent ? (confirmed ? `Confirmed by ${n}` : n) : claims ? `${claims} side's claim${claims === 1 ? '' : 's'}` : '';
+  const claimed = `${claims} side${claims === 1 ? "'s claim" : "s' claims"}`;
+  let line = '';
+  if (independent > 1) line = confirmed ? `Confirmed by ${n}` : n;
+  else if (independent) line = confirmed && claims ? `${claimed} and ${n}` : n;
+  else if (claims) line = claimed;
+  else if (other) line = 'No independent source yet';
   return { status: x?.status || null, independent, claims, other, line };
 }
 
@@ -953,9 +990,9 @@ export function regionsOf(h, root) {
  * The world map: one bubble per region, adding up its places.
  * Same shape as liveView, so the page draws both the same way.
  */
-export function worldView({ posts, hierarchy: h, node, now, windowHours = 1, lookbackHours = 24 }) {
+export function worldView({ posts, hierarchy: h, node, now, windowHours = 1, lookbackHours = 24, stories = dayStories({ posts, hierarchy: h, node, now, lookbackHours }) }) {
   const areas = regionsOf(h, node).map((id) => {
-    const v = liveView({ posts, hierarchy: h, node: id, now, windowHours, lookbackHours });
+    const v = liveView({ posts, hierarchy: h, node: id, now, windowHours, lookbackHours, stories });
     const count = v.areas.reduce((s, a) => s + a.count, 0);
     const perHour = v.areas.reduce((s, a) => s + a.perHour, 0);
     const usual = v.areas.reduce((s, a) => s + a.usualPerHour, 0);
@@ -1038,9 +1075,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=0c685a34bb').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=0c685a34bb').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=0c685a34bb').Voice[]} o.voices
+ * @param {import('./bsky.js?v=88bbd5cff0').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=88bbd5cff0').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=88bbd5cff0').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null, moreAlerts = [] }) {
@@ -1048,6 +1085,13 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
   let voiceIndex = new Map();
   let meta = { voices: 0, articles: 0, outlets: 0, newsUpdatedAt: null, missingVoices: [], errors: [] };
   let alertCache = { key: null, list: [] };
+  // The segment's storylines, grouped once for every view of the same posts and minute.
+  let storyCache = { key: null, list: [] };
+  const storiesFor = (now) => {
+    const key = `${posts.length}|${posts.at(-1)?.uri}|${Math.floor(now.getTime() / 60_000)}`;
+    if (storyCache.key !== key) storyCache = { key, list: dayStories({ posts, hierarchy: h, node, now, lookbackHours }) };
+    return storyCache.list;
+  };
   // Each post's topic matches, kept between reloads: the 10-minute reload
   // only has to match the posts that are new since the last one.
   const matches = new Map();
@@ -1164,7 +1208,7 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
     tour: ({ now = new Date(), n = 3 } = {}) => {
       if (served?.tour) return served.tour.slice(0, n);
       const seen = new Set();
-      return regionSummary({ posts, hierarchy: h, node, now, lookbackHours, topN: n * 3 }).top
+      return regionSummary({ posts, hierarchy: h, node, now, lookbackHours, topN: n * 3, stories: storiesFor(now) }).top
         .filter((x) => x.topicId && x.topicId !== node && !seen.has(x.topicId) && seen.add(x.topicId))
         .slice(0, n);
     },
@@ -1186,7 +1230,6 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
      * or "world" for one bubble per region.
      */
     view({ now = new Date(), windowHours = 1, region = 'world' } = {}) {
-      const args = { posts, hierarchy: h, now, windowHours, lookbackHours };
       const world = region === 'world' || !h.nodes.has(region) || !(h.get(region).map || isTopic(h, region));
       // A segment with its own map (US politics) shows its own children at
       // home; Geopolitics shows one bubble per region on the world map.
@@ -1197,12 +1240,14 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
       // in them yet (the server builds them after each 3-minute poll); one that
       // is will be in the feed, which overlayLive checks.
       if (ready) return overlayLive(ready, posts, { hierarchy: h, node: world ? node : region, world: world && !home, since: Date.parse(served.generatedAt) - 5 * 60_000, now });
+      const stories = storiesFor(now);
+      const args = { posts, hierarchy: h, now, windowHours, lookbackHours, stories };
       const v = world && !home ? worldView({ ...args, node }) : liveView({ ...args, node: world ? node : region });
-      const summary = world && !home ? null : regionSummary({ posts, hierarchy: h, node: world ? node : region, now, lookbackHours });
+      const summary = world && !home ? null : regionSummary({ posts, hierarchy: h, node: world ? node : region, now, lookbackHours, stories });
       // Breaking and hot news anywhere we follow (the live pill), and which bubbles
       // they sit under. Worked out over the last day, so kept for a minute.
       const key = `${posts.length}|${posts.at(-1)?.uri}|${Math.floor(now.getTime() / 60_000)}`;
-      if (alertCache.key !== key) alertCache = { key, list: mergeAlerts(alertNews({ posts, hierarchy: h, node, now }), moreAlerts, h, node) };
+      if (alertCache.key !== key) alertCache = { key, list: mergeAlerts(alertNews({ posts, hierarchy: h, node, now, stories }), moreAlerts, h, node) };
       // On the world map the pill lists everything; inside a region or topic
       // only what sits under it (30 Nov 2026).
       const here = (b) => world || b.trail.includes(region);
