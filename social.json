@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T18:55:04.489Z",
+  "generatedAt": "2026-12-26T19:11:10.623Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -9,16 +9,16 @@
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
       "stories": 338,
-      "posts": 644,
+      "posts": 652,
       "confirmed": 40,
       "disputed": 0,
-      "newStories": 156,
+      "newStories": 143,
       "busiestPlace": "Lebanon",
       "top": [
         {
           "headline": "Iraq’s Resistance vows reckoning for al-Zaidi, retaliates against US base in Kuwait.",
           "url": "https://www.tehrantimes.com/news/533500/Iraq-s-Resistance-vows-reckoning-for-al-Zaidi-retaliates-against",
-          "page": "https://inthelooplive.com/story/zrizo2py/",
+          "page": "https://inthelooplive.com/story/kaa0ppin/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -29,10 +29,29 @@
             "Arab News",
             "Khaleej Times"
           ],
-          "outletCount": 21,
+          "outletCount": 22,
           "place": "Lebanon",
           "firstSeen": "2026-12-25T19:39:13.000Z",
           "lastSeen": "2026-12-26T16:32:33.000Z"
+        },
+        {
+          "headline": "Two women were killed in Riyadh and 24 other people wounded from fallen debris after Saudi Arabia intercepted a Houthi missile, Saudi authorities said on Saturday.",
+          "url": "https://bsky.app/profile/cnn.com/post/3n5lsj52l372d",
+          "page": "https://inthelooplive.com/?alert=vxjp9tgz&topic=red-sea",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNN",
+            "Reuters",
+            "CNA",
+            "Al-Monitor",
+            "The New Arab",
+            "Shafaq News"
+          ],
+          "outletCount": 17,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-26T10:32:42.000Z",
+          "lastSeen": "2026-12-26T19:05:03.133Z"
         },
         {
           "headline": "Iran reports more tanker fires after mine strikes in Strait of Hormuz.",
@@ -44,11 +63,11 @@
             "Tehran Times",
             "Al Jazeera",
             "Press TV",
+            "TASS",
             "The Cradle",
-            "IRNA",
-            "Mehr News"
+            "IRNA"
           ],
-          "outletCount": 15,
+          "outletCount": 16,
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-25T19:59:02.000Z",
           "lastSeen": "2026-12-26T18:32:09.000Z"
@@ -70,26 +89,7 @@
           "outletCount": 15,
           "place": "Lebanon",
           "firstSeen": "2026-12-25T22:19:53.000Z",
-          "lastSeen": "2026-12-26T18:37:01.000Z"
-        },
-        {
-          "headline": "Two women killed by shrapnel from intercepted Houthi missile in Riyadh region, Saudi authorities say",
-          "url": "https://bsky.app/profile/reuters.com/post/3n5lf44wse42s",
-          "page": "https://inthelooplive.com/story/gbbv928r/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Reuters",
-            "CNA",
-            "Al-Monitor",
-            "The New Arab",
-            "Shafaq News",
-            "The National"
-          ],
-          "outletCount": 14,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-26T14:28:58.000Z",
-          "lastSeen": "2026-12-26T18:17:35.000Z"
+          "lastSeen": "2026-12-26T18:44:03.000Z"
         },
         {
           "headline": "In Pope Leo XIV’s Christmas address, he pointed out civilian deaths in Ukraine, insufficient aid in Gaza and war and hunger in Sudan, as well as homelessness, loneliness and “the …",
@@ -109,6 +109,25 @@
           "place": "Gaza",
           "firstSeen": "2026-12-25T20:06:00.000Z",
           "lastSeen": "2026-12-26T09:51:00.000Z"
+        },
+        {
+          "headline": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
+          "url": "https://bsky.app/profile/theguardian.com/post/3n5lk4r42352l",
+          "page": "https://inthelooplive.com/story/kddk6nb4/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Guardian",
+            "Reuters",
+            "Anadolu Agency",
+            "The New Arab",
+            "Middle East Eye",
+            "South China Morning Post"
+          ],
+          "outletCount": 8,
+          "place": "Yemen and Red Sea",
+          "firstSeen": "2026-12-26T13:25:06.000Z",
+          "lastSeen": "2026-12-26T18:43:21.000Z"
         },
         {
           "headline": "Iraq raises alert to highest level amid rising tensions with Kataib Hezbollah | The Jerusalem Post",
@@ -147,45 +166,13 @@
           "place": "West Bank",
           "firstSeen": "2026-12-25T19:30:00.000Z",
           "lastSeen": "2026-12-26T18:30:06.000Z"
-        },
-        {
-          "headline": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
-          "url": "https://bsky.app/profile/theguardian.com/post/3n5lk4r42352l",
-          "page": "https://inthelooplive.com/story/kddk6nb4/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Guardian",
-            "Reuters",
-            "Anadolu Agency",
-            "The New Arab",
-            "Middle East Eye",
-            "South China Morning Post"
-          ],
-          "outletCount": 7,
-          "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-26T13:25:06.000Z",
-          "lastSeen": "2026-12-26T17:16:39.000Z"
         }
       ],
       "breaking": [],
       "hot": [
         {
-          "headline": "Hezbollah supporters block Beirut airport road as protests resume",
-          "url": "https://www.aa.com.tr/en/middle-east/lebanon-s-middle-east-airlines-cancels-doha-flight-amid-hezbollah-supporters-protests/4172025",
-          "page": "https://inthelooplive.com/story/er279ey7/",
-          "outlets": 10,
-          "names": [
-            "Middle East Eye",
-            "Gulf News",
-            "The New Arab"
-          ],
-          "place": "Lebanon",
-          "firstSeen": "2026-12-25T22:19:53.000Z"
-        },
-        {
-          "headline": "Two women killed, 24 injured by debris from intercepted Houthi missile in Riyadh",
-          "url": "https://bsky.app/profile/reuters.com/post/3n5lf44wse42s",
+          "headline": "Saudi-led coalition intercepts Houthi cruise missile targeting Riyadh region",
+          "url": "https://bsky.app/profile/cnn.com/post/3n5lsj52l372d",
           "page": "https://inthelooplive.com/story/gbbv928r/",
           "outlets": 8,
           "names": [
@@ -194,7 +181,7 @@
             "Shafaq News"
           ],
           "place": "Yemen and Red Sea",
-          "firstSeen": "2026-12-26T14:28:58.000Z"
+          "firstSeen": "2026-12-26T10:32:42.000Z"
         },
         {
           "headline": "Israeli forces kill four in Gaza: civil defense",
@@ -217,10 +204,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 221,
-      "posts": 366,
+      "posts": 367,
       "confirmed": 26,
       "disputed": 1,
-      "newStories": 71,
+      "newStories": 66,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -251,10 +238,10 @@
           "outlets": [
             "Politico",
             "NPR",
-            "Al Jazeera",
-            "POLITICO Europe",
             "The New Arab",
-            "Manila Bulletin"
+            "POLITICO Europe",
+            "Manila Bulletin",
+            "Arab News"
           ],
           "outletCount": 11,
           "place": "Strikes on Ukrainian cities",
@@ -281,23 +268,23 @@
           "lastSeen": "2026-12-26T15:03:00.000Z"
         },
         {
-          "headline": "Zelenskyy: Russia is trying to undermine US diplomatic efforts with its strikes.",
-          "url": "https://www.pravda.com.ua/eng/news/2026/12/26/8069551/",
+          "headline": "Zelenskyy warns of Russia strikes before New Year as thousands without heating in Kyiv.",
+          "url": "https://www.channelnewsasia.com/world/zelenksyy-warn-russia-strike-new-year-6737736",
           "page": "https://inthelooplive.com/story/vs378jnq/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Ukrainska Pravda",
             "CNA",
+            "Ukrainska Pravda",
             "Kyiv Post",
             "Interfax-Ukraine",
             "Daily Sabah",
-            "OSINT Live"
+            "Ukrinform"
           ],
-          "outletCount": 6,
-          "place": "Ukraine–Russia war",
+          "outletCount": 7,
+          "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-26T13:08:00.000Z",
-          "lastSeen": "2026-12-26T18:21:00.000Z"
+          "lastSeen": "2026-12-26T17:40:57.000Z"
         },
         {
           "headline": "Kyiv mayor says city was struck by Russia minutes after Christmas ceasefire ended.",
@@ -385,7 +372,7 @@
       "posts": 40,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 12,
+      "newStories": 11,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -512,28 +499,28 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 81,
-      "posts": 140,
+      "stories": 83,
+      "posts": 143,
       "confirmed": 3,
       "disputed": 0,
       "newStories": 27,
       "busiestPlace": "Cuba",
       "top": [
         {
-          "headline": "US warship spotted off Cuban coast as fears of strike grow",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n5k4lmkvjw2n",
-          "page": "https://inthelooplive.com/?alert=7xkx03jq&topic=cuba",
+          "headline": "US warship spotted off Cuba as fears of military strike mount",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5jwyydrba2g",
+          "page": "https://inthelooplive.com/story/ah9y7fo9/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Al Jazeera",
             "Reuters",
             "France 24",
+            "Al Jazeera",
             "Independent",
-            "Tehran Times",
-            "Washington Examiner"
+            "NBC News",
+            "Tehran Times"
           ],
-          "outletCount": 14,
+          "outletCount": 15,
           "place": "Cuba",
           "firstSeen": "2026-12-26T00:38:09.000Z",
           "lastSeen": "2026-12-26T17:36:44.000Z"
@@ -653,18 +640,32 @@
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "US warship spotted off Cuba as fears of military strike mount",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5jwyydrba2g",
+          "page": "https://inthelooplive.com/story/ah9y7fo9/",
+          "outlets": 4,
+          "names": [
+            "Reuters",
+            "Independent",
+            "NBC News"
+          ],
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T00:38:09.000Z"
+        }
+      ]
     },
     {
       "id": "us-politics",
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 95,
-      "posts": 106,
+      "stories": 93,
+      "posts": 104,
       "confirmed": 1,
       "disputed": 0,
-      "newStories": 26,
+      "newStories": 23,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -790,27 +791,13 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 24,
-      "posts": 25,
+      "stories": 26,
+      "posts": 26,
       "confirmed": 0,
       "disputed": 0,
-      "newStories": 14,
+      "newStories": 15,
       "busiestPlace": "PM and cabinet",
       "top": [
-        {
-          "headline": "Canadian PM Mark Carney: We're in a transformation that is making the U.S. relationship, which is incredibly important, less important, making Canada more independent..",
-          "url": "https://t.me/ClashReport/111851",
-          "page": "https://inthelooplive.com/?segment=ca&alert=vkkztgz3&topic=pm-cabinet",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Clash Report"
-          ],
-          "outletCount": 1,
-          "place": "PM and cabinet",
-          "firstSeen": "2026-12-26T06:51:13.000Z",
-          "lastSeen": "2026-12-26T06:54:48.000Z"
-        },
         {
           "headline": "Feds, Crown corps paid over $1-million to social media influencers since 2020.",
           "url": "https://bsky.app/profile/hilltimes.com/post/3n5lf3xcijn2j",
@@ -824,6 +811,20 @@
           "place": "Agencies and the Bank",
           "firstSeen": "2026-12-26T15:05:01.262Z",
           "lastSeen": "2026-12-26T15:05:01.262Z"
+        },
+        {
+          "headline": "",
+          "url": "https://bsky.app/profile/hilltimes.com/post/3n5lsft72zp2h",
+          "page": "https://inthelooplive.com/?segment=ca&alert=d1kwfnpd&topic=pm-cabinet",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Hill Times"
+          ],
+          "outletCount": 1,
+          "place": "PM and cabinet",
+          "firstSeen": "2026-12-26T19:03:10.982Z",
+          "lastSeen": "2026-12-26T19:03:10.982Z"
         },
         {
           "headline": "CSG Senator Colin Deacon questions how the government can reconcile the new lawful access regime with its legislative efforts to strengthen privacy and cybersecurity protections.",
