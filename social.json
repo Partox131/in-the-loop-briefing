@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T20:31:50.964Z",
+  "generatedAt": "2026-12-26T20:32:46.564Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -177,10 +177,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 228,
-      "posts": 383,
+      "posts": 381,
       "confirmed": 27,
       "disputed": 1,
-      "newStories": 61,
+      "newStories": 62,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -474,7 +474,7 @@
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
       "stories": 93,
-      "posts": 158,
+      "posts": 157,
       "confirmed": 4,
       "disputed": 0,
       "newStories": 35,
