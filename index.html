@@ -827,7 +827,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/latin-america/">Latin America and the Caribbean: Venezuela, Cuba, Haiti and Mexico</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=2323b74953').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=2323b74953');</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=0fcc12a097').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=0fcc12a097');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2888,7 +2888,15 @@
   // (the rewrite's picks first), with who wrote each headline, where it is and its region's map.
   // 14, not 8 (19 Dec 2026): the evening video tells up to 8 stories, and some drop out (Telegram, no map)
   const CLIP_POOL = 14;
-  if (CLIP) window.itlClipStories = () => clipList(state.api?.live.tour({ now: new Date(), n: CLIP_POOL }) || [], CLIP_POOL).map((x) => ({
+  // `more` (the evening video, 25 Dec 2026): every stop, plus each region's and broad topic's top stories, so
+  // tools/news-video.cjs has others to tell once it has left out the morning video's (src/told.js).
+  const clipMore = (live, now) => {
+    const seen = new Set();
+    return [...live.tour({ now, n: 40 }), ...[...live.regions(), ...live.topics()].flatMap((r) => live.view({ now, windowHours: 24, region: r.id }).summary?.top || [])]
+      .filter((x) => x.topicId && !seen.has(x.uri) && seen.add(x.uri));
+  };
+  if (CLIP) window.itlClipStories = ({ more = false } = {}) => (!state.api ? [] : more ? clipMore(state.api.live, new Date()) : clipList(state.api.live.tour({ now: new Date(), n: CLIP_POOL }), CLIP_POOL)).map((x) => ({
+    uri: x.uri || null, topicId: x.topicId,
     headline: x.headline, plain: x.plain || null, by: x.headlineBy || null, at: x.headlineAt || null, url: x.headlineUrl || x.url || null,
     status: x.status, statusWords: storyStatus(x), sources: x.sources, firstSeen: x.firstSeen, lastSeen: x.lastSeen,
     place: x.place?.label || '', lonlat: state.api.live.placeOf(x.place?.id) || state.api.live.placeOf(x.topicId) || null,

@@ -21,13 +21,13 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=2323b74953';
-import { storyKey, storyMapUrl } from './story-links.js?v=2323b74953';
-import { tagUrl } from './utm.js?v=2323b74953';
-import { wordsOf } from './similar.js?v=2323b74953';
-import { rank, explain } from './post-score.js?v=2323b74953';
-import { adviceFor } from './travel-advice.js?v=2323b74953';
-import { COUNTRIES } from './events.js?v=2323b74953';
+import { lengthFor, LIMITS } from './social-publish.js?v=0fcc12a097';
+import { storyKey, storyMapUrl } from './story-links.js?v=0fcc12a097';
+import { tagUrl } from './utm.js?v=0fcc12a097';
+import { wordsOf } from './similar.js?v=0fcc12a097';
+import { rank, explain } from './post-score.js?v=0fcc12a097';
+import { adviceFor } from './travel-advice.js?v=0fcc12a097';
+import { COUNTRIES } from './events.js?v=0fcc12a097';
 
 /** Countries (src/events.js COUNTRIES) a text names, for travel advice. */
 const countriesIn = (text) => {

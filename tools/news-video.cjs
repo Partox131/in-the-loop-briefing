@@ -46,7 +46,7 @@ function serve(root, page) {
   return new Promise((ok) => server.listen(0, '127.0.0.1', () => ok(server)));
 }
 
-async function storiesFrom(browser, url) {
+async function storiesFrom(browser, url, more) {
   const u = new URL(url); u.searchParams.set('clip', '1');
   const ctx = await browser.newContext({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
@@ -54,7 +54,7 @@ async function storiesFrom(browser, url) {
   await page.goto(u.href, { waitUntil: 'load' });
   await page.waitForSelector('.pshell .map svg', { timeout: 60_000 });
   await page.waitForFunction(() => typeof window.itlClipStories === 'function' && window.itlClipStories().length > 0, null, { timeout: 30_000 });
-  const out = await page.evaluate(() => ({ stories: window.itlClipStories(), candidates: window.itlClipCandidates?.() || [] }));
+  const out = await page.evaluate((more) => ({ stories: window.itlClipStories({ more }), candidates: window.itlClipCandidates?.() || [] }), more);
   await ctx.close();
   return out;
 }
@@ -71,6 +71,47 @@ async function eventsDoc() {
   }
 }
 
+/** A file on the web, tried 3 times: its text, or null when it isn't there (404). Throws when it can't be read. */
+async function readWeb(url, wait = 3000) {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
+      if (r.status === 404) return null;
+      if (!r.ok) throw new Error(`${url}: ${r.status}`);
+      return await r.text();
+    } catch (e) {
+      if (i === 3) throw e;
+      await new Promise((ok) => setTimeout(ok, wait * i));
+    }
+  }
+}
+
+/**
+ * What today's morning video told (src/told.js), from the clips branch: its told list, or its
+ * script when it has none. [] when there was no morning video today. When the files can't be
+ * read the run fails: no evening video rather than one that repeats the morning's stories.
+ * TOLD_BASE: where the morning video's files are (to try it elsewhere).
+ */
+async function morningTold(toldFromScript) {
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date());
+  const base = `${process.env.TOLD_BASE || `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'Partox131/in-the-loop-briefing'}/clips`}/loop-geo-${day}`;
+  const list = await readWeb(`${base}.told.json`);
+  if (list) return JSON.parse(list);
+  const script = await readWeb(`${base}.script.txt`);
+  if (!script) console.log('No morning video today: nothing to leave out.');
+  return toldFromScript(script);
+}
+
+/** The server's storylines, or [] (then only the headlines' words tell a repeat). */
+async function storylines() {
+  try {
+    return JSON.parse(await readWeb(process.env.STORYLINES_URL || 'https://api.inthelooplive.com/stories.json')).storylines || [];
+  } catch (e) {
+    console.log(`stories.json not read (${e.message}): repeats are found by their words only`);
+    return [];
+  }
+}
+
 async function main() {
   const [url, out, site, sfx, music] = process.argv.slice(2);
   if (!url || !out || !site) throw new Error('usage: news-video.cjs <clip url> out.mp4 <site dir> [sfx dir] [music.wav]');
@@ -80,14 +121,22 @@ async function main() {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'news-video-'));
   let server = null;
   try {
-    // STORIES_FILE=<file.json>: the stories to tell instead of the live map's (to try the look offline;
-    // not STORIES, which clip.yml already uses for how many stories to tell)
-    const { stories, candidates } = process.env.STORIES_FILE ? { stories: JSON.parse(fs.readFileSync(process.env.STORIES_FILE, 'utf8')), candidates: [] } : await storiesFrom(browser, url);
-    fs.writeFileSync(out.replace(/\.mp4$/, '') + '.stories.json', JSON.stringify(candidates, null, 2) + '\n');
     // up to 8 stories (19 Dec 2026: more news per video, like Fort's 6 to 9); &slot=evening for the evening video
     const q = new URL(url).searchParams;
     const n = Math.min(8, Math.max(1, Number(q.get('n')) || 3));
     const slot = q.get('slot') === 'evening' ? 'evening' : 'morning';
+    // STORIES_FILE=<file.json>: the stories to tell instead of the live map's (to try the look offline;
+    // not STORIES, which clip.yml already uses for how many stories to tell)
+    const { stories: all, candidates } = process.env.STORIES_FILE ? { stories: JSON.parse(fs.readFileSync(process.env.STORIES_FILE, 'utf8')), candidates: [] } : await storiesFrom(browser, url, slot === 'evening');
+    fs.writeFileSync(out.replace(/\.mp4$/, '') + '.stories.json', JSON.stringify(candidates, null, 2) + '\n');
+    // the evening video leaves out what the morning one told (25 Dec 2026)
+    let stories = all;
+    if (slot === 'evening') {
+      const { withoutTold, toldFromScript } = await import(path.join(__dirname, '..', 'src', 'told.js'));
+      const { fresh, repeats } = withoutTold(all, await morningTold(toldFromScript), await storylines());
+      for (const r of repeats) console.log(`left out, told this morning: "${r.headline}" (as "${r.told}")`);
+      stories = fresh;
+    }
     // travel warnings for "what this means for you" (19 Dec 2026); EVENTS_FILE=<file.json> offline, none if the server can't be reached
     const events = await eventsDoc();
     const spec = newsVideoSpec(stories, { n, slot, events });
@@ -158,6 +207,9 @@ async function main() {
     fx.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0:duration=longest,atrim=0:${total.toFixed(2)},alimiter=limit=0.89,loudnorm=I=-14:TP=-1.5:LRA=11[a]`);
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...ins, '-filter_complex', fx.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], { stdio: 'inherit' });
     fs.writeFileSync(out.replace(/\.mp4$/, '') + '.script.txt', spec.segs.map((s) => s.say).join('\n') + '\n');
+    // what it told, so the evening video can leave it out (src/told.js)
+    const { toldOf } = await import(path.join(__dirname, '..', 'src', 'told.js'));
+    fs.writeFileSync(out.replace(/\.mp4$/, '') + '.told.json', JSON.stringify(toldOf(spec), null, 2) + '\n');
     // the whole script and its sources, per video channel (19 Dec 2026; Studio posts the evening video with them)
     fs.writeFileSync(out.replace(/\.mp4$/, '') + '.captions.json', JSON.stringify(videoCaptions(spec, { skip: telegramNames() }), null, 2) + '\n');
     console.log(`Wrote ${out}: ${total.toFixed(1)} s, ${spec.stories} stories, ${count} frames`);
@@ -179,5 +231,5 @@ function telegramNames() {
   return [];
 }
 
-module.exports = { timing };
+module.exports = { timing, readWeb };
 if (require.main === module) main().catch((e) => { console.error(e.message || e); process.exit(1); });
