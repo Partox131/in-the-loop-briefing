@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T23:29:37.725Z",
+  "generatedAt": "2026-12-26T23:45:28.485Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 485,
-      "posts": 930,
+      "stories": 482,
+      "posts": 929,
       "confirmed": 47,
       "disputed": 1,
-      "newStories": 199,
+      "newStories": 193,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -169,7 +169,21 @@
         }
       ],
       "breaking": [],
-      "hot": []
+      "hot": [
+        {
+          "headline": "Pro-Netanyahu protesters clash with Israeli police leaving 13 officers injured",
+          "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
+          "page": "https://inthelooplive.com/story/kfj5q5f0/",
+          "outlets": 5,
+          "names": [
+            "BBC",
+            "Middle East Eye",
+            "Al-Monitor"
+          ],
+          "place": "Israeli politics",
+          "firstSeen": "2026-12-26T20:46:27.000Z"
+        }
+      ]
     },
     {
       "id": "eastern-europe",
@@ -177,10 +191,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 230,
-      "posts": 383,
+      "posts": 384,
       "confirmed": 25,
       "disputed": 1,
-      "newStories": 57,
+      "newStories": 58,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -192,34 +206,34 @@
           "outlets": [
             "France 24",
             "NPR",
-            "Politico",
             "Japan Today",
             "Meduza",
-            "Washington Post"
+            "Washington Post",
+            "The Hill"
           ],
-          "outletCount": 22,
+          "outletCount": 21,
           "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-25T23:34:00.000Z",
+          "firstSeen": "2026-12-26T00:28:00.000Z",
           "lastSeen": "2026-12-26T21:23:50.000Z"
         },
         {
-          "headline": "Zelenskyy warns of Russia strikes before New Year as thousands without heating in Kyiv.",
-          "url": "https://www.channelnewsasia.com/world/zelenksyy-warn-russia-strike-new-year-6737736",
-          "page": "https://inthelooplive.com/story/z9egcgpu/",
+          "headline": "Finland investigates suspected Russian airspace violation on Christmas evening, minister says",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n5lfsljiwc26",
+          "page": "https://inthelooplive.com/?alert=1s5bq5jw&topic=baltic",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "CNA",
-            "Ukrainska Pravda",
-            "Kyiv Post",
-            "Interfax-Ukraine",
-            "Daily Sabah",
-            "Ukrinform"
+            "Kyiv Independent",
+            "Euronews",
+            "France 24",
+            "Guardian",
+            "Japan Times",
+            "Clash Report"
           ],
           "outletCount": 7,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2026-12-26T13:08:00.000Z",
-          "lastSeen": "2026-12-26T17:40:57.000Z"
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-26T00:31:00.000Z",
+          "lastSeen": "2026-12-26T15:17:41.764Z"
         },
         {
           "headline": "Polish fighter jets intercept Russian aircraft over Baltic Sea",
@@ -241,25 +255,6 @@
           "lastSeen": "2026-12-26T20:09:56.000Z"
         },
         {
-          "headline": "Finland investigates suspected Russian airspace violation on Christmas evening, minister says",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n5lfsljiwc26",
-          "page": "https://inthelooplive.com/?alert=1s5bq5jw&topic=baltic",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Independent",
-            "Euronews",
-            "France 24",
-            "Guardian",
-            "Japan Times",
-            "OSINT Live"
-          ],
-          "outletCount": 6,
-          "place": "Baltic states and Baltic Sea",
-          "firstSeen": "2026-12-26T00:31:00.000Z",
-          "lastSeen": "2026-12-26T15:17:41.764Z"
-        },
-        {
           "headline": "Russian drone violates Polish airspace before crashing, officials say",
           "url": "https://bsky.app/profile/kyivindependent.com/post/3n5lx2xh2gk2j",
           "page": "https://inthelooplive.com/story/t2bw2xt0/",
@@ -276,6 +271,24 @@
           "place": "Poland",
           "firstSeen": "2026-12-26T18:41:57.000Z",
           "lastSeen": "2026-12-26T23:06:33.000Z"
+        },
+        {
+          "headline": "Russia preparing 'massive' strikes on Ukraine ahead of New Year's ceasefire, Zelensky says",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n5mbihlzk22m",
+          "page": "https://inthelooplive.com/story/vs378jnq/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Kyiv Independent",
+            "Ukrainska Pravda",
+            "Interfax-Ukraine",
+            "Ukrinform",
+            "OSINT Live"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2026-12-26T13:08:00.000Z",
+          "lastSeen": "2026-12-26T23:33:06.877Z"
         },
         {
           "headline": "Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village",
@@ -296,6 +309,24 @@
           "lastSeen": "2026-12-26T16:00:16.000Z"
         },
         {
+          "headline": "Zelenskyy warns of Russia strikes before New Year as thousands without heating in Kyiv.",
+          "url": "https://www.japantimes.co.jp/news/2026/12/27/world/zelenskyy-warns-russia-strikes/",
+          "page": "https://inthelooplive.com/story/z9egcgpu/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Japan Times",
+            "CNA",
+            "Kyiv Post",
+            "Interfax-Ukraine",
+            "Daily Sabah"
+          ],
+          "outletCount": 5,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2026-12-26T13:52:00.000Z",
+          "lastSeen": "2026-12-26T23:12:00.000Z"
+        },
+        {
           "headline": "Russia violates ceasefire 7,383 times in 48 hours – General Staff.",
           "url": "https://t.me/interfaxuk_eng/52152",
           "page": "https://inthelooplive.com/story/ghernrg5/",
@@ -312,23 +343,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-26T04:40:00.000Z",
           "lastSeen": "2026-12-26T09:40:46.000Z"
-        },
-        {
-          "headline": "Poland says Russian drone crashed on its territory",
-          "url": "https://bsky.app/profile/reuters.com/post/3n5lzitngko2l",
-          "page": "https://inthelooplive.com/story/cb1wu5y8/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Reuters",
-            "South China Morning Post",
-            "The Moscow Times",
-            "Arab News"
-          ],
-          "outletCount": 4,
-          "place": "Poland",
-          "firstSeen": "2026-12-26T20:23:16.000Z",
-          "lastSeen": "2026-12-26T22:15:27.000Z"
         }
       ],
       "breaking": [],
@@ -484,10 +498,10 @@
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
       "stories": 101,
-      "posts": 172,
-      "confirmed": 8,
+      "posts": 171,
+      "confirmed": 7,
       "disputed": 0,
-      "newStories": 28,
+      "newStories": 27,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -498,8 +512,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "France 24",
-            "Reuters",
             "Independent",
+            "Reuters",
             "Al Jazeera",
             "South China Morning Post",
             "NBC News"
@@ -564,23 +578,6 @@
           "lastSeen": "2026-12-26T22:04:16.000Z"
         },
         {
-          "headline": "Trinidad and Tobago pulls diplomats from Cuba as fears of a US military intervention heighten.",
-          "url": "https://mb.com.ph/article/10949870/world/trinidad-and-tobago-pulls-diplomats-from-cuba-as-fears-of-a-us-military-intervention-heighten",
-          "page": "https://inthelooplive.com/story/1vvad8sn/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Manila Bulletin",
-            "PBS",
-            "Politico",
-            "Rerum Novarum"
-          ],
-          "outletCount": 4,
-          "place": "Cuba",
-          "firstSeen": "2026-12-25T23:40:07.562Z",
-          "lastSeen": "2026-12-26T01:31:00.000Z"
-        },
-        {
           "headline": "🇨🇺 ⚡️ 🇺🇸 Cuba’s Ambassador to France on a possible U.S. invasion: I can confirm that we will defend ourselves militarily, that we have the weapons to defend ourselves..",
           "url": "https://t.me/RezistanceTrench1/73613",
           "page": "https://inthelooplive.com/story/x6bohszz/",
@@ -627,6 +624,22 @@
           "place": "Cuba",
           "firstSeen": "2026-12-26T14:55:14.000Z",
           "lastSeen": "2026-12-26T20:57:38.000Z"
+        },
+        {
+          "headline": "U.S. military repositions key aircraft near Cuba.",
+          "url": "https://japantoday.com/category/world/us-military-repositions-key-aircraft-near-cuba-afp-analysis",
+          "page": "https://inthelooplive.com/story/xpg9yeew/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Japan Today",
+            "Arab News",
+            "Gulf News"
+          ],
+          "outletCount": 3,
+          "place": "Cuba",
+          "firstSeen": "2026-12-26T19:28:54.000Z",
+          "lastSeen": "2026-12-26T20:38:06.000Z"
         }
       ],
       "breaking": [],
@@ -637,11 +650,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 104,
-      "posts": 123,
+      "stories": 102,
+      "posts": 121,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 30,
+      "newStories": 29,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -660,14 +673,14 @@
           "lastSeen": "2026-12-26T16:01:09.000Z"
         },
         {
-          "headline": "One Year Later, the Devastation Dealt by ICE’s Operation Metro Surge Remains “Incalculable”",
-          "url": "https://bsky.app/profile/propublica.org/post/3n5m4di23cl27",
+          "headline": "Minneapolis lives with the scars of Trump’s Operation Metro Surge ICE raids a year later",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n5li6tee6z2s",
           "page": "https://inthelooplive.com/story/81vhrkdx/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "ProPublica",
-            "NBC News"
+            "NBC News",
+            "ProPublica"
           ],
           "outletCount": 2,
           "place": "Immigration enforcement",
