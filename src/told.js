@@ -9,23 +9,25 @@
 // The next biggest stories take their places; a video with fewer new stories is shorter,
 // never topped up with a repeat. Pure functions: test/told.test.js.
 
-import { wordsOf } from './similar.js?v=e22c590166';
-import { distinctWords } from './story-video.js?v=e22c590166';
+import { wordsOf } from './similar.js?v=b2a5350d53';
+import { distinctWords } from './story-video.js?v=b2a5350d53';
 
-/** Two words for one thing, that told-apart headlines used: "2020 port explosion" and "port blast", "Crimean Bridge" and "Crimea bridge". */
-const SAME = { explosion: 'blast', crimean: 'crimea', cuban: 'cuba' };
-const fold = (text) => String(text || '').replace(/\b(?:explosion|crimean|cuban)\b/gi, (w) => SAME[w.toLowerCase()]);
+/** Two words for one thing, in headlines that told one story apart: "2020 port explosion" and "port blast", "truce ends" and "ceasefire ended". */
+const SAME = { explosion: 'blast', crimean: 'crimea', cuban: 'cuba', truce: 'ceasefire', ended: 'ends' };
+/** A capital for its country ("visits Tehran", "to Iran"): counted for how much two headlines share, not as a distinctive word. */
+const CAPITAL = { tehran: 'iran', kyiv: 'ukraine', moscow: 'russia', beijing: 'china', baghdad: 'iraq', damascus: 'syria', havana: 'cuba', riyadh: 'saudi', caracas: 'venezuela', taipei: 'taiwan' };
+const swap = (text, map) => String(text || '').replace(/\b[a-z]+\b/gi, (w) => (Object.hasOwn(map, w.toLowerCase()) ? map[w.toLowerCase()] : w));
 
 /**
  * Do two headlines tell the same story? At least two distinctive words in common
  * (names, places, things; not "Iran" or "attack") and half the shorter one's words.
- * Set on the morning and evening videos of 19 to 25 Dec 2026.
+ * Set on the morning and evening videos of 19 to 26 Dec 2026.
  */
 export function sameWords(x, y) {
-  const a = fold(x), b = fold(y);
+  const a = swap(x, SAME), b = swap(y, SAME);
   const da = distinctWords(a), db = distinctWords(b);
   if ([...da].filter((w) => db.has(w)).length < 2) return false;
-  const wa = new Set(wordsOf(a)), wb = new Set(wordsOf(b));
+  const wa = new Set(wordsOf(swap(a, CAPITAL))), wb = new Set(wordsOf(swap(b, CAPITAL)));
   return [...wa].filter((w) => wb.has(w)).length / Math.min(wa.size, wb.size) >= 0.5;
 }
 
@@ -47,12 +49,15 @@ export const toldFromScript = (text) => String(text || '').split('\n').map((l) =
  */
 export function withoutTold(stories, told, storylines = []) {
   const lineOf = new Map();
-  for (const s of storylines) for (const u of [s.id, ...(s.items || [])]) lineOf.set(u, s.id);
-  const line = (uri) => (uri ? lineOf.get(uri) || uri : null);
+  for (const s of storylines) for (const u of [s.id, ...(s.items || [])]) lineOf.set(u, s);
+  const line = (uri) => (uri ? lineOf.get(uri)?.id || uri : null);
+  // the server can keep one event as several storylines (26 Dec 2026: the Iraqi delegation in Tehran), so
+  // each side is also compared by its storyline's own headline
+  const words = (uri, ...own) => [...own, lineOf.get(uri)?.headline].filter(Boolean);
   const repeats = [], topics = new Set();
   const fresh = [...stories].sort((a, b) => (b.sources || []).length - (a.sources || []).length).filter((s) => {
     const mine = line(s.uri);
-    const was = told.find((t) => (mine && mine === line(t.uri)) || [t.headline, t.said].some((x) => x && sameWords(s.headline, x)));
+    const was = told.find((t) => (mine && mine === line(t.uri)) || words(t.uri, t.headline, t.said).some((x) => words(s.uri, s.headline).some((y) => sameWords(x, y))));
     if (was) { repeats.push({ headline: s.headline, told: was.headline }); return false; }
     // Telegram-led stories can't be told, so they don't take their topic's place
     if (!s.topicId || s.telegram) return true;
