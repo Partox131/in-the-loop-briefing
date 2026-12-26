@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T19:43:44.238Z",
+  "generatedAt": "2026-12-26T19:59:56.429Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,13 +8,32 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 344,
-      "posts": 661,
+      "stories": 377,
+      "posts": 693,
       "confirmed": 38,
       "disputed": 0,
-      "newStories": 136,
+      "newStories": 158,
       "busiestPlace": "Lebanon",
       "top": [
+        {
+          "headline": "Iraq’s Resistance vows reckoning for al-Zaidi, retaliates against US base in Kuwait.",
+          "url": "https://www.tehrantimes.com/news/533500/Iraq-s-Resistance-vows-reckoning-for-al-Zaidi-retaliates-against",
+          "page": "https://inthelooplive.com/story/zrizo2py/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Tehran Times",
+            "The New Arab",
+            "The Cradle",
+            "Gulf News",
+            "Arab News",
+            "Khaleej Times"
+          ],
+          "outletCount": 18,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-25T20:03:08.000Z",
+          "lastSeen": "2026-12-26T16:32:33.000Z"
+        },
         {
           "headline": "Two women were killed in Riyadh and 24 other people wounded from fallen debris after Saudi Arabia intercepted a Houthi missile, Saudi authorities said on Saturday.",
           "url": "https://bsky.app/profile/cnn.com/post/3n5lsj52l372d",
@@ -33,44 +52,6 @@
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T10:32:42.000Z",
           "lastSeen": "2026-12-26T19:05:03.133Z"
-        },
-        {
-          "headline": "Iran reports more tanker fires after mine strikes in Strait of Hormuz.",
-          "url": "https://www.tehrantimes.com/news/533509/Iran-reports-more-tanker-fires-after-mine-strikes-in-Strait-of",
-          "page": "https://inthelooplive.com/story/s0ubaazk/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Tehran Times",
-            "Al Jazeera",
-            "Press TV",
-            "TASS",
-            "The Cradle",
-            "IRNA"
-          ],
-          "outletCount": 16,
-          "place": "Strait of Hormuz",
-          "firstSeen": "2026-12-25T19:59:02.000Z",
-          "lastSeen": "2026-12-26T18:26:33.000Z"
-        },
-        {
-          "headline": "Iraq’s Resistance vows reckoning for al-Zaidi, retaliates against US base in Kuwait.",
-          "url": "https://www.tehrantimes.com/news/533500/Iraq-s-Resistance-vows-reckoning-for-al-Zaidi-retaliates-against",
-          "page": "https://inthelooplive.com/story/zrizo2py/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Tehran Times",
-            "The New Arab",
-            "The Cradle",
-            "Gulf News",
-            "Arab News",
-            "Khaleej Times"
-          ],
-          "outletCount": 16,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-25T19:44:26.000Z",
-          "lastSeen": "2026-12-26T16:32:33.000Z"
         },
         {
           "headline": "Lebanon’s Middle East Airlines cancels Doha flight amid Hezbollah supporters’ protests.",
@@ -92,23 +73,23 @@
           "lastSeen": "2026-12-26T18:44:03.000Z"
         },
         {
-          "headline": "IDF targets Hamas terrorist freed in Shalit deal who directed West Bank attacks | The Jerusalem Post",
-          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n5lszoqryr27",
-          "page": "https://inthelooplive.com/story/2vwfp6fv/",
+          "headline": "Iran reports more tanker fires after mine strikes in Strait of Hormuz.",
+          "url": "https://www.tehrantimes.com/news/533509/Iran-reports-more-tanker-fires-after-mine-strikes-in-Strait-of",
+          "page": "https://inthelooplive.com/story/s0ubaazk/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Jerusalem Post",
-            "Quds News Network",
-            "Times of Israel",
-            "Ynet News",
+            "Tehran Times",
+            "Al Jazeera",
+            "Press TV",
             "The Cradle",
-            "Daily Sabah"
+            "IRNA",
+            "Mehr News"
           ],
-          "outletCount": 12,
-          "place": "Gaza",
-          "firstSeen": "2026-12-25T19:50:28.000Z",
-          "lastSeen": "2026-12-26T19:14:17.441Z"
+          "outletCount": 14,
+          "place": "Strait of Hormuz",
+          "firstSeen": "2026-12-25T20:10:50.000Z",
+          "lastSeen": "2026-12-26T18:26:33.000Z"
         },
         {
           "headline": "In Pope Leo XIV’s Christmas address, he pointed out civilian deaths in Ukraine, insufficient aid in Gaza and war and hunger in Sudan, as well as homelessness, loneliness and “the …",
@@ -166,6 +147,25 @@
           "place": "Lebanon",
           "firstSeen": "2026-12-26T13:38:24.000Z",
           "lastSeen": "2026-12-26T14:50:50.000Z"
+        },
+        {
+          "headline": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5lbzs4a5m2f",
+          "page": "https://inthelooplive.com/story/sfgkfx51/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "CNA",
+            "Al-Monitor",
+            "Anadolu Agency",
+            "The New Arab",
+            "Khaleej Times"
+          ],
+          "outletCount": 7,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T12:40:52.000Z",
+          "lastSeen": "2026-12-26T16:40:53.000Z"
         }
       ],
       "breaking": [],
@@ -203,11 +203,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 220,
-      "posts": 368,
+      "stories": 227,
+      "posts": 378,
       "confirmed": 26,
       "disputed": 1,
-      "newStories": 62,
+      "newStories": 68,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -266,6 +266,25 @@
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2026-12-26T13:08:00.000Z",
           "lastSeen": "2026-12-26T17:40:57.000Z"
+        },
+        {
+          "headline": "Estonian leaders support Finland after suspected Russian missile shot down.",
+          "url": "https://news.err.ee/1610233942/estonian-leaders-support-finland-after-suspected-russian-missile-shot-down",
+          "page": "https://inthelooplive.com/?alert=e8jl26n0&topic=baltic",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "ERR News",
+            "CNA",
+            "Times of Israel",
+            "Japan Today",
+            "OSINTdefender",
+            "OSINT Live"
+          ],
+          "outletCount": 7,
+          "place": "Baltic states and Baltic Sea",
+          "firstSeen": "2026-12-25T20:36:09.000Z",
+          "lastSeen": "2026-12-26T08:21:00.000Z"
         },
         {
           "headline": "Kyiv mayor says city was struck by Russia minutes after Christmas ceasefire ended.",
@@ -339,24 +358,6 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-26T04:40:00.000Z",
           "lastSeen": "2026-12-26T09:40:46.000Z"
-        },
-        {
-          "headline": "Finland says object it shot down was 'highly likely' Russian cruise missile, reports new airspace violation.",
-          "url": "https://www.channelnewsasia.com/world/finland-russian-cruise-missile-airspace-violation-6736951",
-          "page": "https://inthelooplive.com/?alert=safay5uw&topic=nordics",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CNA",
-            "Times of Israel",
-            "Japan Today",
-            "OSINT Live",
-            "Jerusalem Post"
-          ],
-          "outletCount": 5,
-          "place": "Nordics",
-          "firstSeen": "2026-12-25T20:36:09.000Z",
-          "lastSeen": "2026-12-26T01:25:26.000Z"
         }
       ],
       "breaking": [],
@@ -371,7 +372,7 @@
       "posts": 40,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 11,
+      "newStories": 10,
       "busiestPlace": "Beijing and US–China",
       "top": [
         {
@@ -498,11 +499,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 84,
-      "posts": 148,
-      "confirmed": 3,
+      "stories": 89,
+      "posts": 153,
+      "confirmed": 4,
       "disputed": 0,
-      "newStories": 28,
+      "newStories": 33,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -660,11 +661,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 92,
-      "posts": 103,
+      "stories": 94,
+      "posts": 104,
       "confirmed": 1,
       "disputed": 0,
-      "newStories": 24,
+      "newStories": 26,
       "busiestPlace": "Congress",
       "top": [
         {
