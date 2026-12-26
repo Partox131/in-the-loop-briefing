@@ -1,0 +1,98 @@
+[
+  {
+    "headline": "Israel says it killed Hezbollah chief of staff in Lebanon.",
+    "place": "Lebanon",
+    "status": "corroborated",
+    "outlets": 18,
+    "firstSeen": "2026-12-26T19:27:58.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Two women were killed in Riyadh and 24 other people wounded from fallen debris after Saudi Arabia intercepted a Houthi missile, Saudi authorities said on Saturday.",
+    "place": "Yemen and Red Sea",
+    "status": "corroborated",
+    "outlets": 17,
+    "firstSeen": "2026-12-26T11:32:42.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Iran reports more tanker fires after mine strikes in Strait of Hormuz.",
+    "place": "Strait of Hormuz",
+    "status": "corroborated",
+    "outlets": 15,
+    "firstSeen": "2026-12-26T01:59:00.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "US warship spotted off the coast of Cuba amid mounting tensions",
+    "place": "Cuba",
+    "status": "corroborated",
+    "outlets": 14,
+    "firstSeen": "2026-12-26T00:38:09.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Pope Leo XIV prayed for victims in Gaza, Sudan, Ukraine and conflicts around the world in his traditional Christmas blessing on Friday, calling for an end to the \"darkness of huma…",
+    "place": "Gaza",
+    "status": "corroborated",
+    "outlets": 12,
+    "firstSeen": "2026-12-25T23:53:11.374Z",
+    "telegram": false
+  },
+  {
+    "headline": "Russia hits Kyiv with missiles after Christmas truce ends",
+    "place": "Strikes on Ukrainian cities",
+    "status": "corroborated",
+    "outlets": 10,
+    "firstSeen": "2026-12-25T23:21:18.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Finland investigates suspected Russian airspace violation on Christmas evening, minister says",
+    "place": "Baltic states and Baltic Sea",
+    "status": "corroborated",
+    "outlets": 10,
+    "firstSeen": "2026-12-25T23:07:13.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Russia launches missile strikes on Ukraine as ceasefire ends",
+    "place": "Ukraine–Russia war",
+    "status": "corroborated",
+    "outlets": 10,
+    "firstSeen": "2026-12-26T01:06:09.114Z",
+    "telegram": false
+  },
+  {
+    "headline": "Thousands Set to Heed Netanyahu’s Call for New Antigovernment Rally in Israel",
+    "place": "Israeli politics",
+    "status": "disputed",
+    "outlets": 9,
+    "firstSeen": "2026-12-26T01:33:35.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Israeli occupation forces storm the town of Biddya, west of Salfit, in the occupied West Bank.",
+    "place": "West Bank",
+    "status": "corroborated",
+    "outlets": 7,
+    "firstSeen": "2026-12-26T03:15:06.000Z",
+    "telegram": true
+  },
+  {
+    "headline": "High-level Iraqi delegation visits Tehran for talks on regional security and bilateral ties.",
+    "place": "Iraq",
+    "status": "corroborated",
+    "outlets": 7,
+    "firstSeen": "2026-12-26T08:15:01.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Eisenkot denies claims of planned Israeli withdrawal from Syria, urges Druze not to believe ‘lies’",
+    "place": "Syria",
+    "status": "corroborated",
+    "outlets": 5,
+    "firstSeen": "2026-12-26T15:59:28.022Z",
+    "telegram": false
+  }
+]

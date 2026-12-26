@@ -1,0 +1,98 @@
+[
+  {
+    "headline": "Finland says it shot down a Russian missile — the first time it has fired on a hostile target within its borders since World War II — Meduza",
+    "place": "Nordics",
+    "status": "corroborated",
+    "outlets": 26,
+    "firstSeen": "2026-12-25T11:58:00.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "In Pope Leo XIV’s Christmas address, he pointed out civilian deaths in Ukraine, insufficient aid in Gaza and war and hunger in Sudan, as well as homelessness, loneliness and “the …",
+    "place": "Gaza",
+    "status": "corroborated",
+    "outlets": 25,
+    "firstSeen": "2026-12-25T11:57:17.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Iraq's Kataib Hezbollah claims Thursday attack on Kuwait.",
+    "place": "Lebanon",
+    "status": "corroborated",
+    "outlets": 18,
+    "firstSeen": "2026-12-25T18:00:15.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Finland reports new suspected Russian plane violation",
+    "place": "Baltic states and Baltic Sea",
+    "status": "corroborated",
+    "outlets": 13,
+    "firstSeen": "2026-12-25T20:54:08.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "🔴 IRGC: 🔺 Two offending oil tankers in the waters west of the Strait of Hormuz suffered explosions and caught fire after striking naval mines..",
+    "place": "Strait of Hormuz",
+    "status": "corroborated",
+    "outlets": 11,
+    "firstSeen": "2026-12-25T12:20:01.000Z",
+    "telegram": true
+  },
+  {
+    "headline": "US warship spotted off Cuba as fears of military strike mount",
+    "place": "Cuba",
+    "status": "corroborated",
+    "outlets": 11,
+    "firstSeen": "2026-12-26T00:38:09.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Russia targets Kyiv after Christmas truce ends",
+    "place": "Strikes on Ukrainian cities",
+    "status": "corroborated",
+    "outlets": 10,
+    "firstSeen": "2026-12-25T22:24:27.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Iraq sends top delegation to Iran over tanker attacks.",
+    "place": "Iraq",
+    "status": "corroborated",
+    "outlets": 9,
+    "firstSeen": "2026-12-26T06:40:12.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Israeli defence minister seeks probe into Netanyahu's last-minute Iran attack order",
+    "place": "War in Iran",
+    "status": "corroborated",
+    "outlets": 5,
+    "firstSeen": "2026-12-25T13:42:26.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Russia violates ceasefire 7,383 times in 48 hours – General Staff.",
+    "place": "Ukraine–Russia war",
+    "status": "claimed",
+    "outlets": 5,
+    "firstSeen": "2026-12-26T04:40:00.000Z",
+    "telegram": true
+  },
+  {
+    "headline": "Kremlin Reopens Kerch Bridge to ‘Limited’ Automobile Traffic.",
+    "place": "Black Sea and Crimea",
+    "status": "corroborated",
+    "outlets": 4,
+    "firstSeen": "2026-12-25T12:49:51.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Syria arrests Assad-era deputy defence minister.",
+    "place": "Syria",
+    "status": "corroborated",
+    "outlets": 4,
+    "firstSeen": "2026-12-25T18:46:35.000Z",
+    "telegram": false
+  }
+]

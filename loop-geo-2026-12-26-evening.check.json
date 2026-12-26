@@ -1,0 +1,526 @@
+{
+ "video": "loop-geo-2026-12-26-evening.mp4",
+ "seconds": 71,
+ "checkedAt": "2026-12-26T23:08:45.311Z",
+ "errors": 0,
+ "warnings": 6,
+ "notes": 36,
+ "issues": [
+  {
+   "level": "warning",
+   "code": "too-fast",
+   "from": 5.2,
+   "to": 5.2,
+   "msg": "\"South China Morning Post · confirmed by 18 outlets · firs…\" shows for 3.5 s and needs about 4.5 s to read"
+  },
+  {
+   "level": "warning",
+   "code": "too-fast",
+   "from": 6.2,
+   "to": 6.2,
+   "msg": "\"US: reconsider travel · UK: against all travel to parts\" shows for 2.5 s and needs about 3.5 s to read"
+  },
+  {
+   "level": "warning",
+   "code": "overlap",
+   "from": 11.2,
+   "to": 18.5,
+   "msg": "\"Yemen and Red Sea\" and \"US: reconsider travel · UK: against all travel to parts\" are on top of each other",
+   "box": {
+    "x": 239,
+    "y": 433,
+    "w": 106,
+    "h": 11
+   }
+  },
+  {
+   "level": "warning",
+   "code": "too-fast",
+   "from": 36.3,
+   "to": 36.3,
+   "msg": "\"Financial Times · confirmed by 10 outlets · first 8:06 PM ET\" shows for 3.9 s and needs about 4.0 s to read"
+  },
+  {
+   "level": "warning",
+   "code": "too-fast",
+   "from": 37.3,
+   "to": 37.3,
+   "msg": "\"US: do not travel · UK: against all travel\" shows for 2.9 s and needs about 3.3 s to read"
+  },
+  {
+   "level": "warning",
+   "code": "overlap",
+   "from": 52.4,
+   "to": 57.6,
+   "msg": "\"Iraq\" and \"US: do not travel · UK: against all travel to parts\" are on top of each other",
+   "box": {
+    "x": 239,
+    "y": 432,
+    "w": 45,
+    "h": 11
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 0.7,
+   "to": 3.1,
+   "msg": "\"in geopolitics · AI voice · real reports\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 92,
+    "y": 315,
+    "w": 239,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 4,
+   "to": 18.8,
+   "msg": "\"NEXT\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 225,
+    "y": 106,
+    "w": 24,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 4,
+   "to": 18.8,
+   "msg": "\"NEXT › STRAIT OF HORMUZ\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 225,
+    "y": 106,
+    "w": 143,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 4.9,
+   "to": 8.6,
+   "msg": "\"outlets confirm · each = 2\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 304,
+    "w": 155,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 5.2,
+   "to": 8.6,
+   "msg": "\"South China Morning Post · confirmed by 18 outlets · firs…\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 328,
+    "w": 18,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 5.6,
+   "to": 8.6,
+   "msg": "\"Lebanon\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 434,
+    "w": 63,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 9.9,
+   "to": 18.5,
+   "msg": "\"lives lost · each = 2\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 385,
+    "w": 125,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 10.3,
+   "to": 18.5,
+   "msg": "\"CNN · confirmed by 17 outlets · first 6:32 AM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 407,
+    "w": 36,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 10.6,
+   "to": 18.5,
+   "msg": "\"Yemen and Red Sea\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 436,
+    "w": 121,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 19,
+   "to": 34.9,
+   "msg": "\"NEXT\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 302,
+    "y": 106,
+    "w": 24,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 19,
+   "to": 34.9,
+   "msg": "\"NEXT › UKRAINE–RUSSIA WAR\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 302,
+    "y": 106,
+    "w": 66,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 19.9,
+   "to": 24.8,
+   "msg": "\"outlets confirm · each = 2\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 304,
+    "w": 155,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 20.2,
+   "to": 24.8,
+   "msg": "\"Tehran Times · confirmed by 15 outlets · first 8:59 PM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 328,
+    "w": 18,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 20.6,
+   "to": 24.8,
+   "msg": "\"Strait of Hormuz\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 434,
+    "w": 93,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 26.1,
+   "to": 34.6,
+   "msg": "\"outlets confirm\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 383,
+    "w": 90,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 26.5,
+   "to": 34.6,
+   "msg": "\"Euronews · confirmed by 12 outlets · first 6:53 PM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 407,
+    "w": 30,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 26.9,
+   "to": 34.6,
+   "msg": "\"Gaza\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 434,
+    "w": 45,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 35.1,
+   "to": 50,
+   "msg": "\"NEXT\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 231,
+    "y": 106,
+    "w": 24,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 35.1,
+   "to": 50,
+   "msg": "\"NEXT › IRAQ\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 231,
+    "y": 106,
+    "w": 137,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 36,
+   "to": 40.1,
+   "msg": "\"outlets confirm\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 304,
+    "w": 90,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 36.3,
+   "to": 40.1,
+   "msg": "\"Financial Times · confirmed by 10 outlets · first 8:06 PM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 328,
+    "w": 18,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 36.7,
+   "to": 40.1,
+   "msg": "\"Ukraine–Russia war\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 434,
+    "w": 126,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 41.2,
+   "to": 49.7,
+   "msg": "\"Photo: Avi Ohayon, CC BY-SA 3.0 · file photo\" is 16 px tall in the video, small on a phone",
+   "box": {
+    "x": 45,
+    "y": 581,
+    "w": 104,
+    "h": 18
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 41.8,
+   "to": 49.7,
+   "msg": "\"New York Times · sources disagree · 9 outlets · first 8:3…\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 298,
+    "w": 66,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 42.1,
+   "to": 49.7,
+   "msg": "\"Israeli politics\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 435,
+    "w": 93,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 50.2,
+   "to": 57.9,
+   "msg": "\"NEXT\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 284,
+    "y": 106,
+    "w": 24,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 50.2,
+   "to": 66.4,
+   "msg": "\"UKRAINE\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 284,
+    "y": 106,
+    "w": 84,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 51.1,
+   "to": 57.6,
+   "msg": "\"outlets confirm\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 357,
+    "w": 90,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 51.4,
+   "to": 57.6,
+   "msg": "\"Tehran Times · confirmed by 7 outlets · first 3:15 AM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 380,
+    "w": 18,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 51.8,
+   "to": 57.6,
+   "msg": "\"Iraq\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 434,
+    "w": 45,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 58.8,
+   "to": 66.1,
+   "msg": "\"Photo: Press Service of the President of Ukraine, CC BY 4…\" is 16 px tall in the video, small on a phone",
+   "box": {
+    "x": 45,
+    "y": 569,
+    "w": 104,
+    "h": 26
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 58.9,
+   "to": 66.1,
+   "msg": "\"outlets confirm\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 357,
+    "w": 90,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 59.3,
+   "to": 66.1,
+   "msg": "\"CNA · confirmed by 7 outlets · first 8:08 AM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 380,
+    "w": 24,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 59.7,
+   "to": 66.1,
+   "msg": "\"Ukraine\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 434,
+    "w": 63,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 68,
+   "to": 71,
+   "msg": "\"Live map · link in bio\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 150,
+    "y": 439,
+    "w": 131,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "still",
+   "from": 67.7,
+   "to": 71,
+   "msg": "nothing moves from 67.7 s to 71.0 s"
+  }
+ ]
+}
