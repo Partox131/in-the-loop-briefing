@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T16:38:18.995Z",
+  "generatedAt": "2026-12-26T16:46:23.573Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 325,
+      "stories": 319,
       "posts": 578,
-      "confirmed": 32,
+      "confirmed": 34,
       "disputed": 0,
-      "newStories": 139,
+      "newStories": 136,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -29,10 +29,29 @@
             "Shafaq News",
             "Arab News"
           ],
-          "outletCount": 15,
+          "outletCount": 17,
           "place": "Lebanon",
           "firstSeen": "2026-12-25T22:19:53.000Z",
-          "lastSeen": "2026-12-26T16:16:20.000Z"
+          "lastSeen": "2026-12-26T16:43:09.958Z"
+        },
+        {
+          "headline": "Iraq's Kataib Hezbollah claims Thursday attack on Kuwait.",
+          "url": "https://www.newarab.com/news/iraqs-kataib-hezbollah-claims-thursday-attack-kuwait-0",
+          "page": "https://inthelooplive.com/story/g2bjzo2h/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The New Arab",
+            "The Cradle",
+            "Khaleej Times",
+            "Times of Israel",
+            "Press TV",
+            "Al-Monitor"
+          ],
+          "outletCount": 13,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-25T18:00:15.000Z",
+          "lastSeen": "2026-12-26T14:45:50.000Z"
         },
         {
           "headline": "Two more oil tankers suffer explosions after hitting naval mines in Strait of Hormuz: IRGC Navy.",
@@ -52,25 +71,6 @@
           "place": "Strait of Hormuz",
           "firstSeen": "2026-12-25T19:59:02.000Z",
           "lastSeen": "2026-12-26T14:40:16.000Z"
-        },
-        {
-          "headline": "Iraq's Kataib Hezbollah claims Thursday attack on Kuwait.",
-          "url": "https://www.newarab.com/news/iraqs-kataib-hezbollah-claims-thursday-attack-kuwait-0",
-          "page": "https://inthelooplive.com/story/g2bjzo2h/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The New Arab",
-            "The Cradle",
-            "Khaleej Times",
-            "Times of Israel",
-            "Press TV",
-            "Al-Monitor"
-          ],
-          "outletCount": 12,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-25T18:00:15.000Z",
-          "lastSeen": "2026-12-26T14:45:50.000Z"
         },
         {
           "headline": "In Pope Leo XIV’s Christmas address, he pointed out civilian deaths in Ukraine, insufficient aid in Gaza and war and hunger in Sudan, as well as homelessness, loneliness and “the …",
@@ -174,7 +174,7 @@
           "headline": "Hezbollah supporters block Beirut airport road as protests resume",
           "url": "https://www.newarab.com/news/hezbollah-blocks-beirut-airport-roads-protests-resume",
           "page": "https://inthelooplive.com/story/er279ey7/",
-          "outlets": 8,
+          "outlets": 9,
           "names": [
             "The New Arab",
             "Times of Israel",
@@ -203,11 +203,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 213,
-      "posts": 347,
-      "confirmed": 27,
+      "stories": 210,
+      "posts": 346,
+      "confirmed": 25,
       "disputed": 1,
-      "newStories": 66,
+      "newStories": 64,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -230,6 +230,25 @@
           "lastSeen": "2026-12-26T15:17:41.764Z"
         },
         {
+          "headline": "Finland says downed object was probably a Russian cruise missile",
+          "url": "https://bsky.app/profile/financialtimes.com/post/3n5jcitlppn2t",
+          "page": "https://inthelooplive.com/story/p0m3ltmf/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Financial Times",
+            "ERR News",
+            "CNA",
+            "Times of Israel",
+            "Japan Today",
+            "New York Times"
+          ],
+          "outletCount": 11,
+          "place": "Nordics",
+          "firstSeen": "2026-12-25T17:29:20.000Z",
+          "lastSeen": "2026-12-26T08:21:00.000Z"
+        },
+        {
           "headline": "Russia hits Kyiv with missiles after Christmas truce ends",
           "url": "https://bsky.app/profile/npr.org/post/3n5krrg3jkp23",
           "page": "https://inthelooplive.com/story/fknk4zo2/",
@@ -249,34 +268,15 @@
           "lastSeen": "2026-12-26T12:57:14.000Z"
         },
         {
-          "headline": "Finland says downed object was probably a Russian cruise missile",
-          "url": "https://bsky.app/profile/financialtimes.com/post/3n5jcitlppn2t",
-          "page": "https://inthelooplive.com/story/p0m3ltmf/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Financial Times",
-            "CNA",
-            "Times of Israel",
-            "Japan Today",
-            "New York Times",
-            "The New Arab"
-          ],
-          "outletCount": 8,
-          "place": "Nordics",
-          "firstSeen": "2026-12-25T17:29:20.000Z",
-          "lastSeen": "2026-12-26T01:25:26.000Z"
-        },
-        {
-          "headline": "Kyiv hit with missiles shortly after Christmas ceasefire ends, says mayor",
-          "url": "https://bsky.app/profile/theguardian.com/post/3n5kdziil4l2g",
+          "headline": "Kyiv mayor says city was struck by Russia minutes after Christmas ceasefire ended.",
+          "url": "https://thehill.com/policy/international/6302582-russia-attacks-ukraine-capital/",
           "page": "https://inthelooplive.com/story/0p5o8e9e/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Guardian",
             "The Hill",
             "The Moscow Times",
+            "Guardian",
             "Al Jazeera",
             "South China Morning Post",
             "Reuters"
@@ -494,11 +494,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 72,
-      "posts": 125,
+      "stories": 70,
+      "posts": 124,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 28,
+      "newStories": 26,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -640,7 +640,7 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 92,
-      "posts": 103,
+      "posts": 104,
       "confirmed": 2,
       "disputed": 0,
       "newStories": 29,
@@ -691,6 +691,20 @@
           "place": "Midterm results",
           "firstSeen": "2026-12-26T01:13:59.000Z",
           "lastSeen": "2026-12-26T06:38:46.000Z"
+        },
+        {
+          "headline": "Trump administration accused of ‘cover-up’ over remaining Epstein files",
+          "url": "https://bsky.app/profile/the-independent.com/post/3n5lkfvyyi52l",
+          "page": "https://inthelooplive.com/?segment=us&alert=hz7q28u4&topic=white-house",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Independent"
+          ],
+          "outletCount": 1,
+          "place": "White House",
+          "firstSeen": "2026-12-26T16:04:19.000Z",
+          "lastSeen": "2026-12-26T16:40:05.061Z"
         },
         {
           "headline": "Ahead of 2028, Vance navigates the VP trap",
@@ -747,20 +761,6 @@
           "place": "Immigration enforcement",
           "firstSeen": "2026-12-25T19:12:43.000Z",
           "lastSeen": "2026-12-25T20:00:04.211Z"
-        },
-        {
-          "headline": "DOJ rebuffs incoming Dem oversight chairman’s ‘performative’ Epstein files request in pointed response.",
-          "url": "https://nypost.com/2026/12/25/us-news/doj-rebuffs-incoming-dem-oversight-chairmans-performative-epstein-files-request-in-pointed-response/",
-          "page": "https://inthelooplive.com/?segment=us&alert=57t06qss&topic=doj-fbi",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "New York Post"
-          ],
-          "outletCount": 1,
-          "place": "Justice Department and FBI",
-          "firstSeen": "2026-12-26T00:52:35.000Z",
-          "lastSeen": "2026-12-26T00:53:41.475Z"
         }
       ],
       "breaking": [],
