@@ -15,7 +15,7 @@
 // Every function takes `deps` ({ fetch, sleep }) so tests can stand in for the
 // networks. No dependencies.
 
-import { tagLinks } from './utm.js?v=2323b74953';
+import { tagLinks } from './utm.js?v=0fcc12a097';
 
 export const LIMITS = { bluesky: 300, threads: 500, x: 280, instagram: 2200, igstory: 0, igreel: 2200, tiktok: 2200, youtubeTitle: 100, youtube: 5000 };
 export const CHANNELS = ['bluesky', 'threads', 'x', 'instagram', 'igstory', 'tiktok', 'youtube'];

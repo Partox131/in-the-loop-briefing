@@ -7,7 +7,8 @@ name: Daily clip
 # (tools/make-music.py: pulse, drift, tension or bright). The videos are attached to the run as a
 # download ("clips") and the latest set is also kept on the `clips` branch;
 # nothing is posted anywhere (Studio posts them). Six stories by default in the morning, eight in the
-# evening video (19 Dec 2026, `slot: evening`, loop-geo-<day>-evening.mp4 with its captions); the morning drafts
+# evening video (19 Dec 2026, `slot: evening`, loop-geo-<day>-evening.mp4 with its captions), which leaves
+# out what the morning one told (loop-geo-<day>.told.json, src/told.js); the morning drafts
 # task can pick which and reword their headlines in plain words (`rewrite`). Built from deploy/clip.yml in
 # the private repo; edit it there, not here. Run it from the Actions tab
 # ("Run workflow") or with: gh workflow run clip.yml

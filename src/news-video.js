@@ -15,10 +15,10 @@
 // task's plain-words rewrite of a non-Telegram headline); a story whose headline
 // comes from Telegram is left out; a story that isn't confirmed says so.
 
-import { sayable, plainHead, clock } from './story-video.js?v=2323b74953';
-import { independenceOf } from './credibility.js?v=2323b74953';
-import { personOf } from './video-photos.js?v=2323b74953';
-import { adviceFor } from './travel-advice.js?v=2323b74953';
+import { sayable, plainHead, clock } from './story-video.js?v=0fcc12a097';
+import { independenceOf } from './credibility.js?v=0fcc12a097';
+import { personOf } from './video-photos.js?v=0fcc12a097';
+import { adviceFor } from './travel-advice.js?v=0fcc12a097';
 
 /** Map country names (public/maps.json, Natural Earth) -> flag file (public/flags/<code>.svg). */
 export const MAP_FLAG = {
@@ -349,6 +349,7 @@ export function newsVideoSpec(stories, { n = 3, now = new Date(), segWord = 'in 
       list: clip(words, 44),
       region: s.region,
       outlets: s.sources || [],
+      uri: s.uri || null, // which story this was, for the evening video (src/told.js)
       person: personOf(`${words} ${s.headline}`),
       lonlat: s.lonlat,
       place: s.place || '',
