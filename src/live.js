@@ -6,15 +6,15 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=a12c9cca9e';
-import { KEEP_PER_VOICE } from './snapshot.js?v=a12c9cca9e';
-import { rankPosts } from './rank.js?v=a12c9cca9e';
-import { sameHeadline } from './similar.js?v=a12c9cca9e';
-import { buildStorylines } from './storylines.js?v=a12c9cca9e';
-import { byDid, voicesFor } from './voices.js?v=a12c9cca9e';
-import { servedSegment, viewOf, windowKey } from './views.js?v=a12c9cca9e';
-import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=a12c9cca9e';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=a12c9cca9e';
+import { buildBrief } from './brief.js?v=e22c590166';
+import { KEEP_PER_VOICE } from './snapshot.js?v=e22c590166';
+import { rankPosts } from './rank.js?v=e22c590166';
+import { sameHeadline } from './similar.js?v=e22c590166';
+import { buildStorylines } from './storylines.js?v=e22c590166';
+import { byDid, voicesFor } from './voices.js?v=e22c590166';
+import { servedSegment, viewOf, windowKey } from './views.js?v=e22c590166';
+import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=e22c590166';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=e22c590166';
 
 const HOUR = 3_600_000;
 
@@ -215,7 +215,7 @@ export function topicIn(s, scope) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=a12c9cca9e').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=e22c590166').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -483,6 +483,9 @@ function titleCased(t) {
   return words.length >= 4 && words.filter((w) => /^\p{Lu}/u.test(w)).length / words.length >= 0.7;
 }
 
+// A headline written before the event ("list of blocked roads ahead of protest") is a weak title once it has happened.
+const PREVIEW_RE = /\b(ahead of|expected to|expecting|preparations for|prepares? for|set to|to (?:speak|hold|convene|discuss|brief))\b/i;
+
 /**
  * The headline an alert shows (19 Dec 2026, the editor: "our breaking news doesn't
  * sound like breaking news"): of the story's independent sources, the
@@ -505,6 +508,7 @@ export function alertHeadline(s, { kind = 'breaking', now = new Date() } = {}) {
     const words = h.split(/\s+/).length;
     const score = (WIRE_RE.test(p.voice?.affiliation || '') ? 3 : 0)
       + (event ? 1 : 0)
+      - (PREVIEW_RE.test(h) ? 2 : 0)
       + (titleCased(h) ? -2 : 0)
       - Math.max(0, words - 14) * 0.3
       - Math.max(0, 6 - words) * 0.5;
@@ -514,7 +518,7 @@ export function alertHeadline(s, { kind = 'breaking', now = new Date() } = {}) {
   return best ? best.h : cleanHeadline(storyHeadline(s), s.lead);
 }
 
-export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=a12c9cca9e';
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=e22c590166';
 
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
@@ -1092,9 +1096,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=a12c9cca9e').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=a12c9cca9e').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=a12c9cca9e').Voice[]} o.voices
+ * @param {import('./bsky.js?v=e22c590166').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=e22c590166').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=e22c590166').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null, moreAlerts = [] }) {

@@ -9,8 +9,8 @@
 // The next biggest stories take their places; a video with fewer new stories is shorter,
 // never topped up with a repeat. Pure functions: test/told.test.js.
 
-import { wordsOf } from './similar.js?v=a12c9cca9e';
-import { distinctWords } from './story-video.js?v=a12c9cca9e';
+import { wordsOf } from './similar.js?v=e22c590166';
+import { distinctWords } from './story-video.js?v=e22c590166';
 
 /** Two words for one thing, that told-apart headlines used: "2020 port explosion" and "port blast", "Crimean Bridge" and "Crimea bridge". */
 const SAME = { explosion: 'blast', crimean: 'crimea', cuban: 'cuba' };
