@@ -11,8 +11,8 @@
 //
 // Browser-safe: no Node imports. No AI: parsing and matching are rules.
 
-import { canonicalUrl } from './storylines.js?v=88bbd5cff0';
-import { makeVoice } from './voices.js?v=88bbd5cff0';
+import { canonicalUrl } from './storylines.js?v=a12c9cca9e';
+import { makeVoice } from './voices.js?v=a12c9cca9e';
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
 
@@ -46,9 +46,23 @@ function field(block, names) {
   return '';
 }
 
-function toIso(s) {
-  const t = Date.parse(plainText(s));
-  return Number.isNaN(t) ? null : new Date(t).toISOString();
+function toIso(s, timeZone = null) {
+  const text = plainText(s);
+  const t = Date.parse(text);
+  if (Number.isNaN(t)) return null;
+  const off = timeZone && text.match(/([+-])(\d\d):?(\d\d)$/);
+  if (!off || (off[2] === '00' && off[3] === '00')) return new Date(t).toISOString();
+  // The clock time is right but its offset isn't: read it in the outlet's own zone.
+  const wall = t + (off[1] === '-' ? -1 : 1) * (Number(off[2]) * 60 + Number(off[3])) * 60_000;
+  const guess = wall - zoneOffset(wall, timeZone);
+  return new Date(wall - zoneOffset(guess, timeZone)).toISOString();
+}
+
+/** How far ahead of UTC a time zone is at a moment, in ms. */
+function zoneOffset(t, timeZone) {
+  const f = new Intl.DateTimeFormat('en-US', { timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' });
+  const v = Object.fromEntries(f.formatToParts(t).map((x) => [x.type, Number(x.value)]));
+  return Date.UTC(v.year, v.month - 1, v.day, v.hour, v.minute, v.second) - Math.floor(t / 1000) * 1000;
 }
 
 /**
@@ -56,9 +70,11 @@ function toIso(s) {
  * (`<url><loc>` with `<news:title>` and `<news:publication_date>`, the format
  * sites publish for search engines; Korea Times since its feed went empty,
  * 7 Dec 2026).
+ * `timeZone` is for a feed whose stated offset is wrong part of the year (Ynet
+ * writes +03:00 all winter, so its news looked an hour old; 26 Dec 2026).
  * @returns {{ title: string, url: string, summary: string, published: string|null }[]}
  */
-export function parseFeed(xml) {
+export function parseFeed(xml, { timeZone = null } = {}) {
   const text = String(xml || '');
   const blocks = [...text.matchAll(/<(item|entry)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/gi)].map((m) => m[2]);
   if (!blocks.length && /<news:news\b/i.test(text)) return parseNewsSitemap(text);
@@ -82,7 +98,7 @@ export function parseFeed(xml) {
       title,
       url,
       summary: plainText(field(b, ['description', 'summary', 'content:encoded', 'content'])).slice(0, 400),
-      published: toIso(field(b, ['pubDate', 'published', 'dc:date', 'updated'])),
+      published: toIso(field(b, ['pubDate', 'published', 'dc:date', 'updated']), timeZone),
     });
   }
   return out;

@@ -16,9 +16,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makeHierarchy } from '../src/hierarchy.js?v=88bbd5cff0';
-import { makeOutlets, mergeArticles, parseFeed, parseTelegram, telegramOutlets } from '../src/news.js?v=88bbd5cff0';
-import { BIG } from '../src/world-news.js?v=88bbd5cff0';
+import { makeHierarchy } from '../src/hierarchy.js?v=a12c9cca9e';
+import { makeOutlets, mergeArticles, parseFeed, parseTelegram, telegramOutlets } from '../src/news.js?v=a12c9cca9e';
+import { BIG } from '../src/world-news.js?v=a12c9cca9e';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'InTheLoopNewsCollector/0.1 (+https://inthelooplive.com/)';
@@ -88,7 +88,7 @@ export async function collectNews({ spec, hierarchy, node = 'politics', previous
       const parked = o.parked ? { parked: true } : {};
       try {
         const skip = o.skip ? new RegExp(o.skip, 'i') : null;
-        const items = parseFeed(await get(url, { fetchImpl })).filter((a) => !skip || !skip.test(a.title));
+        const items = parseFeed(await get(url, { fetchImpl }), { timeZone: o.timeZone }).filter((a) => !skip || !skip.test(a.title));
         found.push(...items.map((a) => ({ ...a, via: ['rss'] })));
         report.push({ kind: 'rss', outlet: o.domain, url, ok: items.length > 0, items: items.length, ...parked, ...(items.length ? {} : { error: 'no items' }) });
       } catch (err) {
@@ -125,7 +125,10 @@ export async function collectNews({ spec, hierarchy, node = 'politics', previous
       // Breaking or Hot whatever its topic (src/world-news.js, 26 Dec 2026).
       return !o.telegram && BIG.has(o.affiliation || o.name) && Date.parse(a.published) >= now.getTime() - 25 * 3_600_000;
     });
-  const kept = mergeArticles(previous?.articles || [], fresh)
+  // Merging keeps the earliest time seen, so an outlet whose clock we correct
+  // (`timeZone`) drops its stored copy when the feed still lists the article.
+  const corrected = new Set(fresh.filter((a) => outlets.forUrl(a.url).timeZone).map((a) => a.url));
+  const kept = mergeArticles((previous?.articles || []).filter((a) => !corrected.has(a.url)), fresh)
     .filter((a) => outlets.forUrl(a.url) && Date.parse(a.published) >= cutoff)
     .sort((a, b) => Date.parse(b.published) - Date.parse(a.published))
     .slice(0, 4000)

@@ -6,15 +6,15 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=88bbd5cff0';
-import { KEEP_PER_VOICE } from './snapshot.js?v=88bbd5cff0';
-import { rankPosts } from './rank.js?v=88bbd5cff0';
-import { sameHeadline } from './similar.js?v=88bbd5cff0';
-import { buildStorylines } from './storylines.js?v=88bbd5cff0';
-import { byDid, voicesFor } from './voices.js?v=88bbd5cff0';
-import { servedSegment, viewOf, windowKey } from './views.js?v=88bbd5cff0';
-import { conflictOfNode, roleOf } from './credibility.js?v=88bbd5cff0';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=88bbd5cff0';
+import { buildBrief } from './brief.js?v=a12c9cca9e';
+import { KEEP_PER_VOICE } from './snapshot.js?v=a12c9cca9e';
+import { rankPosts } from './rank.js?v=a12c9cca9e';
+import { sameHeadline } from './similar.js?v=a12c9cca9e';
+import { buildStorylines } from './storylines.js?v=a12c9cca9e';
+import { byDid, voicesFor } from './voices.js?v=a12c9cca9e';
+import { servedSegment, viewOf, windowKey } from './views.js?v=a12c9cca9e';
+import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=a12c9cca9e';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=a12c9cca9e';
 
 const HOUR = 3_600_000;
 
@@ -215,7 +215,7 @@ export function topicIn(s, scope) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=88bbd5cff0').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=a12c9cca9e').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -496,7 +496,7 @@ export function alertHeadline(s, { kind = 'breaking', now = new Date() } = {}) {
   const conflict = s.conflict;
   let best = null;
   for (const p of s.posts || []) {
-    if (p.telegram || !witnessOf(p, conflict)) continue;
+    if (p.telegram || !(kind === 'breaking' ? breakingWitness : witnessOf)(p, conflict)) continue;
     const raw = p.source === 'news' ? p.title || headlineOf(p) : headlineOf(p);
     const h = cleanHeadline(raw, p);
     if (!looksLikeHeadline(h) || /…$|\.\.\.$/.test(h) || h.length > 150) continue;
@@ -514,7 +514,7 @@ export function alertHeadline(s, { kind = 'breaking', now = new Date() } = {}) {
   return best ? best.h : cleanHeadline(storyHeadline(s), s.lead);
 }
 
-export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=88bbd5cff0';
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=a12c9cca9e';
 
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
@@ -666,7 +666,9 @@ export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6,
 // Independent sources are what can confirm a story (src/credibility.js roleOf):
 // outlets, reporters, OSINT and neutral officials. Analysts, partisan and
 // state-controlled outlets, and a side's own claims don't count; state media
-// from one country count once. Claimed and disputed storylines are neither.
+// from one country count once. Claimed and disputed storylines are neither,
+// with one exception (26 Dec 2026): two outlets reporting that a side says it
+// carried out a strike make it Breaking, still shown as that side's claim.
 export const BREAKING = { lookbackHours: 24, withinMinutes: 30, witnesses: 2, lastsMinutes: 60 };
 export const HOT = { windowHours: 6, witnesses: 4, paceWitnesses: 3, pace: 2, paceHours: 2, paceMinPosts: 6, activeHours: 2, share: 0.2 };
 
@@ -680,6 +682,14 @@ export function outletKey(p) {
 /** The independent source a post counts as, or null (analysts, echoes, claims, unknown accounts). */
 export function witnessOf(p, conflict) {
   return roleOf(p, conflict ?? p.conflict).witness || null;
+}
+
+/**
+ * Who counts toward Breaking: an independent source, or an outlet reporting
+ * that a side says it carried out a strike ("Israeli military says it struck…").
+ */
+function breakingWitness(p, conflict) {
+  return witnessOf(p, conflict) || ownStrikeReporter(p, conflict ?? p.conflict);
 }
 
 // Words that say something happened. Kept to concrete events; a story that
@@ -756,26 +766,33 @@ const timeOf = (p) => Date.parse(p.createdAt);
  * `s` must be built over the last day of posts, so an older story isn't new.
  */
 export function breakingOf(s, now, rules = BREAKING) {
-  if (s.status === 'disputed' || s.status === 'claimed') return null;
+  if (s.status === 'disputed') return null;
   const t = now.getTime();
   const byTime = s.posts.filter((p) => !Number.isNaN(timeOf(p))).sort((a, b) => timeOf(a) - timeOf(b));
   const conflict = s.conflict;
+  // A strike its own side announced counts from the outlets' first report of
+  // it; if that alone didn't break, the independent reports still can.
+  const at = brokeAt(byTime, conflict, breakingWitness, now, rules) ?? brokeAt(byTime, conflict, witnessOf, now, rules);
+  if (at == null || at > t + 5 * 60_000 || t - at >= rules.lastsMinutes * 60_000) return null;
+  return { at, witnesses: new Set(s.posts.map((p) => breakingWitness(p, conflict)).filter(Boolean)).size };
+}
+
+/** When enough of `witness`'s sources had reported the event, or null. */
+function brokeAt(byTime, conflict, witness, now, rules) {
   // The first independent report anchors it; a side's claims may come before.
-  const first = byTime.find((p) => witnessOf(p, conflict));
+  const first = byTime.find((p) => witness(p, conflict));
   if (!first) return null;
   const start = timeOf(first);
   const seen = new Set();
-  let at = null;
   for (const p of byTime) {
     if (timeOf(p) < start) continue;
     if (timeOf(p) - start > rules.withinMinutes * 60_000) break;
-    const w = witnessOf(p, conflict);
+    const w = witness(p, conflict);
     if (!w || !isEventText(eventText(p), now)) continue;
     seen.add(w);
-    if (seen.size >= rules.witnesses) { at = timeOf(p); break; }
+    if (seen.size >= rules.witnesses) return timeOf(p);
   }
-  if (at == null || at > t + 5 * 60_000 || t - at >= rules.lastsMinutes * 60_000) return null;
-  return { at, witnesses: new Set(s.posts.map((p) => witnessOf(p, conflict)).filter(Boolean)).size };
+  return null;
 }
 
 /**
@@ -923,7 +940,7 @@ export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREA
         url: s.lead.url,
         outlets: a.outlets,
         // independent sources by name, for push notifications ("including Reuters and BBC")
-        names: [...new Set(s.posts.filter((p) => witnessOf(p, s.conflict) && !p.voice.stateAffiliated).map((p) => p.voice.affiliation || p.voice.name).filter(Boolean))].slice(0, 3),
+        names: [...new Set(s.posts.filter((p) => (a.kind === 'breaking' ? breakingWitness : witnessOf)(p, s.conflict) && !p.voice.stateAffiliated).map((p) => p.voice.affiliation || p.voice.name).filter(Boolean))].slice(0, 3),
         uris: s.posts.map((p) => p.uri),
         tally: tallyOf(s),
         status: s.status,
@@ -1075,9 +1092,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=88bbd5cff0').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=88bbd5cff0').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=88bbd5cff0').Voice[]} o.voices
+ * @param {import('./bsky.js?v=a12c9cca9e').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=a12c9cca9e').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=a12c9cca9e').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null, moreAlerts = [] }) {

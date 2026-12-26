@@ -14,7 +14,7 @@
 // outlet's feed, Bluesky account and Telegram channel count as one source.
 // Anything not listed is independent (tier 4 accounts are official).
 
-import { copyKeyOf, wireOf } from './copies.js?v=88bbd5cff0';
+import { copyKeyOf, wireOf } from './copies.js?v=a12c9cca9e';
 
 /** Independence classes, most independent first. `short` is the label next to the source. */
 export const CLASSES = {
@@ -280,6 +280,31 @@ export function attributedSides(p, conflict) {
     .filter((x) => x.at >= 0)
     .sort((a, b) => a.at - b.at);
   return named.length ? [named[0].code] : [];
+}
+
+// A side announcing a strike it carried out itself: "Israeli military says it
+// struck…", "IDF: We struck…". Not what it says the other side did ("Ukraine
+// says Russia's army struck…"), nor a deal struck or a record hit.
+const OWN_STRIKE = new RegExp(
+  "(?:\\b(?:says?|said|confirms?|confirmed|announces?|announced|claims?|claimed)\\s+(?:that\\s+)?(?:it|they|its (?:forces|troops|jets|aircraft|warplanes|drones|navy|army|military|air force))" +
+  "|:\\s*[“\"'‘]?we)\\s+(?:(?:has|have|had|just)\\s+){0,2}" +
+  '(?:struck|hit|targeted|attacked|bombed|(?:carried out|conducted|launched)\\b[^.]{0,30}\\b(?:air)?(?:strikes?|attacks?))\\b' +
+  '(?![^.]{0,40}\\b(?:deal|agreement|balance|record|milestone|sanctions|tariffs|(?:naval|sea|a) mines?(?!-))\\b)',
+  'i',
+);
+
+/**
+ * The independent source behind a report that a side carried out a strike, or
+ * null (26 Dec 2026, the editor: Israel's strike on a Hezbollah commander
+ * wasn't Breaking because every outlet wrote "Israeli military says it struck").
+ * Only Breaking uses it (src/live.js breakingOf): the item stays that side's
+ * claim everywhere else. A side's own media and accounts never count.
+ */
+export function ownStrikeReporter(p, conflict) {
+  if (!conflict || !p.voice || (p.voice.partyTo || []).includes(conflict)) return null;
+  const line = p.title || firstLine(p);
+  if (!attributedSides(p, conflict).length || !OWN_STRIKE.test(line)) return null;
+  return roleOf(p, undefined).witness || null;
 }
 
 /**
