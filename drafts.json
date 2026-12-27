@@ -1,1 +1,66 @@
-{"date": "2026-12-26", "generatedAt": "2026-12-26T12:01:27.000Z", "sourceGeneratedAt": "2026-12-26T11:52:13.063Z", "notes": ["No breaking story this morning.", "Brief picks: Ukraine war, Middle East, Latin America (Cuba). US and Canadian politics were left out: their best stories were Trump's Christmas message (3 outlets) and single-outlet reports.", "Skipped on purpose: the Finland missile (first seen more than 24 hours ago and told in both of yesterday's videos), the Pope's Christmas address (a speech), the Hormuz tanker fires (led by Telegram posts) and Ukraine's count of ceasefire violations (one side's claim).", "The Kuwait story was also in yesterday's evening video.", "Video: made twice more. The first remake lost the Kyiv and Cuba stories because their headlines changed; the second kept all six in plain words.", "Video: the automatic check found no errors and four small warnings: two source lines and two travel-advice lines are on screen slightly too briefly."], "posts": [{"id": "2026-12-26-morning-1", "run": "morning", "kind": "brief", "when": "Morning brief · posts on its own at 8 AM", "title": "Last 24 hours", "why": "One confirmed story from each of three areas: missiles on Kyiv (5 outlets incl. Reuters, Guardian, Al Jazeera), drone attacks on Kuwait (7 incl. Reuters, Arab News), Trinidad and Tobago's diplomats leaving Cuba (5 incl. Associated Press, Politico, PBS).", "platforms": [{"platform": "Bluesky", "text": "Last 24 hours:\n- Kyiv's mayor says missiles hit the city after the Christmas ceasefire\n- Kuwait says drone attacks on it were launched from Iraqi territory\n- Trinidad and Tobago pulls diplomats from Cuba\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"}, {"platform": "Threads", "text": "Last 24 hours:\n- Kyiv's mayor says missiles hit the city after the Christmas ceasefire\n- Kuwait says drone attacks on it were launched from Iraqi territory\n- Trinidad and Tobago pulls diplomats from Cuba\n\nFollow the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"}, {"platform": "X", "text": "Last 24 hours:\n- Kyiv's mayor says missiles hit the city after the Christmas ceasefire\n- Kuwait says drone attacks on it were launched from Iraqi territory\n- Trinidad and Tobago pulls diplomats from Cuba\nLive map in the reply 👇", "reply": "Live map: https://inthelooplive.com/?utm_source=x&utm_medium=social&utm_campaign=brief"}]}, {"id": "2026-12-26-morning-2", "run": "morning", "when": "Daily video · TikTok, Reels, Shorts", "title": "Morning video: Russia targets Kyiv after the Christmas truce ends, a US warship off Cuba, a probe sought into Netanyahu's Iran attack order", "why": "Leads with Kyiv (10 outlets), then the US warship off Cuba (11) and the Israeli defence minister's call for a probe (5), plus Finland's new airspace report, Iraq's delegation to Iran and an arrest in Syria.", "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2026-12-26.mp4", "platforms": [{"platform": "TikTok", "text": "Russia targets Kyiv after the Christmas truce ends.\nA US warship is spotted off Cuba as fears of a strike grow.\nIsrael's defence minister seeks probe of Netanyahu's last-minute Iran attack order. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"}, {"platform": "Instagram", "text": "Russia targets Kyiv after the Christmas truce ends.\nA US warship is spotted off Cuba as fears of a strike grow.\nIsrael's defence minister seeks probe of Netanyahu's last-minute Iran attack order. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"}, {"platform": "YouTube title", "text": "Russia targets Kyiv after the Christmas truce ends, and 5 more stories"}, {"platform": "YouTube description", "text": "Russia targets Kyiv after the Christmas truce ends.\nA US warship is spotted off Cuba as fears of a strike grow.\nIsrael's defence minister seeks probe of Netanyahu's last-minute Iran attack order.\nFinland reports another suspected airspace violation by a Russian plane.\nIraq sends a top delegation to Iran over tanker attacks.\nSyria arrests a former deputy defence minister from the Assad era.\n\nLive map: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"}]}]}
+{
+ "date": "2026-12-27",
+ "generatedAt": "2026-12-27T12:00:47.000Z",
+ "sourceGeneratedAt": "2026-12-27T11:39:21.285Z",
+ "notes": [
+  "No breaking story this morning.",
+  "Brief picks: Middle East, Ukraine war, Latin America (Cuba). US and Canadian politics were left out: no US story had more than 2 outlets and no Canadian story more than 1.",
+  "Outlets name the Hezbollah commander differently (Mohammed Ali Sharaf, Abu Issa, Bilal Abu Isa) and call him military commander or chief of staff, so the brief gives his role and no name.",
+  "The Hezbollah story is in the brief but not in the video: it dropped off the video's story list during the re-recording. Last night's video led with Israel's claim that it killed him.",
+  "Skipped on purpose: the Hormuz tanker explosions (one side's claim), Israeli shelling in southern Syria (led by a Telegram post) and Zelensky's warning of 'massive' strikes (one side's claim).",
+  "The Cuba warship was also in yesterday's morning video.",
+  "Video: made twice more. The first remake lost the Hezbollah and Kyiv stories because their headlines changed; the second is the one used.",
+  "Video: the automatic check found no errors and five small warnings: some source and travel-advice lines are on screen slightly too briefly."
+ ],
+ "posts": [
+  {
+   "id": "2026-12-27-morning-1",
+   "run": "morning",
+   "kind": "brief",
+   "when": "Morning brief · posts on its own at 8 AM",
+   "title": "Last 24 hours",
+   "why": "One confirmed story from each of three areas: Hezbollah's chief of staff killed (10 outlets incl. France 24, Washington Post, Middle East Eye), Kyiv without water and power (10 incl. CNN, New York Times, France 24), US military planes near Cuba (9 incl. France 24, CNA, Korea Times).",
+   "platforms": [
+    {
+     "platform": "Bluesky",
+     "text": "Last 24 hours:\n- Hezbollah confirms Israel killed its chief of staff\n- Russian strikes leave much of Kyiv without water and power, mayor says\n- US military planes deploy near Cuba as strike fears grow\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"
+    },
+    {
+     "platform": "Threads",
+     "text": "Last 24 hours:\n- Hezbollah confirms Israel killed its chief of staff\n- Russian strikes leave much of Kyiv without water and power, mayor says\n- US military planes deploy near Cuba as strike fears grow\n\nFollow the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"
+    },
+    {
+     "platform": "X",
+     "text": "Last 24 hours:\n- Hezbollah confirms Israel killed its chief of staff\n- Russian strikes leave much of Kyiv without water and power, mayor says\n- US military planes deploy near Cuba as strike fears grow\nLive map in the reply 👇",
+     "reply": "Live map: https://inthelooplive.com/?utm_source=x&utm_medium=social&utm_campaign=brief"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-morning-2",
+   "run": "morning",
+   "when": "Daily video · TikTok, Reels, Shorts",
+   "title": "Morning video: Iraq on highest alert, North Korean missiles in the Kyiv attack, a US warship off Cuba",
+   "why": "Leads with Iraq's highest alert (19 outlets incl. Reuters), then Zelensky on North Korean missiles (7) and the US warship off Cuba (11), plus a Hamas official killed in Gaza, a Russian plane intercepted over the Baltic and Arab states condemning the Houthi attack on Riyadh.",
+   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2026-12-27.mp4",
+   "platforms": [
+    {
+     "platform": "TikTok",
+     "text": "Iraq puts its security forces on highest alert after an armed group's threats.\nZelensky says Russia used North Korean missiles to hit Kyiv.\nA US warship is spotted off Cuba amid mounting tensions. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
+    },
+    {
+     "platform": "Instagram",
+     "text": "Iraq puts its security forces on highest alert after an armed group's threats.\nZelensky says Russia used North Korean missiles to hit Kyiv.\nA US warship is spotted off Cuba amid mounting tensions. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
+    },
+    {
+     "platform": "YouTube title",
+     "text": "Iraq puts its security forces on highest alert, and 5 more stories"
+    },
+    {
+     "platform": "YouTube description",
+     "text": "Iraq puts its security forces on highest alert after an armed group's threats.\nZelensky says Russia used North Korean missiles to hit Kyiv.\nA US warship is spotted off Cuba amid mounting tensions.\nIsrael's army says it killed a Hamas official in a Gaza strike.\nPolish jets intercept a Russian Il-20 plane over the Baltic.\nArab states condemn deadly Houthi missile attack on Riyadh.\n\nLive map: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"
+    }
+   ]
+  }
+ ]
+}
