@@ -71,20 +71,28 @@ async function eventsDoc() {
   }
 }
 
-/** A file on the web, tried 3 times: its text, or null when it isn't there (404). Throws when it can't be read. */
-async function readWeb(url, wait = 3000) {
-  for (let i = 1; ; i++) {
+/**
+ * A file on the web: its text, or null when it isn't there (404). Throws when it can't be read.
+ * `at`: one address or several for the same file ([url, headers]), taken in turn; `waits`: ms between tries.
+ */
+async function readWeb(at, waits = [3000, 6000]) {
+  const from = Array.isArray(at) ? at : [[at]];
+  for (let i = 0; ; i++) {
+    const [url, headers] = from[i % from.length];
     try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
+      const r = await fetch(url, { headers, signal: AbortSignal.timeout(20000) });
       if (r.status === 404) return null;
       if (!r.ok) throw new Error(`${url}: ${r.status}`);
       return await r.text();
     } catch (e) {
-      if (i === 3) throw e;
-      await new Promise((ok) => setTimeout(ok, wait * i));
+      if (i >= waits.length) throw e;
+      console.log(`${e.message}: trying again`);
+      await new Promise((ok) => setTimeout(ok, waits[i]));
     }
   }
 }
+/** About 3 minutes of tries, over GitHub's file server and its API in turn (27 Dec 2026: 9 seconds of errors cost an evening video). */
+const PATIENT = [2000, 5000, 10000, 20000, 30000, 45000, 60000];
 
 /**
  * What today's morning video told (src/told.js), from the clips branch: its told list, or its
@@ -94,10 +102,15 @@ async function readWeb(url, wait = 3000) {
  */
 async function morningTold(toldFromScript) {
   const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date());
-  const base = `${process.env.TOLD_BASE || `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'Partox131/in-the-loop-briefing'}/clips`}/loop-geo-${day}`;
-  const list = await readWeb(`${base}.told.json`);
+  const repo = process.env.GITHUB_REPOSITORY || 'Partox131/in-the-loop-briefing';
+  const token = process.env.GITHUB_TOKEN;
+  const read = (name) => readWeb(process.env.TOLD_BASE ? `${process.env.TOLD_BASE}/${name}` : [
+    [`https://raw.githubusercontent.com/${repo}/clips/${name}`],
+    [`https://api.github.com/repos/${repo}/contents/${name}?ref=clips`, { Accept: 'application/vnd.github.raw+json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }],
+  ], PATIENT);
+  const list = await read(`loop-geo-${day}.told.json`);
   if (list) return JSON.parse(list);
-  const script = await readWeb(`${base}.script.txt`);
+  const script = await read(`loop-geo-${day}.script.txt`);
   if (!script) console.log('No morning video today: nothing to leave out.');
   return toldFromScript(script);
 }
