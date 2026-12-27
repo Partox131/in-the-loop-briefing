@@ -94,6 +94,7 @@ jobs:
           STORIES: ${{ inputs.stories || '' }}
           SLOT: ${{ inputs.slot || (github.event.action == 'evening-video' && 'evening') || 'morning' }}
           REWRITE: ${{ inputs.rewrite || '' }}
+          GITHUB_TOKEN: ${{ github.token }}  # the evening video reads what the morning one told from the clips branch
         run: |
           set -a; . "$RUNNER_TEMP/voice.env"; set +a
           mkdir -p clips
