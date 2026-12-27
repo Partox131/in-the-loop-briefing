@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T23:45:28.485Z",
+  "generatedAt": "2026-12-27T00:01:35.652Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 482,
-      "posts": 929,
+      "stories": 483,
+      "posts": 930,
       "confirmed": 47,
       "disputed": 1,
-      "newStories": 193,
+      "newStories": 187,
       "busiestPlace": "Lebanon",
       "top": [
         {
@@ -35,6 +35,25 @@
           "lastSeen": "2026-12-26T23:21:11.000Z"
         },
         {
+          "headline": "IDF strikes Hezbollah chief of staff near Beirut, fate unclear | The Jerusalem Post",
+          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n5lx6pcwmu27",
+          "page": "https://inthelooplive.com/story/jixz3r5p/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Jerusalem Post",
+            "CBS News",
+            "Independent",
+            "Middle East Eye",
+            "South China Morning Post",
+            "Ynet News"
+          ],
+          "outletCount": 17,
+          "place": "Lebanon",
+          "firstSeen": "2026-12-26T19:44:32.000Z",
+          "lastSeen": "2026-12-26T23:31:44.000Z"
+        },
+        {
           "headline": "Two women were killed in Riyadh and 24 other people wounded from fallen debris after Saudi Arabia intercepted a Houthi missile, Saudi authorities said on Saturday.",
           "url": "https://bsky.app/profile/cnn.com/post/3n5lsj52l372d",
           "page": "https://inthelooplive.com/story/gbbv928r/",
@@ -52,25 +71,6 @@
           "place": "Yemen and Red Sea",
           "firstSeen": "2026-12-26T11:32:42.000Z",
           "lastSeen": "2026-12-26T20:43:50.000Z"
-        },
-        {
-          "headline": "IDF strikes Hezbollah chief of staff near Beirut, fate unclear | The Jerusalem Post",
-          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n5lx6pcwmu27",
-          "page": "https://inthelooplive.com/story/jixz3r5p/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Jerusalem Post",
-            "CBS News",
-            "Independent",
-            "South China Morning Post",
-            "Ynet News",
-            "Al Jazeera"
-          ],
-          "outletCount": 16,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-26T19:44:32.000Z",
-          "lastSeen": "2026-12-26T23:17:32.660Z"
         },
         {
           "headline": "Iran reports more tanker fires after mine strikes in Strait of Hormuz.",
@@ -92,22 +92,41 @@
           "lastSeen": "2026-12-26T18:32:09.000Z"
         },
         {
-          "headline": "Pope Leo XIV prayed for victims in Gaza, Sudan, Ukraine and conflicts around the world in his traditional Christmas blessing on Friday, calling for an end to the \"darkness of huma…",
-          "url": "https://bsky.app/profile/euronews.com/post/3n5js6eogmc2g",
+          "headline": "Thousands of right-wing protesters joined an antigovernment rally in Tel Aviv on Saturday called by Benjamin Netanyahu, the former Israeli prime minister, with huge crowds blockin…",
+          "url": "https://bsky.app/profile/nytimes.com/post/3n5m7k6qwqc2h",
+          "page": "https://inthelooplive.com/story/wae8j8ex/",
+          "status": "disputed",
+          "statusWords": "disputed",
+          "outlets": [
+            "New York Times",
+            "Ynet News",
+            "BBC",
+            "Middle East Eye",
+            "Al-Monitor",
+            "Press TV"
+          ],
+          "outletCount": 12,
+          "place": "Israeli politics",
+          "firstSeen": "2026-12-26T01:33:35.000Z",
+          "lastSeen": "2026-12-26T23:57:10.471Z"
+        },
+        {
+          "headline": "\"Wake up\": Pope raises war in Ukraine and AI threats in Christmas address.",
+          "url": "https://www.pravda.com.ua/eng/news/2026/12/26/8069506/",
           "page": "https://inthelooplive.com/story/34aeu9xw/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Euronews",
             "Ukrainska Pravda",
             "Daily Sabah",
             "Palestine News Network",
             "South China Morning Post",
-            "Korea Times"
+            "Korea Times",
+            "Mainichi Shimbun"
           ],
-          "outletCount": 12,
+          "outletCount": 11,
           "place": "Gaza",
-          "firstSeen": "2026-12-25T23:53:11.374Z",
+          "firstSeen": "2026-12-26T01:30:02.624Z",
           "lastSeen": "2026-12-26T12:14:48.106Z"
         },
         {
@@ -130,35 +149,16 @@
           "lastSeen": "2026-12-26T20:38:17.000Z"
         },
         {
-          "headline": "Iraq’s Resistance vows reckoning for al-Zaidi, retaliates against US base in Kuwait.",
-          "url": "https://www.tehrantimes.com/news/533500/Iraq-s-Resistance-vows-reckoning-for-al-Zaidi-retaliates-against",
-          "page": "https://inthelooplive.com/story/zrizo2py/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Tehran Times",
-            "The New Arab",
-            "Gulf News",
-            "Khaleej Times",
-            "CGTN",
-            "Times of Israel"
-          ],
-          "outletCount": 8,
-          "place": "Lebanon",
-          "firstSeen": "2026-12-25T23:46:51.000Z",
-          "lastSeen": "2026-12-26T16:32:33.000Z"
-        },
-        {
-          "headline": "Seven killed in strike on school in Yemen's Taiz, medical sources say",
-          "url": "https://bsky.app/profile/reuters.com/post/3n5l7jb5kej24",
+          "headline": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
+          "url": "https://bsky.app/profile/theguardian.com/post/3n5lk4r42352l",
           "page": "https://inthelooplive.com/story/kddk6nb4/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Guardian",
             "Reuters",
             "Anadolu Agency",
             "The New Arab",
-            "Guardian",
             "Middle East Eye",
             "South China Morning Post"
           ],
@@ -169,32 +169,18 @@
         }
       ],
       "breaking": [],
-      "hot": [
-        {
-          "headline": "Pro-Netanyahu protesters clash with Israeli police leaving 13 officers injured",
-          "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
-          "page": "https://inthelooplive.com/story/kfj5q5f0/",
-          "outlets": 5,
-          "names": [
-            "BBC",
-            "Middle East Eye",
-            "Al-Monitor"
-          ],
-          "place": "Israeli politics",
-          "firstSeen": "2026-12-26T20:46:27.000Z"
-        }
-      ]
+      "hot": []
     },
     {
       "id": "eastern-europe",
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 230,
-      "posts": 384,
-      "confirmed": 25,
+      "stories": 228,
+      "posts": 383,
+      "confirmed": 24,
       "disputed": 1,
-      "newStories": 58,
+      "newStories": 57,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -206,10 +192,10 @@
           "outlets": [
             "France 24",
             "NPR",
+            "Guardian",
             "Japan Today",
             "Meduza",
-            "Washington Post",
-            "The Hill"
+            "Washington Post"
           ],
           "outletCount": 21,
           "place": "Strikes on Ukrainian cities",
@@ -230,7 +216,7 @@
             "Japan Times",
             "Clash Report"
           ],
-          "outletCount": 7,
+          "outletCount": 8,
           "place": "Baltic states and Baltic Sea",
           "firstSeen": "2026-12-26T00:31:00.000Z",
           "lastSeen": "2026-12-26T15:17:41.764Z"
@@ -255,24 +241,6 @@
           "lastSeen": "2026-12-26T20:09:56.000Z"
         },
         {
-          "headline": "Russian drone violates Polish airspace before crashing, officials say",
-          "url": "https://bsky.app/profile/kyivindependent.com/post/3n5lx2xh2gk2j",
-          "page": "https://inthelooplive.com/story/t2bw2xt0/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Kyiv Independent",
-            "Washington Examiner",
-            "Anadolu Agency",
-            "WarFront Witness",
-            "Middle East Spectator"
-          ],
-          "outletCount": 5,
-          "place": "Poland",
-          "firstSeen": "2026-12-26T18:41:57.000Z",
-          "lastSeen": "2026-12-26T23:06:33.000Z"
-        },
-        {
           "headline": "Russia preparing 'massive' strikes on Ukraine ahead of New Year's ceasefire, Zelensky says",
           "url": "https://bsky.app/profile/kyivindependent.com/post/3n5mbihlzk22m",
           "page": "https://inthelooplive.com/story/vs378jnq/",
@@ -289,6 +257,24 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2026-12-26T13:08:00.000Z",
           "lastSeen": "2026-12-26T23:33:06.877Z"
+        },
+        {
+          "headline": "Russian drone violates Polish airspace before crashing, officials say",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n5lx2xh2gk2j",
+          "page": "https://inthelooplive.com/story/t2bw2xt0/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Kyiv Independent",
+            "Washington Examiner",
+            "Anadolu Agency",
+            "WarFront Witness",
+            "Middle East Spectator"
+          ],
+          "outletCount": 5,
+          "place": "Poland",
+          "firstSeen": "2026-12-26T18:41:57.000Z",
+          "lastSeen": "2026-12-26T23:06:33.000Z"
         },
         {
           "headline": "Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village",
@@ -367,8 +353,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 36,
-      "posts": 42,
+      "stories": 35,
+      "posts": 41,
       "confirmed": 2,
       "disputed": 0,
       "newStories": 0,
@@ -497,11 +483,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 101,
-      "posts": 171,
+      "stories": 104,
+      "posts": 174,
       "confirmed": 7,
       "disputed": 0,
-      "newStories": 27,
+      "newStories": 29,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -512,8 +498,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "France 24",
-            "Independent",
             "Reuters",
+            "Independent",
             "Al Jazeera",
             "South China Morning Post",
             "NBC News"
@@ -652,11 +638,26 @@
       "label": "US politics",
       "stories": 102,
       "posts": 121,
-      "confirmed": 3,
+      "confirmed": 4,
       "disputed": 0,
-      "newStories": 29,
+      "newStories": 30,
       "busiestPlace": "Congress",
       "top": [
+        {
+          "headline": "DOJ asks for new judge in legal dispute with D.C. over Trump’s projects",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n5m2mhbzpg2g",
+          "page": "https://inthelooplive.com/story/4tnpsfh6/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "NBC News"
+          ],
+          "outletCount": 2,
+          "place": "Justice Department and FBI",
+          "firstSeen": "2026-12-26T21:00:01.000Z",
+          "lastSeen": "2026-12-26T23:35:44.000Z"
+        },
         {
           "headline": "Sarah Huckabee Sanders argues Republicans should return to traditional conservative principles rather than embrace economic populism as the party looks toward 2028",
           "url": "https://bsky.app/profile/wsj.com/post/3n5kubc47gu2f",
@@ -759,20 +760,6 @@
           "place": "White House",
           "firstSeen": "2026-12-26T20:47:28.000Z",
           "lastSeen": "2026-12-26T21:00:03.193Z"
-        },
-        {
-          "headline": "DOJ asks for new judge in legal dispute with D.C. over Trump’s projects",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n5m2mhbzpg2g",
-          "page": "https://inthelooplive.com/?segment=us&alert=89pm7dtp&topic=doj-fbi",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Washington Post"
-          ],
-          "outletCount": 1,
-          "place": "Justice Department and FBI",
-          "firstSeen": "2026-12-26T21:00:01.000Z",
-          "lastSeen": "2026-12-26T21:30:04.494Z"
         }
       ],
       "breaking": [],
@@ -787,7 +774,7 @@
       "posts": 33,
       "confirmed": 1,
       "disputed": 0,
-      "newStories": 8,
+      "newStories": 7,
       "busiestPlace": "PM and cabinet",
       "top": [
         {
