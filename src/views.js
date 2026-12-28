@@ -59,14 +59,17 @@ export function viewOf(seg, region, key) {
 /**
  * views.json: every segment's views at `now`. `makeLiveFor(node)` returns a
  * makeLive for a segment (the caller supplies the client, voices and news).
+ * `reports`: an object to fill with each segment's outlets per story, for
+ * reports.json (28 Dec 2026), which the page only loads when a story is opened.
  */
-export async function buildViews({ makeLiveFor, now = new Date(), segments = SEGMENT_NODES, profiles = [] }) {
+export async function buildViews({ makeLiveFor, now = new Date(), segments = SEGMENT_NODES, profiles = [], reports = null }) {
   // profiles: the snapshot's resolved voices ({handle, did}), so the page can follow them live.
   const doc = { version: VIEWS_VERSION, generatedAt: now.toISOString(), profiles, segments: {} };
   for (const node of segments) {
     const live = makeLiveFor(node);
     await live.load(now);
     doc.segments[node] = segmentViews(live, now);
+    if (reports) reports[node] = live.reports({ now });
   }
   return doc;
 }

@@ -233,6 +233,27 @@
   .wholist em { color: var(--muted); font-style: normal; }
   .wholist .t { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .who .fine { margin: 4px 0 0; max-width: 460px; }
+  /* Who reported, with links (28 Dec 2026): opened, the list takes the row's full width. */
+  .frows > div:has(> dd > .who[open]) { grid-template-columns: minmax(0, 1fr); }
+  .olist { list-style: none; margin: 8px 0 0 !important; padding: 0 !important; color: var(--ink); }
+  .olist > li { border-top: 1px solid var(--line); }
+  .orow, .omore a, .flink { position: relative; } /* holds its screen-reader words */
+  .orow { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 0; color: inherit; text-decoration: none; }
+  .orow:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .on { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; font-size: 15px; } .on b { font-weight: 600; }
+  .orow .t { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .out { color: var(--loop); flex: none; }
+  .omore { padding-left: 21px; margin-top: -8px; }
+  .omore > summary, .orest > summary { list-style: none; cursor: pointer; color: var(--loop); font-weight: 600; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 6px; }
+  .omore > summary::-webkit-details-marker, .orest > summary::-webkit-details-marker { display: none; }
+  .omore > summary { font-size: 13px; padding-right: 16px; }
+  .orow:focus-visible, .omore a:focus-visible, .omore > summary:focus-visible, .orest > summary:focus-visible, .flink:focus-visible, .tl3 a:focus-visible { outline: 2px solid var(--loop); outline-offset: 2px; border-radius: 6px; }
+  .omore ul { list-style: none; margin: 0 0 6px !important; padding: 0 !important; }
+  .omore a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink); font-size: 14px; text-decoration: none; } .omore a:hover { text-decoration: underline; }
+  .ftag { font-size: 12px; font-weight: 700; border-radius: 6px; padding: 1px 7px; white-space: nowrap; color: var(--ink); background: var(--track); }
+  .ftag.ind { color: var(--loop); background: color-mix(in srgb, var(--loop) 12%, transparent); }
+  .flink { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--bars); text-underline-offset: 3px; }
+  .find { display: block; margin-top: 6px; } .ft { color: var(--muted); font-size: 13px; white-space: nowrap; }
   .cov { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr) auto; gap: 7px 12px; align-items: center; font-size: 14px; max-width: 640px; margin-top: 8px; }
   /* A long outlet name shortens; its flag and lean label never do. */
   .cov .n { display: flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; max-width: 20em; }
@@ -559,12 +580,17 @@
   .spanel h2.shead { font-size: 22px; line-height: 1.25; text-wrap: pretty; }
   .spanel h2.shead a { font: inherit; color: inherit; text-decoration: none; }
   .spanel h2.shead a:hover { text-decoration: underline; }
-  /* How it developed (project review D6): the server's stored timeline. */
-  .tl2 { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
-  .tl2 li { padding: 0 0 0 12px; border-left: 3px solid var(--track); font-size: 14px; }
-  .tl2 li.new { border-left-color: var(--loop); }
-  .tl2 time { display: block; font-weight: 600; font-size: 13px; color: var(--muted); }
-  .tl2 li.new time::after { content: ' new'; color: var(--loop); }
+  /* Who's saying what (28 Dec 2026): each report led by its outlet. */
+  .tl3 { list-style: none; margin: 0; padding: 0; }
+  .tl3 li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .sby { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; } .sby b { font-weight: 700; }
+  .sby time, .turn time { margin-left: auto; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tl3 li.new time::after { content: ' new'; color: var(--loop); font-weight: 600; }
+  .side { font-size: 12px; font-weight: 600; color: var(--reported); border: 1px dashed currentColor; border-radius: 6px; padding: 0 6px; }
+  .tl3 .txt { display: block; margin-top: 3px; font-size: 15px; line-height: 1.4; }
+  .also { margin: 4px 0 0; font-size: 13px; color: var(--muted); } .also a { color: inherit; text-underline-offset: 3px; }
+  .turn { display: flex; align-items: center; gap: 8px; } .tl3 .turn { font-size: 14px; }
+  .turn.c-disputed b { color: var(--disputed); } .turn.c-corroborated b { color: var(--confirmed); }
   .tlnote { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
   .tlnote b { color: var(--loop); }
   .recnote { display: block; font-size: 13px; color: var(--muted); }
@@ -839,7 +865,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/latin-america/">Latin America and the Caribbean: Venezuela, Cuba, Haiti and Mexico</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=192ffb2f04').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=192ffb2f04');</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=4424cb1466').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=4424cb1466');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -895,6 +921,9 @@
     // An alert's deep link (?alert=<key>&topic=<id>, 5 Dec 2026): push alerts and social posts.
     alertLink: params.get('alert') ? { key: params.get('alert'), topic: params.get('topic') } : null,
     focus: null,     // the stored storyline that link opened: { key, st, area }
+    reportsApi: null, // the segment `reports` belongs to
+    reports: null,   // reports.json's part for this segment: every outlet on each story, with links
+    kept: new Set(), // lists the reader opened (data-keep), so a redraw leaves them open
     stories: null,   // stories.json: storylines kept over days (timelines, track records)
     seen: new Map(), // story key -> when this browser last opened it (before this visit)
   };
@@ -966,9 +995,47 @@
   // Counting squares take the story's status colour, like the map Key (4 Dec 2026).
   const squares = (t = [], st = '') => `<span class="tally${st ? ` st-${esc(st)}` : ''}" aria-hidden="true">${t.map((x) => `<i class="sq k-${esc(x.kind)}"></i>`).join('')}</span>`;
   const tallyText = (t) => { const c = tallyCounts(t); return [plural(c.sources, 'independent source'), c.claims ? `${c.claims} ${c.claims === 1 ? "side's claim" : "sides' claims"}` : '', c.other ? `${c.other} more that ${c.other === 1 ? "doesn't" : "don't"} count` : ''].filter(Boolean).join(', '); };
-  const whoReported = (t = [], st = '') => !t.length ? '' : `<details class="who${st ? ` st-${esc(st)}` : ''}"><summary>${squares(t)}<span>${esc(tallyText(t))}</span></summary>
-    <ol class="wholist">${t.map((x) => `<li><i class="sq k-${esc(x.kind)}"></i><span>${esc(x.name)}${x.country ? stateTag(x.country) : ''}${x.kind === 'claim' ? ' <em>claims</em>' : x.kind === 'other' ? " <em>doesn't count</em>" : ''}</span><span class="t">${esc(ago(x.at))}</span></li>`).join('')}</ol>
-    <p class="fine">One square per source, in the order they reported. Filled: an independent source, coloured like the map: green once confirmed, amber while reported once, purple when sources disagree. Dashed: a side's own claim, which never counts. Empty: analysts and outside state or partisan media, shown for reach.</p></details>`;
+  // Who reported a story (28 Dec 2026): every outlet, each row its own report in a new
+  // tab, with "First we saw" and "First independent" (src/reports.js). `list` comes from
+  // reports.json, loaded when a story is opened; until then, or without it, plain names.
+  const OUT = '<svg class="out" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const NEWTAB = '<span class="vh"> (opens in a new tab)</span>';
+  // Clock times, with the day once it is another day than `from`.
+  const clockOf = (iso, from) => new Date(iso).toLocaleString([], { ...(from && new Date(iso).toDateString() !== new Date(from).toDateString() ? { weekday: 'short' } : {}), hour: 'numeric', minute: '2-digit' });
+  const FIRST = '<span class="ftag">First we saw</span>', FIRST_IND = '<span class="ftag ind">First independent</span>';
+  const reportsOf = (uri) => (uri && state.reportsApi === state.api && state.reports?.[uri]) || null;
+  // Lists the reader opened stay open when a live update redraws the page.
+  const kept = (id) => ` data-keep="${esc(id)}"${state.kept.has(id) ? ' open' : ''}`;
+  function outletRow(o, f, start, id) {
+    const main = state.api.who.firstReport(o);
+    const more = o.reports.filter((r) => r !== main);
+    const tags = (f.any?.outlet === o ? FIRST : '') + (f.independent?.outlet === o ? FIRST_IND : '');
+    return `<li><a class="orow" href="${safeUrl(main.url)}" target="_blank" rel="noopener"><i class="sq k-${esc(o.kind)}" aria-hidden="true"></i><span class="on"><b>${esc(o.name)}</b>${o.country ? stateTag(o.country) : ''}${tags}</span><time class="t" datetime="${esc(main.at)}">${esc(clockOf(main.at, start))}</time>${OUT}${NEWTAB}</a>${more.length ? `<details class="omore"${kept(`${id}|${o.name}`)}><summary>+${more.length} more<span class="vh"> from ${esc(o.name)}</span></summary><ul>${more.map((r) => `<li><a href="${safeUrl(r.url)}" target="_blank" rel="noopener">Its ${esc(clockOf(r.at, start))} report ${OUT}${NEWTAB}</a></li>`).join('')}</ul></details>` : ''}</li>`;
+  }
+  const WHO_SHOWN = 10;
+  function whoReported(t = [], st = '', uri = '') {
+    if (!t.length) return '';
+    const list = reportsOf(uri);
+    const id = `who:${uri}`;
+    const box = (words, inner, note) => `<details class="who${st ? ` st-${esc(st)}` : ''}" data-who${kept(id)}><summary>${squares(t)}<span>${esc(words)}</span></summary>${inner}<p class="fine">${note}</p></details>`;
+    if (!list?.length) {
+      return box(tallyText(t), `<ol class="wholist">${t.map((x) => `<li><i class="sq k-${esc(x.kind)}"></i><span>${esc(x.name)}${x.country ? stateTag(x.country) : ''}${x.kind === 'claim' ? ' <em>claims</em>' : x.kind === 'other' ? " <em>doesn't count</em>" : ''}</span><span class="t">${esc(ago(x.at))}</span></li>`).join('')}</ol>`,
+        "Filled square: an independent source. Dashed: a side's own claim, which never counts. Empty: analysts and outside state or partisan media.");
+    }
+    const f = state.api.who.firstsOf(list);
+    const row = (o) => outletRow(o, f, f.any?.report.at, id);
+    return box(`${plural(tallyCounts(t).sources, 'independent source')}, ${plural(list.length, 'outlet')} in all`,
+      `<ol class="olist">${list.slice(0, WHO_SHOWN).map(row).join('')}</ol>${list.length > WHO_SHOWN ? `<details class="orest"${kept(`${id}|rest`)}><summary>Show ${plural(list.length - WHO_SHOWN, 'more outlet')}</summary><ol class="olist">${list.slice(WHO_SHOWN).map(row).join('')}</ol></details>` : ''}`,
+      'Filled square: an independent source. Dashed: passes on a side\'s claim. Empty: analysts, partisan or outside state media. "First we saw" is among the outlets we follow. Some links need a subscription.');
+  }
+  // The "First we saw" fact: the first report, and the first independent one when that is another outlet.
+  function firstFact(uri) {
+    const list = reportsOf(uri);
+    const f = list && state.api.who.firstsOf(list);
+    if (!f?.any) return null;
+    const link = ({ outlet, report }) => `<a class="flink" href="${safeUrl(report.url)}" target="_blank" rel="noopener">${esc(outlet.name)}${NEWTAB}</a> <span class="ft">${esc(new Date(report.at).toDateString() === new Date().toDateString() ? clockOf(report.at) : clockOf(report.at, Date.now()))}</span>`;
+    return ['First we saw', `${link(f.any)}${!f.independent ? '<small>No independent source yet</small>' : f.independent.report === f.any.report ? '<small>An independent source</small>' : `<span class="find"><small>First independent source</small>${link(f.independent)}</span>`}`];
+  }
   // Coverage bars: one row per source, one tick per item, coloured by where its story stands.
   const coverage = (rows = [], max = 24) => !rows.length ? '' : `<div class="cov">${rows.map((r) => `<span class="n"><span class="nm">${esc(r.name)}</span>${r.country ? stateTag(r.country) : ''}${NAT && r.lean ? leanTag(r.lean) : ''}</span><span class="ticks" aria-hidden="true">${r.items.slice(0, max).map((s) => `<i class="tk s-${esc(s)}"></i>`).join('')}</span><span class="c">${plural(r.items.length, r.items.every((s) => s === 'claimed') ? 'claim' : 'report')}</span>`).join('')}</div>`;
   // Facts rows: short label and value pairs (from the Inspora review).
@@ -1959,10 +2026,10 @@
       ${factRows([
         ['Status', statusCell],
         ['Place', top.place ? esc(top.place.label) : ''],
-        ['First reported', `${esc(ago(top.firstSeen))}${top.firstBy ? `<small>by ${esc(top.firstBy)}</small>` : ''}`],
+        firstFact(top.uri) || ['First reported', `${esc(ago(top.firstSeen))}${top.firstBy ? `<small>by ${esc(top.firstBy)}</small>` : ''}`],
         ['Latest update', esc(ago(top.lastSeen))],
         ['Sides', top.claimedBy?.length ? esc(claimText(top)) : ''],
-        ['Who reported', whoReported(top.tally, top.status)],
+        ['Who reported', whoReported(top.tally, top.status, top.uri)],
       ])}
       <h3>${NAT && state.view === 'world' ? `Across ${esc(SEG.label)}` : `Across ${d.node.id === 'middle-east' ? 'the ' : ''}${esc(d.node.label)}`}</h3>
       ${factRows([
@@ -2029,25 +2096,6 @@
     if (!state.panelSeq || !state.panelSeq.includes(id)) state.panelSeq = list.includes(id) ? list : [id, ...list.slice(0, LOOP_N - 1)];
     return state.panelSeq;
   }
-  // A stored storyline's moments (stories.json), oldest first: the first report
-  // shown once even when it is also the first claim or independent report.
-  function momentsOf(st) {
-    let ev = (st?.events || []).filter((e) => !(e.kind === 'status' && !e.from));
-    const first = ev.find((e) => e.kind === 'first');
-    const same = first && ev.find((e) => (e.kind === 'claim' || e.kind === 'witness') && e.at === first.at && e.by === first.by);
-    if (same) ev = ev.filter((e) => e !== first).map((e) => (e === same ? { ...e, isFirst: true } : e));
-    return ev.sort((x, y) => Date.parse(x.at) - Date.parse(y.at));
-  }
-  const MOMENT = { corroborated: 'Now confirmed by two independent sources', claimed: 'Only one side says this so far', reported: 'Reported by one independent source', disputed: 'Sources disagree', official: 'Official' };
-  function momentText(e, claimed) {
-    const quote = e.text ? `: <a href="${safeUrl(e.url)}" target="_blank" rel="noopener">${esc(oneLine(e.text, 140))}</a>` : '';
-    const lead = e.isFirst ? 'First report: ' : '';
-    if (e.kind === 'first') return `<strong>First reported</strong> by ${esc(e.by)}${quote}`;
-    if (e.kind === 'claim') return `<strong>${lead}${esc(claimText({ claimedBy: [e.side] }))}</strong>, via ${esc(e.by)}${quote}`;
-    if (e.kind === 'witness') return `<strong>${lead}${e.isFirst ? 'independent' : 'Independent'} report</strong> from ${esc(e.by)}${quote}`;
-    if (e.to === 'corroborated') return `<strong>${claimed ? 'Now confirmed: a source outside the conflict reports it too' : MOMENT.corroborated}</strong>${e.by ? ` (${esc(e.by)})` : ''}`;
-    return `<strong>${esc(MOMENT[e.to] || e.to)}</strong>`;
-  }
   // When this browser last opened a story (localStorage), read once per visit
   // so its "new" marks stay while the panel is open, then set to now.
   function lastSeen(key) {
@@ -2058,19 +2106,39 @@
     }
     return state.seen.get(key);
   }
-  // How it developed (project review D6): the stored timeline, newest moments
-  // marked when they came after this browser's last look at the story.
-  function timeline(st, key) {
-    const ev = momentsOf(st);
+  // Who's saying what (28 Dec 2026, was "How it developed"): each report in order,
+  // led by the outlet, with its headline and time; the same headline from others
+  // joins it (stepsOf in src/reports.js). A story no longer among the day's shows
+  // the moments the server stored. New ones since this browser's last look are marked.
+  const possessive = (n) => `${n}${/s$/.test(n) ? "'" : "'s"}`;
+  function sideTag(x) {
+    if (!x.sides.length) return '';
+    const names = [...new Set(x.sides.map((k) => k.says || sideName(k.code)))].map((n) => (n === x.by ? 'one side' : n));
+    return `<span class="side">${esc(possessive(names.join(' and ')))} ${names.length > 1 ? 'claims' : 'claim'}</span>`;
+  }
+  const SAY_FIRST = 8, SAY_LAST = 3;
+  function timeline(st, key, uri) {
+    const list = reportsOf(uri) || state.api.who.outletsOfEvents(st?.events);
+    const ev = state.api.who.stepsOf(list, st?.events);
     if (ev.length < 2) return '';
-    const since = lastSeen(key);
-    const fresh = since ? ev.filter((e) => Date.parse(e.at) > since).length : 0;
-    const claimed = ev.some((e) => e.kind === 'claim');
-    const when = (iso) => new Date(iso).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' });
-    const shown = ev.length > 8 ? [...ev.slice(0, 2), ...ev.slice(-6)] : ev;
-    return `<h3>How it developed</h3>
-      <p class="tlnote">${plural(ev.length, 'moment')} since ${esc(when(st.firstSeen))}${since ? (fresh ? `, <b>${fresh} new since you last looked</b>` : ', nothing new since you last looked') : ''}</p>
-      <ol class="tl2">${shown.map((e, k) => `${ev.length > 8 && k === 2 ? `<li><time>…</time>${ev.length - 8} more moments on the story's page</li>` : ''}<li class="${since && Date.parse(e.at) > since ? 'new' : ''}"><time datetime="${esc(e.at)}">${esc(when(e.at))}</time>${momentText(e, claimed)}</li>`).join('')}</ol>`;
+    const since = key ? lastSeen(key) : 0;
+    const start = ev[0].at;
+    const isNew = (x) => since && Date.parse(x.at) > since;
+    const fresh = ev.filter((x) => !x.turn && isNew(x)).length;
+    const li = (x) => {
+      const time = `<time datetime="${esc(x.at)}">${esc(clockOf(x.at, start))}</time>`;
+      if (x.turn) return `<li class="turn c-${esc(x.turn)}"><b>${x.turn === 'disputed' ? 'Sources disagree from here' : 'Two independent sources now report it'}</b>${time}</li>`;
+      return `<li class="${isNew(x) ? 'new' : ''}"><div class="sby"><b>${esc(x.by)}</b>${x.first ? FIRST : ''}${x.firstIndependent ? FIRST_IND : ''}${sideTag(x)}${time}</div>
+        <a class="txt" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(oneLine(x.text, 150) || 'Read the report')}</a>${x.posts > 1 ? `<p class="also">${plural(x.posts - 1, 'more post')} on Telegram</p>` : ''}${x.also.length ? `<p class="also">Also from ${x.also.map((o) => `<a href="${safeUrl(o.url)}" target="_blank" rel="noopener">${esc(o.by)}</a>`).join(', ')}</p>` : ''}</li>`;
+    };
+    const folded = ev.length > SAY_FIRST + SAY_LAST + 2;
+    const mid = folded ? ev.slice(SAY_FIRST, -SAY_LAST) : [];
+    const midNew = mid.filter((x) => !x.turn && isNew(x)).length;
+    const ol = (items) => `<ol class="tl3">${items.map(li).join('')}</ol>`;
+    const day = new Date(start).toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+    return `<h3>Who's saying what</h3>
+      <p class="tlnote">Since ${esc(day)}, oldest first${since ? (fresh ? `, <b>${fresh} new since you last looked</b>` : ', nothing new since you last looked') : ''}</p>
+      ${folded ? `${ol(ev.slice(0, SAY_FIRST))}<details class="orest"${kept(`say:${uri || key}`)}><summary>Show ${mid.length} more in between${midNew ? `, ${midNew} new` : ''}</summary>${ol(mid)}</details>${ol(ev.slice(-SAY_LAST))}` : ol(ev)}`;
   }
   // A claiming source's track record (stories.json records, 30 days): what
   // independent outlets later reported, never "true" or "false".
@@ -2123,8 +2191,25 @@
     }).catch(() => null).finally(() => { storiesP = null; });
     return storiesP;
   }
+  // reports.json (about 110 KB): who reported each story, fetched when a panel or a
+  // "Who reported" list opens, then with the server's polls while one is open.
+  let reportsAt = 0, reportsP = null;
+  function needReports() {
+    const api = state.api;
+    if (reportsP || (state.reportsApi === api && Date.now() - reportsAt < 3 * 60_000)) return;
+    reportsP = api.loadReports().catch(() => null).then((doc) => {
+      reportsP = null;
+      if (state.api !== api) return;
+      reportsAt = Date.now();
+      state.reportsApi = api;
+      const changed = doc !== state.reports;
+      state.reports = doc;
+      if (changed && doc) refresh();
+    });
+  }
   function storyPanel(d, a) {
     needStories();
+    needReports();
     const seq = storySeq(a.id);
     const i = seq.indexOf(a.id);
     const lead = leadOf(a);
@@ -2166,16 +2251,16 @@
         ${factRows([
           // The chip above says the status and "Who reported" the sources, so this row only fills in when there is no tally.
           ['Status', lead ? (lead.tally?.length ? '' : `<span class="fstat c-${esc(lead.status)}">${esc(storyStatus(lead))}</span><small>${plural(lead.sources.length, 'source')}</small>`) : stored ? `<span class="fstat c-${esc(stored.status)}">${esc(storyStatus(stored))}</span><small>${plural(stored.sources?.length || 0, 'source')}</small>` : esc(STATUS[st])],
-          ['First reported', lead ? `${esc(ago(lead.firstSeen))}${lead.firstBy ? `<small>by ${esc(lead.firstBy)}</small>` : ''}` : stored ? esc(ago(stored.firstSeen)) : ''],
+          firstFact(lead?.uri) || ['First reported', lead ? `${esc(ago(lead.firstSeen))}${lead.firstBy ? `<small>by ${esc(lead.firstBy)}</small>` : ''}` : stored ? esc(ago(stored.firstSeen)) : ''],
           ['Latest update', lead ? esc(ago(lead.lastSeen || a.latest)) : a.latest ? esc(ago(a.latest)) : ''],
           ['Pace', a.pace == null ? '' : `${paceText(a)}<small>${plural(a.count, 'report')} from ${esc(a.label)} in the last ${esc(state.window)}</small>`],
           ['Sides', (lead || stored)?.claimedBy?.length ? `${esc(claimText(lead || stored))}${records.map((r) => `<span class="recnote">${esc(r)}</span>`).join('')}` : ''],
-          ['Who reported', lead?.tally?.length ? whoReported(lead.tally, lead.status) : ''],
+          ['Who reported', lead?.tally?.length ? whoReported(lead.tally, lead.status, lead.uri) : ''],
           ['Who covers it', NAT ? leanStrip(lead?.lean) : ''],
         ])}
         ${NAT && lead?.framing ? `<h3>How each side words it</h3>${leanWords(lead.framing)}` : ''}
         ${steps(a.track)}
-        ${stored ? timeline(stored, key) : ''}
+        ${stored || reportsOf(lead?.uri) ? timeline(stored, key, lead?.uri) : ''}
         ${updates ? `<h3>More from ${esc(a.label)}</h3>${updates}` : !lead && !stored ? `<p class="muted" style="margin:0">Nothing from our sources in the last ${esc(state.window)}.</p>` : ''}
         ${a.coverage?.length ? `<h3>Who's covering it</h3>${coverage(a.coverage)}` : ''}
         ${a.about ? `<h3>About this place</h3><p class="about">${esc(a.about)}</p>` : ''}
@@ -3055,6 +3140,8 @@
     const here = region?.id || (topic ? topic.id : 'world');
     const focused = document.activeElement?.dataset?.area;
     const feedTop = document.getElementById('feedlist')?.scrollTop || 0;
+    const oldPanel = app.querySelector('.spanel');
+    const panelAt = oldPanel && { story: oldPanel.dataset.story, top: oldPanel.querySelector('.sbody')?.scrollTop || 0 };
     document.documentElement.classList.toggle('phone', PHONE());
     const parts = {
       banner: `${state.demo ? '<div class="banner" role="status">Demo mode: made-up sample posts from fictional accounts, run through the real pipeline.</div>' : ''}`,
@@ -3097,6 +3184,14 @@
       </div>`;
     if (PHONE()) wirePhone(app);
     else fitMapHeight(app);
+    // The same story redrawn (a live update): keep the reader's place in it, and the lists they opened.
+    const newBody = app.querySelector('.spanel .sbody');
+    if (panelAt?.top && newBody && app.querySelector('.spanel').dataset.story === panelAt.story) newBody.scrollTop = panelAt.top;
+    app.querySelectorAll('details[data-keep]').forEach((el) => el.addEventListener('toggle', () => {
+      if (!el.isConnected) return;
+      state.kept[el.open ? 'add' : 'delete'](el.dataset.keep);
+      if (el.open && el.matches('[data-who]')) needReports();
+    }));
 
     state.arrive = false;
     crossfade(app.querySelector('.map'));

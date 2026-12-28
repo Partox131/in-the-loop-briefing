@@ -25,6 +25,7 @@ const MIN = 60_000;
 export const FILES = [
   { name: 'snapshot.json', maxAgeMin: 20, what: 'posts and articles the site shows' },
   { name: 'views.json', maxAgeMin: 20, what: 'the live map, built on the server' },
+  { name: 'reports.json', maxAgeMin: 20, what: 'who reported each story, with links' },
   { name: 'stories.json', maxAgeMin: 45, what: 'storylines over days' },
   { name: 'events.json', maxAgeMin: 90, what: 'travel advice, fires, quakes' },
 ];

@@ -1,8 +1,8 @@
 // Turn a brief (see brief.js) into the JSON the briefing web page renders.
 // Kept separate from the server so it's easy to test and to reuse.
 
-import { alertOf, headlineOf, isTopic, storyFacts, storyHeadline, segmentOf, stageTrack, tallyOf, trail } from './live.js?v=192ffb2f04';
-import { TIER_NAME } from './voices.js?v=192ffb2f04';
+import { alertOf, headlineOf, isTopic, storyFacts, storyHeadline, segmentOf, stageTrack, startOf, tallyOf, trail } from './live.js?v=4424cb1466';
+import { TIER_NAME } from './voices.js?v=4424cb1466';
 
 const HOUR = 3_600_000;
 // Story statuses that make the Key developments list.
@@ -121,8 +121,8 @@ export function outlets(posts, { top = 8 } = {}) {
 }
 
 /**
- * @param {Awaited<ReturnType<import('./brief.js?v=192ffb2f04').buildBrief>>} brief
- * @param {ReturnType<import('./hierarchy.js?v=192ffb2f04').makeHierarchy>} h
+ * @param {Awaited<ReturnType<import('./brief.js?v=4424cb1466').buildBrief>>} brief
+ * @param {ReturnType<import('./hierarchy.js?v=4424cb1466').makeHierarchy>} h
  */
 export function briefView(brief, h, { now = new Date() } = {}) {
   const id = brief.node.id;
@@ -152,7 +152,7 @@ export function briefView(brief, h, { now = new Date() } = {}) {
     lenses: [...new Set(s.posts.flatMap((p) => p.lenses || []))],
     // One chip per outlet: a reporter and their outlet are not two sources.
     sources: [...new Map(s.voices.map((v) => [v.affiliation, { affiliation: v.affiliation, region: v.region, stateAffiliated: v.stateAffiliated, country: v.country, independence: v.independence, partyTo: v.partyTo, cred: v.cred }])).values()],
-    firstSeen: s.firstSeen,
+    firstSeen: startOf(s).firstSeen,
     lastSeen: s.lastSeen,
     postCount: s.posts.length,
     // every post's uri, so the page can find this storyline's stored timeline (stories.json)
