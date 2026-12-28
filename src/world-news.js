@@ -25,11 +25,11 @@
 // Rules only, no AI, no Telegram. Runs in Node (the push service, the map's
 // views, the storyline tracker).
 
-import { independenceOf } from './credibility.js?v=2f980bbc64';
-import { cleanHeadline, headlineOf, isEventText, looksLikeHeadline, storyCard, taggedBreaking, tallyOf, trail, witnessOf } from './live.js?v=2f980bbc64';
-import { USA, WORLD } from './places.js?v=2f980bbc64';
-import { wordsOf } from './similar.js?v=2f980bbc64';
-import { buildStorylines, isOpinion } from './storylines.js?v=2f980bbc64';
+import { independenceOf } from './credibility.js?v=5dd35445fa';
+import { cleanHeadline, headlineOf, isEventText, looksLikeHeadline, storyCard, taggedBreaking, tallyOf, trail, witnessOf } from './live.js?v=5dd35445fa';
+import { USA, WORLD } from './places.js?v=5dd35445fa';
+import { wordsOf } from './similar.js?v=5dd35445fa';
+import { buildStorylines, isOpinion } from './storylines.js?v=5dd35445fa';
 
 const HOUR = 3_600_000;
 export const WORLD_NODE = 'world-news';

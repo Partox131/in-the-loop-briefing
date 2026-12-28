@@ -6,17 +6,17 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=2f980bbc64';
-import { KEEP_PER_VOICE } from './snapshot.js?v=2f980bbc64';
-import { rankPosts } from './rank.js?v=2f980bbc64';
-import { sameHeadline } from './similar.js?v=2f980bbc64';
-import { answersStrike, deniedBy } from './same-strike.js?v=2f980bbc64';
-import { buildStorylines } from './storylines.js?v=2f980bbc64';
-import { byDid, voicesFor } from './voices.js?v=2f980bbc64';
-import { storyStart } from './reports.js?v=2f980bbc64';
-import { servedSegment, viewOf, windowKey } from './views.js?v=2f980bbc64';
-import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=2f980bbc64';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=2f980bbc64';
+import { buildBrief } from './brief.js?v=5dd35445fa';
+import { KEEP_PER_VOICE } from './snapshot.js?v=5dd35445fa';
+import { rankPosts } from './rank.js?v=5dd35445fa';
+import { sameHeadline } from './similar.js?v=5dd35445fa';
+import { answersStrike, deniedBy } from './same-strike.js?v=5dd35445fa';
+import { buildStorylines } from './storylines.js?v=5dd35445fa';
+import { byDid, voicesFor } from './voices.js?v=5dd35445fa';
+import { storyStart } from './reports.js?v=5dd35445fa';
+import { servedSegment, viewOf, windowKey } from './views.js?v=5dd35445fa';
+import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=5dd35445fa';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=5dd35445fa';
 
 const HOUR = 3_600_000;
 
@@ -226,7 +226,7 @@ export function topicIn(s, scope) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=2f980bbc64').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=5dd35445fa').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -529,7 +529,7 @@ export function alertHeadline(s, { kind = 'breaking', now = new Date() } = {}) {
   return best ? best.h : cleanHeadline(storyHeadline(s), s.lead);
 }
 
-export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=2f980bbc64';
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=5dd35445fa';
 
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
@@ -1043,6 +1043,30 @@ export function mergeAlerts(list, more, h, node) {
 }
 
 /**
+ * The alert pill's list with a big event (src/big-events.js) at its head
+ * (28 Dec 2026: on the day the US struck Cuba the pill led with "Polymarket
+ * bets preceded Cuba strikes"). An event comes in once one of its own stories
+ * is Breaking or Hot, and takes the stronger of the two. Breaking news from
+ * elsewhere still comes first: it is new. The alerts themselves, and so the
+ * pushes and posts, don't change.
+ */
+export function leadWithEvent(alerts, events = []) {
+  const found = events.map((e) => {
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${e.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'iu');
+    return { e, mine: alerts.filter((b) => b.topicId === e.id || re.test(b.headline)) };
+  }).filter((x) => x.mine.length && x.e.lines.length);
+  if (!found.length) return alerts;
+  const own = new Set(found.flatMap((x) => x.mine));
+  const heads = found.map(({ e, mine }) => ({
+    id: `event:${e.id}`, event: true, kind: mine.some((b) => b.kind === 'breaking') ? 'breaking' : 'hot',
+    headline: e.name || `${e.label}: what's happening`, topicId: e.id, topicLabel: e.label, outlets: e.sources,
+    since: e.lines.at(-1).at, latest: e.lines[0].at,
+  })).sort((a, b) => Number(b.kind === 'breaking') - Number(a.kind === 'breaking') || b.outlets - a.outlets);
+  const elsewhere = alerts.filter((b) => b.kind === 'breaking' && !own.has(b));
+  return [...elsewhere, ...heads, ...alerts.filter((b) => !elsewhere.includes(b))];
+}
+
+/**
  * A story's status and counts, said one way everywhere (UI review S1): the
  * alert pill, the summary, the story panel, Today's loop, the resting sheet
  * and the share card. Independent sources come from the story's source tally
@@ -1163,9 +1187,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=2f980bbc64').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=2f980bbc64').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=2f980bbc64').Voice[]} o.voices
+ * @param {import('./bsky.js?v=5dd35445fa').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=5dd35445fa').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=5dd35445fa').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null, moreAlerts = [] }) {
@@ -1316,6 +1340,8 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
      * the server's views: a phone building its own shows the place's stories as before.
      */
     event: (id) => served?.events?.find((e) => e.id === id) || null,
+    /** A view's Breaking and Hot, the big event first (leadWithEvent). */
+    withEvent: (alerts) => leadWithEvent(alerts, served?.events || []),
     /** Region > topic > story for a node, for breadcrumbs. */
     trail: (id) => trail(h, id),
     /** The 3D model a node is drawn as (the White House…), or null. */
