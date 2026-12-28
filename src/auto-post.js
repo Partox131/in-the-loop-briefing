@@ -15,12 +15,13 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=b2a5350d53';
-import { isJustIn } from './just-in.js?v=b2a5350d53';
-import { tagUrl } from './utm.js?v=b2a5350d53';
-import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=b2a5350d53';
-import { cleanLeanSettings, LEAN_DEFAULTS } from './lean-video.js?v=b2a5350d53';
-import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=b2a5350d53';
+import { lengthFor, LIMITS } from './social-publish.js?v=657c2754e0';
+import { isJustIn } from './just-in.js?v=657c2754e0';
+import { deniedLine } from './credibility.js?v=657c2754e0';
+import { tagUrl } from './utm.js?v=657c2754e0';
+import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=657c2754e0';
+import { cleanLeanSettings, LEAN_DEFAULTS } from './lean-video.js?v=657c2754e0';
+import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=657c2754e0';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -153,6 +154,9 @@ export function reportedBy(item) {
   return `Reported by ${names.slice(0, -1).join(', ')} and ${names.at(-1)}.`;
 }
 
+/** What follows the headline: who denies it (27 Dec 2026), then who reported it. */
+const underHeadline = (item) => [deniedLine(item.denied), reportedBy(item)].filter(Boolean).join('\n\n');
+
 /**
  * The label on top: "JUST IN · Middle East" in a breaking story's first 15
  * minutes, then "BREAKING · Middle East" (19 Dec 2026, like the outlets), or
@@ -175,11 +179,11 @@ function fit(channel, s, n) {
 export function composeAlert(item, channel, now = new Date()) {
   if (channel === 'igstory') return { text: '' }; // the card alone: Stories take no caption
   if (channel === 'igreel') { // an Instagram caption: links don't work there, the bio link does
-    const by = reportedBy(item);
+    const by = underHeadline(item);
     return { text: `${alertLabel(item, now)}\n\n${String(item.headline || '').trim()}${by ? `\n\n${by}` : ''}\n\nFull story: link in bio` };
   }
   const head = alertLabel(item, now);
-  const by = reportedBy(item);
+  const by = underHeadline(item);
   const link = alertLink(item, channel);
   const tail = channel === 'x' ? (by ? `\n\n${by}` : '') : `${by ? `\n\n${by}` : ''}\nLive map: ${link}`;
   const room = LIMITS[channel] - lengthFor(channel, `${head}\n\n${tail}`);

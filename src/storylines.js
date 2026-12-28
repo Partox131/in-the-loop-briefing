@@ -8,9 +8,10 @@
 // each other. Embeddings and LLM claim extraction would plug in at
 // `mergeSimilar`/`claimsOf` later.
 
-import { mergeSimilar } from './similar.js?v=b2a5350d53';
-import { roleOf } from './credibility.js?v=b2a5350d53';
-import { markCopies } from './copies.js?v=b2a5350d53';
+import { mergeSimilar } from './similar.js?v=657c2754e0';
+import { roleOf } from './credibility.js?v=657c2754e0';
+import { markCopies } from './copies.js?v=657c2754e0';
+import { denialIn, joinSameStrike } from './same-strike.js?v=657c2754e0';
 
 const TRACKING_PARAMS = /^(utm_|fbclid|gclid|ref|smid|cmpid|at_|taid|ito|mc_)/i;
 
@@ -281,8 +282,9 @@ export function buildStorylines(posts, { textMatch = true } = {}) {
     groups.get(root).push(p);
   }
 
+  // Then the first reports of a strike on one city, however they are worded (src/same-strike.js).
   const merged = textMatch
-    ? mergeSimilar([...groups.values()], textMatch === true ? {} : textMatch)
+    ? joinSameStrike(mergeSimilar([...groups.values()], textMatch === true ? {} : textMatch))
     : [...groups.values()].map((g) => ({ posts: g, matched: false }));
 
   const stories = [];
@@ -308,7 +310,7 @@ export function buildStorylines(posts, { textMatch = true } = {}) {
       ...statusOf(group, conflictOf(group)),
       conflict: conflictOf(group),
       ...sidesOf(group, conflictOf(group)),
-      disagreements: findDisagreements(group),
+      disagreements: findDisagreements(group, conflictOf(group)),
       // true when similar wording (not a shared link or quote) joined its posts
       matchedByText: matched,
       // items that count as another source's copy (agency reprints)
@@ -357,14 +359,16 @@ const CUMULATIVE_RE = /\b(?:since|so far|in total|total|overall|cumulative|to da
 const SAME_THING_RATIO = 10;
 
 /**
- * Two cheap signals (the design doc lists two more for later):
+ * Three cheap signals (the design doc lists two more for later):
  *  - a voice quoting or replying to a voice from a different outlet in words
  *    that push back ("false", "denies", "no evidence")
  *  - different numbers for the same thing from different outlets, within
  *    10× of each other and neither a running total
+ *  - a side denying it carried out the strike the others report (src/same-strike.js)
  */
-export function findDisagreements(group) {
-  const out = [];
+export function findDisagreements(group, conflict) {
+  const denial = denialIn(group, conflict);
+  const out = denial ? [denial] : [];
   const byUri = new Map(group.map((p) => [p.uri, p]));
   for (const p of group) {
     const target = byUri.get(p.quotedUri) || byUri.get(p.replyParent);

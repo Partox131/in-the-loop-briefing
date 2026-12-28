@@ -1,8 +1,8 @@
 // Turn a brief (see brief.js) into the JSON the briefing web page renders.
 // Kept separate from the server so it's easy to test and to reuse.
 
-import { alertOf, headlineOf, isTopic, storyFacts, storyHeadline, segmentOf, stageTrack, tallyOf, trail } from './live.js?v=b2a5350d53';
-import { TIER_NAME } from './voices.js?v=b2a5350d53';
+import { alertOf, headlineOf, isTopic, storyFacts, storyHeadline, segmentOf, stageTrack, tallyOf, trail } from './live.js?v=657c2754e0';
+import { TIER_NAME } from './voices.js?v=657c2754e0';
 
 const HOUR = 3_600_000;
 // Story statuses that make the Key developments list.
@@ -50,6 +50,7 @@ function disagreementView(d) {
       to: { handle: d.to.handle, affiliation: d.to.voice.affiliation, text: d.to.text, url: d.to.url },
     };
   }
+  if (d.type === 'denial') return { type: 'denial', side: d.side, from: { affiliation: d.from.voice.affiliation, text: d.from.title || d.from.text, url: d.from.url } };
   return {
     type: 'numbers',
     kind: d.kind,
@@ -120,8 +121,8 @@ export function outlets(posts, { top = 8 } = {}) {
 }
 
 /**
- * @param {Awaited<ReturnType<import('./brief.js?v=b2a5350d53').buildBrief>>} brief
- * @param {ReturnType<import('./hierarchy.js?v=b2a5350d53').makeHierarchy>} h
+ * @param {Awaited<ReturnType<import('./brief.js?v=657c2754e0').buildBrief>>} brief
+ * @param {ReturnType<import('./hierarchy.js?v=657c2754e0').makeHierarchy>} h
  */
 export function briefView(brief, h, { now = new Date() } = {}) {
   const id = brief.node.id;

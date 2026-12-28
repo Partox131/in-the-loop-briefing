@@ -6,15 +6,16 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=b2a5350d53';
-import { KEEP_PER_VOICE } from './snapshot.js?v=b2a5350d53';
-import { rankPosts } from './rank.js?v=b2a5350d53';
-import { sameHeadline } from './similar.js?v=b2a5350d53';
-import { buildStorylines } from './storylines.js?v=b2a5350d53';
-import { byDid, voicesFor } from './voices.js?v=b2a5350d53';
-import { servedSegment, viewOf, windowKey } from './views.js?v=b2a5350d53';
-import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=b2a5350d53';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=b2a5350d53';
+import { buildBrief } from './brief.js?v=657c2754e0';
+import { KEEP_PER_VOICE } from './snapshot.js?v=657c2754e0';
+import { rankPosts } from './rank.js?v=657c2754e0';
+import { sameHeadline } from './similar.js?v=657c2754e0';
+import { deniedBy } from './same-strike.js?v=657c2754e0';
+import { buildStorylines } from './storylines.js?v=657c2754e0';
+import { byDid, voicesFor } from './voices.js?v=657c2754e0';
+import { servedSegment, viewOf, windowKey } from './views.js?v=657c2754e0';
+import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=657c2754e0';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=657c2754e0';
 
 const HOUR = 3_600_000;
 
@@ -150,6 +151,9 @@ function postLine(p, h) {
   };
 }
 
+/** `{ denied: 'IL' }` when the side behind the story's strike denies it, for the pages and the alerts. */
+const deniedOf = (s, headline = storyHeadline(s)) => ((side) => (side ? { denied: side } : {}))(deniedBy(s, headline));
+
 /**
  * A storyline as the map's story panel shows it: its lead report, who covers
  * it and how it stands. The live pill's alerts carry one too, so Open can show
@@ -173,6 +177,7 @@ export function storyCard(s, baseline = null) {
     flags: s.flags,
     creds: s.creds,
     claimedBy: s.claimedBy,
+    ...deniedOf(s),
     posts: s.posts.length,
     firstSeen: s.firstSeen,
     lastSeen: s.lastSeen,
@@ -215,7 +220,7 @@ export function topicIn(s, scope) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=b2a5350d53').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=657c2754e0').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -518,7 +523,7 @@ export function alertHeadline(s, { kind = 'breaking', now = new Date() } = {}) {
   return best ? best.h : cleanHeadline(storyHeadline(s), s.lead);
 }
 
-export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=b2a5350d53';
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=657c2754e0';
 
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
@@ -636,6 +641,7 @@ export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6,
       flags: s.flags,
       creds: s.creds,
       claimedBy: s.claimedBy,
+      ...deniedOf(s),
       posts: s.posts.length,
       articles: s.posts.filter((p) => p.source === 'news').length,
       place: placeLabel(s.posts, s.lead),
@@ -673,6 +679,8 @@ export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6,
 // from one country count once. Claimed and disputed storylines are neither,
 // with one exception (26 Dec 2026): two outlets reporting that a side says it
 // carried out a strike make it Breaking, still shown as that side's claim.
+// A strike its side denies is disputed but can still be either: the alert
+// says who denies it (27 Dec 2026, src/same-strike.js).
 export const BREAKING = { lookbackHours: 24, withinMinutes: 30, witnesses: 2, lastsMinutes: 60 };
 export const HOT = { windowHours: 6, witnesses: 4, paceWitnesses: 3, pace: 2, paceHours: 2, paceMinPosts: 6, activeHours: 2, share: 0.2 };
 
@@ -770,7 +778,7 @@ const timeOf = (p) => Date.parse(p.createdAt);
  * `s` must be built over the last day of posts, so an older story isn't new.
  */
 export function breakingOf(s, now, rules = BREAKING) {
-  if (s.status === 'disputed') return null;
+  if (s.status === 'disputed' && !deniedBy(s)) return null;
   const t = now.getTime();
   const byTime = s.posts.filter((p) => !Number.isNaN(timeOf(p))).sort((a, b) => timeOf(a) - timeOf(b));
   const conflict = s.conflict;
@@ -810,7 +818,7 @@ function brokeAt(byTime, conflict, witness, now, rules) {
  * the storyline's topic runs against its usual (null when unknown).
  */
 export function hotOf(s, now, { topicPace = null, rules = HOT, need = rules.witnesses } = {}) {
-  if (s.status === 'disputed' || s.status === 'claimed') return null;
+  if ((s.status === 'disputed' && !deniedBy(s)) || s.status === 'claimed') return null;
   const t = now.getTime();
   const recent = s.posts.filter((p) => t - timeOf(p) < rules.windowHours * HOUR && timeOf(p) <= t + 5 * 60_000);
   const fresh = recent.filter((p) => t - timeOf(p) < rules.activeHours * HOUR);
@@ -948,6 +956,7 @@ export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREA
         uris: s.posts.map((p) => p.uri),
         tally: tallyOf(s),
         status: s.status,
+        ...deniedOf(s, headline),
         firstSeen: s.firstSeen,
         ...(a.at ? { brokeAt: new Date(a.at).toISOString() } : {}),
         topicId,
@@ -955,7 +964,7 @@ export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREA
         trail: trail(h, topicId).map((x) => x.id),
         // the story itself, for the panel the alert's Open button leads to
         // with the alert's headline, so the panel says what the pill said
-        story: { ...storyCard(s), headline },
+        story: { ...storyCard(s), denied: undefined, ...deniedOf(s, headline), headline },
       };
     });
 }
@@ -1096,9 +1105,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=b2a5350d53').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=b2a5350d53').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=b2a5350d53').Voice[]} o.voices
+ * @param {import('./bsky.js?v=657c2754e0').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=657c2754e0').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=657c2754e0').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null, moreAlerts = [] }) {
