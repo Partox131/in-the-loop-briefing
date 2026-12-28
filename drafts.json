@@ -1,64 +1,85 @@
 {
- "date": "2026-12-27",
- "generatedAt": "2026-12-27T12:00:47.000Z",
- "sourceGeneratedAt": "2026-12-27T11:39:21.285Z",
+ "date": "2026-12-28",
+ "generatedAt": "2026-12-28T12:02:26.000Z",
+ "sourceGeneratedAt": "2026-12-28T11:32:31.933Z",
  "notes": [
-  "No breaking story this morning.",
-  "Brief picks: Middle East, Ukraine war, Latin America (Cuba). US and Canadian politics were left out: no US story had more than 2 outlets and no Canadian story more than 1.",
-  "Outlets name the Hezbollah commander differently (Mohammed Ali Sharaf, Abu Issa, Bilal Abu Isa) and call him military commander or chief of staff, so the brief gives his role and no name.",
-  "The Hezbollah story is in the brief but not in the video: it dropped off the video's story list during the re-recording. Last night's video led with Israel's claim that it killed him.",
-  "Skipped on purpose: the Hormuz tanker explosions (one side's claim), Israeli shelling in southern Syria (led by a Telegram post) and Zelensky's warning of 'massive' strikes (one side's claim).",
-  "The Cuba warship was also in yesterday's morning video.",
-  "Video: made twice more. The first remake lost the Hezbollah and Kyiv stories because their headlines changed; the second is the one used.",
-  "Video: the automatic check found no errors and five small warnings: some source and travel-advice lines are on screen slightly too briefly."
+  "Breaking item: it is a German official's reaction to the US strike on Cuba, not a new event, and only 2 outlets carry it. Approve it only if you want a second Cuba post next to the brief.",
+  "Brief picks: Latin America (Cuba), Middle East (Saudi Arabia), East Asia (Taiwan). Left out: Trump's order on Somali remittances (US politics, 8 outlets), and Canada, where no story had more than 2 outlets.",
+  "The Beirut explosions had the most outlets (27) but they disagree on the cause, so they are in the video with 'Sources disagree' and not in the brief.",
+  "Skipped on purpose: the US drone Iran says it downed over Qeshm Island and the 12 reported killed in Ukraine (each still one side's claim), and stories last night's video already told (Iran's nuclear statement, the Hezbollah commander, Quneitra).",
+  "The Taiwan line has 4 outlets in the brief's data; the video counts 10 because it groups related stories.",
+  "Video: made twice more. The first remake used an outlet's own wording for Beirut; the second has all 6 stories in plain words and is the one used.",
+  "Video: the automatic check found no errors and four small warnings."
  ],
  "posts": [
   {
-   "id": "2026-12-27-morning-1",
+   "id": "2026-12-28-morning-1",
+   "run": "morning",
+   "when": "Breaking · post now",
+   "title": "Germany's human rights commissioner on the US attack on Cuba",
+   "why": "Flagged as breaking with 2 outlets (Anadolu Agency link, New York Post); it is a reaction, and the strike itself is confirmed by 16 outlets incl. Reuters, NPR and the Guardian.",
+   "platforms": [
+    {
+     "platform": "Bluesky",
+     "text": "Breaking: Germany's human rights commissioner says the US attack on Cuba violates international law.\nTrump says the US military launched a precision strike against Cuba.\nhttps://inthelooplive.com/?view=latin-america&utm_source=bluesky&utm_medium=social&utm_campaign=breaking"
+    },
+    {
+     "platform": "Threads",
+     "text": "Breaking: Germany's human rights commissioner says the US attack on Cuba violates international law.\nTrump says the US military launched a precision strike against Cuba.\n\nLive map: https://inthelooplive.com/?view=latin-america&utm_source=threads&utm_medium=social&utm_campaign=breaking"
+    },
+    {
+     "platform": "X",
+     "text": "Breaking: Germany's human rights commissioner says the US attack on Cuba violates international law.\nTrump says the US military launched a precision strike against Cuba.\nLive map in the reply 👇",
+     "reply": "Live map: https://inthelooplive.com/?view=latin-america&utm_source=x&utm_medium=social&utm_campaign=breaking"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-morning-2",
    "run": "morning",
    "kind": "brief",
    "when": "Morning brief · posts on its own at 8 AM",
    "title": "Last 24 hours",
-   "why": "One confirmed story from each of three areas: Hezbollah's chief of staff killed (10 outlets incl. France 24, Washington Post, Middle East Eye), Kyiv without water and power (10 incl. CNN, New York Times, France 24), US military planes near Cuba (9 incl. France 24, CNA, Korea Times).",
+   "why": "One confirmed story from each of three areas: the US strike on Cuba (16 outlets incl. Reuters, NPR, Guardian), Houthi drones intercepted after the Jeddah attack (16 incl. Gulf News, Middle East Eye, Times of Israel), Taiwan rejecting Trump's claim (4: New York Times, Anadolu Agency, Hong Kong Free Press, Arab News).",
    "platforms": [
     {
      "platform": "Bluesky",
-     "text": "Last 24 hours:\n- Hezbollah confirms Israel killed its chief of staff\n- Russian strikes leave much of Kyiv without water and power, mayor says\n- US military planes deploy near Cuba as strike fears grow\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"
+     "text": "Last 24 hours:\n- US military strikes Cuba, Trump announces\n- Saudi Arabia intercepts Houthi drones after Jeddah power station attack\n- Taiwan rejects Trump's claim that it is part of China\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"
     },
     {
      "platform": "Threads",
-     "text": "Last 24 hours:\n- Hezbollah confirms Israel killed its chief of staff\n- Russian strikes leave much of Kyiv without water and power, mayor says\n- US military planes deploy near Cuba as strike fears grow\n\nFollow the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"
+     "text": "Last 24 hours:\n- US military strikes Cuba, Trump announces\n- Saudi Arabia intercepts Houthi drones after Jeddah power station attack\n- Taiwan rejects Trump's claim that it is part of China\n\nFollow the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"
     },
     {
      "platform": "X",
-     "text": "Last 24 hours:\n- Hezbollah confirms Israel killed its chief of staff\n- Russian strikes leave much of Kyiv without water and power, mayor says\n- US military planes deploy near Cuba as strike fears grow\nLive map in the reply 👇",
+     "text": "Last 24 hours:\n- US military strikes Cuba, Trump announces\n- Saudi Arabia intercepts Houthi drones after Jeddah power station attack\n- Taiwan rejects Trump's claim that it is part of China\nLive map in the reply 👇",
      "reply": "Live map: https://inthelooplive.com/?utm_source=x&utm_medium=social&utm_campaign=brief"
     }
    ]
   },
   {
-   "id": "2026-12-27-morning-2",
+   "id": "2026-12-28-morning-3",
    "run": "morning",
    "when": "Daily video · TikTok, Reels, Shorts",
-   "title": "Morning video: Iraq on highest alert, North Korean missiles in the Kyiv attack, a US warship off Cuba",
-   "why": "Leads with Iraq's highest alert (19 outlets incl. Reuters), then Zelensky on North Korean missiles (7) and the US warship off Cuba (11), plus a Hamas official killed in Gaza, a Russian plane intercepted over the Baltic and Arab states condemning the Houthi attack on Riyadh.",
-   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2026-12-27.mp4",
+   "title": "Morning video: US strikes Cuba, doubts over the Beirut blasts, Houthi drones over Saudi Arabia",
+   "why": "Covers: The US military strikes Cuba, Trump announces. Lebanese doubt Hezbollah's claim that a chemical reaction caused the Beirut blasts. Sources disagree. Saudi Arabia intercepts Houthi drones after an attack on a Jeddah power station. Taiwan rejects Trump's claim that the island is part of China. A satellite image confirms a Ukrainian missile strike on a Russian plant. Two oil tankers explode near the Strait of Hormuz, Iran reports.",
+   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2026-12-28.mp4",
    "platforms": [
     {
      "platform": "TikTok",
-     "text": "Iraq puts its security forces on highest alert after an armed group's threats.\nZelensky says Russia used North Korean missiles to hit Kyiv.\nA US warship is spotted off Cuba amid mounting tensions. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
+     "text": "The US military strikes Cuba, Trump announces.\nLebanese doubt Hezbollah's claim that a chemical reaction caused the Beirut blasts. Sources disagree.\nSaudi Arabia intercepts Houthi drones after an attack on a Jeddah power station. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
     },
     {
      "platform": "Instagram",
-     "text": "Iraq puts its security forces on highest alert after an armed group's threats.\nZelensky says Russia used North Korean missiles to hit Kyiv.\nA US warship is spotted off Cuba amid mounting tensions. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
+     "text": "The US military strikes Cuba, Trump announces.\nLebanese doubt Hezbollah's claim that a chemical reaction caused the Beirut blasts. Sources disagree.\nSaudi Arabia intercepts Houthi drones after an attack on a Jeddah power station. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
     },
     {
      "platform": "YouTube title",
-     "text": "Iraq puts its security forces on highest alert, and 5 more stories"
+     "text": "The US military strikes Cuba, Trump announces, and 5 more stories"
     },
     {
      "platform": "YouTube description",
-     "text": "Iraq puts its security forces on highest alert after an armed group's threats.\nZelensky says Russia used North Korean missiles to hit Kyiv.\nA US warship is spotted off Cuba amid mounting tensions.\nIsrael's army says it killed a Hamas official in a Gaza strike.\nPolish jets intercept a Russian Il-20 plane over the Baltic.\nArab states condemn deadly Houthi missile attack on Riyadh.\n\nLive map: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"
+     "text": "The US military strikes Cuba, Trump announces.\nLebanese doubt Hezbollah's claim that a chemical reaction caused the Beirut blasts. Sources disagree.\nSaudi Arabia intercepts Houthi drones after an attack on a Jeddah power station.\nTaiwan rejects Trump's claim that the island is part of China.\nA satellite image confirms a Ukrainian missile strike on a Russian plant.\nTwo oil tankers explode near the Strait of Hormuz, Iran reports.\n\nLive map: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"
     }
    ]
   }
