@@ -49,7 +49,7 @@ function fillHours(perHour) {
 
 /**
  * @param {Array} posts normalised posts (see normalize.js)
- * @param {import('./topic.js?v=3011cbdc8a').Topic} topic
+ * @param {import('./topic.js?v=c3e0820bc7').Topic} topic
  * @param {{top?: number, now?: Date}} opts
  */
 export function buildDigest(posts, topic, { top = 5, now = new Date() } = {}) {

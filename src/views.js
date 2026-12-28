@@ -61,15 +61,30 @@ export function viewOf(seg, region, key) {
  * makeLive for a segment (the caller supplies the client, voices and news).
  * `reports`: an object to fill with each segment's outlets per story, for
  * reports.json (28 Dec 2026), which the page only loads when a story is opened.
+ * `bigEvents`: src/big-events.js with its topic tree filled in; with it, each
+ * segment also gets its big events (28 Dec 2026). Passed in, so phones never
+ * load it. `kept`: what the run before kept of them ({ node: [...] }), replaced
+ * here with what this run keeps.
  */
-export async function buildViews({ makeLiveFor, now = new Date(), segments = SEGMENT_NODES, profiles = [], reports = null }) {
+export async function buildViews({ makeLiveFor, now = new Date(), segments = SEGMENT_NODES, profiles = [], reports = null, bigEvents = null, kept = {} }) {
   // profiles: the snapshot's resolved voices ({handle, did}), so the page can follow them live.
   const doc = { version: VIEWS_VERSION, generatedAt: now.toISOString(), profiles, segments: {} };
+  const stories = {};
   for (const node of segments) {
     const live = makeLiveFor(node);
     await live.load(now);
     doc.segments[node] = segmentViews(live, now);
     if (reports) reports[node] = live.reports({ now });
+    if (bigEvents) stories[node] = live.stories({ now });
+  }
+  for (const node of Object.keys(stories)) {
+    // The rest of the news on the same event sits in other segments (Congress on Cuba).
+    const extra = Object.entries(stories).filter(([k]) => k !== node).flatMap(([, list]) => list);
+    const events = bigEvents({ stories: stories[node], extra, node, now, previous: kept[node] || [] });
+    kept[node] = events.map(({ event, known, broad }) => ({ event: { ...event, lines: event.lines.map(({ story: _s, ...l }) => l) }, known, broad }));
+    if (!events.length) continue;
+    doc.segments[node].events = events.map((e) => e.event);
+    if (reports) for (const e of events) Object.assign(reports[node], e.reports);
   }
   return doc;
 }
