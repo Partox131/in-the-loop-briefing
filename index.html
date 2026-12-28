@@ -886,7 +886,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/latin-america/">Latin America and the Caribbean: Venezuela, Cuba, Haiti and Mexico</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=2f980bbc64').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=2f980bbc64');</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=5dd35445fa').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=5dd35445fa');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2478,15 +2478,21 @@
   // 6 hours. Since 30 Nov 2026 (Inspora review) one pill on the map instead of
   // a strip each above it: the most urgent item and "+N more"; tapping it opens
   // a card with every item, its source tally and an Open button.
-  function livePill(d) {
+  // The day's big event leads it (28 Dec 2026, src/live.js leadWithEvent).
+  const pillList = (d) => {
     const list = [...(d.breaking || []), ...(d.hot || [])];
+    return state.demo || !state.api?.live?.withEvent ? list : state.api.live.withEvent(list);
+  };
+  function livePill(d) {
+    const list = pillList(d);
     if (!list.length || state.tour) return '';
     // "Just in" for a breaking story's first 15 minutes, then "Breaking" (19 Dec 2026, like the outlets)
     const word = (b) => (b.kind === 'hot' ? 'Hot' : state.api?.live?.isJustIn?.(b.brokeAt) ? 'Just in' : 'Breaking');
-    const meta = (b) => `${squares(b.tally, b.status)}<span>${esc(factsLine(b) || plural(b.outlets, 'source'))}</span><span>${esc(b.topicLabel)}</span><span>${esc(ago(b.brokeAt || b.firstSeen))}</span>`;
+    const meta = (b) => b.event ? `<span>${plural(b.outlets, 'source')}</span><span>Since ${esc(clockOf(b.since, Date.now()))}</span><span>Latest ${esc(ago(b.latest))}</span>` : `${squares(b.tally, b.status)}<span>${esc(factsLine(b) || plural(b.outlets, 'source'))}</span><span>${esc(b.topicLabel)}</span><span>${esc(ago(b.brokeAt || b.firstSeen))}</span>`;
     // A story outside our topics (src/world-news.js, 26 Dec 2026) has no place on the map: it opens the main report.
     const openBtn = (b) => (b.world && b.topicId === 'world-news'
       ? `<a class="go" href="${safeUrl(b.url)}" target="_blank" rel="noopener" aria-label="Read ${esc(b.headline)}">Read ›</a>`
+      : b.event ? `<button class="go" data-event="${esc(b.topicId)}" aria-label="Open everything on ${esc(b.headline)}">Open ›</button>`
       : `<button class="go" data-alert="${esc(b.id)}" aria-label="Open ${esc(b.headline)}">Open ›</button>`);
     if (state.pillOpen) {
       return `<div class="lcard" role="dialog" aria-label="Breaking and hot news"><div class="lhead"><span>Live now in ${esc(d.node.label)}</span><button data-lpill aria-label="Close">×</button></div>
@@ -2494,13 +2500,13 @@
     }
     const [top] = list;
     const rest = list.length - 1;
-    const hotRest = top.kind === 'hot' ? rest : (d.hot || []).length;
+    const hotRest = list.slice(1).filter((b) => b.kind === 'hot').length;
     const moreText = !rest ? '' : top.kind === 'breaking' && hotRest === rest ? `+${rest} hot` : `+${rest} more`;
     // Two lines (UI review S5): "Hot · 8 sources · Yemen and Red Sea" in
     // words, then the headline on up to two lines. The squares stay in the
     // opened card, where they have a caption.
-    const n = factsLine(top) || plural(top.outlets, 'source');
-    return `<div role="status"><button class="lpill${top.kind === 'hot' ? ' hot' : ''}" data-lpill aria-expanded="false" aria-label="${word(top)}, ${esc(n)}: ${esc(top.headline)}${top.denied ? `. ${esc(denyText(top.denied))}` : ''}${rest ? `, and ${rest} more` : ''}. Show all"><span class="dot"></span><span class="tx"><span class="ln"><span class="k">${word(top)}</span>${top.kind !== 'hot' && top.brokeAt ? ` <span>${esc(ago(top.brokeAt))}</span>` : ''}${top.denied ? ` <span>${esc(denyText(top.denied))}</span>` : ''} <span>${esc(PHONE() ? n.replace(/^Confirmed by | independent/g, '') : n.replace(' independent', ''))}</span>${top.topicLabel ? ` <span>${esc(top.topicLabel)}</span>` : ''}</span><span class="h">${esc(top.headline)}</span></span>${moreText ? `<span class="more">${moreText}</span>` : ''}</button></div>`;
+    const n = top.event ? `${plural(top.outlets, 'source')}, ${PHONE() ? '' : 'latest '}${ago(top.latest)}` : factsLine(top) || plural(top.outlets, 'source');
+    return `<div role="status"><button class="lpill${top.kind === 'hot' ? ' hot' : ''}" data-lpill aria-expanded="false" aria-label="${word(top)}, ${esc(n)}: ${esc(top.headline)}${top.denied ? `. ${esc(denyText(top.denied))}` : ''}${rest ? `, and ${rest} more` : ''}. Show all"><span class="dot"></span><span class="tx"><span class="ln"><span class="k">${word(top)}</span>${top.kind !== 'hot' && top.brokeAt ? ` <span>${esc(ago(top.brokeAt))}</span>` : ''}${top.denied ? ` <span>${esc(denyText(top.denied))}</span>` : ''} <span>${esc(PHONE() ? n.replace(/^Confirmed by | independent/g, '') : n.replace(' independent', ''))}</span>${top.topicLabel && !top.event ? ` <span>${esc(top.topicLabel)}</span>` : ''}</span><span class="h">${esc(top.headline)}</span></span>${moreText ? `<span class="more">${moreText}</span>` : ''}</button></div>`;
   }
 
   // The map key (Inspora review, 2 Dec 2026, from its "fabric map"): a small
@@ -2845,7 +2851,7 @@
    * views use their summary; the world map the day's tour.
    */
   function restStories(d) {
-    const pill = [...(d.breaking || []), ...(d.hot || [])][0]?.headline;
+    const pill = pillList(d)[0]?.headline;
     const list = (d.summary?.top?.length ? d.summary.top : state.api.live.tour({ now: new Date(), n: 6 }))
       .filter((x) => x.headline && x.headline !== pill && x.topicId).slice(0, 2);
     if (!list.length) return '';
@@ -3305,6 +3311,7 @@
     if (state.groundOpen) app.querySelector('.map')?.addEventListener('pointerdown', (e) => { if (!e.target.closest('.gcard, .ground')) { state.groundOpen = null; render(); } }, { once: true, capture: true });
     sizeScale(app);
     placeLabels(app);
+    app.querySelectorAll('[data-event]').forEach((b) => b.addEventListener('click', () => { state.pillOpen = false; window.itlTrack?.('event_open', { story: b.dataset.event }); openPlace(b.dataset.event); }));
     app.querySelectorAll('[data-alert]').forEach((b) => b.addEventListener('click', () => openAlert(b.dataset.alert)));
     app.querySelectorAll('[data-pick]').forEach((b) => {
       b.addEventListener('click', () => { if (b.closest('.lcard')) state.pillOpen = false; pickNode(b.dataset.pick); });
@@ -3460,6 +3467,15 @@
     document.querySelector('.spanel #sph')?.focus({ preventScroll: true });
   }
 
+  /** A place's panel, from wherever the map is: its big event when it has one, else its top story. */
+  function openPlace(id) {
+    const path = state.api.live.trail(id);
+    const home = path.length >= 2 ? path.at(-2).id : null;
+    if (!home) return go(id);
+    state.focusId = id; // the camera heads for it
+    showFocus(id, home, eventHere(id) ? null : { area: id });
+  }
+
   // A Breaking or Hot alert's Open button (4 Dec 2026): straight to the
   // story it names, the panel open and the map on its place, not just the
   // place's map with its biggest story.
@@ -3493,13 +3509,9 @@
     return needStories().then(() => {
       const st = L.storyByItemKey?.(state.stories, key);
       if (st) return openStored(st, L.storyKey(st.id));
-      const path = topic ? state.api.live.trail(topic) : [];
-      if (!path.length) return;
+      if (!topic || !state.api.live.trail(topic).length) return;
       window.itlTrack?.('alert_link_place', { story: topic });
-      const home = path.length >= 2 ? path.at(-2).id : null;
-      if (!home) return go(topic);
-      state.focusId = topic;
-      showFocus(topic, home, { area: topic });
+      openPlace(topic);
     });
   }
 
