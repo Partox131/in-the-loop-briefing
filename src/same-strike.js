@@ -12,14 +12,19 @@
 // now joins the story and makes it disputed (src/storylines.js); it does not
 // stop an alert (src/live.js), which says who denies it.
 //
+// The same strike is also told as "3 explosions rock Hezbollah stronghold in
+// Beirut", which sent a second alert, without the denial. Explosions in the
+// city join a strike two sources report there; on their own they are never
+// counted as a strike, so they can't make one Breaking.
+//
 // Rule-based, no AI. Browser-safe: no Node imports.
 
-import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=657c2754e0';
-import { wordsOf } from './similar.js?v=657c2754e0';
+import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=6e6c65f7a4';
+import { wordsOf } from './similar.js?v=6e6c65f7a4';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
-export const SAME_STRIKE = { withinMinutes: 30, quietHours: 6, denialHours: 6, witnesses: 2 };
+export const SAME_STRIKE = { withinMinutes: 30, quietHours: 6, denialHours: 6, blastMinutesBefore: 30, blastHours: 6, witnesses: 2 };
 
 // Cities that get struck, with their other spellings. Cities only: a country
 // or a region ("Crimea", "Gaza") is too wide to be one event.
@@ -45,6 +50,9 @@ export function strikePlaces(text) {
 
 // "Attack" is left out: a grenade attack in Beirut is not a strike on Beirut.
 const STRIKE_RE = /\b(?:(?:air ?)?strikes?|struck|bomb(?:s|ed|ing)|shell(?:s|ed|ing)|(?:drones?|missiles?|rockets?) hits?)\b/i;
+const BLAST_RE = /\b(?:blasts?|explosions?)\b/i;
+// An explosion that is no strike.
+const OTHER_BLAST_RE = /\b(?:gas|grenades?|car|suicide|firework\w*|port|anniversary|accident\w*|boiler|bombers?|IED|roadside)\b/i;
 // Before the strike word: it hasn't happened, or this is a reaction to it.
 const NOT_NEW_RE = /\b(?:threat\w*|warn\w*|vow\w*|plans?|could|may|might|would|will|if|condemn\w*|denounc\w*|protest\w*|mourn\w*|demand\w*|urge\w*|after|following|since|calls? for)\b/i;
 
@@ -88,6 +96,13 @@ function reportsStrike(p) {
   return Boolean(m) && !DENIAL_RE.test(head) && !NOT_NEW_RE.test(head.slice(0, m.index));
 }
 
+/** Does this item report explosions that a strike there could have caused? */
+function reportsBlast(p) {
+  const head = headOf(p);
+  const m = BLAST_RE.exec(head);
+  return Boolean(m) && !STRIKE_RE.test(head) && !DENIAL_RE.test(head) && !OTHER_BLAST_RE.test(head) && !NOT_NEW_RE.test(head.slice(0, m.index));
+}
+
 /**
  * The denial in a storyline of a strike the same storyline reports: { type:
  * 'denial', side, from }, or null. A denial that names a city must have a
@@ -124,8 +139,8 @@ export function deniedBy(s, headline = null) {
 }
 
 /**
- * Join storylines that are the first reports of one strike on one city, and
- * the denials of it.
+ * Join storylines that are the first reports of one strike on one city, the
+ * denials of it, and the explosions heard there.
  * @param {Array<{posts: Array, matched: boolean}>} groups  from mergeSimilar
  */
 export function joinSameStrike(groups, rules = SAME_STRIKE) {
@@ -133,14 +148,17 @@ export function joinSameStrike(groups, rules = SAME_STRIKE) {
   // included: those show the strike was already known.
   const byCity = new Map();
   const denials = [];
+  const blasts = [];
   groups.forEach((g, i) => {
     for (const p of g.posts) {
       const head = headOf(p);
       const strike = STRIKE_RE.test(head);
-      if (!strike && !DENIAL_RE.test(head)) continue;
+      const blast = reportsBlast(p);
+      if (!strike && !blast && !DENIAL_RE.test(head)) continue;
       const cities = strikePlaces(head);
       if (!cities.length || Number.isNaN(timeOf(p))) continue;
       if (isStrikeDenial(p)) { denials.push({ at: timeOf(p), i, cities }); continue; }
+      if (blast) { if (witnessOf(p)) blasts.push({ at: timeOf(p), i, cities }); continue; }
       const w = strike && witnessOf(p);
       if (!w) continue;
       for (const c of cities) {
@@ -168,13 +186,16 @@ export function joinSameStrike(groups, rules = SAME_STRIKE) {
       if (!quiet || !m.report) continue;
       const near = mentions.filter((x) => x.report && x.at >= m.at && x.at - m.at <= rules.withinMinutes * MIN && !busy(x.i, m.at));
       const deny = denials.filter((d) => d.cities.includes(city) && d.at >= m.at && d.at - m.at <= rules.denialHours * HOUR && !busy(d.i, m.at));
-      const from = new Set([...near, ...deny].map((x) => x.i));
-      if (from.size < 2 || (new Set(near.map((x) => x.w)).size < rules.witnesses && !(near.length && deny.length))) continue;
+      const start = m.at - rules.blastMinutesBefore * MIN;
+      const enough = new Set(near.map((x) => x.w)).size >= rules.witnesses;
+      const heard = !enough ? [] : blasts.filter((b) => b.cities.includes(city) && b.at >= start && b.at - m.at <= rules.blastHours * HOUR && !busy(b.i, m.at));
+      const from = new Set([...near, ...deny, ...heard].map((x) => x.i));
+      if (from.size < 2 || (!enough && !(near.length && deny.length))) continue;
       const posts = [...from].flatMap((i) => {
         const g = groups[i].posts.filter((p) => !taken.has(p));
         // A storyline that began with this strike comes whole.
-        const older = g.some((p) => timeOf(p) < m.at && witnessOf(p));
-        return older ? g.filter((p) => timeOf(p) >= m.at && strikePlaces(headOf(p)).includes(city)) : g;
+        const older = g.some((p) => timeOf(p) < start && witnessOf(p));
+        return older ? g.filter((p) => timeOf(p) >= start && strikePlaces(headOf(p)).includes(city)) : g;
       });
       for (const p of posts) taken.add(p);
       strikes.push({ first: Math.min(...from), posts });
