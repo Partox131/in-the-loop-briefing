@@ -116,9 +116,15 @@ export async function collectNews({ spec, hierarchy, node = 'politics', previous
     }
   }
 
+  // `skipUrl`: a section of an outlet we don't carry, told by the article's
+  // address. Checked on stored copies too, so they go as soon as it is set.
+  const wanted = (a) => {
+    const o = outlets.forUrl(a.url);
+    return Boolean(o) && !(o.skipUrl && new RegExp(o.skipUrl, 'i').test(a.url));
+  };
   const cutoff = now.getTime() - hours * 3_600_000;
   const fresh = found
-    .filter((a) => outlets.forUrl(a.url))
+    .filter(wanted)
     // A feed item without a date: first seen now (kept stable by the merge with previous runs).
     .map((a) => ({ ...a, published: a.published || now.toISOString() }))
     .filter((a) => Date.parse(a.published) <= now.getTime() + 10 * 60_000)
@@ -133,7 +139,7 @@ export async function collectNews({ spec, hierarchy, node = 'politics', previous
   // (`timeZone`) drops its stored copy when the feed still lists the article.
   const corrected = new Set(fresh.filter((a) => outlets.forUrl(a.url).timeZone).map((a) => a.url));
   const kept = mergeArticles((previous?.articles || []).filter((a) => !corrected.has(a.url)), fresh)
-    .filter((a) => outlets.forUrl(a.url) && Date.parse(a.published) >= cutoff)
+    .filter((a) => wanted(a) && Date.parse(a.published) >= cutoff)
     .sort((a, b) => Date.parse(b.published) - Date.parse(a.published))
     .slice(0, MAX_ARTICLES)
     .map(({ title, url, summary, published, via, views, links, language }) => ({ title, url, summary, published, via, ...(views != null ? { views } : {}), ...(links?.length ? { links } : {}), ...(language ? { language } : {}) }));

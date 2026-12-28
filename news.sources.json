@@ -2428,7 +2428,8 @@
       "feeds": [
         "https://en.cibercuba.com/rss.xml"
       ],
-      "note": "Added 28 Dec 2026 from the weekly source discovery (the editor picked it). English edition. Calls itself independent and is openly critical of the Cuban government, so it is labelled partisan and never confirms."
+      "skipUrl": "-s27065-",
+      "note": "Added 28 Dec 2026 from the weekly source discovery (the editor picked it). English edition. Calls itself independent and is openly critical of the Cuban government, so it is labelled partisan and never confirms. Its celebrity section (s27065 in the address) is left out: singers and actors reacting to the news (the editor, 28 Dec 2026)."
     },
     {
       "domain": "plenglish.com",
