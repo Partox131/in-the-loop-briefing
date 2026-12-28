@@ -27,8 +27,8 @@
 //
 // Rule-based, no AI. Browser-safe: no Node imports.
 
-import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=c12666f35f';
-import { wordsOf } from './similar.js?v=c12666f35f';
+import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=3011cbdc8a';
+import { wordsOf } from './similar.js?v=3011cbdc8a';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
