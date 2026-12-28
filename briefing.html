@@ -209,7 +209,7 @@
 </head>
 <body>
 <div id="app"><div class="loading" role="status"><svg class="loopspin" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="20"/><circle class="a" cx="32" cy="32" r="20"/><circle class="d" cx="32" cy="32" r="7"/></svg><span>Loading the latest…</span></div></div>
-<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=b2a5350d53').then((m) => m.init({ search: window.itlSearch }));</script>
+<script>window.itlSearch = location.search; window.itlStatic = import('./src/static.js?v=657c2754e0').then((m) => m.init({ search: window.itlSearch }));</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -330,6 +330,7 @@
     if (x.type === 'numbers') {
       return `<p class="numcap">Sources give different numbers (${esc(x.kind)})</p><div class="numbers">${x.sides.map((s) => `<div><div class="num">${esc(s.value.toLocaleString())}</div><div class="who">per ${esc(s.sources.join(', '))}</div><a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(clock(s.at))}, view source</a></div>`).join('')}</div>`;
     }
+    if (x.type === 'denial') return `<blockquote class="push"><strong>${esc(denyText(x.side))}</strong>, per ${esc(x.from.affiliation)}: “${esc(oneLine(x.from.text, 200))}” <a href="${safeUrl(x.from.url)}" target="_blank" rel="noopener">View report</a></blockquote>`;
     return `<blockquote class="push"><strong>${esc(x.from.affiliation)}</strong> pushes back on <strong>${esc(x.to.affiliation)}</strong>: “${esc(oneLine(x.from.text, 200))}” <a href="${safeUrl(x.from.url)}" target="_blank" rel="noopener">View post</a></blockquote>`;
   }
 
@@ -349,6 +350,7 @@
   // until a source with no stake in the conflict reports it too.
   const SIDE_NAME = { PS: 'Palestinians', US: 'The US' };
   const sideName = (c) => SIDE_NAME[c] || (/^[A-Z]{2}$/.test(c || '') ? countryName(c) : c || 'One side');
+  const denyText = (c) => `${sideName(c)} ${/s$/.test(sideName(c)) ? 'deny' : 'denies'} it`;
   const claimText = (x) => { const names = (x.claimedBy?.length ? x.claimedBy : ['']).map(sideName); return `${names.join(' and ')} ${names.length > 1 || /s$/.test(names[0]) ? 'claim' : 'claims'}`; };
   const now = () => Date.parse(state.data.generatedAt);
 

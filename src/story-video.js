@@ -21,13 +21,14 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=b2a5350d53';
-import { storyKey, storyMapUrl } from './story-links.js?v=b2a5350d53';
-import { tagUrl } from './utm.js?v=b2a5350d53';
-import { wordsOf } from './similar.js?v=b2a5350d53';
-import { rank, explain } from './post-score.js?v=b2a5350d53';
-import { adviceFor } from './travel-advice.js?v=b2a5350d53';
-import { COUNTRIES } from './events.js?v=b2a5350d53';
+import { lengthFor, LIMITS } from './social-publish.js?v=657c2754e0';
+import { storyKey, storyMapUrl } from './story-links.js?v=657c2754e0';
+import { tagUrl } from './utm.js?v=657c2754e0';
+import { wordsOf } from './similar.js?v=657c2754e0';
+import { rank, explain } from './post-score.js?v=657c2754e0';
+import { adviceFor } from './travel-advice.js?v=657c2754e0';
+import { COUNTRIES } from './events.js?v=657c2754e0';
+import { SIDE_LABEL } from './credibility.js?v=657c2754e0';
 
 /** Countries (src/events.js COUNTRIES) a text names, for travel advice. */
 const countriesIn = (text) => {
@@ -78,11 +79,6 @@ export function cleanStorySettings(o = {}) {
 /** A moment that came from Telegram (its link is t.me): its words may not reach the voice or a caption. */
 export const fromTelegram = (e) => /(^|\/\/|\.)t\.me\//i.test(String(e?.url || '')) || e?.telegram === true;
 
-/** Names of the sides (src/credibility.js SIDE_NAMES codes). */
-export const SIDE_LABEL = {
-  IR: 'Iran', IL: 'Israel', US: 'the US', RU: 'Russia', UA: 'Ukraine', BY: 'Belarus', CN: 'China', TW: 'Taiwan',
-  PS: 'Hamas', LB: 'Hezbollah', QA: 'Qatar', SA: 'Saudi Arabia', AE: 'the UAE', BH: 'Bahrain', Houthis: 'the Houthis',
-};
 const sideName = (code) => SIDE_LABEL[code] || code || 'one side';
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 

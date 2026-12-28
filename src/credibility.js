@@ -14,7 +14,7 @@
 // outlet's feed, Bluesky account and Telegram channel count as one source.
 // Anything not listed is independent (tier 4 accounts are official).
 
-import { copyKeyOf, wireOf } from './copies.js?v=b2a5350d53';
+import { copyKeyOf, wireOf } from './copies.js?v=657c2754e0';
 
 /** Independence classes, most independent first. `short` is the label next to the source. */
 export const CLASSES = {
@@ -222,6 +222,19 @@ export const SIDE_NAMES = {
   BH: ['bahrain(?:i)?', 'manama'],
   Houthis: ['houthis?', 'ansar ?allah', 'yahya saree', 'saba'],
 };
+
+/** Names of the sides in a sentence, by SIDE_NAMES code. */
+export const SIDE_LABEL = {
+  IR: 'Iran', IL: 'Israel', US: 'the US', RU: 'Russia', UA: 'Ukraine', BY: 'Belarus', CN: 'China', TW: 'Taiwan',
+  PS: 'Hamas', LB: 'Hezbollah', QA: 'Qatar', SA: 'Saudi Arabia', AE: 'the UAE', BH: 'Bahrain', Houthis: 'the Houthis',
+};
+
+/** "Israel denies it.": what an alert adds when the side behind a strike denies it ('' when nobody does; 27 Dec 2026). */
+export function deniedLine(code) {
+  if (!code) return '';
+  const name = SIDE_LABEL[code] || code;
+  return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${code === 'Houthis' ? 'deny' : 'denies'} it.`;
+}
 
 const VERB = "(?:says?|said|claims?|claimed|reports?|reported|announce[sd]?|warns?|warned|insists?|confirms?|confirmed|denies|denied|accuses?|accused|tells?|told)";
 const WORDS = "(?:\\s+[\\w'’-]+){0,3}";
