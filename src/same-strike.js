@@ -17,10 +17,18 @@
 // city join a strike two sources report there; on their own they are never
 // counted as a strike, so they can't make one Breaking.
 //
+// The same day two more events stayed split: "Houthis attack power
+// transmission station in Jeddah" next to "Saudi Arabia vows firm response
+// after Houthi attack on Jeddah power station", and a Russian drone that came
+// down in Moldova. So a named side attacking a city is a strike on it, a
+// government's reaction naming the attack backs up an outlet's report of it,
+// and a drone or missile coming down in a country beside the war is one event
+// per country.
+//
 // Rule-based, no AI. Browser-safe: no Node imports.
 
-import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=6e6c65f7a4';
-import { wordsOf } from './similar.js?v=6e6c65f7a4';
+import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=192ffb2f04';
+import { wordsOf } from './similar.js?v=192ffb2f04';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -43,18 +51,47 @@ const CITY_RE = Object.entries(CITIES)
   .map(([name, also]) => ({ name, re: new RegExp(`\\b(?:${[name, ...also].join('|')})\\b`, 'i') }))
   .sort((a, b) => a.name.localeCompare(b.name));
 
-/** The cities a headline names, by one spelling, in alphabetical order. */
+// Countries beside the war in Ukraine where drones and missiles come down.
+// There a country is one place: it happens rarely, and outlets seldom name the village.
+const STRAY_COUNTRIES = ['Moldova', 'Poland', 'Romania', 'Latvia', 'Lithuania', 'Estonia', 'Finland', 'Belarus', 'Bulgaria', 'Hungary', 'Slovakia', 'Turkey'];
+const STRAY_RE = new RegExp(`\\b(?:drones?|missiles?|uavs?)\\b.{0,40}?\\b(?:crash(?:es|ed)?|explode[sd]?|falls?|fell|land(?:s|ed)?|came down)\\b.{0,25}?\\b(?:in|on|near) (?:(?:north|south|east|west)\\w* )?(${STRAY_COUNTRIES.join('|')})\\b`, 'i');
+const strayCountry = (text) => {
+  const m = STRAY_RE.exec(text);
+  return m ? STRAY_COUNTRIES.find((c) => c.toLowerCase() === m[1].toLowerCase()) : null;
+};
+
+/** The places a headline puts a strike in, by one spelling: cities in alphabetical order, then the country a stray drone or missile came down in. */
 export function strikePlaces(text) {
-  return CITY_RE.filter((c) => c.re.test(text)).map((c) => c.name);
+  const stray = strayCountry(text);
+  return [...CITY_RE.filter((c) => c.re.test(text)).map((c) => c.name), ...(stray ? [stray] : [])];
 }
 
-// "Attack" is left out: a grenade attack in Beirut is not a strike on Beirut.
-const STRIKE_RE = /\b(?:(?:air ?)?strikes?|struck|bomb(?:s|ed|ing)|shell(?:s|ed|ing)|(?:drones?|missiles?|rockets?) hits?)\b/i;
+// "Attack" and "hit" count only from a named side: a grenade attack in Beirut
+// is not a strike on Beirut, nor is "Israel hits back at critics".
+const SIDE = '(?:houthis?|israeli?|russian?|ukrain(?:e|ian)|iran(?:ian)?|hezbollah|saudi)';
+const SIDE_ATTACK_RE = new RegExp(`\\b${SIDE} (?:(?:drone|missile|rocket) )?(?:attack(?:s|ed)?|hits?)\\b(?! (?:back|out|by)\\b)`, 'i');
+const STRIKE_WORD_RE = /\b(?:(?:air ?)?strikes?|struck|bomb(?:s|ed|ing)|shell(?:s|ed|ing)|(?:drones?|missiles?|rockets?) hits?)\b/i;
+/** Where a headline's words for a strike start, or -1. */
+const strikeAt = (head) => {
+  const at = [STRIKE_WORD_RE, SIDE_ATTACK_RE, STRAY_RE].map((re) => re.exec(head)?.index ?? -1).filter((i) => i >= 0);
+  return at.length ? Math.min(...at) : -1;
+};
+const isStrike = (head) => strikeAt(head) >= 0;
 const BLAST_RE = /\b(?:blasts?|explosions?)\b/i;
 // An explosion that is no strike.
 const OTHER_BLAST_RE = /\b(?:gas|grenades?|car|suicide|firework\w*|port|anniversary|accident\w*|boiler|bombers?|IED|roadside)\b/i;
 // Before the strike word: it hasn't happened, or this is a reaction to it.
 const NOT_NEW_RE = /\b(?:threat\w*|warn\w*|vow\w*|plans?|could|may|might|would|will|if|condemn\w*|denounc\w*|protest\w*|mourn\w*|demand\w*|urge\w*|after|following|since|calls? for)\b/i;
+
+// A government's reaction that names the attack it answers. Not the public's
+// or others' (protests, condemnation, funerals), which run on for days.
+const ANSWER_RE = new RegExp(`(?<!\\b(?:minutes?|hours?|days?|weeks?|months?|years?) )\\b(?:after|following|over) (?:an? |the )?${SIDE} (?:(?:drone|missile|rocket|air) ?)?(?:attacks?|strikes?) (?:on|in|at|against)\\b`, 'i');
+const NOT_ANSWER_RE = /\b(?:protest\w*|condemn\w*|denounc\w*|mourn\w*|funerals?|rall(?:y|ies)|demand\w*|urge\w*|visits?)\b/i;
+
+/** Is this headline a reaction to a strike on a place it names ("vows firm response after Houthi attack on Jeddah power station")? */
+export function answersStrike(head) {
+  return ANSWER_RE.test(head) && !NOT_ANSWER_RE.test(head) && !DENIAL_RE.test(head) && strikePlaces(head).length > 0;
+}
 
 const DENIAL_RE = new RegExp([
   // "denies carrying out strikes", "denies that the IDF carried out", "denies involvement"
@@ -79,7 +116,7 @@ const witnessOf = (p) => roleOf(p, p.conflict).witness || ownStrikeReporter(p, p
  */
 export function isStrikeDenial(p, conflict = p.conflict) {
   const head = headOf(p);
-  if (!conflict || !DENIAL_RE.test(head) || !(STRIKE_RE.test(head) || /\b(?:blasts?|explosions?|attacks?|shell)\b/i.test(head))) return null;
+  if (!conflict || !DENIAL_RE.test(head) || !(isStrike(head) || /\b(?:blasts?|explosions?|attacks?|shell)\b/i.test(head))) return null;
   const v = p.voice;
   if (!v) return null;
   const [side] = attributedSides(p, conflict);
@@ -92,15 +129,15 @@ export function isStrikeDenial(p, conflict = p.conflict) {
 /** Does this item report a strike that just happened? */
 function reportsStrike(p) {
   const head = headOf(p);
-  const m = STRIKE_RE.exec(head);
-  return Boolean(m) && !DENIAL_RE.test(head) && !NOT_NEW_RE.test(head.slice(0, m.index));
+  const at = strikeAt(head);
+  return at >= 0 && !DENIAL_RE.test(head) && !NOT_NEW_RE.test(head.slice(0, at));
 }
 
 /** Does this item report explosions that a strike there could have caused? */
 function reportsBlast(p) {
   const head = headOf(p);
   const m = BLAST_RE.exec(head);
-  return Boolean(m) && !STRIKE_RE.test(head) && !DENIAL_RE.test(head) && !OTHER_BLAST_RE.test(head) && !NOT_NEW_RE.test(head.slice(0, m.index));
+  return Boolean(m) && !isStrike(head) && !DENIAL_RE.test(head) && !OTHER_BLAST_RE.test(head) && !NOT_NEW_RE.test(head.slice(0, m.index));
 }
 
 /**
@@ -152,7 +189,7 @@ export function joinSameStrike(groups, rules = SAME_STRIKE) {
   groups.forEach((g, i) => {
     for (const p of g.posts) {
       const head = headOf(p);
-      const strike = STRIKE_RE.test(head);
+      const strike = isStrike(head);
       const blast = reportsBlast(p);
       if (!strike && !blast && !DENIAL_RE.test(head)) continue;
       const cities = strikePlaces(head);
@@ -163,7 +200,7 @@ export function joinSameStrike(groups, rules = SAME_STRIKE) {
       if (!w) continue;
       for (const c of cities) {
         if (!byCity.has(c)) byCity.set(c, []);
-        byCity.get(c).push({ at: timeOf(p), i, w, report: reportsStrike(p) });
+        byCity.get(c).push({ at: timeOf(p), i, w, report: reportsStrike(p), answer: answersStrike(head) });
       }
     }
   });
@@ -173,7 +210,7 @@ export function joinSameStrike(groups, rules = SAME_STRIKE) {
   // reports are about something else, and only those on this city join.
   const busy = (i, from) => groups[i].posts.some((p) => {
     const at = timeOf(p);
-    return at < from && from - at <= rules.quietHours * HOUR && STRIKE_RE.test(headOf(p)) && witnessOf(p);
+    return at < from && from - at <= rules.quietHours * HOUR && isStrike(headOf(p)) && witnessOf(p);
   });
   const taken = new Set(); // posts moved to a strike's own storyline
   const strikes = [];
@@ -183,8 +220,11 @@ export function joinSameStrike(groups, rules = SAME_STRIKE) {
     for (const m of mentions) {
       const quiet = m.at - last > rules.quietHours * HOUR;
       last = m.at;
-      if (!quiet || !m.report) continue;
-      const near = mentions.filter((x) => x.report && x.at >= m.at && x.at - m.at <= rules.withinMinutes * MIN && !busy(x.i, m.at));
+      if (!quiet || !(m.report || m.answer)) continue;
+      // A drone down in Moldova is told in the same storyline as the night's strikes on Ukraine.
+      const stray = STRAY_COUNTRIES.includes(city);
+      const near = mentions.filter((x) => (x.report || x.answer) && x.at >= m.at && x.at - m.at <= rules.withinMinutes * MIN && (stray || !busy(x.i, m.at)));
+      if (!near.some((x) => x.report)) continue; // reactions alone report nothing
       const deny = denials.filter((d) => d.cities.includes(city) && d.at >= m.at && d.at - m.at <= rules.denialHours * HOUR && !busy(d.i, m.at));
       const start = m.at - rules.blastMinutesBefore * MIN;
       const enough = new Set(near.map((x) => x.w)).size >= rules.witnesses;
