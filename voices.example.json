@@ -67,7 +67,6 @@
     { "handle": "wola-org.bsky.social", "name": "WOLA", "tier": 3, "affiliation": "WOLA", "region": "US", "topics": ["latin-america"] },
     { "handle": "thediplomat.com", "name": "The Diplomat", "tier": 1, "affiliation": "The Diplomat", "region": "Asia-Pacific", "topics": ["east-asia"] },
     { "handle": "asia.nikkei.com", "name": "Nikkei Asia", "tier": 1, "affiliation": "Nikkei", "region": "Japan", "topics": ["east-asia"] },
-    { "handle": "focus-taiwan-en.pbs.idv.tw.ap.brid.gy", "name": "Focus Taiwan (CNA, unofficial bridge)", "tier": 1, "affiliation": "Central News Agency", "region": "Taiwan", "stateAffiliated": true, "country": "TW", "topics": ["taiwan"] },
     { "handle": "taipei-times.pbs.idv.tw.ap.brid.gy", "name": "Taipei Times (unofficial bridge)", "tier": 1, "affiliation": "Taipei Times", "region": "Taiwan", "topics": ["taiwan"] },
     { "handle": "brianhioe.bsky.social", "name": "Brian Hioe (New Bloom)", "tier": 2, "affiliation": "New Bloom", "region": "Taiwan", "topics": ["taiwan"] },
     { "handle": "codieckmann.bsky.social", "name": "Cornelius Dieckmann (Der Spiegel)", "tier": 2, "affiliation": "Der Spiegel", "region": "Germany", "topics": ["taiwan"] },
