@@ -15,10 +15,10 @@
 // task's plain-words rewrite of a non-Telegram headline); a story whose headline
 // comes from Telegram is left out; a story that isn't confirmed says so.
 
-import { sayable, plainHead, clock } from './story-video.js?v=c12666f35f';
-import { independenceOf } from './credibility.js?v=c12666f35f';
-import { personOf } from './video-photos.js?v=c12666f35f';
-import { adviceFor } from './travel-advice.js?v=c12666f35f';
+import { sayable, plainHead, clock } from './story-video.js?v=3011cbdc8a';
+import { independenceOf } from './credibility.js?v=3011cbdc8a';
+import { personOf } from './video-photos.js?v=3011cbdc8a';
+import { adviceFor } from './travel-advice.js?v=3011cbdc8a';
 
 /** Map country names (public/maps.json, Natural Earth) -> flag file (public/flags/<code>.svg). */
 export const MAP_FLAG = {

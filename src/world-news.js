@@ -7,8 +7,9 @@
 // or not, and adds two rules to the ones in live.js:
 //
 //   leadership  a country's leader or government comes in, goes or is removed.
-//               2+ independent outlets report the change within 30 minutes:
-//               Breaking for an hour, like any other event.
+//               2+ independent outlets report the change within an hour of each
+//               other (30 minutes until 28 Dec 2026): Breaking for an hour. An
+//               election result counts from the exit polls.
 //   big         5+ of the big general outlets (BIG) carry it within 6 hours,
 //               one of them in the last 2: Hot. Sport, show business, royals and
 //               holiday stories don't count.
@@ -24,16 +25,16 @@
 // Rules only, no AI, no Telegram. Runs in Node (the push service, the map's
 // views, the storyline tracker).
 
-import { independenceOf } from './credibility.js?v=c12666f35f';
-import { cleanHeadline, headlineOf, isEventText, looksLikeHeadline, storyCard, taggedBreaking, tallyOf, trail, witnessOf } from './live.js?v=c12666f35f';
-import { USA, WORLD } from './places.js?v=c12666f35f';
-import { wordsOf } from './similar.js?v=c12666f35f';
-import { buildStorylines, isOpinion } from './storylines.js?v=c12666f35f';
+import { independenceOf } from './credibility.js?v=3011cbdc8a';
+import { cleanHeadline, headlineOf, isEventText, looksLikeHeadline, storyCard, taggedBreaking, tallyOf, trail, witnessOf } from './live.js?v=3011cbdc8a';
+import { USA, WORLD } from './places.js?v=3011cbdc8a';
+import { wordsOf } from './similar.js?v=3011cbdc8a';
+import { buildStorylines, isOpinion } from './storylines.js?v=3011cbdc8a';
 
 const HOUR = 3_600_000;
 export const WORLD_NODE = 'world-news';
 export const WORLD_RULES = {
-  lookbackHours: 24, withinMinutes: 30, witnesses: 2, lastsMinutes: 60, // leadership: as BREAKING in live.js
+  lookbackHours: 24, withinMinutes: 60, witnesses: 2, lastsMinutes: 60, // leadership
   big: 5, grave: 3, graveHours: 12, windowHours: 6, activeHours: 2,
   threshold: 0.18, // a looser wording match than the map's: a split story would never reach the bar
 };
@@ -95,7 +96,13 @@ const MONARCH_RE = /\b(?:King|Queen|Emperor)\s+\p{Lu}\p{Ll}+\s+[IVX]+\s+(?:has )
 const NOT_YET_RE = /\b(?:would|could|may|might|should|can|will|if|to|set|expected|poised|likely|ahead of|before|hopes?|wants?|urged?s?|told|asked|refus\w+|pressure\w*|demands?|calls?|vows?|plans?|threatens?|warns?|says|said|bid|race|who|what|why|how|whether|congratulat\w+|welcomes?|reacts?|hails?|mourns?|meets?|days? after|weeks? after|since|not|never|no|willing\w*|ready|offers?)\b/iu;
 const NOT_NEWS_RE = /\?\s*$|\b(?:explained|explainer|analysis|opinion|what (?:to|we) know|timeline|profile|years? (?:ago|after|since)|last (?:month|year)|anniversary)\b|^\s*(?:who|what|why|how|when)\b/iu;
 // A club, a company or a college has a president too.
-const NOT_STATE_RE = /\b(?:university|college|club|fifa|uefa|ioc|olympic|bank|corp|inc|company|union|association|federation|foundation|congress north america|student|board|airline|magazine|opposition party|party elects|party names|network|studio|episode|film|series|season)\b/iu;
+const NOT_STATE_RE = /\b(?:university|college|club|fifa|uefa|ioc|olympic|bank|corp|inc|company|union|association|federation|foundation|congress north america|student (?:union|council|body|government)|board|airline|magazine|opposition party|party elects|party names|network|studio|episode|film|series|season)\b/iu;
+
+// A national election's result as outlets first give it, from exit polls (28 Dec
+// 2026: "Serbia's Saičić set to win presidential election, exit polls suggest").
+const RESULT_RE = /\b(?:(?:set|projected|on course|on track) to win|declares? victory)\b.{0,60}\b(?:presidency|(?:presidential|general|parliamentary|national|snap|federal) (?:election|vote|runoff|run-off))\b/iu;
+// Before the vote it is only a forecast.
+const FORECAST_RE = /(?<!\bexit )\bpolls?\b|\b(?:surveys?|forecasts?|bookmakers|odds|could|may|might|if|ahead of|before|falsely)\b/iu;
 
 /** Does this headline report a country's leader or government changing? */
 export function isLeadershipChange(text) {
@@ -106,6 +113,7 @@ export function isLeadershipChange(text) {
   if (MONARCH_RE.test(t)) return true;
   if (NOT_NEWS_RE.test(t) || NOT_STATE_RE.test(t) || !(FOREIGN_RE.test(t) || US_RE.test(t))) return false;
   if (DIES_RE.test(t)) return true;
+  if (RESULT_RE.test(t) && !FORECAST_RE.test(t)) return true;
   return CHANGE_RES.some((re) => {
     const m = re.exec(t);
     if (!m) return false;
@@ -228,12 +236,11 @@ export function worldAlertOf(s, now, { rules = WORLD_RULES, onTopic } = {}) {
   const recent = upTo.filter((p) => t - timeOf(p) < rules.windowHours * HOUR);
   const change = upTo.filter((p) => isWitness(p.voice) && isLeadershipChange(headOf(p)));
   if (change.length) {
-    const start = timeOf(change[0]);
-    const seen = new Set();
+    // Any hour, not only the one after the first report: results come in outlet by outlet.
+    const seen = new Map();
     for (const p of change) {
-      if (timeOf(p) - start > rules.withinMinutes * 60_000) break;
-      seen.add(witnessOf(p) || outletOf(p));
-      if (seen.size < rules.witnesses) continue;
+      seen.set(witnessOf(p) || outletOf(p), timeOf(p));
+      if ([...seen.values()].filter((x) => timeOf(p) - x <= rules.withinMinutes * 60_000).length < rules.witnesses) continue;
       if (t - timeOf(p) < rules.lastsMinutes * 60_000) return { kind: 'breaking', leadership: true, at: timeOf(p) };
       break;
     }

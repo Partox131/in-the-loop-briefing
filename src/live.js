@@ -6,17 +6,17 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=c12666f35f';
-import { KEEP_PER_VOICE } from './snapshot.js?v=c12666f35f';
-import { rankPosts } from './rank.js?v=c12666f35f';
-import { sameHeadline } from './similar.js?v=c12666f35f';
-import { answersStrike, deniedBy } from './same-strike.js?v=c12666f35f';
-import { buildStorylines } from './storylines.js?v=c12666f35f';
-import { byDid, voicesFor } from './voices.js?v=c12666f35f';
-import { storyStart } from './reports.js?v=c12666f35f';
-import { servedSegment, viewOf, windowKey } from './views.js?v=c12666f35f';
-import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=c12666f35f';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=c12666f35f';
+import { buildBrief } from './brief.js?v=3011cbdc8a';
+import { KEEP_PER_VOICE } from './snapshot.js?v=3011cbdc8a';
+import { rankPosts } from './rank.js?v=3011cbdc8a';
+import { sameHeadline } from './similar.js?v=3011cbdc8a';
+import { answersStrike, deniedBy } from './same-strike.js?v=3011cbdc8a';
+import { buildStorylines } from './storylines.js?v=3011cbdc8a';
+import { byDid, voicesFor } from './voices.js?v=3011cbdc8a';
+import { storyStart } from './reports.js?v=3011cbdc8a';
+import { servedSegment, viewOf, windowKey } from './views.js?v=3011cbdc8a';
+import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=3011cbdc8a';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=3011cbdc8a';
 
 const HOUR = 3_600_000;
 
@@ -226,7 +226,7 @@ export function topicIn(s, scope) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=c12666f35f').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=3011cbdc8a').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -529,7 +529,7 @@ export function alertHeadline(s, { kind = 'breaking', now = new Date() } = {}) {
   return best ? best.h : cleanHeadline(storyHeadline(s), s.lead);
 }
 
-export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=c12666f35f';
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=3011cbdc8a';
 
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
@@ -686,7 +686,7 @@ export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6,
 // carried out a strike make it Breaking, still shown as that side's claim.
 // A strike its side denies is disputed but can still be either: the alert
 // says who denies it (27 Dec 2026, src/same-strike.js).
-export const BREAKING = { lookbackHours: 24, withinMinutes: 30, witnesses: 2, lastsMinutes: 60 };
+export const BREAKING = { lookbackHours: 24, withinMinutes: 30, witnesses: 2, lastsMinutes: 60, burst: 4 };
 export const HOT = { windowHours: 6, witnesses: 4, paceWitnesses: 3, pace: 2, paceHours: 2, paceMinPosts: 6, activeHours: 2, share: 0.2 };
 
 /** Outlets: one per affiliation, one per country for state media (for counting reach). */
@@ -733,8 +733,12 @@ const EVENT_RE = new RegExp(
 const MAYBE_RE = /\b(?:(?:set|expected|poised|ready|due|about|likely|seeks?|seeking|aims?|moves?|prepares?|preparing) to|to (?:vote|decide|consider)|discuss(?:es|ed|ing)?|talks? (?:on|about|with)|plans?|planning|threatens?|threatening|would|could|(?<!\b(?:on|in|since|of|by|until|early|late|mid)[\s-])may(?!\s+\d)|might|considering|weighs|mulls|proposes?|wants?|urges?|calls? for|vows?|warns?|if)\b/i;
 // Reactions and hopes before the event word: the event happened earlier, or
 // hasn't happened ("Nepalis demand Israel 'answer for the attack'",
-// "Ukraine hopes holiday ceasefire will also cover Black Sea"; 19 Dec 2026).
-const REACTION_RE = /\b(?:demands?|demanding|hopes?|hoping|hopeful|condemns?|condemned|mourns?|mourning|criticizes|criticises|criticized|slams|denounces|welcomes?|welcomed|reacts?|reaction|protests?|protesting|outrage|accountability|investigat\w+|probe|pays? tribute|remembers?|vigil|funeral|aftermath|after|following)\b/i;
+// "Ukraine hopes holiday ceasefire will also cover Black Sea"; 19 Dec 2026;
+// "Kremlin calls U.S. strike on Cuba an 'unprovoked act of aggression'"; 28 Dec 2026).
+const REACTION_RE = /\b(?:calls?(?! (?:for|off|up|in)\b)|amid|preced(?:ed|es)|(?:deeply |gravely )?concern(?:ed|s)?|alarm(?:ed)? (?:at|by|over)|celebrat\w+|demands?|demanding|hopes?|hoping|hopeful|condemns?|condemned|mourns?|mourning|criticizes|criticises|criticized|slams|denounces|welcomes?|welcomed|reacts?|reaction|protests?|protesting|outrage|accountability|investigat\w+|probe|pays? tribute|remembers?|vigil|funeral|aftermath|after|following)\b/i;
+// What an earlier event did to money or trade, whether it was lawful, or that nothing changed (28 Dec
+// 2026): "Tanker attacks cost Iraq $700 million", "Christmas ceasefire is holding".
+const EFFECT_RE = /\b(?:(?:violat\w+|breach\w*) (?:of )?international law|without (?:consulting|notifying|informing|(?:the )?approval)|(?:limited|little|no|minimal|economic) impact|(?:strikes?|attacks?|raids?|bombings?) (?:has |have )?costs?\b(?!.{0,20}\blives\b)|(?:shares|stocks|markets?|oil prices?|futures) (?:gain|rise|fall|drop|slip|jump|climb|rally|slide|surge|tumble|edge|dip)\w*|(?:ceasefire|truce)(?: is| appears to be| largely)* (?:holding|holds))\b/i;
 // Follow-ups and explainers: not the first word on anything.
 const FOLLOWUP_RE = /\b(?:what (?:to|we) know|what we don't know|what (?:the|it) \w+ shows?|explained|explainer|analysis|opinion|live updates?|q&a|timeline|in pictures|in photos|how \w+ (?:happened|unfolded)|what happens next|why it matters)\b|^\s*(?:why|how|what|who)\b/i;
 // The outlet's own "this is breaking" mark at the start of a post.
@@ -764,7 +768,7 @@ export function isEventText(text, now = new Date()) {
   const raw = String(text || '');
   const tagged = TAG_RE.test(raw);
   const t = raw.replace(TAG_RE, '');
-  if (OLD_RE.test(t) || FOLLOWUP_RE.test(t)) return false;
+  if (OLD_RE.test(t) || FOLLOWUP_RE.test(t) || EFFECT_RE.test(t)) return false;
   if ([...t.matchAll(YEAR_RE)].some((m) => Number(m[1]) < now.getUTCFullYear())) return false;
   const m = EVENT_RE.exec(t);
   // The outlet itself says BREAKING or JUST IN (19 Dec 2026): that counts
@@ -814,7 +818,16 @@ function brokeAt(byTime, conflict, witness, now, rules) {
     seen.add(w);
     if (reported && seen.size >= rules.witnesses) return timeOf(p);
   }
-  return null;
+  // One early report, or one outlet's wrong clock, must not hide a burst (28 Dec
+  // 2026: a story stamped an hour early kept the strike on Cuba from Breaking):
+  // each source's first report of the event, the earliest left out, 4 of them in the window.
+  const firsts = new Map();
+  for (const p of byTime) {
+    const w = witness(p, conflict);
+    if (w && !firsts.has(w) && isEventText(eventText(p), now)) firsts.set(w, timeOf(p));
+  }
+  const burst = [...firsts.values()].slice(1, 1 + rules.burst);
+  return burst.length === rules.burst && burst.at(-1) - burst[0] <= rules.withinMinutes * 60_000 ? burst.at(-1) : null;
 }
 
 /**
@@ -1148,9 +1161,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=c12666f35f').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=c12666f35f').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=c12666f35f').Voice[]} o.voices
+ * @param {import('./bsky.js?v=3011cbdc8a').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=3011cbdc8a').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=3011cbdc8a').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null, moreAlerts = [] }) {
