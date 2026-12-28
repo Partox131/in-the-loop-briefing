@@ -8,10 +8,10 @@
 // each other. Embeddings and LLM claim extraction would plug in at
 // `mergeSimilar`/`claimsOf` later.
 
-import { mergeSimilar } from './similar.js?v=3011cbdc8a';
-import { roleOf } from './credibility.js?v=3011cbdc8a';
-import { markCopies } from './copies.js?v=3011cbdc8a';
-import { denialIn, joinSameStrike } from './same-strike.js?v=3011cbdc8a';
+import { mergeSimilar } from './similar.js?v=c3e0820bc7';
+import { roleOf } from './credibility.js?v=c3e0820bc7';
+import { markCopies } from './copies.js?v=c3e0820bc7';
+import { denialIn, joinSameStrike } from './same-strike.js?v=c3e0820bc7';
 
 const TRACKING_PARAMS = /^(utm_|fbclid|gclid|ref|smid|cmpid|at_|taid|ito|mc_)/i;
 
@@ -287,41 +287,42 @@ export function buildStorylines(posts, { textMatch = true } = {}) {
     ? joinSameStrike(mergeSimilar([...groups.values()], textMatch === true ? {} : textMatch))
     : [...groups.values()].map((g) => ({ posts: g, matched: false }));
 
-  const stories = [];
-  for (const { posts: group, matched } of merged) {
-    group.sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
-    // Reprints of one agency story count as one source from here on.
-    const copies = markCopies(group, (p) => roleOf(p, conflictOf(group), { copies: false }).witness);
-    const voicesInvolved = [...new Map(group.filter((p) => p.voice).map((p) => [p.did, p.voice])).values()];
-    const times = group.map((p) => Date.parse(p.createdAt)).filter((t) => !Number.isNaN(t));
-    const story = {
-      lead: group[0],
-      posts: group,
-      voices: voicesInvolved,
-      sources: [...new Set(voicesInvolved.map((v) => v.affiliation))],
-      // affiliation -> country code, for state-affiliated sources (their flag is shown)
-      flags: Object.fromEntries(voicesInvolved.filter((v) => v.country).map((v) => [v.affiliation, v.country])),
-      // affiliation -> credibility tag ({ short, note }) for sources that are not independent
-      creds: Object.fromEntries(voicesInvolved.filter((v) => v.cred).map((v) => [v.affiliation, v.cred])),
-      regions: [...new Set(voicesInvolved.map((v) => v.region))],
-      firstSeen: new Date(Math.min(...times)).toISOString(),
-      lastSeen: new Date(Math.max(...times)).toISOString(),
-      score: group.reduce((s, p) => s + (p.score ?? 0), 0),
-      ...statusOf(group, conflictOf(group)),
-      conflict: conflictOf(group),
-      ...sidesOf(group, conflictOf(group)),
-      disagreements: findDisagreements(group, conflictOf(group)),
-      // true when similar wording (not a shared link or quote) joined its posts
-      matchedByText: matched,
-      // items that count as another source's copy (agency reprints)
-      ...(copies ? { copies } : {}),
-      // a group made only of ground reports: "Hormozgan Province: 6 ground reports"
-      ...(group.length > 1 && group.every((p) => p.rollup) ? { rollup: { place: group[0].rollup.place, n: group.length } } : {}),
-    };
-    if (story.disagreements.length) story.status = 'disputed';
-    stories.push(story);
-  }
-  return stories.sort((a, b) => b.score - a.score);
+  return merged.map((g) => storyOf(g.posts, g.matched)).sort((a, b) => b.score - a.score);
+}
+
+/** One storyline from its posts: who reports it, how it stands, when it started. `matched`: similar wording joined them. */
+export function storyOf(group, matched = false) {
+  group.sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+  // Reprints of one agency story count as one source from here on.
+  const copies = markCopies(group, (p) => roleOf(p, conflictOf(group), { copies: false }).witness);
+  const voicesInvolved = [...new Map(group.filter((p) => p.voice).map((p) => [p.did, p.voice])).values()];
+  const times = group.map((p) => Date.parse(p.createdAt)).filter((t) => !Number.isNaN(t));
+  const story = {
+    lead: group[0],
+    posts: group,
+    voices: voicesInvolved,
+    sources: [...new Set(voicesInvolved.map((v) => v.affiliation))],
+    // affiliation -> country code, for state-affiliated sources (their flag is shown)
+    flags: Object.fromEntries(voicesInvolved.filter((v) => v.country).map((v) => [v.affiliation, v.country])),
+    // affiliation -> credibility tag ({ short, note }) for sources that are not independent
+    creds: Object.fromEntries(voicesInvolved.filter((v) => v.cred).map((v) => [v.affiliation, v.cred])),
+    regions: [...new Set(voicesInvolved.map((v) => v.region))],
+    firstSeen: new Date(Math.min(...times)).toISOString(),
+    lastSeen: new Date(Math.max(...times)).toISOString(),
+    score: group.reduce((s, p) => s + (p.score ?? 0), 0),
+    ...statusOf(group, conflictOf(group)),
+    conflict: conflictOf(group),
+    ...sidesOf(group, conflictOf(group)),
+    disagreements: findDisagreements(group, conflictOf(group)),
+    // true when similar wording (not a shared link or quote) joined its posts
+    matchedByText: matched,
+    // items that count as another source's copy (agency reprints)
+    ...(copies ? { copies } : {}),
+    // a group made only of ground reports: "Hormozgan Province: 6 ground reports"
+    ...(group.length > 1 && group.every((p) => p.rollup) ? { rollup: { place: group[0].rollup.place, n: group.length } } : {}),
+  };
+  if (story.disagreements.length) story.status = 'disputed';
+  return story;
 }
 
 // Casualty counts grow as bodies are found; other numbers (missiles, drones) don't.

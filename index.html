@@ -593,6 +593,27 @@
   .turn.c-disputed b { color: var(--disputed); } .turn.c-corroborated b { color: var(--confirmed); }
   .tlnote { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
   .tlnote b { color: var(--loop); }
+  /* One page for a big event (28 Dec 2026). */
+  .evfresh { margin: 4px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--focus-land); color: var(--ink); font-size: 15px; font-weight: 600; }
+  .evfresh.none { background: var(--panel); color: var(--muted); font-weight: 400; }
+  .evtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .evtabs button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--raise); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+  .evtabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+  .evlist, .evline { list-style: none; margin: 0; padding: 0; }
+  .evlist li { border-top: 1px solid var(--line); }
+  .evrow { display: block; width: 100%; min-height: 44px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+  .evrow time { display: block; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .evnew { color: var(--loop); font-weight: 600; }
+  .evh { display: block; margin-top: 1px; font-size: 16px; font-weight: 600; line-height: 1.35; text-wrap: pretty; }
+  @media (hover: hover) { .evrow:hover .evh { text-decoration: underline; } }
+  .evm { display: block; margin-top: 3px; font-size: 14px; color: var(--muted); }
+  .evrow:focus-visible, .evback:focus-visible, .evtabs button:focus-visible { outline: 3px solid var(--loop); outline-offset: 2px; border-radius: 6px; }
+  .evtabs button:focus-visible { border-radius: 999px; }
+  .evline { margin-left: 5px; padding-left: 16px; border-left: 2px solid var(--bars); }
+  .evline li { position: relative; }
+  .evline li::before { content: ''; position: absolute; left: -22px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--loop); }
+  .evback { align-self: flex-start; min-height: 44px; margin: -8px 0 0; padding: 0; border: 0; background: none; color: var(--loop); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
+  .evbg p { margin: 6px 0; }
   .recnote { display: block; font-size: 13px; color: var(--muted); }
   .spanel .frows { margin: 4px 0 0; }
   .spanel .btn { align-self: flex-start; margin-top: 12px; }
@@ -865,7 +886,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/latin-america/">Latin America and the Caribbean: Venezuela, Cuba, Haiti and Mexico</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=3011cbdc8a').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=3011cbdc8a');</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=c3e0820bc7').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=c3e0820bc7');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -905,6 +926,7 @@
     view: params.get('view') || 'world', // "world" or a region id; checked once regions load
     window: ['1h', '6h', '24h'].includes(params.get('window')) ? params.get('window') : '6h',
     area: params.get('area') || null,
+    evGroup: params.get('about') || '', // a big event's page: whose side of it is shown
     demo: params.has('demo'),
     conn: 'connecting',
     fresh: new Map(),   // post uri -> when it arrived live; highlighted for FRESH_MS
@@ -1234,6 +1256,7 @@
     if (state.window !== '6h') q.set('window', state.window);
     if (state.area) q.set('area', state.area);
     if (state.focus?.key && state.focus.area === state.area) q.set('story', state.focus.key);
+    if (state.evGroup && eventHere(state.area)) q.set('about', state.evGroup);
     if (state.demo) q.set('demo', '1');
     return `${location.pathname}${q.size ? `?${q}` : ''}`;
   }
@@ -2207,6 +2230,49 @@
       if (changed && doc) refresh();
     });
   }
+  // One page for a whole big event (28 Dec 2026, src/big-events.js): the day
+  // the US struck Cuba, a tap on Cuba opened one of its 50 stories. The newest
+  // developments first, what is new since this browser's last look, how it
+  // unfolded, and why. A line opens its own story panel; "All of ..." leads back.
+  const eventHere = (id) => (id && !state.demo && state.api?.live?.event?.(id)) || null;
+  const eventName = (e) => e.name || `${e.label}: what's happening`;
+  const EV_LATEST = 3;
+  function eventRow(e, l, since) {
+    const i = e.lines.indexOf(l);
+    const more = l.independent - (l.names?.length || 0);
+    const who = l.names?.length ? `${l.names.map(esc).join(', ')}${more > 0 ? ` +${more}` : ''}` : plural(l.independent, 'source');
+    const body = `<time datetime="${esc(l.at)}">${esc(clockOf(l.at, Date.now()))}${since && Date.parse(l.at) > since ? '<b class="evnew"> new</b>' : ''}</time><b class="evh">${esc(l.headline)}</b><span class="evm"><span class="fstat c-${esc(l.status)}">${esc(storyStatus(l))}</span> ${who}</span>`;
+    return l.story ? `<li><button class="evrow" data-evline="${i}">${body}</button></li>` : `<li><a class="evrow" href="${safeUrl(l.url)}" target="_blank" rel="noopener">${body}${NEWTAB}</a></li>`;
+  }
+  function eventPanel(d, a, e, nav, where) {
+    const since = lastSeen(`event:${e.id}:${e.since}`);
+    const groups = NAT ? [] : [['place', a.label], ['us', 'US'], ['world', 'World'], ['life', 'Travel, markets']].filter(([k]) => e.lines.filter((l) => l.group === k).length > 1);
+    const pick = groups.length > 1 && groups.some(([k]) => k === state.evGroup) ? state.evGroup : '';
+    const fresh = since ? e.lines.filter((l) => Date.parse(l.at) > since).length : 0;
+    const rest = e.lines.slice(EV_LATEST);
+    const all = state.evAll === e.id;
+    const shown = all ? rest : rest.filter((l) => l.key);
+    const rows = (list) => list.map((l) => eventRow(e, l, since)).join('');
+    const mine = pick ? e.lines.filter((l) => l.group === pick) : [];
+    const c = state.bg?.regions?.[regionOf(state.view)?.id]?.conflicts?.find((x) => x.places?.length === 1 && x.places[0] === a.id);
+    return `<section class="spanel evpanel" role="dialog" aria-labelledby="sph" data-story="${esc(a.id)}">
+      <div class="stop"><button class="ib" id="close" aria-label="Close ${esc(a.label)}">×</button>${nav}</div>
+      <div class="sbody">
+        <p class="splace">${esc(where)}</p>
+        <h2 id="sph" class="shead" tabindex="-1">${esc(eventName(e))}</h2>
+        <p class="tlnote">Developing since ${esc(clockOf(e.lines.at(-1).at, Date.now()))}. ${e.posts.toLocaleString('en')} reports from ${plural(e.sources, 'source')} in the last day.</p>
+        ${since ? `<p class="evfresh${fresh ? '' : ' none'}" role="status">${fresh ? `${fresh} new since you last looked, ${esc(clockOf(since, Date.now()))}` : `Nothing new since you last looked, ${esc(clockOf(since, Date.now()))}`}</p>` : ''}
+        <h3>Latest</h3><ol class="evlist">${rows(e.lines.slice(0, EV_LATEST))}</ol>
+        ${rest.length ? `<h3>How it unfolded</h3>
+        ${groups.length > 1 ? `<div class="evtabs" role="group" aria-label="Show">${[['', 'All'], ...groups].map(([k, l]) => `<button data-evgroup="${k}" aria-pressed="${k === pick}">${esc(l)}</button>`).join('')}</div>` : ''}
+        <p class="tlnote">${pick ? plural(mine.length, 'development') : all ? 'Every development' : 'The most widely reported'}, newest first</p><ol class="evline">${rows(pick ? mine : shown)}</ol>${!pick && rest.some((l) => !l.key) ? `<button class="btn ghost" data-evall aria-expanded="${all}">${all ? 'Show only the main ones' : `Show all ${rest.length}`}</button>` : ''}` : ''}
+        ${a.storylines[0] ? evidenceList(a.storylines[0]) : ''}
+        ${c ? `<h3>Why this is happening</h3><details class="orest evbg"${kept(`evbg:${e.id}`)}><summary>${esc(c.title)}</summary>${c.started.map((t) => `<p>${esc(t)}</p>`).join('')}<dl class="sides">${c.goals.map((g) => `<dt>${esc(g.side)}</dt><dd>${esc(g.text)}</dd>`).join('')}</dl><p class="fine">Written ${esc(dateText(state.bg.reviewed))}, before the latest news.</p></details>` : ''}
+        <p class="fine">Put together by rules, no AI. A development needs two independent sources, and near-identical stories are joined.</p>
+        <div class="sacts">${window.itlSignup?.on ? `<button class="btn" data-follow="${esc(a.id)}" data-label="${esc(a.label)}">Follow</button>` : ''}<button class="btn ghost" data-card="${esc(a.id)}">Share card</button></div>
+      </div>
+    </section>`;
+  }
   function storyPanel(d, a) {
     needStories();
     needReports();
@@ -2239,10 +2305,14 @@
     const nav = seq.length > 1 ? `<div class="spos"><b>${i + 1} of ${seq.length}</b> today<span class="sdots" aria-hidden="true">${seq.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</span></div>
         <button class="ib" data-step="-1" aria-label="Previous story"${i <= 0 ? ' disabled' : ''}>←</button><button class="ib" data-step="1" aria-label="Next story"${i >= seq.length - 1 ? ' disabled' : ''}>→</button>` : '<div class="spos"></div>';
     const where = `${a.label}${parent && parent.id !== SEG_NODE ? `, in ${parent.label}` : ''}`;
+    const big = eventHere(a.id);
+    if (big && state.focus?.area !== a.id) return eventPanel(d, a, big, nav, where);
+    const rid = lead?.rep || lead?.uri; // a development joined from several stories keeps its outlets under its own key
     const full = key ? `story/${key}/` : `briefing.html?node=${encodeURIComponent(a.id)}&since=24h${state.demo ? '&demo=1' : ''}`;
     return `<section class="spanel" role="dialog" aria-labelledby="sph" data-story="${esc(a.id)}">
       <div class="stop"><button class="ib" id="close" aria-label="Close ${esc(a.label)}">×</button>${nav}</div>
       <div class="sbody">
+        ${big ? `<button class="evback" data-evback>‹ All of ${esc(eventName(big))}</button>` : ''}
         <div class="row">${alertChip(lead)}<span class="chip c-${esc(lead ? lead.status : stored ? stored.status : st)}">${esc(lead ? storyStatus(lead) : stored ? storyStatus(stored) : STATUS[st])}</span>${NAT ? oneSideChip(lead?.lean) : ''}</div>
         <p class="splace">${esc(where)}</p>
         <h2 id="sph" class="shead" tabindex="-1">${lead ? `<a class="txt" href="${safeUrl(lead.url)}" target="_blank" rel="noopener">${esc(title)}</a>` : esc(title)}</h2>
@@ -2251,16 +2321,16 @@
         ${factRows([
           // The chip above says the status and "Who reported" the sources, so this row only fills in when there is no tally.
           ['Status', lead ? (lead.tally?.length ? '' : `<span class="fstat c-${esc(lead.status)}">${esc(storyStatus(lead))}</span><small>${plural(lead.sources.length, 'source')}</small>`) : stored ? `<span class="fstat c-${esc(stored.status)}">${esc(storyStatus(stored))}</span><small>${plural(stored.sources?.length || 0, 'source')}</small>` : esc(STATUS[st])],
-          firstFact(lead?.uri) || ['First reported', lead ? `${esc(ago(lead.firstSeen))}${lead.firstBy ? `<small>by ${esc(lead.firstBy)}</small>` : ''}` : stored ? esc(ago(stored.firstSeen)) : ''],
+          firstFact(rid) || ['First reported', lead ? `${esc(ago(lead.firstSeen))}${lead.firstBy ? `<small>by ${esc(lead.firstBy)}</small>` : ''}` : stored ? esc(ago(stored.firstSeen)) : ''],
           ['Latest update', lead ? esc(ago(lead.lastSeen || a.latest)) : a.latest ? esc(ago(a.latest)) : ''],
           ['Pace', a.pace == null ? '' : `${paceText(a)}<small>${plural(a.count, 'report')} from ${esc(a.label)} in the last ${esc(state.window)}</small>`],
           ['Sides', (lead || stored)?.claimedBy?.length ? `${esc(claimText(lead || stored))}${records.map((r) => `<span class="recnote">${esc(r)}</span>`).join('')}` : ''],
-          ['Who reported', lead?.tally?.length ? whoReported(lead.tally, lead.status, lead.uri) : ''],
+          ['Who reported', lead?.tally?.length ? whoReported(lead.tally, lead.status, rid) : ''],
           ['Who covers it', NAT ? leanStrip(lead?.lean) : ''],
         ])}
         ${NAT && lead?.framing ? `<h3>How each side words it</h3>${leanWords(lead.framing)}` : ''}
         ${steps(a.track)}
-        ${stored || reportsOf(lead?.uri) ? timeline(stored, key, lead?.uri) : ''}
+        ${stored || reportsOf(rid) ? timeline(stored, key, rid) : ''}
         ${updates ? `<h3>More from ${esc(a.label)}</h3>${updates}` : !lead && !stored ? `<p class="muted" style="margin:0">Nothing from our sources in the last ${esc(state.window)}.</p>` : ''}
         ${a.coverage?.length ? `<h3>Who's covering it</h3>${coverage(a.coverage)}` : ''}
         ${a.about ? `<h3>About this place</h3><p class="about">${esc(a.about)}</p>` : ''}
@@ -3274,6 +3344,30 @@
       if (was) document.querySelector(`.bubble[data-area="${CSS.escape(was)}"]`)?.focus({ preventScroll: true });
     });
     app.querySelectorAll('.spanel [data-step]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); stepStory(Number(b.dataset.step)); }));
+    // A big event's page: a line opens its story, and the story leads back to where the reader was.
+    app.querySelectorAll('.spanel [data-evline]').forEach((b) => b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = state.area, l = eventHere(id)?.lines[Number(b.dataset.evline)];
+      if (!l?.story) return;
+      window.itlTrack?.('event_line', { story: id });
+      const box = scrollBox();
+      state.evAt = { id, top: box?.scrollTop || 0, url: l.url };
+      state.focus = { area: id, uris: [l.story.uri], alert: l.story };
+      refresh();
+      if (scrollBox()) scrollBox().scrollTop = 0;
+      document.querySelector('.spanel #sph')?.focus({ preventScroll: true });
+    }));
+    app.querySelector('.spanel [data-evback]')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.focus = null;
+      refresh();
+      const at = state.evAt?.id === state.area ? state.evAt : null;
+      if (scrollBox()) scrollBox().scrollTop = at?.top || 0;
+      const line = at && eventHere(state.area)?.lines.findIndex((l) => l.url === at.url);
+      (document.querySelector(`.spanel [data-evline="${line}"]`) || document.querySelector('.spanel #sph'))?.focus({ preventScroll: true });
+    });
+    app.querySelectorAll('.spanel [data-evgroup]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); state.evGroup = b.dataset.evgroup; refresh(); document.querySelector(`.spanel [data-evgroup="${state.evGroup}"]`)?.focus({ preventScroll: true }); }));
+    app.querySelector('.spanel [data-evall]')?.addEventListener('click', (e) => { e.stopPropagation(); state.evAll = state.evAll ? null : state.area; refresh(); document.querySelector('.spanel [data-evall]')?.focus({ preventScroll: true }); });
     app.querySelector('.spanel [data-card]')?.addEventListener('click', (e) => { e.stopPropagation(); openCard(e.currentTarget.dataset.card); });
     // Follow a story's place by email: the reader asks, so the pop-up opens at once.
     app.querySelector('.spanel [data-follow]')?.addEventListener('click', (e) => { e.stopPropagation(); const b = e.currentTarget; window.itlSignup?.open('follow', { follow: { id: b.dataset.follow, label: b.dataset.label } }); });
@@ -3307,6 +3401,8 @@
     if (col && window.ResizeObserver) { feedObserver = new ResizeObserver(fitFeed); feedObserver.observe(col); }
   }
 
+  // What scrolls under a story panel: the sheet on phones, the panel's body on desktop.
+  const scrollBox = () => document.querySelector('.pshell .sheetbody') || document.querySelector('.spanel .sbody');
   const nodeLabel = (id) => state.api.live.trail(id).at(-1)?.label;
   // Show a node from anywhere (backgrounder chips, lists): a topic zooms in;
   // a story is picked on its topic's map (zooming there first if needed).
