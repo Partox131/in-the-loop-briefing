@@ -10,23 +10,24 @@
 // as the fallback (src/snapshot.js). Add ?direct=1 to the URL to skip the
 // server, or ?snapshot=<url> to try another one.
 
-import { BskyClient } from './bsky.js?v=192ffb2f04';
-import { buildBrief } from './brief.js?v=192ffb2f04';
-import { evidenceFor, gazetteerFrom } from './events.js?v=192ffb2f04';
-import { project } from './geo.js?v=192ffb2f04';
-import { makeHierarchy } from './hierarchy.js?v=192ffb2f04';
-import { subscribePosts } from './jetstream.js?v=192ffb2f04';
-import { makeLive, SEGMENTS, segmentOf } from './live.js?v=192ffb2f04';
-import { newsPosts } from './news.js?v=192ffb2f04';
-import * as shareCard from './share-card.js?v=192ffb2f04';
-import * as storyLinks from './story-links.js?v=192ffb2f04';
-import { SnapshotClient } from './snapshot.js?v=192ffb2f04';
-import { makeVoice } from './voices.js?v=192ffb2f04';
-import { briefView } from './view.js?v=192ffb2f04';
+import { BskyClient } from './bsky.js?v=4424cb1466';
+import { buildBrief } from './brief.js?v=4424cb1466';
+import { evidenceFor, gazetteerFrom } from './events.js?v=4424cb1466';
+import { project } from './geo.js?v=4424cb1466';
+import { makeHierarchy } from './hierarchy.js?v=4424cb1466';
+import { subscribePosts } from './jetstream.js?v=4424cb1466';
+import { makeLive, SEGMENTS, segmentOf } from './live.js?v=4424cb1466';
+import { newsPosts } from './news.js?v=4424cb1466';
+import * as who from './reports.js?v=4424cb1466';
+import * as shareCard from './share-card.js?v=4424cb1466';
+import * as storyLinks from './story-links.js?v=4424cb1466';
+import { SnapshotClient } from './snapshot.js?v=4424cb1466';
+import { makeVoice } from './voices.js?v=4424cb1466';
+import { briefView } from './view.js?v=4424cb1466';
 
 // Sample data (?demo=1) is only fetched when asked for, not by every visitor
 // (project review B9).
-const demoData = () => import('./demo.js?v=192ffb2f04');
+const demoData = () => import('./demo.js?v=4424cb1466');
 
 const SINCE_HOURS = { '6h': 6, '12h': 12, '24h': 24, '48h': 48, '7d': 168 };
 const CACHE_MS = 120_000;
@@ -108,6 +109,30 @@ export function loadViews({ search = globalThis.location?.search || '', fetchImp
     }
   })();
   viewsCache = { at: Date.now(), value };
+  return value;
+}
+
+export const REPORTS_URL = SNAPSHOT_URL.replace(/snapshot\.json$/, 'reports.json');
+let reportsCache = null;
+/**
+ * The server's reports.json (every outlet on each of the day's stories, with
+ * links; server/views-run.js), or null. The map asks for it when a story is
+ * opened, at most every 3 minutes (the server's poll). ?reports=<url> tries another one.
+ */
+export async function loadReports({ search = globalThis.location?.search || '', fetchImpl = globalThis.fetch } = {}) {
+  const q = new URLSearchParams(search);
+  if (q.has('direct') && !q.has('reports')) return null;
+  if (reportsCache && Date.now() - reportsCache.at < 3 * 60_000) return reportsCache.value;
+  const url = q.get('reports') || (q.get('snapshot') ? q.get('snapshot').replace(/snapshot\.json(\?.*)?$/, 'reports.json') : REPORTS_URL);
+  let value = null;
+  try {
+    const res = await fetchImpl(url, { cache: 'no-cache', signal: AbortSignal.timeout(6_000) });
+    if (res.ok) value = await res.json();
+  } catch {
+    value = null;
+  }
+  if (value?.version !== who.REPORTS_VERSION) value = reportsCache?.value || null;
+  reportsCache = { at: Date.now(), value };
   return value;
 }
 
@@ -323,6 +348,10 @@ export async function initLive({ base = '.', node = 'geopolitics', demo = false,
     },
     /** stories.json (storylines kept over days: timelines, track records), or null. */
     loadStories: () => (demo && !new URLSearchParams(search ?? globalThis.location?.search ?? '').has('stories') ? Promise.resolve(null) : loadStories({ search })),
+    /** Who reported each story, by its lead post (src/reports.js): this device's own when it builds the views, else reports.json. */
+    loadReports: async () => live.reports() || (await loadReports({ search }))?.segments?.[hierarchy.nodes.has(node) ? node : 'geopolitics'] || null,
+    /** Who was first, and the steps of "Who's saying what" (src/reports.js). */
+    who,
     /** Story addresses (src/story-links.js): storyKey, storyByKey, storyOfItem. */
     links: storyLinks,
     /** Start following new posts; returns { close() }, or null in demo mode. */

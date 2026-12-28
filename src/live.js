@@ -6,16 +6,17 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=192ffb2f04';
-import { KEEP_PER_VOICE } from './snapshot.js?v=192ffb2f04';
-import { rankPosts } from './rank.js?v=192ffb2f04';
-import { sameHeadline } from './similar.js?v=192ffb2f04';
-import { answersStrike, deniedBy } from './same-strike.js?v=192ffb2f04';
-import { buildStorylines } from './storylines.js?v=192ffb2f04';
-import { byDid, voicesFor } from './voices.js?v=192ffb2f04';
-import { servedSegment, viewOf, windowKey } from './views.js?v=192ffb2f04';
-import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=192ffb2f04';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=192ffb2f04';
+import { buildBrief } from './brief.js?v=4424cb1466';
+import { KEEP_PER_VOICE } from './snapshot.js?v=4424cb1466';
+import { rankPosts } from './rank.js?v=4424cb1466';
+import { sameHeadline } from './similar.js?v=4424cb1466';
+import { answersStrike, deniedBy } from './same-strike.js?v=4424cb1466';
+import { buildStorylines } from './storylines.js?v=4424cb1466';
+import { byDid, voicesFor } from './voices.js?v=4424cb1466';
+import { storyStart } from './reports.js?v=4424cb1466';
+import { servedSegment, viewOf, windowKey } from './views.js?v=4424cb1466';
+import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=4424cb1466';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=4424cb1466';
 
 const HOUR = 3_600_000;
 
@@ -179,15 +180,20 @@ export function storyCard(s, baseline = null) {
     claimedBy: s.claimedBy,
     ...deniedOf(s),
     posts: s.posts.length,
-    firstSeen: s.firstSeen,
+    ...startOf(s),
     lastSeen: s.lastSeen,
-    firstBy: ((p) => p?.voice?.affiliation || p?.voice?.name || null)([...s.posts].sort((x, y) => Date.parse(x.createdAt) - Date.parse(y.createdAt))[0]),
     tally: tallyOf(s),
     // US and Canada only: where the outlets covering it lean, and the one-side flag (src/lean.js, 15 Dec 2026)
     ...(baseline ? ((l) => (l ? { lean: l } : {}))(leanOf(s.posts, baseline, 24, headlineOf)) : {}),
     // and the words only one side's headlines use (idea 3)
     ...(baseline ? ((f) => (f ? { framing: f } : {}))(framingOf(s.posts, headlineOf)) : {}),
   };
+}
+
+/** When a story starts and who we saw first, leaving out a stray earlier post (src/reports.js storyStart). */
+export function startOf(s) {
+  const { at, first } = storyStart(s.posts);
+  return { firstSeen: first ? new Date(at).toISOString() : s.firstSeen, firstBy: first?.voice?.affiliation || first?.voice?.name || null };
 }
 
 /**
@@ -220,7 +226,7 @@ export function topicIn(s, scope) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=192ffb2f04').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=4424cb1466').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -523,7 +529,7 @@ export function alertHeadline(s, { kind = 'breaking', now = new Date() } = {}) {
   return best ? best.h : cleanHeadline(storyHeadline(s), s.lead);
 }
 
-export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=192ffb2f04';
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=4424cb1466';
 
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
@@ -646,9 +652,8 @@ export function regionSummary({ posts, hierarchy: h, node, now, recentHours = 6,
       articles: s.posts.filter((p) => p.source === 'news').length,
       place: placeLabel(s.posts, s.lead),
       topicId: s.lead.topicId && scope.has(s.lead.topicId) ? s.lead.topicId : mainTopic(s.posts),
-      firstSeen: s.firstSeen,
+      ...startOf(s),
       lastSeen: s.lastSeen,
-      firstBy: s.posts.length ? (([p]) => p.voice?.affiliation || p.voice?.name || null)([...s.posts].sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt))) : null,
       tally: tallyOf(s),
       coverage: coverageOf([s], { top: 5 }),
     })),
@@ -877,6 +882,39 @@ export function tallyOf(s, max = 12) {
 }
 
 /**
+ * Every outlet on a storyline with all its reports, in the order they came in
+ * (28 Dec 2026): `{ name, kind, country?, reports: [{ at, url, kind, text, side?, says?, as?, telegram?, early? }] }`.
+ * `kind` as in tallyOf; an outlet with any independent report counts as
+ * independent. `early`: before the story starts (storyStart), never "first".
+ */
+export function outletsOf(s) {
+  const start = storyStart(s.posts).at;
+  const rows = new Map();
+  for (const p of s.posts.filter((x) => !Number.isNaN(timeOf(x))).sort((a, b) => timeOf(a) - timeOf(b))) {
+    const r = roleOf(p, s.conflict);
+    const name = p.voice?.affiliation || p.voice?.name || p.handle || 'Unknown';
+    const kind = r.witness ? 'source' : r.claim ? 'claim' : 'other';
+    const text = cleanHeadline(headlineOf(p), p) || headlineOf(p);
+    // An outlet quoting Hezbollah or Hamas passes on their claim, not their country's.
+    const says = { LB: /\bhezbollah\b/i.test(text) && 'Hezbollah', PS: /\bhamas\b/i.test(text) && 'Hamas' }[r.claim];
+    const rep = {
+      at: p.createdAt, url: p.url, kind, text,
+      ...(r.claim ? { side: r.claim } : {}), ...(says ? { says } : {}),
+      ...(r.witness && r.witness !== name ? { as: r.witness } : {}),
+      ...(p.telegram ? { telegram: true } : {}),
+      ...(timeOf(p) < start ? { early: true } : {}),
+    };
+    const o = rows.get(name) || { name, kind, ...(p.voice?.stateAffiliated && p.voice.country ? { country: p.voice.country } : {}), reports: [] };
+    if (kind === 'source' || o.kind === 'other') o.kind = kind;
+    if (!o.reports.some((x) => x.url === rep.url)) o.reports.push(rep);
+    rows.set(name, o);
+  }
+  // By each one's first report on the story; one with only stray reports goes last.
+  const key = (o) => Date.parse((o.reports.find((r) => !r.early) || { at: '9999-01-01' }).at);
+  return [...rows.values()].sort((a, b) => key(a) - key(b));
+}
+
+/**
  * Who is covering a set of storylines: one row per source with the status of
  * the story behind each of its items, most items first ("coverage bars",
  * 30 Nov 2026). A side's own posts count as 'claimed'.
@@ -962,7 +1000,7 @@ export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREA
         tally: tallyOf(s),
         status: s.status,
         ...deniedOf(s, headline),
-        firstSeen: s.firstSeen,
+        firstSeen: startOf(s).firstSeen,
         ...(a.at ? { brokeAt: new Date(a.at).toISOString() } : {}),
         topicId,
         topicLabel: h.get(topicId).label,
@@ -985,7 +1023,7 @@ export function mergeAlerts(list, more, h, node) {
   const scope = new Set([node, ...h.descendants(node)]);
   const have = new Set(list.flatMap((b) => b.uris));
   const add = more.filter((b) => scope.has(b.topicId) && !b.uris.some((u) => have.has(u)) && !list.some((x) => sameHeadline(x.headline, b.headline)));
-  return [...list, ...add.map(({ s: _s, ...b }) => b)]
+  return [...list, ...add.map(({ s: _s, reports: _r, ...b }) => b)]
     .sort((x, y) => Number(y.kind === 'breaking') - Number(x.kind === 'breaking') || y.outlets - x.outlets);
 }
 
@@ -1110,9 +1148,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=192ffb2f04').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=192ffb2f04').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=192ffb2f04').Voice[]} o.voices
+ * @param {import('./bsky.js?v=4424cb1466').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=4424cb1466').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=4424cb1466').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null, moreAlerts = [] }) {
@@ -1247,6 +1285,15 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
         .filter((x) => x.topicId && x.topicId !== node && !seen.has(x.topicId) && seen.add(x.topicId))
         .slice(0, n);
     },
+    /**
+     * The outlets on each of the day's stories, by the story's lead post:
+     * { uri: outletsOf(story) }. Null while the views come from the server, which
+     * writes the same in reports.json (server/views-run.js).
+     */
+    reports: ({ now = new Date() } = {}) => (served ? null : Object.fromEntries([
+      ...storiesFor(now).map((s) => [s.lead.uri, outletsOf(s)]),
+      ...moreAlerts.filter((b) => b.reports && (b.topicId === node || h.descendants(node).includes(b.topicId))).map((b) => [b.id, b.reports]),
+    ])),
     /** Region > topic > story for a node, for breadcrumbs. */
     trail: (id) => trail(h, id),
     /** The 3D model a node is drawn as (the White House…), or null. */
