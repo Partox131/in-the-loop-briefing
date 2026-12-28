@@ -665,7 +665,10 @@
       "topics": [
         "east-asia"
       ],
-      "feeds": []
+      "feeds": [
+        "https://feeds.feedburner.com/rsscna/engnews"
+      ],
+      "note": "Feed added 28 Dec 2026 from the weekly source discovery (the editor picked it): the agency's own feed, in place of the unofficial Bluesky bridge of its website."
     },
     {
       "domain": "taipeitimes.com",
@@ -2413,6 +2416,130 @@
         "https://www.telesurenglish.net/feed/"
       ],
       "note": "Added 15 Dec 2026 for the new Latin America region (the editor picked the region); feed checked the same day. Funded by Venezuela's government (with Cuba and others), so it is labelled as state media."
+    },
+    {
+      "domain": "en.cibercuba.com",
+      "name": "CiberCuba",
+      "affiliation": "CiberCuba",
+      "region": "Cuba",
+      "topics": [
+        "latin-america"
+      ],
+      "feeds": [
+        "https://en.cibercuba.com/rss.xml"
+      ],
+      "note": "Added 28 Dec 2026 from the weekly source discovery (the editor picked it). English edition. Calls itself independent and is openly critical of the Cuban government, so it is labelled partisan and never confirms."
+    },
+    {
+      "domain": "plenglish.com",
+      "name": "Prensa Latina",
+      "affiliation": "Prensa Latina",
+      "region": "Cuba",
+      "stateAffiliated": true,
+      "country": "CU",
+      "topics": [
+        "latin-america"
+      ],
+      "feeds": [
+        "https://www.plenglish.com/feed/"
+      ],
+      "note": "Added 28 Dec 2026 from the weekly source discovery (the editor picked it). English edition of Cuba's state news agency."
+    },
+    {
+      "domain": "english.nv.ua",
+      "name": "The New Voice of Ukraine",
+      "affiliation": "The New Voice of Ukraine",
+      "region": "Ukraine",
+      "topics": [
+        "eastern-europe"
+      ],
+      "feeds": [
+        "https://english.nv.ua/rss/all.xml"
+      ],
+      "note": "Added 28 Dec 2026 from the weekly source discovery (the editor picked it). Privately owned Kyiv newsroom, English edition."
+    },
+    {
+      "domain": "theins.press",
+      "name": "The Insider",
+      "affiliation": "The Insider",
+      "region": "Russia (independent, in exile)",
+      "topics": [
+        "eastern-europe"
+      ],
+      "feeds": [
+        "https://theins.press/en/feed"
+      ],
+      "note": "Added 28 Dec 2026 from the weekly source discovery (the editor picked it). Russian investigative newsroom in exile (Riga); English articles only."
+    },
+    {
+      "domain": "balticflank.substack.com",
+      "name": "The Baltic Flank",
+      "affiliation": "The Baltic Flank",
+      "region": "Estonia",
+      "topics": [
+        "nato-east"
+      ],
+      "feeds": [
+        "https://balticflank.substack.com/feed"
+      ],
+      "note": "Added 28 Dec 2026 from the weekly source discovery (the editor picked it). Free newsletter by Estonian investigative reporter Holger Roonemaa: Russian sabotage and spying in the Baltics. A few posts a month."
+    },
+    {
+      "domain": "haitilibre.com",
+      "name": "HaitiLibre",
+      "affiliation": "HaitiLibre",
+      "region": "Haiti",
+      "domains": [
+        "icihaiti.com"
+      ],
+      "topics": [
+        "latin-america"
+      ],
+      "feeds": [
+        "https://www.haitilibre.com/rss-flash-en.php"
+      ],
+      "note": "Added 28 Dec 2026 from the weekly source discovery (the editor picked it). Daily Haiti news in English; its sister site IciHaiti is in the same feed. No owner or editor found, so it is labelled unverified and never confirms."
+    },
+    {
+      "domain": "batimes.com.ar",
+      "name": "Buenos Aires Times",
+      "affiliation": "Perfil",
+      "region": "Argentina",
+      "topics": [
+        "latin-america"
+      ],
+      "feeds": [
+        "https://www.batimes.com.ar/feed"
+      ],
+      "note": "Added 28 Dec 2026 from the weekly source discovery (the editor picked it). English edition of the publisher Perfil; our first Argentine outlet. Only stories on a followed topic show."
+    },
+    {
+      "domain": "theindependent.ca",
+      "name": "The Independent (Newfoundland and Labrador)",
+      "affiliation": "The Independent (Newfoundland and Labrador)",
+      "region": "Canada",
+      "lean": "centre-left",
+      "topics": [
+        "ca-politics"
+      ],
+      "feeds": [
+        "https://theindependent.ca/feed/"
+      ],
+      "note": "Added 28 Dec 2026 from the weekly source discovery (the editor picked it). Our first Atlantic Canada outlet; no relation to the UK Independent. Progressive in tone."
+    },
+    {
+      "domain": "courthousenews.com",
+      "name": "Courthouse News Service",
+      "affiliation": "Courthouse News Service",
+      "region": "US",
+      "lean": "centre",
+      "topics": [
+        "us-politics"
+      ],
+      "feeds": [
+        "https://www.courthousenews.com/feed/"
+      ],
+      "note": "Added 28 Dec 2026 from the weekly source discovery (the editor picked it). Reporters in federal courts across the US; straight court reporting."
     }
   ],
   "telegram": {

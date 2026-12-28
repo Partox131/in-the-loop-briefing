@@ -16,9 +16,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makeHierarchy } from '../src/hierarchy.js?v=4424cb1466';
-import { makeOutlets, mergeArticles, parseFeed, parseTelegram, telegramOutlets } from '../src/news.js?v=4424cb1466';
-import { BIG } from '../src/world-news.js?v=4424cb1466';
+import { makeHierarchy } from '../src/hierarchy.js?v=c12666f35f';
+import { makeOutlets, mergeArticles, parseFeed, parseTelegram, telegramOutlets } from '../src/news.js?v=c12666f35f';
+import { BIG } from '../src/world-news.js?v=c12666f35f';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'InTheLoopNewsCollector/0.1 (+https://inthelooplive.com/)';
@@ -57,6 +57,10 @@ async function pool(items, n, fn) {
   );
   return out;
 }
+
+// The newest articles kept, whatever `hours` says. Raised from 4,000 on 28 Dec
+// 2026: it was full, so the oldest hours of the 48 fell off (41 hours held).
+export const MAX_ARTICLES = 6000;
 
 const PARKED_RETRY_MS = 7 * 24 * 3_600_000;
 
@@ -131,7 +135,7 @@ export async function collectNews({ spec, hierarchy, node = 'politics', previous
   const kept = mergeArticles((previous?.articles || []).filter((a) => !corrected.has(a.url)), fresh)
     .filter((a) => outlets.forUrl(a.url) && Date.parse(a.published) >= cutoff)
     .sort((a, b) => Date.parse(b.published) - Date.parse(a.published))
-    .slice(0, 4000)
+    .slice(0, MAX_ARTICLES)
     .map(({ title, url, summary, published, via, views, links, language }) => ({ title, url, summary, published, via, ...(views != null ? { views } : {}), ...(links?.length ? { links } : {}), ...(language ? { language } : {}) }));
 
   return {

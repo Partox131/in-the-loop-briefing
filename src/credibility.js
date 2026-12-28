@@ -14,7 +14,7 @@
 // outlet's feed, Bluesky account and Telegram channel count as one source.
 // Anything not listed is independent (tier 4 accounts are official).
 
-import { copyKeyOf, wireOf } from './copies.js?v=4424cb1466';
+import { copyKeyOf, wireOf } from './copies.js?v=c12666f35f';
 
 /** Independence classes, most independent first. `short` is the label next to the source. */
 export const CLASSES = {
@@ -48,6 +48,8 @@ export const CONFLICTS = {
   'gulf': { label: 'Gulf politics', parties: ['QA', 'SA', 'AE', 'BH'], nodes: [] },
   // Latin America (15 Dec 2026): Venezuela's interim government and Washington.
   'venezuela-us': { label: 'Venezuela and the US', parties: ['VE', 'US'], nodes: ['venezuela-us'] },
+  // The US strikes on Havana (28 Dec 2026): Cuba's government and Washington.
+  'cuba-us': { label: 'Cuba and the US', parties: ['CU', 'US'], nodes: ['cuba'] },
 };
 
 /**
@@ -139,6 +141,10 @@ export const SOURCE_CLASS = {
   'Government of Ontario': { independence: 'official' },
   'Government of British Columbia': { independence: 'official' },
   'Al Mayadeen': { independence: 'partisan', partyTo: ['lebanon', 'iran-war'] },
+  // Added 28 Dec 2026 (weekly source discovery, the editor picked them).
+  'Prensa Latina': { independence: 'state-controlled' },
+  CiberCuba: { independence: 'partisan' },
+  HaitiLibre: { independence: 'unverified' },
 };
 
 const PARTY_CLASSES = new Set(['state-funded', 'state-controlled', 'official']);
@@ -225,7 +231,7 @@ export const SIDE_NAMES = {
 
 /** Names of the sides in a sentence, by SIDE_NAMES code. */
 export const SIDE_LABEL = {
-  IR: 'Iran', IL: 'Israel', US: 'the US', RU: 'Russia', UA: 'Ukraine', BY: 'Belarus', CN: 'China', TW: 'Taiwan',
+  IR: 'Iran', IL: 'Israel', US: 'the US', RU: 'Russia', UA: 'Ukraine', BY: 'Belarus', CN: 'China', TW: 'Taiwan', CU: 'Cuba',
   PS: 'Hamas', LB: 'Hezbollah', QA: 'Qatar', SA: 'Saudi Arabia', AE: 'the UAE', BH: 'Bahrain', Houthis: 'the Houthis',
 };
 
