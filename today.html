@@ -46,7 +46,7 @@
   a, button, select { touch-action: manipulation; }
   .skip { position: absolute; left: -9999px; }
   .skip:focus { left: 16px; top: 12px; z-index: 5; padding: 8px 12px; border-radius: 10px; background: var(--raise); }
-  #also { scroll-margin-top: 16px; }
+  #also, #latest { scroll-margin-top: 16px; }
   :focus-visible { outline: 3px solid var(--loop); outline-offset: 2px; border-radius: 4px; }
   h1, h2, h3, p { margin: 0; }
   h1, h2, h3 { text-wrap: balance; }
@@ -74,6 +74,10 @@
   .since { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 12px 16px; border-radius: 10px; background: var(--focus-land); color: var(--ink); font-size: 15px; text-decoration: none; }
   .since b { font-weight: 650; }
   .since .go { margin-left: auto; color: var(--loop); font-weight: 600; }
+
+  /* Breaking news from elsewhere, above a big event */
+  .break { margin-top: 12px; padding: 0 16px; border: 1px solid var(--breaking); border-radius: 10px; }
+  .break .row:last-child { border-bottom: 0; }
 
   /* Lead story */
   .lead { display: flex; flex-wrap: wrap; gap: 28px 40px; padding: 28px 0; border-bottom: 1px solid var(--line); }
@@ -114,12 +118,26 @@
   .steps .at { font-size: 13px; color: var(--muted); }
   .steps .new .at { color: var(--new); font-weight: 600; }
   .steps a { display: block; color: inherit; text-decoration: none; font-size: 15px; font-weight: 600; line-height: 1.35; }
-  .steps a:hover, .row:hover .head, .else a:hover { text-decoration: underline; }
+  .steps a:hover, .latest a:hover .what, .row:hover .head { text-decoration: underline; }
 
-  .else { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; }
-  .else a { display: flex; flex-wrap: wrap; gap: 4px 12px; color: inherit; text-decoration: none; font-size: 14px; line-height: 1.4; }
-  .else .who { flex: 0 0 96px; color: var(--muted); }
-  .else .what { flex: 1 1 240px; }
+  .latest { list-style: none; margin: 4px 0 0; padding: 0; }
+  .latest li { border-bottom: 1px solid var(--line); }
+  .latest a { display: block; padding: 10px 0; color: inherit; text-decoration: none; }
+  .latest .what { display: block; font-size: 16px; font-weight: 600; line-height: 1.35; }
+  .latest .at { display: block; font-size: 13px; color: var(--muted); }
+  .latest .new .at b { color: var(--new); font-weight: 600; }
+  .all { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; }
+
+  /* Folded on phones, where the latest developments come first; always open on desktop */
+  .fold summary { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 650; cursor: pointer; }
+  .fold summary::-webkit-details-marker { display: none; }
+  .fold summary::after { content: ''; width: 8px; height: 8px; margin: -4px 4px 0 auto; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .fold[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+  .day .steps { margin-top: 8px; }
+  @media (min-width: 641px) {
+    .fold summary { min-height: 0; cursor: default; pointer-events: none; }
+    .fold summary::after { display: none; }
+  }
 
   /* The rest of the news, and the way in to the map */
   .rest { display: flex; flex-wrap: wrap; gap: 28px 40px; padding-top: 28px; }
@@ -135,7 +153,8 @@
   .chip.breaking { background: var(--breaking); }
   .newtag { color: var(--new); font-weight: 600; }
   .more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--loop); font: 600 14px var(--body); cursor: pointer; }
-  .card { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 16px; background: var(--panel); }
+  .card { padding: 20px; border-radius: 16px; background: var(--panel); }
+  .card > :not(summary) { margin-top: 12px; }
   .card h2 { font-size: 18px; margin: 0; }
   .card .sub { font-size: 13px; color: var(--muted); }
   .bar { display: grid; grid-template-columns: 130px minmax(0, 1fr) 40px; align-items: center; gap: 12px; color: inherit; text-decoration: none; font-size: 14px; min-height: 28px; }
@@ -164,6 +183,8 @@
     .lead h1.long { font-size: 22px; line-height: 1.2; }
     .first p { font-size: 16px; }
     .btn { width: 100%; justify-content: center; min-height: 48px; }
+    .locator { aspect-ratio: 5 / 2; }
+    .card { padding: 8px 16px; }
     .bar { min-height: 44px; }
     .brand, .card .open, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
     .top itl-alerts .itl-bell { min-height: 44px; }
@@ -198,7 +219,7 @@
   </main>
   <footer class="foot"><a href="/about/">About and how it works</a><a href="/privacy/">Privacy</a></footer>
 </div>
-<script>window.itlSearch = location.search; window.itlToday = Promise.all([import('./src/today.js?v=534c7b017b'), import('./src/static.js?v=534c7b017b'), import('./src/views.js?v=534c7b017b'), import('./src/geo.js?v=534c7b017b')]);</script>
+<script>window.itlSearch = location.search; window.itlToday = Promise.all([import('./src/today.js?v=34a7495210'), import('./src/static.js?v=34a7495210'), import('./src/views.js?v=34a7495210'), import('./src/geo.js?v=34a7495210')]);</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -240,12 +261,16 @@
     const tone = x.status === 'disputed' ? 'disputed' : x.status === 'reported' || x.status === 'claimed' ? 'reported' : '';
     return `<span class="tally ${tone}" aria-hidden="true">${t.map((k) => `<i class="${k.kind === 'source' ? '' : esc(k.kind)}"></i>`).join('')}</span>`;
   };
+  const phone = matchMedia('(max-width: 640px)');
+  const outside = (url) => (url ? ' target="_blank" rel="noopener"' : '');
   const where = (x) => [x.place, x.region && x.region !== x.place ? x.region : null].filter(Boolean).join(', ');
 
   function leadHtml(lead) {
     const ev = lead.kind === 'event';
-    const steps = lead.steps.length > 1 ? `<div><h2>The day so far</h2><ol class="steps" style="margin-top: 12px">${lead.steps.map((s) => `<li class="${s.isNew ? 'new' : ''}"><span class="at">${esc(clock(s.at))}${s.isNew ? ', new' : ''}</span><a href="${esc(s.url || lead.href)}"${s.url ? ' target="_blank" rel="noopener"' : ''} data-track="today_step">${esc(s.headline)}</a></li>`).join('')}</ol></div>` : '';
-    const elsewhere = lead.elsewhere.length ? `<div class="else"><h2>The same story elsewhere</h2>${lead.elsewhere.map((e) => `<a href="${esc(e.url || lead.href)}"${e.url ? ' target="_blank" rel="noopener"' : ''} data-track="today_elsewhere"><span class="who">${esc(e.label)}</span><span class="what">${esc(e.headline)}</span></a>`).join('')}</div>` : '';
+    const steps = lead.steps.length > 1 ? `<details class="day fold" data-fold="day"${folds.day ?? !phone.matches ? ' open' : ''}><summary><h2>The day so far</h2></summary><ol class="steps">${lead.steps.map((s) => `<li class="${s.isNew ? 'new' : ''}"><span class="at">${esc(clock(s.at))}${s.isNew ? ', new' : ''}</span><a href="${esc(s.url || lead.href)}"${outside(s.url)} data-track="today_step">${esc(s.headline)}</a></li>`).join('')}</ol></details>` : '';
+    // What a returning reader came for: the newest first, each new one marked.
+    const more = lead.newCount > lead.latest.filter((l) => l.isNew).length;
+    const latest = lead.latest.length ? `<div id="latest"><h2>Latest</h2><ol class="latest">${lead.latest.map((l) => `<li class="${l.isNew ? 'new' : ''}"><a href="${esc(l.url || lead.href)}"${outside(l.url)} data-track="today_latest"><span class="at">${l.isNew ? '<b>New</b>, ' : ''}${esc(clock(l.at))}${l.names.length ? `, ${esc(l.names.join(', '))}${l.independent > l.names.length ? ` +${l.independent - l.names.length}` : ''}` : ''}</span><span class="what">${esc(l.headline)}</span></a></li>`).join('')}</ol>${more ? `<a class="all" href="${esc(lead.href)}" data-track="today_latest_all">See all ${lead.newCount} new developments</a>` : ''}</div>` : '';
     const first = ev ? `<div class="first"><h2>How it began</h2><p style="margin-top: 8px">${esc(lead.first.headline)}</p>${lead.first.names.length ? `<p class="by">${esc(lead.first.names.join(', '))}</p>` : ''}</div>` : '';
     const meta = [ev ? 'Top story' : null, where(lead), lead.since ? `${ev ? 'Developing since' : 'First reported'} ${clock(lead.since)}` : null].filter(Boolean).join('. ');
     const count = ev && lead.posts ? `<p class="note">${lead.posts.toLocaleString()} reports from ${lead.sources.toLocaleString()} sources in the last day.</p>` : '';
@@ -254,9 +279,9 @@
         <div><p class="meta">${esc(meta)}.</p><h1 class="${lead.title.length > 60 ? 'long' : ''}">${esc(lead.title)}</h1></div>
         ${first}
         <div class="evidence">${tallyHtml(lead)}${factsHtml(lead)}</div>
+        ${latest}
         <div><a class="btn" href="${esc(lead.href)}" data-track="today_lead">Read the full story</a></div>
         ${count}
-        ${elsewhere}
       </div>
       <div><div class="locator" id="locator" hidden></div>${steps}</div>
     </section>`;
@@ -274,8 +299,15 @@
     const n = m.lead.newCount;
     if (!n && !fresh) return '';
     const what = n ? `${n} new development${n === 1 ? '' : 's'} on ${m.lead.place || m.lead.title}` : `${fresh} new ${fresh === 1 ? 'story' : 'stories'}`;
-    return `<a class="since" href="${esc(n ? m.lead.href : '#also')}" data-track="today_since"><b>${esc(what)}</b><span>since you last looked, ${esc(clock(since))}</span>${n ? '<span class="go">See what is new</span>' : ''}</a>`;
+    return `<a class="since" href="${n ? '#latest' : '#also'}" data-track="today_since"><b>${esc(what)}</b><span>since you last looked, ${esc(clock(since))}</span>${n ? '<span class="go">See what is new</span>' : ''}</a>`;
   }
+
+  // Breaking news somewhere else is newer than any big event, so it goes first.
+  const breakingHtml = (list) => (list.length ? `<section class="break" aria-label="Breaking news">${list.map(rowHtml).join('')}</section>` : '');
+
+  // What the reader opened stays open when the news is refreshed.
+  const folds = {};
+  let moreOpen = false;
 
   function render(m, since) {
     const choices = [{ show: '', label: 'Everything' }, ...m.filters];
@@ -283,19 +315,20 @@
     const filters = `<nav class="show" aria-label="Show">${choices.map((f) => `<a href="${esc(showHref(f.show))}"${f.show === m.show ? ' aria-current="true"' : ''}>${esc(f.label)}</a>`).join('')}</nav>
       <label class="pick">Show <select id="pick">${choices.map((f) => `<option value="${esc(f.show)}"${f.show === m.show ? ' selected' : ''}>${esc(f.label)}</option>`).join('')}</select></label>`;
     const max = Math.max(1, ...m.regions.map((r) => r.count));
-    const regions = `<div class="card"><h2>Where the reports are coming from</h2><p class="sub">Reports in the last 6 hours</p>${m.regions.map((r) => `<a class="bar" href="${esc(r.href)}" data-track="today_region"><span>${esc(r.label)}</span><span class="track"><span class="fill" style="width: ${Math.round((r.count / max) * 100)}%"></span></span><span class="n">${r.count.toLocaleString()}</span></a>`).join('')}<a class="open" href="index.html${demo ? '?demo=1' : ''}" data-track="today_map">Open the map</a></div>`;
+    const regions = `<details class="card fold" data-fold="regions"${folds.regions ?? !phone.matches ? ' open' : ''}><summary><h2>Where the reports are coming from</h2></summary><p class="sub">Reports in the last 6 hours</p>${m.regions.map((r) => `<a class="bar" href="${esc(r.href)}" data-track="today_region"><span>${esc(r.label)}</span><span class="track"><span class="fill" style="width: ${Math.round((r.count / max) * 100)}%"></span></span><span class="n">${r.count.toLocaleString()}</span></a>`).join('')}<a class="open" href="index.html${demo ? '?demo=1' : ''}" data-track="today_map">Open the map</a></details>`;
     if (!m.lead) {
       const label = m.filters.find((f) => f.show === m.show)?.label || 'here';
       root.innerHTML = `${filters}<div class="rest"><div class="list"><p class="empty">Nothing big in ${esc(label)} in the last day. <a href="${esc(showHref(''))}">Show everything</a></p></div><aside class="side">${regions}</aside></div>`;
       document.getElementById('pick')?.addEventListener('change', (e) => { location.href = showHref(e.target.value); });
       return;
     }
-    const more = m.more.length ? `<div id="more" hidden>${m.more.map(rowHtml).join('')}</div><button class="more" type="button" id="showmore" aria-expanded="false" aria-controls="more">Show ${m.more.length} more ${m.more.length === 1 ? 'story' : 'stories'}</button>` : '';
+    const more = m.more.length ? `<div id="more"${moreOpen ? '' : ' hidden'}>${m.more.map(rowHtml).join('')}</div>${moreOpen ? '' : `<button class="more" type="button" id="showmore" aria-expanded="false" aria-controls="more">Show ${m.more.length} more ${m.more.length === 1 ? 'story' : 'stories'}</button>`}` : '';
     const list = m.stories.length ? `<h2 id="also">Also happening</h2>${m.stories.map(rowHtml).join('')}${more}` : '<p class="empty">Nothing else big in the last day.</p>';
-    root.innerHTML = `${filters}${sinceHtml(m, since)}${leadHtml(m.lead)}<div class="rest"><div class="list">${list}</div><aside class="side">${regions}</aside></div>`;
+    root.innerHTML = `${filters}${sinceHtml(m, since)}${breakingHtml(m.breaking)}${leadHtml(m.lead)}<div class="rest"><div class="list">${list}</div><aside class="side">${regions}</aside></div>`;
     document.getElementById('pick')?.addEventListener('change', (e) => { location.href = showHref(e.target.value); });
     document.getElementById('showmore')?.addEventListener('click', (e) => {
       document.getElementById('more').hidden = false;
+      moreOpen = true;
       e.currentTarget.remove();
       window.itlTrack?.('today_more');
     });
@@ -340,28 +373,66 @@
     return doc;
   }
 
-  async function start() {
-    if (!window.itlToday) return fail();
+  let loaded = null; // when the news on the page was fetched, and the lead's place
+
+  async function load({ again = false } = {}) {
+    if (!window.itlToday) return again || fail();
     const [today, st, views, geo] = await window.itlToday;
     const doc = await viewsDoc({ st, views });
     const base = today.baselineOf(store.get(), new Date());
     const m = today.todayModel(doc, { now: new Date(), since: base.since, demo, show: params.get('show') || '' });
-    if (!m) return fail();
+    // A refresh that can't be read leaves the page the reader has; the next return tries again.
+    if (!m) return again || fail();
+    // Nothing newer on the server yet.
+    if (again && !demo && m.generatedAt === loaded.generatedAt) { loaded.at = Date.now(); return; }
     store.set(base.store);
+    const place = m.lead ? `${m.lead.regionId}/${m.lead.placeId}` : null;
+    const map = again && place === loaded.place ? document.getElementById('locator') : null;
+    const y = scrollY;
+    const focused = again && root.contains(document.activeElement) ? document.activeElement.getAttribute('href') : null;
     render(m, base.since);
+    // The same small map goes back at once, so the page doesn't jump while it is drawn again.
+    if (map && !map.hidden) document.getElementById('locator')?.replaceWith(map);
+    else if (m.lead) locate(m.lead, geo);
+    if (again) {
+      scrollTo(0, y);
+      if (focused) [...root.querySelectorAll('a')].find((a) => a.getAttribute('href') === focused)?.focus({ preventScroll: true });
+    }
+    // Read out once; after a refresh the "Updated" time says it, not the whole page again.
+    root.removeAttribute('aria-live');
     root.setAttribute('aria-busy', 'false');
     const age = Date.now() - Date.parse(m.generatedAt);
     document.getElementById('when').textContent = demo ? 'Demo: made-up sample posts' : `Updated ${age > 20 * 60000 ? ago(m.generatedAt) : clock(m.generatedAt)}`;
-    if (m.lead) locate(m.lead, geo);
-    window.itlTrack?.('today_open', { show: m.show || 'everything', lead: m.lead?.kind || 'none', is_new: m.lead?.newCount || 0 });
+    loaded = { at: Date.now(), generatedAt: m.generatedAt, place };
+    window.itlTrack?.(again ? 'today_refresh' : 'today_open', { show: m.show || 'everything', lead: m.lead?.kind || 'none', is_new: m.lead?.newCount || 0 });
   }
+
+  // Back to an open tab (or Back from the map): fetch the news again when it is more than two minutes old.
+  let busy = false;
+  async function comeBack() {
+    if (document.visibilityState !== 'visible' || !loaded || busy) return;
+    busy = true;
+    try {
+      const [today] = await window.itlToday;
+      if (today.isStale(loaded.at)) await load({ again: true });
+    } catch { /* the news on the page stays */ } finally { busy = false; }
+  }
+  document.addEventListener('visibilitychange', comeBack);
+  window.addEventListener('pageshow', (e) => { if (e.persisted) comeBack(); });
+
+  // Only the reader's own choice is kept: until then a wide screen opens them and a phone folds them.
+  root.addEventListener('click', (e) => {
+    const box = e.target.closest('.fold summary')?.parentElement;
+    if (box) folds[box.dataset.fold] = !box.open;
+  });
+  phone.addEventListener('change', () => { for (const box of root.querySelectorAll('.fold')) box.open = folds[box.dataset.fold] ?? !phone.matches; });
 
   // One listener for every tracked link: which part of the page people use.
   root.addEventListener('click', (e) => {
     const a = e.target.closest('a[data-track]');
     if (a) window.itlTrack?.(a.dataset.track, { to: a.getAttribute('href').slice(0, 100) });
   });
-  start().catch(fail);
+  load().catch(fail);
 })();
 </script>
 </body>
