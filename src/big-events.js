@@ -21,10 +21,10 @@
 //
 // Rules only, no AI. Headlines never come from Telegram (its terms). Browser-safe.
 
-import { alertHeadline, cleanHeadline, firstSentence, isEventText, isExplainer, isTopic, looksLikeHeadline, outletsOf, placeOf, plainHeadline, startOf, storyCard, topicIn, witnessOf } from './live.js?v=534c7b017b';
-import { USA, WORLD } from './places.js?v=534c7b017b';
-import { wordsOf } from './similar.js?v=534c7b017b';
-import { isOpinion, storyOf } from './storylines.js?v=534c7b017b';
+import { clearHeadline as lineOf, headOf, isEventText, isExplainer, isTopic, outletsOf, placeOf, plainHeadline, startOf, storyCard, topicIn, witnessOf } from './live.js?v=34a7495210';
+import { USA, WORLD } from './places.js?v=34a7495210';
+import { wordsOf } from './similar.js?v=34a7495210';
+import { storyOf } from './storylines.js?v=34a7495210';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -45,23 +45,8 @@ const ROUNDUP_RE = /\b(?:live(?: updates?| blog)?|replay|watch|podcast|what (?:w
 
 const timeOf = (p) => Date.parse(p.createdAt);
 const witnesses = (s) => new Set(s.posts.map((p) => witnessOf(p, s.conflict)).filter(Boolean)).size;
-/** An item's own headline, null for Telegram's and for text that doesn't read like one. */
-function headOf(p) {
-  if (p.telegram) return null;
-  const h = cleanHeadline(firstSentence(p.title || p.linkTitle || String(p.text || '').split('\n')[0]), p);
-  return looksLikeHeadline(h) ? h : null;
-}
-
 /** The first two independent outlets on a story, in the order they reported. */
 const namesOf = (s) => [...new Set([...s.posts].sort((a, b) => timeOf(a) - timeOf(b)).filter((p) => witnessOf(p, s.conflict)).map((p) => p.voice.affiliation || p.voice.name))].slice(0, 2);
-
-/** A story's line on the page: worded like an alert, never Telegram's words, never an opinion piece; null when it has none. */
-function lineOf(s, now) {
-  const posts = s.posts.filter((p) => !p.telegram && !isOpinion(p) && headOf(p));
-  if (!posts.length) return null;
-  const t = alertHeadline({ ...s, posts, lead: posts[0] }, { kind: 'hot', now });
-  return looksLikeHeadline(t) ? t : null;
-}
 
 /** When the event began: the first item of a burst of independent sources, or null. */
 export function beganAt(posts, now, rules = BIG_EVENT) {
