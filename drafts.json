@@ -1,123 +1,62 @@
 {
- "date": "2026-12-28",
- "generatedAt": "2026-12-28T12:02:26.000Z",
- "sourceGeneratedAt": "2026-12-28T11:32:31.933Z",
+ "date": "2026-12-29",
+ "generatedAt": "2026-12-29T11:53:23.000Z",
+ "sourceGeneratedAt": "2026-12-29T11:35:35.197Z",
  "notes": [
-  "Breaking item: it is a German official's reaction to the US strike on Cuba, not a new event, and only 2 outlets carry it. Approve it only if you want a second Cuba post next to the brief.",
-  "Brief picks: Latin America (Cuba), Middle East (Saudi Arabia), East Asia (Taiwan). Left out: Trump's order on Somali remittances (US politics, 8 outlets), and Canada, where no story had more than 2 outlets.",
-  "The Beirut explosions had the most outlets (27) but they disagree on the cause, so they are in the video with 'Sources disagree' and not in the brief.",
-  "Skipped on purpose: the US drone Iran says it downed over Qeshm Island and the 12 reported killed in Ukraine (each still one side's claim), and stories last night's video already told (Iran's nuclear statement, the Hezbollah commander, Quneitra).",
-  "The Taiwan line has 4 outlets in the brief's data; the video counts 10 because it groups related stories.",
-  "Video: made twice more. The first remake used an outlet's own wording for Beirut; the second has all 6 stories in plain words and is the one used.",
-  "Video: the automatic check found no errors and four small warnings."
+  "No area had a breaking story this morning, so there is no 'post now' item.",
+  "Brief picks: Latin America (Cuba), Middle East (Hormuz), Eastern Europe (Finland). Left out: US politics (no story had more than 4 outlets) and Canada (none had more than 2).",
+  "The Hormuz mine-laying vessel story is in the brief but not in the video: it was not on the video's story list when the video was made.",
+  "Skipped on purpose: Kyiv's warning of a massive Russian strike within 48 hours (one side's claim), and stories yesterday's videos already told (the Gaza death toll of 75,000, the tankers hit near Hormuz, the West Bank settler attacks, Trump's Taiwan remarks).",
+  "Finland and Cuba continue stories told yesterday, but both have a new development.",
+  "Video: made once more with plain headlines. All 6 stories kept them, and the automatic check found no errors or warnings."
  ],
  "posts": [
   {
-   "id": "2026-12-28-morning-1",
-   "run": "morning",
-   "when": "Breaking · post now",
-   "title": "Germany's human rights commissioner on the US attack on Cuba",
-   "why": "Flagged as breaking with 2 outlets (Anadolu Agency link, New York Post); it is a reaction, and the strike itself is confirmed by 16 outlets incl. Reuters, NPR and the Guardian.",
-   "platforms": [
-    {
-     "platform": "Bluesky",
-     "text": "Breaking: Germany's human rights commissioner says the US attack on Cuba violates international law.\nTrump says the US military launched a precision strike against Cuba.\nhttps://inthelooplive.com/?view=latin-america&utm_source=bluesky&utm_medium=social&utm_campaign=breaking"
-    },
-    {
-     "platform": "Threads",
-     "text": "Breaking: Germany's human rights commissioner says the US attack on Cuba violates international law.\nTrump says the US military launched a precision strike against Cuba.\n\nLive map: https://inthelooplive.com/?view=latin-america&utm_source=threads&utm_medium=social&utm_campaign=breaking"
-    },
-    {
-     "platform": "X",
-     "text": "Breaking: Germany's human rights commissioner says the US attack on Cuba violates international law.\nTrump says the US military launched a precision strike against Cuba.\nLive map in the reply 👇",
-     "reply": "Live map: https://inthelooplive.com/?view=latin-america&utm_source=x&utm_medium=social&utm_campaign=breaking"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-28-morning-2",
+   "id": "2026-12-29-morning-1",
    "run": "morning",
    "kind": "brief",
    "when": "Morning brief · posts on its own at 8 AM",
    "title": "Last 24 hours",
-   "why": "One confirmed story from each of three areas: the US strike on Cuba (16 outlets incl. Reuters, NPR, Guardian), Houthi drones intercepted after the Jeddah attack (16 incl. Gulf News, Middle East Eye, Times of Israel), Taiwan rejecting Trump's claim (4: New York Times, Anadolu Agency, Hong Kong Free Press, Arab News).",
+   "why": "One confirmed story from each of three areas: Cuba breaking off relations with the US (31 outlets incl. CNN, Al Jazeera, El País), the US destroying a suspected Iranian mine-laying vessel (13 incl. The Hill, Times of Israel, Khaleej Times), Finland's response after the Putin call (39 incl. Euronews, France 24, NPR).",
    "platforms": [
     {
      "platform": "Bluesky",
-     "text": "Last 24 hours:\n- US military strikes Cuba, Trump announces\n- Saudi Arabia intercepts Houthi drones after Jeddah power station attack\n- Taiwan rejects Trump's claim that it is part of China\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"
+     "text": "Last 24 hours:\n- Cuba says it is breaking off diplomatic relations with the US after strikes\n- US destroys suspected Iranian mine-laying vessel in Hormuz\n- Finland weighs next steps after Putin admits missile breach\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"
     },
     {
      "platform": "Threads",
-     "text": "Last 24 hours:\n- US military strikes Cuba, Trump announces\n- Saudi Arabia intercepts Houthi drones after Jeddah power station attack\n- Taiwan rejects Trump's claim that it is part of China\n\nFollow the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"
+     "text": "Last 24 hours:\n- Cuba says it is breaking off diplomatic relations with the US after strikes\n- US destroys suspected Iranian mine-laying vessel in Hormuz\n- Finland weighs next steps after Putin admits missile breach\n\nFollow the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"
     },
     {
      "platform": "X",
-     "text": "Last 24 hours:\n- US military strikes Cuba, Trump announces\n- Saudi Arabia intercepts Houthi drones after Jeddah power station attack\n- Taiwan rejects Trump's claim that it is part of China\nLive map in the reply 👇",
+     "text": "Last 24 hours:\n- Cuba says it is breaking off diplomatic relations with the US after strikes\n- US destroys suspected Iranian mine-laying vessel in Hormuz\n- Finland weighs next steps after Putin admits missile breach\nLive map in the reply 👇",
      "reply": "Live map: https://inthelooplive.com/?utm_source=x&utm_medium=social&utm_campaign=brief"
     }
    ]
   },
   {
-   "id": "2026-12-28-morning-3",
+   "id": "2026-12-29-morning-2",
    "run": "morning",
    "when": "Daily video · TikTok, Reels, Shorts",
-   "title": "Morning video: US strikes Cuba, doubts over the Beirut blasts, Houthi drones over Saudi Arabia",
-   "why": "Covers: The US military strikes Cuba, Trump announces. Lebanese doubt Hezbollah's claim that a chemical reaction caused the Beirut blasts. Sources disagree. Saudi Arabia intercepts Houthi drones after an attack on a Jeddah power station. Taiwan rejects Trump's claim that the island is part of China. A satellite image confirms a Ukrainian missile strike on a Russian plant. Two oil tankers explode near the Strait of Hormuz, Iran reports.",
-   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2026-12-28.mp4",
+   "title": "Morning video: Cuba cuts ties with the US, Finland after the Putin call, drone strike in Ukraine",
+   "why": "Covers: Cuba cuts diplomatic ties with the United States after US strikes. Finland weighs further steps after Putin admits a missile violated its airspace. A Russian drone hits outside a shelter in Ukraine, taking three lives. Hezbollah rebuilt its arsenal with weapons looted from Syria's old army, NYT reports. Slovakia's prime minister meets Putin and urges more ceasefires in Ukraine. Syria's foreign minister says it is far from joining the Abraham Accords.",
+   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2026-12-29.mp4",
    "platforms": [
     {
      "platform": "TikTok",
-     "text": "The US military strikes Cuba, Trump announces.\nLebanese doubt Hezbollah's claim that a chemical reaction caused the Beirut blasts. Sources disagree.\nSaudi Arabia intercepts Houthi drones after an attack on a Jeddah power station. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
+     "text": "Cuba cuts diplomatic ties with the United States after US strikes.\nFinland weighs further steps after Putin admits a missile violated its airspace.\nA Russian drone hits outside a shelter in Ukraine, taking three lives. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
     },
     {
      "platform": "Instagram",
-     "text": "The US military strikes Cuba, Trump announces.\nLebanese doubt Hezbollah's claim that a chemical reaction caused the Beirut blasts. Sources disagree.\nSaudi Arabia intercepts Houthi drones after an attack on a Jeddah power station. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
+     "text": "Cuba cuts diplomatic ties with the United States after US strikes.\nFinland weighs further steps after Putin admits a missile violated its airspace.\nA Russian drone hits outside a shelter in Ukraine, taking three lives. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
     },
     {
      "platform": "YouTube title",
-     "text": "The US military strikes Cuba, Trump announces, and 5 more stories"
+     "text": "Cuba cuts diplomatic ties with the US after strikes, and 5 more stories"
     },
     {
      "platform": "YouTube description",
-     "text": "The US military strikes Cuba, Trump announces.\nLebanese doubt Hezbollah's claim that a chemical reaction caused the Beirut blasts. Sources disagree.\nSaudi Arabia intercepts Houthi drones after an attack on a Jeddah power station.\nTaiwan rejects Trump's claim that the island is part of China.\nA satellite image confirms a Ukrainian missile strike on a Russian plant.\nTwo oil tankers explode near the Strait of Hormuz, Iran reports.\n\nLive map: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-28-cuba-1",
-   "run": "explainer",
-   "when": "One-off video · all channels",
-   "title": "Cuba explainer: how it got here and what we know",
-   "why": "The US strikes on Cuba explained from January to now, as of Dec 28, 2 PM ET.",
-   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-cuba-explainer-2026-12-28.mp4",
-   "platforms": [
-    {
-     "platform": "Bluesky",
-     "text": "The US struck Cuba on Monday. How it got here and what we know so far, in 70 seconds.\n\nThe US says it hit military drone sites. Cuba denies having offensive weapons and has cut diplomatic ties.\n\nFollow it live: https://inthelooplive.com/"
-    },
-    {
-     "platform": "Threads",
-     "text": "On Monday around 2 a.m., US F-35 jets hit the port of Havana. Here's how it got here, and what we know so far.\n\n• US officials say 32 guided bombs struck four military warehouses holding drones\n• Cuba says it has no offensive weapons, and that one person was injured\n• Trump offered no direct evidence, the New York Times reports\n• Cuba cut diplomatic ties and called for an emergency UN Security Council meeting\n\nAs of Dec 28, 2 PM ET. Follow it live: https://inthelooplive.com/"
-    },
-    {
-     "platform": "X",
-     "text": "The US struck Cuba on Monday. How it got here and what we know so far, in 70 seconds.\n\nThe US says it hit military drone sites. Cuba denies having offensive weapons and has cut diplomatic ties.\n\nLive map: https://inthelooplive.com/"
-    },
-    {
-     "platform": "Instagram",
-     "text": "On Monday around 2 a.m., US F-35 jets hit the port of Havana. Here's how it got here, and what we know so far.\n\n• US officials say 32 guided bombs struck four military warehouses holding drones\n• Cuba says it has no offensive weapons, and that one person was injured\n• Trump offered no direct evidence, the New York Times reports\n• Cuba cut diplomatic ties and called for an emergency UN Security Council meeting\n\nAs of Dec 28, 2 PM ET.\nLive map: link in bio\n\nSources: AP, Reuters, CBS News, NBC News, NPR, CNN, Axios, The New York Times, Washington Post, Financial Times, The Economist, ABC News, Yahoo News, Al Jazeera, Irish Times, El País, Anadolu.\n\n#Cuba #Havana #news #worldnews"
-    },
-    {
-     "platform": "TikTok",
-     "text": "On Monday around 2 a.m., US F-35 jets hit the port of Havana. Here's how it got here, and what we know so far.\n\n• US officials say 32 guided bombs struck four military warehouses holding drones\n• Cuba says it has no offensive weapons, and that one person was injured\n• Trump offered no direct evidence, the New York Times reports\n• Cuba cut diplomatic ties and called for an emergency UN Security Council meeting\n\nAs of Dec 28, 2 PM ET.\nLive map: link in bio\n\n#Cuba #Havana #news #worldnews"
-    },
-    {
-     "platform": "YouTube title",
-     "text": "US strikes Cuba: how it got here and what we know"
-    },
-    {
-     "platform": "YouTube description",
-     "text": "On Monday around 2 a.m., US F-35 jets hit the port of Havana. Here's how it got here, and what we know so far.\n\n• US officials say 32 guided bombs struck four military warehouses holding drones\n• Cuba says it has no offensive weapons, and that one person was injured\n• Trump offered no direct evidence, the New York Times reports\n• Cuba cut diplomatic ties and called for an emergency UN Security Council meeting\n\nAs of Dec 28, 2 PM ET.\nLive map: https://inthelooplive.com/\n\nSources: AP, Reuters, CBS News, NBC News, NPR, CNN, Axios, The New York Times, Washington Post, Financial Times, The Economist, ABC News, Yahoo News, Al Jazeera, Irish Times, El País, Anadolu."
+     "text": "Cuba cuts diplomatic ties with the United States after US strikes.\nFinland weighs further steps after Putin admits a missile violated its airspace.\nA Russian drone hits outside a shelter in Ukraine, taking three lives.\nHezbollah rebuilt its arsenal with weapons looted from Syria's old army, NYT reports.\nSlovakia's prime minister meets Putin and urges more ceasefires in Ukraine.\nSyria's foreign minister says it is far from joining the Abraham Accords.\n\nLive map: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"
     }
    ]
   }
