@@ -6,17 +6,17 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=259a695fb7';
-import { KEEP_PER_VOICE } from './snapshot.js?v=259a695fb7';
-import { rankPosts } from './rank.js?v=259a695fb7';
-import { sameHeadline } from './similar.js?v=259a695fb7';
-import { answersStrike, deniedBy } from './same-strike.js?v=259a695fb7';
-import { buildStorylines } from './storylines.js?v=259a695fb7';
-import { byDid, voicesFor } from './voices.js?v=259a695fb7';
-import { storyStart } from './reports.js?v=259a695fb7';
-import { servedSegment, viewOf, windowKey } from './views.js?v=259a695fb7';
-import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=259a695fb7';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=259a695fb7';
+import { buildBrief } from './brief.js?v=534c7b017b';
+import { KEEP_PER_VOICE } from './snapshot.js?v=534c7b017b';
+import { rankPosts } from './rank.js?v=534c7b017b';
+import { sameHeadline } from './similar.js?v=534c7b017b';
+import { answersStrike, deniedBy } from './same-strike.js?v=534c7b017b';
+import { buildStorylines } from './storylines.js?v=534c7b017b';
+import { byDid, voicesFor } from './voices.js?v=534c7b017b';
+import { storyStart } from './reports.js?v=534c7b017b';
+import { servedSegment, viewOf, windowKey } from './views.js?v=534c7b017b';
+import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=534c7b017b';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=534c7b017b';
 
 const HOUR = 3_600_000;
 
@@ -226,7 +226,7 @@ export function topicIn(s, scope) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=259a695fb7').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=534c7b017b').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -529,7 +529,7 @@ export function alertHeadline(s, { kind = 'breaking', now = new Date() } = {}) {
   return best ? best.h : cleanHeadline(storyHeadline(s), s.lead);
 }
 
-export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=259a695fb7';
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=534c7b017b';
 
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
@@ -724,6 +724,7 @@ const EVENT_RE = new RegExp(
     'passe[sd]', 'vetoe[sd]', 'signs?', 'signed', 'blocks?', 'blocked', 'struck down', 'ruled?', 'rules(?! committee)', 'verdict', 'convicted', 'sentenced',
     'forbids?', 'forbade', 'bars', 'barred', 'bans?', 'banned', 'halt(?:s|ed)', 'suspend(?:s|ed)', 'step(?:s|ped) down', 'quits?',
     'dismiss(?:es|ed)', 'approve[sd]?', 'reject(?:s|ed)', 'clears?', 'cleared', 'refers?', 'referred',
+    '(?:sever|break|suspend)(?:s|ed|ing)? (?:off )?(?:all )?(?:diplomatic )?(?:ties|relations)', 'broke off (?:diplomatic )?(?:ties|relations)', 'cuts? (?:off )?(?:all )?diplomatic (?:ties|relations)', 'severance of (?:diplomatic )?(?:ties|relations)', 'expel(?:s|led) (?:\\w+ ){0,3}(?:diplomats?|ambassador)',
     'indicted', 'impeach(?:ed)?', 'upholds?', 'upheld', 'overturn(?:s|ed)', 'strikes down', 'elected', 'wins', 'won', 'confirmed as', 'shutdown begins',
   ].join('|') + ')\\b',
   'i',
@@ -738,7 +739,7 @@ const MAYBE_RE = /\b(?:(?:set|expected|poised|ready|due|about|likely|seeks?|seek
 const REACTION_RE = /\b(?:calls?(?! (?:for|off|up|in)\b)|amid|preced(?:ed|es)|(?:deeply |gravely )?concern(?:ed|s)?|alarm(?:ed)? (?:at|by|over)|celebrat\w+|defends?|defended|justif(?:y|ies|ied)|demands?|demanding|hopes?|hoping|hopeful|condemns?|condemned|mourns?|mourning|criticizes|criticises|criticized|slams|denounces|welcomes?|welcomed|reacts?|reaction|protests?|protesting|outrage|accountability|investigat\w+|probe|pays? tribute|remembers?|vigil|funeral|aftermath|after|following)\b/i;
 // What an earlier event did to money or trade, whether it was lawful, or that nothing changed (28 Dec
 // 2026): "Tanker attacks cost Iraq $700 million", "Christmas ceasefire is holding".
-const EFFECT_RE = /\b(?:(?:violat\w+|breach\w*) (?:of )?international law|without (?:consulting|notifying|informing|(?:the )?approval)|(?:limited|little|no|minimal|economic) impact|(?:strikes?|attacks?|raids?|bombings?) (?:has |have )?costs?\b(?!.{0,20}\blives\b)|(?:shares|stocks|markets?|oil prices?|futures) (?:gain|rise|fall|drop|slip|jump|climb|rally|slide|surge|tumble|edge|dip)\w*|(?:ceasefire|truce)(?: is| appears to be| largely)* (?:holding|holds))\b/i;
+const EFFECT_RE = /\b(?:(?:violat\w+|breach\w*) (?:of )?international law|without (?:consulting|notifying|informing|(?:the )?approval)|(?:limited|little|no|minimal|economic) impact|(?:strikes?|attacks?|raids?|bombings?) (?:has |have )?costs?\b(?!.{0,20}\blives\b)|(?:shares|stocks|markets?|oil prices?|futures) (?:gain|rise|fall|drop|slip|jump|climb|rally|slide|surge|tumble|edge|dip)\w*|(?:shares|stocks|markets?|oil prices?|futures) (?:open|close|end|finish|trade|start)\w* (?:\w+ )?(?:higher|lower|flat|mixed|up|down)|(?:ceasefire|truce)(?: is| appears to be| largely)* (?:holding|holds))\b/i;
 // Follow-ups and explainers: not the first word on anything.
 const FOLLOWUP_RE = /\b(?:what (?:to|we) know|what we don't know|what (?:the|it) \w+ shows?|explained|explainer|analysis|opinion|live updates?|q&a|timeline|in pictures|in photos|how \w+ (?:happened|unfolded)|what happens next|why it matters)\b|^\s*(?:why|how|what|who)\b/i;
 /** An explainer, a round-up or a live page, not a report of something new. */
@@ -1187,9 +1188,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=259a695fb7').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=259a695fb7').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=259a695fb7').Voice[]} o.voices
+ * @param {import('./bsky.js?v=534c7b017b').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=534c7b017b').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=534c7b017b').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null, moreAlerts = [] }) {

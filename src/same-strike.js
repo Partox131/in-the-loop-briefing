@@ -27,8 +27,8 @@
 //
 // Rule-based, no AI. Browser-safe: no Node imports.
 
-import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=259a695fb7';
-import { wordsOf } from './similar.js?v=259a695fb7';
+import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=534c7b017b';
+import { wordsOf } from './similar.js?v=534c7b017b';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -41,7 +41,7 @@ const CITIES = {
   Haifa: [], 'Tel Aviv': [], Jerusalem: [], Eilat: [], Beersheba: ['beer sheva'],
   Rafah: [], 'Khan Younis': ['khan yunis'], Jabalia: [], 'Gaza City': [], Nablus: [], Jenin: [],
   Tehran: [], Isfahan: [], 'Bandar Abbas': [], Bushehr: [], 'Kharg Island': [], Abadan: [], Asaluyeh: [], Tabriz: [], Natanz: [],
-  Damascus: [], Aleppo: [], Baghdad: [], Erbil: ['irbil'], Sanaa: ["sana'a", 'sana’a'], Hodeidah: ['hudaydah', 'hodeida'], Taiz: [], Aden: [],
+  Damascus: [], Aleppo: [], Baghdad: [], Erbil: ['irbil'], Sanaa: ["sana'a", 'sana’a'], Hodeidah: ['hudaydah', 'hodeida'], Taiz: [], Aden: [], Mokha: ['mocha'],
   Riyadh: [], Jeddah: [], Dubai: [], 'Abu Dhabi': [], Doha: [], Manama: [], 'Kuwait City': [],
   Kyiv: ['kiev'], Kharkiv: [], Odesa: ['odessa'], Zaporizhzhia: [], Kherson: [], Mykolaiv: [], Poltava: [], Dnipro: [], Sumy: [], Lviv: [], 'Kryvyi Rih': [], Pokrovsk: [], Kramatorsk: [], Chernihiv: [], Ternopil: [],
   Moscow: [], Belgorod: [], Bryansk: [], Kursk: [], Rostov: [], Novorossiysk: [], Volgograd: [], Samara: [], Syzran: [], Kstovo: [], 'Ust-Luga': [], Primorsk: [], Engels: [], Krasnodar: [], Afipsky: [], Sevastopol: [], Taganrog: [], Votkinsk: [],
