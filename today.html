@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12142B" media="(prefers-color-scheme: dark)">
+<meta name="description" content="What is happening now in geopolitics, US politics and Canadian politics: the top story, what is confirmed and what changed since you last looked.">
+<!-- A preview (29 Dec 2026): the live map stays the home page until the switch. -->
+<meta name="robots" content="noindex">
+<title>Today · In the Loop</title>
+<script src="/alerts.js?v=ed76817087" defer></script>
+<script src="analytics.js?v=dd1dbf84eb"></script>
+<script src="signup.js?v=6d39c52842" defer></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #FFFFFF; --raise: #FFFFFF; --panel: #F6F7F9; --ink: #141729; --muted: #5F6476; --line: #EAECF1; --track: #E2E5EF;
+    --loop: #3047D6; --on-loop: #FFFFFF; --bars: #B9C1E6;
+    --reported: #8A5608; --reported-dot: #C27A10;
+    --confirmed: #0F6B5C; --disputed: #9B2C74; --new: #3047D6; --breaking: #C8102E; --hot: #C2410C;
+    --banner-bg: #FBEFD8;
+    --sea: #F1F3F7; --land: #FFFFFF; --border: #D4D8E3; --focus-land: #E1E6FC;
+    --wordmark: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+    --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12142B; --raise: #1B1E3B; --panel: #181A35; --ink: #E7E9F5; --muted: #A3A8C8; --line: #2A2D50; --track: #2A2E52;
+      --loop: #7C8FFF; --on-loop: #12142B; --bars: #4A5390;
+      --reported: #F0C27A; --reported-dot: #E0A040;
+      --confirmed: #7FD6C2; --disputed: #F0A8D6; --new: #9DB0FF; --breaking: #FF6B6B; --hot: #FFA05C;
+      --banner-bg: #3A2E14;
+      --sea: #161935; --land: #23274A; --border: #343A6A; --focus-land: #353E85;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--body); font-variant-numeric: tabular-nums; }
+  a { color: var(--loop); }
+  a, button, select { touch-action: manipulation; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 12px; z-index: 5; padding: 8px 12px; border-radius: 10px; background: var(--raise); }
+  #also { scroll-margin-top: 16px; }
+  :focus-visible { outline: 3px solid var(--loop); outline-offset: 2px; border-radius: 4px; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { text-wrap: balance; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 40px 56px; }
+  .banner { background: var(--banner-bg); color: var(--ink); padding: 8px 12px; border-radius: 10px; font-size: 14px; margin-top: 12px; }
+
+  /* Header: logo, the three sections, when it was updated, alerts */
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 20px 0 12px; }
+  .brand { display: flex; align-items: center; gap: 9px; font: 800 22px/1 var(--wordmark); letter-spacing: -0.01em; color: inherit; text-decoration: none; border-radius: 6px; }
+  .brand:hover { color: var(--loop); }
+  .brand .dial { flex: none; }
+  .seg { display: flex; gap: 2px; background: var(--panel); border-radius: 999px; padding: 3px; }
+  .seg a { display: flex; align-items: center; min-height: 40px; padding: 8px 16px; border-radius: 999px; color: var(--muted); font-size: 14px; text-decoration: none; white-space: nowrap; }
+  .seg a[aria-current="page"] { background: var(--ink); color: var(--bg); font-weight: 600; }
+  .top .when { margin-left: auto; font-size: 13px; color: var(--muted); }
+  .top .about { font-size: 14px; color: var(--muted); text-decoration: none; }
+
+  /* Filter: everything, or one region or segment */
+  .show { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 20px; }
+  .show a { display: flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 999px; background: var(--panel); color: var(--muted); font-size: 14px; text-decoration: none; }
+  .show a[aria-current="true"] { background: var(--ink); color: var(--bg); font-weight: 600; }
+  .pick { display: none; align-items: center; gap: 8px; padding: 4px 0 16px; font-size: 14px; color: var(--muted); }
+  .pick select { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); font: 600 15px var(--body); }
+
+  .since { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 12px 16px; border-radius: 10px; background: var(--focus-land); color: var(--ink); font-size: 15px; text-decoration: none; }
+  .since b { font-weight: 650; }
+  .since .go { margin-left: auto; color: var(--loop); font-weight: 600; }
+
+  /* Lead story */
+  .lead { display: flex; flex-wrap: wrap; gap: 28px 40px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .lead > div { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .meta { font-size: 14px; color: var(--muted); }
+  .lead h1 { font-size: 46px; font-weight: 650; line-height: 1.05; letter-spacing: -0.02em; margin-top: 8px; }
+  .lead h1.long { font-size: 26px; line-height: 1.15; letter-spacing: 0; }
+  .lead h2, .side h2.small { font-size: 15px; font-weight: 650; }
+  .first p { font-size: 18px; line-height: 1.45; }
+  .first .by { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .evidence { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; }
+  .tally { display: flex; flex-wrap: wrap; gap: 3px; }
+  .tally i { width: 11px; height: 11px; border-radius: 3px; background: var(--confirmed); }
+  .tally.reported i { background: var(--reported-dot); }
+  .tally.disputed i { background: var(--disputed); }
+  .tally i.claim { background: none; border: 1.5px dashed var(--reported); }
+  .tally i.other { background: none; border: 1.5px solid var(--muted); }
+  .st-corroborated, .st-official { color: var(--confirmed); font-weight: 700; }
+  .st-reported, .st-claimed { color: var(--reported); font-weight: 700; }
+  .st-disputed { color: var(--disputed); font-weight: 700; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--loop); color: var(--on-loop); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .note { font-size: 13px; color: var(--muted); line-height: 1.4; max-width: 60ch; }
+
+  .locator { position: relative; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--sea); aspect-ratio: 3 / 2; }
+  .locator svg { display: block; width: 100%; height: 100%; }
+  .locator .land { fill: var(--land); stroke: var(--border); }
+  .locator .land.focus { fill: var(--focus-land); }
+  .locator .ring { fill: color-mix(in srgb, var(--loop) 14%, transparent); stroke: var(--loop); }
+  .locator .dot { fill: var(--loop); }
+  .locator .name { position: absolute; left: 14px; bottom: 14px; padding: 8px 12px; border-radius: 10px; background: var(--raise); box-shadow: 0 2px 12px rgba(12, 14, 36, .16); font-size: 14px; font-weight: 700; }
+
+  .steps { list-style: none; margin: 0; padding: 0; position: relative; }
+  .steps::before { content: ''; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: var(--bars); }
+  .steps li { position: relative; padding: 0 0 16px 28px; }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::before { content: ''; position: absolute; left: 0; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--loop); }
+  .steps li.new::before { background: var(--bg); border: 3px solid var(--loop); }
+  .steps .at { font-size: 13px; color: var(--muted); }
+  .steps .new .at { color: var(--new); font-weight: 600; }
+  .steps a { display: block; color: inherit; text-decoration: none; font-size: 15px; font-weight: 600; line-height: 1.35; }
+  .steps a:hover, .row:hover .head, .else a:hover { text-decoration: underline; }
+
+  .else { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; }
+  .else a { display: flex; flex-wrap: wrap; gap: 4px 12px; color: inherit; text-decoration: none; font-size: 14px; line-height: 1.4; }
+  .else .who { flex: 0 0 96px; color: var(--muted); }
+  .else .what { flex: 1 1 240px; }
+
+  /* The rest of the news, and the way in to the map */
+  .rest { display: flex; flex-wrap: wrap; gap: 28px 40px; padding-top: 28px; }
+  .list { flex: 999 1 560px; min-width: 0; }
+  .side { flex: 1 1 340px; min-width: 0; }
+  .rest h2 { font-size: 22px; font-weight: 600; line-height: 1.2; margin-bottom: 8px; }
+  .row { display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .row .where { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+  .row .head { font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .row .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+  .chip { padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 700; color: var(--on-loop); }
+  .chip.hot { background: var(--hot); }
+  .chip.breaking { background: var(--breaking); }
+  .newtag { color: var(--new); font-weight: 600; }
+  .more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--loop); font: 600 14px var(--body); cursor: pointer; }
+  .card { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 16px; background: var(--panel); }
+  .card h2 { font-size: 18px; margin: 0; }
+  .card .sub { font-size: 13px; color: var(--muted); }
+  .bar { display: grid; grid-template-columns: 130px minmax(0, 1fr) 40px; align-items: center; gap: 12px; color: inherit; text-decoration: none; font-size: 14px; min-height: 28px; }
+  .bar .track { height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
+  .bar .fill { display: block; height: 8px; border-radius: 999px; background: var(--loop); }
+  .bar .n { text-align: right; }
+  .card .open { font-size: 14px; font-weight: 600; text-decoration: none; }
+  .empty { padding: 28px 0; }
+  .foot { display: flex; gap: 20px; padding-top: 28px; font-size: 14px; }
+  .foot a { color: var(--muted); }
+
+  /* Loading: the final layout in grey, so nothing jumps */
+  .sk { background: var(--panel); border-radius: 10px; }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px 40px; }
+    .top { padding-top: 12px; gap: 8px 12px; }
+    .brand { font-size: 18px; }
+    .top itl-alerts { margin-left: auto; order: 2; }
+    .top .seg { order: 3; flex-basis: 100%; }
+    .top .seg a { flex: 1; justify-content: center; min-height: 44px; }
+    .top .when { order: 4; margin-left: 0; flex-basis: 100%; }
+    .top .about { display: none; }
+    .show { display: none; }
+    .pick { display: flex; }
+    .lead h1 { font-size: 28px; line-height: 1.1; }
+    .lead h1.long { font-size: 22px; line-height: 1.2; }
+    .first p { font-size: 16px; }
+    .btn { width: 100%; justify-content: center; min-height: 48px; }
+    .bar { min-height: 44px; }
+    .brand, .card .open, .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+    .top itl-alerts .itl-bell { min-height: 44px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sk { animation: sk 1.2s ease-in-out infinite alternate; }
+    @keyframes sk { to { opacity: .55; } }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#today">Skip to the news</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="today.html" title="Go to the home page" translate="no"><svg class="dial" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width="9"/><path d="M32 12A20 20 0 1 1 12 32" fill="none" stroke="var(--loop)" stroke-width="9" stroke-linecap="round"/><circle cx="32" cy="32" r="7" fill="currentColor"/></svg>in the loop</a>
+    <nav class="seg" aria-label="Sections">
+      <a href="today.html" aria-current="page" data-keep>Today</a>
+      <a href="index.html" data-keep>Map</a>
+      <a href="/timelines/">Timelines</a>
+    </nav>
+    <span class="when" id="when" role="status"></span>
+    <a class="about" href="/about/">About</a>
+    <itl-alerts></itl-alerts>
+  </header>
+  <main id="today" aria-live="polite" aria-busy="true">
+    <div class="sk" style="height: 40px; max-width: 520px; margin: 4px 0 20px"></div>
+    <div class="lead">
+      <div><div class="sk" style="height: 20px; max-width: 320px"></div><div class="sk" style="height: 56px; max-width: 460px"></div><div class="sk" style="height: 120px"></div></div>
+      <div><div class="sk" style="aspect-ratio: 3 / 2"></div></div>
+    </div>
+    <div class="rest"><div class="list"><div class="sk" style="height: 320px"></div></div><div class="side"><div class="sk" style="height: 320px"></div></div></div>
+  </main>
+  <footer class="foot"><a href="/about/">About and how it works</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script>window.itlSearch = location.search; window.itlToday = Promise.all([import('./src/today.js?v=259a695fb7'), import('./src/static.js?v=259a695fb7'), import('./src/views.js?v=259a695fb7'), import('./src/geo.js?v=259a695fb7')]);</script>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const demo = params.has('demo');
+  const root = document.getElementById('today');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const STATUS = { corroborated: 'Confirmed', official: 'Official', reported: 'Reported once', claimed: 'Claimed by one side', disputed: 'Sources disagree' };
+  const ago = (iso) => {
+    const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return `${m} min ago`;
+    if (m < 1440) return `${Math.round(m / 60)}h ago`;
+    return `${Math.round(m / 1440)}d ago`;
+  };
+  // "Mon 2:08 AM" in the reader's own time; today's times drop the day.
+  const clock = (iso) => {
+    const d = new Date(iso);
+    const time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    return d.toDateString() === new Date().toDateString() ? time : `${d.toLocaleDateString([], { weekday: 'short' })} ${time}`;
+  };
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem('itl:today')); } catch { return null; } },
+    set(v) { try { localStorage.setItem('itl:today', JSON.stringify(v)); } catch {} },
+  };
+  // Links between Today and the map keep demo mode.
+  if (demo) for (const a of document.querySelectorAll('a[data-keep]')) a.href += '?demo=1';
+  const showHref = (show) => `today.html${[show && `show=${encodeURIComponent(show)}`, demo && 'demo=1'].filter(Boolean).map((p, i) => (i ? '&' : '?') + p).join('')}`;
+
+  // The line under a headline: the same words as the map ("Confirmed by 12 independent sources").
+  const factsHtml = (x) => {
+    const word = STATUS[x.status];
+    const line = x.line || word || '';
+    if (word && line.startsWith(word)) return `<span><span class="st-${esc(x.status)}">${esc(word)}</span>${esc(line.slice(word.length))}</span>`;
+    return `<span>${word ? `<span class="st-${esc(x.status)}">${esc(word)}</span>, ` : ''}${esc(line)}</span>`;
+  };
+  const tallyHtml = (x) => {
+    const t = (x.tally || []).slice(0, 12);
+    if (!t.length) return '';
+    const tone = x.status === 'disputed' ? 'disputed' : x.status === 'reported' || x.status === 'claimed' ? 'reported' : '';
+    return `<span class="tally ${tone}" aria-hidden="true">${t.map((k) => `<i class="${k.kind === 'source' ? '' : esc(k.kind)}"></i>`).join('')}</span>`;
+  };
+  const where = (x) => [x.place, x.region && x.region !== x.place ? x.region : null].filter(Boolean).join(', ');
+
+  function leadHtml(lead) {
+    const ev = lead.kind === 'event';
+    const steps = lead.steps.length > 1 ? `<div><h2>The day so far</h2><ol class="steps" style="margin-top: 12px">${lead.steps.map((s) => `<li class="${s.isNew ? 'new' : ''}"><span class="at">${esc(clock(s.at))}${s.isNew ? ', new' : ''}</span><a href="${esc(s.url || lead.href)}"${s.url ? ' target="_blank" rel="noopener"' : ''} data-track="today_step">${esc(s.headline)}</a></li>`).join('')}</ol></div>` : '';
+    const elsewhere = lead.elsewhere.length ? `<div class="else"><h2>The same story elsewhere</h2>${lead.elsewhere.map((e) => `<a href="${esc(e.url || lead.href)}"${e.url ? ' target="_blank" rel="noopener"' : ''} data-track="today_elsewhere"><span class="who">${esc(e.label)}</span><span class="what">${esc(e.headline)}</span></a>`).join('')}</div>` : '';
+    const first = ev ? `<div class="first"><h2>How it began</h2><p style="margin-top: 8px">${esc(lead.first.headline)}</p>${lead.first.names.length ? `<p class="by">${esc(lead.first.names.join(', '))}</p>` : ''}</div>` : '';
+    const meta = [ev ? 'Top story' : null, where(lead), lead.since ? `${ev ? 'Developing since' : 'First reported'} ${clock(lead.since)}` : null].filter(Boolean).join('. ');
+    const count = ev && lead.posts ? `<p class="note">${lead.posts.toLocaleString()} reports from ${lead.sources.toLocaleString()} sources in the last day.</p>` : '';
+    return `<section class="lead" aria-label="Top story">
+      <div>
+        <div><p class="meta">${esc(meta)}.</p><h1 class="${lead.title.length > 60 ? 'long' : ''}">${esc(lead.title)}</h1></div>
+        ${first}
+        <div class="evidence">${tallyHtml(lead)}${factsHtml(lead)}</div>
+        <div><a class="btn" href="${esc(lead.href)}" data-track="today_lead">Read the full story</a></div>
+        ${count}
+        ${elsewhere}
+      </div>
+      <div><div class="locator" id="locator" hidden></div>${steps}</div>
+    </section>`;
+  }
+
+  const rowHtml = (s) => `<a class="row" href="${esc(s.href)}" data-track="today_story">
+    <span class="where"><span>${esc(where(s))}</span><span>${s.lastSeen ? esc(ago(s.lastSeen)) : ''}</span></span>
+    <span class="head">${esc(s.headline)}</span>
+    <span class="facts">${s.alert ? `<span class="chip ${esc(s.alert)}">${s.alert === 'hot' ? 'Hot' : 'Breaking'}</span>` : ''}${factsHtml(s)}${s.isNew ? '<span class="newtag">New since you last looked</span>' : ''}</span>
+  </a>`;
+
+  function sinceHtml(m, since) {
+    if (!since || !m.lead) return '';
+    const fresh = [...m.stories, ...m.more].filter((s) => s.isNew).length;
+    const n = m.lead.newCount;
+    if (!n && !fresh) return '';
+    const what = n ? `${n} new development${n === 1 ? '' : 's'} on ${m.lead.place || m.lead.title}` : `${fresh} new ${fresh === 1 ? 'story' : 'stories'}`;
+    return `<a class="since" href="${esc(n ? m.lead.href : '#also')}" data-track="today_since"><b>${esc(what)}</b><span>since you last looked, ${esc(clock(since))}</span>${n ? '<span class="go">See what is new</span>' : ''}</a>`;
+  }
+
+  function render(m, since) {
+    const choices = [{ show: '', label: 'Everything' }, ...m.filters];
+    // Chips on desktop; on phones one menu, so the news starts on the first screen.
+    const filters = `<nav class="show" aria-label="Show">${choices.map((f) => `<a href="${esc(showHref(f.show))}"${f.show === m.show ? ' aria-current="true"' : ''}>${esc(f.label)}</a>`).join('')}</nav>
+      <label class="pick">Show <select id="pick">${choices.map((f) => `<option value="${esc(f.show)}"${f.show === m.show ? ' selected' : ''}>${esc(f.label)}</option>`).join('')}</select></label>`;
+    const max = Math.max(1, ...m.regions.map((r) => r.count));
+    const regions = `<div class="card"><h2>Where the reports are coming from</h2><p class="sub">Reports in the last 6 hours</p>${m.regions.map((r) => `<a class="bar" href="${esc(r.href)}" data-track="today_region"><span>${esc(r.label)}</span><span class="track"><span class="fill" style="width: ${Math.round((r.count / max) * 100)}%"></span></span><span class="n">${r.count.toLocaleString()}</span></a>`).join('')}<a class="open" href="index.html${demo ? '?demo=1' : ''}" data-track="today_map">Open the map</a></div>`;
+    if (!m.lead) {
+      const label = m.filters.find((f) => f.show === m.show)?.label || 'here';
+      root.innerHTML = `${filters}<div class="rest"><div class="list"><p class="empty">Nothing big in ${esc(label)} in the last day. <a href="${esc(showHref(''))}">Show everything</a></p></div><aside class="side">${regions}</aside></div>`;
+      document.getElementById('pick')?.addEventListener('change', (e) => { location.href = showHref(e.target.value); });
+      return;
+    }
+    const more = m.more.length ? `<div id="more" hidden>${m.more.map(rowHtml).join('')}</div><button class="more" type="button" id="showmore" aria-expanded="false" aria-controls="more">Show ${m.more.length} more ${m.more.length === 1 ? 'story' : 'stories'}</button>` : '';
+    const list = m.stories.length ? `<h2 id="also">Also happening</h2>${m.stories.map(rowHtml).join('')}${more}` : '<p class="empty">Nothing else big in the last day.</p>';
+    root.innerHTML = `${filters}${sinceHtml(m, since)}${leadHtml(m.lead)}<div class="rest"><div class="list">${list}</div><aside class="side">${regions}</aside></div>`;
+    document.getElementById('pick')?.addEventListener('change', (e) => { location.href = showHref(e.target.value); });
+    document.getElementById('showmore')?.addEventListener('click', (e) => {
+      document.getElementById('more').hidden = false;
+      e.currentTarget.remove();
+      window.itlTrack?.('today_more');
+    });
+  }
+
+  // A small map of the lead's region, cut around the place (Geopolitics regions only: they share the map's outlines).
+  async function locate(lead, geo) {
+    const box = document.getElementById('locator');
+    if (!box || lead.segment || lead.lon == null || !lead.regionId) return;
+    try {
+      const maps = await (await fetch('maps.json')).json();
+      const v = maps.views?.[lead.regionId];
+      if (!v) return;
+      const countries = v.countries || (v.lazy ? (await (await fetch(v.lazy)).json()).countries : null);
+      if (!countries?.length) return;
+      const { width, height } = geo.viewSize(v);
+      const [x, y] = geo.project(v, lead.lon, lead.lat);
+      // A third of the region wide, 3:2, kept inside the region's map.
+      const w = Math.min(width, Math.max(240, width * 0.36)), h = Math.min(height, w / 1.5);
+      const x0 = Math.min(Math.max(0, x - w / 2), width - w), y0 = Math.min(Math.max(0, y - h / 2), height - h);
+      const r = w / 26;
+      box.innerHTML = `<svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Map: ${esc(lead.place)}${lead.region ? `, ${esc(lead.region)}` : ''}">${countries.map((c) => `<path class="land${c.name === lead.place ? ' focus' : ''}" d="${c.d}" stroke-width="${(w / 800).toFixed(2)}"/>`).join('')}<circle class="ring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" stroke-width="${(w / 400).toFixed(2)}"/><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r / 4).toFixed(1)}"/></svg><span class="name">${esc(lead.place)}</span>`;
+      box.hidden = false;
+    } catch { /* the page reads fine without the map */ }
+  }
+
+  function fail() {
+    root.setAttribute('aria-busy', 'false');
+    root.innerHTML = `<p class="empty">The latest news isn't loading right now. <a href="today.html${demo ? '?demo=1' : ''}">Try again</a>, or <a href="index.html${demo ? '?demo=1' : ''}">open the map</a>.</p>`;
+  }
+
+  async function viewsDoc({ st, views }) {
+    if (!demo) return st.loadViews({ search: location.search });
+    // Demo mode has no server: the page groups the sample posts itself, as the map does.
+    const now = new Date();
+    const doc = { version: views.VIEWS_VERSION, generatedAt: now.toISOString(), segments: {} };
+    for (const node of views.SEGMENT_NODES) {
+      const api = await st.initLive({ demo: true, node, search: location.search });
+      await api.live.load(now);
+      doc.segments[node] = views.segmentViews(api.live, now);
+    }
+    return doc;
+  }
+
+  async function start() {
+    if (!window.itlToday) return fail();
+    const [today, st, views, geo] = await window.itlToday;
+    const doc = await viewsDoc({ st, views });
+    const base = today.baselineOf(store.get(), new Date());
+    const m = today.todayModel(doc, { now: new Date(), since: base.since, demo, show: params.get('show') || '' });
+    if (!m) return fail();
+    store.set(base.store);
+    render(m, base.since);
+    root.setAttribute('aria-busy', 'false');
+    const age = Date.now() - Date.parse(m.generatedAt);
+    document.getElementById('when').textContent = demo ? 'Demo: made-up sample posts' : `Updated ${age > 20 * 60000 ? ago(m.generatedAt) : clock(m.generatedAt)}`;
+    if (m.lead) locate(m.lead, geo);
+    window.itlTrack?.('today_open', { show: m.show || 'everything', lead: m.lead?.kind || 'none', is_new: m.lead?.newCount || 0 });
+  }
+
+  // One listener for every tracked link: which part of the page people use.
+  root.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-track]');
+    if (a) window.itlTrack?.(a.dataset.track, { to: a.getAttribute('href').slice(0, 100) });
+  });
+  start().catch(fail);
+})();
+</script>
+</body>
+</html>
