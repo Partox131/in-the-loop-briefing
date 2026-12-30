@@ -5,7 +5,7 @@
 // The data goes through the real pipeline (classify, rank, storylines), so
 // the demo also shows what the code does with it.
 
-import { makeVoice } from './voices.js?v=34a7495210';
+import { makeVoice } from './voices.js?v=f0a3229379';
 
 const MIN = 60_000;
 

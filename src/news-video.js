@@ -15,10 +15,10 @@
 // task's plain-words rewrite of a non-Telegram headline); a story whose headline
 // comes from Telegram is left out; a story that isn't confirmed says so.
 
-import { sayable, plainHead, clock } from './story-video.js?v=34a7495210';
-import { independenceOf } from './credibility.js?v=34a7495210';
-import { personOf } from './video-photos.js?v=34a7495210';
-import { adviceFor } from './travel-advice.js?v=34a7495210';
+import { sayable, plainHead, clock } from './story-video.js?v=f0a3229379';
+import { independenceOf } from './credibility.js?v=f0a3229379';
+import { personOf } from './video-photos.js?v=f0a3229379';
+import { adviceFor } from './travel-advice.js?v=f0a3229379';
 
 /** Map country names (public/maps.json, Natural Earth) -> flag file (public/flags/<code>.svg). */
 export const MAP_FLAG = {
@@ -262,18 +262,25 @@ export function evidenceOf(s) {
 
 const PERSONS = 'people|civilians|children|soldiers|troops|workers|journalists|migrants|police(?:men)?|officers|guards|fighters|militants|members|others|Palestinians|Israelis|Ukrainians|Russians|Iranians|Lebanese|Syrians';
 const COUNT = `\\*?(?:at least |about |nearly |more than |over |up to )?(?:\\d[\\d,]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozens|scores|hundreds|thousands)`;
+const SOFT_VERB = { kills: 'takes', killing: 'taking', killed: 'took' };
+const isOne = (n) => /(?:^|[\s*])(?:1|one)$/i.test(n);
+// one death: "one", or "one person / soldier / Palestinian child", then the end, punctuation or a joining word
+// ("kills one commander" and "kills one of its pilots" stay as written: "takes one life commander" would be nonsense)
+const PERSON = 'person|civilian|child|man|woman|boy|girl|teenager|soldier|troop|worker|journalist|migrant|policeman|police officer|officer|guard|fighter|militant|member|other|Palestinian|Israeli|Ukrainian|Russian|Iranian|Lebanese|Syrian';
+const AFTER_ONE = '(?=\\*?(?:$|[.,;:!?)]|\\s+(?:in|and|as|at|on|near|after|before|during|inside|outside|across|by|while|with|when|hours|days|overnight|amid|from|but|[-\u2013\u2014])(?:\\s|$)))';
 /**
  * TikTok-safe words for deaths (19 Dec 2026, after the Fort Emergency videos: "lost their
  * lives", never "killed" or "dead", so videos about violence aren't held back): "4 people
  * killed" -> "4 people lost their lives", "kills 4" -> "takes 4 lives", "6 dead" -> "6 lives
- * lost", "death toll" -> "toll". For the voice and the captions; the outlet's headline on
+ * lost", "death toll" -> "toll"; one death is "takes one life", "1 life lost". For the voice and the captions; the outlet's headline on
  * its card stays as written.
  */
 export function softWords(text) {
   return String(text || '')
     .replace(new RegExp(`\\b(${COUNT})(?: of)? (${PERSONS})(?: (?:were|are|have been|had been))? (?:killed|dead|die|died)\\b`, 'gi'), '$1 $2 lost their lives')
-    .replace(new RegExp(`\\b(kills|killing|killed) (${COUNT})(?: (?:${PERSONS}))?\\b`, 'gi'), (_, v, n) => `${{ kills: 'takes', killing: 'taking', killed: 'took' }[v.toLowerCase()]} ${n} lives`)
-    .replace(new RegExp(`\\b(${COUNT}) dead\\b`, 'gi'), '$1 lives lost')
+    .replace(new RegExp(`\\b(kills|killing|killed) (${COUNT})(?: (?:${PERSON})){0,2}${AFTER_ONE}`, 'gi'), (all, v, n) => (isOne(n) ? `${SOFT_VERB[v.toLowerCase()]} ${n} life` : all))
+    .replace(new RegExp(`\\b(kills|killing|killed) (${COUNT})(?: (?:${PERSONS}))?\\b`, 'gi'), (all, v, n) => (isOne(n) ? all : `${SOFT_VERB[v.toLowerCase()]} ${n} lives`))
+    .replace(new RegExp(`\\b(${COUNT}) dead\\b`, 'gi'), (_, n) => `${n} ${isOne(n) ? 'life' : 'lives'} lost`)
     .replace(/\b(d)eath toll\b/gi, (_, d) => (d === 'D' ? 'Toll' : 'toll'));
 }
 
