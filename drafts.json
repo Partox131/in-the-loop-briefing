@@ -1,62 +1,84 @@
 {
- "date": "2026-12-29",
- "generatedAt": "2026-12-29T11:53:23.000Z",
- "sourceGeneratedAt": "2026-12-29T11:35:35.197Z",
+ "date": "2026-12-30",
+ "generatedAt": "2026-12-30T12:11:21.000Z",
+ "sourceGeneratedAt": "2026-12-30T11:38:58.668Z",
  "notes": [
-  "No area had a breaking story this morning, so there is no 'post now' item.",
-  "Brief picks: Latin America (Cuba), Middle East (Hormuz), Eastern Europe (Finland). Left out: US politics (no story had more than 4 outlets) and Canada (none had more than 2).",
-  "The Hormuz mine-laying vessel story is in the brief but not in the video: it was not on the video's story list when the video was made.",
-  "Skipped on purpose: Kyiv's warning of a massive Russian strike within 48 hours (one side's claim), and stories yesterday's videos already told (the Gaza death toll of 75,000, the tankers hit near Hormuz, the West Bank settler attacks, Trump's Taiwan remarks).",
-  "Finland and Cuba continue stories told yesterday, but both have a new development.",
-  "Video: made once more with plain headlines. All 6 stories kept them, and the automatic check found no errors or warnings."
+  "Kursk is a 'post now' item for you to approve. It has only 2 outlets, and Studio may already have posted it as a Breaking alert, so check the channels first to avoid a repeat.",
+  "Brief picks: Latin America (Cuba), Middle East (Hormuz), Eastern Europe (prisoner exchange). Left out: US politics (the two fighter jets that collided in Tucson, 6 outlets, was close) and Canada (no story had more than 3 outlets).",
+  "The Houthi attack story (16 outlets) and Iran's seven conditions for US talks (15) are not in the brief because they were first seen about 24 hours before it posts.",
+  "The 223 miners trapped underground in Kryvyi Rih (5 outlets), Kursk, the Starlink warning and Netanyahu refusing to leave the residence are not in the video: they dropped off its story list or did not match when it was made.",
+  "Video: made three more times. The second version said 'taking one lives' in its first line, so it was replaced. The TikTok-safe wording turns 'killing one' into 'taking one lives'; that still needs a small code fix.",
+  "The final video has no errors in the automatic check, and 2 small layout warnings: the Yemen travel advice shows a touch too briefly, and the prisoner count label sits under the apps' buttons."
  ],
  "posts": [
   {
-   "id": "2026-12-29-morning-1",
+   "id": "2026-12-30-morning-1",
+   "run": "morning",
+   "when": "Breaking · post now",
+   "title": "Ukrainian strike on Russia's Kursk region",
+   "why": "New this morning (first seen 5:45 AM) and marked breaking, from 2 outlets: Meduza and The Moscow Times.",
+   "platforms": [
+    {
+     "platform": "Bluesky",
+     "text": "Breaking: A Ukrainian strike on Russia's Kursk region killed at least 10 people, Meduza and The Moscow Times report.\nhttps://inthelooplive.com/?view=eastern-europe&utm_source=bluesky&utm_medium=social&utm_campaign=breaking"
+    },
+    {
+     "platform": "Threads",
+     "text": "Breaking: A Ukrainian strike on Russia's Kursk region killed at least 10 people, Meduza and The Moscow Times report.\n\nLive map: https://inthelooplive.com/?view=eastern-europe&utm_source=threads&utm_medium=social&utm_campaign=breaking"
+    },
+    {
+     "platform": "X",
+     "text": "Breaking: A Ukrainian strike on Russia's Kursk region killed at least 10 people, Meduza and The Moscow Times report.\nLive map in the reply 👇",
+     "reply": "Live map: https://inthelooplive.com/?view=eastern-europe&utm_source=x&utm_medium=social&utm_campaign=breaking"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-morning-2",
    "run": "morning",
    "kind": "brief",
    "when": "Morning brief · posts on its own at 8 AM",
    "title": "Last 24 hours",
-   "why": "One confirmed story from each of three areas: Cuba breaking off relations with the US (31 outlets incl. CNN, Al Jazeera, El País), the US destroying a suspected Iranian mine-laying vessel (13 incl. The Hill, Times of Israel, Khaleej Times), Finland's response after the Putin call (39 incl. Euronews, France 24, NPR).",
+   "why": "One confirmed story from each of three areas: North Korea's Kim on the US strike on Cuba (19 outlets incl. Bloomberg, Arab News, The Korea Herald), Iran's warning to South Korea (11 incl. Al Jazeera, Japan Times, CNA), the Russia-Ukraine prisoner exchange (8 incl. CNA, Kyiv Post, The National).",
    "platforms": [
     {
      "platform": "Bluesky",
-     "text": "Last 24 hours:\n- Cuba says it is breaking off diplomatic relations with the US after strikes\n- US destroys suspected Iranian mine-laying vessel in Hormuz\n- Finland weighs next steps after Putin admits missile breach\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"
+     "text": "Last 24 hours:\n- North Korea's Kim criticizes US strike on Cuba\n- Iran warns South Korea over naval operations near Hormuz\n- Russia and Ukraine to exchange 1,400 prisoners of war\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"
     },
     {
      "platform": "Threads",
-     "text": "Last 24 hours:\n- Cuba says it is breaking off diplomatic relations with the US after strikes\n- US destroys suspected Iranian mine-laying vessel in Hormuz\n- Finland weighs next steps after Putin admits missile breach\n\nFollow the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"
+     "text": "Last 24 hours:\n- North Korea's Kim criticizes US strike on Cuba\n- Iran warns South Korea over naval operations near Hormuz\n- Russia and Ukraine to exchange 1,400 prisoners of war\n\nFollow the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"
     },
     {
      "platform": "X",
-     "text": "Last 24 hours:\n- Cuba says it is breaking off diplomatic relations with the US after strikes\n- US destroys suspected Iranian mine-laying vessel in Hormuz\n- Finland weighs next steps after Putin admits missile breach\nLive map in the reply 👇",
+     "text": "Last 24 hours:\n- North Korea's Kim criticizes US strike on Cuba\n- Iran warns South Korea over naval operations near Hormuz\n- Russia and Ukraine to exchange 1,400 prisoners of war\nLive map in the reply 👇",
      "reply": "Live map: https://inthelooplive.com/?utm_source=x&utm_medium=social&utm_campaign=brief"
     }
    ]
   },
   {
-   "id": "2026-12-29-morning-2",
+   "id": "2026-12-30-morning-3",
    "run": "morning",
    "when": "Daily video · TikTok, Reels, Shorts",
-   "title": "Morning video: Cuba cuts ties with the US, Finland after the Putin call, drone strike in Ukraine",
-   "why": "Covers: Cuba cuts diplomatic ties with the United States after US strikes. Finland weighs further steps after Putin admits a missile violated its airspace. A Russian drone hits outside a shelter in Ukraine, taking three lives. Hezbollah rebuilt its arsenal with weapons looted from Syria's old army, NYT reports. Slovakia's prime minister meets Putin and urges more ceasefires in Ukraine. Syria's foreign minister says it is far from joining the Abraham Accords.",
-   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2026-12-29.mp4",
+   "title": "Morning video: Russia hits Kyiv, North Korea on the Cuba strike, Houthi claims on Saudi energy sites",
+   "why": "Covers: Russia hits Kyiv with missiles and drones hours before a New Year ceasefire. North Korea's Kim condemns the Cuba strike but cites 'good' feelings with Trump. Yemen's Houthis say they attacked Saudi energy sites and warn Red Sea ports. Russia and Ukraine are set to swap 1,400 prisoners of war. Poland's prime minister warns Russia is trying to divide NATO with airspace violations. A projectile explodes near a tanker off Iraq, a UK maritime center reports.",
+   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2026-12-30.mp4",
    "platforms": [
     {
      "platform": "TikTok",
-     "text": "Cuba cuts diplomatic ties with the United States after US strikes.\nFinland weighs further steps after Putin admits a missile violated its airspace.\nA Russian drone hits outside a shelter in Ukraine, taking three lives. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
+     "text": "Russia hits Kyiv with missiles and drones hours before a New Year ceasefire.\nNorth Korea's Kim condemns the Cuba strike but cites 'good' feelings with Trump.\nYemen's Houthis say they attacked Saudi energy sites and warn Red Sea ports. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
     },
     {
      "platform": "Instagram",
-     "text": "Cuba cuts diplomatic ties with the United States after US strikes.\nFinland weighs further steps after Putin admits a missile violated its airspace.\nA Russian drone hits outside a shelter in Ukraine, taking three lives. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
+     "text": "Russia hits Kyiv with missiles and drones hours before a New Year ceasefire.\nNorth Korea's Kim condemns the Cuba strike but cites 'good' feelings with Trump.\nYemen's Houthis say they attacked Saudi energy sites and warn Red Sea ports. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
     },
     {
      "platform": "YouTube title",
-     "text": "Cuba cuts diplomatic ties with the US after strikes, and 5 more stories"
+     "text": "Russia hits Kyiv with missiles and drones before a New Year ceasefire, and 5 more stories"
     },
     {
      "platform": "YouTube description",
-     "text": "Cuba cuts diplomatic ties with the United States after US strikes.\nFinland weighs further steps after Putin admits a missile violated its airspace.\nA Russian drone hits outside a shelter in Ukraine, taking three lives.\nHezbollah rebuilt its arsenal with weapons looted from Syria's old army, NYT reports.\nSlovakia's prime minister meets Putin and urges more ceasefires in Ukraine.\nSyria's foreign minister says it is far from joining the Abraham Accords.\n\nLive map: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"
+     "text": "Russia hits Kyiv with missiles and drones hours before a New Year ceasefire.\nNorth Korea's Kim condemns the Cuba strike but cites 'good' feelings with Trump.\nYemen's Houthis say they attacked Saudi energy sites and warn Red Sea ports.\nRussia and Ukraine are set to swap 1,400 prisoners of war.\nPoland's prime minister warns Russia is trying to divide NATO with airspace violations.\nA projectile explodes near a tanker off Iraq, a UK maritime center reports.\n\nLive map: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"
     }
    ]
   }
