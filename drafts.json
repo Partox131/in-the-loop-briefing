@@ -1,84 +1,61 @@
 {
- "date": "2026-12-30",
- "generatedAt": "2026-12-30T12:11:21.000Z",
- "sourceGeneratedAt": "2026-12-30T11:38:58.668Z",
+ "date": "2026-12-31",
+ "generatedAt": "2026-12-31T11:54:40Z",
+ "sourceGeneratedAt": "2026-12-31T11:45:11.119Z",
  "notes": [
-  "Kursk is a 'post now' item for you to approve. It has only 2 outlets, and Studio may already have posted it as a Breaking alert, so check the channels first to avoid a repeat.",
-  "Brief picks: Latin America (Cuba), Middle East (Hormuz), Eastern Europe (prisoner exchange). Left out: US politics (the two fighter jets that collided in Tucson, 6 outlets, was close) and Canada (no story had more than 3 outlets).",
-  "The Houthi attack story (16 outlets) and Iran's seven conditions for US talks (15) are not in the brief because they were first seen about 24 hours before it posts.",
-  "The 223 miners trapped underground in Kryvyi Rih (5 outlets), Kursk, the Starlink warning and Netanyahu refusing to leave the residence are not in the video: they dropped off its story list or did not match when it was made.",
-  "Video: made three more times. The second version said 'taking one lives' in its first line, so it was replaced. The TikTok-safe wording turns 'killing one' into 'taking one lives'; that still needs a small code fix.",
-  "The final video has no errors in the automatic check, and 2 small layout warnings: the Yemen travel advice shows a touch too briefly, and the prisoner count label sits under the apps' buttons."
+  "Brief picks: Middle East (Iran), Eastern Europe (prisoner swap), US politics (Chinese cars). Left out: Canada (no story had more than 2 outlets), East Asia and Latin America (Cuba was in yesterday's brief).",
+  "The Israeli strike on a bus in Tripoli (17 outlets) is not in the brief: its status moved from confirmed to 'sources disagree' while the video was being made.",
+  "The seven tankers in Hormuz (15 outlets) are not in the brief because they were first seen more than 24 hours before it posts. They lead the video, attributed to Iran.",
+  "Video: story 6 (the Tripoli bus) was filled in automatically after the prisoner swap did not make it in. Its spoken line is cut short ('first attack on northern Lebanon since.'), and last night's video had the same story. It was not remade because the tanker story was passing 24 hours and could have dropped out.",
+  "The video has no errors in the automatic check, and 2 small warnings: the Syria source line and one travel advice line show slightly too briefly."
  ],
  "posts": [
   {
-   "id": "2026-12-30-morning-1",
-   "run": "morning",
-   "when": "Breaking · post now",
-   "title": "Ukrainian strike on Russia's Kursk region",
-   "why": "New this morning (first seen 5:45 AM) and marked breaking, from 2 outlets: Meduza and The Moscow Times.",
-   "platforms": [
-    {
-     "platform": "Bluesky",
-     "text": "Breaking: A Ukrainian strike on Russia's Kursk region killed at least 10 people, Meduza and The Moscow Times report.\nhttps://inthelooplive.com/?view=eastern-europe&utm_source=bluesky&utm_medium=social&utm_campaign=breaking"
-    },
-    {
-     "platform": "Threads",
-     "text": "Breaking: A Ukrainian strike on Russia's Kursk region killed at least 10 people, Meduza and The Moscow Times report.\n\nLive map: https://inthelooplive.com/?view=eastern-europe&utm_source=threads&utm_medium=social&utm_campaign=breaking"
-    },
-    {
-     "platform": "X",
-     "text": "Breaking: A Ukrainian strike on Russia's Kursk region killed at least 10 people, Meduza and The Moscow Times report.\nLive map in the reply 👇",
-     "reply": "Live map: https://inthelooplive.com/?view=eastern-europe&utm_source=x&utm_medium=social&utm_campaign=breaking"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-30-morning-2",
+   "id": "2026-12-31-morning-1",
    "run": "morning",
    "kind": "brief",
    "when": "Morning brief · posts on its own at 8 AM",
    "title": "Last 24 hours",
-   "why": "One confirmed story from each of three areas: North Korea's Kim on the US strike on Cuba (19 outlets incl. Bloomberg, Arab News, The Korea Herald), Iran's warning to South Korea (11 incl. Al Jazeera, Japan Times, CNA), the Russia-Ukraine prisoner exchange (8 incl. CNA, Kyiv Post, The National).",
+   "why": "One confirmed story from each of three areas: the warning from Iran's foreign minister (11 outlets incl. Anadolu Agency, Times of Israel, Arab News), the return of 350 Ukrainian prisoners (9 incl. Kyiv Independent, Meduza, France 24), the ban on Chinese cars (5 incl. New York Times, Guardian, The National).",
    "platforms": [
     {
      "platform": "Bluesky",
-     "text": "Last 24 hours:\n- North Korea's Kim criticizes US strike on Cuba\n- Iran warns South Korea over naval operations near Hormuz\n- Russia and Ukraine to exchange 1,400 prisoners of war\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"
+     "text": "Last 24 hours:\n- Iran's foreign minister warns the country is 'ready for war'\n- Ukraine brings home 350 prisoners of war from Russia\n- Trump signs a bill banning Chinese cars from the US for 15 years\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"
     },
     {
      "platform": "Threads",
-     "text": "Last 24 hours:\n- North Korea's Kim criticizes US strike on Cuba\n- Iran warns South Korea over naval operations near Hormuz\n- Russia and Ukraine to exchange 1,400 prisoners of war\n\nFollow the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"
+     "text": "Last 24 hours:\n- Iran's foreign minister warns the country is 'ready for war'\n- Ukraine brings home 350 prisoners of war from Russia\n- Trump signs a bill banning Chinese cars from the US for 15 years\n\nFollow the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"
     },
     {
      "platform": "X",
-     "text": "Last 24 hours:\n- North Korea's Kim criticizes US strike on Cuba\n- Iran warns South Korea over naval operations near Hormuz\n- Russia and Ukraine to exchange 1,400 prisoners of war\nLive map in the reply 👇",
+     "text": "Last 24 hours:\n- Iran's foreign minister warns the country is 'ready for war'\n- Ukraine brings home 350 prisoners of war from Russia\n- Trump signs a bill banning Chinese cars from the US for 15 years\nLive map in the reply 👇",
      "reply": "Live map: https://inthelooplive.com/?utm_source=x&utm_medium=social&utm_campaign=brief"
     }
    ]
   },
   {
-   "id": "2026-12-30-morning-3",
+   "id": "2026-12-31-morning-2",
    "run": "morning",
    "when": "Daily video · TikTok, Reels, Shorts",
-   "title": "Morning video: Russia hits Kyiv, North Korea on the Cuba strike, Houthi claims on Saudi energy sites",
-   "why": "Covers: Russia hits Kyiv with missiles and drones hours before a New Year ceasefire. North Korea's Kim condemns the Cuba strike but cites 'good' feelings with Trump. Yemen's Houthis say they attacked Saudi energy sites and warn Red Sea ports. Russia and Ukraine are set to swap 1,400 prisoners of war. Poland's prime minister warns Russia is trying to divide NATO with airspace violations. A projectile explodes near a tanker off Iraq, a UK maritime center reports.",
-   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2026-12-30.mp4",
+   "title": "Morning video: tankers on fire in Hormuz, Houthi claims on Saudi Arabia, clash in southern Syria",
+   "why": "Covers: Iran says seven tankers caught fire after hitting naval mines in the Strait of Hormuz. Yemen's Houthis say they attacked Saudi ports, an airport and a power station. Armed clash breaks out during an Israeli raid in southern Syria. The Pentagon says China has advanced its options to assault Taiwan. Trump formally tells Congress about the Cuba strikes and calls them 'limited'. Israel struck a bus in the northern Lebanese city of Tripoli on Wednesday. Sources disagree.",
+   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2026-12-31.mp4",
    "platforms": [
     {
      "platform": "TikTok",
-     "text": "Russia hits Kyiv with missiles and drones hours before a New Year ceasefire.\nNorth Korea's Kim condemns the Cuba strike but cites 'good' feelings with Trump.\nYemen's Houthis say they attacked Saudi energy sites and warn Red Sea ports. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
+     "text": "Iran says seven tankers caught fire after hitting naval mines in the Strait of Hormuz.\nYemen's Houthis say they attacked Saudi ports, an airport and a power station.\nArmed clash breaks out during an Israeli raid in southern Syria. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
     },
     {
      "platform": "Instagram",
-     "text": "Russia hits Kyiv with missiles and drones hours before a New Year ceasefire.\nNorth Korea's Kim condemns the Cuba strike but cites 'good' feelings with Trump.\nYemen's Houthis say they attacked Saudi energy sites and warn Red Sea ports. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
+     "text": "Iran says seven tankers caught fire after hitting naval mines in the Strait of Hormuz.\nYemen's Houthis say they attacked Saudi ports, an airport and a power station.\nArmed clash breaks out during an Israeli raid in southern Syria. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
     },
     {
      "platform": "YouTube title",
-     "text": "Russia hits Kyiv with missiles and drones before a New Year ceasefire, and 5 more stories"
+     "text": "Iran says seven tankers caught fire after hitting mines in Hormuz, and 5 more stories"
     },
     {
      "platform": "YouTube description",
-     "text": "Russia hits Kyiv with missiles and drones hours before a New Year ceasefire.\nNorth Korea's Kim condemns the Cuba strike but cites 'good' feelings with Trump.\nYemen's Houthis say they attacked Saudi energy sites and warn Red Sea ports.\nRussia and Ukraine are set to swap 1,400 prisoners of war.\nPoland's prime minister warns Russia is trying to divide NATO with airspace violations.\nA projectile explodes near a tanker off Iraq, a UK maritime center reports.\n\nLive map: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"
+     "text": "Iran says seven tankers caught fire after hitting naval mines in the Strait of Hormuz.\nYemen's Houthis say they attacked Saudi ports, an airport and a power station.\nArmed clash breaks out during an Israeli raid in southern Syria.\nThe Pentagon says China has advanced its options to assault Taiwan.\nTrump formally tells Congress about the Cuba strikes and calls them 'limited'.\nIsrael struck a bus in the northern Lebanese city of Tripoli on Wednesday. Sources disagree.\n\nLive map: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"
     }
    ]
   }
