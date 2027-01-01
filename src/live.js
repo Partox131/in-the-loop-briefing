@@ -6,17 +6,17 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=fb1f7abd01';
-import { KEEP_PER_VOICE } from './snapshot.js?v=fb1f7abd01';
-import { rankPosts } from './rank.js?v=fb1f7abd01';
-import { sameHeadline } from './similar.js?v=fb1f7abd01';
-import { answersStrike, deniedBy } from './same-strike.js?v=fb1f7abd01';
-import { buildStorylines, isOpinion } from './storylines.js?v=fb1f7abd01';
-import { byDid, voicesFor } from './voices.js?v=fb1f7abd01';
-import { storyStart } from './reports.js?v=fb1f7abd01';
-import { servedSegment, viewOf, windowKey } from './views.js?v=fb1f7abd01';
-import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=fb1f7abd01';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=fb1f7abd01';
+import { buildBrief } from './brief.js?v=63e5c489dd';
+import { KEEP_PER_VOICE } from './snapshot.js?v=63e5c489dd';
+import { rankPosts } from './rank.js?v=63e5c489dd';
+import { sameHeadline } from './similar.js?v=63e5c489dd';
+import { answersStrike, deniedBy } from './same-strike.js?v=63e5c489dd';
+import { buildStorylines, isOpinion } from './storylines.js?v=63e5c489dd';
+import { byDid, voicesFor } from './voices.js?v=63e5c489dd';
+import { storyStart } from './reports.js?v=63e5c489dd';
+import { servedSegment, viewOf, windowKey } from './views.js?v=63e5c489dd';
+import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=63e5c489dd';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=63e5c489dd';
 
 const HOUR = 3_600_000;
 
@@ -226,7 +226,7 @@ export function topicIn(s, scope) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=fb1f7abd01').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=63e5c489dd').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -545,7 +545,7 @@ export function clearHeadline(s, now = new Date()) {
   return looksLikeHeadline(t) ? t : null;
 }
 
-export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=fb1f7abd01';
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=63e5c489dd';
 
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
@@ -749,7 +749,7 @@ const EVENT_RE = new RegExp(
 );
 // Plans and maybes before the event word ("plans to", "threatens to").
 // "may" as a maybe, not the month ("On May 12", "in May", "May 3"; project review C3).
-const MAYBE_RE = /\b(?:(?:set|expected|poised|ready|due|about|likely|seeks?|seeking|aims?|moves?|prepares?|preparing) to|to (?:vote|decide|consider)|discuss(?:es|ed|ing)?|talks? (?:on|about|with)|plans?|planning|threatens?|threatening|would|could|(?<!\b(?:on|in|since|of|by|until|early|late|mid)[\s-])may(?!\s+\d)|might|considering|weighs|mulls|proposes?|wants?|urges?|calls? for|vows?|warns?|if)\b/i;
+const MAYBE_RE = /\b(?:(?:set|expected|poised|ready|due|about|likely|seeks?|seeking|aims?|moves?|prepares?|preparing) to|to (?:vote|decide|consider)|discuss(?:es|ed|ing)?|talks? (?:on|about|with)|plans?|planning|threatens?|threatened|threatening|threats? to|would|could|(?<!\b(?:on|in|since|of|by|until|early|late|mid)[\s-])may(?!\s+\d)|might|considering|weighs|mulls|proposes?|wants?|urges?|calls? for|vows?|warns?|if)\b/i;
 // Reactions and hopes before the event word: the event happened earlier, or
 // hasn't happened ("Nepalis demand Israel 'answer for the attack'",
 // "Ukraine hopes holiday ceasefire will also cover Black Sea"; 19 Dec 2026;
@@ -1077,7 +1077,8 @@ export function mergeAlerts(list, more, h, node) {
  * pushes and posts, don't change.
  */
 export function leadWithEvent(alerts, events = []) {
-  const found = events.map((e) => ({ e, mine: alerts.filter((b) => isAboutEvent(b, e)) })).filter((x) => x.mine.length && x.e.lines.length);
+  // A sudden event (e.surge) leads for its whole first day: its Breaking ends after an hour, the event doesn't.
+  const found = events.map((e) => ({ e, mine: alerts.filter((b) => isAboutEvent(b, e)) })).filter((x) => (x.mine.length || x.e.surge) && x.e.lines.length);
   if (!found.length) return alerts;
   const own = new Set(found.flatMap((x) => x.mine));
   const heads = found.map(({ e, mine }) => ({
@@ -1091,7 +1092,7 @@ export function leadWithEvent(alerts, events = []) {
 
 /** Whether an alert ({ topicId, headline }) is part of a big event: in its place, or naming it. */
 export function isAboutEvent(b, e) {
-  return b.topicId === e.id || new RegExp(`(?<![\\p{L}\\p{N}])${e.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'iu').test(b.headline);
+  return b.topicId === e.id || Boolean(e.topics?.includes(b.topicId)) || new RegExp(`(?<![\\p{L}\\p{N}])${e.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'iu').test(b.headline);
 }
 
 /**
@@ -1215,9 +1216,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=fb1f7abd01').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=fb1f7abd01').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=fb1f7abd01').Voice[]} o.voices
+ * @param {import('./bsky.js?v=63e5c489dd').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=63e5c489dd').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=63e5c489dd').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null, moreAlerts = [] }) {

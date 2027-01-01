@@ -886,7 +886,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/latin-america/">Latin America and the Caribbean: Venezuela, Cuba, Haiti and Mexico</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=fb1f7abd01').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=fb1f7abd01');</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=63e5c489dd').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=63e5c489dd');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2112,7 +2112,8 @@
   // link (?area=), ✕ / Esc to close and ← → through today's biggest stories
   // (live.tour), the map moving to each. On phones it is the top of the sheet.
   // A story place opens the story panel; so does a topic that a story's own link (?story=) points at.
-  const isStory = (a) => a && (!a.topic || state.focus?.area === a.id);
+  // A topic with a big event opens the event's page (1 Jan 2027, the strikes on Iran).
+  const isStory = (a) => a && (!a.topic || state.focus?.area === a.id || Boolean(eventHere(a.id)));
   function storySeq(id) {
     // Stories only: a topic in the loop opens its own map, not this panel.
     const list = state.api.live.tour({ now: new Date(), n: LOOP_N * 2 }).map((x) => x.topicId).filter((t) => !topicOf(t) && !regions().some((r) => r.id === t)).slice(0, LOOP_N);
@@ -2254,7 +2255,7 @@
     const shown = all ? rest : rest.filter((l) => l.key);
     const rows = (list) => list.map((l) => eventRow(e, l, since)).join('');
     const mine = pick ? e.lines.filter((l) => l.group === pick) : [];
-    const c = state.bg?.regions?.[regionOf(state.view)?.id]?.conflicts?.find((x) => x.places?.length === 1 && x.places[0] === a.id);
+    const c = state.bg?.regions?.[regionOf(state.view)?.id]?.conflicts?.find((x) => x.places?.[0] === a.id && (x.places.length === 1 || a.topic));
     return `<section class="spanel evpanel" role="dialog" aria-labelledby="sph" data-story="${esc(a.id)}">
       <div class="stop"><button class="ib" id="close" aria-label="Close ${esc(a.label)}">×</button>${nav}</div>
       <div class="sbody">
@@ -2269,7 +2270,7 @@
         ${a.storylines[0] ? evidenceList(a.storylines[0]) : ''}
         ${c ? `<h3>Why this is happening</h3><details class="orest evbg"${kept(`evbg:${e.id}`)}><summary>${esc(c.title)}</summary>${c.started.map((t) => `<p>${esc(t)}</p>`).join('')}<dl class="sides">${c.goals.map((g) => `<dt>${esc(g.side)}</dt><dd>${esc(g.text)}</dd>`).join('')}</dl><p class="fine">Written ${esc(dateText(state.bg.reviewed))}, before the latest news.</p></details>` : ''}
         <p class="fine">Put together by rules, no AI. A development needs two independent sources, and near-identical stories are joined.</p>
-        <div class="sacts">${window.itlSignup?.on ? `<button class="btn" data-follow="${esc(a.id)}" data-label="${esc(a.label)}">Follow</button>` : ''}<button class="btn ghost" data-card="${esc(a.id)}">Share card</button></div>
+        <div class="sacts">${a.topic ? `<button class="btn" data-view="${esc(a.id)}">See its ${plural(a.stories, 'story')} on the map</button>` : ''}${window.itlSignup?.on ? `<button class="btn${a.topic ? ' ghost' : ''}" data-follow="${esc(a.id)}" data-label="${esc(a.label)}">Follow</button>` : ''}${a.topic ? '' : `<button class="btn ghost" data-card="${esc(a.id)}">Share card</button>`}</div>
       </div>
     </section>`;
   }
@@ -3331,7 +3332,7 @@
     app.querySelectorAll('.bubble').forEach((g) => {
       const pick = (e) => {
         const a = state.data.areas.find((x) => x.id === g.dataset.area);
-        if (state.view === 'world' || a?.topic) { if (e?.type === 'click' && armFirst(g.dataset.area)) return; go(g.dataset.area); return; }
+        if (state.view === 'world' || (a?.topic && !eventHere(a.id))) { if (e?.type === 'click' && armFirst(g.dataset.area)) return; go(g.dataset.area); return; }
         state.area = state.area === g.dataset.area ? null : g.dataset.area;
         if (state.area) window.itlTrack?.('story_preview', { story: state.area, from_view: state.view });
         if (state.area && PHONE() && state.sheet !== 'full') { state.sheet = 'half'; state.sheetTop = 0; }
