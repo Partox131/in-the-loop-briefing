@@ -25,14 +25,19 @@
 // and a drone or missile coming down in a country beside the war is one event
 // per country.
 //
+// On 29 Dec 2026 strikes on Zaporizhzhia that killed five were told by six
+// outlets over nine hours, in as many stories, so none was Hot. Four
+// independent sources reporting strikes on one city, never more than 3 hours
+// apart, are one story too.
+//
 // Rule-based, no AI. Browser-safe: no Node imports.
 
-import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=f0a3229379';
-import { wordsOf } from './similar.js?v=f0a3229379';
+import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=17a6885804';
+import { wordsOf } from './similar.js?v=17a6885804';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
-export const SAME_STRIKE = { withinMinutes: 30, quietHours: 6, denialHours: 6, blastMinutesBefore: 30, blastHours: 6, witnesses: 2 };
+export const SAME_STRIKE = { withinMinutes: 30, quietHours: 6, denialHours: 6, blastMinutesBefore: 30, blastHours: 6, witnesses: 2, runGapHours: 3, runWitnesses: 4 };
 
 // Cities that get struck, with their other spellings. Cities only: a country
 // or a region ("Crimea", "Gaza") is too wide to be one event.
@@ -175,6 +180,16 @@ export function deniedBy(s, headline = null) {
   return new Set(wordsOf(headline).filter((w) => words.has(w))).size >= 2 ? side : null;
 }
 
+/** Mentions in time order, cut wherever nothing came for longer than `gap`. */
+function runsOf(mentions, gap) {
+  const runs = [];
+  for (const m of mentions) {
+    if (runs.length && m.at - runs.at(-1).at(-1).at <= gap) runs.at(-1).push(m);
+    else runs.push([m]);
+  }
+  return runs;
+}
+
 /**
  * Join storylines that are the first reports of one strike on one city, the
  * denials of it, and the explosions heard there.
@@ -239,6 +254,25 @@ export function joinSameStrike(groups, rules = SAME_STRIKE) {
       });
       for (const p of posts) taken.add(p);
       strikes.push({ first: Math.min(...from), posts });
+    }
+  }
+  // One city's strikes told by several sources in their own words and hours
+  // apart. A storyline that already holds them all is left as it is.
+  for (const [city, mentions] of byCity) {
+    for (const run of runsOf(mentions.filter((m) => m.report), rules.runGapHours * HOUR)) {
+      const end = run.at(-1).at;
+      const parts = [...new Set(run.filter((x) => end - x.at <= rules.quietHours * HOUR).map((x) => x.i))];
+      const told = (ids) => new Set(run.filter((x) => ids.includes(x.i)).map((x) => x.w)).size;
+      if (parts.length < 2 || told(parts) < rules.runWitnesses || parts.some((i) => told([i]) >= rules.runWitnesses)) continue;
+      const posts = parts.flatMap((i) => {
+        const g = groups[i].posts.filter((p) => !taken.has(p));
+        const here = g.filter((p) => strikePlaces(headOf(p)).includes(city));
+        // Mostly about this city: it comes whole. Else only its reports on the city.
+        return here.length * 2 >= g.length ? g : here.filter((p) => timeOf(p) >= run[0].at && timeOf(p) <= end);
+      });
+      if (!posts.length) continue;
+      for (const p of posts) taken.add(p);
+      strikes.push({ first: Math.min(...parts), posts });
     }
   }
   if (!strikes.length) return groups;
