@@ -150,7 +150,13 @@ export async function writeStories({ dir, storiesDoc, olderDoc = null, archiveFi
     mkdirSync(join(dir, path, '..'), { recursive: true });
     writeFileSync(join(dir, path), html);
   }
-  const listed = all.filter(storyIndexable).map((st) => ({ loc: `https://inthelooplive.com/story/${storyKey(st.id)}/`, lastmod: st.lastSeen || st.firstSeen }));
+  // A story the archive has but the server no longer does was folded into
+  // another story (the server deletes the spare copy): its page stays up, but
+  // the sitemap leaves it out, so Google isn't sent to the same news twice
+  // (1 Jan 2027 SEO check: 2,911 of 8,499). Without the server's 90-day list
+  // there is no telling, so everything kept is listed.
+  const known = older.length ? new Set([...older, ...current].map((s) => s.id)) : null;
+  const listed = all.filter((st) => storyIndexable(st) && (!known || known.has(st.id))).map((st) => ({ loc: `https://inthelooplive.com/story/${storyKey(st.id)}/`, lastmod: st.lastSeen || st.firstSeen }));
   writeFileSync(join(dir, 'sitemap.xml'), sitemap(now, listed));
   return { pages: Object.keys(pages).length, listed: listed.length };
 }
