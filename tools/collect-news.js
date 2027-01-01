@@ -155,6 +155,11 @@ export async function collectNews({ spec, hierarchy, node = 'politics', previous
   };
 }
 
+/** The sources read every 2 minutes by the server: first on strikes, never proof of one (`fast` in news.sources.json). */
+export function fastSources(spec) {
+  return { outlets: (spec.outlets || []).filter((o) => o.fast && !o.parked), telegram: { channels: (spec.telegram?.channels || []).filter((c) => c.fast) } };
+}
+
 async function readPrevious(where) {
   if (!where) return null;
   try {
