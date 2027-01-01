@@ -1,61 +1,62 @@
 {
- "date": "2026-12-31",
- "generatedAt": "2026-12-31T11:54:40Z",
- "sourceGeneratedAt": "2026-12-31T11:45:11.119Z",
+ "date": "2027-01-01",
+ "generatedAt": "2027-01-01T11:53:06Z",
+ "sourceGeneratedAt": "2027-01-01T11:39:15.412Z",
  "notes": [
-  "Brief picks: Middle East (Iran), Eastern Europe (prisoner swap), US politics (Chinese cars). Left out: Canada (no story had more than 2 outlets), East Asia and Latin America (Cuba was in yesterday's brief).",
-  "The Israeli strike on a bus in Tripoli (17 outlets) is not in the brief: its status moved from confirmed to 'sources disagree' while the video was being made.",
-  "The seven tankers in Hormuz (15 outlets) are not in the brief because they were first seen more than 24 hours before it posts. They lead the video, attributed to Iran.",
-  "Video: story 6 (the Tripoli bus) was filled in automatically after the prisoner swap did not make it in. Its spoken line is cut short ('first attack on northern Lebanon since.'), and last night's video had the same story. It was not remade because the tanker story was passing 24 hours and could have dropped out.",
-  "The video has no errors in the automatic check, and 2 small warnings: the Syria source line and one travel advice line show slightly too briefly."
+  "Brief: the Red Sea mines story is the coalition's account of what the Houthis are doing, so it is attributed even though our data marks it confirmed.",
+  "Brief: the Beirut clashes (9 outlets) and the drone strike that killed a teenager in Kharkiv (7 outlets) are left out because they were first seen more than 24 hours before the brief posts.",
+  "Video: the 5,000 truce violations come only from Ukrainian outlets, so the headline says so.",
+  "Video: reports of explosions near Iran's Bandar Abbas airport (officials deny a hit) were picked as story 2 but dropped off the story list before the video was made.",
+  "Video: the Red Sea mines and the Mar-a-Lago drones were also in last night's video, and the Beirut clashes will be just over 24 hours old when it posts.",
+  "The automatic video check found no errors. It warned about overlapping words in the Mar-a-Lago headline, but the frames look fine. Two travel advice lines and one source line show slightly too briefly."
  ],
  "posts": [
   {
-   "id": "2026-12-31-morning-1",
+   "id": "2027-01-01-morning-1",
    "run": "morning",
    "kind": "brief",
    "when": "Morning brief · posts on its own at 8 AM",
    "title": "Last 24 hours",
-   "why": "One confirmed story from each of three areas: the warning from Iran's foreign minister (11 outlets incl. Anadolu Agency, Times of Israel, Arab News), the return of 350 Ukrainian prisoners (9 incl. Kyiv Independent, Meduza, France 24), the ban on Chinese cars (5 incl. New York Times, Guardian, The National).",
+   "why": "The best-sourced recent story from each of three areas: Red Sea mines (14 outlets incl. Reuters, Gulf News, The National), the California death sentence ruling (14 incl. Associated Press, New York Times, NPR), the Canadian auto tariff (4 incl. Al Jazeera, Toronto Star, Winnipeg Free Press).",
    "platforms": [
     {
      "platform": "Bluesky",
-     "text": "Last 24 hours:\n- Iran's foreign minister warns the country is 'ready for war'\n- Ukraine brings home 350 prisoners of war from Russia\n- Trump signs a bill banning Chinese cars from the US for 15 years\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"
+     "text": "Last 24 hours:\n- Saudi-led coalition says Houthis are laying mines in the Red Sea\n- California Supreme Court blocks Newsom's bid to commute all death sentences\n- US raises tariffs on Canadian autos from 25% to 35%\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"
     },
     {
      "platform": "Threads",
-     "text": "Last 24 hours:\n- Iran's foreign minister warns the country is 'ready for war'\n- Ukraine brings home 350 prisoners of war from Russia\n- Trump signs a bill banning Chinese cars from the US for 15 years\n\nFollow the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"
+     "text": "Last 24 hours:\n- Saudi-led coalition says Houthis are laying mines in the Red Sea\n- California Supreme Court blocks Newsom's bid to commute all death sentences\n- US raises tariffs on Canadian autos from 25% to 35%\n\nFollow the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"
     },
     {
      "platform": "X",
-     "text": "Last 24 hours:\n- Iran's foreign minister warns the country is 'ready for war'\n- Ukraine brings home 350 prisoners of war from Russia\n- Trump signs a bill banning Chinese cars from the US for 15 years\nLive map in the reply 👇",
+     "text": "Last 24 hours:\n- Saudi-led coalition says Houthis are laying mines in the Red Sea\n- California Supreme Court blocks Newsom's bid to commute all death sentences\n- US raises tariffs on Canadian autos from 25% to 35%\nLive map in the reply 👇",
      "reply": "Live map: https://inthelooplive.com/?utm_source=x&utm_medium=social&utm_campaign=brief"
     }
    ]
   },
   {
-   "id": "2026-12-31-morning-2",
+   "id": "2027-01-01-morning-2",
    "run": "morning",
    "when": "Daily video · TikTok, Reels, Shorts",
-   "title": "Morning video: tankers on fire in Hormuz, Houthi claims on Saudi Arabia, clash in southern Syria",
-   "why": "Covers: Iran says seven tankers caught fire after hitting naval mines in the Strait of Hormuz. Yemen's Houthis say they attacked Saudi ports, an airport and a power station. Armed clash breaks out during an Israeli raid in southern Syria. The Pentagon says China has advanced its options to assault Taiwan. Trump formally tells Congress about the Cuba strikes and calls them 'limited'. Israel struck a bus in the northern Lebanese city of Tripoli on Wednesday. Sources disagree.",
-   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2026-12-31.mp4",
+   "title": "Morning video: New Year truce violations, Taiwan and China, clashes in Beirut",
+   "why": "Covers: Russia broke the New Year truce over 5,000 times, Ukrainian outlets report. Taiwan's president calls for peace as China's Xi urges reunification. One person was killed and dozens wounded in clashes in Beirut. Yemen's Houthis are laying naval mines in the Red Sea, Saudi-led coalition says. Iran's navy says two more tankers caught fire in the Strait of Hormuz. That's one side's claim. Trump says Cuban drones could reach his Mar-a-Lago home.",
+   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2027-01-01.mp4",
    "platforms": [
     {
      "platform": "TikTok",
-     "text": "Iran says seven tankers caught fire after hitting naval mines in the Strait of Hormuz.\nYemen's Houthis say they attacked Saudi ports, an airport and a power station.\nArmed clash breaks out during an Israeli raid in southern Syria. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
+     "text": "Russia broke the New Year truce over 5,000 times, Ukrainian outlets report.\nTaiwan's president calls for peace as China's Xi urges reunification.\nOne person was killed and dozens wounded in clashes in Beirut. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
     },
     {
      "platform": "Instagram",
-     "text": "Iran says seven tankers caught fire after hitting naval mines in the Strait of Hormuz.\nYemen's Houthis say they attacked Saudi ports, an airport and a power station.\nArmed clash breaks out during an Israeli raid in southern Syria. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
+     "text": "Russia broke the New Year truce over 5,000 times, Ukrainian outlets report.\nTaiwan's president calls for peace as China's Xi urges reunification.\nOne person was killed and dozens wounded in clashes in Beirut. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
     },
     {
      "platform": "YouTube title",
-     "text": "Iran says seven tankers caught fire after hitting mines in Hormuz, and 5 more stories"
+     "text": "Russia broke the New Year truce over 5,000 times, Ukrainian outlets report, and 5 more stories"
     },
     {
      "platform": "YouTube description",
-     "text": "Iran says seven tankers caught fire after hitting naval mines in the Strait of Hormuz.\nYemen's Houthis say they attacked Saudi ports, an airport and a power station.\nArmed clash breaks out during an Israeli raid in southern Syria.\nThe Pentagon says China has advanced its options to assault Taiwan.\nTrump formally tells Congress about the Cuba strikes and calls them 'limited'.\nIsrael struck a bus in the northern Lebanese city of Tripoli on Wednesday. Sources disagree.\n\nLive map: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"
+     "text": "Russia broke the New Year truce over 5,000 times, Ukrainian outlets report.\nTaiwan's president calls for peace as China's Xi urges reunification.\nOne person was killed and dozens wounded in clashes in Beirut.\nYemen's Houthis are laying naval mines in the Red Sea, Saudi-led coalition says.\nIran's navy says two more tankers caught fire in the Strait of Hormuz. That's one side's claim.\nTrump says Cuban drones could reach his Mar-a-Lago home.\n\nLive map: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"
     }
    ]
   }
