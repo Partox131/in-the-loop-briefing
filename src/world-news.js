@@ -25,11 +25,11 @@
 // Rules only, no AI, no Telegram. Runs in Node (the push service, the map's
 // views, the storyline tracker).
 
-import { independenceOf } from './credibility.js?v=17a6885804';
-import { cleanHeadline, headlineOf, isEventText, looksLikeHeadline, storyCard, taggedBreaking, tallyOf, trail, witnessOf } from './live.js?v=17a6885804';
-import { USA, WORLD } from './places.js?v=17a6885804';
-import { wordsOf } from './similar.js?v=17a6885804';
-import { buildStorylines, isOpinion } from './storylines.js?v=17a6885804';
+import { independenceOf } from './credibility.js?v=7d71b4f637';
+import { cleanHeadline, headlineOf, isAnalysis, isEventText, looksLikeHeadline, storyCard, taggedBreaking, tallyOf, trail, witnessOf } from './live.js?v=7d71b4f637';
+import { USA, WORLD } from './places.js?v=7d71b4f637';
+import { wordsOf } from './similar.js?v=7d71b4f637';
+import { buildStorylines, isOpinion } from './storylines.js?v=7d71b4f637';
 
 const HOUR = 3_600_000;
 export const WORLD_NODE = 'world-news';
@@ -163,7 +163,7 @@ function shareOf(posts, test) {
 
 /** The region a story is in: named by more than half its outlets, the most named one. */
 export function regionOfStory(posts) {
-  const best = Object.entries(REGION_RE).map(([id, re]) => ({ id, n: shareOf(posts, (t) => re.test(t)) })).sort((a, b) => b.n - a.n)[0];
+  const best = Object.entries(REGION_RE).map(([id, re]) => ({ id, n: shareOf(posts, (t) => re.test(t.replace(/\bnew mexico\b/gi, ' '))) })).sort((a, b) => b.n - a.n)[0];
   return best.n > 0.5 ? best.id : null;
 }
 
@@ -305,6 +305,8 @@ export function worldAlerts({ posts, hierarchy: h, now, rules = WORLD_RULES }) {
         s,
       };
     })
+    // Outlets weighing old news, with nothing new to tell (30 Dec 2026: "How Marco Rubio's ambition to change Cuba led to this moment").
+    .filter((b) => !isAnalysis(b.headline))
     .sort((x, y) => Number(y.kind === 'breaking') - Number(x.kind === 'breaking') || y.outlets - x.outlets);
 }
 

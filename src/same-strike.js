@@ -32,8 +32,8 @@
 //
 // Rule-based, no AI. Browser-safe: no Node imports.
 
-import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=17a6885804';
-import { wordsOf } from './similar.js?v=17a6885804';
+import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=7d71b4f637';
+import { wordsOf } from './similar.js?v=7d71b4f637';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -245,7 +245,10 @@ export function joinSameStrike(groups, rules = SAME_STRIKE) {
       const enough = new Set(near.map((x) => x.w)).size >= rules.witnesses;
       const heard = !enough ? [] : blasts.filter((b) => b.cities.includes(city) && b.at >= start && b.at - m.at <= rules.blastHours * HOUR && !busy(b.i, m.at));
       const from = new Set([...near, ...deny, ...heard].map((x) => x.i));
-      if (from.size < 2 || (!enough && !(near.length && deny.length))) continue;
+      // All in one storyline, but one that began with something else: a missile on Taiz
+      // told inside the week's fighting there is still a new event (30 Dec 2026).
+      const buried = from.size === 1 && enough && groups[near[0].i].posts.some((p) => timeOf(p) < start && witnessOf(p));
+      if ((from.size < 2 && !buried) || (!enough && !(near.length && deny.length))) continue;
       const posts = [...from].flatMap((i) => {
         const g = groups[i].posts.filter((p) => !taken.has(p));
         // A storyline that began with this strike comes whole.

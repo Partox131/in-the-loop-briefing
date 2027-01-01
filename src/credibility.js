@@ -14,7 +14,7 @@
 // outlet's feed, Bluesky account and Telegram channel count as one source.
 // Anything not listed is independent (tier 4 accounts are official).
 
-import { copyKeyOf, wireOf } from './copies.js?v=17a6885804';
+import { copyKeyOf, wireOf } from './copies.js?v=7d71b4f637';
 
 /** Independence classes, most independent first. `short` is the label next to the source. */
 export const CLASSES = {
@@ -242,7 +242,7 @@ export function deniedLine(code) {
   return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${code === 'Houthis' ? 'deny' : 'denies'} it.`;
 }
 
-const VERB = "(?:says?|said|claims?|claimed|reports?|reported|announce[sd]?|warns?|warned|insists?|confirms?|confirmed|denies|denied|accuses?|accused|tells?|told)";
+const VERB = "(?:says?|said|claims?|claimed|reports?|reported|announce[sd]?|warns?|warned|insists?|confirms?|confirmed|den(?:y|ies|ied)|accuses?|accused|tells?|told)";
 const WORDS = "(?:\\s+[\\w'’-]+){0,3}";
 // Words that mark a quoted source without naming its side ("…, spokesperson
 // says", "…: Army spokesman", "state media reported"). The side is then the
