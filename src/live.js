@@ -6,17 +6,17 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=17a6885804';
-import { KEEP_PER_VOICE } from './snapshot.js?v=17a6885804';
-import { rankPosts } from './rank.js?v=17a6885804';
-import { sameHeadline } from './similar.js?v=17a6885804';
-import { answersStrike, deniedBy } from './same-strike.js?v=17a6885804';
-import { buildStorylines, isOpinion } from './storylines.js?v=17a6885804';
-import { byDid, voicesFor } from './voices.js?v=17a6885804';
-import { storyStart } from './reports.js?v=17a6885804';
-import { servedSegment, viewOf, windowKey } from './views.js?v=17a6885804';
-import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=17a6885804';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=17a6885804';
+import { buildBrief } from './brief.js?v=7d71b4f637';
+import { KEEP_PER_VOICE } from './snapshot.js?v=7d71b4f637';
+import { rankPosts } from './rank.js?v=7d71b4f637';
+import { sameHeadline } from './similar.js?v=7d71b4f637';
+import { answersStrike, deniedBy } from './same-strike.js?v=7d71b4f637';
+import { buildStorylines, isOpinion } from './storylines.js?v=7d71b4f637';
+import { byDid, voicesFor } from './voices.js?v=7d71b4f637';
+import { storyStart } from './reports.js?v=7d71b4f637';
+import { servedSegment, viewOf, windowKey } from './views.js?v=7d71b4f637';
+import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=7d71b4f637';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=7d71b4f637';
 
 const HOUR = 3_600_000;
 
@@ -226,7 +226,7 @@ export function topicIn(s, scope) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=17a6885804').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=7d71b4f637').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -515,6 +515,7 @@ export function alertHeadline(s, { kind = 'breaking', now = new Date() } = {}) {
     const h = cleanHeadline(raw, p);
     if (!looksLikeHeadline(h) || /…$|\.\.\.$/.test(h) || h.length > 150) continue;
     const event = isEventText(h, now);
+    if (isAnalysis(h)) continue;
     if (kind === 'breaking' && !event) continue;
     const words = h.split(/\s+/).length;
     const score = (WIRE_RE.test(p.voice?.affiliation || '') ? 3 : 0)
@@ -544,7 +545,7 @@ export function clearHeadline(s, now = new Date()) {
   return looksLikeHeadline(t) ? t : null;
 }
 
-export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=17a6885804';
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=7d71b4f637';
 
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
@@ -757,7 +758,7 @@ const REACTION_RE = /\b(?:calls?(?! (?:for|off|up|in)\b)|amid|preced(?:ed|es)|(?
 // What an earlier event did to money or trade, whether it was lawful, or that nothing changed (28 Dec
 // 2026): "Tanker attacks cost Iraq $700 million", "Christmas ceasefire is holding". Nor what it
 // means for others (29 Dec 2026): "Cuba strikes sharpen Vance-Rubio rivalry", "will only embolden Putin".
-const EFFECT_RE = /\b(?:embolden\w*|(?:strikes?|attacks?|raids?|bombings?)(?: on [\w.]+)? (?:will |has |have )?(?:deepen|sharpen|expose|divide|stoke|test(?! (?:sites?|ranges?|facilit|cent))|serve)(?:s|d|ed)?\b|(?:oil|crude|gold) (?:gain|rise|fall|drop|slip|jump|climb|rall(?:y|ie)|slide|surge|tumble|edge|dip)\w*|(?:violat\w+|breach\w*) (?:of )?international law|without (?:consulting|notifying|informing|(?:the )?approval)|(?:limited|little|no|minimal|economic) impact|(?:strikes?|attacks?|raids?|bombings?) (?:has |have )?costs?\b(?!.{0,20}\blives\b)|(?:shares|stocks|markets?|oil prices?|futures) (?:gain|rise|fall|drop|slip|jump|climb|rally|slide|surge|tumble|edge|dip)\w*|(?:shares|stocks|markets?|oil prices?|futures) (?:open|close|end|finish|trade|start)\w* (?:\w+ )?(?:higher|lower|flat|mixed|up|down)|(?:ceasefire|truce)(?: is| appears to be| largely)* (?:holding|holds))\b/i;
+const EFFECT_RE = /\b(?:embolden\w*|(?:strikes?|attacks?|raids?|bombings?)(?: on [\w.]+)? (?:will |has |have )?(?:deepen|sharpen|harden|expose|divide|stoke|test(?! (?:sites?|ranges?|facilit|cent))|serve)(?:s|d|ed)?\b|(?:oil|crude|gold) (?:gain|rise|fall|drop|slip|jump|climb|rall(?:y|ie)|slide|surge|tumble|sink|plunge|edge|dip)\w*|(?:violat\w+|breach\w*) (?:of )?international law|without (?:consulting|notifying|informing|(?:the )?approval)|(?:limited|little|no|minimal|economic) impact|(?:strikes?|attacks?|raids?|bombings?) (?:has |have )?costs?\b(?!.{0,20}\blives\b)|(?:shares|stocks|markets?|oil prices?|futures) (?:gain|rise|fall|drop|slip|jump|climb|rally|slide|surge|tumble|sink|plunge|edge|dip)\w*|(?:shares|stocks|markets?|oil prices?|futures) (?:open|close|end|finish|trade|start)\w* (?:\w+ )?(?:higher|lower|flat|mixed|up|down)|(?:ceasefire|truce)(?: is| appears to be| largely)* (?:holding|holds))\b/i;
 // Follow-ups and explainers: not the first word on anything.
 const FOLLOWUP_RE = /\b(?:what (?:to|we) know|what we don't know|what (?:the|it) \w+ shows?|explained|explainer|analysis|opinion|live updates?|q&a|timeline|in pictures|in photos|how \w+ (?:happened|unfolded)|what happens next|why it matters)\b|^\s*(?:why|how|what|who)\b/i;
 /** An explainer, a round-up or a live page, not a report of something new. */
@@ -783,6 +784,10 @@ function eventText(p) {
   const tag = String(p.text || '').match(TAG_RE)?.[0] || '';
   return stripLinks(`${tag}${p.linkTitle || ''} ${String(p.text || '').slice(tag.length)}`).slice(0, 300);
 }
+
+// A headline that weighs the news instead of telling it: an explainer, what an event
+// means for others, or one expert's view. Never an alert's headline (30 Dec 2026).
+export const isAnalysis = (t) => FOLLOWUP_RE.test(t) || EFFECT_RE.test(t) || /\b(?:experts?|analysts?) (?:says?|said|warns?|believes?)\b/i.test(t);
 
 /** Does this text report a concrete event that just happened? */
 export function isEventText(text, now = new Date()) {
@@ -1043,7 +1048,9 @@ export function alertNews({ posts, hierarchy: h, node, now, lookbackHours = BREA
         // with the alert's headline, so the panel says what the pill said
         story: { ...storyCard(s), denied: undefined, ...deniedOf(s, headline), headline },
       };
-    });
+    })
+    // Nothing in the story but analysis to put on the alert: it isn't one.
+    .filter((b) => !isAnalysis(b.headline));
 }
 
 
@@ -1208,9 +1215,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=17a6885804').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=17a6885804').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=17a6885804').Voice[]} o.voices
+ * @param {import('./bsky.js?v=7d71b4f637').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=7d71b4f637').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=7d71b4f637').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null, moreAlerts = [] }) {
