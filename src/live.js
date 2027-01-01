@@ -6,17 +6,17 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=7d71b4f637';
-import { KEEP_PER_VOICE } from './snapshot.js?v=7d71b4f637';
-import { rankPosts } from './rank.js?v=7d71b4f637';
-import { sameHeadline } from './similar.js?v=7d71b4f637';
-import { answersStrike, deniedBy } from './same-strike.js?v=7d71b4f637';
-import { buildStorylines, isOpinion } from './storylines.js?v=7d71b4f637';
-import { byDid, voicesFor } from './voices.js?v=7d71b4f637';
-import { storyStart } from './reports.js?v=7d71b4f637';
-import { servedSegment, viewOf, windowKey } from './views.js?v=7d71b4f637';
-import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=7d71b4f637';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=7d71b4f637';
+import { buildBrief } from './brief.js?v=fb1f7abd01';
+import { KEEP_PER_VOICE } from './snapshot.js?v=fb1f7abd01';
+import { rankPosts } from './rank.js?v=fb1f7abd01';
+import { sameHeadline } from './similar.js?v=fb1f7abd01';
+import { answersStrike, deniedBy } from './same-strike.js?v=fb1f7abd01';
+import { buildStorylines, isOpinion } from './storylines.js?v=fb1f7abd01';
+import { byDid, voicesFor } from './voices.js?v=fb1f7abd01';
+import { storyStart } from './reports.js?v=fb1f7abd01';
+import { servedSegment, viewOf, windowKey } from './views.js?v=fb1f7abd01';
+import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=fb1f7abd01';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=fb1f7abd01';
 
 const HOUR = 3_600_000;
 
@@ -226,7 +226,7 @@ export function topicIn(s, scope) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=7d71b4f637').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=fb1f7abd01').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -545,7 +545,7 @@ export function clearHeadline(s, now = new Date()) {
   return looksLikeHeadline(t) ? t : null;
 }
 
-export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=7d71b4f637';
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=fb1f7abd01';
 
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
@@ -1215,9 +1215,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=7d71b4f637').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=7d71b4f637').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=7d71b4f637').Voice[]} o.voices
+ * @param {import('./bsky.js?v=fb1f7abd01').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=fb1f7abd01').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=fb1f7abd01').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null, moreAlerts = [] }) {

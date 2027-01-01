@@ -14,7 +14,7 @@
 // outlet's feed, Bluesky account and Telegram channel count as one source.
 // Anything not listed is independent (tier 4 accounts are official).
 
-import { copyKeyOf, wireOf } from './copies.js?v=7d71b4f637';
+import { copyKeyOf, wireOf } from './copies.js?v=fb1f7abd01';
 
 /** Independence classes, most independent first. `short` is the label next to the source. */
 export const CLASSES = {
@@ -214,7 +214,7 @@ export function credibilityTag(v) {
 export const SIDE_NAMES = {
   IR: ["iran(?:ian)?(?:'s)?", 'tehran', 'irgc', 'revolutionary guards?', 'tasnim', 'fars', 'irna', 'press tv', 'khamenei', 'araghchi', 'pezeshkian'],
   IL: ["israel(?:i)?(?:'s)?", 'idf', 'netanyahu', 'katz'],
-  US: ['pentagon', 'centcom', 'white house', "u\\.?s\\.? (?:military|army|navy|officials?)", 'state department', 'hegseth', 'trump'],
+  US: ['pentagon', 'centcom', 'white house', "u\\.?s\\.? (?:military|army|navy|officials?)", 'state department', 'hegseth', 'trump', 'u\\.?s\\.?(?=\\s+den(?:ies|ied)\\b)'],
   RU: ["russia(?:n)?(?:'s)?", 'kremlin', 'moscow', 'tass', 'ria', 'putin', 'peskov', 'lavrov', 'zakharova'],
   UA: ["ukrain(?:e|ian)(?:'s)?", 'kyiv', 'zelensk(?:y|yy|iy)', 'general staff', 'sybiha'],
   BY: ['belarus(?:ian)?', 'minsk', 'lukashenko'],
@@ -223,7 +223,7 @@ export const SIDE_NAMES = {
   PS: ['hamas', 'gaza health ministry', 'palestinian health ministry'],
   LB: ['hezbollah', 'lebanese army'],
   QA: ['qatar(?:i)?', 'doha'],
-  SA: ['saudi(?: arabia)?', 'riyadh'],
+  SA: ['(?:saudi|arab)(?:-led)? coalition(?=\\s+(?:says?|said|claims?|claimed|accuses?|accused|reports?|reported|announce[sd]?)\\b)', 'saudi(?: arabia)?', 'riyadh'],
   AE: ['uae', 'emirati', 'abu dhabi'],
   BH: ['bahrain(?:i)?', 'manama'],
   Houthis: ['houthis?', 'ansar ?allah', 'yahya saree', 'saba'],
@@ -243,7 +243,8 @@ export function deniedLine(code) {
 }
 
 const VERB = "(?:says?|said|claims?|claimed|reports?|reported|announce[sd]?|warns?|warned|insists?|confirms?|confirmed|den(?:y|ies|ied)|accuses?|accused|tells?|told)";
-const WORDS = "(?:\\s+[\\w'’-]+){0,3}";
+// "Amid reported explosions" attributes nothing: a name before "amid" isn't the one reporting.
+const WORDS = "(?:\\s+(?!amid\\b)[\\w'’-]+){0,3}";
 // Words that mark a quoted source without naming its side ("…, spokesperson
 // says", "…: Army spokesman", "state media reported"). The side is then the
 // one the headline names.

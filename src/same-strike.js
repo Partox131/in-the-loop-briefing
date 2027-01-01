@@ -32,8 +32,8 @@
 //
 // Rule-based, no AI. Browser-safe: no Node imports.
 
-import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=7d71b4f637';
-import { wordsOf } from './similar.js?v=7d71b4f637';
+import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=fb1f7abd01';
+import { wordsOf } from './similar.js?v=fb1f7abd01';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -101,6 +101,8 @@ export function answersStrike(head) {
 const DENIAL_RE = new RegExp([
   // "denies carrying out strikes", "denies that the IDF carried out", "denies involvement"
   "\\bden(?:y|ies|ied|ying)\\s+(?:that\\s+)?(?:[\\w'’-]+\\s+){0,4}?(?:carrying out|carried out|conducting|conducted|launching|launched|striking|struck|bombing|bombed|(?:any )?(?:involvement|responsibility|role)|being behind|(?:was|is) behind)\\b",
+  // the side said to be hit: "Iran denies reports of strikes on Bandar Abbas" (31 Dec 2026)
+  "\\bden(?:y|ies|ied|ying)\\s+(?:(?:any|the|all|media|reports?|claims?|rumou?rs?|of)\\s+){0,4}(?:(?:us|u\\.s\\.|israeli|russian|ukrainian|american)\\s+)?(?:air ?|drone |missile )?strikes? (?:on|in|at|against|near)\\b",
   // "didn't conduct an air strike", "did not strike"
   "\\b(?:did(?:n['’]t| not)|has(?:n['’]t| not)|have(?:n['’]t| not))\\s+(?:carr(?:y|ied) out|conduct(?:ed)?|launch(?:ed)?|str(?:ike|uck)|bomb(?:ed)?|shell(?:ed)?)\\b",
   // "no strikes conducted"

@@ -21,10 +21,10 @@
 //
 // Rules only, no AI. Headlines never come from Telegram (its terms). Browser-safe.
 
-import { clearHeadline as lineOf, headOf, isEventText, isExplainer, isTopic, outletsOf, placeOf, plainHeadline, startOf, storyCard, topicIn, witnessOf } from './live.js?v=7d71b4f637';
-import { USA, WORLD } from './places.js?v=7d71b4f637';
-import { wordsOf } from './similar.js?v=7d71b4f637';
-import { storyOf } from './storylines.js?v=7d71b4f637';
+import { clearHeadline as lineOf, headOf, isEventText, isExplainer, isTopic, outletsOf, placeOf, plainHeadline, startOf, storyCard, topicIn, witnessOf } from './live.js?v=fb1f7abd01';
+import { USA, WORLD } from './places.js?v=fb1f7abd01';
+import { wordsOf } from './similar.js?v=fb1f7abd01';
+import { storyOf } from './storylines.js?v=fb1f7abd01';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
