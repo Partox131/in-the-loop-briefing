@@ -265,7 +265,7 @@ ${summaryHtml(page, summary, now)}
 <h2>What we follow</h2>
 <ul class="topics">${topics.map((t) => `<li><a href="/index.html?${page.seg ? `segment=${page.seg}&amp;` : ''}view=${esc(t.id)}"><b>${esc(t.label)}</b></a>${t.about ? `: ${esc(t.about)}` : ''}</li>`).join('')}</ul>
 ${(bg?.conflicts || []).map(conflictHtml).join('\n')}
-${bg && reviewed ? `<p class="meta">Background written by hand and checked on ${esc(day(reviewed))}. Every figure names who counted it.</p>` : ''}`;
+${bg && reviewed ? `<p class="meta">Background written by hand and checked on ${esc(day(reviewed))}.${bg.conflicts.filter((c) => c.updated > reviewed).map((c) => ` ${esc(c.title)}: updated ${esc(day(c.updated))}.`).join('')} Every figure names who counted it.</p>` : ''}`;
   const url = `${SITE}${page.slug}/`;
   const jsonLd = {
     '@context': 'https://schema.org',

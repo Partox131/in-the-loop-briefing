@@ -240,8 +240,8 @@
     "latin-america": {
       "title": "Why we're watching Latin America and the Caribbean",
       "kicker": "Venezuela · US strikes at sea · Cuba · Haiti · Mexico",
-      "teaser": "The United States is using force in its own hemisphere again: it seized Venezuela's leader, strikes boats at sea and squeezes Cuba, while Haiti fights its gangs.",
-      "lede": "In January 2026 US forces seized Nicolás Maduro in Caracas. Since September 2025 the US military has struck boats it says carry drugs, killing about 250 people. Cuba is short of fuel under a US oil embargo, a foreign-backed force is trying to take Haiti's capital back from armed gangs, and Washington keeps up pressure on Mexico's cartels.",
+      "teaser": "The United States is using force in its own hemisphere again: it seized Venezuela's leader, strikes boats at sea and bombed a shipyard in Havana, while Haiti fights its gangs.",
+      "lede": "In January 2026 US forces seized Nicolás Maduro in Caracas. Since September 2025 the US military has struck boats it says carry drugs, killing about 250 people. On 28 December 2026 US jets bombed a shipyard in Havana, after a year in which a US oil embargo left Cuba short of fuel. A foreign-backed force is trying to take Haiti's capital back from armed gangs, and Washington keeps up pressure on Mexico's cartels.",
       "focus": ["Venezuela", "Cuba", "Haiti"],
       "watch": ["Mexico", "Colombia"],
       "labels": [
@@ -309,17 +309,20 @@
         },
         {
           "id": "cuba",
-          "title": "Cuba under a US oil embargo",
+          "title": "Cuba and the United States",
           "sinceText": "Crisis since January 2026",
+          "updated": "2027-01-01",
           "started": [
             "On 29 January 2026 the United States declared an emergency and moved to punish countries that supply Cuba with oil. Mexico paused its shipments. In May Washington added sanctions on foreign firms working in Cuba's energy sector.",
-            "By June the island had run out of fuel oil: public transport stopped and blackouts lasted up to 22 hours a day. The US sends some aid through the Catholic Church."
+            "By June the island had run out of fuel oil: public transport stopped and blackouts lasted up to 22 hours a day. The US sends some aid through the Catholic Church.",
+            "On 28 December 2026 US jets bombed a naval shipyard in Havana, the most significant known US military action against Cuba since the Bay of Pigs in 1961, according to AP. President Trump said the target was a drone and missile programme that threatened the US. Cuba denies having weapons that threaten the US. It called the strike an act of aggression and broke off its remaining diplomatic ties with Washington."
           ],
           "goals": [
-            { "side": "United States", "text": "Force change in Cuba's communist government by cutting its oil and money. Trump said in November 2026 he would 'certainly consider' force." },
-            { "side": "Cuba's government", "text": "President Miguel Díaz-Canel and the Communist Party want to stay in power and say they will resist US pressure." }
+            { "side": "United States", "text": "Force change in Cuba's communist government by cutting its oil and money. Trump says the December strike was meant to destroy Cuba's drones and missiles, and has threatened a stronger attack if Cuba makes any offensive move." },
+            { "side": "Cuba's government", "text": "President Miguel Díaz-Canel and the Communist Party want to stay in power. They say they will answer any new attack, but also that serious talks are possible if the US respects Cuba." }
           ],
           "figures": [
+            { "value": "1", "label": "person reported injured in the 28 December strike, and no deaths reported", "source": "AP, via PBS News", "asOf": "2026-12-31", "url": "https://www.pbs.org/newshour/nation/cuba-signals-potential-for-dialogue-after-u-s-strikes-as-havana-sees-increased-military-presence" },
             { "value": "22 h", "label": "a day without power in the worst blackouts", "source": "Crisis24", "asOf": "2026-06-11", "url": "https://www.crisis24.com/en/articles/cuba-crisis-raises-risk-of-us-escalation-and-operational-disruption-0" },
             { "value": "1,353", "label": "political prisoners, counted by a Spain-based rights group", "source": "Congressional Research Service", "asOf": "2026-10-31", "url": "https://www.everycrsreport.com/files/2026-12-02_R49526_d84007d1202046932737f3bd98838a1fd99b1887.html" }
           ],
@@ -327,9 +330,11 @@
             { "date": "2026-01-29", "text": "US emergency order targets countries that supply Cuba with oil." },
             { "date": "2026-05-01", "text": "US sanctions on foreign firms in Cuba's energy sector." },
             { "date": "2026-05-13", "text": "Cuba says its fuel oil has run out." },
-            { "date": "2026-07-21", "text": "First flight of US humanitarian aid." }
+            { "date": "2026-07-21", "text": "First flight of US humanitarian aid." },
+            { "date": "2026-12-28", "text": "US jets bomb a naval shipyard in Havana. Cuba breaks off its remaining diplomatic ties and orders US diplomats to leave." },
+            { "date": "2026-12-31", "text": "Cuba's deputy foreign minister tells AP that serious talks with the US are possible. In a letter to Congress, US spy chiefs call Cuba a significant intelligence threat but do not say it was about to attack (RFE/RL)." }
           ],
-          "now": "Fuel and power shortages go on, and Washington has not ruled out force.",
+          "now": "We have seen no reports of further US strikes as of 1 January 2027. Trump has not ruled them out, and the US embassy has told Americans to consider leaving. Cuba has more soldiers on the streets of Havana but says it is open to talks. How big the drone threat was is disputed: the spy chiefs' letter says the US has only a limited view of Cuba's drone programme. Fuel and power shortages go on.",
           "places": ["cuba"]
         }
       ]
