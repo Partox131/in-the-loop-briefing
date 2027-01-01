@@ -19,8 +19,8 @@
 // Rules only, no AI. It reads what the map reads, so a story's status and
 // source count are the same on both. Runs in Node and in the browser.
 
-import { cleanHeadline, isAboutEvent, isExplainer, storyFacts } from './live.js?v=63e5c489dd';
-import { viewOf } from './views.js?v=63e5c489dd';
+import { cleanHeadline, isAboutEvent, isExplainer, storyFacts } from './live.js?v=4d5ef2c1e5';
+import { viewOf } from './views.js?v=4d5ef2c1e5';
 
 /** Segment keys as the map's address spells them ('' is Geopolitics), by their top node. */
 export const TODAY_SEGMENTS = [
@@ -146,13 +146,14 @@ export function regionCounts(doc, { demo = false, sort = true } = {}) {
 /** Whether something in segment `segment` and region `regionId` passes the page's filter (`show`: '' for everything). */
 const shown = (show, segment, regionId) => !show || (segment ? segment === show : regionId === show);
 
-/** The biggest open event of any segment that passes the filter, with the segment it is in; null when there is none. */
+/** The event to lead with: a sudden one in its first day, else the biggest open event of any segment that passes the filter, with the segment it is in; null when there is none. */
 function biggestEvent(doc, show) {
   let best = null;
   for (const { node, key, label } of TODAY_SEGMENTS) for (const e of doc?.segments?.[node]?.events || []) {
     if (!e?.lines?.length || !e.name) continue;
     if (show && !shown(show, key, placeIndex(doc.segments[node]).get(e.id)?.regionId)) continue;
-    if (!best || (e.sources || 0) > (best.event.sources || 0)) best = { event: e, node, key, label };
+    const more = Number(Boolean(e.surge)) - Number(Boolean(best?.event.surge)) || (e.sources || 0) - (best?.event.sources || 0);
+    if (!best || more > 0) best = { event: e, node, key, label };
   }
   return best;
 }
