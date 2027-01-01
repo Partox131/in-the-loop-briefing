@@ -21,14 +21,14 @@
 //
 // Pure functions only: tested in test/story-video.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=fb1f7abd01';
-import { storyKey, storyMapUrl } from './story-links.js?v=fb1f7abd01';
-import { tagUrl } from './utm.js?v=fb1f7abd01';
-import { wordsOf } from './similar.js?v=fb1f7abd01';
-import { rank, explain } from './post-score.js?v=fb1f7abd01';
-import { adviceFor } from './travel-advice.js?v=fb1f7abd01';
-import { COUNTRIES } from './events.js?v=fb1f7abd01';
-import { SIDE_LABEL } from './credibility.js?v=fb1f7abd01';
+import { lengthFor, LIMITS } from './social-publish.js?v=63e5c489dd';
+import { storyKey, storyMapUrl } from './story-links.js?v=63e5c489dd';
+import { tagUrl } from './utm.js?v=63e5c489dd';
+import { wordsOf } from './similar.js?v=63e5c489dd';
+import { rank, explain } from './post-score.js?v=63e5c489dd';
+import { adviceFor } from './travel-advice.js?v=63e5c489dd';
+import { COUNTRIES } from './events.js?v=63e5c489dd';
+import { SIDE_LABEL } from './credibility.js?v=63e5c489dd';
 
 /** Countries (src/events.js COUNTRIES) a text names, for travel advice. */
 const countriesIn = (text) => {

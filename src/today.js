@@ -19,8 +19,8 @@
 // Rules only, no AI. It reads what the map reads, so a story's status and
 // source count are the same on both. Runs in Node and in the browser.
 
-import { cleanHeadline, isAboutEvent, isExplainer, storyFacts } from './live.js?v=fb1f7abd01';
-import { viewOf } from './views.js?v=fb1f7abd01';
+import { cleanHeadline, isAboutEvent, isExplainer, storyFacts } from './live.js?v=63e5c489dd';
+import { viewOf } from './views.js?v=63e5c489dd';
 
 /** Segment keys as the map's address spells them ('' is Geopolitics), by their top node. */
 export const TODAY_SEGMENTS = [

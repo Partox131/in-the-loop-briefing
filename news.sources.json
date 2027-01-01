@@ -1995,6 +1995,7 @@
     },
     {
       "domain": "sh1n.org",
+      "fast": true,
       "name": "Shin (FromIran)",
       "affiliation": "Shin (FromIran)",
       "region": "Iran",
@@ -2715,6 +2716,7 @@
       },
       {
         "channel": "englishabuali",
+        "fast": true,
         "name": "Abu Ali Express (English)",
         "affiliation": "Abu Ali Express",
         "region": "Israel",
@@ -2728,6 +2730,7 @@
       },
       {
         "channel": "FotrosResistancee",
+        "fast": true,
         "name": "Fotros Resistance",
         "affiliation": "Fotros Resistance",
         "region": "Middle East",
@@ -2741,6 +2744,7 @@
       },
       {
         "channel": "RezistanceTrench1",
+        "fast": true,
         "name": "Resistance Trench",
         "affiliation": "Resistance Trench",
         "region": "Middle East",
@@ -2754,6 +2758,7 @@
       },
       {
         "channel": "ClashReport",
+        "fast": true,
         "name": "Clash Report",
         "affiliation": "Clash Report",
         "region": "international",
@@ -2767,6 +2772,7 @@
       },
       {
         "channel": "OSINTdefender",
+        "fast": true,
         "name": "OSINTdefender",
         "affiliation": "OSINTdefender",
         "region": "international",
@@ -2780,6 +2786,7 @@
       },
       {
         "channel": "LiveUAMap",
+        "fast": true,
         "name": "Liveuamap",
         "affiliation": "Liveuamap",
         "region": "international",
@@ -2793,6 +2800,7 @@
       },
       {
         "channel": "wfwitness",
+        "fast": true,
         "name": "WarFront Witness",
         "affiliation": "WarFront Witness",
         "region": "international",
@@ -2806,6 +2814,7 @@
       },
       {
         "channel": "Middle_East_Spectator",
+        "fast": true,
         "name": "Middle East Spectator",
         "affiliation": "Middle East Spectator",
         "region": "Middle East",
@@ -2819,6 +2828,7 @@
       },
       {
         "channel": "MiddleEastNow_Breaking",
+        "fast": true,
         "name": "Middle East Now",
         "affiliation": "Middle East Now",
         "region": "Middle East",
@@ -2832,6 +2842,7 @@
       },
       {
         "channel": "DefenderDome",
+        "fast": true,
         "name": "The Defender Dome",
         "affiliation": "The Defender Dome",
         "region": "international",
@@ -2858,6 +2869,7 @@
       },
       {
         "channel": "rnintel",
+        "fast": true,
         "name": "Rerum Novarum",
         "affiliation": "Rerum Novarum",
         "region": "international",
@@ -2871,6 +2883,7 @@
       },
       {
         "channel": "GeoPWatch",
+        "fast": true,
         "name": "Geopolitics Watch",
         "affiliation": "Geopolitics Watch",
         "region": "international",
@@ -2884,6 +2897,7 @@
       },
       {
         "channel": "DDGeopolitics",
+        "fast": true,
         "name": "DD Geopolitics",
         "affiliation": "DD Geopolitics",
         "region": "international",
@@ -2923,6 +2937,7 @@
       },
       {
         "channel": "osintlive",
+        "fast": true,
         "name": "OSINT Live",
         "affiliation": "OSINT Live",
         "region": "international",
@@ -2936,6 +2951,7 @@
       },
       {
         "channel": "Alsaa_plus_EN",
+        "fast": true,
         "name": "Alsaa Live News",
         "affiliation": "Alsaa Live News",
         "region": "Middle East",

@@ -16,9 +16,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makeHierarchy } from '../src/hierarchy.js?v=fb1f7abd01';
-import { makeOutlets, mergeArticles, parseFeed, parseTelegram, telegramOutlets } from '../src/news.js?v=fb1f7abd01';
-import { BIG } from '../src/world-news.js?v=fb1f7abd01';
+import { makeHierarchy } from '../src/hierarchy.js?v=63e5c489dd';
+import { makeOutlets, mergeArticles, parseFeed, parseTelegram, telegramOutlets } from '../src/news.js?v=63e5c489dd';
+import { BIG } from '../src/world-news.js?v=63e5c489dd';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'InTheLoopNewsCollector/0.1 (+https://inthelooplive.com/)';
@@ -153,6 +153,11 @@ export async function collectNews({ spec, hierarchy, node = 'politics', previous
     sources: report.sort((a, b) => (a.kind + (a.outlet || a.id)).localeCompare(b.kind + (b.outlet || b.id))),
     articles: kept,
   };
+}
+
+/** The sources read every 2 minutes by the server: first on strikes, never proof of one (`fast` in news.sources.json). */
+export function fastSources(spec) {
+  return { outlets: (spec.outlets || []).filter((o) => o.fast && !o.parked), telegram: { channels: (spec.telegram?.channels || []).filter((c) => c.fast) } };
 }
 
 async function readPrevious(where) {
