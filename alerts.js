@@ -154,7 +154,7 @@ itl-alerts[hidden]{display:none}
 <form>
 <fieldset><legend>Alert me about</legend>${TOPICS.map(box).join('')}</fieldset>
 <fieldset><legend>Which news</legend>
-${kind('breaking', 'Breaking', 'A new event, reported by at least 2 independent sources within 30 minutes')}
+${kind('breaking', 'Breaking', 'A new event, reported by at least 2 independent sources within 30 minutes. Also strikes that several Telegram channels report first, marked Unconfirmed')}
 ${kind('hot', 'Hot', 'A story still developing: something new in the last 2 hours, widely covered')}
 </fieldset>
 <fieldset><legend>When</legend>

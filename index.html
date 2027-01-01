@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://inthelooplive.com/og-image.png">
 <title>In the Loop: live map of world news, US and Canadian politics</title>
 <script>if (/[?&](node|since)=/.test(location.search)) location.replace('briefing.html' + location.search + location.hash);</script>
-<script src="/alerts.js?v=ed76817087" defer></script>
+<script src="/alerts.js?v=a3f3b0562a" defer></script>
 <script src="analytics.js?v=dd1dbf84eb"></script>
 <script src="signup.js?v=6d39c52842" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -669,6 +669,11 @@
   @keyframes lpulse { 50% { box-shadow: 0 0 0 7px transparent; } }
   .lpill .k, .lcard .k { flex: none; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pill-red); }
   .lpill.hot .k, .lcard .hot .k { color: var(--pill-hot); }
+  /* Early reports: no alarm colour, a hollow dot, because nobody has confirmed them (1 Jan 2027) */
+  .lpill.early .k, .lcard .early .k { color: inherit; }
+  .lpill.early .dot { background: none; border: 2px solid currentColor; box-shadow: none; animation: none; }
+  .lcard li.early { border: 1px dashed color-mix(in srgb, var(--bg) 45%, transparent); }
+  .lcard li.early > * { grid-column: 1 / -1; }
   .lpill .h { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; line-height: 1.3; overflow-wrap: anywhere; }
   .lpill .more { flex: none; color: color-mix(in srgb, var(--bg) 70%, transparent); font-weight: 500; padding-left: 9px; border-left: 1px solid color-mix(in srgb, var(--bg) 25%, transparent); white-space: nowrap; }
   .lpill .tally, .lcard .tally { --sq: var(--pill-red); flex: none; }
@@ -886,7 +891,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/latin-america/">Latin America and the Caribbean: Venezuela, Cuba, Haiti and Mexico</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=4d5ef2c1e5').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=4d5ef2c1e5');</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=a01f555397').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=a01f555397');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2482,22 +2487,31 @@
   // The day's big event leads it (28 Dec 2026, src/live.js leadWithEvent).
   const pillList = (d) => {
     const list = [...(d.breaking || []), ...(d.hot || [])];
-    return state.demo || !state.api?.live?.withEvent ? list : state.api.live.withEvent(list);
+    return withEarly(d, state.demo || !state.api?.live?.withEvent ? list : state.api.live.withEvent(list));
   };
+  // Early reports (src/early-reports.js, 1 Jan 2027): strikes several unverified
+  // channels name before outlets confirm them, always marked Unconfirmed, after
+  // Breaking and the day's big event, before Hot. Only where they are: the world map and their region.
+  function withEarly(d, list) {
+    const early = (state.api?.live?.early?.() || []).filter((e) => d.node.id === 'geopolitics' || d.node.id === e.region).map((e) => ({ ...e, kind: 'early' }));
+    const at = list.findIndex((b) => b.kind === 'hot' && !b.event);
+    return !early.length ? list : at < 0 ? [...list, ...early] : [...list.slice(0, at), ...early, ...list.slice(at)];
+  }
+  const KIND_CLASS = { hot: 'hot', early: 'early' };
   function livePill(d) {
     const list = pillList(d);
     if (!list.length || state.tour) return '';
     // "Just in" for a breaking story's first 15 minutes, then "Breaking" (19 Dec 2026, like the outlets)
-    const word = (b) => (b.kind === 'hot' ? 'Hot' : state.api?.live?.isJustIn?.(b.brokeAt) ? 'Just in' : 'Breaking');
-    const meta = (b) => b.event ? `<span>${plural(b.outlets, 'source')}</span><span>Since ${esc(clockOf(b.since, Date.now()))}</span><span>Latest ${esc(ago(b.latest))}</span>` : `${squares(b.tally, b.status)}<span>${esc(factsLine(b) || plural(b.outlets, 'source'))}</span><span>${esc(b.topicLabel)}</span><span>${esc(ago(b.brokeAt || b.firstSeen))}</span>`;
+    const word = (b) => (b.kind === 'early' ? 'Unconfirmed' : b.kind === 'hot' ? 'Hot' : state.api?.live?.isJustIn?.(b.brokeAt) ? 'Just in' : 'Breaking');
+    const meta = (b) => b.kind === 'early' ? `<span>From ${plural(b.channels.length, 'unverified channel')}: ${esc(b.channels.slice(0, 3).join(', '))}${b.channels.length > 3 ? ` and ${b.channels.length - 3} more` : ''}</span><span>${esc(ago(b.at))}</span><span>Channels are often first and sometimes wrong. Not confirmed by news outlets yet.</span>` : b.event ? `<span>${plural(b.outlets, 'source')}</span><span>Since ${esc(clockOf(b.since, Date.now()))}</span><span>Latest ${esc(ago(b.latest))}</span>` : `${squares(b.tally, b.status)}<span>${esc(factsLine(b) || plural(b.outlets, 'source'))}</span><span>${esc(b.topicLabel)}</span><span>${esc(ago(b.brokeAt || b.firstSeen))}</span>`;
     // A story outside our topics (src/world-news.js, 26 Dec 2026) has no place on the map: it opens the main report.
-    const openBtn = (b) => (b.world && b.topicId === 'world-news'
+    const openBtn = (b) => (b.kind === 'early' ? '' : b.world && b.topicId === 'world-news'
       ? `<a class="go" href="${safeUrl(b.url)}" target="_blank" rel="noopener" aria-label="Read ${esc(b.headline)}">Read ›</a>`
       : b.event ? `<button class="go" data-event="${esc(b.topicId)}" aria-label="Open everything on ${esc(b.headline)}">Open ›</button>`
       : `<button class="go" data-alert="${esc(b.id)}" aria-label="Open ${esc(b.headline)}">Open ›</button>`);
     if (state.pillOpen) {
-      return `<div class="lcard" role="dialog" aria-label="Breaking and hot news"><div class="lhead"><span>Live now in ${esc(d.node.label)}</span><button data-lpill aria-label="Close">×</button></div>
-        <ul>${list.slice(0, 8).map((b) => `<li class="${b.kind === 'hot' ? 'hot' : 'brk'}"><span class="k">● ${word(b)}</span><span class="h">${esc(b.headline)}${b.denied ? `. ${esc(denyText(b.denied))}.` : ''}</span><span class="m">${meta(b)}</span>${openBtn(b)}</li>`).join('')}</ul></div>`;
+      return `<div class="lcard" role="dialog" aria-label="Breaking, unconfirmed and hot news"><div class="lhead"><span>Live now in ${esc(d.node.label)}</span><button data-lpill aria-label="Close">×</button></div>
+        <ul>${list.slice(0, 8).map((b) => `<li class="${KIND_CLASS[b.kind] || 'brk'}"><span class="k">● ${word(b)}</span><span class="h">${esc(b.headline)}${b.denied ? `. ${esc(denyText(b.denied))}.` : ''}</span><span class="m">${meta(b)}</span>${openBtn(b)}</li>`).join('')}</ul></div>`;
     }
     const [top] = list;
     const rest = list.length - 1;
@@ -2506,8 +2520,8 @@
     // Two lines (UI review S5): "Hot · 8 sources · Yemen and Red Sea" in
     // words, then the headline on up to two lines. The squares stay in the
     // opened card, where they have a caption.
-    const n = top.event ? `${plural(top.outlets, 'source')}, ${PHONE() ? '' : 'latest '}${ago(top.latest)}` : factsLine(top) || plural(top.outlets, 'source');
-    return `<div role="status"><button class="lpill${top.kind === 'hot' ? ' hot' : ''}" data-lpill aria-expanded="false" aria-label="${word(top)}, ${esc(n)}: ${esc(top.headline)}${top.denied ? `. ${esc(denyText(top.denied))}` : ''}${rest ? `, and ${rest} more` : ''}. Show all"><span class="dot"></span><span class="tx"><span class="ln"><span class="k">${word(top)}</span>${top.kind !== 'hot' && top.brokeAt ? ` <span>${esc(ago(top.brokeAt))}</span>` : ''}${top.denied ? ` <span>${esc(denyText(top.denied))}</span>` : ''} <span>${esc(PHONE() ? n.replace(/^Confirmed by | independent/g, '') : n.replace(' independent', ''))}</span>${top.topicLabel && !top.event ? ` <span>${esc(top.topicLabel)}</span>` : ''}</span><span class="h">${esc(top.headline)}</span></span>${moreText ? `<span class="more">${moreText}</span>` : ''}</button></div>`;
+    const n = top.kind === 'early' ? `${plural(top.channels.length, 'channel')}, ${ago(top.at)}` : top.event ? `${plural(top.outlets, 'source')}, ${PHONE() ? '' : 'latest '}${ago(top.latest)}` : factsLine(top) || plural(top.outlets, 'source');
+    return `<div role="status"><button class="lpill${KIND_CLASS[top.kind] ? ` ${KIND_CLASS[top.kind]}` : ''}" data-lpill aria-expanded="false" aria-label="${word(top)}, ${esc(n)}: ${esc(top.headline)}${top.denied ? `. ${esc(denyText(top.denied))}` : ''}${rest ? `, and ${rest} more` : ''}. Show all"><span class="dot"></span><span class="tx"><span class="ln"><span class="k">${word(top)}</span>${top.kind !== 'hot' && top.brokeAt ? ` <span>${esc(ago(top.brokeAt))}</span>` : ''}${top.denied ? ` <span>${esc(denyText(top.denied))}</span>` : ''} <span>${esc(PHONE() ? n.replace(/^Confirmed by | independent/g, '') : n.replace(' independent', ''))}</span>${top.topicLabel && !top.event ? ` <span>${esc(top.topicLabel)}</span>` : ''}</span><span class="h">${esc(top.headline)}</span></span>${moreText ? `<span class="more">${moreText}</span>` : ''}</button></div>`;
   }
 
   // The map key (Inspora review, 2 Dec 2026, from its "fabric map"): a small
@@ -3278,7 +3292,7 @@
       state.pillOpen = !state.pillOpen;
       window.itlTrack?.('live_pill', { open: state.pillOpen });
       render();
-      app.querySelector(state.pillOpen ? '.lcard .go' : '.lpill')?.focus({ preventScroll: true });
+      app.querySelector(state.pillOpen ? '.lcard .go, .lcard [data-lpill]' : '.lpill')?.focus({ preventScroll: true });
     }));
     app.querySelector('.lcard')?.addEventListener('keydown', (e) => { if (e.key === 'Escape') { state.pillOpen = false; render(); app.querySelector('.lpill')?.focus({ preventScroll: true }); } });
     // Any other tap on the map closes the card.
@@ -3789,6 +3803,8 @@
       if (state.story) needStories().then(() => openStoryLink(state.story));
       // An alert's deep link: the exact story it named.
       if (state.alertLink) openAlertLink(state.alertLink);
+      // An early report's push opens the card that lists it, or the Breaking story it became.
+      else if (params.has('early') && pillList(state.data).length) { state.pillOpen = true; refresh(); }
       // Free event data (travel advice, quakes, fires, UCDP): drawn when it arrives.
       const loadEv = () => state.api.loadEvents?.().then((doc) => { if (doc) refresh(); }).catch(() => {});
       loadEv();
