@@ -1,8 +1,8 @@
 // Turn a brief (see brief.js) into the JSON the briefing web page renders.
 // Kept separate from the server so it's easy to test and to reuse.
 
-import { alertOf, headlineOf, isTopic, storyFacts, storyHeadline, segmentOf, stageTrack, startOf, tallyOf, trail } from './live.js?v=7d71b4f637';
-import { TIER_NAME } from './voices.js?v=7d71b4f637';
+import { alertOf, headlineOf, isTopic, storyFacts, storyHeadline, segmentOf, stageTrack, startOf, tallyOf, trail } from './live.js?v=fb1f7abd01';
+import { TIER_NAME } from './voices.js?v=fb1f7abd01';
 
 const HOUR = 3_600_000;
 // Story statuses that make the Key developments list.
@@ -121,8 +121,8 @@ export function outlets(posts, { top = 8 } = {}) {
 }
 
 /**
- * @param {Awaited<ReturnType<import('./brief.js?v=7d71b4f637').buildBrief>>} brief
- * @param {ReturnType<import('./hierarchy.js?v=7d71b4f637').makeHierarchy>} h
+ * @param {Awaited<ReturnType<import('./brief.js?v=fb1f7abd01').buildBrief>>} brief
+ * @param {ReturnType<import('./hierarchy.js?v=fb1f7abd01').makeHierarchy>} h
  */
 export function briefView(brief, h, { now = new Date() } = {}) {
   const id = brief.node.id;
