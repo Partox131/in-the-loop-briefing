@@ -6,17 +6,17 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=4d5ef2c1e5';
-import { KEEP_PER_VOICE } from './snapshot.js?v=4d5ef2c1e5';
-import { rankPosts } from './rank.js?v=4d5ef2c1e5';
-import { sameHeadline } from './similar.js?v=4d5ef2c1e5';
-import { answersStrike, deniedBy } from './same-strike.js?v=4d5ef2c1e5';
-import { buildStorylines, isOpinion } from './storylines.js?v=4d5ef2c1e5';
-import { byDid, voicesFor } from './voices.js?v=4d5ef2c1e5';
-import { storyStart } from './reports.js?v=4d5ef2c1e5';
-import { servedSegment, viewOf, windowKey } from './views.js?v=4d5ef2c1e5';
-import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=4d5ef2c1e5';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=4d5ef2c1e5';
+import { buildBrief } from './brief.js?v=a01f555397';
+import { KEEP_PER_VOICE } from './snapshot.js?v=a01f555397';
+import { rankPosts } from './rank.js?v=a01f555397';
+import { sameHeadline } from './similar.js?v=a01f555397';
+import { answersStrike, deniedBy } from './same-strike.js?v=a01f555397';
+import { buildStorylines, isOpinion } from './storylines.js?v=a01f555397';
+import { byDid, voicesFor } from './voices.js?v=a01f555397';
+import { storyStart } from './reports.js?v=a01f555397';
+import { servedSegment, viewOf, windowKey } from './views.js?v=a01f555397';
+import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=a01f555397';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=a01f555397';
 
 const HOUR = 3_600_000;
 
@@ -226,7 +226,7 @@ export function topicIn(s, scope) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=4d5ef2c1e5').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=a01f555397').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -545,7 +545,7 @@ export function clearHeadline(s, now = new Date()) {
   return looksLikeHeadline(t) ? t : null;
 }
 
-export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=4d5ef2c1e5';
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=a01f555397';
 
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
@@ -1217,9 +1217,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=4d5ef2c1e5').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=4d5ef2c1e5').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=4d5ef2c1e5').Voice[]} o.voices
+ * @param {import('./bsky.js?v=a01f555397').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=a01f555397').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=a01f555397').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null, moreAlerts = [] }) {
@@ -1372,6 +1372,8 @@ export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', l
     event: (id) => served?.events?.find((e) => e.id === id) || null,
     /** A view's Breaking and Hot, the big event first (leadWithEvent). */
     withEvent: (alerts) => leadWithEvent(alerts, served?.events || []),
+    /** Strikes several channels name before outlets confirm them (src/early-reports.js), from the server's views; an hour at most. */
+    early: (now = new Date()) => (served?.early || []).filter((e) => now - Date.parse(e.latest) < 3_600_000),
     /** Region > topic > story for a node, for breadcrumbs. */
     trail: (id) => trail(h, id),
     /** The 3D model a node is drawn as (the White House…), or null. */
