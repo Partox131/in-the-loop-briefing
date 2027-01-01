@@ -2020,7 +2020,7 @@
       ${factsBlock(regionOf(state.view).id, bg)}
       ${conflicts}
       <p class="fine"><a href="/${esc(regionOf(state.view).id)}/">Read the background as a page you can share</a> <a style="margin-left:12px" href="/about/">How In the Loop works</a></p>
-      <p class="fine">Written by In the Loop on ${esc(dateText(state.bg.reviewed))} from the sources linked, and updated by hand. Figures are the latest we found that day, not live. Death tolls in wars are hard to verify and sources count differently, so we name who counted.</p>
+      <p class="fine">Written by In the Loop on ${esc(dateText(state.bg.reviewed))} from the sources linked, and updated by hand.${bg.conflicts.filter((c) => c.updated > state.bg.reviewed).map((c) => ` ${esc(c.title)}: updated ${esc(dateText(c.updated))}.`).join('')} Figures are the latest we found that day, not live. Death tolls in wars are hard to verify and sources count differently, so we name who counted.</p>
     </section>`;
   }
 
