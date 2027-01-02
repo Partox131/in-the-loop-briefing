@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T19:48:11.252Z",
+  "generatedAt": "2027-01-02T20:04:04.092Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 2464,
-      "posts": 4608,
-      "confirmed": 188,
+      "stories": 2475,
+      "posts": 4621,
+      "confirmed": 187,
       "disputed": 3,
-      "newStories": 572,
+      "newStories": 575,
       "busiestPlace": "War in Iran",
       "top": [
         {
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 142,
+      "stories": 143,
       "posts": 213,
       "confirmed": 15,
       "disputed": 0,
-      "newStories": 34,
+      "newStories": 33,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -459,7 +459,7 @@
       "posts": 246,
       "confirmed": 6,
       "disputed": 0,
-      "newStories": 69,
+      "newStories": 70,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -604,11 +604,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 194,
-      "posts": 241,
+      "stories": 192,
+      "posts": 239,
       "confirmed": 12,
       "disputed": 0,
-      "newStories": 68,
+      "newStories": 69,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -759,7 +759,7 @@
       "posts": 39,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 9,
+      "newStories": 10,
       "busiestPlace": "Alberta",
       "top": [
         {
