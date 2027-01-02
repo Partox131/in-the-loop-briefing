@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T18:59:54.680Z",
+  "generatedAt": "2027-01-02T19:15:51.992Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,31 +8,31 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 2380,
-      "posts": 4464,
-      "confirmed": 173,
+      "stories": 2409,
+      "posts": 4527,
+      "confirmed": 182,
       "disputed": 3,
-      "newStories": 586,
+      "newStories": 585,
       "busiestPlace": "War in Iran",
       "top": [
         {
-          "headline": "Live updates: Trump claims supreme leader Ayatollah Mojtaba Khamenei has been killed, Iran denies",
-          "url": "https://bsky.app/profile/apnews.com/post/3n65bleyzvw27",
+          "headline": "Mojtaba Khamenei: Iran's supreme leader Trump claims ‘killed' by US, Israel",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n65finmagj24",
           "page": "https://inthelooplive.com/story/u50pgj7m/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Associated Press",
             "Al Jazeera",
             "New York Times",
-            "Bloomberg",
+            "France 24",
+            "CBS News",
             "USA Today",
             "Washington Post"
           ],
-          "outletCount": 51,
+          "outletCount": 47,
           "place": "War in Iran",
           "firstSeen": "2027-01-01T22:26:32.000Z",
-          "lastSeen": "2027-01-02T18:50:01.489Z"
+          "lastSeen": "2027-01-02T19:15:36.000Z"
         },
         {
           "headline": "Saeed Jalili, Ali Bagheri Kani among 5 Iranian officials killed in US-Israeli strikes: What to know",
@@ -149,23 +149,23 @@
           "lastSeen": "2027-01-02T17:30:00.000Z"
         },
         {
-          "headline": "Israeli strike collapses Iran's Natanz nuclear facility, defense official says.",
-          "url": "https://www.ynetnews.com/article/s1dzcuiz7g",
+          "headline": "The IDF says dozens of Israeli fighter jets struck underground uranium-enrichment halls at Iran’s Natanz nuclear facility, along with infrastructure supporting enrichment and cent…",
+          "url": "https://t.me/ILTVnews/9657",
           "page": "https://inthelooplive.com/story/fvdcy3ys/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "ILTV",
             "Ynet News",
             "CiberCuba",
+            "TASS",
             "The Cradle",
-            "Times of Israel",
-            "New York Post",
-            "Israel Defense Forces"
+            "Times of Israel"
           ],
-          "outletCount": 15,
+          "outletCount": 18,
           "place": "Strikes on Iranian sites",
           "firstSeen": "2027-01-02T11:06:43.000Z",
-          "lastSeen": "2027-01-02T17:37:57.000Z"
+          "lastSeen": "2027-01-02T18:57:58.000Z"
         }
       ],
       "breaking": [],
@@ -176,50 +176,13 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 137,
-      "posts": 215,
-      "confirmed": 16,
+      "stories": 143,
+      "posts": 214,
+      "confirmed": 15,
       "disputed": 0,
       "newStories": 38,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
-        {
-          "headline": "Missile alerts issued across Ukraine after New Year ceasefire ends",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n63j5jrfyb2k",
-          "page": "https://inthelooplive.com/?alert=q93896rf&topic=ukraine-war",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Al Jazeera",
-            "Guardian",
-            "France 24",
-            "CNA",
-            "TASS",
-            "Anadolu Agency"
-          ],
-          "outletCount": 8,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2027-01-01T19:03:09.000Z",
-          "lastSeen": "2027-01-02T08:59:58.000Z"
-        },
-        {
-          "headline": "Zelenskyy warns Russia preparing 'massive' new missile strikes",
-          "url": "https://bsky.app/profile/euronews.com/post/3n64wvelram2j",
-          "page": "https://inthelooplive.com/story/cpxshlkb/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Euronews",
-            "Kyiv Post",
-            "Ukrainska Pravda",
-            "Interfax-Ukraine",
-            "Ukrinform"
-          ],
-          "outletCount": 5,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2027-01-02T13:17:00.000Z",
-          "lastSeen": "2027-01-02T14:40:51.468Z"
-        },
         {
           "headline": "Russia violated second stage of ceasefire 9,775 times, 16 civilians killed - General Staff.",
           "url": "https://t.me/interfaxuk_eng/52388",
@@ -238,26 +201,9 @@
           "lastSeen": "2027-01-02T09:14:06.000Z"
         },
         {
-          "headline": "Russia resumes air strikes on Ukraine after fragile truce ends.",
-          "url": "https://www.channelnewsasia.com/world/russia-resumes-air-strike-ukraine-truce-6747016",
-          "page": "https://inthelooplive.com/story/6lluiilw/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CNA",
-            "Arab News",
-            "Daily Sabah",
-            "South China Morning Post"
-          ],
-          "outletCount": 4,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2027-01-02T05:53:52.000Z",
-          "lastSeen": "2027-01-02T17:51:59.000Z"
-        },
-        {
           "headline": "Injury toll from Russian strike on apartment building in Sumy rises to 14.",
           "url": "https://www.ukrinform.net/rubric-ato/4201188-injury-toll-from-russian-strike-on-apartment-building-in-sumy-rises-to-14.html",
-          "page": "https://inthelooplive.com/story/zrrkic6k/",
+          "page": "https://inthelooplive.com/?alert=qb9acr36&topic=ukraine-cities",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -269,6 +215,38 @@
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2027-01-02T00:02:00.000Z",
           "lastSeen": "2027-01-02T13:39:00.000Z"
+        },
+        {
+          "headline": "Zelenskyy warns Russia preparing 'massive' new missile strikes",
+          "url": "https://bsky.app/profile/euronews.com/post/3n64wvelram2j",
+          "page": "https://inthelooplive.com/story/cpxshlkb/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Euronews",
+            "Ukrainska Pravda",
+            "Interfax-Ukraine"
+          ],
+          "outletCount": 3,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2027-01-02T13:21:16.000Z",
+          "lastSeen": "2027-01-02T14:40:51.468Z"
+        },
+        {
+          "headline": "New 500-for-500 prisoner swap gets final confirmation – Ukrainian negotiator",
+          "url": "https://bsky.app/profile/pravda.ua/post/3n654b4lqxs23",
+          "page": "https://inthelooplive.com/story/ueur0rdy/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Ukrainska Pravda",
+            "Ukrinform",
+            "OSINT Live"
+          ],
+          "outletCount": 3,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2027-01-02T14:53:00.000Z",
+          "lastSeen": "2027-01-02T16:20:49.000Z"
         },
         {
           "headline": "Fire caused by Russian attack in Kyiv’s Sviatoshynskyi district brought under control.",
@@ -285,6 +263,22 @@
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2027-01-02T08:03:25.000Z",
           "lastSeen": "2027-01-02T12:28:00.000Z"
+        },
+        {
+          "headline": "Russia resumes air strikes on Ukraine after fragile truce ends.",
+          "url": "https://www.channelnewsasia.com/world/russia-resumes-air-strike-ukraine-truce-6747016",
+          "page": "https://inthelooplive.com/story/6lluiilw/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNA",
+            "Arab News",
+            "Daily Sabah"
+          ],
+          "outletCount": 3,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2027-01-02T09:34:48.000Z",
+          "lastSeen": "2027-01-02T17:51:59.000Z"
         },
         {
           "headline": "Zelenskyy thanks Trump for mediating prisoner swaps, holiday ceasefires with Russia.",
@@ -335,21 +329,6 @@
       "busiestPlace": "Taiwan",
       "top": [
         {
-          "headline": "Xinjiang MERS outbreak poses low risk to Taiwan: CDC.",
-          "url": "https://focustaiwan.tw/society/202701020011",
-          "page": "https://inthelooplive.com/?alert=vatpob8u&topic=taiwan",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Central News Agency",
-            "Bloomberg"
-          ],
-          "outletCount": 2,
-          "place": "Taiwan",
-          "firstSeen": "2027-01-01T23:00:19.000Z",
-          "lastSeen": "2027-01-02T10:35:33.000Z"
-        },
-        {
           "headline": "Beijing teases retaliatory measures after Trump bans Chinese cars in US.",
           "url": "https://www.washingtonexaminer.com/news/business/4849852/beijing-teases-retaliatory-measures-after-trump-bans-chinese-cars-in-us/",
           "page": "https://inthelooplive.com/story/xanh5nmz/",
@@ -363,6 +342,21 @@
           "place": "Beijing and US–China",
           "firstSeen": "2027-01-01T20:08:26.000Z",
           "lastSeen": "2027-01-01T22:08:54.000Z"
+        },
+        {
+          "headline": "Xinjiang MERS outbreak poses low risk to Taiwan: CDC.",
+          "url": "https://focustaiwan.tw/society/202701020011",
+          "page": "https://inthelooplive.com/?alert=vatpob8u&topic=taiwan",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Central News Agency",
+            "Bloomberg"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2027-01-01T23:00:19.000Z",
+          "lastSeen": "2027-01-02T10:35:33.000Z"
         },
         {
           "headline": "Middle East offices to step up assistance after U.S., Israel bomb Iran: MOFA.",
@@ -461,11 +455,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 181,
-      "posts": 242,
+      "stories": 187,
+      "posts": 246,
       "confirmed": 6,
       "disputed": 0,
-      "newStories": 61,
+      "newStories": 68,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -488,9 +482,9 @@
           "lastSeen": "2027-01-02T13:38:00.000Z"
         },
         {
-          "headline": "Colombian air strike kills 31 drug traffickers in La Guajira region, President De la Espriella announces",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n64kofxr3e2u",
-          "page": "https://inthelooplive.com/?alert=y6aq4lla&topic=colombia",
+          "headline": "Colombia’s president says strike on drug trafficking group kills 31.",
+          "url": "https://www.aljazeera.com/news/2027/1/2/colombias-president-says-strike-on-drug-trafficking-group-kills-31?traffic_source=rss",
+          "page": "https://inthelooplive.com/?alert=cl4u5q1j&topic=colombia",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -588,20 +582,19 @@
           "lastSeen": "2027-01-02T15:09:16.000Z"
         },
         {
-          "headline": "Mike Waltz becomes White House press secretary as Trump weighs escalation in Cuba, Iran.",
-          "url": "https://japantoday.com/category/world/mike-waltz-becomes-white-house-press-secretary-as-trump-weighs-escalation-in-cuba-iran",
-          "page": "https://inthelooplive.com/?alert=nxv2jy1d&topic=cuba",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
+          "headline": "Cubans fear more US strikes as Iran conflict kicks off.",
+          "url": "https://www.al-monitor.com/originals/2027/01/cubans-fear-more-us-strikes-iran-conflict-kicks",
+          "page": "https://inthelooplive.com/?alert=eb15usbk&topic=cuba",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Japan Today",
-            "PBS",
-            "Associated Press"
+            "Al-Monitor",
+            "Prensa Latina"
           ],
-          "outletCount": 3,
+          "outletCount": 2,
           "place": "Cuba",
-          "firstSeen": "2027-01-01T19:00:14.000Z",
-          "lastSeen": "2027-01-01T20:33:21.000Z"
+          "firstSeen": "2027-01-02T16:29:19.000Z",
+          "lastSeen": "2027-01-02T18:30:28.000Z"
         }
       ],
       "breaking": [],
@@ -612,11 +605,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 184,
-      "posts": 235,
-      "confirmed": 12,
+      "stories": 186,
+      "posts": 236,
+      "confirmed": 13,
       "disputed": 0,
-      "newStories": 62,
+      "newStories": 64,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -637,25 +630,6 @@
           "place": "Hearings and investigations",
           "firstSeen": "2027-01-02T00:46:15.000Z",
           "lastSeen": "2027-01-02T16:13:47.000Z"
-        },
-        {
-          "headline": "'Making a Murderer' subject gets chance at early parole",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n64pprzkc72c",
-          "page": "https://inthelooplive.com/story/lnjeko0q/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "USA Today",
-            "Guardian",
-            "Independent",
-            "The Washington Sun",
-            "Associated Press",
-            "New York Times"
-          ],
-          "outletCount": 6,
-          "place": "States",
-          "firstSeen": "2027-01-01T19:06:18.000Z",
-          "lastSeen": "2027-01-02T12:30:20.000Z"
         },
         {
           "headline": "Trump: \"The Democrats…want to impeach President Trump for doing what everybody said had to be done.\"",
@@ -694,6 +668,24 @@
           "lastSeen": "2027-01-02T07:48:36.000Z"
         },
         {
+          "headline": "‘Making a Murderer’ subject Brendan Dassey’s life sentence commuted by Wisconsin governor.",
+          "url": "https://www.theguardian.com/us-news/2027/jan/01/brendan-dassey-commutation-making-a-murderer-wisconsin",
+          "page": "https://inthelooplive.com/story/lnjeko0q/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Guardian",
+            "USA Today",
+            "Independent",
+            "The Washington Sun",
+            "New York Times"
+          ],
+          "outletCount": 5,
+          "place": "States",
+          "firstSeen": "2027-01-01T19:47:20.000Z",
+          "lastSeen": "2027-01-02T12:30:20.000Z"
+        },
+        {
           "headline": "Trump raises tariff on Canadian autos",
           "url": "https://www.taipeitimes.com/News/biz/archives/2027/01/02/2003870470",
           "page": "https://inthelooplive.com/story/4hkkwf4a/",
@@ -709,22 +701,6 @@
           "place": "Tariffs and trade",
           "firstSeen": "2027-01-01T19:19:33.000Z",
           "lastSeen": "2027-01-02T00:00:00.000Z"
-        },
-        {
-          "headline": "In his annual year-end report, Supreme Court Chief Justice John Roberts called for “mutual respect” between political leaders and the high court.",
-          "url": "https://bsky.app/profile/wsj.com/post/3n62vauhw3g2s",
-          "page": "https://inthelooplive.com/story/0a1gt3zn/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Wall Street Journal",
-            "USA Today",
-            "Law Dork"
-          ],
-          "outletCount": 3,
-          "place": "Supreme Court",
-          "firstSeen": "2027-01-01T19:04:02.985Z",
-          "lastSeen": "2027-01-02T02:57:41.536Z"
         },
         {
           "headline": "Stephen Miller Declares His 2027 Priority: What Is NPSM-7?",
@@ -757,6 +733,21 @@
           "place": "White House",
           "firstSeen": "2027-01-01T21:17:21.000Z",
           "lastSeen": "2027-01-01T22:47:41.000Z"
+        },
+        {
+          "headline": "The new Texas A.G. reversed course in a longtime DACA challenge — a sign of the new era in Texas",
+          "url": "https://bsky.app/profile/chrisgeidner.bsky.social/post/3n63pd3g53c27",
+          "page": "https://inthelooplive.com/story/l363z8el/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Law Dork",
+            "New York Times"
+          ],
+          "outletCount": 2,
+          "place": "Immigration enforcement",
+          "firstSeen": "2027-01-02T02:50:34.790Z",
+          "lastSeen": "2027-01-02T05:58:53.002Z"
         }
       ],
       "breaking": [],
@@ -767,11 +758,11 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 34,
-      "posts": 39,
+      "stories": 33,
+      "posts": 38,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 12,
+      "newStories": 9,
       "busiestPlace": "Alberta",
       "top": [
         {
@@ -849,20 +840,6 @@
           "lastSeen": "2027-01-02T13:06:47.837Z"
         },
         {
-          "headline": "Man, 70, dies in hospital after home invasion in Edmonton, police say",
-          "url": "https://www.winnipegfreepress.com/uncategorized/2027/01/02/man-70-dies-in-hospital-after-home-invasion-in-edmonton-police-say",
-          "page": "https://inthelooplive.com/?segment=ca&alert=kac2lsxr&topic=alberta",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 1,
-          "place": "Alberta",
-          "firstSeen": "2027-01-02T18:34:40.000Z",
-          "lastSeen": "2027-01-02T18:34:40.000Z"
-        },
-        {
           "headline": "Maximizing the Impact of U.S. Chip Controls in Southeast Asia",
           "url": "https://bsky.app/profile/csis.org/post/3n65c5jd77y2l",
           "page": "https://inthelooplive.com/?segment=ca&alert=j15c6rwc&topic=ca-security",
@@ -875,6 +852,20 @@
           "place": "RCMP, CSIS and foreign interference",
           "firstSeen": "2027-01-02T18:00:08.760Z",
           "lastSeen": "2027-01-02T18:00:08.760Z"
+        },
+        {
+          "headline": "Man, 70, dies in hospital after home invasion in Edmonton, police say",
+          "url": "https://www.winnipegfreepress.com/uncategorized/2027/01/02/man-70-dies-in-hospital-after-home-invasion-in-edmonton-police-say",
+          "page": "https://inthelooplive.com/?segment=ca&alert=kac2lsxr&topic=alberta",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 1,
+          "place": "Alberta",
+          "firstSeen": "2027-01-02T18:34:40.000Z",
+          "lastSeen": "2027-01-02T18:34:40.000Z"
         },
         {
           "headline": "Will Quebec’s Conservatives replace the CAQ on the province’s political landscape?",
