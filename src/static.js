@@ -10,24 +10,24 @@
 // as the fallback (src/snapshot.js). Add ?direct=1 to the URL to skip the
 // server, or ?snapshot=<url> to try another one.
 
-import { BskyClient } from './bsky.js?v=31078e1e77';
-import { buildBrief } from './brief.js?v=31078e1e77';
-import { evidenceFor, gazetteerFrom } from './events.js?v=31078e1e77';
-import { project } from './geo.js?v=31078e1e77';
-import { makeHierarchy } from './hierarchy.js?v=31078e1e77';
-import { subscribePosts } from './jetstream.js?v=31078e1e77';
-import { makeLive, SEGMENTS, segmentOf } from './live.js?v=31078e1e77';
-import { newsPosts } from './news.js?v=31078e1e77';
-import * as who from './reports.js?v=31078e1e77';
-import * as shareCard from './share-card.js?v=31078e1e77';
-import * as storyLinks from './story-links.js?v=31078e1e77';
-import { SnapshotClient } from './snapshot.js?v=31078e1e77';
-import { makeVoice } from './voices.js?v=31078e1e77';
-import { briefView } from './view.js?v=31078e1e77';
+import { BskyClient } from './bsky.js?v=930f6e361c';
+import { buildBrief } from './brief.js?v=930f6e361c';
+import { evidenceFor, gazetteerFrom } from './events.js?v=930f6e361c';
+import { project } from './geo.js?v=930f6e361c';
+import { makeHierarchy } from './hierarchy.js?v=930f6e361c';
+import { subscribePosts } from './jetstream.js?v=930f6e361c';
+import { makeLive, SEGMENTS, segmentOf } from './live.js?v=930f6e361c';
+import { newsPosts } from './news.js?v=930f6e361c';
+import * as who from './reports.js?v=930f6e361c';
+import * as shareCard from './share-card.js?v=930f6e361c';
+import * as storyLinks from './story-links.js?v=930f6e361c';
+import { SnapshotClient } from './snapshot.js?v=930f6e361c';
+import { makeVoice } from './voices.js?v=930f6e361c';
+import { briefView } from './view.js?v=930f6e361c';
 
 // Sample data (?demo=1) is only fetched when asked for, not by every visitor
 // (project review B9).
-const demoData = () => import('./demo.js?v=31078e1e77');
+const demoData = () => import('./demo.js?v=930f6e361c');
 
 const SINCE_HOURS = { '6h': 6, '12h': 12, '24h': 24, '48h': 48, '7d': 168 };
 const CACHE_MS = 120_000;

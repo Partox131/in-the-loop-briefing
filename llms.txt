@@ -1,6 +1,6 @@
 # In the Loop
 
-> In the Loop is a free live map of world news, US politics and Canadian politics. It gathers what credible outlets and reporters publish (126 accounts on Bluesky, 188 news outlets' feeds, 34 public Telegram channels), groups reports of the same event across outlets, and shows where each story stands: reported once, confirmed by two independent sources, claimed by one side, or disputed. Headlines are the outlets' own, with links. AI writes only the Hour by hour entries on a big event's page, labelled and with a source on every line.
+> In the Loop is a free live map of world news, US politics and Canadian politics. It gathers what credible outlets and reporters publish (126 accounts on Bluesky, 188 news outlets' feeds, 34 public Telegram channels), groups reports of the same event across outlets, and shows where each story stands: reported once, confirmed by two independent sources, claimed by one side, or disputed. Headlines are the outlets' own, with links. AI writes only two things, both labelled and sourced: the Hour by hour entries on a big event's page, and the short "What's happening" text on some region pages, which the editor checks first.
 
 Labels follow fixed rules, explained on the About page: "Confirmed" means two independent sources; a state-affiliated outlet is labelled with its country and its claims read as "Iran claims", never as confirmation; "Breaking" and "Hot" depend on how many outlets report a new event and how fast.
 

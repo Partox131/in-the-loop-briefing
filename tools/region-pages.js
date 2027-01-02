@@ -6,12 +6,14 @@
 // build-site.js writes every page without live data (the backgrounder and the
 // topics only), so the pages exist even if nothing else runs. The Pages
 // workflow then runs tools/make-pages.js every 15 minutes, which reads the
-// server's snapshot and rewrites them with the last 24 hours. No AI: the
+// server's snapshot and rewrites them with the last 24 hours. No AI there: that
 // summary is counts and the lead headlines of the biggest stories, as on the map.
+// The "What's happening" text above it (data/region-summaries.json) is drafted
+// with AI and read by the editor first (1 Jan 2027).
 
-import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=31078e1e77';
-import { TIMELINES, timelinesOn } from '../src/timelines.js?v=31078e1e77';
-import { SEGMENT_OF_REGION } from '../src/story-links.js?v=31078e1e77';
+import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=930f6e361c';
+import { TIMELINES, timelinesOn } from '../src/timelines.js?v=930f6e361c';
+import { SEGMENT_OF_REGION } from '../src/story-links.js?v=930f6e361c';
 
 export const SITE = 'https://inthelooplive.com/';
 
@@ -197,6 +199,18 @@ export function topicsOf(h, page) {
   return ids.map((id) => ({ id, label: h.get(id).label, about: h.get(id).about || '' }));
 }
 
+/** Days a checked "What's happening" text stays up before it must be read again. */
+export const SUMMARY_DAYS = 30;
+
+/** "What's happening" for a page, or '' when there is none or its check is too old. */
+export function happeningHtml(s, now = new Date()) {
+  if (!s || now - new Date(`${s.checked}T00:00:00Z`) > SUMMARY_DAYS * 86_400_000) return '';
+  return `<h2>What's happening</h2>
+<p>${esc(s.text)}</p>
+<p class="meta">Drafted with AI, checked by the editor on <time datetime="${esc(s.checked)}">${esc(day(s.checked))}</time>. Sources: ${s.sources.map((x) => `<a href="${esc(x.url)}" rel="nofollow noopener">${esc(x.name)}</a>`).join(', ')}.${s.note ? ` ${esc(s.note)}` : ''}</p>
+`;
+}
+
 function summaryHtml(page, summary, now) {
   if (!summary) {
     return `<h2>The last 24 hours</h2>
@@ -249,9 +263,10 @@ ${timeline}
 
 /**
  * One region or segment page. `summary` is regionSummary()'s result, or null
- * for the build-time version. `bg` is the region's backgrounder, if any.
+ * for the build-time version. `bg` is the region's backgrounder, if any;
+ * `happening` its entry in region-summaries.json.
  */
-export function renderPage({ page, h, bg = null, reviewed = null, summary = null, now = new Date(), analytics = '' }) {
+export function renderPage({ page, h, bg = null, reviewed = null, happening = null, summary = null, now = new Date(), analytics = '' }) {
   const n = h.get(page.node);
   const topics = topicsOf(h, page);
   const description = bg?.teaser
@@ -261,7 +276,7 @@ export function renderPage({ page, h, bg = null, reviewed = null, summary = null
     : `<p class="kicker">${esc(n.label)}</p><h1>${esc(page.title.split(':')[0])}</h1><p class="lede">${esc(n.about || '')}</p>`;
   const body = `${intro}
 <a class="cta" href="/${page.map}">Open the live map</a>
-${summaryHtml(page, summary, now)}
+${happeningHtml(happening, now)}${summaryHtml(page, summary, now)}
 <h2>What we follow</h2>
 <ul class="topics">${topics.map((t) => `<li><a href="/index.html?${page.seg ? `segment=${page.seg}&amp;` : ''}view=${esc(t.id)}"><b>${esc(t.label)}</b></a>${t.about ? `: ${esc(t.about)}` : ''}</li>`).join('')}</ul>
 ${(bg?.conflicts || []).map(conflictHtml).join('\n')}
@@ -296,7 +311,8 @@ export function renderAbout({ counts, analytics = '' }) {
 
 <h2>How a story is built</h2>
 <p>When several outlets report the same event, we join their posts and articles into one story, using shared links, quotes and similar wording. The headline is the first sentence of the earliest report. Grouping, counts and labels are rules you can read below, not AI.</p>
-<p><b>AI writes one thing:</b> the Hour by hour entries on the page of a big event, such as strikes on a country. They are written once an hour from the outlets' reports, are labelled "Written by AI", and link every line to its source. An automatic check drops lines whose numbers, quotes or names are not in the reports, but it can't catch every mistake, so follow the link for anything that matters.</p>
+<p><b>AI writes two things.</b> The first is the Hour by hour entries on the page of a big event, such as strikes on a country. They are written once an hour from the outlets' reports, are labelled "Written by AI", and link every line to its source. An automatic check drops lines whose numbers, quotes or names are not in the reports, but it can't catch every mistake, so follow the link for anything that matters.</p>
+<p>The second is the short "What's happening" text at the top of some region pages. AI drafts it from the sources listed under it, and the editor reads it before it goes live. It carries the date it was checked and comes off the page after ${SUMMARY_DAYS} days unless it is checked again.</p>
 
 <h2>What the labels mean</h2>
 <ul>
@@ -322,7 +338,7 @@ export function renderAbout({ counts, analytics = '' }) {
   return shell({
     path: 'about/',
     title: 'About and how it works',
-    description: 'How In the Loop picks its sources, groups reports into stories and decides what is confirmed, disputed or breaking, and the one place AI writes.',
+    description: 'How In the Loop picks its sources, groups reports into stories and decides what is confirmed, disputed or breaking, and the two places AI writes.',
     body,
     jsonLd,
     analytics,
@@ -409,7 +425,7 @@ export function llmsTxt({ counts = null } = {}) {
   const c = counts ? ` (${counts.voices} accounts on Bluesky, ${counts.outlets} news outlets' feeds, ${counts.telegram} public Telegram channels)` : '';
   return `# In the Loop
 
-> In the Loop is a free live map of world news, US politics and Canadian politics. It gathers what credible outlets and reporters publish${c}, groups reports of the same event across outlets, and shows where each story stands: reported once, confirmed by two independent sources, claimed by one side, or disputed. Headlines are the outlets' own, with links. AI writes only the Hour by hour entries on a big event's page, labelled and with a source on every line.
+> In the Loop is a free live map of world news, US politics and Canadian politics. It gathers what credible outlets and reporters publish${c}, groups reports of the same event across outlets, and shows where each story stands: reported once, confirmed by two independent sources, claimed by one side, or disputed. Headlines are the outlets' own, with links. AI writes only two things, both labelled and sourced: the Hour by hour entries on a big event's page, and the short "What's happening" text on some region pages, which the editor checks first.
 
 Labels follow fixed rules, explained on the About page: "Confirmed" means two independent sources; a state-affiliated outlet is labelled with its country and its claims read as "Iran claims", never as confirmation; "Breaking" and "Hot" depend on how many outlets report a new event and how fast.
 

@@ -1,0 +1,102 @@
+{
+  "about": "The short 'What's happening' text at the top of each region page, by page slug. Drafted with AI from the sources listed (never from Telegram) and read by the editor before it goes live. 'checked' is the day the editor last read it: the page shows that date and drops the text 30 days later (tools/region-pages.js). A region with no entry shows none.",
+  "summaries": {
+    "eastern-europe": {
+      "checked": "2027-01-01",
+      "text": "Russia and Ukraine began a 48-hour New Year truce on 31 December, and each accuses the other of breaking it. Neither side’s count of violations has been verified. They also swapped 700 prisoners each over two days, and another short truce is planned from 6 January. A lasting peace is not close: Russia rejects an open-ended ceasefire, and the two sides disagree over territory, security guarantees and the size of Ukraine’s army. NATO’s border states dealt with stray drones and a missile through 2026.",
+      "sources": [
+        {
+          "name": "RFE/RL",
+          "url": "https://www.rferl.org/a/ukraine-russia-holiday-ceasefire-violations-prisoner-exchange/33931418.html"
+        },
+        {
+          "name": "ABC News Australia",
+          "url": "https://www.abc.net.au/news/2027-01-01/russia-ukraine-truce-accusations-pows-new-year/107549294"
+        },
+        {
+          "name": "Open",
+          "url": "https://openthemagazine.com/world/russia-ukraine-war-1400-prisoners-swapped-as-new-year-2027-truce-frays-why-no-peace-deal"
+        }
+      ],
+      "note": "The line on NATO’s border states comes from our own background, below."
+    },
+    "east-asia": {
+      "checked": "2027-01-01",
+      "text": "There is no war here, but the pressure on Taiwan is growing. China has stepped up military drills and coast guard patrols around the island. In late December President Trump described Taiwan as part of China in a post about computer chips, and Taiwan’s president, Lai Ching-te, publicly rejected that on 1 January. China’s leader, Xi Jinping, used his New Year speech to call again for unification, in a softer tone than a year earlier. In the South China Sea, Chinese and Philippine ships keep confronting each other over disputed reefs.",
+      "sources": [
+        {
+          "name": "Reuters via WHBL",
+          "url": "https://whbl.com/2026/12/31/taiwan-president-says-taiwan-is-taiwan-china-is-china-after-trump-remark/"
+        },
+        {
+          "name": "Taipei Times",
+          "url": "https://www.taipeitimes.com/News/taiwan/archives/2027/01/01/2003870437"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/31/chinas-xi-urges-taiwanese-to-support-reunification-in-new-year-address"
+        }
+      ],
+      "note": "The line on the South China Sea comes from our own background, below."
+    },
+    "latin-america": {
+      "checked": "2027-01-01",
+      "text": "The US bombed a naval shipyard in Havana on 28 December, its most significant known military action against Cuba since 1961. President Trump said the target was a drone and missile programme; Cuba denies having weapons that threaten the US. AP reported one person injured. Cuba has cut its remaining diplomatic ties with Washington but says serious talks are possible. In Venezuela, where US forces seized Nicolás Maduro in January 2026, Delcy Rodríguez governs with no election date. In Haiti, a foreign-backed force is fighting gangs for control of the capital.",
+      "sources": [
+        {
+          "name": "AP via WSLS",
+          "url": "https://www.wsls.com/news/world/2026/12/31/cuban-military-increases-havana-presence-days-after-trump-ordered-strikes/"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/28/us-strikes-cuba-the-caribbean-island-explained-in-maps-and-charts"
+        }
+      ],
+      "note": "Venezuela and Haiti come from our own background, below."
+    },
+    "us-politics": {
+      "checked": "2027-01-01",
+      "text": "President Trump starts 2027 facing a Congress controlled by Democrats. Democrats won both chambers in the November 2026 midterms, 260 seats to 175 in the House and 56 to 44 in the Senate, and the new Congress convenes on 3 January 2027. Hakeem Jeffries is their choice for House speaker and Chuck Schumer for Senate majority leader. Expect fights over health insurance subsidies and investigations of the administration. Funding for most federal agencies runs out on 19 March.",
+      "sources": [
+        {
+          "name": "iHeart",
+          "url": "https://www.iheart.com/content/2027-01-01-120th-congress-to-convene-sunday/"
+        },
+        {
+          "name": "The Boston Report",
+          "url": "https://thebostonreport.com/washington-dc-news/new-congress-january-2027/"
+        },
+        {
+          "name": "Wikipedia on the House elections",
+          "url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections"
+        },
+        {
+          "name": "Wikipedia on the Senate elections",
+          "url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_elections"
+        }
+      ]
+    },
+    "canadian-politics": {
+      "checked": "2027-01-01",
+      "text": "Trade with the US is the main fight. On 31 December President Trump moved to raise the tariff on Canadian cars and auto parts from 25% to 35%, short of the 50% he had threatened; it starts only after a formal notice. Prime Minister Mark Carney called it unjustified and said Canada may respond. The CUSMA trade pact is still in force, but no extension has been announced. At home, Carney’s Liberals widened their majority in by-elections on 7 December. In October, 75% of Alberta voters chose to stay in Canada.",
+      "sources": [
+        {
+          "name": "Global News",
+          "url": "https://globalnews.ca/news/12210975/us-tariffs-canada-jan-1/"
+        },
+        {
+          "name": "AFP via Al Arabiya",
+          "url": "https://english.alarabiya.net/News/world/2026/12/08/carney-wins-bigger-canada-majority-but-climate-criticism-grows"
+        },
+        {
+          "name": "ICPA trade review tracker",
+          "url": "https://www.icpainc.org/usmca-joint-review-tracker-home/"
+        },
+        {
+          "name": "Wikipedia on the Alberta vote",
+          "url": "https://en.wikipedia.org/wiki/2026_Alberta_referendum"
+        }
+      ]
+    }
+  }
+}

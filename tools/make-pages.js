@@ -23,13 +23,13 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { makeHierarchy } from '../src/hierarchy.js?v=31078e1e77';
-import { makeLive } from '../src/live.js?v=31078e1e77';
-import { newsPosts } from '../src/news.js?v=31078e1e77';
-import { SnapshotClient } from '../src/snapshot.js?v=31078e1e77';
-import { makeVoice } from '../src/voices.js?v=31078e1e77';
+import { makeHierarchy } from '../src/hierarchy.js?v=930f6e361c';
+import { makeLive } from '../src/live.js?v=930f6e361c';
+import { newsPosts } from '../src/news.js?v=930f6e361c';
+import { SnapshotClient } from '../src/snapshot.js?v=930f6e361c';
+import { makeVoice } from '../src/voices.js?v=930f6e361c';
 import { PAGES, renderPage, renderStoryPage, sitemap, storyIndexable } from './region-pages.js';
-import { storyKey, storyOfItem } from '../src/story-links.js?v=31078e1e77';
+import { storyKey, storyOfItem } from '../src/story-links.js?v=930f6e361c';
 
 const SNAPSHOT_URL = 'https://api.inthelooplive.com/snapshot.json';
 
@@ -46,7 +46,7 @@ const noDirect = {
  * Render every region and segment page with live data. Returns
  * { [path]: html }, or null when the data client has nothing usable.
  */
-export async function livePages({ client, loadNews, hierarchy: h, voices, backgrounders, now = new Date(), analytics = '', stories = null }) {
+export async function livePages({ client, loadNews, hierarchy: h, voices, backgrounders, happening = null, now = new Date(), analytics = '', stories = null }) {
   const out = {};
   const bySegment = new Map();
   for (const page of PAGES) {
@@ -64,6 +64,7 @@ export async function livePages({ client, loadNews, hierarchy: h, voices, backgr
       h,
       bg: backgrounders?.regions?.[page.node] || null,
       reviewed: backgrounders?.reviewed,
+      happening: happening?.summaries?.[page.slug] || null,
       summary,
       now,
       analytics,
@@ -171,6 +172,7 @@ async function main() {
   const vs = json('voices.example.json');
   const voices = (Array.isArray(vs) ? vs : vs.voices).map(makeVoice);
   const backgrounders = json('backgrounders.json');
+  const happening = json('region-summaries.json');
   // The pages load analytics.js like the others; the build stamped its version into index.html.
   // And the sign-up card's script (signup.js), stamped the same way.
   const home = readFileSync(join(dir, 'index.html'), 'utf8');
@@ -192,7 +194,7 @@ async function main() {
     const n = await client.news();
     return n ? newsPosts(n) : null;
   };
-  const pages = await livePages({ client, loadNews, hierarchy, voices, backgrounders, now, analytics, stories: storiesDoc });
+  const pages = await livePages({ client, loadNews, hierarchy, voices, backgrounders, happening, now, analytics, stories: storiesDoc });
   for (const [path, html] of Object.entries(pages)) {
     mkdirSync(join(dir, path, '..'), { recursive: true });
     writeFileSync(join(dir, path), html);

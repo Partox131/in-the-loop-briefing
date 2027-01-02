@@ -18,10 +18,12 @@
 //   bars      reports per 10 minutes since it began
 //   kept      reports leave after a day, so places and bars are carried over
 //             from the run before.
-//   no map    under 3 places, or places too far apart for one of our maps.
+//   no map    under 3 places on the one of our maps that holds the country; a
+//             place off that map is left out, never the map (1 Jan 2027: one
+//             far place took the whole map off the Iran page).
 
-import { MAP_VIEWS } from './geo.js?v=31078e1e77';
-import { witnessOf } from './live.js?v=31078e1e77';
+import { MAP_VIEWS } from './geo.js?v=930f6e361c';
+import { witnessOf } from './live.js?v=930f6e361c';
 
 const MIN = 60_000, HOUR = 60 * MIN;
 export const EVENT_MAP = { least: 3, max: 60, barMinutes: 10, keepHours: 23, leadMinutes: 30, sources: 4 };
@@ -157,10 +159,13 @@ export function landOf(...names) {
   return null;
 }
 
-/** The first of our maps that holds every place, or null. */
-function mapFor(places) {
-  const inside = (v) => places.every((p) => p.lon > v.west && p.lon < v.east && p.lat > v.south && p.lat < v.north);
-  return ['middle-east', 'eastern-europe', 'east-asia', 'latin-america'].find((id) => inside(MAP_VIEWS[id])) || null;
+/** The map that holds the event's country and most of its places, with those places; a place off it is left out. */
+function mapFor(places, land) {
+  const on = (v, [lon, lat]) => lon > v.west && lon < v.east && lat > v.south && lat < v.north;
+  return ['middle-east', 'eastern-europe', 'east-asia', 'latin-america']
+    .filter((id) => on(MAP_VIEWS[id], LANDS[land].at))
+    .map((view) => ({ view, places: places.filter((p) => on(MAP_VIEWS[view], [p.lon, p.lat])) }))
+    .sort((a, b) => b.places.length - a.places.length)[0] || { view: null, places: [] };
 }
 
 /**
@@ -208,10 +213,10 @@ export function eventMap({ posts, land, since, now, old = null, rules = EVENT_MA
   }
   // A country is only on the map while none of its cities is.
   const cities = new Set(places.filter((p) => p.kind === 'fire' && p.id !== p.land).map((p) => p.land));
-  const shown = places.filter((p) => p.id !== p.land || !cities.has(p.land))
+  const { view, places: near } = mapFor(places, land);
+  const shown = near.filter((p) => p.id !== p.land || !cities.has(p.land))
     .sort((a, b) => b.sure - a.sure || b.outlets - a.outlets).slice(0, rules.max).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
-  const view = shown.length >= rules.least ? mapFor(shown) : null;
-  if (!view) return null;
+  if (!view || shown.length < rules.least) return null;
   const air = new Map((old?.air || []).map((a) => [a.land, a]));
   for (const [id, who] of skies) if (who.size >= 2 && !air.has(id)) air.set(id, { land: id, name: LANDS[id].on, at: new Date([...who.values()].sort((a, b) => a - b)[0]).toISOString() });
   const v = MAP_VIEWS[view];

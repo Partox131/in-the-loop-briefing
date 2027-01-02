@@ -7,7 +7,7 @@
 // `makeReplay` draws and keeps its own element, so a live update that redraws
 // the page never restarts it.
 
-import { project, viewSize } from './geo.js?v=31078e1e77';
+import { project, viewSize } from './geo.js?v=930f6e361c';
 
 const MIN = 60_000, HOUR = 60 * MIN;
 export const REPLAY = { max: 28, joinMinutes: 12, stepMs: 2600, flyMs: 900, columns: 72 };
