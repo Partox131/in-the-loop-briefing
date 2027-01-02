@@ -13,7 +13,7 @@ export const PEOPLE = [
   [/\bPutin\b/, 'Vladimir Putin'], [/\bLavrov\b/, 'Sergey Lavrov'], [/\bPeskov\b/, 'Dmitry Peskov'],
   [/\bZelensk(?:yy|y|iy)\b/, 'Volodymyr Zelenskyy'], [/\bZaluzhn(?:yi|y)\b/, 'Valerii Zaluzhnyi'], [/\bSyrskyi\b/, 'Oleksandr Syrskyi'], [/\bSybiha\b/, 'Andrii Sybiha'],
   [/\bTrump\b/, 'Donald Trump'], [/\bVance\b/, 'JD Vance'], [/\bRubio\b/, 'Marco Rubio'], [/\bHegseth\b/, 'Pete Hegseth'], [/\bWitkoff\b/, 'Steve Witkoff'],
-  [/\bKhamenei\b/, 'Ali Khamenei'], [/\bPezeshkian\b/, 'Masoud Pezeshkian'], [/\bAraghchi\b/, 'Abbas Araghchi'],
+  [/\bAli Khamenei\b/, 'Ali Khamenei'], [/\bKhamenei\b/, 'Mojtaba Khamenei'] /* supreme leader since March 2026 */, [/\bPezeshkian\b/, 'Masoud Pezeshkian'], [/\bAraghchi\b/, 'Abbas Araghchi'],
   [/\bErdo[gğ]an\b/, 'Recep Tayyip Erdoğan'], [/\b(?:al-)?Sharaa\b/, 'Ahmed al-Sharaa'], [/\bQassem\b/, 'Naim Qassem'],
   [/\bXi\b(?: Jinping)?/, 'Xi Jinping'], [/\bWang Yi\b/, 'Wang Yi'], [/\bLai Ching-te\b|\bPresident Lai\b/, 'Lai Ching-te'], [/\bKim Jong Un\b/, 'Kim Jong Un'],
   [/\bTakaichi\b/, 'Sanae Takaichi'], [/\bLee Jae[- ]myung\b/, 'Lee Jae-myung'],
