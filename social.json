@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T17:22:31.847Z",
+  "generatedAt": "2027-01-02T17:38:41.074Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 2239,
-      "posts": 4197,
-      "confirmed": 167,
+      "stories": 2266,
+      "posts": 4238,
+      "confirmed": 169,
       "disputed": 3,
-      "newStories": 614,
+      "newStories": 610,
       "busiestPlace": "War in Iran",
       "top": [
         {
@@ -23,8 +23,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "Washington Post",
-            "New York Times",
             "Times of Israel",
+            "New York Times",
             "Jerusalem Post",
             "France 24",
             "Euronews"
@@ -32,7 +32,7 @@
           "outletCount": 44,
           "place": "War in Iran",
           "firstSeen": "2027-01-01T22:26:32.000Z",
-          "lastSeen": "2027-01-02T16:57:41.000Z"
+          "lastSeen": "2027-01-02T17:22:35.000Z"
         },
         {
           "headline": "Who was Saeed Jalili, the Iranian leader killed in US-Israeli strikes?",
@@ -45,8 +45,8 @@
             "CNA",
             "Gulf News",
             "The New Arab",
-            "CNN",
-            "Al Jazeera"
+            "Al Jazeera",
+            "Kyiv Post"
           ],
           "outletCount": 26,
           "place": "War in Iran",
@@ -73,13 +73,13 @@
           "lastSeen": "2027-01-02T16:47:43.000Z"
         },
         {
-          "headline": "Footage appears to show moment drone hits US embassy in Baghdad.",
-          "url": "https://www.euronews.com/2027/01/02/footage-appears-to-show-moment-drone-hits-us-embassy-in-baghdad",
+          "headline": "Drone strikes US embassy building in Iraqi capital of Baghdad – video.",
+          "url": "https://www.theguardian.com/world/video/2027/jan/02/drone-strikes-us-embassy-building-in-iraqi-capital-of-baghdad-video",
           "page": "https://inthelooplive.com/story/0e9tvu69/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Euronews",
+            "Guardian",
             "Defense News",
             "Military Times",
             "Al Jazeera",
@@ -89,7 +89,7 @@
           "outletCount": 20,
           "place": "Iraq",
           "firstSeen": "2027-01-01T23:46:15.000Z",
-          "lastSeen": "2027-01-02T16:43:49.000Z"
+          "lastSeen": "2027-01-02T17:17:35.000Z"
         },
         {
           "headline": "❗️ Sirens are sounding nonstop in Tel Aviv and surrounding areas amid a new reported wave of Iranian missile attacks..",
@@ -177,10 +177,10 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 148,
-      "posts": 218,
-      "confirmed": 14,
+      "posts": 220,
+      "confirmed": 15,
       "disputed": 0,
-      "newStories": 51,
+      "newStories": 50,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -209,8 +209,8 @@
           "statusWords": "one side's claim",
           "outlets": [
             "Euronews",
-            "Ukrainska Pravda",
             "Kyiv Post",
+            "Ukrainska Pravda",
             "Interfax-Ukraine",
             "Ukrinform"
           ],
@@ -462,9 +462,9 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 195,
-      "posts": 259,
-      "confirmed": 10,
+      "stories": 192,
+      "posts": 253,
+      "confirmed": 9,
       "disputed": 0,
       "newStories": 54,
       "busiestPlace": "Cuba",
@@ -615,11 +615,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 180,
+      "stories": 182,
       "posts": 237,
       "confirmed": 13,
       "disputed": 0,
-      "newStories": 56,
+      "newStories": 57,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -775,7 +775,7 @@
       "posts": 39,
       "confirmed": 3,
       "disputed": 0,
-      "newStories": 13,
+      "newStories": 12,
       "busiestPlace": "Quebec",
       "top": [
         {
