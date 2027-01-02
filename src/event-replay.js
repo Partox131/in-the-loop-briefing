@@ -7,7 +7,7 @@
 // `makeReplay` draws and keeps its own element, so a live update that redraws
 // the page never restarts it.
 
-import { project, viewSize } from './geo.js?v=fd7683f583';
+import { project, viewSize } from './geo.js?v=31078e1e77';
 
 const MIN = 60_000, HOUR = 60 * MIN;
 export const REPLAY = { max: 28, joinMinutes: 12, stepMs: 2600, flyMs: 900, columns: 72 };
@@ -24,11 +24,12 @@ export function momentsOf(event, rules = REPLAY) {
   const { places, air } = event.map;
   const keyOf = (p) => `${p.kind}:${p.id}`;
   const t = (x) => Date.parse(x.at);
-  const first = Math.min(...places.map(t), Date.parse(event.since));
+  const first = Math.min(...places.filter((p) => !p.late).map(t), Date.parse(event.since));
   const lines = [...event.lines].filter((l) => t(l) >= first - rules.joinMinutes * MIN).sort((a, b) => t(a) - t(b));
   const out = lines.map((l) => ({ at: l.at, headline: l.headline, line: l, places: [], air: [] }));
   const lone = [];
   for (const p of places) {
+    if (p.late) continue; // nobody knows when: on the map at the end only
     const near = out.filter((m) => has(m.headline, p.name) && Math.abs(t(m) - t(p)) <= rules.joinMinutes * MIN).sort((a, b) => Math.abs(t(a) - t(p)) - Math.abs(t(b) - t(p)))[0];
     if (near) near.places.push(keyOf(p));
     else lone.push(p);
@@ -184,7 +185,7 @@ export function makeReplay(o) {
   function shownAt() {
     if (ending()) return { on: map.places, cur: new Set(picked ? [picked] : []), air: map.air.map((a) => a.name) };
     const past = moments.slice(0, at + 1), t = ms(moments[at]);
-    const on = map.places.filter((p) => ms(p) <= t || past.some((m) => m.places.includes(`${p.kind}:${p.id}`)));
+    const on = map.places.filter((p) => !p.late && ms(p) <= t || past.some((m) => m.places.includes(`${p.kind}:${p.id}`)));
     return { on, cur: new Set(picked ? [picked] : moments[at].places), air: map.air.filter((a) => Date.parse(a.at) <= t || past.some((m) => m.air.includes(a.name))).map((a) => a.name) };
   }
 
@@ -235,7 +236,7 @@ export function makeReplay(o) {
     if (picked) {
       const p = byKey.get(picked);
       head = p.name.charAt(0).toUpperCase() + p.name.slice(1);
-      meta = `${esc(sureText(p))}. First reported ${esc(clock(p.at))}. ${links(p.sources)}`;
+      meta = `${esc(sureText(p))}. ${p.late ? 'Time not known' : `First reported ${esc(clock(p.at))}`}. ${links(p.sources)}`;
     } else if (ending()) {
       const hits = map.places.filter((p) => p.kind === 'hit'), home = hits.filter((p) => p.land === map.land).length, away = hits.length - home, fire = map.places.filter((p) => p.kind === 'fire');
       head = 'Where things stand';
@@ -329,7 +330,7 @@ export function makeReplay(o) {
     $('.evr-key').innerHTML = [['hit', 3, 'Strikes, 2+ independent sources'], ['hit', 2, 'Strikes or blasts, 2+ outlets'], ['hit', 1, 'One outlet or unverified'], ['fire', 3, `${map.label.replace(/^the /, '')}’s missiles or drones`], ['fire', 1, 'The same, one source']]
       .filter(([k, s]) => kinds.has(`${k}${s}`)).map(([k, s, t]) => `<li>${icon(k, s)}${esc(t)}</li>`).join('') + (map.air.length ? '<li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 13L13 1M5 19L19 5" stroke="var(--muted)" stroke-width="1.8"/></svg>Airspace closed</li>' : '');
     $('.evr-all summary').textContent = `All ${map.places.length} places and their sources`;
-    $('.evr-pl').innerHTML = [...map.places].sort((a, b) => b.sure - a.sure || ms(a) - ms(b)).map((p) => `<li>${icon(p.kind, p.sure)}<div>${esc(p.name.charAt(0).toUpperCase() + p.name.slice(1))}<small>${esc(sureText(p))}</small><small>${links(p.sources)}</small></div><time datetime="${esc(p.at)}">${esc(clock(p.at))}</time></li>`).join('');
+    $('.evr-pl').innerHTML = [...map.places].sort((a, b) => b.sure - a.sure || ms(a) - ms(b)).map((p) => `<li>${icon(p.kind, p.sure)}<div>${esc(p.name.charAt(0).toUpperCase() + p.name.slice(1))}<small>${esc(sureText(p))}</small><small>${links(p.sources)}</small></div>${p.late ? '<time>no time</time>' : `<time datetime="${esc(p.at)}">${esc(clock(p.at))}</time>`}</li>`).join('');
     const mins = by * map.barMinutes;
     $('.evr-fine').textContent = `Places and times come from reports by fixed rules, no AI. ${map.places.some((p) => p.kind === 'fire') ? 'Lines show who fired at whom, not flight paths. ' : ''}Bars: reports per ${mins < 60 ? `${mins} minutes` : mins === 60 ? 'hour' : `${Math.round(mins / 60)} hours`}.`;
     say();
