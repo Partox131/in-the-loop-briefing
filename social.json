@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T18:43:47.019Z",
+  "generatedAt": "2027-01-02T18:59:54.680Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,23 +8,23 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 2363,
-      "posts": 4425,
-      "confirmed": 170,
+      "stories": 2380,
+      "posts": 4464,
+      "confirmed": 173,
       "disputed": 3,
-      "newStories": 590,
+      "newStories": 586,
       "busiestPlace": "War in Iran",
       "top": [
         {
-          "headline": "Trump claims Iran’s supreme leader Mojtaba Khamenei killed in strikes",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n65dt2zmat2k",
+          "headline": "Live updates: Trump claims supreme leader Ayatollah Mojtaba Khamenei has been killed, Iran denies",
+          "url": "https://bsky.app/profile/apnews.com/post/3n65bleyzvw27",
           "page": "https://inthelooplive.com/story/u50pgj7m/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Associated Press",
             "Al Jazeera",
             "New York Times",
-            "Associated Press",
             "Bloomberg",
             "USA Today",
             "Washington Post"
@@ -32,7 +32,7 @@
           "outletCount": 51,
           "place": "War in Iran",
           "firstSeen": "2027-01-01T22:26:32.000Z",
-          "lastSeen": "2027-01-02T18:30:05.379Z"
+          "lastSeen": "2027-01-02T18:50:01.489Z"
         },
         {
           "headline": "Saeed Jalili, Ali Bagheri Kani among 5 Iranian officials killed in US-Israeli strikes: What to know",
@@ -45,8 +45,8 @@
             "Middle East Eye",
             "CNA",
             "Gulf News",
-            "The New Arab",
-            "Kyiv Post"
+            "Kyiv Post",
+            "The New Arab"
           ],
           "outletCount": 26,
           "place": "War in Iran",
@@ -61,8 +61,8 @@
           "statusWords": "confirmed by several outlets",
           "outlets": [
             "USA Today",
-            "Associated Press",
             "Independent",
+            "Associated Press",
             "The Hill",
             "Quds News Network",
             "Arab News"
@@ -159,8 +159,8 @@
             "CiberCuba",
             "The Cradle",
             "Times of Israel",
-            "Israel Defense Forces",
-            "Resistance Trench"
+            "New York Post",
+            "Israel Defense Forces"
           ],
           "outletCount": 15,
           "place": "Strikes on Iranian sites",
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 142,
-      "posts": 220,
+      "stories": 137,
+      "posts": 215,
       "confirmed": 16,
       "disputed": 0,
-      "newStories": 42,
+      "newStories": 38,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -327,30 +327,13 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 27,
-      "posts": 33,
+      "stories": 26,
+      "posts": 32,
       "confirmed": 5,
       "disputed": 0,
       "newStories": 9,
       "busiestPlace": "Taiwan",
       "top": [
-        {
-          "headline": "China condemns new attacks by the US and Israel on Iran.",
-          "url": "https://www.plenglish.com/news/2027/01/02/china-condemns-new-attacks-by-the-us-and-israel-on-iran/",
-          "page": "https://inthelooplive.com/story/f5kw3d4d/",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Prensa Latina",
-            "Anadolu Agency",
-            "Clash Report",
-            "OSINT Live"
-          ],
-          "outletCount": 4,
-          "place": "Beijing and US–China",
-          "firstSeen": "2027-01-02T09:28:03.000Z",
-          "lastSeen": "2027-01-02T16:44:17.000Z"
-        },
         {
           "headline": "Xinjiang MERS outbreak poses low risk to Taiwan: CDC.",
           "url": "https://focustaiwan.tw/society/202701020011",
@@ -454,6 +437,20 @@
           "place": "Beijing and US–China",
           "firstSeen": "2027-01-02T02:00:11.000Z",
           "lastSeen": "2027-01-02T12:00:10.000Z"
+        },
+        {
+          "headline": "The White House avoids clarifying whether Trump asked Xi Jinping or Putin to stop helping Cuba with their drones.",
+          "url": "https://en.cibercuba.com/noticias/2027-01-02-u1-e13-s27061-nid350013-casa-blanca-evita-aclarar-trump-pidio-xi-jinping-putin",
+          "page": "https://inthelooplive.com/?alert=ha3u2mw0&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "CiberCuba"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2027-01-02T16:41:22.000Z",
+          "lastSeen": "2027-01-02T16:41:22.000Z"
         }
       ],
       "breaking": [],
@@ -464,11 +461,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 182,
+      "stories": 181,
       "posts": 242,
-      "confirmed": 5,
+      "confirmed": 6,
       "disputed": 0,
-      "newStories": 60,
+      "newStories": 61,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -525,23 +522,6 @@
           "place": "Cuba",
           "firstSeen": "2027-01-02T11:28:43.000Z",
           "lastSeen": "2027-01-02T17:34:37.000Z"
-        },
-        {
-          "headline": "Mike Waltz becomes White House press secretary as Trump weighs escalation in Cuba, Iran.",
-          "url": "https://japantoday.com/category/world/mike-waltz-becomes-white-house-press-secretary-as-trump-weighs-escalation-in-cuba-iran",
-          "page": "https://inthelooplive.com/?alert=nxv2jy1d&topic=cuba",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Japan Today",
-            "PBS",
-            "Arab News",
-            "Associated Press"
-          ],
-          "outletCount": 4,
-          "place": "Cuba",
-          "firstSeen": "2027-01-01T18:57:33.000Z",
-          "lastSeen": "2027-01-01T20:33:21.000Z"
         },
         {
           "headline": "Ro Khanna pledges to ‘introduce articles of impeachment’ against Trump over Iran and Cuba.",
@@ -606,6 +586,22 @@
           "place": "Venezuela",
           "firstSeen": "2027-01-02T14:43:23.000Z",
           "lastSeen": "2027-01-02T15:09:16.000Z"
+        },
+        {
+          "headline": "Mike Waltz becomes White House press secretary as Trump weighs escalation in Cuba, Iran.",
+          "url": "https://japantoday.com/category/world/mike-waltz-becomes-white-house-press-secretary-as-trump-weighs-escalation-in-cuba-iran",
+          "page": "https://inthelooplive.com/?alert=nxv2jy1d&topic=cuba",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Japan Today",
+            "PBS",
+            "Associated Press"
+          ],
+          "outletCount": 3,
+          "place": "Cuba",
+          "firstSeen": "2027-01-01T19:00:14.000Z",
+          "lastSeen": "2027-01-01T20:33:21.000Z"
         }
       ],
       "breaking": [],
@@ -617,10 +613,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 184,
-      "posts": 237,
+      "posts": 235,
       "confirmed": 12,
       "disputed": 0,
-      "newStories": 59,
+      "newStories": 62,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -775,8 +771,8 @@
       "posts": 39,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 11,
-      "busiestPlace": "RCMP, CSIS and foreign interference",
+      "newStories": 12,
+      "busiestPlace": "Alberta",
       "top": [
         {
           "headline": "Ottawa invites NATO chief to Arctic after decades of pushing back on European involvement.",
@@ -853,6 +849,20 @@
           "lastSeen": "2027-01-02T13:06:47.837Z"
         },
         {
+          "headline": "Man, 70, dies in hospital after home invasion in Edmonton, police say",
+          "url": "https://www.winnipegfreepress.com/uncategorized/2027/01/02/man-70-dies-in-hospital-after-home-invasion-in-edmonton-police-say",
+          "page": "https://inthelooplive.com/?segment=ca&alert=kac2lsxr&topic=alberta",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 1,
+          "place": "Alberta",
+          "firstSeen": "2027-01-02T18:34:40.000Z",
+          "lastSeen": "2027-01-02T18:34:40.000Z"
+        },
+        {
           "headline": "Maximizing the Impact of U.S. Chip Controls in Southeast Asia",
           "url": "https://bsky.app/profile/csis.org/post/3n65c5jd77y2l",
           "page": "https://inthelooplive.com/?segment=ca&alert=j15c6rwc&topic=ca-security",
@@ -879,20 +889,6 @@
           "place": "Quebec",
           "firstSeen": "2027-01-02T16:58:54.000Z",
           "lastSeen": "2027-01-02T16:58:54.000Z"
-        },
-        {
-          "headline": "CP NewsAlert: Mark Carney calls for restraint, ceasefire, in Iran conflict",
-          "url": "https://www.winnipegfreepress.com/canada/2027/01/02/cp-newsalert-mark-carney-calls-for-restraint-ceasefire-in-iran-conflict",
-          "page": "https://inthelooplive.com/?segment=ca&alert=udtnqx1o&topic=pm-cabinet",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 1,
-          "place": "PM and cabinet",
-          "firstSeen": "2027-01-02T16:06:03.000Z",
-          "lastSeen": "2027-01-02T16:06:03.000Z"
         }
       ],
       "breaking": [],
