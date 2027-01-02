@@ -20,8 +20,8 @@
 //             from the run before.
 //   no map    under 3 places, or places too far apart for one of our maps.
 
-import { MAP_VIEWS } from './geo.js?v=fd7683f583';
-import { witnessOf } from './live.js?v=fd7683f583';
+import { MAP_VIEWS } from './geo.js?v=31078e1e77';
+import { witnessOf } from './live.js?v=31078e1e77';
 
 const MIN = 60_000, HOUR = 60 * MIN;
 export const EVENT_MAP = { least: 3, max: 60, barMinutes: 10, keepHours: 23, leadMinutes: 30, sources: 4 };
@@ -195,16 +195,16 @@ export function eventMap({ posts, land, since, now, old = null, rules = EVENT_MA
     const outlets = new Set(f.reports.filter((r) => !shaky(r.p)).map((r) => r.p.voice.affiliation));
     const shots = new Set(f.reports.filter((r) => !r.said).map((r) => witnessOf(r.p)).filter(Boolean));
     const sure = f.kind === 'fire' ? (shots.size >= 2 ? 3 : 1) : own.size >= 2 ? 3 : outlets.size >= 2 ? 2 : 1;
-    // An article rewritten under its first time can be stamped before anything happened: that is no time for a place.
+    // An article rewritten under its first time can be stamped before anything happened: that is no time for a place (`late`: on the map, without a time).
     const timed = f.reports.find((r) => r.at >= since - 5 * MIN);
-    const at = Math.min(timed ? timed.at : now.getTime(), o ? Date.parse(o.at) : Infinity);
+    const at = Math.min(timed ? timed.at : now.getTime(), o && !o.late ? Date.parse(o.at) : Infinity);
     // One report per outlet, independent ones first.
     const seen = new Set();
     const sources = [...f.reports].sort((a, b) => shaky(a.p) - shaky(b.p) || a.said - b.said || a.at - b.at)
       .filter((r) => r.p.url && !seen.has(r.p.voice.affiliation) && seen.add(r.p.voice.affiliation)).slice(0, rules.sources)
       .map((r) => [r.p.voice.affiliation || r.p.voice.name, r.p.url]);
-    const now1 = { id: f.spot.id, name: f.spot.name, land: f.spot.land, lon: f.spot.lon, lat: f.spot.lat, kind: f.kind, sure, at: new Date(at).toISOString(), outlets: seen.size, sources };
-    places.push(o && (o.sure > sure || (o.sure === sure && o.outlets > now1.outlets)) ? { ...o, at: now1.at } : now1);
+    const now1 = { id: f.spot.id, name: f.spot.name, land: f.spot.land, lon: f.spot.lon, lat: f.spot.lat, kind: f.kind, sure, at: new Date(at).toISOString(), ...(timed || (o && !o.late && Date.parse(o.at) < now.getTime() - 24 * HOUR) ? {} : { late: true }), outlets: seen.size, sources };
+    places.push(o && (o.sure > sure || (o.sure === sure && o.outlets > now1.outlets)) ? { ...o, at: now1.at, late: now1.late } : now1);
   }
   // A country is only on the map while none of its cities is.
   const cities = new Set(places.filter((p) => p.kind === 'fire' && p.id !== p.land).map((p) => p.land));
