@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T19:31:48.782Z",
+  "generatedAt": "2027-01-02T19:48:11.252Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 2428,
-      "posts": 4564,
-      "confirmed": 185,
+      "stories": 2464,
+      "posts": 4608,
+      "confirmed": 188,
       "disputed": 3,
-      "newStories": 570,
+      "newStories": 572,
       "busiestPlace": "War in Iran",
       "top": [
         {
@@ -25,14 +25,14 @@
             "France 24",
             "Al Jazeera",
             "New York Times",
-            "Euronews",
-            "Washington Post",
-            "USA Today"
+            "CBS News",
+            "USA Today",
+            "Washington Post"
           ],
-          "outletCount": 48,
+          "outletCount": 47,
           "place": "War in Iran",
           "firstSeen": "2027-01-01T22:26:32.000Z",
-          "lastSeen": "2027-01-02T19:15:36.000Z"
+          "lastSeen": "2027-01-02T19:21:19.000Z"
         },
         {
           "headline": "Saeed Jalili, Ali Bagheri Kani among 5 Iranian officials killed in US-Israeli strikes: What to know",
@@ -73,25 +73,6 @@
           "lastSeen": "2027-01-02T16:47:43.000Z"
         },
         {
-          "headline": "Only 22 days in office, Israel’s Eisenkot takes risk of renewed war on Iran",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n64ywdgoaa2s",
-          "page": "https://inthelooplive.com/?alert=nqy6ljpf&topic=iran-war",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Washington Post",
-            "Euronews",
-            "USA Today",
-            "The National",
-            "New York Times",
-            "Al-Monitor"
-          ],
-          "outletCount": 22,
-          "place": "War in Iran",
-          "firstSeen": "2027-01-02T01:00:57.000Z",
-          "lastSeen": "2027-01-02T19:06:45.000Z"
-        },
-        {
           "headline": "Drone strikes US embassy building in Iraqi capital of Baghdad – video.",
           "url": "https://www.theguardian.com/world/video/2027/jan/02/drone-strikes-us-embassy-building-in-iraqi-capital-of-baghdad-video",
           "page": "https://inthelooplive.com/story/8cex9rrf/",
@@ -108,7 +89,7 @@
           "outletCount": 20,
           "place": "Iraq",
           "firstSeen": "2027-01-01T23:46:15.000Z",
-          "lastSeen": "2027-01-02T18:19:34.000Z"
+          "lastSeen": "2027-01-02T19:31:36.000Z"
         },
         {
           "headline": "Right-wing organizers cancel anti-Eisenkot Tel Aviv rally amid Iran strikes | The Jerusalem Post",
@@ -166,6 +147,25 @@
           "place": "Strikes on Iranian sites",
           "firstSeen": "2027-01-02T11:06:43.000Z",
           "lastSeen": "2027-01-02T19:01:46.000Z"
+        },
+        {
+          "headline": "US embassies in Doha, Riyadh and Baghdad targeted by drones as Iran retaliates after joint US-Israeli attacks.",
+          "url": "https://bsky.app/profile/cnn.com/post/3n64siqiftt22",
+          "page": "https://inthelooplive.com/story/2wcp2z6g/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNN",
+            "The National",
+            "Khaleej Times",
+            "The Cradle",
+            "Ynet News",
+            "Times of Israel"
+          ],
+          "outletCount": 15,
+          "place": "Iraq",
+          "firstSeen": "2027-01-02T11:40:37.000Z",
+          "lastSeen": "2027-01-02T14:20:24.000Z"
         }
       ],
       "breaking": [],
@@ -177,7 +177,7 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 142,
-      "posts": 214,
+      "posts": 213,
       "confirmed": 15,
       "disputed": 0,
       "newStories": 34,
@@ -455,11 +455,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 187,
-      "posts": 243,
-      "confirmed": 5,
+      "stories": 190,
+      "posts": 246,
+      "confirmed": 6,
       "disputed": 0,
-      "newStories": 67,
+      "newStories": 69,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -474,12 +474,12 @@
             "Washington Examiner",
             "Anadolu Agency",
             "CiberCuba",
-            "DD Geopolitics"
+            "Alsaa Live News"
           ],
-          "outletCount": 10,
+          "outletCount": 11,
           "place": "Cuba",
           "firstSeen": "2027-01-01T20:59:00.000Z",
-          "lastSeen": "2027-01-02T13:38:00.000Z"
+          "lastSeen": "2027-01-02T19:31:49.000Z"
         },
         {
           "headline": "Colombia’s president says strike on drug trafficking group kills 31.",
@@ -566,19 +566,19 @@
           "lastSeen": "2027-01-02T15:09:16.000Z"
         },
         {
-          "headline": "Cubans fear more US strikes as Iran conflict kicks off.",
-          "url": "https://www.al-monitor.com/originals/2027/01/cubans-fear-more-us-strikes-iran-conflict-kicks",
+          "headline": "Cubans fear more US strikes as Iran conflict kicks off",
+          "url": "https://www.channelnewsasia.com/world/cuba-fear-us-strike-iran-confilct-6747091",
           "page": "https://inthelooplive.com/story/eb15usbk/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Al-Monitor",
-            "Prensa Latina"
+            "CNA",
+            "Al-Monitor"
           ],
           "outletCount": 2,
           "place": "Cuba",
-          "firstSeen": "2027-01-02T16:29:19.000Z",
-          "lastSeen": "2027-01-02T18:30:28.000Z"
+          "firstSeen": "2027-01-02T18:30:28.000Z",
+          "lastSeen": "2027-01-02T19:13:18.000Z"
         },
         {
           "headline": "Venezuelans torn between hope and frustration a year after Maduro’s capture.",
@@ -604,11 +604,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 191,
-      "posts": 239,
+      "stories": 194,
+      "posts": 241,
       "confirmed": 12,
       "disputed": 0,
-      "newStories": 66,
+      "newStories": 68,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -631,24 +631,6 @@
           "lastSeen": "2027-01-02T16:13:47.000Z"
         },
         {
-          "headline": "Trump: \"The Democrats…want to impeach President Trump for doing what everybody said had to be done.\"",
-          "url": "https://bsky.app/profile/thebulwark.com/post/3n6547y3k7o2v",
-          "page": "https://inthelooplive.com/story/r9a1zdfh/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "The Bulwark",
-            "The Hill",
-            "Clash Report",
-            "DD Geopolitics",
-            "Rerum Novarum"
-          ],
-          "outletCount": 5,
-          "place": "Hearings and investigations",
-          "firstSeen": "2027-01-02T14:33:01.000Z",
-          "lastSeen": "2027-01-02T16:14:08.731Z"
-        },
-        {
           "headline": "California Supreme Court squashes Newsom’s plan to commute 382 death sentences.",
           "url": "https://www.independent.co.uk/news/world/americas/us-politics/california-gavin-newsom-death-penalty-b3111246.html",
           "page": "https://inthelooplive.com/story/7gfpmp14/",
@@ -667,6 +649,24 @@
           "lastSeen": "2027-01-02T07:48:36.000Z"
         },
         {
+          "headline": "Trump: \"The Democrats…want to impeach President Trump for doing what everybody said had to be done.\"",
+          "url": "https://bsky.app/profile/thebulwark.com/post/3n6547y3k7o2v",
+          "page": "https://inthelooplive.com/story/r9a1zdfh/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Bulwark",
+            "The Hill",
+            "Clash Report",
+            "DD Geopolitics",
+            "Rerum Novarum"
+          ],
+          "outletCount": 5,
+          "place": "Hearings and investigations",
+          "firstSeen": "2027-01-02T14:33:01.000Z",
+          "lastSeen": "2027-01-02T16:14:08.731Z"
+        },
+        {
           "headline": "‘Making a Murderer’ subject Brendan Dassey’s life sentence commuted by Wisconsin governor.",
           "url": "https://www.theguardian.com/us-news/2027/jan/01/brendan-dassey-commutation-making-a-murderer-wisconsin",
           "page": "https://inthelooplive.com/story/lnjeko0q/",
@@ -676,12 +676,11 @@
             "Guardian",
             "USA Today",
             "Independent",
-            "The Washington Sun",
             "New York Times"
           ],
-          "outletCount": 5,
+          "outletCount": 4,
           "place": "States",
-          "firstSeen": "2027-01-01T19:47:20.000Z",
+          "firstSeen": "2027-01-01T20:08:52.000Z",
           "lastSeen": "2027-01-02T12:30:20.000Z"
         },
         {
@@ -866,18 +865,18 @@
           "lastSeen": "2027-01-02T18:34:40.000Z"
         },
         {
-          "headline": "Will Quebec’s Conservatives replace the CAQ on the province’s political landscape?",
-          "url": "https://www.winnipegfreepress.com/arts-and-life/life/sci-tech/2027/01/02/will-quebecs-conservatives-replace-the-caq-on-the-provinces-political-landscape",
-          "page": "https://inthelooplive.com/?segment=ca&alert=9q0g7r71&topic=quebec",
+          "headline": "Munition Inventories: An Update Amid Renewed War Risk",
+          "url": "https://bsky.app/profile/csis.org/post/3n64xqpo6bd2s",
+          "page": "https://inthelooplive.com/?segment=ca&alert=hf29nhz5&topic=ca-security",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "Winnipeg Free Press"
+            "CSIS"
           ],
           "outletCount": 1,
-          "place": "Quebec",
-          "firstSeen": "2027-01-02T16:58:54.000Z",
-          "lastSeen": "2027-01-02T16:58:54.000Z"
+          "place": "RCMP, CSIS and foreign interference",
+          "firstSeen": "2027-01-02T14:54:01.784Z",
+          "lastSeen": "2027-01-02T14:54:01.784Z"
         }
       ],
       "breaking": [],
