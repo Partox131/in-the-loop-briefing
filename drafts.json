@@ -1,100 +1,62 @@
 {
- "date": "2027-01-01",
- "generatedAt": "2027-01-01T11:53:06Z",
- "sourceGeneratedAt": "2027-01-01T11:39:15.412Z",
+ "date": "2027-01-02",
+ "generatedAt": "2027-01-02T12:18:40Z",
+ "sourceGeneratedAt": "2027-01-02T11:57:44.163Z",
  "notes": [
-  "Brief: the Red Sea mines story is the coalition's account of what the Houthis are doing, so it is attributed even though our data marks it confirmed.",
-  "Brief: the Beirut clashes (9 outlets) and the drone strike that killed a teenager in Kharkiv (7 outlets) are left out because they were first seen more than 24 hours before the brief posts.",
-  "Video: the 5,000 truce violations come only from Ukrainian outlets, so the headline says so.",
-  "Video: reports of explosions near Iran's Bandar Abbas airport (officials deny a hit) were picked as story 2 but dropped off the story list before the video was made.",
-  "Video: the Red Sea mines and the Mar-a-Lago drones were also in last night's video, and the Beirut clashes will be just over 24 hours old when it posts.",
-  "The automatic video check found no errors. It warned about overlapping words in the Mar-a-Lago headline, but the frames look fine. Two travel advice lines and one source line show slightly too briefly."
+  "Iran: reports conflict on whether Supreme Leader Mojtaba Khamenei was killed. Our top headline said \"believed to have been killed\", and a report says Iran told regional leaders he survived. The brief says only that he was targeted; the video adds \"his fate unclear\", which comes from our live news data, not social.json.",
+  "Video: the travel line on the Iran story (\"US: reconsider travel · UK: against all but essential travel\") does not say which country it is for, and looks like Israel's rather than Iran's.",
+  "Video: the deadly Russian attacks during the truce were first reported a little over 24 hours before the video posts. They are attributed to Kyiv.",
+  "Video: an earlier version showed a photo of the late Ali Khamenei on the Iran story. This was fixed before the final version.",
+  "Skipped: the Gaza strikes and the Hezbollah protests were in last night's video. The California death sentence ruling and the Canadian auto tariff were in yesterday's brief.",
+  "The automatic video check found no errors. Three travel advice lines show slightly too briefly."
  ],
  "posts": [
   {
-   "id": "2027-01-01-morning-1",
+   "id": "2027-01-02-morning-1",
    "run": "morning",
    "kind": "brief",
    "when": "Morning brief · posts on its own at 8 AM",
    "title": "Last 24 hours",
-   "why": "The best-sourced recent story from each of three areas: Red Sea mines (14 outlets incl. Reuters, Gulf News, The National), the California death sentence ruling (14 incl. Associated Press, New York Times, NPR), the Canadian auto tariff (4 incl. Al Jazeera, Toronto Star, Winnipeg Free Press).",
+   "why": "Well-sourced recent stories from three areas: the strikes targeting Iran's supreme leader (25 outlets incl. Washington Post, CNN, Al Jazeera), Cuba (9 incl. Wall Street Journal, Washington Examiner), Brendan Dassey's commutation (5 incl. Associated Press, Guardian, New York Times).",
    "platforms": [
     {
      "platform": "Bluesky",
-     "text": "Last 24 hours:\n- Saudi-led coalition says Houthis are laying mines in the Red Sea\n- California Supreme Court blocks Newsom's bid to commute all death sentences\n- US raises tariffs on Canadian autos from 25% to 35%\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"
+     "text": "Last 24 hours:\n- US and Israel target Iran's supreme leader in new strikes\n- US prepares for a possible second round of Cuba strikes\n- Wisconsin governor commutes Brendan Dassey's life sentence\nhttps://inthelooplive.com/?utm_source=bluesky&utm_medium=social&utm_campaign=brief"
     },
     {
      "platform": "Threads",
-     "text": "Last 24 hours:\n- Saudi-led coalition says Houthis are laying mines in the Red Sea\n- California Supreme Court blocks Newsom's bid to commute all death sentences\n- US raises tariffs on Canadian autos from 25% to 35%\n\nFollow the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"
+     "text": "Last 24 hours:\n- US and Israel target Iran's supreme leader in new strikes\n- US prepares for a possible second round of Cuba strikes\n- Wisconsin governor commutes Brendan Dassey's life sentence\n\nFollow the live map: https://inthelooplive.com/?utm_source=threads&utm_medium=social&utm_campaign=brief"
     },
     {
      "platform": "X",
-     "text": "Last 24 hours:\n- Saudi-led coalition says Houthis are laying mines in the Red Sea\n- California Supreme Court blocks Newsom's bid to commute all death sentences\n- US raises tariffs on Canadian autos from 25% to 35%\nLive map in the reply 👇",
+     "text": "Last 24 hours:\n- US and Israel target Iran's supreme leader in new strikes\n- US prepares for a possible second round of Cuba strikes\n- Wisconsin governor commutes Brendan Dassey's life sentence\nLive map in the reply 👇",
      "reply": "Live map: https://inthelooplive.com/?utm_source=x&utm_medium=social&utm_campaign=brief"
     }
    ]
   },
   {
-   "id": "2027-01-01-morning-2",
+   "id": "2027-01-02-morning-2",
    "run": "morning",
    "when": "Daily video · TikTok, Reels, Shorts",
-   "title": "Morning video: New Year truce violations, Taiwan and China, clashes in Beirut",
-   "why": "Covers: Russia broke the New Year truce over 5,000 times, Ukrainian outlets report. Taiwan's president calls for peace as China's Xi urges reunification. One person was killed and dozens wounded in clashes in Beirut. Yemen's Houthis are laying naval mines in the Red Sea, Saudi-led coalition says. Iran's navy says two more tankers caught fire in the Strait of Hormuz. That's one side's claim. Trump says Cuban drones could reach his Mar-a-Lago home.",
-   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2027-01-01.mp4",
+   "title": "Morning video: Iran's supreme leader targeted, US stops Hormuz help, embassy struck in Baghdad",
+   "why": "Covers: US and Israeli strikes targeted Iran's supreme leader, his fate unclear. The US military stops helping ships cross the Strait of Hormuz, Bloomberg reports. The US embassy in Baghdad was struck as Iran retaliates, Iraqi officials say. Colombia's president says an air strike on drug traffickers took 31 lives. A US congressman pledges to seek Trump's impeachment over Iran and Cuba. Russian attacks took six lives during the New Year truce, Kyiv says.",
+   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-geo-2027-01-02.mp4",
    "platforms": [
     {
      "platform": "TikTok",
-     "text": "Russia broke the New Year truce over 5,000 times, Ukrainian outlets report.\nTaiwan's president calls for peace as China's Xi urges reunification.\nOne person was killed and dozens wounded in clashes in Beirut. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
+     "text": "US and Israeli strikes targeted Iran's supreme leader, his fate unclear.\nThe US military stops helping ships cross the Strait of Hormuz, Bloomberg reports.\nThe US embassy in Baghdad was struck as Iran retaliates, Iraqi officials say. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
     },
     {
      "platform": "Instagram",
-     "text": "Russia broke the New Year truce over 5,000 times, Ukrainian outlets report.\nTaiwan's president calls for peace as China's Xi urges reunification.\nOne person was killed and dozens wounded in clashes in Beirut. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
+     "text": "US and Israeli strikes targeted Iran's supreme leader, his fate unclear.\nThe US military stops helping ships cross the Strait of Hormuz, Bloomberg reports.\nThe US embassy in Baghdad was struck as Iran retaliates, Iraqi officials say. Plus 3 more stories.\nWhich one are you watching?\nLive map: link in bio"
     },
     {
      "platform": "YouTube title",
-     "text": "Russia broke the New Year truce over 5,000 times, Ukrainian outlets report, and 5 more stories"
+     "text": "US and Israeli strikes targeted Iran's supreme leader, his fate unclear, and 5 more stories"
     },
     {
      "platform": "YouTube description",
-     "text": "Russia broke the New Year truce over 5,000 times, Ukrainian outlets report.\nTaiwan's president calls for peace as China's Xi urges reunification.\nOne person was killed and dozens wounded in clashes in Beirut.\nYemen's Houthis are laying naval mines in the Red Sea, Saudi-led coalition says.\nIran's navy says two more tankers caught fire in the Strait of Hormuz. That's one side's claim.\nTrump says Cuban drones could reach his Mar-a-Lago home.\n\nLive map: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"
-    }
-   ]
-  },
-  {
-   "id": "2027-01-01-iran-1",
-   "run": "explainer",
-   "when": "One-off video · all channels",
-   "title": "Iran explainer: how it got here and what we know",
-   "why": "The US-Israeli strikes on Iran explained from February to now, as of Jan 1, 8:45 PM ET.",
-   "video": "https://github.com/Partox131/in-the-loop-briefing/raw/clips/loop-iran-strikes-2027-01-01.mp4",
-   "platforms": [
-    {
-     "platform": "Bluesky",
-     "text": "The US and Israel are striking Iran again, and Iran is firing missiles back at Israel. How it got here and what we know so far, in 80 seconds.\n\nFollow it live: https://inthelooplive.com/"
-    },
-    {
-     "platform": "Threads",
-     "text": "The US and Israel launched new strikes on Iran on Friday evening. Here's how it got here, and what we know so far.\n\n• Blasts were reported in Tehran and at least six other cities\n• Israel says it's targeting commanders, missile sites and the nuclear program\n• US officials told CBS News that Iran's supreme leader was a target. His status is not clear\n• Iran is firing missiles at Israel, where dozens were treated for minor injuries\n\nAs of Jan 1, 8:45 PM ET. Live map: https://inthelooplive.com/"
-    },
-    {
-     "platform": "X",
-     "text": "The US and Israel are striking Iran again, and Iran is firing missiles back at Israel. How it got here and what we know so far, in 80 seconds.\n\nLive map: https://inthelooplive.com/"
-    },
-    {
-     "platform": "Instagram",
-     "text": "The US and Israel launched new strikes on Iran on Friday evening. Here's how it got here, and what we know so far.\n\n• Blasts were reported in Tehran and at least six other cities\n• Israel says it's targeting commanders, missile sites and the nuclear program\n• US officials told CBS News that Iran's supreme leader was a target. His status is not clear\n• Iran is firing missiles at Israel, where dozens were treated for minor injuries\n• Iranian media report the first lives lost, including a two-year-old child. There's no full count yet\n\nAs of Jan 1, 8:45 PM ET.\nLive map: link in bio\n\nSources: AP, Reuters, CBS News, CNN, The New York Times, The Wall Street Journal, ABC Australia, The Times of Israel, The Jerusalem Post, Iran International, Ynet, Middle East Eye, Fars, Shafaq, Arab News, Anadolu, UKMTO.\n\n#Iran #Israel #news #worldnews"
-    },
-    {
-     "platform": "TikTok",
-     "text": "The US and Israel launched new strikes on Iran on Friday evening. Here's how it got here, and what we know so far.\n\n• Blasts were reported in Tehran and at least six other cities\n• Israel says it's targeting commanders, missile sites and the nuclear program\n• US officials told CBS News that Iran's supreme leader was a target. His status is not clear\n• Iran is firing missiles at Israel, where dozens were treated for minor injuries\n• Iranian media report the first lives lost, including a two-year-old child. There's no full count yet\n\nAs of Jan 1, 8:45 PM ET.\nLive map: link in bio\n\n#Iran #Israel #news #worldnews"
-    },
-    {
-     "platform": "YouTube title",
-     "text": "US and Israel strike Iran: how it got here and what we know"
-    },
-    {
-     "platform": "YouTube description",
-     "text": "The US and Israel launched new strikes on Iran on Friday evening. Here's how it got here, and what we know so far.\n\n• Blasts were reported in Tehran and at least six other cities\n• Israel says it's targeting commanders, missile sites and the nuclear program\n• US officials told CBS News that Iran's supreme leader was a target. His status is not clear\n• Iran is firing missiles at Israel, where dozens were treated for minor injuries\n• Iranian media report the first lives lost, including a two-year-old child. There's no full count yet\n\nAs of Jan 1, 8:45 PM ET.\nLive map: https://inthelooplive.com/\n\nSources: AP, Reuters, CBS News, CNN, The New York Times, The Wall Street Journal, ABC Australia, The Times of Israel, The Jerusalem Post, Iran International, Ynet, Middle East Eye, Fars, Shafaq, Arab News, Anadolu, UKMTO."
+     "text": "US and Israeli strikes targeted Iran's supreme leader, his fate unclear.\nThe US military stops helping ships cross the Strait of Hormuz, Bloomberg reports.\nThe US embassy in Baghdad was struck as Iran retaliates, Iraqi officials say.\nColombia's president says an air strike on drug traffickers took 31 lives.\nA US congressman pledges to seek Trump's impeachment over Iran and Cuba.\nRussian attacks took six lives during the New Year truce, Kyiv says.\n\nLive map: https://inthelooplive.com/?utm_source=youtube&utm_medium=social&utm_campaign=video"
     }
    ]
   }
