@@ -10,9 +10,9 @@
 // Rule-based, no AI. Only our own words come out of here, with the channels'
 // names and times: never a Telegram post's text (its terms). Browser-safe.
 
-import { independenceOf, roleOf } from './credibility.js?v=a01f555397';
-import { isEventText } from './live.js?v=a01f555397';
-import { isStrikeDenial, strikePlaces } from './same-strike.js?v=a01f555397';
+import { independenceOf, roleOf } from './credibility.js?v=9d267c68c4';
+import { isEventText } from './live.js?v=9d267c68c4';
+import { isStrikeDenial, strikePlaces } from './same-strike.js?v=9d267c68c4';
 
 const MIN = 60_000;
 export const EARLY = { channels: 3, withinMinutes: 10, quietHours: 6, lastsMinutes: 60, confirmedBy: 2 };

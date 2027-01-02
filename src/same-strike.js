@@ -32,8 +32,8 @@
 //
 // Rule-based, no AI. Browser-safe: no Node imports.
 
-import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=a01f555397';
-import { wordsOf } from './similar.js?v=a01f555397';
+import { attributedSides, CONFLICTS, independenceOf, ownStrikeReporter, roleOf } from './credibility.js?v=9d267c68c4';
+import { wordsOf } from './similar.js?v=9d267c68c4';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -65,10 +65,45 @@ const strayCountry = (text) => {
   return m ? STRAY_COUNTRIES.find((c) => c.toLowerCase() === m[1].toLowerCase()) : null;
 };
 
+// Missiles from Iran at other countries (1 Jan 2027: Iran's answer to the
+// US-Israeli strikes was told as "sirens", "launch detected" and "under fire", each
+// outlet its own story, and never broke). Outlets name many cities or none, so the
+// volley is one place. Iran only: the Houthis' missiles also land inside Yemen.
+const VOLLEY_RES = [
+  /\b(?:missiles?|missile launch(?:es)?|rockets?|volleys?|salvos?|barrages?)\b(?:(?! (?:tests?|says?)\b)[^.:;]){0,30}?\bfrom iran\b/i,
+  /\biran(?: has)? (?:fire[sd]?|launch(?:es|ed)?)\b[^.:;]{0,40}?\bmissiles?\b/i,
+  /\biranian (?:ballistic )?missile (?:attacks?|strikes?|barrages?|salvos?|volleys?)\b/i,
+  /\biranian (?:ballistic )?missiles? (?:fired|launched|hits?|strikes?)\b/i,
+  /\bunder (?:fire|attack) from iranian missiles\b/i,
+];
+// Not a volley at someone: a test, an exercise, a shipment or talk about one.
+const NOT_VOLLEY_RE = /\b(?:tests?|tested|test-fire[sd]?|drills?|exercises?|satellites?|possible|potential|brac(?:e|es|ing)|prepar\w*|deliver\w*|shipments?|smuggl\w*|parts)\b/i;
+/** Where a headline says missiles are coming in, or null. */
+function volleyIn(head) {
+  if (NOT_VOLLEY_RE.test(head)) return null;
+  for (const re of VOLLEY_RES) {
+    const m = re.exec(head);
+    if (m) return { at: m.index, place: 'missiles from Iran' };
+  }
+  return null;
+}
+
+/** Does this headline report missiles on their way from Iran? An event, without a word for one ("Sirens sound amid Iranian missile attack"). */
+export function isVolley(head) {
+  const v = volleyIn(head);
+  return Boolean(v) && !DENIAL_RE.test(head) && !NOT_NEW_RE.test(head.slice(0, v.at));
+}
+
 /** The places a headline puts a strike in, by one spelling: cities in alphabetical order, then the country a stray drone or missile came down in. */
 export function strikePlaces(text) {
   const stray = strayCountry(text);
   return [...CITY_RE.filter((c) => c.re.test(text)).map((c) => c.name), ...(stray ? [stray] : [])];
+}
+
+/** The same, plus whose missiles are coming: what joins reports, never shown as a place. */
+function strikeSpots(text) {
+  const volley = volleyIn(text);
+  return [...strikePlaces(text), ...(volley ? [volley.place] : [])];
 }
 
 // "Attack" and "hit" count only from a named side: a grenade attack in Beirut
@@ -78,7 +113,7 @@ const SIDE_ATTACK_RE = new RegExp(`\\b${SIDE} (?:(?:drone|missile|rocket) )?(?:a
 const STRIKE_WORD_RE = /\b(?:(?:air ?)?strikes?|struck|bomb(?:s|ed|ing)|shell(?:s|ed|ing)|(?:drones?|missiles?|rockets?) hits?)\b/i;
 /** Where a headline's words for a strike start, or -1. */
 const strikeAt = (head) => {
-  const at = [STRIKE_WORD_RE, SIDE_ATTACK_RE, STRAY_RE].map((re) => re.exec(head)?.index ?? -1).filter((i) => i >= 0);
+  const at = [STRIKE_WORD_RE, SIDE_ATTACK_RE, STRAY_RE].map((re) => re.exec(head)?.index ?? -1).concat(volleyIn(head)?.at ?? -1).filter((i) => i >= 0);
   return at.length ? Math.min(...at) : -1;
 };
 const isStrike = (head) => strikeAt(head) >= 0;
@@ -95,7 +130,7 @@ const NOT_ANSWER_RE = /\b(?:protest\w*|condemn\w*|denounc\w*|mourn\w*|funerals?|
 
 /** Is this headline a reaction to a strike on a place it names ("vows firm response after Houthi attack on Jeddah power station")? */
 export function answersStrike(head) {
-  return ANSWER_RE.test(head) && !NOT_ANSWER_RE.test(head) && !DENIAL_RE.test(head) && strikePlaces(head).length > 0;
+  return ANSWER_RE.test(head) && !NOT_ANSWER_RE.test(head) && !DENIAL_RE.test(head) && strikeSpots(head).length > 0;
 }
 
 const DENIAL_RE = new RegExp([
@@ -156,10 +191,10 @@ export function denialIn(posts, conflict) {
   for (const p of posts) {
     const side = isStrikeDenial(p, conflict);
     if (!side) continue;
-    const cities = strikePlaces(headOf(p));
+    const cities = strikeSpots(headOf(p));
     const denied = posts.some((q) => q !== p && reportsStrike(q)
       && timeOf(q) >= timeOf(p) - SAME_STRIKE.denialHours * HOUR && timeOf(q) <= timeOf(p) + HOUR
-      && (!cities.length || strikePlaces(headOf(q)).some((c) => cities.includes(c))));
+      && (!cities.length || strikeSpots(headOf(q)).some((c) => cities.includes(c))));
     if (denied) return { type: 'denial', side, from: p };
   }
   return null;
@@ -176,8 +211,8 @@ export function deniedBy(s, headline = null) {
   if (!d.length || !d.every((x) => x.type === 'denial')) return null;
   const [{ side, from }] = d;
   if (headline == null) return side;
-  const cities = strikePlaces(headOf(from));
-  if (cities.length) return strikePlaces(headline).some((c) => cities.includes(c)) ? side : null;
+  const cities = strikeSpots(headOf(from));
+  if (cities.length) return strikeSpots(headline).some((c) => cities.includes(c)) ? side : null;
   const words = new Set(wordsOf(headOf(from)));
   return new Set(wordsOf(headline).filter((w) => words.has(w))).size >= 2 ? side : null;
 }
@@ -209,7 +244,7 @@ export function joinSameStrike(groups, rules = SAME_STRIKE) {
       const strike = isStrike(head);
       const blast = reportsBlast(p);
       if (!strike && !blast && !DENIAL_RE.test(head)) continue;
-      const cities = strikePlaces(head);
+      const cities = strikeSpots(head);
       if (!cities.length || Number.isNaN(timeOf(p))) continue;
       if (isStrikeDenial(p)) { denials.push({ at: timeOf(p), i, cities }); continue; }
       if (blast) { if (witnessOf(p)) blasts.push({ at: timeOf(p), i, cities }); continue; }
@@ -255,7 +290,7 @@ export function joinSameStrike(groups, rules = SAME_STRIKE) {
         const g = groups[i].posts.filter((p) => !taken.has(p));
         // A storyline that began with this strike comes whole.
         const older = g.some((p) => timeOf(p) < start && witnessOf(p));
-        return older ? g.filter((p) => timeOf(p) >= start && strikePlaces(headOf(p)).includes(city)) : g;
+        return older ? g.filter((p) => timeOf(p) >= start && strikeSpots(headOf(p)).includes(city)) : g;
       });
       for (const p of posts) taken.add(p);
       strikes.push({ first: Math.min(...from), posts });
@@ -271,7 +306,7 @@ export function joinSameStrike(groups, rules = SAME_STRIKE) {
       if (parts.length < 2 || told(parts) < rules.runWitnesses || parts.some((i) => told([i]) >= rules.runWitnesses)) continue;
       const posts = parts.flatMap((i) => {
         const g = groups[i].posts.filter((p) => !taken.has(p));
-        const here = g.filter((p) => strikePlaces(headOf(p)).includes(city));
+        const here = g.filter((p) => strikeSpots(headOf(p)).includes(city));
         // Mostly about this city: it comes whole. Else only its reports on the city.
         return here.length * 2 >= g.length ? g : here.filter((p) => timeOf(p) >= run[0].at && timeOf(p) <= end);
       });

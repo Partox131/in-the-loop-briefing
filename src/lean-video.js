@@ -18,10 +18,10 @@
 // labels follow src/lean.js (each country its own scale). Pure functions,
 // tested in test/lean-video.test.js.
 
-import { SIDE, termsOf } from './lean.js?v=a01f555397';
-import { lengthFor, LIMITS } from './social-publish.js?v=a01f555397';
-import { alertUrl, SITE, storyKey } from './story-links.js?v=a01f555397';
-import { tagUrl } from './utm.js?v=a01f555397';
+import { SIDE, termsOf } from './lean.js?v=9d267c68c4';
+import { lengthFor, LIMITS } from './social-publish.js?v=9d267c68c4';
+import { alertUrl, SITE, storyKey } from './story-links.js?v=9d267c68c4';
+import { tagUrl } from './utm.js?v=9d267c68c4';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;

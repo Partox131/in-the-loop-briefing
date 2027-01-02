@@ -6,17 +6,17 @@
 // up through Jetstream: a WebSocket of new posts filtered to the voices'
 // accounts, which works straight from the browser. Read-only, no login.
 
-import { buildBrief } from './brief.js?v=a01f555397';
-import { KEEP_PER_VOICE } from './snapshot.js?v=a01f555397';
-import { rankPosts } from './rank.js?v=a01f555397';
-import { sameHeadline } from './similar.js?v=a01f555397';
-import { answersStrike, deniedBy } from './same-strike.js?v=a01f555397';
-import { buildStorylines, isOpinion } from './storylines.js?v=a01f555397';
-import { byDid, voicesFor } from './voices.js?v=a01f555397';
-import { storyStart } from './reports.js?v=a01f555397';
-import { servedSegment, viewOf, windowKey } from './views.js?v=a01f555397';
-import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=a01f555397';
-import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=a01f555397';
+import { buildBrief } from './brief.js?v=9d267c68c4';
+import { KEEP_PER_VOICE } from './snapshot.js?v=9d267c68c4';
+import { rankPosts } from './rank.js?v=9d267c68c4';
+import { sameHeadline } from './similar.js?v=9d267c68c4';
+import { answersStrike, deniedBy, isVolley } from './same-strike.js?v=9d267c68c4';
+import { buildStorylines, isOpinion } from './storylines.js?v=9d267c68c4';
+import { byDid, voicesFor } from './voices.js?v=9d267c68c4';
+import { storyStart } from './reports.js?v=9d267c68c4';
+import { servedSegment, viewOf, windowKey } from './views.js?v=9d267c68c4';
+import { conflictOfNode, ownStrikeReporter, roleOf } from './credibility.js?v=9d267c68c4';
+import { baselineOf, framingOf, leanOf, todaysSplit } from './lean.js?v=9d267c68c4';
 
 const HOUR = 3_600_000;
 
@@ -226,7 +226,7 @@ export function topicIn(s, scope) {
 /**
  * @param {object} o
  * @param {Array} o.posts        on-topic posts (each with topicId and voice)
- * @param {ReturnType<import('./hierarchy.js?v=a01f555397').makeHierarchy>} o.hierarchy
+ * @param {ReturnType<import('./hierarchy.js?v=9d267c68c4').makeHierarchy>} o.hierarchy
  * @param {string} o.node        e.g. "middle-east"
  * @param {Date} o.now
  * @param {number} [o.windowHours]   the "right now" window (default 1)
@@ -545,7 +545,7 @@ export function clearHeadline(s, now = new Date()) {
   return looksLikeHeadline(t) ? t : null;
 }
 
-export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=a01f555397';
+export { isJustIn, JUST_IN_MINUTES } from './just-in.js?v=9d267c68c4';
 
 /**
  * A storyline's headline from its non-Telegram items only (articles first), or
@@ -749,7 +749,7 @@ const EVENT_RE = new RegExp(
 );
 // Plans and maybes before the event word ("plans to", "threatens to").
 // "may" as a maybe, not the month ("On May 12", "in May", "May 3"; project review C3).
-const MAYBE_RE = /\b(?:(?:set|expected|poised|ready|due|about|likely|seeks?|seeking|aims?|moves?|prepares?|preparing) to|to (?:vote|decide|consider)|discuss(?:es|ed|ing)?|talks? (?:on|about|with)|plans?|planning|threatens?|threatened|threatening|threats? to|would|could|(?<!\b(?:on|in|since|of|by|until|early|late|mid)[\s-])may(?!\s+\d)|might|considering|weighs|mulls|proposes?|wants?|urges?|calls? for|vows?|warns?|if)\b/i;
+const MAYBE_RE = /\b(?:(?:set|expected|poised|ready|due|about|likely|seeks?|seeking|aims?|moves?|prepares?|preparing) to|to (?:vote|decide|consider)|discuss(?:es|ed|ing)?|talks? (?:on|about|with)|plans?|planning|threatens?|threatened|threatening|threats? to|would|could|(?<!\b(?:on|in|since|of|by|until|early|late|mid)[\s-])may(?!\s+\d)|might|considering|weighs|mulls|proposes?|wants?|urges?|calls? for|vows?|warns?|no choice|if)\b/i;
 // Reactions and hopes before the event word: the event happened earlier, or
 // hasn't happened ("Nepalis demand Israel 'answer for the attack'",
 // "Ukraine hopes holiday ceasefire will also cover Black Sea"; 19 Dec 2026;
@@ -758,7 +758,7 @@ const REACTION_RE = /\b(?:calls?(?! (?:for|off|up|in)\b)|amid|preced(?:ed|es)|(?
 // What an earlier event did to money or trade, whether it was lawful, or that nothing changed (28 Dec
 // 2026): "Tanker attacks cost Iraq $700 million", "Christmas ceasefire is holding". Nor what it
 // means for others (29 Dec 2026): "Cuba strikes sharpen Vance-Rubio rivalry", "will only embolden Putin".
-const EFFECT_RE = /\b(?:embolden\w*|(?:strikes?|attacks?|raids?|bombings?)(?: on [\w.]+)? (?:will |has |have )?(?:deepen|sharpen|harden|expose|divide|stoke|test(?! (?:sites?|ranges?|facilit|cent))|serve)(?:s|d|ed)?\b|(?:oil|crude|gold) (?:gain|rise|fall|drop|slip|jump|climb|rall(?:y|ie)|slide|surge|tumble|sink|plunge|edge|dip)\w*|(?:violat\w+|breach\w*) (?:of )?international law|without (?:consulting|notifying|informing|(?:the )?approval)|(?:limited|little|no|minimal|economic) impact|(?:strikes?|attacks?|raids?|bombings?) (?:has |have )?costs?\b(?!.{0,20}\blives\b)|(?:shares|stocks|markets?|oil prices?|futures) (?:gain|rise|fall|drop|slip|jump|climb|rally|slide|surge|tumble|sink|plunge|edge|dip)\w*|(?:shares|stocks|markets?|oil prices?|futures) (?:open|close|end|finish|trade|start)\w* (?:\w+ )?(?:higher|lower|flat|mixed|up|down)|(?:ceasefire|truce)(?: is| appears to be| largely)* (?:holding|holds))\b/i;
+const EFFECT_RE = /\b(?:embolden\w*|rais(?:e|es|ed|ing) (?:\w+ )?(?:questions?|doubts?)|(?:strikes?|attacks?|raids?|bombings?)(?: on [\w.]+)? (?:will |has |have )?(?:deepen|sharpen|harden|expose|divide|stoke|test(?! (?:sites?|ranges?|facilit|cent))|serve)(?:s|d|ed)?\b|(?:oil|crude|gold) (?:gain|rise|fall|drop|slip|jump|climb|rall(?:y|ie)|slide|surge|tumble|sink|plunge|edge|dip)\w*|(?:violat\w+|breach\w*) (?:of )?international law|without (?:consulting|notifying|informing|(?:the )?approval)|(?:limited|little|no|minimal|economic) impact|(?:strikes?|attacks?|raids?|bombings?) (?:has |have )?costs?\b(?!.{0,20}\blives\b)|(?:shares|stocks|markets?|oil prices?|futures) (?:gain|rise|fall|drop|slip|jump|climb|rally|slide|surge|tumble|sink|plunge|edge|dip)\w*|(?:shares|stocks|markets?|oil prices?|futures) (?:open|close|end|finish|trade|start)\w* (?:\w+ )?(?:higher|lower|flat|mixed|up|down)|(?:ceasefire|truce)(?: is| appears to be| largely)* (?:holding|holds))\b/i;
 // Follow-ups and explainers: not the first word on anything.
 const FOLLOWUP_RE = /\b(?:what (?:to|we) know|what we don't know|what (?:the|it) \w+ shows?|explained|explainer|analysis|opinion|live updates?|q&a|timeline|in pictures|in photos|how \w+ (?:happened|unfolded)|what happens next|why it matters)\b|^\s*(?:why|how|what|who)\b/i;
 /** An explainer, a round-up or a live page, not a report of something new. */
@@ -796,6 +796,7 @@ export function isEventText(text, now = new Date()) {
   const t = raw.replace(TAG_RE, '');
   if (OLD_RE.test(t) || FOLLOWUP_RE.test(t) || EFFECT_RE.test(t)) return false;
   if ([...t.matchAll(YEAR_RE)].some((m) => Number(m[1]) < now.getUTCFullYear())) return false;
+  if (isVolley(t)) return true;
   const m = EVENT_RE.exec(t);
   // The outlet itself says BREAKING or JUST IN (19 Dec 2026): that counts
   // without an event word, unless all it reports is a statement, a plan or a reaction.
@@ -1217,9 +1218,9 @@ export function breather(sliceMs = 30, clock = () => performance.now()) {
 /**
  * Keeps the posts for a topic and takes new ones as they arrive.
  * @param {object} o
- * @param {import('./bsky.js?v=a01f555397').BskyClient} o.client
- * @param {ReturnType<import('./hierarchy.js?v=a01f555397').makeHierarchy>} o.hierarchy
- * @param {import('./voices.js?v=a01f555397').Voice[]} o.voices
+ * @param {import('./bsky.js?v=9d267c68c4').BskyClient} o.client
+ * @param {ReturnType<import('./hierarchy.js?v=9d267c68c4').makeHierarchy>} o.hierarchy
+ * @param {import('./voices.js?v=9d267c68c4').Voice[]} o.voices
  * @param {string} o.node
  */
 export function makeLive({ client, hierarchy: h, voices, node = 'geopolitics', lookbackHours = 24, loadNews = async () => null, loadViews = null, moreAlerts = [] }) {
