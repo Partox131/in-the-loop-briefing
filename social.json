@@ -1,0 +1,917 @@
+{
+  "generatedAt": "2027-01-02T17:03:56.483Z",
+  "site": "https://inthelooplive.com/",
+  "hours": 24,
+  "areas": [
+    {
+      "id": "middle-east",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=middle-east",
+      "label": "Middle East",
+      "stories": 2207,
+      "posts": 4157,
+      "confirmed": 169,
+      "disputed": 3,
+      "newStories": 610,
+      "busiestPlace": "War in Iran",
+      "top": [
+        {
+          "headline": "Israeli officials believe that Iran’s supreme leader, Ayatollah Mojtaba Khamenei, was killed in a strike, said a former Israeli military official who spoke on the condition of ano…",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n655ymgwcq2o",
+          "page": "https://inthelooplive.com/story/u50pgj7m/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "New York Times",
+            "Times of Israel",
+            "Jerusalem Post",
+            "France 24",
+            "Euronews"
+          ],
+          "outletCount": 44,
+          "place": "War in Iran",
+          "firstSeen": "2027-01-01T22:26:32.000Z",
+          "lastSeen": "2027-01-02T16:45:49.316Z"
+        },
+        {
+          "headline": "Who was Saeed Jalili, the Iranian leader killed in US-Israeli strikes?",
+          "url": "https://www.middleeasteye.net/news/who-was-saeed-jalili-iranian-leader-killed-us-israeli-strikes",
+          "page": "https://inthelooplive.com/story/o84bg8jq/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Middle East Eye",
+            "CNA",
+            "Gulf News",
+            "The New Arab",
+            "CNN",
+            "Al Jazeera"
+          ],
+          "outletCount": 26,
+          "place": "War in Iran",
+          "firstSeen": "2027-01-02T01:28:50.000Z",
+          "lastSeen": "2027-01-02T16:15:10.000Z"
+        },
+        {
+          "headline": "U.S. military forces dropped the so-called \"Mother of All Bombs\" on an Iranian island as part of a joint military campaign with Israel to escalate the war with Iran.",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n64x7knj2c2l",
+          "page": "https://inthelooplive.com/?alert=ngkolytf&topic=iran-war",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "USA Today",
+            "Associated Press",
+            "The Hill",
+            "Quds News Network",
+            "Arab News",
+            "Militarnyi"
+          ],
+          "outletCount": 24,
+          "place": "War in Iran",
+          "firstSeen": "2027-01-02T01:00:07.000Z",
+          "lastSeen": "2027-01-02T16:47:43.000Z"
+        },
+        {
+          "headline": "Footage appears to show moment drone hits US embassy in Baghdad.",
+          "url": "https://www.euronews.com/2027/01/02/footage-appears-to-show-moment-drone-hits-us-embassy-in-baghdad",
+          "page": "https://inthelooplive.com/story/0e9tvu69/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Euronews",
+            "Defense News",
+            "Military Times",
+            "Al Jazeera",
+            "Ynet News",
+            "Press TV"
+          ],
+          "outletCount": 20,
+          "place": "Iraq",
+          "firstSeen": "2027-01-01T23:46:15.000Z",
+          "lastSeen": "2027-01-02T16:43:49.000Z"
+        },
+        {
+          "headline": "❗️ Sirens are sounding nonstop in Tel Aviv and surrounding areas amid a new reported wave of Iranian missile attacks..",
+          "url": "https://t.me/thecradlemedia/73179",
+          "page": "https://inthelooplive.com/story/5stwjbyh/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Cradle",
+            "Al Mayadeen",
+            "CiberCuba",
+            "Quds News Network",
+            "Ukrainska Pravda",
+            "Press TV"
+          ],
+          "outletCount": 19,
+          "place": "War in Iran",
+          "firstSeen": "2027-01-01T23:26:06.000Z",
+          "lastSeen": "2027-01-02T15:23:21.000Z"
+        },
+        {
+          "headline": "Only 22 days in office, Israel’s Eisenkot takes risk of renewed war on Iran",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n64ywdgoaa2s",
+          "page": "https://inthelooplive.com/?alert=nqy6ljpf&topic=iran-war",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "Euronews",
+            "USA Today",
+            "The National",
+            "New York Times",
+            "Al-Monitor"
+          ],
+          "outletCount": 19,
+          "place": "War in Iran",
+          "firstSeen": "2027-01-02T01:00:57.000Z",
+          "lastSeen": "2027-01-02T16:15:36.000Z"
+        },
+        {
+          "headline": "Iran's Secretary of the Supreme National Security Council, Mohsen Rezaei, accused US President Donald Trump of betraying his campaign promises to end foreign wars, saying the Amer…",
+          "url": "https://t.me/almayadeenenglish/27914",
+          "page": "https://inthelooplive.com/story/ncpfayc8/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Mayadeen",
+            "Press TV",
+            "Mehr News",
+            "Ynet News",
+            "New York Post",
+            "Shafaq News"
+          ],
+          "outletCount": 17,
+          "place": "War in Iran",
+          "firstSeen": "2027-01-01T20:35:45.000Z",
+          "lastSeen": "2027-01-02T16:48:10.000Z"
+        },
+        {
+          "headline": "Israeli strike collapses Iran's Natanz nuclear facility, defense official says.",
+          "url": "https://www.ynetnews.com/article/s1dzcuiz7g",
+          "page": "https://inthelooplive.com/story/fvdcy3ys/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ynet News",
+            "CiberCuba",
+            "TASS",
+            "The Cradle",
+            "Times of Israel",
+            "Israel Defense Forces"
+          ],
+          "outletCount": 16,
+          "place": "Strikes on Iranian sites",
+          "firstSeen": "2027-01-02T11:06:43.000Z",
+          "lastSeen": "2027-01-02T13:44:23.000Z"
+        }
+      ],
+      "breaking": [
+        {
+          "headline": "Press Secretary Mike Waltz says US suffered no casualties in Iran attacks",
+          "url": "https://bsky.app/profile/wsj.com/post/3n652uojenp2w",
+          "page": "https://inthelooplive.com/story/t2wlv5qh/",
+          "outlets": 3,
+          "names": [
+            "Wall Street Journal",
+            "The Hill"
+          ],
+          "place": "War in Iran",
+          "firstSeen": "2027-01-02T15:38:22.000Z"
+        }
+      ],
+      "hot": []
+    },
+    {
+      "id": "eastern-europe",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=eastern-europe",
+      "label": "Eastern Europe",
+      "stories": 151,
+      "posts": 222,
+      "confirmed": 14,
+      "disputed": 0,
+      "newStories": 54,
+      "busiestPlace": "Ukraine–Russia war",
+      "top": [
+        {
+          "headline": "Russian attacks kill six during New Year's truce, Kyiv says",
+          "url": "https://bsky.app/profile/meduza.io/post/3n62p3ma3fd2g",
+          "page": "https://inthelooplive.com/?alert=h622owd2&topic=ukraine-front",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Meduza",
+            "Guardian",
+            "France 24",
+            "CNA",
+            "Anadolu Agency",
+            "Washington Examiner"
+          ],
+          "outletCount": 6,
+          "place": "Front line",
+          "firstSeen": "2027-01-01T17:13:43.458Z",
+          "lastSeen": "2027-01-02T00:12:06.000Z"
+        },
+        {
+          "headline": "Zelenskyy warns Russia preparing 'massive' new missile strikes",
+          "url": "https://bsky.app/profile/euronews.com/post/3n64wvelram2j",
+          "page": "https://inthelooplive.com/story/cpxshlkb/",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Euronews",
+            "Ukrainska Pravda",
+            "Kyiv Post",
+            "Interfax-Ukraine",
+            "Ukrinform"
+          ],
+          "outletCount": 5,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2027-01-02T13:17:00.000Z",
+          "lastSeen": "2027-01-02T14:40:51.468Z"
+        },
+        {
+          "headline": "Russia violated second stage of ceasefire 9,775 times, 16 civilians killed - General Staff.",
+          "url": "https://t.me/interfaxuk_eng/52388",
+          "page": "https://inthelooplive.com/?alert=j96tto4f&topic=ukraine-war",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Interfax-Ukraine",
+            "Kyiv Post",
+            "Kyiv Independent",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 4,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2027-01-02T04:12:00.000Z",
+          "lastSeen": "2027-01-02T09:14:06.000Z"
+        },
+        {
+          "headline": "Injury toll from Russian strike on apartment building in Sumy rises to 14.",
+          "url": "https://www.ukrinform.net/rubric-ato/4201188-injury-toll-from-russian-strike-on-apartment-building-in-sumy-rises-to-14.html",
+          "page": "https://inthelooplive.com/story/zrrkic6k/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrinform",
+            "Interfax-Ukraine",
+            "Ukrainska Pravda"
+          ],
+          "outletCount": 3,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2027-01-02T00:02:00.000Z",
+          "lastSeen": "2027-01-02T13:39:00.000Z"
+        },
+        {
+          "headline": "Fire caused by Russian attack in Kyiv’s Sviatoshynskyi district brought under control.",
+          "url": "https://www.ukrinform.net/rubric-ato/4201155-fire-caused-by-russian-attack-in-kyivs-sviatoshynskyi-district-brought-under-control.html",
+          "page": "https://inthelooplive.com/story/fas1x2wb/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrinform",
+            "Ukrainska Pravda",
+            "Interfax-Ukraine"
+          ],
+          "outletCount": 3,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2027-01-02T08:03:25.000Z",
+          "lastSeen": "2027-01-02T12:28:00.000Z"
+        },
+        {
+          "headline": "Zelenskyy thanks Trump for mediating prisoner swaps, holiday ceasefires with Russia.",
+          "url": "https://www.aa.com.tr/en/world/zelenskyy-thanks-trump-for-mediating-prisoner-swaps-holiday-ceasefires-with-russia/4180429",
+          "page": "https://inthelooplive.com/?alert=cknw24vo&topic=ukraine-war",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Anadolu Agency",
+            "Ukrinform",
+            "Kyiv Post"
+          ],
+          "outletCount": 3,
+          "place": "Ukraine–Russia war",
+          "firstSeen": "2027-01-02T14:12:00.000Z",
+          "lastSeen": "2027-01-02T15:29:16.000Z"
+        },
+        {
+          "headline": "Two killed in Russian drone strike on Barvinkove in Kharkiv region.",
+          "url": "https://www.ukrinform.net/rubric-ato/4201202-two-killed-in-russian-drone-strike-on-barvinkove-in-kharkiv-region.html",
+          "page": "https://inthelooplive.com/story/l8th1j3b/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrinform",
+            "Ukrainska Pravda",
+            "Interfax-Ukraine"
+          ],
+          "outletCount": 3,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2027-01-02T12:15:10.000Z",
+          "lastSeen": "2027-01-02T14:42:00.000Z"
+        },
+        {
+          "headline": "Zaporizhzhia NPP loses external power supply again.",
+          "url": "https://www.ukrinform.net/rubric-economy/4201203-zaporizhzhia-npp-loses-external-power-supply-again.html",
+          "page": "https://inthelooplive.com/story/s8cfzfcx/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrinform",
+            "Ukrainska Pravda",
+            "Interfax-Ukraine"
+          ],
+          "outletCount": 3,
+          "place": "Front line",
+          "firstSeen": "2027-01-02T12:56:23.000Z",
+          "lastSeen": "2027-01-02T15:00:00.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "east-asia",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=east-asia",
+      "label": "East Asia",
+      "stories": 30,
+      "posts": 36,
+      "confirmed": 4,
+      "disputed": 0,
+      "newStories": 9,
+      "busiestPlace": "Taiwan",
+      "top": [
+        {
+          "headline": "China condemns new attacks by the US and Israel on Iran.",
+          "url": "https://www.plenglish.com/news/2027/01/02/china-condemns-new-attacks-by-the-us-and-israel-on-iran/",
+          "page": "https://inthelooplive.com/story/f5kw3d4d/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Prensa Latina",
+            "Anadolu Agency",
+            "Clash Report",
+            "OSINT Live"
+          ],
+          "outletCount": 4,
+          "place": "Beijing and US–China",
+          "firstSeen": "2027-01-02T09:28:03.000Z",
+          "lastSeen": "2027-01-02T16:44:17.000Z"
+        },
+        {
+          "headline": "Xinjiang MERS outbreak poses low risk to Taiwan: CDC.",
+          "url": "https://focustaiwan.tw/society/202701020011",
+          "page": "https://inthelooplive.com/?alert=vatpob8u&topic=taiwan",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Central News Agency",
+            "Bloomberg"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2027-01-01T23:00:19.000Z",
+          "lastSeen": "2027-01-02T10:35:33.000Z"
+        },
+        {
+          "headline": "Beijing teases retaliatory measures after Trump bans Chinese cars in US.",
+          "url": "https://www.washingtonexaminer.com/news/business/4849852/beijing-teases-retaliatory-measures-after-trump-bans-chinese-cars-in-us/",
+          "page": "https://inthelooplive.com/story/xanh5nmz/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Examiner",
+            "The Hill"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2027-01-01T20:08:26.000Z",
+          "lastSeen": "2027-01-01T22:08:54.000Z"
+        },
+        {
+          "headline": "Taiwan vice president made rare visit to Austria.",
+          "url": "https://www.japantimes.co.jp/news/2027/01/02/asia-pacific/taiwan-vice-president-austria-visit/",
+          "page": "https://inthelooplive.com/?alert=1hzpj1rx&topic=taiwan",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Japan Times",
+            "Reuters"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2027-01-02T01:50:11.000Z",
+          "lastSeen": "2027-01-02T02:33:00.000Z"
+        },
+        {
+          "headline": "Middle East offices to step up assistance after U.S., Israel bomb Iran: MOFA.",
+          "url": "https://focustaiwan.tw/politics/202701020012",
+          "page": "https://inthelooplive.com/?alert=svvk4rz2&topic=taiwan",
+          "status": "claimed",
+          "statusWords": "one side's claim",
+          "outlets": [
+            "Central News Agency",
+            "Geopolitics Watch"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2027-01-01T22:39:57.000Z",
+          "lastSeen": "2027-01-02T10:54:36.000Z"
+        },
+        {
+          "headline": "KMT names candidates in six of eight legislative by-elections.",
+          "url": "https://focustaiwan.tw/politics/202701020004",
+          "page": "https://inthelooplive.com/story/96z6nr0t/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Central News Agency",
+            "Taipei Times"
+          ],
+          "outletCount": 2,
+          "place": "Taiwan",
+          "firstSeen": "2027-01-02T04:03:12.000Z",
+          "lastSeen": "2027-01-02T16:04:19.000Z"
+        },
+        {
+          "headline": "🇷🇺 🇨🇳 RUSSIA AND CHINA CALL EMERGENCY UN SECURITY COUNCIL MEETING ON IRAN.",
+          "url": "https://t.me/DDGeopolitics/204123",
+          "page": "https://inthelooplive.com/?alert=2ptt171r&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "DD Geopolitics",
+            "Rerum Novarum"
+          ],
+          "outletCount": 2,
+          "place": "Beijing and US–China",
+          "firstSeen": "2027-01-02T16:27:17.000Z",
+          "lastSeen": "2027-01-02T16:33:18.000Z"
+        },
+        {
+          "headline": "Cuba relying on China to develop drones, US intel assessment claims: Report.",
+          "url": "https://www.aljazeera.com/news/2027/1/1/cuba-relying-on-china-to-develop-drones-us-intel-assessment-claims-report?traffic_source=rss",
+          "page": "https://inthelooplive.com/?alert=3eck1y2z&topic=us-china",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Al Jazeera"
+          ],
+          "outletCount": 1,
+          "place": "Beijing and US–China",
+          "firstSeen": "2027-01-01T17:42:13.000Z",
+          "lastSeen": "2027-01-01T18:30:04.718Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "latin-america",
+      "segment": "Geopolitics",
+      "link": "https://inthelooplive.com/?view=latin-america",
+      "label": "Latin America",
+      "stories": 194,
+      "posts": 257,
+      "confirmed": 11,
+      "disputed": 0,
+      "newStories": 49,
+      "busiestPlace": "Cuba",
+      "top": [
+        {
+          "headline": "Exclusive | U.S. Prepares for Possible Second Round of Cuba Strikes, Renews Sweeping Demands",
+          "url": "https://bsky.app/profile/wsj.com/post/3n63agfcip42w",
+          "page": "https://inthelooplive.com/?alert=oobzjko1&topic=cuba",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Wall Street Journal",
+            "Ukrainska Pravda",
+            "Washington Examiner",
+            "Anadolu Agency",
+            "CiberCuba",
+            "DD Geopolitics"
+          ],
+          "outletCount": 10,
+          "place": "Cuba",
+          "firstSeen": "2027-01-01T20:59:00.000Z",
+          "lastSeen": "2027-01-02T13:38:00.000Z"
+        },
+        {
+          "headline": "Colombian air strike kills 31 drug traffickers in La Guajira region, President De la Espriella announces",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n64kofxr3e2u",
+          "page": "https://inthelooplive.com/?alert=y6aq4lla&topic=colombia",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Al Jazeera",
+            "South China Morning Post",
+            "Japan Today",
+            "New York Times",
+            "Anadolu Agency",
+            "Reuters"
+          ],
+          "outletCount": 6,
+          "place": "Colombia",
+          "firstSeen": "2027-01-01T20:10:11.000Z",
+          "lastSeen": "2027-01-02T11:00:05.719Z"
+        },
+        {
+          "headline": "Mike Waltz becomes White House press secretary as Trump weighs escalation in Cuba, Iran.",
+          "url": "https://japantoday.com/category/world/mike-waltz-becomes-white-house-press-secretary-as-trump-weighs-escalation-in-cuba-iran",
+          "page": "https://inthelooplive.com/?alert=nxv2jy1d&topic=cuba",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Japan Today",
+            "PBS",
+            "Arab News",
+            "Independent",
+            "Associated Press"
+          ],
+          "outletCount": 5,
+          "place": "Cuba",
+          "firstSeen": "2027-01-01T18:14:51.000Z",
+          "lastSeen": "2027-01-01T20:33:21.000Z"
+        },
+        {
+          "headline": "Bombshell Report Reveals How Trump Allies Are Plundering Venezuela",
+          "url": "https://bsky.app/profile/newrepublic.com/post/3n64zlwl7kt2p",
+          "page": "https://inthelooplive.com/?alert=5yhs0b2u&topic=venezuela",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The New Republic",
+            "CiberCuba",
+            "Manila Bulletin",
+            "Atlantic Council"
+          ],
+          "outletCount": 4,
+          "place": "Venezuela",
+          "firstSeen": "2027-01-02T00:26:10.000Z",
+          "lastSeen": "2027-01-02T15:27:07.998Z"
+        },
+        {
+          "headline": "Ro Khanna pledges to ‘introduce articles of impeachment’ against Trump over Iran and Cuba.",
+          "url": "https://www.washingtonexaminer.com/news/house/4849917/ro-khanna-articles-of-impeachment-trump-iran-cuba/",
+          "page": "https://inthelooplive.com/story/5kp5l61b/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Washington Examiner",
+            "Clash Report",
+            "OSINT Live"
+          ],
+          "outletCount": 3,
+          "place": "Cuba",
+          "firstSeen": "2027-01-02T00:31:28.000Z",
+          "lastSeen": "2027-01-02T04:44:05.000Z"
+        },
+        {
+          "headline": "Italy’s Meloni calls for emergency EU summit on Iran and Cuba.",
+          "url": "https://www.arabnews.com/world/italys-meloni-calls-for-emergency-eu-summit-on-iran-and-cuba-3018583",
+          "page": "https://inthelooplive.com/story/qe8bt31n/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Arab News",
+            "The Cradle",
+            "Times of Israel"
+          ],
+          "outletCount": 3,
+          "place": "Cuba",
+          "firstSeen": "2027-01-02T11:28:43.000Z",
+          "lastSeen": "2027-01-02T14:49:03.000Z"
+        },
+        {
+          "headline": "With strikes on Cuba and Iran Trump looks past risks to his legacy",
+          "url": "https://bsky.app/profile/reuters.com/post/3n645bqyvps24",
+          "page": "https://inthelooplive.com/?alert=adrw5vsb&topic=cuba",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Reuters",
+            "Al-Monitor",
+            "Japan Times"
+          ],
+          "outletCount": 3,
+          "place": "Cuba",
+          "firstSeen": "2027-01-02T06:57:00.000Z",
+          "lastSeen": "2027-01-02T07:46:27.000Z"
+        },
+        {
+          "headline": "\"We have Venezuela, we have Greenland,\" Trump boasts while defending the offensive against Iran.",
+          "url": "https://en.cibercuba.com/noticias/2027-01-02-u1-e13-s27061-nid349998-tenemos-venezuela-tenemos-groenlandia-presume-trump-al",
+          "page": "https://inthelooplive.com/story/b1tfpf8f/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "CiberCuba",
+            "South China Morning Post",
+            "Geopolitics Prime"
+          ],
+          "outletCount": 3,
+          "place": "Venezuela",
+          "firstSeen": "2027-01-02T14:43:23.000Z",
+          "lastSeen": "2027-01-02T15:09:16.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "us-politics",
+      "segment": "US politics",
+      "link": "https://inthelooplive.com/?segment=us",
+      "label": "US politics",
+      "stories": 176,
+      "posts": 230,
+      "confirmed": 12,
+      "disputed": 0,
+      "newStories": 53,
+      "busiestPlace": "Congress",
+      "top": [
+        {
+          "headline": "Two Democrats call for Trump’s impeachment over US military strikes in Iran",
+          "url": "https://bsky.app/profile/theguardian.com/post/3n6547dncmt2q",
+          "page": "https://inthelooplive.com/story/0vrnn4lt/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Guardian",
+            "NBC News",
+            "The Hill",
+            "Arab News",
+            "TASS",
+            "DD Geopolitics"
+          ],
+          "outletCount": 7,
+          "place": "Hearings and investigations",
+          "firstSeen": "2027-01-02T00:46:15.000Z",
+          "lastSeen": "2027-01-02T16:13:47.000Z"
+        },
+        {
+          "headline": "'Making a Murderer' subject gets chance at early parole",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n64pprzkc72c",
+          "page": "https://inthelooplive.com/story/lnjeko0q/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "USA Today",
+            "Guardian",
+            "Independent",
+            "The Washington Sun",
+            "Associated Press",
+            "New York Times"
+          ],
+          "outletCount": 6,
+          "place": "States",
+          "firstSeen": "2027-01-01T19:06:18.000Z",
+          "lastSeen": "2027-01-02T12:30:20.000Z"
+        },
+        {
+          "headline": "California Supreme Court squashes Newsom’s plan to commute 382 death sentences.",
+          "url": "https://www.independent.co.uk/news/world/americas/us-politics/california-gavin-newsom-death-penalty-b3111246.html",
+          "page": "https://inthelooplive.com/story/7gfpmp14/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Independent",
+            "NBC News",
+            "Guardian",
+            "The Hill",
+            "Reuters",
+            "Washington Post"
+          ],
+          "outletCount": 6,
+          "place": "Supreme Court",
+          "firstSeen": "2027-01-01T17:41:50.000Z",
+          "lastSeen": "2027-01-02T07:48:36.000Z"
+        },
+        {
+          "headline": "Trump: \"The Democrats…want to impeach President Trump for doing what everybody said had to be done.\"",
+          "url": "https://bsky.app/profile/thebulwark.com/post/3n6547y3k7o2v",
+          "page": "https://inthelooplive.com/story/r9a1zdfh/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "The Bulwark",
+            "The Hill",
+            "Clash Report",
+            "DD Geopolitics",
+            "Rerum Novarum"
+          ],
+          "outletCount": 5,
+          "place": "Hearings and investigations",
+          "firstSeen": "2027-01-02T14:33:01.000Z",
+          "lastSeen": "2027-01-02T16:14:08.731Z"
+        },
+        {
+          "headline": "In his annual year-end report, Supreme Court Chief Justice John Roberts called for “mutual respect” between political leaders and the high court.",
+          "url": "https://bsky.app/profile/wsj.com/post/3n62vauhw3g2s",
+          "page": "https://inthelooplive.com/story/0a1gt3zn/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Wall Street Journal",
+            "USA Today",
+            "Law Dork"
+          ],
+          "outletCount": 3,
+          "place": "Supreme Court",
+          "firstSeen": "2027-01-01T19:04:02.985Z",
+          "lastSeen": "2027-01-02T02:57:41.536Z"
+        },
+        {
+          "headline": "Trump raises tariff on Canadian autos",
+          "url": "https://www.taipeitimes.com/News/biz/archives/2027/01/02/2003870470",
+          "page": "https://inthelooplive.com/story/4hkkwf4a/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Taipei Times",
+            "Reason",
+            "Japan Today"
+          ],
+          "outletCount": 3,
+          "place": "Tariffs and trade",
+          "firstSeen": "2027-01-01T20:37:05.000Z",
+          "lastSeen": "2027-01-02T00:00:00.000Z"
+        },
+        {
+          "headline": "Hakeem Jeffries calls for pause on advanced AI development days before Democrats take control of Congress.",
+          "url": "https://nypost.com/2027/01/01/us-news/hakeem-jeffries-calls-for-pause-on-advanced-ai-development-days-before-democrats-take-control-of-congress/",
+          "page": "https://inthelooplive.com/story/5gq36yg8/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "New York Post",
+            "CNA",
+            "Reuters"
+          ],
+          "outletCount": 3,
+          "place": "Congress",
+          "firstSeen": "2027-01-01T18:34:24.000Z",
+          "lastSeen": "2027-01-01T21:19:04.000Z"
+        },
+        {
+          "headline": "Trump decides on new airstrikes against Iran — New York Post.",
+          "url": "https://tass.com/world/2244153",
+          "page": "https://inthelooplive.com/?segment=us&alert=ng5z24jg&topic=white-house",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "TASS",
+            "Clash Report",
+            "OSINT Live"
+          ],
+          "outletCount": 3,
+          "place": "White House",
+          "firstSeen": "2027-01-01T21:17:21.000Z",
+          "lastSeen": "2027-01-01T22:47:41.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    },
+    {
+      "id": "ca-politics",
+      "segment": "Canadian politics",
+      "link": "https://inthelooplive.com/?segment=ca",
+      "label": "Canadian politics",
+      "stories": 32,
+      "posts": 38,
+      "confirmed": 3,
+      "disputed": 0,
+      "newStories": 12,
+      "busiestPlace": "PM and cabinet",
+      "top": [
+        {
+          "headline": "Ottawa invites NATO chief to Arctic after decades of pushing back on European involvement.",
+          "url": "https://globalnews.ca/news/12212632/canada-nato-arctic/",
+          "page": "https://inthelooplive.com/story/677s0412/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Global News",
+            "Winnipeg Free Press",
+            "Toronto Star"
+          ],
+          "outletCount": 3,
+          "place": "PM and cabinet",
+          "firstSeen": "2027-01-02T11:00:00.000Z",
+          "lastSeen": "2027-01-02T15:32:49.000Z"
+        },
+        {
+          "headline": "‘No seats?’: Ex-Quebec premier pokes fun at election loss in St-Hubert ad",
+          "url": "https://www.winnipegfreepress.com/uncategorized/2027/01/01/no-seats-ex-quebec-premier-pokes-fun-at-election-loss-in-st-hubert-ad",
+          "page": "https://inthelooplive.com/story/egow4oie/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "Toronto Star"
+          ],
+          "outletCount": 2,
+          "place": "Quebec",
+          "firstSeen": "2027-01-01T20:19:00.000Z",
+          "lastSeen": "2027-01-01T20:19:07.000Z"
+        },
+        {
+          "headline": "Trump threat to boost auto tariffs on Canada has ‘no upside’ for United States: Volpe",
+          "url": "https://www.winnipegfreepress.com/business/2027/01/01/trump-threat-to-boost-auto-tariffs-on-canada-has-no-upside-for-united-states-volpe",
+          "page": "https://inthelooplive.com/story/ikjib9zx/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Winnipeg Free Press",
+            "Toronto Star"
+          ],
+          "outletCount": 2,
+          "place": "Tariffs",
+          "firstSeen": "2027-01-01T18:00:00.000Z",
+          "lastSeen": "2027-01-01T18:00:31.000Z"
+        },
+        {
+          "headline": "Canada: Iranians living in Canada gathered last night in Toronto and called out: \"Trump and Netanyahu, thank you!\", following the new wave of airstrikes by the U.S. and Israel acr…",
+          "url": "https://t.me/englishabuali/84199",
+          "page": "https://inthelooplive.com/story/vurmt2a7/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Abu Ali Express",
+            "Clash Report"
+          ],
+          "outletCount": 2,
+          "place": "Canada and the US",
+          "firstSeen": "2027-01-02T09:40:25.000Z",
+          "lastSeen": "2027-01-02T09:50:08.000Z"
+        },
+        {
+          "headline": "Doug Ford says there was a deadly home invasion on New Year’s Eve",
+          "url": "https://www.winnipegfreepress.com/uncategorized/2027/01/01/doug-ford-says-there-was-a-deadly-home-invasion-on-new-years-eve",
+          "page": "https://inthelooplive.com/story/e4y6o742/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 1,
+          "place": "Ontario",
+          "firstSeen": "2027-01-01T23:02:22.000Z",
+          "lastSeen": "2027-01-01T23:02:22.000Z"
+        },
+        {
+          "headline": "",
+          "url": "https://bsky.app/profile/hilltimes.com/post/3n64rqywuiv2r",
+          "page": "https://inthelooplive.com/?segment=ca&alert=uyrl7i19&topic=ca-security",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "The Hill Times"
+          ],
+          "outletCount": 1,
+          "place": "RCMP, CSIS and foreign interference",
+          "firstSeen": "2027-01-02T13:06:47.837Z",
+          "lastSeen": "2027-01-02T13:06:47.837Z"
+        },
+        {
+          "headline": "Munition Inventories: An Update Amid Renewed War Risk",
+          "url": "https://bsky.app/profile/csis.org/post/3n64xqpo6bd2s",
+          "page": "https://inthelooplive.com/?segment=ca&alert=hf29nhz5&topic=ca-security",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "CSIS"
+          ],
+          "outletCount": 1,
+          "place": "RCMP, CSIS and foreign interference",
+          "firstSeen": "2027-01-02T14:54:01.784Z",
+          "lastSeen": "2027-01-02T14:54:01.784Z"
+        },
+        {
+          "headline": "CP NewsAlert: Mark Carney calls for restraint, ceasefire, in Iran conflict",
+          "url": "https://www.winnipegfreepress.com/canada/2027/01/02/cp-newsalert-mark-carney-calls-for-restraint-ceasefire-in-iran-conflict",
+          "page": "https://inthelooplive.com/?segment=ca&alert=udtnqx1o&topic=pm-cabinet",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Winnipeg Free Press"
+          ],
+          "outletCount": 1,
+          "place": "PM and cabinet",
+          "firstSeen": "2027-01-02T16:06:03.000Z",
+          "lastSeen": "2027-01-02T16:06:03.000Z"
+        }
+      ],
+      "breaking": [],
+      "hot": []
+    }
+  ],
+  "errors": 0
+}
