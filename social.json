@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T17:38:41.074Z",
+  "generatedAt": "2027-01-02T17:55:08.412Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,31 +8,31 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 2266,
-      "posts": 4238,
-      "confirmed": 169,
+      "stories": 2289,
+      "posts": 4278,
+      "confirmed": 165,
       "disputed": 3,
-      "newStories": 610,
+      "newStories": 614,
       "busiestPlace": "War in Iran",
       "top": [
         {
-          "headline": "Israeli officials believe that Iran’s supreme leader, Ayatollah Mojtaba Khamenei, was killed in a strike, said a former Israeli military official who spoke on the condition of ano…",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n655ymgwcq2o",
-          "page": "https://inthelooplive.com/story/u50pgj7m/",
+          "headline": "Iranian Supreme Leader Mojtaba Khamenei was killed in an airstrike, President Donald Trump said, escalating the war and removing the most powerful figure in the Islamic Republic f…",
+          "url": "https://bsky.app/profile/bloomberg.com/post/3n65bh6qgpy2c",
+          "page": "https://inthelooplive.com/?alert=vo3yp29z&topic=iran-war",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Washington Post",
-            "Times of Israel",
-            "New York Times",
+            "Bloomberg",
             "Jerusalem Post",
-            "France 24",
+            "Washington Post",
+            "New York Times",
+            "Times of Israel",
             "Euronews"
           ],
-          "outletCount": 44,
+          "outletCount": 43,
           "place": "War in Iran",
           "firstSeen": "2027-01-01T22:26:32.000Z",
-          "lastSeen": "2027-01-02T17:22:35.000Z"
+          "lastSeen": "2027-01-02T17:47:39.000Z"
         },
         {
           "headline": "Who was Saeed Jalili, the Iranian leader killed in US-Israeli strikes?",
@@ -67,7 +67,7 @@
             "Quds News Network",
             "Arab News"
           ],
-          "outletCount": 24,
+          "outletCount": 25,
           "place": "War in Iran",
           "firstSeen": "2027-01-02T01:00:07.000Z",
           "lastSeen": "2027-01-02T16:47:43.000Z"
@@ -89,7 +89,7 @@
           "outletCount": 20,
           "place": "Iraq",
           "firstSeen": "2027-01-01T23:46:15.000Z",
-          "lastSeen": "2027-01-02T17:17:35.000Z"
+          "lastSeen": "2027-01-02T17:23:59.000Z"
         },
         {
           "headline": "❗️ Sirens are sounding nonstop in Tel Aviv and surrounding areas amid a new reported wave of Iranian missile attacks..",
@@ -130,23 +130,23 @@
           "lastSeen": "2027-01-02T16:15:36.000Z"
         },
         {
-          "headline": "Iran's Secretary of the Supreme National Security Council, Mohsen Rezaei, accused US President Donald Trump of betraying his campaign promises to end foreign wars, saying the Amer…",
-          "url": "https://t.me/almayadeenenglish/27914",
+          "headline": "Iran warns of global economic crisis following US-Israel attack.",
+          "url": "https://www.plenglish.com/news/2027/01/02/iran-warns-of-global-economic-crisis-following-us-israel-attack/",
           "page": "https://inthelooplive.com/story/ncpfayc8/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Prensa Latina",
             "Al Mayadeen",
             "Press TV",
             "Mehr News",
             "Ynet News",
-            "New York Post",
-            "Shafaq News"
+            "New York Post"
           ],
-          "outletCount": 17,
+          "outletCount": 18,
           "place": "War in Iran",
           "firstSeen": "2027-01-01T20:35:45.000Z",
-          "lastSeen": "2027-01-02T16:48:10.000Z"
+          "lastSeen": "2027-01-02T17:30:00.000Z"
         },
         {
           "headline": "US embassies in Doha, Riyadh and Baghdad targeted by drones as Iran retaliates after joint US-Israeli attacks.",
@@ -168,7 +168,19 @@
           "lastSeen": "2027-01-02T14:20:24.000Z"
         }
       ],
-      "breaking": [],
+      "breaking": [
+        {
+          "headline": "Iraq suspends oil shipments through southern ports",
+          "url": "https://www.thenationalnews.com/news/mena/2027/01/02/iraq-suspends-oil-loading-at-southern-ports-in-the-gulf/",
+          "page": "https://inthelooplive.com/story/i2fwo90y/",
+          "outlets": 2,
+          "names": [
+            "Shafaq News"
+          ],
+          "place": "Iraq",
+          "firstSeen": "2027-01-02T17:23:36.000Z"
+        }
+      ],
       "hot": []
     },
     {
@@ -176,7 +188,7 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 148,
+      "stories": 147,
       "posts": 220,
       "confirmed": 15,
       "disputed": 0,
@@ -325,7 +337,7 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 31,
+      "stories": 32,
       "posts": 37,
       "confirmed": 4,
       "disputed": 0,
@@ -440,18 +452,18 @@
           "lastSeen": "2027-01-02T16:33:18.000Z"
         },
         {
-          "headline": "Cuba relying on China to develop drones, US intel assessment claims: Report.",
-          "url": "https://www.aljazeera.com/news/2027/1/1/cuba-relying-on-china-to-develop-drones-us-intel-assessment-claims-report?traffic_source=rss",
-          "page": "https://inthelooplive.com/?alert=3eck1y2z&topic=us-china",
+          "headline": "The White House avoids clarifying whether Trump asked Xi Jinping or Putin to stop helping Cuba with their drones.",
+          "url": "https://en.cibercuba.com/noticias/2027-01-02-u1-e13-s27061-nid350013-casa-blanca-evita-aclarar-trump-pidio-xi-jinping-putin",
+          "page": "https://inthelooplive.com/?alert=ha3u2mw0&topic=us-china",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "Al Jazeera"
+            "CiberCuba"
           ],
           "outletCount": 1,
           "place": "Beijing and US–China",
-          "firstSeen": "2027-01-01T17:42:13.000Z",
-          "lastSeen": "2027-01-01T18:30:04.718Z"
+          "firstSeen": "2027-01-02T16:41:22.000Z",
+          "lastSeen": "2027-01-02T16:41:22.000Z"
         }
       ],
       "breaking": [],
@@ -462,11 +474,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 192,
-      "posts": 253,
+      "stories": 189,
+      "posts": 248,
       "confirmed": 9,
       "disputed": 0,
-      "newStories": 54,
+      "newStories": 56,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -616,10 +628,10 @@
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
       "stories": 182,
-      "posts": 237,
+      "posts": 233,
       "confirmed": 13,
       "disputed": 0,
-      "newStories": 57,
+      "newStories": 58,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -640,25 +652,6 @@
           "place": "Hearings and investigations",
           "firstSeen": "2027-01-02T00:46:15.000Z",
           "lastSeen": "2027-01-02T16:13:47.000Z"
-        },
-        {
-          "headline": "California Supreme Court squashes Newsom’s plan to commute 382 death sentences.",
-          "url": "https://www.independent.co.uk/news/world/americas/us-politics/california-gavin-newsom-death-penalty-b3111246.html",
-          "page": "https://inthelooplive.com/story/7gfpmp14/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Independent",
-            "NBC News",
-            "New York Post",
-            "Guardian",
-            "The Hill",
-            "Reuters"
-          ],
-          "outletCount": 7,
-          "place": "Supreme Court",
-          "firstSeen": "2027-01-01T17:41:50.000Z",
-          "lastSeen": "2027-01-02T07:48:36.000Z"
         },
         {
           "headline": "'Making a Murderer' subject gets chance at early parole",
@@ -698,21 +691,21 @@
           "lastSeen": "2027-01-02T16:14:08.731Z"
         },
         {
-          "headline": "Trump raises tariff on Canadian autos",
-          "url": "https://www.taipeitimes.com/News/biz/archives/2027/01/02/2003870470",
-          "page": "https://inthelooplive.com/story/4hkkwf4a/",
+          "headline": "California Supreme Court squashes Newsom’s plan to commute 382 death sentences.",
+          "url": "https://www.independent.co.uk/news/world/americas/us-politics/california-gavin-newsom-death-penalty-b3111246.html",
+          "page": "https://inthelooplive.com/story/7gfpmp14/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Taipei Times",
-            "Reason",
-            "Japan Today",
-            "New York Times"
+            "Independent",
+            "NBC News",
+            "Guardian",
+            "Reuters"
           ],
           "outletCount": 4,
-          "place": "Tariffs and trade",
-          "firstSeen": "2027-01-01T19:19:33.000Z",
-          "lastSeen": "2027-01-02T00:00:00.000Z"
+          "place": "Supreme Court",
+          "firstSeen": "2027-01-01T18:10:11.000Z",
+          "lastSeen": "2027-01-02T07:48:36.000Z"
         },
         {
           "headline": "In his annual year-end report, Supreme Court Chief Justice John Roberts called for “mutual respect” between political leaders and the high court.",
@@ -729,6 +722,22 @@
           "place": "Supreme Court",
           "firstSeen": "2027-01-01T19:04:02.985Z",
           "lastSeen": "2027-01-02T02:57:41.536Z"
+        },
+        {
+          "headline": "Trump raises tariff on Canadian autos",
+          "url": "https://www.taipeitimes.com/News/biz/archives/2027/01/02/2003870470",
+          "page": "https://inthelooplive.com/story/4hkkwf4a/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Taipei Times",
+            "Reason",
+            "Japan Today"
+          ],
+          "outletCount": 3,
+          "place": "Tariffs and trade",
+          "firstSeen": "2027-01-01T20:37:05.000Z",
+          "lastSeen": "2027-01-02T00:00:00.000Z"
         },
         {
           "headline": "Hakeem Jeffries calls for pause on advanced AI development days before Democrats take control of Congress.",
@@ -868,6 +877,20 @@
           "lastSeen": "2027-01-02T13:06:47.837Z"
         },
         {
+          "headline": "Munition Inventories: An Update Amid Renewed War Risk",
+          "url": "https://bsky.app/profile/csis.org/post/3n64xqpo6bd2s",
+          "page": "https://inthelooplive.com/?segment=ca&alert=hf29nhz5&topic=ca-security",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "CSIS"
+          ],
+          "outletCount": 1,
+          "place": "RCMP, CSIS and foreign interference",
+          "firstSeen": "2027-01-02T14:54:01.784Z",
+          "lastSeen": "2027-01-02T14:54:01.784Z"
+        },
+        {
           "headline": "Will Quebec’s Conservatives replace the CAQ on the province’s political landscape?",
           "url": "https://www.winnipegfreepress.com/arts-and-life/life/sci-tech/2027/01/02/will-quebecs-conservatives-replace-the-caq-on-the-provinces-political-landscape",
           "page": "https://inthelooplive.com/?segment=ca&alert=9q0g7r71&topic=quebec",
@@ -880,20 +903,6 @@
           "place": "Quebec",
           "firstSeen": "2027-01-02T16:58:54.000Z",
           "lastSeen": "2027-01-02T16:58:54.000Z"
-        },
-        {
-          "headline": "CP NewsAlert: Mark Carney calls for restraint, ceasefire, in Iran conflict",
-          "url": "https://www.winnipegfreepress.com/canada/2027/01/02/cp-newsalert-mark-carney-calls-for-restraint-ceasefire-in-iran-conflict",
-          "page": "https://inthelooplive.com/?segment=ca&alert=udtnqx1o&topic=pm-cabinet",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "Winnipeg Free Press"
-          ],
-          "outletCount": 1,
-          "place": "PM and cabinet",
-          "firstSeen": "2027-01-02T16:06:03.000Z",
-          "lastSeen": "2027-01-02T16:06:03.000Z"
         }
       ],
       "breaking": [],
