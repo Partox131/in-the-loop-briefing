@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T17:03:56.483Z",
+  "generatedAt": "2027-01-02T17:06:18.327Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,11 +8,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 2207,
+      "stories": 2205,
       "posts": 4157,
       "confirmed": 169,
       "disputed": 3,
-      "newStories": 610,
+      "newStories": 607,
       "busiestPlace": "War in Iran",
       "top": [
         {
@@ -190,7 +190,7 @@
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
       "stories": 151,
-      "posts": 222,
+      "posts": 221,
       "confirmed": 14,
       "disputed": 0,
       "newStories": 54,
@@ -476,11 +476,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 194,
+      "stories": 193,
       "posts": 257,
       "confirmed": 11,
       "disputed": 0,
-      "newStories": 49,
+      "newStories": 48,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -554,7 +554,7 @@
           "outletCount": 4,
           "place": "Venezuela",
           "firstSeen": "2027-01-02T00:26:10.000Z",
-          "lastSeen": "2027-01-02T15:27:07.998Z"
+          "lastSeen": "2027-01-02T15:47:20.000Z"
         },
         {
           "headline": "Ro Khanna pledges to ‘introduce articles of impeachment’ against Trump over Iran and Cuba.",
@@ -629,11 +629,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 176,
-      "posts": 230,
+      "stories": 178,
+      "posts": 232,
       "confirmed": 12,
       "disputed": 0,
-      "newStories": 53,
+      "newStories": 54,
       "busiestPlace": "Congress",
       "top": [
         {
