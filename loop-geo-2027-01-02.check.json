@@ -1,0 +1,369 @@
+{
+ "video": "loop-geo-2027-01-02.mp4",
+ "seconds": 46.4,
+ "checkedAt": "2027-01-02T12:17:05.275Z",
+ "errors": 0,
+ "warnings": 3,
+ "notes": 26,
+ "issues": [
+  {
+   "level": "warning",
+   "code": "too-fast",
+   "from": 5.6,
+   "to": 5.6,
+   "msg": "\"New · US: reconsider travel · UK: against all but essenti…\" shows for 3.9 s and needs about 4.0 s to read"
+  },
+  {
+   "level": "warning",
+   "code": "too-fast",
+   "from": 18.8,
+   "to": 18.8,
+   "msg": "\"New · US: do not travel · UK: against all travel to parts\" shows for 4.2 s and needs about 4.3 s to read"
+  },
+  {
+   "level": "warning",
+   "code": "too-fast",
+   "from": 38.6,
+   "to": 38.6,
+   "msg": "\"US: do not travel · UK: against all travel\" shows for 3.0 s and needs about 3.3 s to read"
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 0.7,
+   "to": 2.5,
+   "msg": "\"in geopolitics · AI voice · real reports\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 92,
+    "y": 315,
+    "w": 239,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 3.4,
+   "to": 16.4,
+   "msg": "\"NEXT\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 231,
+    "y": 106,
+    "w": 24,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 3.4,
+   "to": 16.4,
+   "msg": "\"NEXT › IRAQ\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 231,
+    "y": 106,
+    "w": 137,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 4.1,
+   "to": 9.4,
+   "msg": "\"Photo: This is a file from the Ali Khamenei website,…, CC…\" is 16 px tall in the video, small on a phone",
+   "box": {
+    "x": 45,
+    "y": 562,
+    "w": 109,
+    "h": 36
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 4.3,
+   "to": 9.4,
+   "msg": "\"outlets confirm · each = 4\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 304,
+    "w": 155,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 4.6,
+   "to": 9.4,
+   "msg": "\"Euronews · confirmed by 42 outlets · first 5:26 PM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 328,
+    "w": 18,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 5,
+   "to": 9.4,
+   "msg": "\"War in Iran\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 434,
+    "w": 86,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 10.7,
+   "to": 16.1,
+   "msg": "\"outlets confirm\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 331,
+    "w": 90,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 11.1,
+   "to": 16.1,
+   "msg": "\"Reuters · confirmed by 10 outlets · first 3:19 AM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 354,
+    "w": 42,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 11.4,
+   "to": 16.1,
+   "msg": "\"Strait of Hormuz\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 436,
+    "w": 93,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 16.6,
+   "to": 36.2,
+   "msg": "\"NEXT\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 278,
+    "y": 106,
+    "w": 24,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 16.6,
+   "to": 41.8,
+   "msg": "\"UKRAINE\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 278,
+    "y": 106,
+    "w": 90,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 17.5,
+   "to": 22.9,
+   "msg": "\"outlets confirm · each = 2\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 331,
+    "w": 155,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 17.8,
+   "to": 22.9,
+   "msg": "\"POLITICO Europe · confirmed by 16 outlets · first 6:46 PM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 354,
+    "w": 18,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 18.2,
+   "to": 22.9,
+   "msg": "\"Iraq\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 434,
+    "w": 45,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 24.2,
+   "to": 29.6,
+   "msg": "\"outlets confirm\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 290,
+    "w": 90,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 24.6,
+   "to": 29.6,
+   "msg": "\"Al Jazeera · confirmed by 6 outlets · first 3:10 PM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 328,
+    "w": 42,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 24.9,
+   "to": 29.6,
+   "msg": "\"Colombia\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 436,
+    "w": 68,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 30.7,
+   "to": 35.9,
+   "msg": "\"Photo: Public domain · file photo\" is 16 px tall in the video, small on a phone",
+   "box": {
+    "x": 249,
+    "y": 582,
+    "w": 92,
+    "h": 18
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 30.9,
+   "to": 35.9,
+   "msg": "\"outlets confirm\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 316,
+    "w": 90,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 31.3,
+   "to": 35.9,
+   "msg": "\"Washington Examiner · confirmed by 5 outlets · first 7:31…\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 354,
+    "w": 48,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 31.6,
+   "to": 35.9,
+   "msg": "\"Cuba\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 436,
+    "w": 45,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 37.2,
+   "to": 41.5,
+   "msg": "\"outlets confirm\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 105,
+    "y": 304,
+    "w": 90,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 37.6,
+   "to": 41.5,
+   "msg": "\"Meduza · confirmed by 7 outlets · first 10:20 AM ET\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 44,
+    "y": 328,
+    "w": 30,
+    "h": 10
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 38,
+   "to": 41.5,
+   "msg": "\"Front line\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 239,
+    "y": 434,
+    "w": 80,
+    "h": 12
+   }
+  },
+  {
+   "level": "note",
+   "code": "small",
+   "from": 43.3,
+   "to": 46.3,
+   "msg": "\"Live map · link in bio\" is 21 px tall in the video, small on a phone",
+   "box": {
+    "x": 150,
+    "y": 442,
+    "w": 131,
+    "h": 10
+   }
+  }
+ ]
+}

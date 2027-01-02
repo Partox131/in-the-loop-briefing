@@ -1,0 +1,98 @@
+[
+  {
+    "headline": "An Israeli military spokesperson said Saturday that Israel had targeted Iranian Supreme Leader Mojtaba Khamenei during its strikes.",
+    "place": "War in Iran",
+    "status": "corroborated",
+    "outlets": 42,
+    "firstSeen": "2027-01-01T22:26:32.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "US embassy in Baghdad struck as Iran retaliates across Middle East, Iraqi officials say",
+    "place": "Iraq",
+    "status": "corroborated",
+    "outlets": 16,
+    "firstSeen": "2027-01-01T23:46:15.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Israeli strikes killed at least 18 people in Gaza, including seven members of the same family, as the world rung in the New Year, Palestinian hospital officials said, the highest …",
+    "place": "Gaza",
+    "status": "corroborated",
+    "outlets": 16,
+    "firstSeen": "2027-01-01T13:21:09.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Sirens sound in Tel Aviv and across central and southern Israel.",
+    "place": "West Bank",
+    "status": "corroborated",
+    "outlets": 15,
+    "firstSeen": "2027-01-01T23:30:57.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Israeli army announces large-scale strike on Iran’s nuclear facility in Natanz.",
+    "place": "Strikes on Iranian sites",
+    "status": "corroborated",
+    "outlets": 15,
+    "firstSeen": "2027-01-02T11:06:43.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Lebanon Says 24 Security Officers Hurt in Hezbollah Protests.",
+    "place": "Lebanon",
+    "status": "corroborated",
+    "outlets": 12,
+    "firstSeen": "2027-01-01T12:24:49.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "❗️ Israeli military aircraft were reported flying over southern Syria amid heightened aerial activity across Syrian and Iraqi airspace.",
+    "place": "Syria",
+    "status": "corroborated",
+    "outlets": 10,
+    "firstSeen": "2027-01-01T15:59:06.000Z",
+    "telegram": true
+  },
+  {
+    "headline": "US military suspends Hormuz transit support for shipping companies, Bloomberg News reports",
+    "place": "Strait of Hormuz",
+    "status": "corroborated",
+    "outlets": 10,
+    "firstSeen": "2027-01-02T08:19:35.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Russian attacks kill six during New Year's truce, Kyiv says",
+    "place": "Front line",
+    "status": "corroborated",
+    "outlets": 7,
+    "firstSeen": "2027-01-01T15:20:00.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "EU says escalation in the Middle East threatens global peace, urges return to diplomacy",
+    "place": "Middle East",
+    "status": "corroborated",
+    "outlets": 7,
+    "firstSeen": "2027-01-02T09:58:00.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Colombian air strike kills 31 drug traffickers in La Guajira region, President De la Espriella announces",
+    "place": "Colombia",
+    "status": "corroborated",
+    "outlets": 6,
+    "firstSeen": "2027-01-01T20:10:11.000Z",
+    "telegram": false
+  },
+  {
+    "headline": "Ro Khanna pledges to ‘introduce articles of impeachment’ against Trump over Iran and Cuba.",
+    "place": "Cuba",
+    "status": "corroborated",
+    "outlets": 5,
+    "firstSeen": "2027-01-02T00:31:28.000Z",
+    "telegram": false
+  }
+]
