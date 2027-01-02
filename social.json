@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T19:15:51.992Z",
+  "generatedAt": "2027-01-02T19:31:48.782Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,28 +8,28 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 2409,
-      "posts": 4527,
-      "confirmed": 182,
+      "stories": 2428,
+      "posts": 4564,
+      "confirmed": 185,
       "disputed": 3,
-      "newStories": 585,
+      "newStories": 570,
       "busiestPlace": "War in Iran",
       "top": [
         {
-          "headline": "Mojtaba Khamenei: Iran's supreme leader Trump claims ‘killed' by US, Israel",
-          "url": "https://bsky.app/profile/aljazeera.com/post/3n65finmagj24",
+          "headline": "🔴 #Iran's Supreme Leader Ayatollah Mojtaba #Khamenei was killed in a new round of US-Israeli strikes, President Donald #Trump said Saturday.",
+          "url": "https://bsky.app/profile/en.france24.com/post/3n65gek5pkv2k",
           "page": "https://inthelooplive.com/story/u50pgj7m/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "France 24",
             "Al Jazeera",
             "New York Times",
-            "France 24",
-            "CBS News",
-            "USA Today",
-            "Washington Post"
+            "Euronews",
+            "Washington Post",
+            "USA Today"
           ],
-          "outletCount": 47,
+          "outletCount": 48,
           "place": "War in Iran",
           "firstSeen": "2027-01-01T22:26:32.000Z",
           "lastSeen": "2027-01-02T19:15:36.000Z"
@@ -44,11 +44,11 @@
             "Al-Monitor",
             "Middle East Eye",
             "CNA",
-            "Gulf News",
             "Kyiv Post",
+            "Gulf News",
             "The New Arab"
           ],
-          "outletCount": 26,
+          "outletCount": 27,
           "place": "War in Iran",
           "firstSeen": "2027-01-02T01:28:50.000Z",
           "lastSeen": "2027-01-02T16:15:10.000Z"
@@ -86,10 +86,10 @@
             "New York Times",
             "Al-Monitor"
           ],
-          "outletCount": 21,
+          "outletCount": 22,
           "place": "War in Iran",
           "firstSeen": "2027-01-02T01:00:57.000Z",
-          "lastSeen": "2027-01-02T17:59:09.000Z"
+          "lastSeen": "2027-01-02T19:06:45.000Z"
         },
         {
           "headline": "Drone strikes US embassy building in Iraqi capital of Baghdad – video.",
@@ -113,7 +113,7 @@
         {
           "headline": "Right-wing organizers cancel anti-Eisenkot Tel Aviv rally amid Iran strikes | The Jerusalem Post",
           "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n65c6exk3h2o",
-          "page": "https://inthelooplive.com/story/5stwjbyh/",
+          "page": "https://inthelooplive.com/story/zjn6ge7y/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -149,14 +149,14 @@
           "lastSeen": "2027-01-02T17:30:00.000Z"
         },
         {
-          "headline": "The IDF says dozens of Israeli fighter jets struck underground uranium-enrichment halls at Iran’s Natanz nuclear facility, along with infrastructure supporting enrichment and cent…",
-          "url": "https://t.me/ILTVnews/9657",
-          "page": "https://inthelooplive.com/story/fvdcy3ys/",
+          "headline": "With dozens of fighter jets, Israel struck Iran’s largest nuclear site | Watch the illustration.",
+          "url": "https://www.ynetnews.com/article/b1ty11t8zxe",
+          "page": "https://inthelooplive.com/?alert=7zv4q3pc&topic=iran-strikes",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "ILTV",
             "Ynet News",
+            "ILTV",
             "CiberCuba",
             "TASS",
             "The Cradle",
@@ -165,7 +165,7 @@
           "outletCount": 18,
           "place": "Strikes on Iranian sites",
           "firstSeen": "2027-01-02T11:06:43.000Z",
-          "lastSeen": "2027-01-02T18:57:58.000Z"
+          "lastSeen": "2027-01-02T19:01:46.000Z"
         }
       ],
       "breaking": [],
@@ -176,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 143,
+      "stories": 142,
       "posts": 214,
       "confirmed": 15,
       "disputed": 0,
-      "newStories": 38,
+      "newStories": 34,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -321,8 +321,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 26,
-      "posts": 32,
+      "stories": 25,
+      "posts": 31,
       "confirmed": 5,
       "disputed": 0,
       "newStories": 9,
@@ -456,10 +456,10 @@
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
       "stories": 187,
-      "posts": 246,
-      "confirmed": 6,
+      "posts": 243,
+      "confirmed": 5,
       "disputed": 0,
-      "newStories": 68,
+      "newStories": 67,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -550,22 +550,6 @@
           "lastSeen": "2027-01-02T07:46:27.000Z"
         },
         {
-          "headline": "Cuba ramped up efforts to develop drone systems, US intel says",
-          "url": "https://bsky.app/profile/usatoday.com/post/3n63chr4f4h2l",
-          "page": "https://inthelooplive.com/?alert=cijda6gc&topic=cuba",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "USA Today",
-            "Japan Today",
-            "Times of Israel"
-          ],
-          "outletCount": 3,
-          "place": "Cuba",
-          "firstSeen": "2027-01-01T19:24:50.000Z",
-          "lastSeen": "2027-01-01T23:00:33.000Z"
-        },
-        {
           "headline": "\"We have Venezuela, we have Greenland,\" Trump boasts while defending the offensive against Iran.",
           "url": "https://en.cibercuba.com/noticias/2027-01-02-u1-e13-s27061-nid349998-tenemos-venezuela-tenemos-groenlandia-presume-trump-al",
           "page": "https://inthelooplive.com/story/b1tfpf8f/",
@@ -584,7 +568,7 @@
         {
           "headline": "Cubans fear more US strikes as Iran conflict kicks off.",
           "url": "https://www.al-monitor.com/originals/2027/01/cubans-fear-more-us-strikes-iran-conflict-kicks",
-          "page": "https://inthelooplive.com/?alert=eb15usbk&topic=cuba",
+          "page": "https://inthelooplive.com/story/eb15usbk/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -595,6 +579,21 @@
           "place": "Cuba",
           "firstSeen": "2027-01-02T16:29:19.000Z",
           "lastSeen": "2027-01-02T18:30:28.000Z"
+        },
+        {
+          "headline": "Venezuelans torn between hope and frustration a year after Maduro’s capture.",
+          "url": "https://www.arabnews.com/world/venezuelans-torn-between-hope-and-frustration-a-year-after-maduros-capture-3018601",
+          "page": "https://inthelooplive.com/story/atwxq4e8/",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "Arab News",
+            "Manila Bulletin"
+          ],
+          "outletCount": 2,
+          "place": "Venezuela",
+          "firstSeen": "2027-01-02T10:07:00.000Z",
+          "lastSeen": "2027-01-02T18:15:11.000Z"
         }
       ],
       "breaking": [],
@@ -605,11 +604,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 186,
-      "posts": 236,
-      "confirmed": 13,
+      "stories": 191,
+      "posts": 239,
+      "confirmed": 12,
       "disputed": 0,
-      "newStories": 64,
+      "newStories": 66,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -686,23 +685,6 @@
           "lastSeen": "2027-01-02T12:30:20.000Z"
         },
         {
-          "headline": "Trump raises tariff on Canadian autos",
-          "url": "https://www.taipeitimes.com/News/biz/archives/2027/01/02/2003870470",
-          "page": "https://inthelooplive.com/story/4hkkwf4a/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Taipei Times",
-            "Reason",
-            "Japan Today",
-            "New York Times"
-          ],
-          "outletCount": 4,
-          "place": "Tariffs and trade",
-          "firstSeen": "2027-01-01T19:19:33.000Z",
-          "lastSeen": "2027-01-02T00:00:00.000Z"
-        },
-        {
           "headline": "Stephen Miller Declares His 2027 Priority: What Is NPSM-7?",
           "url": "https://bsky.app/profile/newrepublic.com/post/3n65cssyu5f2l",
           "page": "https://inthelooplive.com/?segment=us&alert=jue0elno&topic=white-house",
@@ -717,6 +699,22 @@
           "place": "White House",
           "firstSeen": "2027-01-02T00:06:46.000Z",
           "lastSeen": "2027-01-02T18:12:02.835Z"
+        },
+        {
+          "headline": "Trump raises tariff on Canadian autos",
+          "url": "https://www.taipeitimes.com/News/biz/archives/2027/01/02/2003870470",
+          "page": "https://inthelooplive.com/story/4hkkwf4a/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Taipei Times",
+            "Reason",
+            "Japan Today"
+          ],
+          "outletCount": 3,
+          "place": "Tariffs and trade",
+          "firstSeen": "2027-01-01T20:37:05.000Z",
+          "lastSeen": "2027-01-02T00:00:00.000Z"
         },
         {
           "headline": "Trump decides on new airstrikes against Iran — New York Post.",
@@ -758,8 +756,8 @@
       "segment": "Canadian politics",
       "link": "https://inthelooplive.com/?segment=ca",
       "label": "Canadian politics",
-      "stories": 33,
-      "posts": 38,
+      "stories": 34,
+      "posts": 39,
       "confirmed": 2,
       "disputed": 0,
       "newStories": 9,
