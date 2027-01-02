@@ -10,24 +10,24 @@
 // as the fallback (src/snapshot.js). Add ?direct=1 to the URL to skip the
 // server, or ?snapshot=<url> to try another one.
 
-import { BskyClient } from './bsky.js?v=9d267c68c4';
-import { buildBrief } from './brief.js?v=9d267c68c4';
-import { evidenceFor, gazetteerFrom } from './events.js?v=9d267c68c4';
-import { project } from './geo.js?v=9d267c68c4';
-import { makeHierarchy } from './hierarchy.js?v=9d267c68c4';
-import { subscribePosts } from './jetstream.js?v=9d267c68c4';
-import { makeLive, SEGMENTS, segmentOf } from './live.js?v=9d267c68c4';
-import { newsPosts } from './news.js?v=9d267c68c4';
-import * as who from './reports.js?v=9d267c68c4';
-import * as shareCard from './share-card.js?v=9d267c68c4';
-import * as storyLinks from './story-links.js?v=9d267c68c4';
-import { SnapshotClient } from './snapshot.js?v=9d267c68c4';
-import { makeVoice } from './voices.js?v=9d267c68c4';
-import { briefView } from './view.js?v=9d267c68c4';
+import { BskyClient } from './bsky.js?v=542277c95f';
+import { buildBrief } from './brief.js?v=542277c95f';
+import { evidenceFor, gazetteerFrom } from './events.js?v=542277c95f';
+import { project } from './geo.js?v=542277c95f';
+import { makeHierarchy } from './hierarchy.js?v=542277c95f';
+import { subscribePosts } from './jetstream.js?v=542277c95f';
+import { makeLive, SEGMENTS, segmentOf } from './live.js?v=542277c95f';
+import { newsPosts } from './news.js?v=542277c95f';
+import * as who from './reports.js?v=542277c95f';
+import * as shareCard from './share-card.js?v=542277c95f';
+import * as storyLinks from './story-links.js?v=542277c95f';
+import { SnapshotClient } from './snapshot.js?v=542277c95f';
+import { makeVoice } from './voices.js?v=542277c95f';
+import { briefView } from './view.js?v=542277c95f';
 
 // Sample data (?demo=1) is only fetched when asked for, not by every visitor
 // (project review B9).
-const demoData = () => import('./demo.js?v=9d267c68c4');
+const demoData = () => import('./demo.js?v=542277c95f');
 
 const SINCE_HOURS = { '6h': 6, '12h': 12, '24h': 24, '48h': 48, '7d': 168 };
 const CACHE_MS = 120_000;
@@ -135,6 +135,9 @@ export async function loadReports({ search = globalThis.location?.search || '', 
   reportsCache = { at: Date.now(), value };
   return value;
 }
+
+/** "Hour by hour" on a big event's page, written by AI (src/hourly.js, server/hourly.js). ?hours=<url> tries another one. */
+export const HOURLY_URL = SNAPSHOT_URL.replace(/snapshot\.json$/, 'hourly.json');
 
 export const EVENTS_URL = SNAPSHOT_URL.replace(/snapshot\.json$/, 'events.json');
 let eventsCache = null;
@@ -348,6 +351,7 @@ export async function initLive({ base = '.', node = 'geopolitics', demo = false,
     },
     /** stories.json (storylines kept over days: timelines, track records), or null. */
     loadStories: () => (demo && !new URLSearchParams(search ?? globalThis.location?.search ?? '').has('stories') ? Promise.resolve(null) : loadStories({ search })),
+    hourlyUrl: HOURLY_URL,
     /** Who reported each story, by its lead post (src/reports.js): this device's own when it builds the views, else reports.json. */
     loadReports: async () => live.reports() || (await loadReports({ search }))?.segments?.[hierarchy.nodes.has(node) ? node : 'geopolitics'] || null,
     /** Who was first, and the steps of "Who's saying what" (src/reports.js). */

@@ -612,6 +612,22 @@
   .evline { margin-left: 5px; padding-left: 16px; border-left: 2px solid var(--bars); }
   .evline li { position: relative; }
   .evline li::before { content: ''; position: absolute; left: -22px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--loop); }
+  .hrai { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--focus-land); color: var(--ink); font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; vertical-align: 1px; }
+  .hrs { margin-top: 6px; }
+  .hr { border-top: 1px solid var(--line); }
+  .hr > summary { position: relative; min-height: 44px; padding: 10px 28px 10px 0; list-style: none; cursor: pointer; }
+  .hr > summary::-webkit-details-marker { display: none; }
+  .hr > summary::after { content: ''; position: absolute; right: 6px; top: 24px; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .hr[open] > summary::after { top: 28px; transform: rotate(225deg); }
+  .hr > summary:focus-visible { outline: 3px solid var(--loop); outline-offset: 2px; border-radius: 6px; }
+  .hr time { display: block; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .hr b { display: block; margin-top: 1px; font-size: 16px; line-height: 1.35; text-wrap: pretty; }
+  .hr ul, .hrun ul { margin: 0; padding: 0 0 12px 18px; font-size: 15px; line-height: 1.45; }
+  .hr li, .hrun li { margin-top: 8px; text-wrap: pretty; }
+  .hrsrc, .hrsrc a { font-size: 13px; color: var(--muted); }
+  .hrsrc a:hover { color: var(--loop); }
+  .hrun { padding: 12px 14px 2px; border-radius: 10px; background: var(--panel); }
+  .hrun > b { font-size: 15px; }
   .evback { align-self: flex-start; min-height: 44px; margin: -8px 0 0; padding: 0; border: 0; background: none; color: var(--loop); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
   .evbg p { margin: 6px 0; }
   .recnote { display: block; font-size: 13px; color: var(--muted); }
@@ -891,7 +907,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/latin-america/">Latin America and the Caribbean: Venezuela, Cuba, Haiti and Mexico</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=9d267c68c4').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=9d267c68c4');</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=542277c95f').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=542277c95f');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2236,6 +2252,35 @@
       if (changed && doc) refresh();
     });
   }
+  // Hour by hour, written by AI (1 Jan 2027): one entry per hour of a big
+  // event from its outlets' reports, never Telegram's (src/hourly.js). Every line links its sources.
+  // Live on its own since 1 Jan 2027; the editor can hide a line in Studio. Fetched when an
+  // event's page opens, then every 3 minutes while it is. A test snapshot needs its own ?hours=<url>.
+  // Read once at load: the address changes as the reader moves around.
+  const HOURS_URL = params.get('hours'), HOURS_OFF = state.demo || params.has('snapshot') || params.has('direct');
+  let hoursAt = 0, hoursP = null;
+  function needHours() {
+    const url = HOURS_URL || (HOURS_OFF ? null : state.api?.hourlyUrl);
+    if (!url || hoursP || Date.now() - hoursAt < 3 * 60_000) return;
+    hoursP = fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(6_000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((doc) => {
+      hoursP = null; hoursAt = Date.now();
+      if (!doc || JSON.stringify(doc) === JSON.stringify(state.hours)) return;
+      state.hours = doc;
+      refresh();
+    });
+  }
+  const hoursOf = (e) => { const x = state.hours?.version === 1 ? state.hours.events?.[e.id] : null; return x?.since === e.since && x.hours?.length ? x : null; };
+  function hoursPart(e) {
+    const doc = hoursOf(e);
+    if (!doc) return '';
+    const line = (l) => `<li>${esc(l.text)} <span class="hrsrc">${l.sources.map(([n, u]) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(n)}${NEWTAB}</a>`).join(', ')}</span></li>`;
+    const h = (iso) => new Date(iso).toLocaleTimeString([], { hour: 'numeric' });
+    const range = (x) => { const end = Date.parse(x.from) + 3600_000; return Date.parse(x.writtenAt) < end ? `Since ${h(x.from)}` : `${h(x.from)} to ${h(end)}`; };
+    return `<h3 class="hrh">Hour by hour <span class="hrai">Written by AI</span></h3>
+      <p class="tlnote">From the outlets' reports, each line linked. Updated ${esc(clockOf(doc.writtenAt, Date.now()))}.</p>
+      <div class="hrs">${doc.hours.map((x, i) => `<details class="hr"${i && !state.kept.has(`hr:${x.from}`) ? '' : ' open'} data-keep="hr:${esc(x.from)}"><summary><time datetime="${esc(x.from)}">${esc(range(x))}</time><b>${esc(x.headline)}</b></summary><ul>${x.lines.map(line).join('')}</ul></details>`).join('')}</div>
+      ${doc.unclear?.length ? `<div class="hrun"><b>Still unclear</b><ul>${doc.unclear.map(line).join('')}</ul></div>` : ''}`;
+  }
   // One page for a whole big event (28 Dec 2026, src/big-events.js): the day
   // the US struck Cuba, a tap on Cuba opened one of its 50 stories. The newest
   // developments first, what is new since this browser's last look, how it
@@ -2251,6 +2296,7 @@
     return l.story ? `<li><button class="evrow" data-evline="${i}">${body}</button></li>` : `<li><a class="evrow" href="${safeUrl(l.url)}" target="_blank" rel="noopener">${body}${NEWTAB}</a></li>`;
   }
   function eventPanel(d, a, e, nav, where) {
+    needHours();
     const since = lastSeen(`event:${e.id}:${e.since}`);
     const groups = NAT ? [] : [['place', a.label], ['us', 'US'], ['world', 'World'], ['life', 'Travel, markets']].filter(([k]) => e.lines.filter((l) => l.group === k).length > 1);
     const pick = groups.length > 1 && groups.some(([k]) => k === state.evGroup) ? state.evGroup : '';
@@ -2269,12 +2315,13 @@
         <p class="tlnote">Developing since ${esc(clockOf(e.lines.at(-1).at, Date.now()))}. ${e.posts.toLocaleString('en')} reports from ${plural(e.sources, 'source')} in the last day.</p>
         ${since ? `<p class="evfresh${fresh ? '' : ' none'}" role="status">${fresh ? `${fresh} new since you last looked, ${esc(clockOf(since, Date.now()))}` : `Nothing new since you last looked, ${esc(clockOf(since, Date.now()))}`}</p>` : ''}
         <h3>Latest</h3><ol class="evlist">${rows(e.lines.slice(0, EV_LATEST))}</ol>
+        ${hoursPart(e)}
         ${rest.length ? `<h3>How it unfolded</h3>
         ${groups.length > 1 ? `<div class="evtabs" role="group" aria-label="Show">${[['', 'All'], ...groups].map(([k, l]) => `<button data-evgroup="${k}" aria-pressed="${k === pick}">${esc(l)}</button>`).join('')}</div>` : ''}
         <p class="tlnote">${pick ? plural(mine.length, 'development') : all ? 'Every development' : 'The most widely reported'}, newest first</p><ol class="evline">${rows(pick ? mine : shown)}</ol>${!pick && rest.some((l) => !l.key) ? `<button class="btn ghost" data-evall aria-expanded="${all}">${all ? 'Show only the main ones' : `Show all ${rest.length}`}</button>` : ''}` : ''}
         ${a.storylines[0] ? evidenceList(a.storylines[0]) : ''}
         ${c ? `<h3>Why this is happening</h3><details class="orest evbg"${kept(`evbg:${e.id}`)}><summary>${esc(c.title)}</summary>${c.started.map((t) => `<p>${esc(t)}</p>`).join('')}<dl class="sides">${c.goals.map((g) => `<dt>${esc(g.side)}</dt><dd>${esc(g.text)}</dd>`).join('')}</dl><p class="fine">Written ${esc(dateText(state.bg.reviewed))}, before the latest news.</p></details>` : ''}
-        <p class="fine">Put together by rules, no AI. A development needs two independent sources, and near-identical stories are joined.</p>
+        <p class="fine">${hoursOf(e) ? 'Hour by hour is written by AI. The rest is put together by rules.' : 'Put together by rules, no AI.'} A development needs two independent sources, and near-identical stories are joined.</p>
         <div class="sacts">${a.topic ? `<button class="btn" data-view="${esc(a.id)}">See its ${plural(a.stories, 'story')} on the map</button>` : ''}${window.itlSignup?.on ? `<button class="btn${a.topic ? ' ghost' : ''}" data-follow="${esc(a.id)}" data-label="${esc(a.label)}">Follow</button>` : ''}${a.topic ? '' : `<button class="btn ghost" data-card="${esc(a.id)}">Share card</button>`}</div>
       </div>
     </section>`;

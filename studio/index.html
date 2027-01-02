@@ -131,6 +131,11 @@
   .cols2 ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; overflow-wrap: anywhere; }
   .cols2 a { color: var(--loop); }
   .site .stats th:first-child { white-space: normal; min-width: 9em; }
+  .hrd summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+  .hrl { margin: 0 0 10px; }
+  .hrl > span { display: block; }
+  .hrl a { color: inherit; }
+  .hrl.off > span { text-decoration: line-through; color: var(--muted); }
   .note { background: var(--warn-bg); color: var(--warn); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
   .note code { font-size: 13px; }
   fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
@@ -379,6 +384,7 @@
       <div id="panel" role="tabpanel" aria-labelledby="tab-${tab}" class="panel">
       ${tab === 'analytics' ? statsHtml() : tab === 'settings' ? `${alertSettingsHtml()}${channels}` : `
       ${alertsHtml()}
+      ${hourlyHtml()}
       <div><h1>${esc(day)}</h1><div class="meta">${esc(made)}</div>${draftsErr}</div>
       ${d.notes?.length ? `<section class="notes"><strong>Check before approving</strong><ul>${d.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></section>` : ''}
       ${posts || '<p class="empty">No drafts yet. They appear after the next routine run.</p>'}`}
@@ -416,6 +422,28 @@
     const list = (c.top || []).map((x) => `<li><strong>${x.level === 'error' ? 'Error' : 'Warning'}</strong> at ${esc(x.from)} s: ${esc(x.msg)}</li>`).join('');
     return `<section class="notes"><strong>Video check: ${esc(c.line)}</strong>${c.errors && a.status === 'held' ? '<div>It waits for you: press Post now if it looks fine.</div>' : ''}${list ? `<ul>${list}</ul>` : ''}</section>`;
   }
+  // Hour by hour, written by AI and live on its own (1 Jan 2027): hide a line, or a whole hour.
+  function hourlyHtml() {
+    return (S.hourly || []).map((e) => {
+      const btn = (kind, from, x, what) => `<button class="quiet" data-hr="${esc(JSON.stringify({ event: e.event, kind, from, text: kind === 'hour' ? '' : x.text, undo: x.hidden }))}" aria-label="${x.hidden ? 'Show' : 'Hide'} ${esc(what)}">${x.hidden ? 'Show' : 'Hide'}</button>`;
+      const line = (kind, from, off) => (l) => `<li class="hrl${l.hidden || off ? ' off' : ''}"><span>${esc(l.text)} <span class="muted">${l.sources.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}</span></span>${off ? '' : btn(kind, from, l, `the line: ${l.text}`)}</li>`;
+      const at = (t) => new Date(t).toLocaleTimeString('en-CA', { timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit' });
+      return `<section class="card" aria-label="Hour by hour"><div><div class="when">Written by AI, live now · updated ${esc(at(e.writtenAt))}</div><h2>Hour by hour: ${esc(e.name)}</h2></div>
+        <p class="muted" style="margin:0">Readers see a change within a few minutes. If the headline tells the same thing, hide the whole hour.</p>
+        ${e.hours.map((h, i) => `<details class="hrd" data-hrd="${esc(e.event + h.from)}"${(hrOpen[e.event + h.from] ?? !i) ? ' open' : ''}><summary>${esc(at(h.from))} · ${esc(h.headline)}${h.hidden ? ' (hidden)' : ''}</summary><ul>${h.lines.map(line('line', h.from, h.hidden)).join('')}</ul>${btn('hour', h.from, h, `the whole hour: ${h.headline}`).replace(/>(Show|Hide)</, '>$1 the whole hour<')}</details>`).join('')}
+        ${e.unclear.length ? `<h3>Still unclear</h3><ul>${e.unclear.map(line('unclear', '', false)).join('')}</ul>` : ''}
+        <div class="err" role="status" data-hrmsg></div></section>`;
+    }).join('');
+  }
+  const hrOpen = {};
+  app.addEventListener('toggle', (ev) => { const k = ev.target.dataset?.hrd; if (k) hrOpen[k] = ev.target.open; }, true);
+  app.addEventListener('click', async (ev) => {
+    const b = ev.target.closest('[data-hr]'); if (!b) return;
+    b.disabled = true;
+    const j = await api('/studio/hourly', JSON.parse(b.dataset.hr)).catch(() => null);
+    if (j?.drafts) { S = j; render(); } else b.disabled = false;
+    if (!j?.ok) { const m = document.querySelector('[data-hrmsg]'); if (m) m.textContent = j?.error || 'That did not work.'; }
+  });
   const STATUS = { making: ['held', 'Making the video'], held: ['held', 'Waiting'], sending: ['sending', 'Posting…'], sent: ['sent', 'Posted'], cancelled: ['off', 'Cancelled'], dropped: ['off', 'Dropped'], capped: ['off', 'Over the daily limit'], failed: ['failed', 'Failed'] };
   const ago = (t) => { const m = Math.round((Date.now() - Date.parse(t)) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.floor(m / 60)} h ${m % 60} min ago`; };
   function alertsHtml() {
