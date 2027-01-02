@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T18:27:14.595Z",
+  "generatedAt": "2027-01-02T18:43:47.019Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,47 +8,47 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 2339,
-      "posts": 4369,
-      "confirmed": 168,
+      "stories": 2363,
+      "posts": 4425,
+      "confirmed": 170,
       "disputed": 3,
-      "newStories": 598,
+      "newStories": 590,
       "busiestPlace": "War in Iran",
       "top": [
         {
-          "headline": "Breaking News: President Trump said Iran’s supreme leader, Ayatollah Mojtaba Khamenei, and top generals were killed in U.S.-Israeli strikes.",
-          "url": "https://bsky.app/profile/nytimes.com/post/3n65cmc3zvc23",
-          "page": "https://inthelooplive.com/story/qft3hwi7/",
+          "headline": "Trump claims Iran’s supreme leader Mojtaba Khamenei killed in strikes",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n65dt2zmat2k",
+          "page": "https://inthelooplive.com/story/u50pgj7m/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Al Jazeera",
             "New York Times",
-            "Bloomberg",
             "Associated Press",
+            "Bloomberg",
             "USA Today",
-            "Jerusalem Post",
             "Washington Post"
           ],
           "outletCount": 51,
           "place": "War in Iran",
           "firstSeen": "2027-01-01T22:26:32.000Z",
-          "lastSeen": "2027-01-02T18:20:13.827Z"
+          "lastSeen": "2027-01-02T18:30:05.379Z"
         },
         {
-          "headline": "Who was Saeed Jalili, the Iranian leader killed in US-Israeli strikes?",
-          "url": "https://www.middleeasteye.net/news/who-was-saeed-jalili-iranian-leader-killed-us-israeli-strikes",
+          "headline": "Saeed Jalili, Ali Bagheri Kani among 5 Iranian officials killed in US-Israeli strikes: What to know",
+          "url": "https://bsky.app/profile/almonitor.bsky.social/post/3n653uqdibo2i",
           "page": "https://inthelooplive.com/story/o84bg8jq/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
+            "Al-Monitor",
             "Middle East Eye",
             "CNA",
             "Gulf News",
             "The New Arab",
-            "Al Jazeera",
-            "The Cradle"
+            "Kyiv Post"
           ],
-          "outletCount": 25,
+          "outletCount": 26,
           "place": "War in Iran",
           "firstSeen": "2027-01-02T01:28:50.000Z",
           "lastSeen": "2027-01-02T16:15:10.000Z"
@@ -108,7 +108,7 @@
           "outletCount": 20,
           "place": "Iraq",
           "firstSeen": "2027-01-01T23:46:15.000Z",
-          "lastSeen": "2027-01-02T18:01:28.000Z"
+          "lastSeen": "2027-01-02T18:19:34.000Z"
         },
         {
           "headline": "Right-wing organizers cancel anti-Eisenkot Tel Aviv rally amid Iran strikes | The Jerusalem Post",
@@ -168,19 +168,7 @@
           "lastSeen": "2027-01-02T17:37:57.000Z"
         }
       ],
-      "breaking": [
-        {
-          "headline": "Iraq suspends oil shipments through southern ports",
-          "url": "https://www.thenationalnews.com/news/mena/2027/01/02/iraq-suspends-oil-loading-at-southern-ports-in-the-gulf/",
-          "page": "https://inthelooplive.com/story/i2fwo90y/",
-          "outlets": 2,
-          "names": [
-            "Shafaq News"
-          ],
-          "place": "Iraq",
-          "firstSeen": "2027-01-02T17:23:36.000Z"
-        }
-      ],
+      "breaking": [],
       "hot": []
     },
     {
@@ -188,11 +176,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 143,
-      "posts": 219,
+      "stories": 142,
+      "posts": 220,
       "confirmed": 16,
       "disputed": 0,
-      "newStories": 44,
+      "newStories": 42,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -339,8 +327,8 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=east-asia",
       "label": "East Asia",
-      "stories": 28,
-      "posts": 35,
+      "stories": 27,
+      "posts": 33,
       "confirmed": 5,
       "disputed": 0,
       "newStories": 9,
@@ -476,11 +464,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 176,
-      "posts": 239,
-      "confirmed": 7,
+      "stories": 182,
+      "posts": 242,
+      "confirmed": 5,
       "disputed": 0,
-      "newStories": 56,
+      "newStories": 60,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -556,22 +544,6 @@
           "lastSeen": "2027-01-01T20:33:21.000Z"
         },
         {
-          "headline": "Trump would be dissatisfied because his attack on Cuba was not perceived as successful as the capture of Maduro, according to The Atlantic.",
-          "url": "https://en.cibercuba.com/noticias/2027-01-02-u1-e208512-s27061-nid350022-trump-molesto-porque-ataque-cuba-fue-percibido-tan",
-          "page": "https://inthelooplive.com/?alert=7y8slavf&topic=venezuela",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "CiberCuba",
-            "Manila Bulletin",
-            "Atlantic Council"
-          ],
-          "outletCount": 3,
-          "place": "Venezuela",
-          "firstSeen": "2027-01-02T00:26:10.000Z",
-          "lastSeen": "2027-01-02T17:03:25.000Z"
-        },
-        {
           "headline": "Ro Khanna pledges to ‘introduce articles of impeachment’ against Trump over Iran and Cuba.",
           "url": "https://www.washingtonexaminer.com/news/house/4849917/ro-khanna-articles-of-impeachment-trump-iran-cuba/",
           "page": "https://inthelooplive.com/story/5kp5l61b/",
@@ -604,6 +576,22 @@
           "lastSeen": "2027-01-02T07:46:27.000Z"
         },
         {
+          "headline": "Cuba ramped up efforts to develop drone systems, US intel says",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n63chr4f4h2l",
+          "page": "https://inthelooplive.com/?alert=cijda6gc&topic=cuba",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "USA Today",
+            "Japan Today",
+            "Times of Israel"
+          ],
+          "outletCount": 3,
+          "place": "Cuba",
+          "firstSeen": "2027-01-01T19:24:50.000Z",
+          "lastSeen": "2027-01-01T23:00:33.000Z"
+        },
+        {
           "headline": "\"We have Venezuela, we have Greenland,\" Trump boasts while defending the offensive against Iran.",
           "url": "https://en.cibercuba.com/noticias/2027-01-02-u1-e13-s27061-nid349998-tenemos-venezuela-tenemos-groenlandia-presume-trump-al",
           "page": "https://inthelooplive.com/story/b1tfpf8f/",
@@ -628,11 +616,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 185,
-      "posts": 239,
-      "confirmed": 14,
+      "stories": 184,
+      "posts": 237,
+      "confirmed": 12,
       "disputed": 0,
-      "newStories": 58,
+      "newStories": 59,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -759,20 +747,20 @@
           "lastSeen": "2027-01-02T18:12:02.835Z"
         },
         {
-          "headline": "Hakeem Jeffries calls for pause on advanced AI development days before Democrats take control of Congress.",
-          "url": "https://nypost.com/2027/01/01/us-news/hakeem-jeffries-calls-for-pause-on-advanced-ai-development-days-before-democrats-take-control-of-congress/",
-          "page": "https://inthelooplive.com/story/5gq36yg8/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "headline": "Trump decides on new airstrikes against Iran — New York Post.",
+          "url": "https://tass.com/world/2244153",
+          "page": "https://inthelooplive.com/?segment=us&alert=ng5z24jg&topic=white-house",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "New York Post",
-            "CNA",
-            "Reuters"
+            "TASS",
+            "Clash Report",
+            "OSINT Live"
           ],
           "outletCount": 3,
-          "place": "Congress",
-          "firstSeen": "2027-01-01T18:34:24.000Z",
-          "lastSeen": "2027-01-01T21:19:04.000Z"
+          "place": "White House",
+          "firstSeen": "2027-01-01T21:17:21.000Z",
+          "lastSeen": "2027-01-01T22:47:41.000Z"
         }
       ],
       "breaking": [],
@@ -787,7 +775,7 @@
       "posts": 39,
       "confirmed": 2,
       "disputed": 0,
-      "newStories": 13,
+      "newStories": 11,
       "busiestPlace": "RCMP, CSIS and foreign interference",
       "top": [
         {
@@ -851,20 +839,6 @@
           "lastSeen": "2027-01-01T23:02:22.000Z"
         },
         {
-          "headline": "Maximizing the Impact of U.S. Chip Controls in Southeast Asia",
-          "url": "https://bsky.app/profile/csis.org/post/3n65c5jd77y2l",
-          "page": "https://inthelooplive.com/?segment=ca&alert=j15c6rwc&topic=ca-security",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "CSIS"
-          ],
-          "outletCount": 1,
-          "place": "RCMP, CSIS and foreign interference",
-          "firstSeen": "2027-01-02T18:00:08.760Z",
-          "lastSeen": "2027-01-02T18:00:08.760Z"
-        },
-        {
           "headline": "",
           "url": "https://bsky.app/profile/hilltimes.com/post/3n64rqywuiv2r",
           "page": "https://inthelooplive.com/?segment=ca&alert=uyrl7i19&topic=ca-security",
@@ -877,6 +851,20 @@
           "place": "RCMP, CSIS and foreign interference",
           "firstSeen": "2027-01-02T13:06:47.837Z",
           "lastSeen": "2027-01-02T13:06:47.837Z"
+        },
+        {
+          "headline": "Maximizing the Impact of U.S. Chip Controls in Southeast Asia",
+          "url": "https://bsky.app/profile/csis.org/post/3n65c5jd77y2l",
+          "page": "https://inthelooplive.com/?segment=ca&alert=j15c6rwc&topic=ca-security",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "CSIS"
+          ],
+          "outletCount": 1,
+          "place": "RCMP, CSIS and foreign interference",
+          "firstSeen": "2027-01-02T18:00:08.760Z",
+          "lastSeen": "2027-01-02T18:00:08.760Z"
         },
         {
           "headline": "Will Quebec’s Conservatives replace the CAQ on the province’s political landscape?",
