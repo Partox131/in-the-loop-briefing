@@ -9,9 +9,9 @@
 // server's snapshot and rewrites them with the last 24 hours. No AI: the
 // summary is counts and the lead headlines of the biggest stories, as on the map.
 
-import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=9d267c68c4';
-import { TIMELINES, timelinesOn } from '../src/timelines.js?v=9d267c68c4';
-import { SEGMENT_OF_REGION } from '../src/story-links.js?v=9d267c68c4';
+import { isTopic, mapChildren, regionsOf } from '../src/live.js?v=542277c95f';
+import { TIMELINES, timelinesOn } from '../src/timelines.js?v=542277c95f';
+import { SEGMENT_OF_REGION } from '../src/story-links.js?v=542277c95f';
 
 export const SITE = 'https://inthelooplive.com/';
 
@@ -295,7 +295,8 @@ export function renderAbout({ counts, analytics = '' }) {
 <p>We don't post, like or follow anything on any network. We only read public posts and feeds.</p>
 
 <h2>How a story is built</h2>
-<p>When several outlets report the same event, we join their posts and articles into one story, using shared links, quotes and similar wording. The headline is the first sentence of the earliest report. There is <b>no AI</b> on the site: grouping, counts and labels are rules you can read below.</p>
+<p>When several outlets report the same event, we join their posts and articles into one story, using shared links, quotes and similar wording. The headline is the first sentence of the earliest report. Grouping, counts and labels are rules you can read below, not AI.</p>
+<p><b>AI writes one thing:</b> the Hour by hour entries on the page of a big event, such as strikes on a country. They are written once an hour from the outlets' reports, are labelled "Written by AI", and link every line to its source. An automatic check drops lines whose numbers, quotes or names are not in the reports, but it can't catch every mistake, so follow the link for anything that matters.</p>
 
 <h2>What the labels mean</h2>
 <ul>
@@ -321,7 +322,7 @@ export function renderAbout({ counts, analytics = '' }) {
   return shell({
     path: 'about/',
     title: 'About and how it works',
-    description: 'How In the Loop picks its sources, groups reports into stories and decides what is confirmed, disputed or breaking. No AI.',
+    description: 'How In the Loop picks its sources, groups reports into stories and decides what is confirmed, disputed or breaking, and the one place AI writes.',
     body,
     jsonLd,
     analytics,
@@ -408,7 +409,7 @@ export function llmsTxt({ counts = null } = {}) {
   const c = counts ? ` (${counts.voices} accounts on Bluesky, ${counts.outlets} news outlets' feeds, ${counts.telegram} public Telegram channels)` : '';
   return `# In the Loop
 
-> In the Loop is a free live map of world news, US politics and Canadian politics. It gathers what credible outlets and reporters publish${c}, groups reports of the same event across outlets, and shows where each story stands: reported once, confirmed by two independent sources, claimed by one side, or disputed. No AI writes or summarizes the news; headlines are the outlets' own, with links.
+> In the Loop is a free live map of world news, US politics and Canadian politics. It gathers what credible outlets and reporters publish${c}, groups reports of the same event across outlets, and shows where each story stands: reported once, confirmed by two independent sources, claimed by one side, or disputed. Headlines are the outlets' own, with links. AI writes only the Hour by hour entries on a big event's page, labelled and with a source on every line.
 
 Labels follow fixed rules, explained on the About page: "Confirmed" means two independent sources; a state-affiliated outlet is labelled with its country and its claims read as "Iran claims", never as confirmation; "Breaking" and "Hot" depend on how many outlets report a new event and how fast.
 
