@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T18:11:04.100Z",
+  "generatedAt": "2027-01-02T18:27:14.595Z",
   "site": "https://inthelooplive.com/",
   "hours": 24,
   "areas": [
@@ -8,31 +8,31 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=middle-east",
       "label": "Middle East",
-      "stories": 2301,
-      "posts": 4337,
-      "confirmed": 166,
+      "stories": 2339,
+      "posts": 4369,
+      "confirmed": 168,
       "disputed": 3,
-      "newStories": 591,
+      "newStories": 598,
       "busiestPlace": "War in Iran",
       "top": [
         {
-          "headline": "Live updates: Trump claims supreme leader Ayatollah Mojtaba Khamenei has been killed, Iran denies",
-          "url": "https://bsky.app/profile/apnews.com/post/3n65bleyzvw27",
-          "page": "https://inthelooplive.com/story/u50pgj7m/",
+          "headline": "Breaking News: President Trump said Iran’s supreme leader, Ayatollah Mojtaba Khamenei, and top generals were killed in U.S.-Israeli strikes.",
+          "url": "https://bsky.app/profile/nytimes.com/post/3n65cmc3zvc23",
+          "page": "https://inthelooplive.com/story/qft3hwi7/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Associated Press",
+            "New York Times",
             "Bloomberg",
+            "Associated Press",
             "USA Today",
             "Jerusalem Post",
-            "Washington Post",
-            "Euronews"
+            "Washington Post"
           ],
-          "outletCount": 50,
+          "outletCount": 51,
           "place": "War in Iran",
           "firstSeen": "2027-01-01T22:26:32.000Z",
-          "lastSeen": "2027-01-02T18:08:24.605Z"
+          "lastSeen": "2027-01-02T18:20:13.827Z"
         },
         {
           "headline": "Who was Saeed Jalili, the Iranian leader killed in US-Israeli strikes?",
@@ -73,9 +73,28 @@
           "lastSeen": "2027-01-02T16:47:43.000Z"
         },
         {
+          "headline": "Only 22 days in office, Israel’s Eisenkot takes risk of renewed war on Iran",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n64ywdgoaa2s",
+          "page": "https://inthelooplive.com/?alert=nqy6ljpf&topic=iran-war",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Washington Post",
+            "Euronews",
+            "USA Today",
+            "The National",
+            "New York Times",
+            "Al-Monitor"
+          ],
+          "outletCount": 21,
+          "place": "War in Iran",
+          "firstSeen": "2027-01-02T01:00:57.000Z",
+          "lastSeen": "2027-01-02T17:59:09.000Z"
+        },
+        {
           "headline": "Drone strikes US embassy building in Iraqi capital of Baghdad – video.",
           "url": "https://www.theguardian.com/world/video/2027/jan/02/drone-strikes-us-embassy-building-in-iraqi-capital-of-baghdad-video",
-          "page": "https://inthelooplive.com/story/0e9tvu69/",
+          "page": "https://inthelooplive.com/story/8cex9rrf/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
@@ -89,7 +108,7 @@
           "outletCount": 20,
           "place": "Iraq",
           "firstSeen": "2027-01-01T23:46:15.000Z",
-          "lastSeen": "2027-01-02T17:23:59.000Z"
+          "lastSeen": "2027-01-02T18:01:28.000Z"
         },
         {
           "headline": "Right-wing organizers cancel anti-Eisenkot Tel Aviv rally amid Iran strikes | The Jerusalem Post",
@@ -105,29 +124,10 @@
             "CiberCuba",
             "Quds News Network"
           ],
-          "outletCount": 20,
+          "outletCount": 18,
           "place": "War in Iran",
-          "firstSeen": "2027-01-01T23:26:06.000Z",
+          "firstSeen": "2027-01-01T23:30:57.000Z",
           "lastSeen": "2027-01-02T18:00:36.794Z"
-        },
-        {
-          "headline": "Only 22 days in office, Israel’s Eisenkot takes risk of renewed war on Iran",
-          "url": "https://bsky.app/profile/washingtonpost.com/post/3n64ywdgoaa2s",
-          "page": "https://inthelooplive.com/?alert=nqy6ljpf&topic=iran-war",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Washington Post",
-            "Euronews",
-            "USA Today",
-            "The National",
-            "New York Times",
-            "Al-Monitor"
-          ],
-          "outletCount": 20,
-          "place": "War in Iran",
-          "firstSeen": "2027-01-02T01:00:57.000Z",
-          "lastSeen": "2027-01-02T17:45:29.000Z"
         },
         {
           "headline": "Iran warns of global economic crisis following US-Israel attack.",
@@ -149,23 +149,23 @@
           "lastSeen": "2027-01-02T17:30:00.000Z"
         },
         {
-          "headline": "Iran's IRGC claims strike on British airbase in Cyprus, evacuation ordered | The Jerusalem Post",
-          "url": "https://bsky.app/profile/thejerusalempost.bsky.social/post/3n656cvsb3o2n",
-          "page": "https://inthelooplive.com/story/k1el8khe/",
+          "headline": "Israeli strike collapses Iran's Natanz nuclear facility, defense official says.",
+          "url": "https://www.ynetnews.com/article/s1dzcuiz7g",
+          "page": "https://inthelooplive.com/story/fvdcy3ys/",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Jerusalem Post",
             "Ynet News",
+            "CiberCuba",
             "The Cradle",
-            "Press TV",
-            "Al-Monitor",
-            "The National"
+            "Times of Israel",
+            "Israel Defense Forces",
+            "Resistance Trench"
           ],
-          "outletCount": 17,
-          "place": "War in Iran",
-          "firstSeen": "2027-01-02T07:20:37.576Z",
-          "lastSeen": "2027-01-02T17:43:41.000Z"
+          "outletCount": 15,
+          "place": "Strikes on Iranian sites",
+          "firstSeen": "2027-01-02T11:06:43.000Z",
+          "lastSeen": "2027-01-02T17:37:57.000Z"
         }
       ],
       "breaking": [
@@ -188,11 +188,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=eastern-europe",
       "label": "Eastern Europe",
-      "stories": 142,
-      "posts": 216,
-      "confirmed": 15,
+      "stories": 143,
+      "posts": 219,
+      "confirmed": 16,
       "disputed": 0,
-      "newStories": 45,
+      "newStories": 44,
       "busiestPlace": "Ukraine–Russia war",
       "top": [
         {
@@ -250,6 +250,23 @@
           "lastSeen": "2027-01-02T09:14:06.000Z"
         },
         {
+          "headline": "Russia resumes air strikes on Ukraine after fragile truce ends.",
+          "url": "https://www.channelnewsasia.com/world/russia-resumes-air-strike-ukraine-truce-6747016",
+          "page": "https://inthelooplive.com/story/6lluiilw/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CNA",
+            "Arab News",
+            "Daily Sabah",
+            "South China Morning Post"
+          ],
+          "outletCount": 4,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2027-01-02T05:53:52.000Z",
+          "lastSeen": "2027-01-02T17:51:59.000Z"
+        },
+        {
           "headline": "Injury toll from Russian strike on apartment building in Sumy rises to 14.",
           "url": "https://www.ukrinform.net/rubric-ato/4201188-injury-toll-from-russian-strike-on-apartment-building-in-sumy-rises-to-14.html",
           "page": "https://inthelooplive.com/story/zrrkic6k/",
@@ -264,22 +281,6 @@
           "place": "Strikes on Ukrainian cities",
           "firstSeen": "2027-01-02T00:02:00.000Z",
           "lastSeen": "2027-01-02T13:39:00.000Z"
-        },
-        {
-          "headline": "New 500-for-500 prisoner swap gets final confirmation – Ukrainian negotiator",
-          "url": "https://bsky.app/profile/pravda.ua/post/3n654b4lqxs23",
-          "page": "https://inthelooplive.com/story/ueur0rdy/",
-          "status": "claimed",
-          "statusWords": "one side's claim",
-          "outlets": [
-            "Ukrainska Pravda",
-            "Ukrinform",
-            "OSINT Live"
-          ],
-          "outletCount": 3,
-          "place": "Ukraine–Russia war",
-          "firstSeen": "2027-01-02T14:53:00.000Z",
-          "lastSeen": "2027-01-02T16:20:49.000Z"
         },
         {
           "headline": "Fire caused by Russian attack in Kyiv’s Sviatoshynskyi district brought under control.",
@@ -298,22 +299,6 @@
           "lastSeen": "2027-01-02T12:28:00.000Z"
         },
         {
-          "headline": "Russia resumes air strikes on Ukraine after fragile truce ends.",
-          "url": "https://www.channelnewsasia.com/world/russia-resumes-air-strike-ukraine-truce-6747016",
-          "page": "https://inthelooplive.com/story/6lluiilw/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "CNA",
-            "Arab News",
-            "Daily Sabah"
-          ],
-          "outletCount": 3,
-          "place": "Strikes on Ukrainian cities",
-          "firstSeen": "2027-01-02T09:34:48.000Z",
-          "lastSeen": "2027-01-02T17:51:59.000Z"
-        },
-        {
           "headline": "Zelenskyy thanks Trump for mediating prisoner swaps, holiday ceasefires with Russia.",
           "url": "https://www.aa.com.tr/en/world/zelenskyy-thanks-trump-for-mediating-prisoner-swaps-holiday-ceasefires-with-russia/4180429",
           "page": "https://inthelooplive.com/?alert=cknw24vo&topic=ukraine-war",
@@ -328,6 +313,22 @@
           "place": "Ukraine–Russia war",
           "firstSeen": "2027-01-02T14:12:00.000Z",
           "lastSeen": "2027-01-02T15:29:16.000Z"
+        },
+        {
+          "headline": "Two killed in Russian drone strike on Barvinkove in Kharkiv region.",
+          "url": "https://www.ukrinform.net/rubric-ato/4201202-two-killed-in-russian-drone-strike-on-barvinkove-in-kharkiv-region.html",
+          "page": "https://inthelooplive.com/story/l8th1j3b/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Ukrinform",
+            "Ukrainska Pravda",
+            "Interfax-Ukraine"
+          ],
+          "outletCount": 3,
+          "place": "Strikes on Ukrainian cities",
+          "firstSeen": "2027-01-02T12:15:10.000Z",
+          "lastSeen": "2027-01-02T14:42:00.000Z"
         }
       ],
       "breaking": [],
@@ -475,11 +476,11 @@
       "segment": "Geopolitics",
       "link": "https://inthelooplive.com/?view=latin-america",
       "label": "Latin America",
-      "stories": 180,
-      "posts": 240,
-      "confirmed": 9,
+      "stories": 176,
+      "posts": 239,
+      "confirmed": 7,
       "disputed": 0,
-      "newStories": 52,
+      "newStories": 56,
       "busiestPlace": "Cuba",
       "top": [
         {
@@ -521,22 +522,54 @@
           "lastSeen": "2027-01-02T11:00:05.719Z"
         },
         {
+          "headline": "Meloni calls for an extraordinary meeting of EU leaders to discuss the situation in Iran and Cuba.",
+          "url": "https://en.cibercuba.com/noticias/2027-01-02-u1-e199370-s27061-nid350027-meloni-pide-reunion-extraordinaria-lideres-ue-tratar",
+          "page": "https://inthelooplive.com/story/qe8bt31n/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "CiberCuba",
+            "Arab News",
+            "The Cradle",
+            "Times of Israel"
+          ],
+          "outletCount": 4,
+          "place": "Cuba",
+          "firstSeen": "2027-01-02T11:28:43.000Z",
+          "lastSeen": "2027-01-02T17:34:37.000Z"
+        },
+        {
           "headline": "Mike Waltz becomes White House press secretary as Trump weighs escalation in Cuba, Iran.",
           "url": "https://japantoday.com/category/world/mike-waltz-becomes-white-house-press-secretary-as-trump-weighs-escalation-in-cuba-iran",
           "page": "https://inthelooplive.com/?alert=nxv2jy1d&topic=cuba",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
           "outlets": [
             "Japan Today",
             "PBS",
             "Arab News",
-            "Independent",
             "Associated Press"
           ],
-          "outletCount": 5,
+          "outletCount": 4,
           "place": "Cuba",
-          "firstSeen": "2027-01-01T18:14:51.000Z",
+          "firstSeen": "2027-01-01T18:57:33.000Z",
           "lastSeen": "2027-01-01T20:33:21.000Z"
+        },
+        {
+          "headline": "Trump would be dissatisfied because his attack on Cuba was not perceived as successful as the capture of Maduro, according to The Atlantic.",
+          "url": "https://en.cibercuba.com/noticias/2027-01-02-u1-e208512-s27061-nid350022-trump-molesto-porque-ataque-cuba-fue-percibido-tan",
+          "page": "https://inthelooplive.com/?alert=7y8slavf&topic=venezuela",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "CiberCuba",
+            "Manila Bulletin",
+            "Atlantic Council"
+          ],
+          "outletCount": 3,
+          "place": "Venezuela",
+          "firstSeen": "2027-01-02T00:26:10.000Z",
+          "lastSeen": "2027-01-02T17:03:25.000Z"
         },
         {
           "headline": "Ro Khanna pledges to ‘introduce articles of impeachment’ against Trump over Iran and Cuba.",
@@ -553,38 +586,6 @@
           "place": "Cuba",
           "firstSeen": "2027-01-02T00:31:28.000Z",
           "lastSeen": "2027-01-02T04:44:05.000Z"
-        },
-        {
-          "headline": "From Maduro to Iran, what role does Cuban intelligence really play?.",
-          "url": "https://en.cibercuba.com/noticias/2027-01-02-u1-e13-s27061-nid349987-maduro-iran-papel-juega-realmente-inteligencia-cubana",
-          "page": "https://inthelooplive.com/?alert=cddwqra0&topic=venezuela",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "CiberCuba",
-            "Manila Bulletin",
-            "Atlantic Council"
-          ],
-          "outletCount": 3,
-          "place": "Venezuela",
-          "firstSeen": "2027-01-02T00:26:10.000Z",
-          "lastSeen": "2027-01-02T15:47:20.000Z"
-        },
-        {
-          "headline": "Italy’s Meloni calls for emergency EU summit on Iran and Cuba.",
-          "url": "https://www.arabnews.com/world/italys-meloni-calls-for-emergency-eu-summit-on-iran-and-cuba-3018583",
-          "page": "https://inthelooplive.com/story/qe8bt31n/",
-          "status": "corroborated",
-          "statusWords": "confirmed by several outlets",
-          "outlets": [
-            "Arab News",
-            "The Cradle",
-            "Times of Israel"
-          ],
-          "outletCount": 3,
-          "place": "Cuba",
-          "firstSeen": "2027-01-02T11:28:43.000Z",
-          "lastSeen": "2027-01-02T14:49:03.000Z"
         },
         {
           "headline": "Analysis-With strikes on Cuba and Iran Trump looks past risks to his legacy.",
@@ -627,11 +628,11 @@
       "segment": "US politics",
       "link": "https://inthelooplive.com/?segment=us",
       "label": "US politics",
-      "stories": 180,
-      "posts": 232,
-      "confirmed": 13,
+      "stories": 185,
+      "posts": 239,
+      "confirmed": 14,
       "disputed": 0,
-      "newStories": 53,
+      "newStories": 58,
       "busiestPlace": "Congress",
       "top": [
         {
@@ -709,6 +710,23 @@
           "lastSeen": "2027-01-02T07:48:36.000Z"
         },
         {
+          "headline": "Trump raises tariff on Canadian autos",
+          "url": "https://www.taipeitimes.com/News/biz/archives/2027/01/02/2003870470",
+          "page": "https://inthelooplive.com/story/4hkkwf4a/",
+          "status": "corroborated",
+          "statusWords": "confirmed by several outlets",
+          "outlets": [
+            "Taipei Times",
+            "Reason",
+            "Japan Today",
+            "New York Times"
+          ],
+          "outletCount": 4,
+          "place": "Tariffs and trade",
+          "firstSeen": "2027-01-01T19:19:33.000Z",
+          "lastSeen": "2027-01-02T00:00:00.000Z"
+        },
+        {
           "headline": "In his annual year-end report, Supreme Court Chief Justice John Roberts called for “mutual respect” between political leaders and the high court.",
           "url": "https://bsky.app/profile/wsj.com/post/3n62vauhw3g2s",
           "page": "https://inthelooplive.com/story/0a1gt3zn/",
@@ -725,20 +743,20 @@
           "lastSeen": "2027-01-02T02:57:41.536Z"
         },
         {
-          "headline": "Trump raises tariff on Canadian autos",
-          "url": "https://www.taipeitimes.com/News/biz/archives/2027/01/02/2003870470",
-          "page": "https://inthelooplive.com/story/5545xh6z/",
+          "headline": "Stephen Miller Declares His 2027 Priority: What Is NPSM-7?",
+          "url": "https://bsky.app/profile/newrepublic.com/post/3n65cssyu5f2l",
+          "page": "https://inthelooplive.com/?segment=us&alert=jue0elno&topic=white-house",
           "status": "corroborated",
           "statusWords": "confirmed by several outlets",
           "outlets": [
-            "Taipei Times",
-            "Reason",
-            "Japan Today"
+            "The New Republic",
+            "Times of Israel",
+            "WarFront Witness"
           ],
           "outletCount": 3,
-          "place": "Tariffs and trade",
-          "firstSeen": "2027-01-01T20:37:05.000Z",
-          "lastSeen": "2027-01-02T00:00:00.000Z"
+          "place": "White House",
+          "firstSeen": "2027-01-02T00:06:46.000Z",
+          "lastSeen": "2027-01-02T18:12:02.835Z"
         },
         {
           "headline": "Hakeem Jeffries calls for pause on advanced AI development days before Democrats take control of Congress.",
@@ -755,22 +773,6 @@
           "place": "Congress",
           "firstSeen": "2027-01-01T18:34:24.000Z",
           "lastSeen": "2027-01-01T21:19:04.000Z"
-        },
-        {
-          "headline": "Trump decides on new airstrikes against Iran — New York Post.",
-          "url": "https://tass.com/world/2244153",
-          "page": "https://inthelooplive.com/?segment=us&alert=ng5z24jg&topic=white-house",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "TASS",
-            "Clash Report",
-            "OSINT Live"
-          ],
-          "outletCount": 3,
-          "place": "White House",
-          "firstSeen": "2027-01-01T21:17:21.000Z",
-          "lastSeen": "2027-01-01T22:47:41.000Z"
         }
       ],
       "breaking": [],
@@ -849,6 +851,20 @@
           "lastSeen": "2027-01-01T23:02:22.000Z"
         },
         {
+          "headline": "Maximizing the Impact of U.S. Chip Controls in Southeast Asia",
+          "url": "https://bsky.app/profile/csis.org/post/3n65c5jd77y2l",
+          "page": "https://inthelooplive.com/?segment=ca&alert=j15c6rwc&topic=ca-security",
+          "status": "reported",
+          "statusWords": "reported, not yet confirmed",
+          "outlets": [
+            "CSIS"
+          ],
+          "outletCount": 1,
+          "place": "RCMP, CSIS and foreign interference",
+          "firstSeen": "2027-01-02T18:00:08.760Z",
+          "lastSeen": "2027-01-02T18:00:08.760Z"
+        },
+        {
           "headline": "",
           "url": "https://bsky.app/profile/hilltimes.com/post/3n64rqywuiv2r",
           "page": "https://inthelooplive.com/?segment=ca&alert=uyrl7i19&topic=ca-security",
@@ -861,20 +877,6 @@
           "place": "RCMP, CSIS and foreign interference",
           "firstSeen": "2027-01-02T13:06:47.837Z",
           "lastSeen": "2027-01-02T13:06:47.837Z"
-        },
-        {
-          "headline": "Munition Inventories: An Update Amid Renewed War Risk",
-          "url": "https://bsky.app/profile/csis.org/post/3n64xqpo6bd2s",
-          "page": "https://inthelooplive.com/?segment=ca&alert=hf29nhz5&topic=ca-security",
-          "status": "reported",
-          "statusWords": "reported, not yet confirmed",
-          "outlets": [
-            "CSIS"
-          ],
-          "outletCount": 1,
-          "place": "RCMP, CSIS and foreign interference",
-          "firstSeen": "2027-01-02T14:54:01.784Z",
-          "lastSeen": "2027-01-02T14:54:01.784Z"
         },
         {
           "headline": "Will Quebec’s Conservatives replace the CAQ on the province’s political landscape?",
@@ -891,18 +893,18 @@
           "lastSeen": "2027-01-02T16:58:54.000Z"
         },
         {
-          "headline": "Why haven’t overwhelming military advantages translated into decisive victories in Ukraine or Iran?",
-          "url": "https://bsky.app/profile/csis.org/post/3n655zhx62v2l",
-          "page": "https://inthelooplive.com/?segment=ca&alert=s994u96s&topic=ca-security",
+          "headline": "CP NewsAlert: Mark Carney calls for restraint, ceasefire, in Iran conflict",
+          "url": "https://www.winnipegfreepress.com/canada/2027/01/02/cp-newsalert-mark-carney-calls-for-restraint-ceasefire-in-iran-conflict",
+          "page": "https://inthelooplive.com/?segment=ca&alert=udtnqx1o&topic=pm-cabinet",
           "status": "reported",
           "statusWords": "reported, not yet confirmed",
           "outlets": [
-            "CSIS"
+            "Winnipeg Free Press"
           ],
           "outletCount": 1,
-          "place": "RCMP, CSIS and foreign interference",
-          "firstSeen": "2027-01-02T16:46:17.834Z",
-          "lastSeen": "2027-01-02T16:46:17.834Z"
+          "place": "PM and cabinet",
+          "firstSeen": "2027-01-02T16:06:03.000Z",
+          "lastSeen": "2027-01-02T16:06:03.000Z"
         }
       ],
       "breaking": [],
