@@ -594,6 +594,10 @@
   .tlnote { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
   .tlnote b { color: var(--loop); }
   /* One page for a big event (28 Dec 2026). */
+  .spanel.evwide { width: min(720px, 56vw); }
+  .evmap { flex: none; min-height: 560px; }
+  @media (max-width: 640px) { .evmap { min-height: 640px; } }
+  .evmap:has(.evr) { min-height: 0; }
   .evfresh { margin: 4px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--focus-land); color: var(--ink); font-size: 15px; font-weight: 600; }
   .evfresh.none { background: var(--panel); color: var(--muted); font-weight: 400; }
   .evtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
@@ -907,7 +911,7 @@
   <p>A live map of what credible outlets, reporters and analysts are saying about geopolitics, US politics and Canadian politics. Each story shows how many independent outlets carry it, whether it's confirmed or disputed, and what changed since you last looked. Sources include Bluesky, news outlets' feeds and official Telegram channels, refreshed every few minutes.</p>
   <nav aria-label="Regions and segments"><a href="/middle-east/">Middle East: the war with Iran, Gaza and Lebanon</a> · <a href="/eastern-europe/">Eastern Europe: the war in Ukraine and NATO's eastern flank</a> · <a href="/east-asia/">East Asia: China and Taiwan</a> · <a href="/latin-america/">Latin America and the Caribbean: Venezuela, Cuba, Haiti and Mexico</a> · <a href="/us-politics/">US politics</a> · <a href="/canadian-politics/">Canadian politics</a> · <a href="briefing.html">Briefing</a> · <a href="/about/">About and how it works</a></nav>
 </div></div>
-<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=542277c95f').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlIntro = () => import('./src/globe-intro.js?v=542277c95f');</script>
+<script>window.itlSearch = location.search; window.itlLive = (demo, node) => import('./src/static.js?v=fd7683f583').then((m) => m.initLive({ demo, node, search: window.itlSearch })); window.itlReplay = () => import('./src/event-replay.js?v=fd7683f583'); window.itlIntro = () => import('./src/globe-intro.js?v=fd7683f583');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -2295,6 +2299,36 @@
     const body = `<time datetime="${esc(l.at)}">${esc(clockOf(l.at, Date.now()))}${since && Date.parse(l.at) > since ? '<b class="evnew"> new</b>' : ''}</time><b class="evh">${esc(l.headline)}</b><span class="evm"><span class="fstat c-${esc(l.status)}">${esc(storyStatus(l))}</span> ${who}</span>`;
     return l.story ? `<li><button class="evrow" data-evline="${i}">${body}</button></li>` : `<li><a class="evrow" href="${safeUrl(l.url)}" target="_blank" rel="noopener">${body}${NEWTAB}</a></li>`;
   }
+  // Where it happened, replayed (1 Jan 2027, src/event-replay.js): a module of
+  // its own, loaded with the page's first open. Its element outlives redraws.
+  let replay = null, replayP = null;
+  // On phones the sheet opens all the way, so the map and the play button are both in view.
+  function showReplay() {
+    if (!PHONE()) return;
+    if (state.sheet !== 'full') { state.sheet = 'full'; refresh(); }
+    const box = scrollBox(), el = replay?.r.el;
+    if (box && el) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - 8;
+  }
+  function placeReplay() {
+    const slot = document.querySelector('[data-evmap]');
+    const e = slot && eventHere(state.area);
+    if (!e?.map) return;
+    const key = `${e.id} ${e.since} ${e.map.view}`;
+    if (replay?.key === key) {
+      slot.replaceChildren(replay.r.el);
+      if (replay.map !== e.map || replay.hours !== state.hours) { replay.map = e.map; replay.hours = state.hours; replay.r.update({ event: e }); }
+      return;
+    }
+    if (replayP) return;
+    replayP = Promise.all([window.itlReplay?.(), state.api.ensureMap(e.map.view)]).then(([m, view]) => {
+      replayP = null;
+      view ||= state.api.maps[e.map.view];
+      if (!m || !view?.countries) return;
+      replay?.r.stop();
+      replay = { key, map: e.map, hours: state.hours, r: m.makeReplay({ event: e, view, esc, safeUrl, statusText: storyStatus, track: (...x) => window.itlTrack?.(...x), onPlay: showReplay, hour: (iso) => hoursOf(eventHere(e.id) || e)?.hours.find((x) => Date.parse(x.from) <= Date.parse(iso) && Date.parse(iso) < Date.parse(x.from) + 3600_000) || null }) };
+      placeReplay();
+    }, () => { replayP = null; document.querySelector('[data-evmap]')?.remove(); });
+  }
   function eventPanel(d, a, e, nav, where) {
     needHours();
     const since = lastSeen(`event:${e.id}:${e.since}`);
@@ -2307,12 +2341,13 @@
     const rows = (list) => list.map((l) => eventRow(e, l, since)).join('');
     const mine = pick ? e.lines.filter((l) => l.group === pick) : [];
     const c = state.bg?.regions?.[regionOf(state.view)?.id]?.conflicts?.find((x) => x.places?.[0] === a.id && (x.places.length === 1 || a.topic));
-    return `<section class="spanel evpanel" role="dialog" aria-labelledby="sph" data-story="${esc(a.id)}">
+    return `<section class="spanel evpanel${e.map ? ' evwide' : ''}" role="dialog" aria-labelledby="sph" data-story="${esc(a.id)}">
       <div class="stop"><button class="ib" id="close" aria-label="Close ${esc(a.label)}">×</button>${nav}</div>
       <div class="sbody">
         <p class="splace">${esc(where)}</p>
         <h2 id="sph" class="shead" tabindex="-1">${esc(eventName(e))}</h2>
-        <p class="tlnote">Developing since ${esc(clockOf(e.lines.at(-1).at, Date.now()))}. ${e.posts.toLocaleString('en')} reports from ${plural(e.sources, 'source')} in the last day.</p>
+        <p class="tlnote">Developing since ${esc(clockOf(e.lines.at(-1).at, Date.now()).replace(/\.$/, ''))}. ${e.posts.toLocaleString('en')} reports from ${plural(e.sources, 'source')} in the last day.</p>
+        ${e.map ? '<div class="evmap" data-evmap></div>' : ''}
         ${since ? `<p class="evfresh${fresh ? '' : ' none'}" role="status">${fresh ? `${fresh} new since you last looked, ${esc(clockOf(since, Date.now()))}` : `Nothing new since you last looked, ${esc(clockOf(since, Date.now()))}`}</p>` : ''}
         <h3>Latest</h3><ol class="evlist">${rows(e.lines.slice(0, EV_LATEST))}</ol>
         ${hoursPart(e)}
@@ -3253,6 +3288,8 @@
     if (tipEl) hideTip(); // the map is redrawn, so the card would point at nothing
     state.ptopHtml = null; // the sheet is drawn afresh
     if (state.flying || state.switching) return;
+    if (replay?.r.busy()) { clearTimeout(state.replayWait); state.replayWait = setTimeout(refresh, 400); return; } // a hand is on the time bar
+    const held = replay?.r.el.contains(document.activeElement) ? document.activeElement : null;
     // A story link's storyline stays the panel's lead only while its place is open.
     if (state.focus && state.area !== state.focus.area && !state.pending) state.focus = null;
     needMap(mapOf(state.view));
@@ -3324,6 +3361,8 @@
     else fitMapHeight(app);
     // The same story redrawn (a live update): keep the reader's place in it, and the lists they opened.
     const newBody = app.querySelector('.spanel .sbody');
+    placeReplay();
+    held?.focus({ preventScroll: true });
     if (panelAt?.top && newBody && app.querySelector('.spanel').dataset.story === panelAt.story) newBody.scrollTop = panelAt.top;
     app.querySelectorAll('details[data-keep]').forEach((el) => el.addEventListener('toggle', () => {
       if (!el.isConnected) return;

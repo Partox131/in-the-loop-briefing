@@ -15,13 +15,13 @@
 //
 // Pure functions only, so the rules are tested in test/auto-post.test.js.
 
-import { lengthFor, LIMITS } from './social-publish.js?v=542277c95f';
-import { isJustIn } from './just-in.js?v=542277c95f';
-import { deniedLine } from './credibility.js?v=542277c95f';
-import { tagUrl } from './utm.js?v=542277c95f';
-import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=542277c95f';
-import { cleanLeanSettings, LEAN_DEFAULTS } from './lean-video.js?v=542277c95f';
-import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=542277c95f';
+import { lengthFor, LIMITS } from './social-publish.js?v=fd7683f583';
+import { isJustIn } from './just-in.js?v=fd7683f583';
+import { deniedLine } from './credibility.js?v=fd7683f583';
+import { tagUrl } from './utm.js?v=fd7683f583';
+import { cleanStorySettings, STORY_DEFAULTS } from './story-video.js?v=fd7683f583';
+import { cleanLeanSettings, LEAN_DEFAULTS } from './lean-video.js?v=fd7683f583';
+import { BALANCE_DEFAULTS, cleanBalance, fairShares, rank } from './post-score.js?v=fd7683f583';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
